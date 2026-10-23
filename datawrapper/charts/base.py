@@ -343,22 +343,32 @@ class BaseChart(BaseModel):
             }
         )
 
-        # Validate the Publish data
+        # Validate the Publish data. Only the footer blocks and logo settings
+        # that were set go out, so a new chart gets its team's and theme's
+        # defaults (such as the theme's logo) instead of having them turned off.
+        blocks: dict[str, Any] = {
+            alias: getattr(self, name)
+            for name, alias in (
+                ("get_the_data", "get-the-data"),
+                ("download_image", "download-image"),
+                ("download_pdf", "download-pdf"),
+                ("download_svg", "download-svg"),
+                ("embed", "embed"),
+            )
+            if name in self.model_fields_set
+        }
+        logo = {
+            key: getattr(self, name)
+            for name, key in (("logo_id", "id"), ("logo", "enabled"))
+            if name in self.model_fields_set
+        }
+        if logo:
+            blocks["logo"] = logo
         publish = Publish.model_validate(
             {
                 "autoDarkMode": self.auto_dark_mode,
                 "force-attribution": self.force_attribution,
-                "blocks": {
-                    "get-the-data": self.get_the_data,
-                    "download-image": self.download_image,
-                    "download-pdf": self.download_pdf,
-                    "download-svg": self.download_svg,
-                    "embed": self.embed,
-                    "logo": {
-                        "id": self.logo_id,
-                        "enabled": self.logo,
-                    },
-                },
+                "blocks": blocks,
             }
         )
 
@@ -386,7 +396,9 @@ class BaseChart(BaseModel):
             metadata[section_name] = reduce(
                 _deep_merge,
                 [
-                    section.model_dump(by_alias=True),
+                    # Publish has no default layer: blocks that were not set are
+                    # left to the team's and theme's defaults (see above).
+                    {} if section is publish else section.model_dump(by_alias=True),
                     existing_section if isinstance(existing_section, dict) else {},
                     section.model_dump(by_alias=True, exclude_unset=True),
                 ],
