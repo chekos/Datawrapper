@@ -29,6 +29,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Send each column's `number-format` in `ColumnFormatList`. The serializer
   dropped it along with the default values, so a column's number or date
   format was lost on create, and on every `update()` of a fetched chart.
+- Map the `multiple-columns` API type to `MultipleColumnChart` in `get_chart()`.
+  The factory keyed the class under `d3-bars-split`, so real multiple-column
+  charts fell back to `BaseChart` and split-bar charts raised a chart type
+  mismatch instead of falling back.
 
 ### Removed
 
