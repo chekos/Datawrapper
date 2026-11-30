@@ -1,6 +1,7 @@
 import os
 import warnings
 from copy import deepcopy
+from functools import reduce
 from io import StringIO
 from typing import Any, ClassVar, Literal
 
@@ -382,12 +383,13 @@ class BaseChart(BaseModel):
             "annotate": annotate,
         }.items():
             existing_section = metadata.get(section_name)
-            metadata[section_name] = _deep_merge(
-                _deep_merge(
+            metadata[section_name] = reduce(
+                _deep_merge,
+                [
                     section.model_dump(by_alias=True),
                     existing_section if isinstance(existing_section, dict) else {},
-                ),
-                section.model_dump(by_alias=True, exclude_unset=True),
+                    section.model_dump(by_alias=True, exclude_unset=True),
+                ],
             )
         metadata["custom"] = self.custom
         dw_obj["metadata"] = metadata
