@@ -78,6 +78,9 @@ class DateFormat(str, Enum):
     - LT = Time (8:30 AM in en-US, 08:30 in de-DE)
 
     Examples:
+        >>> from datawrapper.charts import LineChart
+        >>> chart = LineChart(title="Example")
+
         >>> # Using enum (recommended - more readable)
         >>> chart.x_grid_format = DateFormat.YEAR_FULL  # "2024"
         >>> chart.x_grid_format = DateFormat.MONTH_ABBREVIATED_WITH_YEAR  # "Jan '24"

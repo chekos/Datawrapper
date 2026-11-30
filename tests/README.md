@@ -1,0 +1,57 @@
+# Tests
+
+How the suite is laid out and why. The day-to-day rules are in
+[CONTRIBUTING.md](../CONTRIBUTING.md) and [AGENTS.md](../AGENTS.md).
+
+- `tests/unit/`: fast, isolated tests. `test_client_*.py` fake the Datawrapper web
+  API and assert the exact requests the legacy client sends.
+- `tests/integration/` and `tests/functional/`: charts working with a mocked client,
+  and sample-based round trips.
+- `tests/type_checking/`: runs `ty` on small good and bad programs.
+- The folder sets the `unit`, `integration`, `functional` or `type_checking`
+  marker. A test file outside those folders, or a test with a marker that
+  disagrees with its folder, stops collection (see `tests/conftest.py`).
+- Every test starts without `DATAWRAPPER_ACCESS_TOKEN`. Only `api` tests keep it.
+
+## Practical broken-behavior evidence
+
+Each row is a temporary change to the production code, made one at a time. We ran
+the suite (`pytest -m "not api"`, fixed order) with the change in place, confirmed
+that at least one test failed for the reason shown, then restored the file
+with `git checkout -- <file>` and checked that `git diff` was empty. No production
+change is committed.
+
+| Area | Broken behavior | What failed |
+| --- | --- | --- |
+| Chart factory type map | `d3-bars` pointed at `ColumnChart` | `tests/functional/test_chart_factory.py::test_get_chart_bar_chart` (4 failed) |
+| Chart factory type map | `column-chart` pointed at `BarChart` | `test_chart_factory.py::test_get_chart_column_chart` and, in the new `tests/unit/test_chart_factory_type_map.py`, `test_known_type_returns_its_class[column-chart-ColumnChart]` (3 failed). That new file checks all eight types in one place. |
+| Chart factory type map | `d3-arrow-plot` removed from the map | `test_get_chart_arrow_chart` (fell back to `BaseChart` and warned) |
+| Chart factory token | Empty `DATAWRAPPER_ACCESS_TOKEN` no longer turned into `None` | `test_public_api_guardrails.py::test_get_chart_converts_empty_environment_token_to_none` |
+| Client headers | `Bearer` replaced with `Token` | `test_client_chart_requests.py::TestGetChart::test_get_chart` and 8 more |
+| Client headers | PATCH sent `text/plain` | `test_client_transport.py::TestWriteVerbs::test_patch_sets_json_content_type` |
+| Client headers | PATCH ignored `extra_headers` | Not caught at first. Added the `patch`, `put` and `delete` cases to `test_extra_headers_override_defaults`; now fails on `'*/*' == 'text/csv'` |
+| Client timeouts | GET default cut from 15 to 5 seconds | `test_client_transport.py::TestTimeouts::test_default_timeouts[get-15]` |
+| Client timeouts | POST default cut from 30 to 10 seconds | `test_client_chart_requests.py::TestCreateChart::test_minimal` (`10 == 30`) |
+| Client error mapping | GET no longer raised `RateLimitError` on 429 | `TestErrorMapping::test_429_raises_rate_limit_with_api_message[get]` |
+| Client response parsing | CSV replies returned as bytes, not a DataFrame | `test_client_chart_requests.py::TestChartData::test_get_data_csv` |
+| Client query building | `published` sent as `True` instead of `true` | `TestGetCharts::test_defaults` |
+| Client query building | `limit` sent as `limits` | `TestGetCharts::test_defaults` |
+| Client export query | `borderWidth` sent as `borderwidth` | `TestExportChart::test_default_query_and_file` |
+| Client export query | `transparent` sent as `True` instead of `true` | `TestExportChart::test_default_query_and_file` |
+| Chart export | `theme` sent under the wrong name | `test_base_export.py::TestExportTheme::test_theme_sent_when_provided[png]` |
+| Chart export | Width sent as the height | `TestExportPNG::test_export_png_with_all_parameters` (`'800' == '600'`) |
+| Chart export | Color `mode` ignored | `TestExportHeightUnitMode::test_png_mode_default_and_override` |
+| Chart export | `inch` rejected as a unit | Not caught at first. Added the `inch` case to `TestExportHeightUnitMode::test_unit_default_and_override`; now fails with `Invalid unit: inch` |
+| Chart serialize | Chart language ignored | `test_roundtrip_samples.py::test_sample_survives_round_trip[column-unemployment]` |
+| Chart serialize | Theme written only when empty | `test_base_serialization.py::test_base_chart_serialization_includes_root_metadata` and 3 more |
+| Chart deserialize | `get()` forgot to set `chart_id` | `test_chart_get_method.py::TestBaseChartGet::test_get_client_creation` and 3 more |
+| Chart deserialize | `get()` skipped the chart-type check | `TestChartGetIntegration::test_chart_type_mismatch_error` |
+| Number-format transform | String `"0"` divisor written to the API | `test_column_format_list_number_divisor.py::...::test_serialize_string_zero_excluded` |
+| Number-format transform | Column `type` default and non-default swapped | `test_roundtrip_samples.py::test_second_save_matches_first[stacked_bar-candy]` |
+| Number-format transform | Column settings dropped when reading the API format | `...::test_deserialize_from_api_format` (`0 == 6`) |
+| Serializers | Flag replacement `enabled` inverted | `test_arrow_chart.py::TestArrowChartCreation::test_serialize_with_flags` and 25 more |
+| Serializers | Plot height `fixed` and `ratio` swapped | `test_column_chart.py::TestColumnChartCreation::test_serialize_plot_height_fixed` and 27 more |
+
+One change was not tested for, on purpose. Dropping the `accept: */*` header from
+GET is invisible on the wire, because `requests` adds `Accept: */*` by default, so
+no test about real requests can tell the difference.

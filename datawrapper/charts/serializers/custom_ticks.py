@@ -39,9 +39,9 @@ class CustomTicks(BaseSerializer):
 
         Example:
             >>> CustomTicks.deserialize("0,10,20,30")
-            [0.0, 10.0, 20.0, 30.0]
+            [0, 10, 20, 30]
             >>> CustomTicks.deserialize("2020,2021,2022")
-            ['2020', '2021', '2022']
+            [2020, 2021, 2022]
             >>> CustomTicks.deserialize("")
             []
         """

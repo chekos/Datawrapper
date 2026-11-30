@@ -351,7 +351,6 @@ class TestLineChartGet:
             new_line = next(
                 (line for line in chart.lines if line.column == "new"), None
             )
-            assert new_line is not None
             assert new_line.width == "style3"
             assert new_line.direct_label is False
 
@@ -407,7 +406,6 @@ class TestLineChartGet:
             btc_line = next(
                 (line for line in chart.lines if line.column == "BTC"), None
             )
-            assert btc_line is not None
             assert btc_line.width == "style0"
             assert btc_line.direct_label is True
             assert btc_line.symbols.enabled is True
@@ -498,9 +496,8 @@ class TestLineChartGet:
             chart = LineChart.get("test-id", access_token="test-token")
 
             series1_line = next(
-                (line for line in chart.lines if line.column == "series1"), None
+                line for line in chart.lines if line.column == "series1"
             )
-            assert series1_line is not None
             symbols = series1_line.symbols
             assert symbols.enabled is True
             assert symbols.shape == "diamond"
@@ -604,7 +601,6 @@ class TestLineChartGet:
             us_line = next(
                 (line for line in chart.lines if line.column == "United States"), None
             )
-            assert us_line is not None
             assert us_line.width == "style1"
             assert us_line.direct_label is False
 
@@ -655,14 +651,12 @@ class TestLineChartGet:
             lower_line = next(
                 (line for line in chart.lines if line.column == "lower"), None
             )
-            assert lower_line is not None
             assert lower_line.width == "invisible"
             assert lower_line.direct_label is False
 
             upper_line = next(
                 (line for line in chart.lines if line.column == "upper"), None
             )
-            assert upper_line is not None
             assert upper_line.width == "invisible"
             assert upper_line.direct_label is False
 

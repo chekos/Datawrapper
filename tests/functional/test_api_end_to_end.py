@@ -151,7 +151,6 @@ def test_create_sample_bar_chart_with_datawrapper():
     print(f"🔗 You can view the chart at: {public_url}")
 
     # Verify the chart was created successfully
-    assert chart_id is not None
     assert len(chart_id) > 0
     assert chart.chart_id == chart_id
 
@@ -224,7 +223,6 @@ def test_create_simple_bar_chart_with_api():
     print(f"🌐 Simple Chart URL: {public_url}")
 
     # Basic assertions
-    assert chart_id is not None
     assert len(chart_id) > 0
     assert public_url.startswith("https://")
 
@@ -371,7 +369,6 @@ def test_create_happiness_scores_bar_chart_with_datawrapper():
     print(f"🔗 You can view the chart at: {public_url}")
 
     # Verify the chart was created successfully
-    assert chart_id is not None
     assert len(chart_id) > 0
     assert chart.chart_id == chart_id
 

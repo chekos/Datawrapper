@@ -273,7 +273,7 @@ class TestAreaChartGet:
             assert chart.chart_type == "d3-area"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_population_sample(self):
         """Test get() with population.json sample data."""
@@ -299,7 +299,7 @@ class TestAreaChartGet:
             assert chart.chart_type == "d3-area"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_tate_sample(self):
         """Test get() with tate.json sample data."""
@@ -325,7 +325,7 @@ class TestAreaChartGet:
             assert chart.chart_type == "d3-area"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_parses_custom_ticks(self):
         """Test get() correctly parses custom ticks from comma-separated strings."""

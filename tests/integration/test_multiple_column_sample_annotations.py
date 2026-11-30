@@ -143,9 +143,13 @@ class TestMultipleColumnPopulationSampleAnnotations:
         )
 
         for anno in chart.text_annotations:
-            assert anno.text is not None, f"Annotation {anno.id} missing text"
-            assert anno.x is not None, f"Annotation {anno.id} missing x coordinate"
-            assert anno.y is not None, f"Annotation {anno.id} missing y coordinate"
+            assert anno.text, f"Annotation {anno.id} missing text"
+            assert isinstance(anno.x, (int, float, str)), (
+                f"Annotation {anno.id} missing x coordinate"
+            )
+            assert isinstance(anno.y, (int, float, str)), (
+                f"Annotation {anno.id} missing y coordinate"
+            )
 
     def test_all_range_annotations_have_required_fields(self, population_sample):
         """All range annotations should have x0, x1, y0, y1 fields after deserialization."""
@@ -154,16 +158,16 @@ class TestMultipleColumnPopulationSampleAnnotations:
         )
 
         for anno in chart.range_annotations:
-            assert anno.x0 is not None, (
+            assert isinstance(anno.x0, (int, float, str)), (
                 f"Range annotation {anno.id} missing x0 coordinate"
             )
-            assert anno.x1 is not None, (
+            assert isinstance(anno.x1, (int, float, str)), (
                 f"Range annotation {anno.id} missing x1 coordinate"
             )
-            assert anno.y0 is not None, (
+            assert isinstance(anno.y0, (int, float, str)), (
                 f"Range annotation {anno.id} missing y0 coordinate"
             )
-            assert anno.y1 is not None, (
+            assert isinstance(anno.y1, (int, float, str)), (
                 f"Range annotation {anno.id} missing y1 coordinate"
             )
 
@@ -195,9 +199,13 @@ class TestMultipleColumnUKSpendingSampleAnnotations:
 
         # Check all have plot field and coordinates
         for anno in chart.text_annotations:
-            assert anno.plot is not None, f"Annotation {anno.id} missing plot field"
-            assert anno.x is not None, f"Annotation {anno.id} missing x coordinate"
-            assert anno.y is not None, f"Annotation {anno.id} missing y coordinate"
+            assert anno.plot, f"Annotation {anno.id} missing plot field"
+            assert isinstance(anno.x, (int, float, str)), (
+                f"Annotation {anno.id} missing x coordinate"
+            )
+            assert isinstance(anno.y, (int, float, str)), (
+                f"Annotation {anno.id} missing y coordinate"
+            )
             assert (
                 anno.show_in_all_plots is False
             )  # Default for plot-specific annotations

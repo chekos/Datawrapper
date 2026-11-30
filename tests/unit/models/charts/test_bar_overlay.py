@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 import datawrapper
-from tests.utils import _test_class
+from tests.utils import assert_examples_round_trip
 
 
 class TestBarOverlay:
@@ -12,7 +12,7 @@ class TestBarOverlay:
 
     def test_bar_overlay_basic_validation(self):
         """Test basic BarOverlay validation."""
-        _test_class(datawrapper.BarOverlay)
+        assert_examples_round_trip(datawrapper.BarOverlay)
 
     def test_bar_overlay_defaults(self):
         """Test BarOverlay default values."""

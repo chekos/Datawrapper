@@ -38,7 +38,7 @@ class TestExportPNG:
 
             # Verify
             assert result == b"PNG_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             # Get the mock client that was created
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
@@ -80,7 +80,7 @@ class TestExportPNG:
 
             # Verify
             assert result == b"PNG_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             params = call_args[1]["params"]
@@ -119,7 +119,7 @@ class TestExportPNG:
 
             # Verify
             assert result == b"PNG_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with("custom_token")
 
 
 class TestExportPDF:
@@ -148,7 +148,7 @@ class TestExportPDF:
 
             # Verify
             assert result == b"PDF_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             assert (
@@ -199,7 +199,7 @@ class TestExportPDF:
 
             # Verify
             assert result == b"PDF_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             params = call_args[1]["params"]
@@ -247,7 +247,7 @@ class TestExportPDF:
 
             # Verify
             assert result == b"PDF_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with("custom_token")
 
 
 class TestExportSVG:
@@ -277,7 +277,7 @@ class TestExportSVG:
             # Verify
             assert result == b"<svg>SVG_DATA</svg>"
             assert isinstance(result, bytes)
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             assert (
@@ -323,7 +323,7 @@ class TestExportSVG:
 
             # Verify
             assert result == b"<svg>SVG_DATA</svg>"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             url = call_args[0][0]
@@ -371,7 +371,7 @@ class TestExportSVG:
 
             # Verify
             assert result == b"<svg>SVG_DATA</svg>"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with("custom_token")
 
 
 class TestExportMethodComparison:
@@ -401,7 +401,7 @@ class TestExportMethodComparison:
             # Verify both produce bytes
             assert isinstance(result_new, bytes)
             assert result_new == b"PNG_IMAGE_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
 
     def test_all_export_methods_return_bytes(self):
         """Test that all export methods return bytes."""
@@ -470,7 +470,7 @@ class TestExportParameterValidation:
 
             # Verify
             assert result == b"PNG_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             params = call_args[1]["params"]
@@ -610,6 +610,7 @@ class TestExportHeightUnitMode:
         """Test unit defaults to px and can be overridden."""
         assert _export_params(fmt)["unit"] == "px"
         assert _export_params(fmt, unit="mm")["unit"] == "mm"
+        assert _export_params(fmt, unit="inch")["unit"] == "inch"
 
     @pytest.mark.parametrize("fmt", ["png", "svg"])
     def test_invalid_unit_raises(self, fmt):

@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 import datawrapper
-from tests.utils import _test_class
+from tests.utils import assert_examples_round_trip
 
 
 class TestDescribe:
@@ -12,7 +12,7 @@ class TestDescribe:
 
     def test_describe_basic_validation(self):
         """Test basic Describe validation."""
-        _test_class(datawrapper.Describe)
+        assert_examples_round_trip(datawrapper.Describe)
 
     def test_describe_defaults(self):
         """Test Describe default values."""

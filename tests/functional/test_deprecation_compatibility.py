@@ -120,4 +120,9 @@ def test_base_chart_methods_do_not_emit_internal_legacy_warnings(method_name):
                 chart.publish()
 
     mock_method.assert_called_once()
+    sent = mock_method.call_args.kwargs
+    assert sent.get("chart_type", "d3-maps-choropleth") == "d3-maps-choropleth"
+    assert sent.get("title", "Map example") == "Map example"
+    if method_name != "create":
+        assert sent["chart_id"] == "map123"
     assert not warnings_record

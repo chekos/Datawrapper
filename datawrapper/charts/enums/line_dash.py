@@ -11,11 +11,12 @@ class LineDash(str, Enum):
     - LONG_DASH (style3) = Long dashes (7.5,3 pattern)
 
     Examples:
+        >>> from datawrapper.charts import Line
         >>> # Using enum (recommended - more readable)
-        >>> Line(column="sales", dash=LineDash.MEDIUM_DASH)
+        >>> line = Line(column="sales", dash=LineDash.MEDIUM_DASH)
 
         >>> # Using raw API values (also supported for backwards compatibility)
-        >>> Line(column="sales", dash="style3")
+        >>> line = Line(column="sales", dash="style3")
     """
 
     SOLID = "style0"

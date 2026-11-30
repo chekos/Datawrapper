@@ -16,7 +16,7 @@ from .dict_comparison import (
 )
 
 __all__ = [
-    "_test_class",
+    "assert_examples_round_trip",
     "compare_dict_structures",
     "compare_dict_values",
     "extract_field_paths",
@@ -36,29 +36,38 @@ class PydanticJSONEncoder(json.JSONEncoder):
         return super().default(obj)
 
 
-def _test_class(cls):
-    """Test a class by validating an example, dumping it to JSON, and then validating again."""
+def assert_examples_round_trip(cls):
+    """Check that every documented example of a model survives a round trip.
+
+    Each example in the model's ``json_schema_extra`` is validated, dumped to
+    Python and JSON, loaded back from that JSON, and must come out equal to
+    the first object.
+
+    Args:
+        cls: A pydantic model class that lists ``examples`` in its config.
+
+    Returns:
+        The list of validated objects, one per example.
+    """
     example_list = cls.model_config.get("json_schema_extra", {}).get("examples")
-    assert len(example_list) > 0
+    assert example_list, f"{cls.__name__} documents no examples"
 
+    objects = []
     for example in example_list:
-        # Validate it
         cls.model_validate(example)
-
-        # Create an object
         obj = cls(**example)
-
-        # Dump it to Python
         assert obj.model_dump(by_alias=True)
 
-        # Dump it to JSON
         input_json = json.dumps(example, cls=PydanticJSONEncoder)
-
-        # Deserialize from JSON to Python
-        obj = cls.model_validate_json(input_json)
-
-        # Dump that to Python
-        assert obj.model_dump(by_alias=True)
-
-        # Serialize from Python to JSON
-        obj.model_dump_json(by_alias=True)
+        reloaded = cls.model_validate_json(input_json)
+        assert reloaded.model_dump(by_alias=True)
+        assert json.loads(reloaded.model_dump_json(by_alias=True))
+        # The "data" field is parsed differently from CSV text and from JSON
+        # records, so compare every other field.
+        first = {k: v for k, v in obj.model_dump(by_alias=True).items() if k != "data"}
+        second = {
+            k: v for k, v in reloaded.model_dump(by_alias=True).items() if k != "data"
+        }
+        assert first == second
+        objects.append(obj)
+    return objects

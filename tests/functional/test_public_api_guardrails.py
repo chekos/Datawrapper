@@ -14,9 +14,7 @@ from datawrapper import BarChart, BaseChart, Datawrapper, get_chart
         ("", "has no type field in metadata"),
     ],
 )
-def test_get_chart_rejects_missing_chart_types(
-    clean_env, metadata_type, expected_error
-):
+def test_get_chart_rejects_missing_chart_types(metadata_type, expected_error):
     """The chart factory must fail clearly when metadata does not include a type."""
     mock_client = MagicMock(spec=Datawrapper)
     mock_client.get_chart.return_value = {
@@ -33,7 +31,7 @@ def test_get_chart_rejects_missing_chart_types(
     mock_client.get_chart.assert_called_once_with("chart-123")
 
 
-def test_get_chart_unsupported_type_returns_base_chart_with_warning(clean_env):
+def test_get_chart_unsupported_type_returns_base_chart_with_warning():
     """Unsupported types should use the BaseChart compatibility shim."""
     mock_client = MagicMock(spec=Datawrapper)
     mock_client.get_chart.return_value = {

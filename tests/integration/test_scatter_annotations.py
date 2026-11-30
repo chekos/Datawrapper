@@ -52,7 +52,6 @@ def test_scatter_plot_deserialize_with_text_annotations(
         chart = ScatterPlot.get("test-id", access_token="test-token")
 
         # Verify the chart was created successfully
-        assert chart is not None
         assert isinstance(chart, ScatterPlot)
         assert chart.title == "Which party has a better policy? &nbsp;&nbsp; (Copy)"
 
