@@ -194,14 +194,39 @@ class TextAnnotation(BaseModel):
     )
 
     #: The x offset of the annotation relative to its position
-    dx: int = Field(
+    dx: int | float = Field(
         default=0, description="The x offset of the annotation relative to its position"
     )
 
     #: The y offset of the annotation relative to its position
-    dy: int = Field(
+    dy: int | float = Field(
         default=0, description="The y offset of the annotation relative to its position"
     )
+
+    @field_validator("dx", "dy", mode="before")
+    @classmethod
+    def parse_offset(cls, v: object) -> object:
+        """Accept offsets the Datawrapper editor stores as numeric strings.
+
+        Args:
+            v: The raw ``dx`` or ``dy`` value. Numbers pass through unchanged; a
+                numeric string such as ``"3"`` or ``"-29.5"`` is converted.
+
+        Returns:
+            An ``int`` when ``v`` is a string holding a whole number, a ``float``
+            when it holds a decimal, otherwise ``v`` unchanged.
+
+        Raises:
+            ValueError: If ``v`` is text that is not a number.
+
+        Examples:
+            >>> TextAnnotation(x="a", y="b", text="Note", dx="3", dy="-29.5").dy
+            -29.5
+        """
+        if isinstance(v, str):
+            number = float(v)
+            return int(number) if number.is_integer() else number
+        return v
 
     #: Whether or not to bold the text
     bold: bool = Field(default=False, description="Whether or not to bold the text")
