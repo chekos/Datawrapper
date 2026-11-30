@@ -1128,6 +1128,59 @@ class BaseChart(BaseModel):
             return response
         raise ValueError(f"Unexpected response type from API: {type(response)}")
 
+    def export_variants(
+        self,
+        sizes: dict[str, tuple[int, int]],
+        *,
+        format: Literal["png", "svg"] = "png",
+        **export_options: Any,
+    ) -> dict[str, bytes]:
+        """Export the chart at several sizes and return the bytes for each.
+
+        Uses the chart already loaded in memory, so no extra metadata is
+        fetched. Charts that size their own height (see
+        :attr:`sizes_own_height`) are exported with ``height="auto"`` and
+        ignore the height in ``sizes``. All other charts use the given height.
+
+        Args:
+            sizes: Mapping of a name to a ``(width, height)`` pair in pixels.
+            format: Output format, either "png" or "svg".
+            **export_options: Extra options passed to every export call, such
+                as ``theme``, ``zoom``, ``border_width``, ``plain``,
+                ``transparent`` or ``access_token``. Must not include
+                ``width`` or ``height``.
+
+        Returns:
+            Dictionary mapping each name in ``sizes`` to the exported bytes.
+
+        Raises:
+            ValueError: If no chart_id is set, ``format`` is not supported, or
+                ``export_options`` includes ``width`` or ``height``.
+            Exception: If an API request fails.
+
+        Example:
+            >>> chart = BarChart.get(chart_id="abc123")
+            >>> files = chart.export_variants(
+            ...     {"square": (1080, 1080), "tall": (1080, 1920)},
+            ...     theme="my-other-theme",
+            ... )
+            >>> Path("square.png").write_bytes(files["square"])
+        """
+        if format not in ("png", "svg"):
+            raise ValueError(f"Invalid format: {format}. Must be 'png' or 'svg'.")
+        if "width" in export_options or "height" in export_options:
+            raise ValueError("Set width and height through sizes, not export options.")
+
+        export = self.export_png if format == "png" else self.export_svg
+        results: dict[str, bytes] = {}
+        for name, (width, height) in sizes.items():
+            results[name] = export(
+                width=width,
+                height="auto" if self.sizes_own_height else height,
+                **export_options,
+            )
+        return results
+
     def delete(self, access_token: str | None = None) -> bool:
         """Delete the chart via the Datawrapper API.
 

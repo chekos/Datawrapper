@@ -629,3 +629,59 @@ class TestExportHeightUnitMode:
     def test_svg_has_no_mode(self):
         """Test SVG exports do not send a mode."""
         assert "mode" not in _export_params("svg")
+
+
+class TestExportVariants:
+    """Test exporting several sizes in one call."""
+
+    SIZES = {"square": (1080, 1080), "tall": (1080, 1920)}
+
+    def _run(self, chart_class, **kwargs):
+        mock_client = MagicMock()
+        mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+        mock_client.get.return_value = b"DATA"
+        with patch(
+            "datawrapper.charts.base.BaseChart._get_client",
+            return_value=mock_client,
+        ):
+            chart = chart_class(title="Test Chart")
+            chart.chart_id = "abc123"
+            result = chart.export_variants(self.SIZES, **kwargs)
+        return result, mock_client
+
+    def test_fixed_height_chart_uses_given_heights(self):
+        """Test fixed-height charts send each size's height."""
+        from datawrapper.charts import ColumnChart
+
+        result, client = self._run(ColumnChart)
+        assert result == {"square": b"DATA", "tall": b"DATA"}
+        calls = [c[1]["params"] for c in client.get.call_args_list]
+        assert [(p["width"], p["height"]) for p in calls] == [
+            ("1080", "1080"),
+            ("1080", "1920"),
+        ]
+
+    def test_self_sizing_chart_uses_auto_height(self):
+        """Test self-sizing charts send height=auto."""
+        result, client = self._run(BarChart)
+        calls = [c[1]["params"] for c in client.get.call_args_list]
+        assert [p["height"] for p in calls] == ["auto", "auto"]
+        assert [p["width"] for p in calls] == ["1080", "1080"]
+        assert list(result) == ["square", "tall"]
+
+    def test_options_and_format_passed_through(self):
+        """Test extra options and the svg format reach every export call."""
+        _, client = self._run(BarChart, format="svg", theme="my-theme")
+        for call in client.get.call_args_list:
+            assert call[0][0].endswith("/export/svg")
+            assert call[1]["params"]["theme"] == "my-theme"
+
+    def test_invalid_format_raises(self):
+        """Test an unsupported format raises ValueError."""
+        with pytest.raises(ValueError, match="Invalid format"):
+            self._run(BarChart, format="pdf")
+
+    def test_width_in_options_raises(self):
+        """Test width and height must come from sizes."""
+        with pytest.raises(ValueError, match="through sizes"):
+            self._run(BarChart, width=500)
