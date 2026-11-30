@@ -156,6 +156,14 @@ To render an export with a different theme, pass the theme's slug. The chart its
 png_data = chart.export_png(theme="my-other-theme")
 ```
 
+Charts such as bar charts size their own height from their data. Pass `height="auto"` to let Datawrapper decide, and use `unit` (`"px"`, `"mm"` or `"inch"`) on any format. PNG and PDF exports also accept `mode` (`"rgb"` or `"cmyk"`):
+
+```python
+png_data = chart.export_png(width=930, height="auto")
+png_cmyk = chart.export_png(unit="mm", mode="cmyk")
+svg_data = chart.export_svg(width=720, height="auto")
+```
+
 ## Compatibility for maps, tables and newer Datawrapper types
 
 The object-oriented API is the preferred path for chart types that have dedicated

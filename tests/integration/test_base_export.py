@@ -569,3 +569,63 @@ class TestExportTheme:
 
         params = mock_client.get.call_args[1]["params"]
         assert "theme" not in params
+
+
+def _export_params(fmt, **kwargs):
+    """Run an export with a mocked client and return the query params sent."""
+    mock_client = MagicMock()
+    mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+    mock_client.get.return_value = b"DATA"
+    with patch(
+        "datawrapper.charts.base.BaseChart._get_client",
+        return_value=mock_client,
+    ):
+        chart = BarChart(title="Test Chart")
+        chart.chart_id = "abc123"
+        getattr(chart, f"export_{fmt}")(**kwargs)
+    return mock_client.get.call_args[1]["params"]
+
+
+class TestExportHeightUnitMode:
+    """Test the height, unit and mode options on export methods."""
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_height_auto_sent(self, fmt):
+        """Test that height="auto" is passed through."""
+        assert _export_params(fmt, height="auto")["height"] == "auto"
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_height_int_sent(self, fmt):
+        """Test that an integer height is sent as a string."""
+        assert _export_params(fmt, height=600)["height"] == "600"
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_height_absent_by_default(self, fmt):
+        """Test that no height is sent by default."""
+        assert "height" not in _export_params(fmt)
+
+    @pytest.mark.parametrize("fmt", ["png", "svg"])
+    def test_unit_default_and_override(self, fmt):
+        """Test unit defaults to px and can be overridden."""
+        assert _export_params(fmt)["unit"] == "px"
+        assert _export_params(fmt, unit="mm")["unit"] == "mm"
+
+    @pytest.mark.parametrize("fmt", ["png", "svg"])
+    def test_invalid_unit_raises(self, fmt):
+        """Test an invalid unit raises ValueError."""
+        with pytest.raises(ValueError, match="Invalid unit"):
+            _export_params(fmt, unit="furlong")
+
+    def test_png_mode_default_and_override(self):
+        """Test PNG mode defaults to rgb and can be set to cmyk."""
+        assert _export_params("png")["mode"] == "rgb"
+        assert _export_params("png", mode="cmyk")["mode"] == "cmyk"
+
+    def test_png_invalid_mode_raises(self):
+        """Test an invalid PNG mode raises ValueError."""
+        with pytest.raises(ValueError, match="Invalid mode"):
+            _export_params("png", mode="gray")
+
+    def test_svg_has_no_mode(self):
+        """Test SVG exports do not send a mode."""
+        assert "mode" not in _export_params("svg")
