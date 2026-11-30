@@ -33,6 +33,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   The factory keyed the class under `d3-bars-split`, so real multiple-column
   charts fell back to `BaseChart` and split-bar charts raised a chart type
   mismatch instead of falling back.
+- Read chart data separated by semicolons, tabs or pipes, not only commas.
+  `Datawrapper.get()` parsed every CSV response with a comma, so charts with
+  semicolon-separated data could not be fetched, and tab-separated data (what
+  the editor stores when you paste from a spreadsheet) came back as a single
+  column. `get()` and `BaseChart.deserialize_data()` now share a
+  `read_csv()` helper that guesses the delimiter from the header line.
 
 ### Removed
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import warnings
 from io import StringIO
 from pathlib import Path
@@ -21,6 +22,57 @@ logger = logging.getLogger(__name__)
 # The shape of a GET response depends on the content type: parsed JSON, a
 # DataFrame for CSV, or raw bytes. Callers narrow it themselves, so it stays loose.
 ApiResponse = Any
+
+
+def _guess_delimiter(text: str) -> str:
+    r"""Guess the delimiter of chart data from its header line.
+
+    The candidate that appears most often in the first non-blank line wins,
+    ignoring quoted text. Ties go to the earlier candidate: tab, semicolon,
+    pipe, then comma, since commas also show up inside unquoted labels.
+    ``csv.Sniffer`` was not used because it misreads tab-separated data
+    whose rows have different numbers of trailing empty cells.
+
+    Args:
+        text: The chart data.
+
+    Returns:
+        The delimiter, or a comma when no candidate appears in the header.
+
+    Examples:
+        >>> _guess_delimiter("Event;Days before the vote\nA;-431\n")
+        ';'
+        >>> _guess_delimiter("Party\n")
+        ','
+    """
+    header = next((line for line in text.splitlines() if line.strip()), "")
+    header = re.sub(r'"[^"]*"', "", header)
+    counts = {sep: header.count(sep) for sep in "\t;|,"}
+    best = max(counts, key=counts.__getitem__)
+    return best if counts[best] else ","
+
+
+def read_csv(text: str) -> pd.DataFrame:
+    r"""Parse chart data the way Datawrapper does.
+
+    Datawrapper accepts comma, semicolon, tab and pipe separated data, and its
+    editor stores data pasted from a spreadsheet as tab separated. The
+    delimiter is guessed from the header line, falling back to a comma.
+
+    Args:
+        text: The chart data as returned by the API, a CSV in any of the
+            delimiters above.
+
+    Returns:
+        The data as a DataFrame, with types inferred by pandas.
+
+    Examples:
+        >>> read_csv("Year;Rate\n2020;1.5\n2021;2.3\n")["Rate"].tolist()
+        [1.5, 2.3]
+        >>> read_csv("City\t2026\nBogotá\t58.4\n").columns.tolist()
+        ['City', '2026']
+    """
+    return pd.read_csv(StringIO(text), sep=_guess_delimiter(text))
 
 
 class Datawrapper:
@@ -165,7 +217,7 @@ class Datawrapper:
                 return response.json()
             # If it's a csv, read the text into a dataframe
             if "text/csv" in response.headers["content-type"]:
-                return pd.read_csv(StringIO(response.text))
+                return read_csv(response.text)
             # Otherwise just return the content
             return response.content
         # If not, raise an exception
