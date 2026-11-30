@@ -2,7 +2,7 @@ import os
 import warnings
 from copy import deepcopy
 from io import StringIO
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 import pandas as pd
 from IPython.display import IFrame
@@ -25,6 +25,10 @@ def _deep_merge(base: dict[str, Any], overlay: dict[str, Any]) -> dict[str, Any]
 
 class BaseChart(BaseModel):
     """A base class for Datawrapper charts published via its API."""
+
+    #: Whether this chart type sizes its own height from its data (as bar charts
+    #: do). Such charts should be exported with ``height="auto"``.
+    sizes_own_height: ClassVar[bool] = False
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -272,6 +276,12 @@ class BaseChart(BaseModel):
         The base class deliberately avoids a hardcoded allowlist so it can act as a
         compatibility shim for chart, map and table types that do not yet have a
         typed Python class. Subclasses keep their narrower Literal annotations.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
         """
         if not isinstance(value, str) or not value.strip():
             raise ValueError("chart_type must be a non-empty string")
@@ -402,10 +412,9 @@ class BaseChart(BaseModel):
         # Convert to CSV
         if isinstance(self.data, pd.DataFrame):
             return self.data.to_csv(index=False, encoding="utf-8")
-        else:
-            # Convert list of dicts to DataFrame first, then to CSV
-            df = pd.DataFrame(self.data)
-            return df.to_csv(index=False, encoding="utf-8")
+        # Convert list of dicts to DataFrame first, then to CSV
+        df = pd.DataFrame(self.data)
+        return df.to_csv(index=False, encoding="utf-8")
 
     #
     # Deserialization methods for parsing API responses and input data
@@ -419,6 +428,9 @@ class BaseChart(BaseModel):
         This validator checks incoming data against the model's defined fields and their
         aliases, issuing warnings for any keys that don't match. This helps catch typos
         and misunderstandings about the API without breaking initialization.
+
+        Returns:
+            The resulting dictionary.
         """
         if not isinstance(data, dict):
             return data
@@ -434,7 +446,7 @@ class BaseChart(BaseModel):
 
         # Check for unrecognized keys (excluding private attributes)
         unrecognized = []
-        for key in data.keys():
+        for key in data:
             if not key.startswith("_") and key not in valid_keys:
                 unrecognized.append(key)
 
@@ -453,7 +465,11 @@ class BaseChart(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def convert_column_format_dicts(cls, data: dict[str, Any]) -> dict[str, Any]:
-        """Convert dictionary items in transformation to Transform objects."""
+        """Convert dictionary items in transformation to Transform objects.
+
+        Returns:
+            The resulting dictionary.
+        """
         if not isinstance(data, dict):
             return data
 
@@ -545,7 +561,7 @@ class BaseChart(BaseModel):
     # CRUD methods for Datawrapper API
     #
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         """Initialize the BaseChart with private attributes."""
         super().__init__(**data)
         self._client = None
@@ -574,6 +590,9 @@ class BaseChart(BaseModel):
 
         Returns:
             An instance of the Datawrapper client.
+
+        Raises:
+            ValueError: If the input is not valid.
         """
         if self._client is not None:
             return self._client
@@ -647,7 +666,7 @@ class BaseChart(BaseModel):
                 )
         except Exception as e:
             raise Exception(
-                f"Failed to fetch chart from Datawrapper API. Error: {str(e)}"
+                f"Failed to fetch chart from Datawrapper API. Error: {e!s}"
             ) from e
 
         # Verify chart type matches if this is a subclass
@@ -660,7 +679,7 @@ class BaseChart(BaseModel):
             data_response = client.get(f"{client._CHARTS_URL}/{chart_id}/data")
         except Exception as e:
             raise Exception(
-                f"Failed to fetch chart data from Datawrapper API. Error: {str(e)}"
+                f"Failed to fetch chart data from Datawrapper API. Error: {e!s}"
             ) from e
 
         # Parse metadata and data separately
@@ -823,8 +842,10 @@ class BaseChart(BaseModel):
         self,
         *,
         width: int | None = None,
-        height: int | None = None,
+        height: int | Literal["auto"] | None = None,
         plain: bool = False,
+        unit: Literal["px", "mm", "inch"] = "px",
+        mode: Literal["rgb", "cmyk"] = "rgb",
         scale: int = 1,
         zoom: int = 2,
         transparent: bool = False,
@@ -832,6 +853,7 @@ class BaseChart(BaseModel):
         border_color: str | None = None,
         logo: Literal["auto", "on", "off"] = "auto",
         logo_id: str | None = None,
+        theme: str | None = None,
         dark: bool = False,
         ligatures: bool = True,
         full_vector: bool = False,
@@ -843,8 +865,10 @@ class BaseChart(BaseModel):
 
         Args:
             width: Width of visualization in pixels. If not specified, uses chart width.
-            height: Height of visualization in pixels. If not specified, uses chart height.
+            height: Height of visualization in pixels, or "auto" to let Datawrapper size the height from the chart content. If not specified, uses chart height.
             plain: If True, exports only the visualization without header/footer.
+            unit: Unit for measurements: "px", "mm", or "inch".
+            mode: Color mode: "rgb" or "cmyk".
             scale: Size multiplier that changes actual dimensions (e.g., 2 = 2x size).
             zoom: Resolution multiplier for sharper output at same visual size (e.g., 2 = 2x DPI).
             transparent: If True, exports with transparent background.
@@ -852,6 +876,7 @@ class BaseChart(BaseModel):
             border_color: Color of the border (e.g., "#FFFFFF"). If not specified, uses chart background color.
             logo: Logo display mode: "auto", "on", or "off".
             logo_id: Custom logo ID (pattern: ^[a-zA-Z0-9-]+$).
+            theme: Theme slug to render the export with, overriding the chart's own theme. The chart itself is not modified.
             dark: If True, exports in dark mode.
             ligatures: If True (default), enables typography ligatures.
             full_vector: If True, exports as full vector output.
@@ -867,20 +892,29 @@ class BaseChart(BaseModel):
             Exception: If the API request fails.
 
         Example:
-            >>> chart = LineChart.get(chart_id="abc123")
-            >>> png_data = chart.export_png(zoom=3, transparent=True)
-            >>> Path("chart.png").write_bytes(png_data)
+            >>> chart = LineChart.get(chart_id="abc123")  # doctest: +SKIP
+            >>> png_data = chart.export_png(zoom=3, transparent=True)  # doctest: +SKIP
+            >>> Path("chart.png").write_bytes(png_data)  # doctest: +SKIP
+            >>> # Render with a different theme without modifying the chart
+            >>> themed = chart.export_png(theme="my-other-theme")  # doctest: +SKIP
         """
         if not self.chart_id:
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
 
+        # Validate parameters
+        if unit not in ("px", "mm", "inch"):
+            raise ValueError(f"Invalid unit: {unit}. Must be 'px', 'mm', or 'inch'.")
+        if mode not in ("rgb", "cmyk"):
+            raise ValueError(f"Invalid mode: {mode}. Must be 'rgb' or 'cmyk'.")
+
         client = self._get_client(access_token)
 
         # Build query parameters with PNG-specific defaults
         params = {
-            "unit": "px",
+            "unit": unit,
+            "mode": mode,
             "plain": str(plain).lower(),
             "scale": str(scale),
             "zoom": str(zoom),
@@ -901,6 +935,8 @@ class BaseChart(BaseModel):
             params["borderColor"] = border_color
         if logo_id is not None:
             params["logoId"] = logo_id
+        if theme is not None:
+            params["theme"] = theme
 
         # Make the API request
         response = client.get(
@@ -918,7 +954,7 @@ class BaseChart(BaseModel):
         self,
         *,
         width: int | None = None,
-        height: int | None = None,
+        height: int | Literal["auto"] | None = None,
         plain: bool = False,
         unit: Literal["px", "mm", "inch"] = "px",
         mode: Literal["rgb", "cmyk"] = "rgb",
@@ -929,6 +965,7 @@ class BaseChart(BaseModel):
         border_color: str | None = None,
         logo: Literal["auto", "on", "off"] = "auto",
         logo_id: str | None = None,
+        theme: str | None = None,
         dark: bool = False,
         ligatures: bool = True,
         full_vector: bool = False,
@@ -940,7 +977,7 @@ class BaseChart(BaseModel):
 
         Args:
             width: Width of visualization. If not specified, uses chart width.
-            height: Height of visualization. If not specified, uses chart height.
+            height: Height of visualization, or "auto" to let Datawrapper size the height from the chart content. If not specified, uses chart height.
             plain: If True, exports only the visualization without header/footer.
             unit: Unit for measurements: "px", "mm", or "inch".
             mode: Color mode: "rgb" or "cmyk".
@@ -951,6 +988,7 @@ class BaseChart(BaseModel):
             border_color: Color of the border (e.g., "#FFFFFF"). If not specified, uses chart background color.
             logo: Logo display mode: "auto", "on", or "off".
             logo_id: Custom logo ID (pattern: ^[a-zA-Z0-9-]+$).
+            theme: Theme slug to render the export with, overriding the chart's own theme. The chart itself is not modified.
             dark: If True, exports in dark mode.
             ligatures: If True (default), enables typography ligatures.
             full_vector: If True, exports as full vector output.
@@ -966,9 +1004,9 @@ class BaseChart(BaseModel):
             Exception: If the API request fails.
 
         Example:
-            >>> chart = BarChart.get(chart_id="abc123")
-            >>> pdf_data = chart.export_pdf(unit="mm", mode="cmyk")
-            >>> Path("chart.pdf").write_bytes(pdf_data)
+            >>> chart = BarChart.get(chart_id="abc123")  # doctest: +SKIP
+            >>> pdf_data = chart.export_pdf(unit="mm", mode="cmyk")  # doctest: +SKIP
+            >>> Path("chart.pdf").write_bytes(pdf_data)  # doctest: +SKIP
         """
         if not self.chart_id:
             raise ValueError(
@@ -1007,6 +1045,8 @@ class BaseChart(BaseModel):
             params["borderColor"] = border_color
         if logo_id is not None:
             params["logoId"] = logo_id
+        if theme is not None:
+            params["theme"] = theme
 
         # Make the API request
         response = client.get(
@@ -1024,8 +1064,9 @@ class BaseChart(BaseModel):
         self,
         *,
         width: int | None = None,
-        height: int | None = None,
+        height: int | Literal["auto"] | None = None,
         plain: bool = False,
+        unit: Literal["px", "mm", "inch"] = "px",
         scale: int = 1,
         zoom: int = 2,
         transparent: bool = False,
@@ -1033,6 +1074,7 @@ class BaseChart(BaseModel):
         border_color: str | None = None,
         logo: Literal["auto", "on", "off"] = "auto",
         logo_id: str | None = None,
+        theme: str | None = None,
         dark: bool = False,
         ligatures: bool = True,
         full_vector: bool = False,
@@ -1044,8 +1086,9 @@ class BaseChart(BaseModel):
 
         Args:
             width: Width of visualization. If not specified, uses chart width.
-            height: Height of visualization. If not specified, uses chart height.
+            height: Height of visualization, or "auto" to let Datawrapper size the height from the chart content. If not specified, uses chart height.
             plain: If True, exports only the visualization without header/footer.
+            unit: Unit for measurements: "px", "mm", or "inch".
             scale: Size multiplier that changes actual dimensions (e.g., 2 = 2x size).
             zoom: Resolution multiplier for sharper output at same visual size (e.g., 2 = 2x DPI).
             transparent: If True, exports with transparent background.
@@ -1053,6 +1096,7 @@ class BaseChart(BaseModel):
             border_color: Color of the border (e.g., "#FFFFFF"). If not specified, uses chart background color.
             logo: Logo display mode: "auto", "on", or "off".
             logo_id: Custom logo ID (pattern: ^[a-zA-Z0-9-]+$).
+            theme: Theme slug to render the export with, overriding the chart's own theme. The chart itself is not modified.
             dark: If True, exports in dark mode.
             ligatures: If True (default), enables typography ligatures.
             full_vector: If True, exports as full vector output.
@@ -1068,20 +1112,24 @@ class BaseChart(BaseModel):
             Exception: If the API request fails.
 
         Example:
-            >>> chart = ColumnChart.get(chart_id="abc123")
-            >>> svg_data = chart.export_svg(plain=True)
-            >>> Path("chart.svg").write_bytes(svg_data)
+            >>> chart = ColumnChart.get(chart_id="abc123")  # doctest: +SKIP
+            >>> svg_data = chart.export_svg(plain=True)  # doctest: +SKIP
+            >>> Path("chart.svg").write_bytes(svg_data)  # doctest: +SKIP
         """
         if not self.chart_id:
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
 
+        # Validate parameters
+        if unit not in ("px", "mm", "inch"):
+            raise ValueError(f"Invalid unit: {unit}. Must be 'px', 'mm', or 'inch'.")
+
         client = self._get_client(access_token)
 
         # Build query parameters
         params = {
-            "unit": "px",
+            "unit": unit,
             "plain": str(plain).lower(),
             "scale": str(scale),
             "zoom": str(zoom),
@@ -1102,6 +1150,8 @@ class BaseChart(BaseModel):
             params["borderColor"] = border_color
         if logo_id is not None:
             params["logoId"] = logo_id
+        if theme is not None:
+            params["theme"] = theme
 
         # Make the API request
         response = client.get(
@@ -1114,6 +1164,59 @@ class BaseChart(BaseModel):
         if isinstance(response, bytes):
             return response
         raise ValueError(f"Unexpected response type from API: {type(response)}")
+
+    def export_variants(
+        self,
+        sizes: dict[str, tuple[int, int]],
+        *,
+        format: Literal["png", "svg"] = "png",
+        **export_options: Any,
+    ) -> dict[str, bytes]:
+        """Export the chart at several sizes and return the bytes for each.
+
+        Uses the chart already loaded in memory, so no extra metadata is
+        fetched. Charts that size their own height (see
+        :attr:`sizes_own_height`) are exported with ``height="auto"`` and
+        ignore the height in ``sizes``. All other charts use the given height.
+
+        Args:
+            sizes: Mapping of a name to a ``(width, height)`` pair in pixels.
+            format: Output format, either "png" or "svg".
+            **export_options: Extra options passed to every export call, such
+                as ``theme``, ``zoom``, ``border_width``, ``plain``,
+                ``transparent`` or ``access_token``. Must not include
+                ``width`` or ``height``.
+
+        Returns:
+            Dictionary mapping each name in ``sizes`` to the exported bytes.
+
+        Raises:
+            ValueError: If no chart_id is set, ``format`` is not supported, or
+                ``export_options`` includes ``width`` or ``height``.
+            Exception: If an API request fails.
+
+        Example:
+            >>> chart = BarChart.get(chart_id="abc123")  # doctest: +SKIP
+            >>> files = chart.export_variants(  # doctest: +SKIP
+            ...     {"square": (1080, 1080), "tall": (1080, 1920)},
+            ...     theme="my-other-theme",
+            ... )
+            >>> Path("square.png").write_bytes(files["square"])  # doctest: +SKIP
+        """
+        if format not in ("png", "svg"):
+            raise ValueError(f"Invalid format: {format}. Must be 'png' or 'svg'.")
+        if "width" in export_options or "height" in export_options:
+            raise ValueError("Set width and height through sizes, not export options.")
+
+        export = self.export_png if format == "png" else self.export_svg
+        results: dict[str, bytes] = {}
+        for name, (width, height) in sizes.items():
+            results[name] = export(
+                width=width,
+                height="auto" if self.sizes_own_height else height,
+                **export_options,
+            )
+        return results
 
     def delete(self, access_token: str | None = None) -> bool:
         """Delete the chart via the Datawrapper API.

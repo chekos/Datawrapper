@@ -2,12 +2,18 @@
 
 import json
 
+from requests import Response
+
 
 class FailedRequestError(Exception):
     """Custom exception for failed API requests."""
 
-    def __init__(self, response):
-        """Initialize the exception."""
+    def __init__(self, response: Response) -> None:
+        """Initialize the exception.
+
+        Args:
+            response: The HTTP response object that reported the failure.
+        """
         msg = f"Request failed with status code {response.status_code}. Response content: {response.content}"
         super().__init__(msg)
 
@@ -15,15 +21,19 @@ class FailedRequestError(Exception):
 class InvalidRequestError(Exception):
     """Custom exception for invalid API requests."""
 
-    def __init__(self, message):
-        """Initialize the exception."""
+    def __init__(self, message: str) -> None:
+        """Initialize the exception.
+
+        Args:
+            message: A description of why the request is invalid.
+        """
         super().__init__(message)
 
 
 class RateLimitError(FailedRequestError):
     """Custom exception for API rate limit errors (429 status code)."""
 
-    def __init__(self, response, resource_type=None):
+    def __init__(self, response: Response, resource_type: str | None = None) -> None:
         """Initialize the rate limit exception.
 
         Args:

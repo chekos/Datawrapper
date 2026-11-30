@@ -22,6 +22,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Accept annotation numbers the Datawrapper editor stores as strings or
+  decimals: `RangeAnnotation.opacity` (`"10"`) and `TextAnnotation.dx` and
+  `dy` (`"3"`, `-29.5`). Charts with such annotations loaded with `get()` but
+  failed validation when serialized again, so `update()` raised.
+- Send each column's `number-format` in `ColumnFormatList`. The serializer
+  dropped it along with the default values, so a column's number or date
+  format was lost on create, and on every `update()` of a fetched chart.
+- Map the `multiple-columns` API type to `MultipleColumnChart` in `get_chart()`.
+  The factory keyed the class under `d3-bars-split`, so real multiple-column
+  charts fell back to `BaseChart` and split-bar charts raised a chart type
+  mismatch instead of falling back.
 - Keep chart settings that `BaseChart` does not model when a fetched chart is
   saved again. `serialize_model()` merged its section defaults over the raw API
   metadata one level deep, so an unchanged `get()` then `update()` reset

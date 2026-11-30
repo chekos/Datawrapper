@@ -13,14 +13,14 @@ from datawrapper import ArrowChart
 def load_sample_json(filename: str) -> dict:
     """Load a sample JSON file from tests/samples/arrow directory."""
     samples_dir = Path(__file__).parent.parent / "samples" / "arrow"
-    with open(samples_dir / filename) as f:
+    with (samples_dir / filename).open() as f:
         return json.load(f)
 
 
 def load_sample_csv(filename: str) -> str:
     """Load a sample CSV file from tests/samples/arrow directory."""
     samples_dir = Path(__file__).parent.parent / "samples" / "arrow"
-    with open(samples_dir / filename) as f:
+    with (samples_dir / filename).open() as f:
         return f.read()
 
 
@@ -323,7 +323,7 @@ class TestArrowChartGet:
             assert chart.chart_type == "d3-arrow-plot"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_ev_sample(self):
         """Test get() with ev.json sample data."""
@@ -349,7 +349,7 @@ class TestArrowChartGet:
             assert chart.chart_type == "d3-arrow-plot"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_inequality_sample(self):
         """Test get() with inequality.json sample data."""
@@ -375,7 +375,7 @@ class TestArrowChartGet:
             assert chart.chart_type == "d3-arrow-plot"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_parses_flags_enabled(self):
         """Test get() correctly parses replace-flags when enabled."""

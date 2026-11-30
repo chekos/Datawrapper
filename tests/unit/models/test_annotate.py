@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 import datawrapper
-from tests.utils import _test_class
+from tests.utils import assert_examples_round_trip
 
 
 class TestAnnotate:
@@ -12,7 +12,7 @@ class TestAnnotate:
 
     def test_annotate_basic_validation(self):
         """Test basic Annotate validation."""
-        _test_class(datawrapper.Annotate)
+        assert_examples_round_trip(datawrapper.Annotate)
 
     def test_annotate_defaults(self):
         """Test Annotate default values."""

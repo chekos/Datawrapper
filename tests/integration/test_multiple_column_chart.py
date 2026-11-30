@@ -13,7 +13,7 @@ from datawrapper import MultipleColumnChart, MultipleColumnPanel
 def load_sample_json(filename: str) -> dict:
     """Load a sample JSON file from tests/samples/multiple_column/."""
     path = Path(__file__).parent.parent / "samples" / "multiple_column" / filename
-    with open(path) as f:
+    with Path(path).open() as f:
         data = json.load(f)
     return data["chart"]["crdt"]["data"]
 
@@ -21,7 +21,7 @@ def load_sample_json(filename: str) -> dict:
 def load_sample_csv(filename: str) -> str:
     """Load a sample CSV file from tests/samples/multiple_column/."""
     path = Path(__file__).parent.parent / "samples" / "multiple_column" / filename
-    with open(path) as f:
+    with Path(path).open() as f:
         return f.read()
 
 

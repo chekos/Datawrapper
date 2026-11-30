@@ -78,7 +78,7 @@ def typed_sample_params() -> list:
 
 def load_sample(path: Path) -> dict[str, Any]:
     """Load the chart metadata stored in a sample file."""
-    with open(path, encoding="utf-8") as f:
+    with Path(path).open(encoding="utf-8") as f:
         return json.load(f)["chart"]["crdt"]["data"]
 
 

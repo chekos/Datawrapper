@@ -13,14 +13,14 @@ from datawrapper import AreaChart
 def load_sample_json(filename: str) -> dict:
     """Load a sample JSON file from tests/samples/area directory."""
     samples_dir = Path(__file__).parent.parent / "samples" / "area"
-    with open(samples_dir / filename, encoding="utf-8") as f:
+    with (samples_dir / filename).open(encoding="utf-8") as f:
         return json.load(f)
 
 
 def load_sample_csv(filename: str) -> str:
     """Load a sample CSV file from tests/samples/area directory."""
     samples_dir = Path(__file__).parent.parent / "samples" / "area"
-    with open(samples_dir / filename, encoding="utf-8") as f:
+    with (samples_dir / filename).open(encoding="utf-8") as f:
         return f.read()
 
 
@@ -185,7 +185,9 @@ class TestAreaChartGet:
 
     def test_tate_fixture_loads_with_explicit_utf8_encoding(self):
         """Regression test for Windows cp1252 fixture-decoding failures."""
-        with patch("builtins.open", wraps=open) as mocked_open:
+        with patch(
+            "pathlib.Path.open", autospec=True, side_effect=Path.open
+        ) as mocked_open:
             sample_json = load_sample_json("tate.json")
 
         chart_metadata = sample_json["chart"]["crdt"]["data"]
@@ -271,7 +273,7 @@ class TestAreaChartGet:
             assert chart.chart_type == "d3-area"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_population_sample(self):
         """Test get() with population.json sample data."""
@@ -297,7 +299,7 @@ class TestAreaChartGet:
             assert chart.chart_type == "d3-area"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_tate_sample(self):
         """Test get() with tate.json sample data."""
@@ -323,7 +325,7 @@ class TestAreaChartGet:
             assert chart.chart_type == "d3-area"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_parses_custom_ticks(self):
         """Test get() correctly parses custom ticks from comma-separated strings."""

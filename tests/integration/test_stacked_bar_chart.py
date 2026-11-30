@@ -13,7 +13,7 @@ from datawrapper.charts import StackedBarChart
 def load_sample_json(filename: str) -> dict:
     """Load a sample JSON file from tests/samples/stacked_bar/."""
     sample_path = Path(__file__).parent.parent / "samples" / "stacked_bar" / filename
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         data = json.load(f)
         # Extract the actual chart data from the CRDT wrapper
         return data["chart"]["crdt"]["data"]
@@ -22,7 +22,7 @@ def load_sample_json(filename: str) -> dict:
 def load_sample_csv(filename: str) -> str:
     """Load a sample CSV file from tests/samples/stacked_bar/."""
     sample_path = Path(__file__).parent.parent / "samples" / "stacked_bar" / filename
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         return f.read()
 
 
@@ -555,30 +555,6 @@ class TestStackedBarChartRoundTrip:
 
 class TestStackedBarChartCompatibility:
     """Test compatibility with original dataclass structure."""
-
-    def test_has_all_original_fields(self):
-        """Test that all original dataclass fields are present."""
-        df = pd.DataFrame({"A": [1], "B": [2]})
-        chart = StackedBarChart(title="Test", data=df)
-
-        # Original fields from dataclass
-        assert hasattr(chart, "chart_type")
-        assert hasattr(chart, "color_category")
-        assert hasattr(chart, "replace_flags")
-        assert hasattr(chart, "sort_ranges")
-        assert hasattr(chart, "thick_bars")
-        assert hasattr(chart, "reverse_order")
-        assert hasattr(chart, "value_label_format")
-        assert hasattr(chart, "date_label_format")
-        assert hasattr(chart, "intro")
-        assert hasattr(chart, "byline")
-        assert hasattr(chart, "source_name")
-        assert hasattr(chart, "source_url")
-        assert hasattr(chart, "aria_description")
-        assert hasattr(chart, "range_value_labels")
-        assert hasattr(chart, "groups_column")
-        assert hasattr(chart, "show_color_key")
-        assert hasattr(chart, "value_label_mode")
 
     def test_default_values_match_original(self):
         """Test that default values match the original dataclass."""

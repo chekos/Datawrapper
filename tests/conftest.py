@@ -1,11 +1,6 @@
 """Pytest configuration and global fixtures for datawrapper-api-classes tests."""
 
-import json
-import os
-import tempfile
-from pathlib import Path
 from typing import Any, cast
-from unittest.mock import Mock
 
 import pandas as pd
 import pytest
@@ -15,7 +10,7 @@ from pydantic import BaseModel
 # Import our modules
 from datawrapper import (
     BarChart,
-    BaseChart,
+    Datawrapper,
     RangeAnnotation,
     TextAnnotation,
 )
@@ -40,25 +35,6 @@ class DataFrameFactory:
                 "values": [fake.random_int(min=10, max=100) for _ in range(rows)],
             }
         )
-
-    @classmethod
-    def time_series_data(cls, rows: int = 10) -> pd.DataFrame:
-        """Create time series data."""
-        dates = pd.date_range(start="2023-01-01", periods=rows, freq="D")
-        return pd.DataFrame(
-            {
-                "date": dates,
-                "value": [fake.random_int(min=50, max=200) for _ in range(rows)],
-            }
-        )
-
-    @classmethod
-    def multi_column_data(cls, rows: int = 5, columns: int = 3) -> pd.DataFrame:
-        """Create multi-column data."""
-        data: dict[str, Any] = {"labels": [f"Row {i}" for i in range(1, rows + 1)]}
-        for col in range(1, columns + 1):
-            data[f"col_{col}"] = [fake.random_int(min=1, max=100) for _ in range(rows)]
-        return pd.DataFrame(data)
 
     @classmethod
     def large_dataset(cls, rows: int = 1000) -> pd.DataFrame:
@@ -146,49 +122,6 @@ class AnnotationFactory:
 
 
 # ============================================================================
-# Mock API Responses
-# ============================================================================
-
-
-class MockAPIResponseFactory:
-    """Factory for creating mock API responses."""
-
-    @staticmethod
-    def successful_chart_creation() -> dict[str, Any]:
-        """Mock successful chart creation response."""
-        return {
-            "id": fake.uuid4(),
-            "title": fake.sentence(),
-            "type": "d3-bars",
-            "createdAt": fake.iso8601(),
-            "lastModifiedAt": fake.iso8601(),
-            "publicUrl": f"https://datawrapper.dwcdn.net/{fake.uuid4()}/",
-            "publicVersion": 1,
-        }
-
-    @staticmethod
-    def chart_update_response() -> dict[str, Any]:
-        """Mock chart update response."""
-        return {
-            "id": fake.uuid4(),
-            "title": fake.sentence(),
-            "lastModifiedAt": fake.iso8601(),
-            "publicVersion": 2,
-        }
-
-    @staticmethod
-    def api_error_response(status_code: int = 400) -> dict[str, Any]:
-        """Mock API error response."""
-        return {
-            "error": {
-                "code": status_code,
-                "message": fake.sentence(),
-                "details": fake.text(),
-            }
-        }
-
-
-# ============================================================================
 # Fixtures
 # ============================================================================
 
@@ -203,12 +136,6 @@ def sample_dataframe() -> pd.DataFrame:
 def large_dataframe() -> pd.DataFrame:
     """Provide a large DataFrame for performance testing."""
     return DataFrameFactory.large_dataset()
-
-
-@pytest.fixture
-def time_series_dataframe() -> pd.DataFrame:
-    """Provide time series data."""
-    return DataFrameFactory.time_series_data()
 
 
 @pytest.fixture
@@ -236,53 +163,9 @@ def range_annotation() -> RangeAnnotation:
 
 
 @pytest.fixture
-def mock_datawrapper_client():
-    """Provide a mocked Datawrapper client."""
-    mock_client = Mock()
-
-    # Mock successful responses
-    mock_client.post.return_value = MockAPIResponseFactory.successful_chart_creation()
-    mock_client.patch.return_value = MockAPIResponseFactory.chart_update_response()
-    mock_client.put.return_value = None
-    mock_client.get.return_value = {"data": "mock_data"}
-    mock_client.delete.return_value = None
-
-    return mock_client
-
-
-@pytest.fixture
-def mock_api_responses():
-    """Provide mock API response factory."""
-    return MockAPIResponseFactory
-
-
-@pytest.fixture
-def temp_config_file():
-    """Provide a temporary configuration file."""
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
-        config = {
-            "access_token": "test-token-123",
-            "api_base": "https://api.datawrapper.de/v3",
-        }
-        json.dump(config, f)
-        temp_path = f.name
-
-    yield temp_path
-
-    # Cleanup
-    os.unlink(temp_path)
-
-
-@pytest.fixture
 def env_with_token(monkeypatch):
     """Set up environment with Datawrapper token."""
     monkeypatch.setenv("DATAWRAPPER_ACCESS_TOKEN", "test-env-token")
-
-
-@pytest.fixture
-def clean_env(monkeypatch):
-    """Clean environment of Datawrapper-related variables."""
-    monkeypatch.delenv("DATAWRAPPER_ACCESS_TOKEN", raising=False)
 
 
 @pytest.fixture
@@ -327,27 +210,6 @@ def chart_metadata_samples():
 
 
 @pytest.fixture
-def assert_valid_chart():
-    """Utility function to assert chart validity."""
-
-    def _assert_valid_chart(chart: BaseChart):
-        """Assert that a chart is valid."""
-        assert chart.title is not None
-        assert len(chart.title.strip()) > 0
-        assert chart.chart_type is not None
-
-        # Test serialization
-        serialized = chart.serialize_model()
-        assert isinstance(serialized, dict)
-        assert "metadata" in serialized
-
-        # Test model validation
-        chart.model_validate(chart.model_dump())
-
-    return _assert_valid_chart
-
-
-@pytest.fixture
 def assert_valid_serialization():
     """Utility function to assert serialization validity."""
 
@@ -369,127 +231,104 @@ def assert_valid_serialization():
 
 
 # ============================================================================
-# Performance Testing Fixtures
-# ============================================================================
-
-
-@pytest.fixture
-def benchmark_data():
-    """Provide data for benchmark tests."""
-    return {
-        "small": DataFrameFactory.simple_bar_data(rows=10),
-        "medium": DataFrameFactory.simple_bar_data(rows=100),
-        "large": DataFrameFactory.simple_bar_data(rows=1000),
-        "xlarge": DataFrameFactory.simple_bar_data(rows=10000),
-    }
-
-
-# ============================================================================
-# Parametrized Fixtures
-# ============================================================================
-
-
-@pytest.fixture(params=["small", "medium", "large"])
-def chart_sizes(request, benchmark_data):
-    """Parametrized fixture for different chart sizes."""
-    return benchmark_data[request.param]
-
-
-@pytest.fixture(
-    params=[
-        {"chart_type": "d3-bars", "class": BarChart},
-        # Add more chart types as they're implemented
-    ]
-)
-def chart_types(request):
-    """Parametrized fixture for different chart types."""
-    return request.param
-
-
-# ============================================================================
-# Cleanup and Setup
+# Isolation between tests
 # ============================================================================
 
 
 @pytest.fixture(autouse=True)
-def cleanup_temp_files():
-    """Automatically cleanup temporary files after each test."""
-    yield
-    # Cleanup any temporary files created during tests
-    temp_dir = Path(tempfile.gettempdir())
-    for temp_file in temp_dir.glob("pytest_*"):
-        try:
-            temp_file.unlink()
-        except (OSError, PermissionError):
-            pass  # Ignore cleanup errors
+def isolate_datawrapper_token(request, monkeypatch):
+    """Stop the real access token from leaking into tests.
+
+    The package reads ``DATAWRAPPER_ACCESS_TOKEN`` in two places:
+
+    * ``os.getenv`` each time a chart or ``get_chart`` needs a client, and
+    * once at import time, when ``Datawrapper.__init__`` captures it as the
+      default value of its ``access_token`` argument.
+
+    A developer's real token in the shell (or in ``.env``) would silently make
+    tests that expect "no token" pass or fail depending on the machine, and
+    the import-time copy is not reachable with ``monkeypatch.setenv``. So for
+    every test we remove the variable and reset the captured default to
+    ``None``. Tests that want a token set it themselves (``env_with_token`` or
+    ``monkeypatch.setenv``). Tests marked ``api`` talk to the real service and
+    keep the real token.
+
+    Args:
+        request: The pytest request, used to read the test's markers.
+        monkeypatch: The pytest monkeypatch fixture, which undoes every change
+            after the test.
+    """
+    if request.node.get_closest_marker("api"):
+        return
+    monkeypatch.delenv("DATAWRAPPER_ACCESS_TOKEN", raising=False)
+    monkeypatch.setattr(Datawrapper.__init__, "__defaults__", (None,))
 
 
-def pytest_configure(config):
-    """Configure pytest with custom settings."""
-    # Add custom markers
-    config.addinivalue_line("markers", "slow: marks tests as slow")
-    config.addinivalue_line("markers", "integration: marks tests as integration tests")
-    config.addinivalue_line("markers", "unit: marks tests as unit tests")
-    config.addinivalue_line("markers", "functional: marks tests as functional tests")
-    config.addinivalue_line("markers", "api: marks tests as API tests")
-    config.addinivalue_line("markers", "benchmark: marks tests as benchmark tests")
+# ============================================================================
+# Markers come from the directory
+# ============================================================================
+
+# Each test directory under tests/ owns exactly one marker. The marker is added
+# automatically, so test files never need to (and must not contradict it).
+DIRECTORY_MARKERS = {
+    "unit": "unit",
+    "integration": "integration",
+    "functional": "functional",
+    "type_checking": "type_checking",
+}
+# The markers that name a test layer. A test may carry only the one that
+# matches its directory.
+LAYER_MARKERS = {"unit", "integration", "functional", "type_checking"}
 
 
 def pytest_collection_modifyitems(config, items):
-    """Modify test collection to add markers based on test location."""
+    """Apply the directory marker to each test and reject misplaced tests.
+
+    Collection stops with a clear message when a test file is outside the
+    directories in ``DIRECTORY_MARKERS``, or when a test carries a layer marker
+    that disagrees with its directory. Docstring examples collected with
+    ``--doctest-modules`` are not test functions and are left alone.
+
+    Args:
+        config: The pytest config, used to find the ``tests`` directory.
+        items: The collected test items, changed in place.
+
+    Raises:
+        pytest.UsageError: If any test is misplaced or mislabelled.
+    """
+    tests_dir = config.rootpath / "tests"
+    problems = []
     for item in items:
-        # Add markers based on test file location
-        if "unit" in str(item.fspath):
-            item.add_marker(pytest.mark.unit)
-        elif "integration" in str(item.fspath):
-            item.add_marker(pytest.mark.integration)
-        elif "functional" in str(item.fspath):
-            item.add_marker(pytest.mark.functional)
-        elif "api" in str(item.fspath):
-            item.add_marker(pytest.mark.api)
-            item.add_marker(pytest.mark.slow)
-
-        # Mark benchmark tests
-        if "benchmark" in item.name or "perf" in item.name:
-            item.add_marker(pytest.mark.benchmark)
-            item.add_marker(pytest.mark.slow)
-
-
-@pytest.fixture(scope="session", autouse=True)
-def cleanup_test_workspaces_session():
-    """Clean up test workspaces before and after test session."""
-
-    def _cleanup():
-        """Helper to cleanup test workspaces."""
+        if not isinstance(item, pytest.Function):
+            continue
         try:
-            from datawrapper import Datawrapper
-            from datawrapper.exceptions import RateLimitError
-
-            # Only run if we have an API token
-            if not os.getenv("DATAWRAPPER_ACCESS_TOKEN"):
-                return
-
-            dw = Datawrapper()
-            workspaces = dw.get_workspaces()
-
-            for workspace in workspaces["list"]:
-                if workspace["name"].startswith("Test Workspace"):
-                    try:
-                        dw.delete_workspace(workspace["slug"])
-                    except RateLimitError:
-                        # Stop on rate limit to avoid further issues
-                        break
-                    except Exception:
-                        # Ignore other errors during cleanup
-                        pass
-        except Exception:
-            # Silently ignore all cleanup errors
-            pass
-
-    # Cleanup before tests
-    _cleanup()
-
-    yield
-
-    # Cleanup after tests
-    _cleanup()
+            relative = item.path.relative_to(tests_dir)
+        except ValueError:
+            problems.append(f"{item.nodeid}: is not under tests/")
+            continue
+        layer = (
+            DIRECTORY_MARKERS.get(relative.parts[0])
+            if len(relative.parts) > 1
+            else None
+        )
+        if layer is None:
+            problems.append(
+                f"{item.nodeid}: test files must live in one of "
+                f"tests/{{{', '.join(DIRECTORY_MARKERS)}}}/"
+            )
+            continue
+        explicit = {m.name for m in item.iter_markers()} & LAYER_MARKERS
+        wrong = explicit - {layer}
+        if wrong:
+            problems.append(
+                f"{item.nodeid}: lives in tests/{relative.parts[0]}/ so it is "
+                f"'{layer}', but it is also marked {sorted(wrong)}. "
+                "Remove the marker or move the file."
+            )
+            continue
+        item.add_marker(getattr(pytest.mark, layer))
+    if problems:
+        raise pytest.UsageError(
+            "Test layout rules broken (see CONTRIBUTING.md):\n  "
+            + "\n  ".join(problems)
+        )
