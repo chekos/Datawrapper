@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from typing import Any, Literal
 
 from pydantic import (
@@ -9,7 +10,7 @@ from pydantic import (
     model_validator,
 )
 
-from ..enums import DateFormat, NumberDivisor, NumberFormat
+from datawrapper.charts.enums import DateFormat, NumberDivisor, NumberFormat
 
 
 class ColumnFormat(BaseModel):
@@ -79,6 +80,12 @@ class ColumnFormat(BaseModel):
         """Validate number_divisor is a valid value.
 
         Accepts NumberDivisor enum values or raw API values (int or str).
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
         """
         # If it's already a NumberDivisor enum, it's valid
         if isinstance(v, NumberDivisor):
@@ -145,13 +152,19 @@ class ColumnFormatList(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def convert_from_dict_or_list(cls, data: Any) -> dict[str, Any]:
+    def convert_from_dict_or_list(cls, data: object) -> object:
         """Convert dict format (from API) or list format to internal structure.
 
         Handles three input formats:
         1. Dict with 'formats' key (already in correct format)
         2. Dict without 'formats' key (API format - column names as keys)
         3. List of ColumnFormat objects or dicts (direct list format)
+
+        Returns:
+            The data converted to the internal structure.
+
+        Raises:
+            ValueError: If the value is not valid.
         """
         # If it's already a dict with 'formats', use it as-is
         if isinstance(data, dict) and "formats" in data:
@@ -190,6 +203,9 @@ class ColumnFormatList(BaseModel):
 
         Converts the internal list format to the dictionary format expected
         by the Datawrapper API, filtering out default values.
+
+        Returns:
+            A dictionary in API format, keyed by column name.
         """
         if not self.formats:
             return {}
@@ -206,11 +222,11 @@ class ColumnFormatList(BaseModel):
             filtered_config = {}
             for key, value in col_config.items():
                 # Include if not a default value
-                if key == "type" and value != "auto":
-                    filtered_config[key] = value
-                elif key == "ignore" and value is not False:
-                    filtered_config[key] = value
-                elif key in ("number-prepend", "number-append") and value != "":
+                if (
+                    (key == "type" and value != "auto")
+                    or (key == "ignore" and value is not False)
+                    or (key in ("number-prepend", "number-append") and value != "")
+                ):
                     filtered_config[key] = value
                 elif key == "number-divisor" and value not in (0, "0"):
                     # Convert NumberDivisor enum to its value for API
@@ -223,16 +239,24 @@ class ColumnFormatList(BaseModel):
 
         return result
 
-    def __iter__(self):
-        """Allow iteration over the formats list."""
+    def __iter__(self) -> Iterator[ColumnFormat]:  # ty: ignore[invalid-method-override]
+        """Allow iteration over the formats list.
+
+        Returns:
+            An iterator over the items.
+        """
         return iter(self.formats)
 
-    def __len__(self):
+    def __len__(self) -> int:
         """Return the number of formats."""
         return len(self.formats)
 
-    def __getitem__(self, index):
-        """Allow indexing into the formats list."""
+    def __getitem__(self, index: int | slice) -> ColumnFormat | list[ColumnFormat]:
+        """Allow indexing into the formats list.
+
+        Returns:
+            The item at the given position.
+        """
         return self.formats[index]
 
 
@@ -312,7 +336,11 @@ class DataChange(BaseModel):
 
     @model_serializer
     def serialize_change(self) -> dict[str, Any]:
-        """Serialize only fields that Datawrapper supplied or the user set."""
+        """Serialize only fields that Datawrapper supplied or the user set.
+
+        Returns:
+            A dictionary holding only the fields that were supplied or set.
+        """
         result: dict[str, Any] = {
             "row": self.row,
             "column": self.column,
@@ -350,8 +378,12 @@ class DataChangeList(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def convert_from_dict_or_list(cls, data: Any) -> dict[str, Any]:
-        """Accept docs-style lists, API object maps, or wrapped values."""
+    def convert_from_dict_or_list(cls, data: object) -> object:
+        """Accept docs-style lists, API object maps, or wrapped values.
+
+        Returns:
+            The changes, converted to the internal structure.
+        """
         if isinstance(data, cls):
             return {"changes": data.changes, "keys": data.keys}
         if isinstance(data, dict) and "changes" in data:
@@ -365,25 +397,37 @@ class DataChangeList(BaseModel):
 
     @model_serializer
     def serialize_changes(self) -> list[dict[str, Any]] | dict[str, dict[str, Any]]:
-        """Serialize to the same changes container shape that was provided."""
+        """Serialize to the same changes container shape that was provided.
+
+        Returns:
+            The changes, in the same shape they were provided in.
+        """
         serialized = [change.model_dump(by_alias=True) for change in self.changes]
         if self.keys is not None and len(self.keys) == len(serialized):
             return dict(zip(self.keys, serialized, strict=True))
         return serialized
 
-    def __iter__(self):
-        """Allow iteration over the changes list."""
+    def __iter__(self) -> Iterator[DataChange]:  # ty: ignore[invalid-method-override]
+        """Allow iteration over the changes list.
+
+        Returns:
+            An iterator over the items.
+        """
         return iter(self.changes)
 
-    def __len__(self):
+    def __len__(self) -> int:
         """Return the number of changes."""
         return len(self.changes)
 
-    def __getitem__(self, index):
-        """Allow indexing into the changes list."""
+    def __getitem__(self, index: int | slice) -> DataChange | list[DataChange]:
+        """Allow indexing into the changes list.
+
+        Returns:
+            The item at the given position.
+        """
         return self.changes[index]
 
-    def __bool__(self):
+    def __bool__(self) -> bool:
         """Return whether any changes are present."""
         return bool(self.changes)
 

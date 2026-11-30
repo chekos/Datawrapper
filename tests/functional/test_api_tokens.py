@@ -111,7 +111,7 @@ def test_api_tokens():
 
         # Verify that the comment and scopes were updated
         get = dw.get_api_tokens()
-        get_item = [token for token in get["list"] if token["id"] == create["id"]][0]
+        get_item = next(token for token in get["list"] if token["id"] == create["id"])
         assert get_item["comment"] == comment
         assert get_item["scopes"] == scopes
 

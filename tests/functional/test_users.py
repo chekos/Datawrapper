@@ -57,18 +57,17 @@ def test_get_user(monkeypatch):
         if call_count[0] == 1:
             # First call: get_users()
             return mock_users_list
-        elif call_count[0] == 2:
+        if call_count[0] == 2:
             # Second call: get_my_account()
             return mock_account
-        elif call_count[0] == 3:
+        if call_count[0] == 3:
             # Third call: get_user(my_id)
             return mock_user
-        elif call_count[0] == 4:
+        if call_count[0] == 4:
             # Fourth call: get_recently_edited_charts(user_id)
             return mock_edited_charts
-        else:
-            # Fifth call: get_recently_published_charts(user_id)
-            return mock_published_charts
+        # Fifth call: get_recently_published_charts(user_id)
+        return mock_published_charts
 
     # Patch the get method
     monkeypatch.setattr("datawrapper.Datawrapper.get", mock_get)
@@ -123,17 +122,16 @@ def test_edit_user():
             if update_call_count == 1:
                 # After first update
                 return {**mock_account, "name": "Test User"}
-            elif update_call_count >= 2:
+            if update_call_count >= 2:
                 # After reset
                 return mock_account.copy()
-            else:
-                # Initial state
-                return mock_account.copy()
+            # Initial state
+            return mock_account.copy()
 
         def mock_update_user(user_id, **kwargs):
             nonlocal update_call_count
             update_call_count += 1
-            return None
+            return
 
         mock_client.get_user.side_effect = mock_get_user
         mock_client.update_user.side_effect = mock_update_user

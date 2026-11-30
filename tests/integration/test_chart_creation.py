@@ -238,7 +238,7 @@ class TestChartValidationWorkflow:
     @pytest.mark.integration
     def test_chart_metadata_workflow(self, chart_metadata_samples):
         """Test chart metadata handling workflow."""
-        for _metadata_type, metadata in chart_metadata_samples.items():
+        for metadata in chart_metadata_samples.values():
             # Create chart with different metadata configurations
             chart = BarChart(
                 title=metadata["title"],

@@ -208,7 +208,14 @@ class ColumnChart(
     @field_validator("plot_height_mode")
     @classmethod
     def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value."""
+        """Validate that plot_height_mode is a valid PlotHeightMode value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in PlotHeightMode]
             if v not in valid_values:
@@ -222,6 +229,9 @@ class ColumnChart(
         ColumnChart uses different API fields than other charts:
         - x_grid: Parsed from 'grid-lines-x' dict (not 'x-grid' string)
         - y_grid: Parsed from 'grid-lines' boolean (not 'y-grid' string)
+
+        Returns:
+            The resulting dictionary.
         """
         result = {}
 
@@ -244,6 +254,9 @@ class ColumnChart(
 
         ColumnChart uses both the standard y-grid field (from mixin) and an
         additional grid-lines boolean field that mirrors the y-grid on/off state.
+
+        Returns:
+            The serialized data as a dictionary.
         """
         # Get the standard grid config from the mixin
         result = super()._serialize_grid_config()
@@ -267,6 +280,9 @@ class ColumnChart(
         """Override to handle ColumnChart-specific field naming.
 
         ColumnChart uses 'custom-range' (not 'custom-range-y') for Y-axis custom range.
+
+        Returns:
+            The serialized data as a dictionary.
         """
         # Get the standard custom range config from the mixin
         result = super()._serialize_custom_range()
@@ -282,6 +298,9 @@ class ColumnChart(
         """Override to handle ColumnChart-specific field naming.
 
         ColumnChart uses 'custom-range' (not 'custom-range-y') for Y-axis custom range.
+
+        Returns:
+            The resulting dictionary.
         """
         # Create a modified visualize dict with renamed field
         modified_visualize = visualize.copy()
@@ -297,6 +316,9 @@ class ColumnChart(
         """Override to handle ColumnChart-specific field naming.
 
         ColumnChart uses 'custom-ticks' (not 'custom-ticks-y') for Y-axis custom ticks.
+
+        Returns:
+            The serialized data as a dictionary.
         """
         # Get the standard custom ticks config from the mixin
         result = super()._serialize_custom_ticks()
@@ -312,6 +334,9 @@ class ColumnChart(
         """Override to handle ColumnChart-specific field naming.
 
         ColumnChart uses 'custom-ticks' (not 'custom-ticks-y') for Y-axis custom ticks.
+
+        Returns:
+            The resulting dictionary.
         """
         # Create a modified visualize dict with renamed field
         modified_visualize = visualize.copy()
@@ -324,7 +349,11 @@ class ColumnChart(
         return super()._deserialize_custom_ticks(modified_visualize)
 
     def serialize_model(self) -> dict[str, Any]:
-        """Serialize the model to a dictionary."""
+        """Serialize the model to a dictionary.
+
+        Returns:
+            The serialized data as a dictionary.
+        """
         # Call the parent class's serialize_model method
         model = super().serialize_model()
 
@@ -381,7 +410,6 @@ class ColumnChart(
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
-            chart_data: The CSV data from the chart data endpoint
 
         Returns:
             Dictionary that can be used to initialize the ColumnChart model

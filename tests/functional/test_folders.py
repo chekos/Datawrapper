@@ -71,10 +71,9 @@ def test_folder_crud(monkeypatch):
         get_folder_call_count[0] += 1
         if get_folder_call_count[0] == 1:
             return mock_folder_1
-        elif get_folder_call_count[0] == 2:
+        if get_folder_call_count[0] == 2:
             return mock_folder_2_with_parent
-        else:
-            return mock_folder_2_renamed
+        return mock_folder_2_renamed
 
     # Track which call we're on for create_folder
     create_folder_call_count = [0]
@@ -84,15 +83,13 @@ def test_folder_crud(monkeypatch):
         create_folder_call_count[0] += 1
         if create_folder_call_count[0] == 1:
             return mock_folder_1
-        else:
-            return mock_folder_2
+        return mock_folder_2
 
     def mock_patch(self, url, **kwargs):
         """Mock patch to return updated folder data."""
         if "parentId" in kwargs.get("data", {}):
             return mock_folder_2_with_parent
-        else:
-            return mock_folder_2_renamed
+        return mock_folder_2_renamed
 
     def mock_delete(self, url, **kwargs):
         """Mock delete to return True."""

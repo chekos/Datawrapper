@@ -18,6 +18,10 @@ from .exceptions import FailedRequestError, InvalidRequestError, RateLimitError
 
 logger = logging.getLogger(__name__)
 
+# The shape of a GET response depends on the content type: parsed JSON, a
+# DataFrame for CSV, or raw bytes. Callers narrow it themselves, so it stays loose.
+ApiResponse = Any
+
 
 class Datawrapper:
     """Handles working with the Datawrapper API.
@@ -55,14 +59,12 @@ class Datawrapper:
 
     _ACCESS_TOKEN = os.getenv("DATAWRAPPER_ACCESS_TOKEN")  #: The access token to use
 
-    def __init__(self, access_token=_ACCESS_TOKEN):
+    def __init__(self, access_token: str | None = _ACCESS_TOKEN) -> None:
         """Initialize a connection with the Datawrapper API.
 
-        Parameters
-        ----------
-        access_token : str, optional
-            The access token to use, by default it will look for DATAWRAPPER_ACCESS_TOKEN environment variable.
-            To create a token head to app.datawrapper.de/account/api-tokens.
+        Args:
+            access_token (str, optional): The access token to use, by default it will look for DATAWRAPPER_ACCESS_TOKEN environment variable.
+                To create a token head to app.datawrapper.de/account/api-tokens.
         """
 
         self._access_token = access_token
@@ -70,10 +72,8 @@ class Datawrapper:
     def _get_auth_header(self) -> dict[str, Any]:
         """Get the authentication header for the Datawrapper API.
 
-        Returns
-        -------
-        dict
-            The authentication header for the Datawrapper API.
+        Returns:
+            dict: The authentication header for the Datawrapper API.
         """
         return {"Authorization": f"Bearer {self._access_token}"}
 
@@ -90,21 +90,18 @@ class Datawrapper:
     ) -> bool:
         """Make a DELETE request to the Datawrapper API.
 
-        Parameters
-        ----------
-        url : str
-            The URL to request.
-        timeout : int, optional
-            The timeout for the request in seconds, by default 15
-        data : dict, optional
-            A dictionary of data to pass to the request, by default None
-        extra_headers : dict, optional
-            A dictionary of extra headers to pass to the request, by default None
+        Args:
+            url (str): The URL to request.
+            timeout (int, optional): The timeout for the request in seconds, by default 15
+            data (dict, optional): A dictionary of data to pass to the request, by default None
+            extra_headers (dict, optional): A dictionary of extra headers to pass to the request, by default None
 
-        Returns
-        -------
-        bool
-            Whether the request was successful.
+        Returns:
+            bool: Whether the request was successful.
+
+        Raises:
+            RateLimitError: If the API responds with status 429.
+            FailedRequestError: If the API responds with any other error status.
         """
         # Set the headers
         headers = self._get_auth_header()
@@ -115,14 +112,14 @@ class Datawrapper:
             headers.update(extra_headers)
 
         # Set kwargs
-        kwargs = {"headers": headers, "timeout": timeout}
+        kwargs = {"headers": headers}
 
         # Add data if provided
         if data:
             kwargs["json"] = data
 
         # Make the request
-        response = r.delete(url, **kwargs)  # type: ignore[arg-type]
+        response = r.delete(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
 
         # Handle the response
         if response.ok:
@@ -134,22 +131,20 @@ class Datawrapper:
 
     def get(
         self, url: str, params: dict[str, Any] | None = None, timeout: int = 15
-    ) -> Any:
+    ) -> ApiResponse:
         """Make a GET request to the Datawrapper API.
 
-        Parameters
-        ----------
-        url : str
-            The URL to request.
-        params : dict, optional
-            A dictionary of parameters to pass to the request, by default None
-        timeout : int, optional
-            The timeout for the request in seconds, by default 15
+        Args:
+            url (str): The URL to request.
+            params (dict, optional): A dictionary of parameters to pass to the request, by default None
+            timeout (int, optional): The timeout for the request in seconds, by default 15
 
-        Returns
-        -------
-        Any
-            An object containing the response from the API.
+        Returns:
+            ApiResponse: The parsed JSON, a DataFrame for CSV responses, or the raw bytes.
+
+        Raises:
+            RateLimitError: If the API responds with status 429.
+            FailedRequestError: If the API responds with any other error status.
         """
         # Set headers
         headers = self._get_auth_header()
@@ -188,21 +183,18 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Make a PATCH request to the Datawrapper API.
 
-        Parameters
-        ----------
-        url : str
-            The URL to request.
-        data : dict
-            A dictionary of data to pass to the request, by default None
-        timeout : int, optional
-            The timeout for the request in seconds, by default 15
-        extra_headers : dict, optional
-            A dictionary of extra headers to pass to the request, by default None
+        Args:
+            url (str): The URL to request.
+            data (dict): A dictionary of data to pass to the request, by default None
+            timeout (int, optional): The timeout for the request in seconds, by default 15
+            extra_headers (dict, optional): A dictionary of extra headers to pass to the request, by default None
 
-        Returns
-        -------
-        dict
-            A dictionary containing the response from the API.
+        Returns:
+            dict: A dictionary containing the response from the API.
+
+        Raises:
+            RateLimitError: If the API responds with status 429.
+            FailedRequestError: If the API responds with any other error status.
         """
         # Set headers
         headers = self._get_auth_header()
@@ -214,14 +206,14 @@ class Datawrapper:
             headers.update(extra_headers)
 
         # Set kwargs to post
-        kwargs = {"headers": headers, "timeout": timeout}
+        kwargs = {"headers": headers}
 
         # Convert data to json
         if data:
             kwargs["data"] = json.dumps(data)
 
         # Make the request
-        response = r.patch(url, **kwargs)  # type: ignore[arg-type]
+        response = r.patch(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
 
         # Check if the request was successful
         if response.ok:
@@ -242,22 +234,19 @@ class Datawrapper:
     ) -> dict[str, Any] | bool:
         """Make a POST request to the Datawrapper API.
 
-        Parameters
-        ----------
-        url : str
-            The URL to request.
-        data : dict
-            A dictionary of data to pass to the request, by default None
-        timeout : int, optional
-            The timeout for the request in seconds, by default 15
-        extra_headers : dict, optional
-            A dictionary of extra headers to pass to the request, by default None
+        Args:
+            url (str): The URL to request.
+            data (dict): A dictionary of data to pass to the request, by default None
+            timeout (int, optional): The timeout for the request in seconds, by default 15
+            extra_headers (dict, optional): A dictionary of extra headers to pass to the request, by default None
 
-        Returns
-        -------
-        dict | bool
-            A dictionary containing the response from the API or True if the request was
-            successful but did not return any data.
+        Returns:
+            dict | bool: A dictionary containing the response from the API or True if the request was
+                successful but did not return any data.
+
+        Raises:
+            RateLimitError: If the API responds with status 429.
+            FailedRequestError: If the API responds with any other error status.
         """
         # Set headers
         headers = self._get_auth_header()
@@ -268,14 +257,14 @@ class Datawrapper:
             headers.update(extra_headers)
 
         # Set kwargs to post
-        kwargs = {"headers": headers, "timeout": timeout}
+        kwargs = {"headers": headers}
 
         # Convert data to json
         if data:
             kwargs["data"] = json.dumps(data)
 
         # Make the request
-        response = r.post(url, **kwargs)  # type: ignore[arg-type]
+        response = r.post(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
 
         # Check if the request was successful
         if response.ok:
@@ -299,23 +288,19 @@ class Datawrapper:
     ) -> bool:
         """Make a PUT request to the Datawrapper API.
 
-        Parameters
-        ----------
-        url : str
-            The URL to request.
-        data : dict | bytes
-            A dictionary of data to pass to the request, or raw bytes when dump_data is False, by default None
-        timeout : int, optional
-            The timeout for the request in seconds, by default 15
-        extra_headers : dict, optional
-            A dictionary of extra headers to pass to the request, by default None
-        dump_data: bool, optional
-            Whether to dump the data to json, by default True
+        Args:
+            url (str): The URL to request.
+            data (dict | bytes): A dictionary of data to pass to the request, or raw bytes when dump_data is False, by default None
+            timeout (int, optional): The timeout for the request in seconds, by default 15
+            extra_headers (dict, optional): A dictionary of extra headers to pass to the request, by default None
+            dump_data (bool, optional): Whether to dump the data to json, by default True
 
-        Returns
-        -------
-        bool
-            Whether the request was successful.
+        Returns:
+            bool: Whether the request was successful.
+
+        Raises:
+            RateLimitError: If the API responds with status 429.
+            FailedRequestError: If the API responds with any other error status.
         """
         # Set headers
         headers = self._get_auth_header()
@@ -326,7 +311,7 @@ class Datawrapper:
             headers.update(extra_headers)
 
         # Set kwargs to post
-        kwargs = {"headers": headers, "timeout": timeout}
+        kwargs = {"headers": headers}
 
         # Convert data to json
         if data:
@@ -336,7 +321,7 @@ class Datawrapper:
                 kwargs["data"] = data
 
         # Make the request
-        response = r.put(url, **kwargs)  # type: ignore[arg-type]
+        response = r.put(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
 
         # Handle the response
         if response.ok:
@@ -357,17 +342,12 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Retrieves all login tokens associated to the current user.
 
-        Parameters
-        ----------
-        limit : int, optional
-            Maximum items to fetch, by default 100. Useful for pagination.
-        offset : int, optional
-            Offset for pagination, by default 0.
+        Args:
+            limit (int, optional): Maximum items to fetch, by default 100. Useful for pagination.
+            offset (int, optional): Offset for pagination, by default 0.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the login tokens for your Datawrapper account.
+        Returns:
+            dict: A dictionary containing the login tokens for your Datawrapper account.
         """
         _query: dict[str, Any] = {}
         if limit:
@@ -382,10 +362,8 @@ class Datawrapper:
 
         Login tokens are valid for five minutes and can only be used once.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the login token's information.
+        Returns:
+            dict: A dictionary containing the login token's information.
         """
         response = self.post(
             self._LOGIN_TOKENS_URL,
@@ -397,15 +375,11 @@ class Datawrapper:
     def delete_login_token(self, token_id: str | int) -> bool:
         """Deletes a login token.
 
-        Parameters
-        ----------
-        token_id : str | int
-            ID of login token to delete.
+        Args:
+            token_id (str | int): ID of login token to delete.
 
-        Returns
-        -------
-        bool
-            True if the login token was deleted successfully.
+        Returns:
+            bool: True if the login token was deleted successfully.
         """
         return self.delete(f"{self._LOGIN_TOKENS_URL}/{token_id}")
 
@@ -414,15 +388,11 @@ class Datawrapper:
 
         For use in CMS integrations.
 
-        Parameters
-        ----------
-        token : str
-            Login token.
+        Args:
+            token (str): Login token.
 
-        Returns
-        -------
-        str
-            The HTML of the page that the token redirects to.
+        Returns:
+            str: The HTML of the page that the token redirects to.
         """
         result: str = self.get(f"{self._LOGIN_URL}/{token}")
         return result
@@ -436,17 +406,12 @@ class Datawrapper:
 
         Response will not include full tokens for security reasons. Requires scope `auth:read`.
 
-        Parameters
-        ----------
-        limit : int, optional
-            Maximum items to fetch, by default 100. Useful for pagination.
-        offset : int, optional
-            Offset for pagination, by default 0.
+        Args:
+            limit (int, optional): Maximum items to fetch, by default 100. Useful for pagination.
+            offset (int, optional): Offset for pagination, by default 0.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the API tokens for your Datawrapper account.
+        Returns:
+            dict: A dictionary containing the API tokens for your Datawrapper account.
         """
         _query: dict[str, Any] = {}
         if limit:
@@ -461,17 +426,12 @@ class Datawrapper:
 
         Make sure to save the token somewhere, since you won't be able to see it again. Requires scope `auth:write`.
 
-        Parameters
-        ----------
-        comment : str
-            Comment to describe the API token. Tip: Use something to remember where this specific token is used.
-        scopes : list[str]
-            List of scopes for the API token.
+        Args:
+            comment (str): Comment to describe the API token. Tip: Use something to remember where this specific token is used.
+            scopes (list[str]): List of scopes for the API token.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the API token's information.
+        Returns:
+            dict: A dictionary containing the API token's information.
         """
         response = self.post(
             self._API_TOKEN_URL,
@@ -486,19 +446,13 @@ class Datawrapper:
     ) -> bool:
         """Updates an existing API token.
 
-        Parameters
-        ----------
-        id : str | int
-            ID of API token to update.
-        comment : str
-            Comment to describe the API token. Tip: Use something to remember where this specific token is used.
-        scopes : list[str], optional
-            List of scopes for the API token.
+        Args:
+            id (str | int): ID of API token to update.
+            comment (str): Comment to describe the API token. Tip: Use something to remember where this specific token is used.
+            scopes (list[str], optional): List of scopes for the API token.
 
-        Returns
-        -------
-        bool
-            True if the API token was updated successfully.
+        Returns:
+            bool: True if the API token was updated successfully.
         """
         _query: dict[str, Any] = {"comment": comment}
         if scopes:
@@ -513,25 +467,19 @@ class Datawrapper:
     def delete_api_token(self, token_id: str | int) -> bool:
         """Deletes an API token.
 
-        Parameters
-        ----------
-        token_id : str | int
-            ID of API token to delete.
+        Args:
+            token_id (str | int): ID of API token to delete.
 
-        Returns
-        -------
-        bool
-            True if the API token was deleted successfully.
+        Returns:
+            bool: True if the API token was deleted successfully.
         """
         return self.delete(f"{self._API_TOKEN_URL}/{token_id}")
 
     def get_token_scopes(self) -> list[str]:
         """Get the scopes that are available to the current user.
 
-        Returns
-        -------
-        list[str]
-            A list containing the scopes available to the current user.
+        Returns:
+            list[str]: A list containing the scopes available to the current user.
         """
         result: list[str] = self.get(self._LOGIN_SCOPES_URL)
         return result
@@ -543,27 +491,20 @@ class Datawrapper:
     def get_basemaps(self) -> list[dict[str, Any]]:
         """Get a list of the available basemaps.
 
-        Returns
-        -------
-        list[dict]
-            A list of dictionaries containing the basemaps available in your Datawrapper account.
+        Returns:
+            list[dict]: A list of dictionaries containing the basemaps available in your Datawrapper account.
         """
         return self.get(self._BASEMAPS_URL)
 
     def get_basemap(self, basemap_id: str, wgs84: bool = False) -> dict[str, Any]:
         """Get the metadata of the requested basemap.
 
-        Parameters
-        ----------
-        basemap_id : str
-            ID of basemap to get.
-        wgs84 : bool, optional
-            Whether to return the basemap in the WGS84 project, by default False
+        Args:
+            basemap_id (str): ID of basemap to get.
+            wgs84 (bool, optional): Whether to return the basemap in the WGS84 project, by default False
 
-        Returns
-        -------
-        dict
-            A dictionary containing the requested basemap's metadata.
+        Returns:
+            dict: A dictionary containing the requested basemap's metadata.
         """
         return self.get(
             f"{self._BASEMAPS_URL}/{basemap_id}",
@@ -573,17 +514,12 @@ class Datawrapper:
     def get_basemap_key(self, basemap_id: str, basemap_key: str) -> dict[str, Any]:
         """Get the list of available values for a basemap's key.
 
-        Parameters
-        ----------
-        basemap_id : str
-            ID of basemap to get.
-        basemap_key : str
-            Metadata key of basemap to get.
+        Args:
+            basemap_id (str): ID of basemap to get.
+            basemap_key (str): Metadata key of basemap to get.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the requested data.
+        Returns:
+            dict: A dictionary containing the requested data.
         """
         return self.get(f"{self._BASEMAPS_URL}/{basemap_id}/{basemap_key}")
 
@@ -601,34 +537,23 @@ class Datawrapper:
         limit: int = 25,
         folder_id: int | None = None,
         team_id: str = "",
-    ) -> None | list[Any]:
-        """Retrieves a list of charts by User
+    ) -> list[Any] | None:
+        """Retrieves a list of charts by User.
 
-        Parameters
-        ----------
-        user_id : str, optional
-            ID of the user to fetch charts for, by default ""
-        published : bool, optional
-            Flag to filter results by publish status, by default True
-        search : str, optional
-            Search for charts with a specific title, by default ""
-        order : str, optional
-            Result order (ascending or descending), by default "DESC"
-        order_by : str, optional
-            Attribute to order by. One of createdAt, email, id, or name,
-            by default "createdAt"
-        limit : int, optional
-            Maximum items to fetch, by default 25
-        folder_id : int, optional
-            ID of folder in Datawrapper.de where to list charts, by default ""
-        team_id : str, optional
-            ID of the team where to list charts. The authenticated user must have access
-            to this team, by default ""
+        Args:
+            user_id (str, optional): ID of the user to fetch charts for, by default ""
+            published (bool, optional): Flag to filter results by publish status, by default True
+            search (str, optional): Search for charts with a specific title, by default ""
+            order (str, optional): Result order (ascending or descending), by default "DESC"
+            order_by (str, optional): Attribute to order by. One of createdAt, email, id, or name,
+                by default "createdAt"
+            limit (int, optional): Maximum items to fetch, by default 25
+            folder_id (int, optional): ID of folder in Datawrapper.de where to list charts, by default ""
+            team_id (str, optional): ID of the team where to list charts. The authenticated user must have access
+                to this team, by default ""
 
-        Returns
-        -------
-        list
-            List of charts.
+        Returns:
+            list: List of charts.
         """
         _query: dict[str, Any] = {}
         if user_id:
@@ -657,15 +582,11 @@ class Datawrapper:
             Use the chart factory function instead to get typed chart instances.
             This method will be removed in a future version.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
+        Args:
+            chart_id (str): ID of chart, table, or map.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the information of the chart, table, or map.
+        Returns:
+            dict: A dictionary containing the information of the chart, table, or map.
         """
         warnings.warn(
             "get_chart() is deprecated and will be removed in a future version. "
@@ -677,7 +598,11 @@ class Datawrapper:
         return self.get(f"{self._CHARTS_URL}/{chart_id}")
 
     def chart_properties(self, chart_id: str) -> dict[str, Any]:
-        """A deprecated method of the get_chart method."""
+        """A deprecated method of the get_chart method.
+
+        Returns:
+            A dictionary containing the chart metadata.
+        """
         # Issue a deprecation warning
         logger.warning(
             "This method is deprecated and will be removed in a future version. "
@@ -708,36 +633,23 @@ class Datawrapper:
             this method remains a supported compatibility path until an
             object-oriented replacement exists.
 
-        Parameters
-        ----------
-        title : str
-            Title for new chart, table or map, by default "New Chart"
-        chart_type : str
-            Chart type to be created. See https://developer.datawrapper.de/docs/chart-types
-        theme : str, optional
-            Theme to use for new chart, table or map, by default None
-        data : pd.DataFrame | str, optional
-            A pandas DataFrame or string containing the data to be added,
-            by default None
-        external_data_url: str, optional
-            URL to external data to be added to the chart, table or map,
-        folder_id : int, optional
-            ID of folder in Datawrapper.de for the chart, table or map to be created in,
-            by default ""
-        organization_id : str, optional
-            ID of the team where the chart should be created. The authenticated user
-            must have access to this team.
-        forkable : bool, optional
-            Whether the chart should be forkable or not, by default None
-        language: str, optional
-            Locale of the chart (i.e. en-US), by default None
-        metadata: dict, optional
-            A Python dictionary of properties to add.
+        Args:
+            title (str): Title for new chart, table or map, by default "New Chart"
+            chart_type (str): Chart type to be created. See https://developer.datawrapper.de/docs/chart-types
+            theme (str, optional): Theme to use for new chart, table or map, by default None
+            data (pd.DataFrame | str, optional): A pandas DataFrame or string containing the data to be added,
+                by default None
+            external_data_url (str, optional): URL to external data to be added to the chart, table or map,
+            folder_id (int, optional): ID of folder in Datawrapper.de for the chart, table or map to be created in,
+                by default ""
+            organization_id (str, optional): ID of the team where the chart should be created. The authenticated user
+                must have access to this team.
+            forkable (bool, optional): Whether the chart should be forkable or not, by default None
+            language (str, optional): Locale of the chart (i.e. en-US), by default None
+            metadata (dict, optional): A Python dictionary of properties to add.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the created chart's information.
+        Returns:
+            dict: A dictionary containing the created chart's information.
         """
         warnings.warn(
             "create_chart() is deprecated for chart types with object-oriented classes. "
@@ -802,41 +714,25 @@ class Datawrapper:
             this method remains a supported compatibility path until an
             object-oriented replacement exists.
 
-        Parameters
-        ----------
-        chart_id: str
-            ID Of chart, table, or map.
-        title: str, optional
-            New title
-        chart_type: str, optional
-            New chart type. See https://developer.datawrapper.de/docs/chart-types
-        theme: str, optional
-            New theme
-        data: pd.DataFrame | str, optional
-            A pandas DataFrame or string containing the data to be added,
-            by default None
-        external_data_url: str, optional
-            URL to external data to be added to the chart, table or map,
-        folder_id: int, optional
-            New folder's ID
-        organization_id: str, optional
-            New organization's ID
-        forkable: bool, optional
-            Whether the chart should be forkable or not, by default None
-        language : str, optional
-            New language
-        metadata: dict, optional
-            A Python dictionary of properties to add.
+        Args:
+            chart_id (str): ID Of chart, table, or map.
+            title (str, optional): New title
+            chart_type (str, optional): New chart type. See https://developer.datawrapper.de/docs/chart-types
+            theme (str, optional): New theme
+            data (pd.DataFrame | str, optional): A pandas DataFrame or string containing the data to be added,
+                by default None
+            external_data_url (str, optional): URL to external data to be added to the chart, table or map,
+            folder_id (int, optional): New folder's ID
+            organization_id (str, optional): New organization's ID
+            forkable (bool, optional): Whether the chart should be forkable or not, by default None
+            language (str, optional): New language
+            metadata (dict, optional): A Python dictionary of properties to add.
 
-        Return
-        ------
-        dict
-            A dictionary containing the updated chart's information.
+        Returns:
+            dict: A dictionary containing the updated chart's information.
 
-        Raises
-        ------
-        InvalidRequestError
-            If no updates are submitted.
+        Raises:
+            InvalidRequestError: If no updates are submitted.
         """
         warnings.warn(
             "update_chart() is deprecated for chart types with object-oriented classes. "
@@ -894,7 +790,11 @@ class Datawrapper:
     def update_metadata(
         self, chart_id: str, metadata: dict[str, Any]
     ) -> dict[str, Any]:
-        """A deprecated method of the update_chart method."""
+        """A deprecated method of the update_chart method.
+
+        Returns:
+            A dictionary containing the updated chart metadata.
+        """
         # Issue a deprecation warning
         logger.warning(
             "This method is deprecated and will be removed in a future version. "
@@ -918,44 +818,28 @@ class Datawrapper:
         number_divisor: int | None = None,
         hide_title: bool = False,
     ) -> dict[str, Any]:
-        """Update a chart's description attributes
+        """Update a chart's description attributes.
 
         A convienece method for updating the 'describe' key of a chart's metadata.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table or map.
-        source_name : str, optional
-            Source of data
-        source_url : str, optional
-            URL of source of data
-        intro : str, optional
-            Introduction of your chart, table or map
-        byline : str, optional
-            Who made this?
-        aria_description : str, optional
-            Alt text description
-        number_prepend : str, optional
-            Something to put before the number
-        number_append : str, optional
-            Something to after before the number
-        number_format : str, optional
-            The format number
-        number_divisor : str, optional
-            A multiplier or divisor for the numbers
-        hide_title : bool
-            Whether or not to hide the chart title
+        Args:
+            chart_id (str): ID of chart, table or map.
+            source_name (str, optional): Source of data
+            source_url (str, optional): URL of source of data
+            intro (str, optional): Introduction of your chart, table or map
+            byline (str, optional): Who made this?
+            aria_description (str, optional): Alt text description
+            number_prepend (str, optional): Something to put before the number
+            number_append (str, optional): Something to after before the number
+            number_format (str, optional): The format number
+            number_divisor (str, optional): A multiplier or divisor for the numbers
+            hide_title (bool): Whether or not to hide the chart title
 
-        Returns
-        -------
-        dict
-            A dictionary containing the updated chart's information.
+        Returns:
+            dict: A dictionary containing the updated chart's information.
 
-        Raises
-        ------
-        InvalidRequestError
-            If no updates are submitted.
+        Raises:
+            InvalidRequestError: If no updates are submitted.
         """
         # Load the query with the provided parameters
         _query: dict[str, Any] = {"hide-title": hide_title}
@@ -994,15 +878,11 @@ class Datawrapper:
             Use the object-oriented chart classes instead (e.g., BarChart, LineChart).
             This method will be removed in a future version.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table or map.
+        Args:
+            chart_id (str): ID of chart, table or map.
 
-        Returns
-        -------
-        bool
-            True if the chart was deleted successfully.
+        Returns:
+            bool: True if the chart was deleted successfully.
         """
         warnings.warn(
             "delete_chart() is deprecated and will be removed in a future version. "
@@ -1017,15 +897,11 @@ class Datawrapper:
     def display_chart(self, chart_id: str) -> IFrame:
         """Displays a datawrapper chart.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
+        Args:
+            chart_id (str): ID of chart, table, or map.
 
-        Returns
-        -------
-        IPython.display.IFrame
-            IFrame displaying the chart.
+        Returns:
+            IPython.display.IFrame: IFrame displaying the chart.
         """
         obj = self.get_chart(chart_id)
         src = obj["publicUrl"]
@@ -1040,15 +916,11 @@ class Datawrapper:
             Use the object-oriented chart classes instead (e.g., BarChart, LineChart).
             This method will be removed in a future version.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
+        Args:
+            chart_id (str): ID of chart, table, or map.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the information of the chart, table, or map.
+        Returns:
+            dict: A dictionary containing the information of the chart, table, or map.
         """
         warnings.warn(
             "copy_chart() is deprecated and will be removed in a future version. "
@@ -1069,15 +941,11 @@ class Datawrapper:
             Use the object-oriented chart classes instead (e.g., BarChart, LineChart).
             This method will be removed in a future version.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
+        Args:
+            chart_id (str): ID of chart, table, or map.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the information of the chart, table, or map.
+        Returns:
+            dict: A dictionary containing the information of the chart, table, or map.
         """
         warnings.warn(
             "fork_chart() is deprecated and will be removed in a future version. "
@@ -1094,12 +962,12 @@ class Datawrapper:
     def move_chart(self, chart_id: str, folder_id: int) -> dict[str, Any]:
         """Moves a chart, table, or map to a specified folder.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
-        folder_id : int
-            ID of folder to move visualization to.
+        Args:
+            chart_id (str): ID of chart, table, or map.
+            folder_id (int): ID of folder to move visualization to.
+
+        Returns:
+            dict: A dictionary containing the updated chart metadata.
         """
         return self.patch(
             f"{self._CHARTS_URL}/{chart_id}",
@@ -1117,18 +985,13 @@ class Datawrapper:
             this method remains a supported compatibility path until an
             object-oriented replacement exists.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table or map.
-        display : bool, optional
-            Display the published chart as output in notebook cell, by default False
+        Args:
+            chart_id (str): ID of chart, table or map.
+            display (bool, optional): Display the published chart as output in notebook cell, by default False
 
-        Returns
-        -------
-        dict | IFrame
-            Either a dictionary containing the published chart's information or an IFrame
-            object displaying the chart.
+        Returns:
+            dict | IFrame: Either a dictionary containing the published chart's information or an IFrame
+                object displaying the chart.
         """
         warnings.warn(
             "publish_chart() is deprecated for chart types with object-oriented classes. "
@@ -1177,59 +1040,36 @@ class Datawrapper:
             Use the object-oriented chart classes instead (e.g., BarChart, LineChart).
             This method will be removed in a future version.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
-        unit : str, optional
-            One of px, mm, inch. Defines the unit in which the borderwidth, height,
-            and width will be measured in, by default "px"
-        mode : str, optional
-            One of rgb or cmyk. Which color mode the output should be in,
-            by default "rgb"
-        width : int, optional
-            Width of visualization. If not specified, it takes the chart width,
-            by default 400
-        height : int | str, optional
-            Height of visualization. Can be a number or "auto", by default None
-        plain : bool, optional
-            Defines if only the visualization should be exported (True), or if it should
-             include header and footer as well (False), by default False
-        zoom : int, optional
-            Defines the multiplier for the png size, by default 2
-        scale : int, optional
-            Defines the multiplier for the pdf size, by default 1
-        border_width : int, optional
-            Margin around the visualization, by default 20
-        border_color : str, optional
-            Color of the border around the visualization, by default None
-        transparent : bool, optional
-            Set to `True` to export your visualization with a transparent background,
-            by default False
-        download : bool, optional
-            Whether to trigger a download, by default False
-        full_vector : bool, optional
-            Export as full vector graphic (for supported formats), by default False
-        ligatures : bool, optional
-            Enable typographic ligatures, by default True
-        logo : str, optional
-            Logo display setting. One of "auto", "on", or "off", by default "auto"
-        logo_id : str, optional
-            Custom logo ID to use, by default None
-        dark : bool, optional
-            Export in dark mode, by default False
-        output : str, optional
-            One of png, pdf, or svg, by default "png"
-        filepath : str, optional
-            Name/filepath to save output in, by default "./image.png"
-        display : bool, optional
-            Whether to display the exported image as output in the notebook cell,
-            by default False
+        Args:
+            chart_id (str): ID of chart, table, or map.
+            unit (str, optional): One of px, mm, inch. Defines the unit in which the borderwidth, height,
+                and width will be measured in, by default "px"
+            mode (str, optional): One of rgb or cmyk. Which color mode the output should be in,
+                by default "rgb"
+            width (int, optional): Width of visualization. If not specified, it takes the chart width,
+                by default 400
+            height (int | str, optional): Height of visualization. Can be a number or "auto", by default None
+            plain (bool, optional): Defines if only the visualization should be exported (True), or if it should
+                include header and footer as well (False), by default False
+            zoom (int, optional): Defines the multiplier for the png size, by default 2
+            scale (int, optional): Defines the multiplier for the pdf size, by default 1
+            border_width (int, optional): Margin around the visualization, by default 20
+            border_color (str, optional): Color of the border around the visualization, by default None
+            transparent (bool, optional): Set to `True` to export your visualization with a transparent background,
+                by default False
+            download (bool, optional): Whether to trigger a download, by default False
+            full_vector (bool, optional): Export as full vector graphic (for supported formats), by default False
+            ligatures (bool, optional): Enable typographic ligatures, by default True
+            logo (str, optional): Logo display setting. One of "auto", "on", or "off", by default "auto"
+            logo_id (str, optional): Custom logo ID to use, by default None
+            dark (bool, optional): Export in dark mode, by default False
+            output (str, optional): One of png, pdf, or svg, by default "png"
+            filepath (str, optional): Name/filepath to save output in, by default "./image.png"
+            display (bool, optional): Whether to display the exported image as output in the notebook cell,
+                by default False
 
-        Returns
-        -------
-        Path | Image
-            The file path to the exported image or an Image object displaying the image.
+        Returns:
+            Path | Image: The file path to the exported image or an Image object displaying the image.
         """
         warnings.warn(
             "export_chart() is deprecated and will be removed in a future version. "
@@ -1272,7 +1112,7 @@ class Datawrapper:
         _filepath = _filepath.with_suffix(f".{output}")
 
         # Write the file to the file path
-        with open(_filepath, "wb") as fh:
+        with _filepath.open("wb") as fh:
             fh.write(content)
 
         # Display the image if requested
@@ -1285,15 +1125,11 @@ class Datawrapper:
     def get_chart_display_urls(self, chart_id: str) -> list[dict[str, Any]]:
         """Get the URLs for the published chart, table or map.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
+        Args:
+            chart_id (str): ID of chart, table, or map.
 
-        Returns
-        -------
-        list[dict]
-            A list of dictionaries containing the URLs for the published chart, table, or map.
+        Returns:
+            list[dict]: A list of dictionaries containing the URLs for the published chart, table, or map.
         """
         result: list[dict[str, Any]] = self.get(
             f"{self._CHARTS_URL}/{chart_id}/display-urls"
@@ -1303,17 +1139,12 @@ class Datawrapper:
     def get_iframe_code(self, chart_id: str, responsive: bool = False) -> str:
         """Returns a chart, table, or map's iframe embed code.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
-        responsive : bool, optional
-            Whether to return a responsive iframe embed code., by default False
+        Args:
+            chart_id (str): ID of chart, table, or map.
+            responsive (bool, optional): Whether to return a responsive iframe embed code., by default False
 
-        Returns
-        -------
-        str
-            iframe embed code.
+        Returns:
+            str: iframe embed code.
         """
         obj = self.get_chart(chart_id)
         if responsive:
@@ -1324,23 +1155,23 @@ class Datawrapper:
             iframe = obj["metadata"]["publish"]["embed-codes"]["embed-method-iframe"]
         return str(iframe)
 
-    def get_data(self, chart_id: str):
+    def get_data(self, chart_id: str) -> ApiResponse:
         """Retrieve the data stored for a specific chart, table or map, which is typically CSV.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table, or map.
+        Args:
+            chart_id (str): ID of chart, table, or map.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the information of the chart, table, or map.
+        Returns:
+            dict: A dictionary containing the information of the chart, table, or map.
         """
         return self.get(f"{self._CHARTS_URL}/{chart_id}/data")
 
-    def chart_data(self, chart_id: str):
-        """A deprecated method of the get_data method."""
+    def chart_data(self, chart_id: str) -> ApiResponse:
+        """A deprecated method of the get_data method.
+
+        Returns:
+            The data stored for the chart.
+        """
         # Issue a deprecation warning
         logger.warning(
             "This method is deprecated and will be removed in a future version. "
@@ -1359,18 +1190,13 @@ class Datawrapper:
             this method remains a supported compatibility path until an
             object-oriented replacement exists.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table or map to add data to.
-        data : pd.DataFrame | str
-            A pandas dataframe containing the data to be added or a string that contains
-            the data.
+        Args:
+            chart_id (str): ID of chart, table or map to add data to.
+            data (pd.DataFrame | str): A pandas dataframe containing the data to be added or a string that contains
+                the data.
 
-        Returns
-        -------
-        bool
-            True if the data was added successfully.
+        Returns:
+            bool: True if the data was added successfully.
         """
         warnings.warn(
             "add_data() is deprecated for chart types with object-oriented classes. "
@@ -1396,22 +1222,17 @@ class Datawrapper:
             dump_data=False,
         )
 
-    def add_json(self, chart_id: str, data: Any) -> bool:
+    def add_json(self, chart_id: str, data: object) -> bool:
         """Add JSON data to a specified chart.
 
         Can be used to add point, area and line markers to a locator map or other chart.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table or map to add data to.
-        data : Any
-            JSON data to add to the chart.
+        Args:
+            chart_id (str): ID of chart, table or map to add data to.
+            data (object): JSON data to add to the chart.
 
-        Returns
-        -------
-        bool
-            True if the data was added successfully.
+        Returns:
+            bool: True if the data was added successfully.
         """
         # Set the chart metadata to accept JSON data
         self.update_chart(
@@ -1430,16 +1251,12 @@ class Datawrapper:
     def refresh_data(self, chart_id: str) -> dict[str, Any] | bool:
         """Fetch configured external data and add it to the chart.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of chart, table or map to add data to.
+        Args:
+            chart_id (str): ID of chart, table or map to add data to.
 
-        Returns
-        -------
-        dict | bool
-            A dictionary containing the chart's information when returned by the API,
-            or True if the refresh succeeded without response data.
+        Returns:
+            dict | bool: A dictionary containing the chart's information when returned by the API,
+                or True if the refresh succeeded without response data.
         """
         return self.post(f"{self._CHARTS_URL}/{chart_id}/data/refresh")
 
@@ -1450,26 +1267,20 @@ class Datawrapper:
     def get_folders(self) -> dict[str, Any]:
         """Get a list of folders in your Datawrapper account.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the folders in your Datawrapper account and their
-            information.
+        Returns:
+            dict: A dictionary containing the folders in your Datawrapper account and their
+                information.
         """
         return self.get(self._FOLDERS_URL)
 
     def get_folder(self, folder_id: int) -> dict[str, Any]:
         """Get an existing folder.
 
-        Parameters
-        ----------
-        folder_id : int
-            ID of folder to get.
+        Args:
+            folder_id (int): ID of folder to get.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the folder's information.
+        Returns:
+            dict: A dictionary containing the folder's information.
         """
         return self.get(self._FOLDERS_URL + f"/{folder_id}")
 
@@ -1481,20 +1292,14 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Create a new folder.
 
-        Parameters
-        ----------
-        name: str
-            Name of the folder to be created.
-        parent_id: int, optional
-            The parent folder that the folder belongs to.
-        team_id: int, optional
-            The team that the folder belongs to. If teamId is empty, the folder will
-            belong to the user directly.
+        Args:
+            name (str): Name of the folder to be created.
+            parent_id (int, optional): The parent folder that the folder belongs to.
+            team_id (int, optional): The team that the folder belongs to. If teamId is empty, the folder will
+                belong to the user directly.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the folder's information.
+        Returns:
+            dict: A dictionary containing the folder's information.
         """
         _query: dict[str, Any] = {"name": name}
         if parent_id:
@@ -1520,23 +1325,15 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Update an existing folder.
 
-        Parameters
-        ----------
-        folder_id : str | int
-            ID of folder to update.
-        name: str, optional
-            Name to change the folder to.
-        parent_id: int, optional
-            The parent folder where this folder is stored.
-        team_id: int, optional
-            The team that the folder belongs to.
-        user_id: int, optional
-            The user that the folder belongs to.
+        Args:
+            folder_id (str | int): ID of folder to update.
+            name (str, optional): Name to change the folder to.
+            parent_id (int, optional): The parent folder where this folder is stored.
+            team_id (int, optional): The team that the folder belongs to.
+            user_id (int, optional): The user that the folder belongs to.
 
-        Returns
-        -------
-        dict
-            A dictionary with the folder's updated metadata
+        Returns:
+            dict: A dictionary with the folder's updated metadata
         """
         _query: dict[str, Any] = {}
         if name:
@@ -1556,15 +1353,11 @@ class Datawrapper:
     def delete_folder(self, folder_id: int) -> bool:
         """Delete an existing folder.
 
-        Parameters
-        ----------
-        folder_id : int
-            ID of folder to delete.
+        Args:
+            folder_id (int): ID of folder to delete.
 
-        Returns
-        -------
-        bool
-            True if the folder was deleted successfully.
+        Returns:
+            bool: True if the folder was deleted successfully.
         """
         return self.delete(f"{self._FOLDERS_URL}/{folder_id}")
 
@@ -1575,15 +1368,17 @@ class Datawrapper:
     def get_my_account(self) -> dict[str, Any]:
         """Access your account information.
 
-        Returns
-        -------
-        dict
-            A dictionary containing your account information.
+        Returns:
+            dict: A dictionary containing your account information.
         """
         return self.get(self._ME_URL)
 
     def account_info(self) -> dict[str, Any]:
-        """A deprecated method for calling get_my_account."""
+        """A deprecated method for calling get_my_account.
+
+        Returns:
+            A dictionary containing your account information.
+        """
         # Issue a deprecation warning
         logger.warning(
             "This method is deprecated and will be removed in a future version. "
@@ -1604,25 +1399,19 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Update your account information.
 
-        Parameters
-        ----------
-        name : str, optional
-            Your new name, by default None
-        email : str, optional
-            Your new email, by default None
-        role : str, optional
-            Your new role, by default None
-        language: str, optional
-            Your new language, by default None
-        password: str, optional
-            Your new, strong password, by default None
-        old_password: str, optional
-            Your previous password, by default None
+        Args:
+            name (str, optional): Your new name, by default None
+            email (str, optional): Your new email, by default None
+            role (str, optional): Your new role, by default None
+            language (str, optional): Your new language, by default None
+            password (str, optional): Your new, strong password, by default None
+            old_password (str, optional): Your previous password, by default None
 
-        Returns
-        -------
-        dict
-            A dictionary containing your updated account information.
+        Returns:
+            dict: A dictionary containing your updated account information.
+
+        Raises:
+            Exception: If no updates are submitted, or a password is changed without the matching old or new password.
         """
         _query: dict[str, Any] = {}
         if name:
@@ -1656,15 +1445,14 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Update your account information.
 
-        Parameters
-        ----------
-        active_team: str, optional
-            Your active team
+        Args:
+            active_team (str, optional): Your active team
 
-        Returns
-        -------
-        dict
-            The user settings dictionary following the change.
+        Returns:
+            dict: The user settings dictionary following the change.
+
+        Raises:
+            Exception: If no updates are submitted.
         """
         _query: dict[str, Any] = {}
         if active_team:
@@ -1688,21 +1476,15 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of your recently edited charts.
 
-        Parameters
-        ----------
-        limit: int
-            Maximum items to fetch. Useful for pagination. 100 by default.
-        offset: int
-            Number of items to skip. Useful for pagination. Zero by default.
-        min_last_edit_step: int
-            Filter visualizations by the last editor step they've
-            been opened in (1=upload, 2=describe, 3=visualize, etc).
-            Zero by default.
+        Args:
+            limit (int): Maximum items to fetch. Useful for pagination. 100 by default.
+            offset (int): Number of items to skip. Useful for pagination. Zero by default.
+            min_last_edit_step (int): Filter visualizations by the last editor step they've
+                been opened in (1=upload, 2=describe, 3=visualize, etc).
+                Zero by default.
 
-        Returns
-        -------
-        dict
-            A dictionary with the list of charts and metadata about the selection.
+        Returns:
+            dict: A dictionary with the list of charts and metadata about the selection.
         """
         _query: dict[str, Any] = {}
         if limit:
@@ -1725,21 +1507,15 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of your recently published charts.
 
-        Parameters
-        ----------
-        limit: int
-            Maximum items to fetch. Useful for pagination. 100 by default.
-        offset: int
-            Number of items to skip. Useful for pagination. Zero by default.
-        min_last_edit_step: int
-            Filter visualizations by the last editor step they've
-            been opened in (1=upload, 2=describe, 3=visualize, etc).
-            Zero by default.
+        Args:
+            limit (int): Maximum items to fetch. Useful for pagination. 100 by default.
+            offset (int): Number of items to skip. Useful for pagination. Zero by default.
+            min_last_edit_step (int): Filter visualizations by the last editor step they've
+                been opened in (1=upload, 2=describe, 3=visualize, etc).
+                Zero by default.
 
-        Returns
-        -------
-        dict
-            A dictionary with the list of charts and metadata about the selection.
+        Returns:
+            dict: A dictionary with the list of charts and metadata about the selection.
         """
         _query: dict[str, Any] = {}
         if limit:
@@ -1767,21 +1543,14 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get an oEmbed object for a chart, table, or map.
 
-        Parameters
-        ----------
-        url : str
-            URL of chart, table, or map.
-        max_width : int, optional
-            Maximum width of the oEmbed object, by default None
-        max_height : int, optional
-            Maximum height of the oEmbed object, by default None
-        iframe : bool, optional
-            Whether to return an iframe embed code, by default None, which will return a responsive embed.
+        Args:
+            url (str): URL of chart, table, or map.
+            max_width (int, optional): Maximum width of the oEmbed object, by default None
+            max_height (int, optional): Maximum height of the oEmbed object, by default None
+            iframe (bool, optional): Whether to return an iframe embed code, by default None, which will return a responsive embed.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the oEmbed object.
+        Returns:
+            dict: A dictionary containing the oEmbed object.
         """
         _query: dict[str, Any] = {"url": url, "format": "json"}
         if max_width:
@@ -1806,21 +1575,14 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Search and filter a list of your River charts.
 
-        Parameters
-        ----------
-        approved : bool, optional
-            Filter by approved status, by default None
-        limit : int
-            Maximum items to fetch, by default 100
-        offset : int
-            Offset for pagination, by default 0
-        search : str, optional
-            Search for charts with a specific title, by default None
+        Args:
+            approved (bool, optional): Filter by approved status, by default None
+            limit (int): Maximum items to fetch, by default 100
+            offset (int): Offset for pagination, by default 0
+            search (str, optional): Search for charts with a specific title, by default None
 
-        Returns
-        -------
-        dict
-            A dictionary containing the River charts.
+        Returns:
+            dict: A dictionary containing the River charts.
         """
         _query: dict[str, Any] = {}
         if approved:
@@ -1837,15 +1599,11 @@ class Datawrapper:
     def get_river_chart(self, chart_id: str) -> dict[str, Any]:
         """Get a River chart by ID.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of River chart to get.
+        Args:
+            chart_id (str): ID of River chart to get.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the River chart.
+        Returns:
+            dict: A dictionary containing the River chart.
         """
         return self.get(self._RIVER_URL + f"/{chart_id}")
 
@@ -1859,23 +1617,15 @@ class Datawrapper:
     ) -> bool:
         """Update a River chart's approved status.
 
-        Parameters
-        ----------
-        chart_id : str
-            ID of River chart to update.
-        description : str
-            Description of the River chart.
-        byline : str
-            Byline of the River chart.
-        tags : list[str]
-            Tags of the River chart.
-        forkable : bool
-            Whether the River chart is forkable.
+        Args:
+            chart_id (str): ID of River chart to update.
+            description (str): Description of the River chart.
+            byline (str): Byline of the River chart.
+            tags (list[str]): Tags of the River chart.
+            forkable (bool): Whether the River chart is forkable.
 
-        Returns
-        -------
-        bool
-            True if the River chart was updated successfully.
+        Returns:
+            bool: True if the River chart was updated successfully.
         """
         _query: dict[str, Any] = {
             "description": description,
@@ -1899,19 +1649,13 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of themes in your Datawrapper account.
 
-        Parameters
-        ----------
-        limit: int
-            Maximum items to fetch. Useful for pagination. Default 100.
-        offset: int
-            Number of items to skip. Useful for pagination. Default zero.
-        deleted: bool
-            Whether to include deleted themes
+        Args:
+            limit (int): Maximum items to fetch. Useful for pagination. Default 100.
+            offset (int): Number of items to skip. Useful for pagination. Default zero.
+            deleted (bool): Whether to include deleted themes
 
-        Returns
-        -------
-        dict
-            A dictionary containing the themes in your Datawrapper account.
+        Returns:
+            dict: A dictionary containing the themes in your Datawrapper account.
         """
         _query = {
             "limit": limit,
@@ -1938,23 +1682,15 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of workspaces in your Datawrapper account.
 
-        Parameters
-        ----------
-        search : str, optional
-            Search for a workspace name or slug including this term, by default None
-        order : str, optional
-            Result order (ascending or descending), by default "ASC." Supply "DESC" for descending order.
-        order_by : str, optional
-            Attribute to order by. One of "name", "slug", or "created_at". By default "name"
-        limit : int, optional
-            Maximum items to fetch, by default 100. Useful for pagination.
-        offset : int, optional
-            Number of items to skip, by default 0. Useful for pagination.
+        Args:
+            search (str, optional): Search for a workspace name or slug including this term, by default None
+            order (str, optional): Result order (ascending or descending), by default "ASC." Supply "DESC" for descending order.
+            order_by (str, optional): Attribute to order by. One of "name", "slug", or "created_at". By default "name"
+            limit (int, optional): Maximum items to fetch, by default 100. Useful for pagination.
+            offset (int, optional): Number of items to skip, by default 0. Useful for pagination.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the workspaces in your Datawrapper account.
+        Returns:
+            dict: A dictionary containing the workspaces in your Datawrapper account.
         """
         _query: dict[str, Any] = {}
         if search:
@@ -1973,15 +1709,11 @@ class Datawrapper:
     def get_workspace(self, workspace_slug: str) -> dict[str, Any]:
         """Get an existing workspace by its slug.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace to get.
+        Args:
+            workspace_slug (str): Slug of workspace to get.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the workspace's information.
+        Returns:
+            dict: A dictionary containing the workspace's information.
         """
         return self.get(f"{self._WORKSPACES_URL}/{workspace_slug}")
 
@@ -1992,18 +1724,13 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Create a new workspace.
 
-        Parameters
-        ----------
-        name : str
-            Name of the workspace to be created (2-100 characters).
-        slug : str, optional
-            Slug for the workspace (2-100 characters). If not provided,
-            will be auto-generated from the name.
+        Args:
+            name (str): Name of the workspace to be created (2-100 characters).
+            slug (str, optional): Slug for the workspace (2-100 characters). If not provided,
+                will be auto-generated from the name.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the workspace's information.
+        Returns:
+            dict: A dictionary containing the workspace's information.
         """
         _query: dict[str, Any] = {"name": name}
         if slug:
@@ -2028,30 +1755,19 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Update an existing workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace to update.
-        name : str, optional
-            New name for the workspace.
-        slug : str, optional
-            New slug for the workspace.
-        settings : dict, optional
-            Settings object for the workspace.
-        secrets : dict, optional
-            Secrets object for the workspace.
-        color : str, optional
-            Color for the workspace.
+        Args:
+            workspace_slug (str): Slug of workspace to update.
+            name (str, optional): New name for the workspace.
+            slug (str, optional): New slug for the workspace.
+            settings (dict, optional): Settings object for the workspace.
+            secrets (dict, optional): Secrets object for the workspace.
+            color (str, optional): Color for the workspace.
 
-        Returns
-        -------
-        dict
-            A dictionary with the workspace's updated metadata.
+        Returns:
+            dict: A dictionary with the workspace's updated metadata.
 
-        Raises
-        ------
-        Exception
-            If no parameters are supplied to update the workspace.
+        Raises:
+            Exception: If no parameters are supplied to update the workspace.
         """
         _query: dict[str, Any] = {}
         if name:
@@ -2078,15 +1794,11 @@ class Datawrapper:
     def delete_workspace(self, workspace_slug: str) -> bool:
         """Delete an existing workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace to delete.
+        Args:
+            workspace_slug (str): Slug of workspace to delete.
 
-        Returns
-        -------
-        bool
-            True if the workspace was deleted successfully.
+        Returns:
+            bool: True if the workspace was deleted successfully.
         """
         return self.delete(f"{self._WORKSPACES_URL}/{workspace_slug}")
 
@@ -2103,29 +1815,18 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of members in a workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace to get members for.
-        search : str, optional
-            Search for a user email or name including this term.
-        order : str, optional
-            Result order (ascending or descending), by default "ASC."
-        order_by : str, optional
-            Attribute to order by. One of "name", "visCount", "lastSeen", or "role". By default "name"
-        limit : int, optional
-            Maximum items to fetch, by default 100. Useful for pagination.
-        offset : int, optional
-            Number of items to skip, by default 0. Useful for pagination.
-        role : str, optional
-            Filter by workspace role. One of "member", "manager", or "admin".
-        include_invites : bool, optional
-            Include pending invites, by default False.
+        Args:
+            workspace_slug (str): Slug of workspace to get members for.
+            search (str, optional): Search for a user email or name including this term.
+            order (str, optional): Result order (ascending or descending), by default "ASC."
+            order_by (str, optional): Attribute to order by. One of "name", "visCount", "lastSeen", or "role". By default "name"
+            limit (int, optional): Maximum items to fetch, by default 100. Useful for pagination.
+            offset (int, optional): Number of items to skip, by default 0. Useful for pagination.
+            role (str, optional): Filter by workspace role. One of "member", "manager", or "admin".
+            include_invites (bool, optional): Include pending invites, by default False.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the members in the workspace.
+        Returns:
+            dict: A dictionary containing the members in the workspace.
         """
         _query: dict[str, Any] = {}
         if search:
@@ -2155,19 +1856,13 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Update workspace members' roles.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace to update members for.
-        member_ids : list[int]
-            Array of member user IDs to update.
-        role : str
-            New role to assign to the members. One of "member", "manager", or "admin".
+        Args:
+            workspace_slug (str): Slug of workspace to update members for.
+            member_ids (list[int]): Array of member user IDs to update.
+            role (str): New role to assign to the members. One of "member", "manager", or "admin".
 
-        Returns
-        -------
-        bool
-            True if the workspace members were updated successfully.
+        Returns:
+            bool: True if the workspace members were updated successfully.
         """
         _query = {
             "memberIds": member_ids,
@@ -2186,17 +1881,12 @@ class Datawrapper:
     ) -> bool:
         """Remove members from a workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace to remove members from.
-        member_ids : list[int]
-            Array of member user IDs to remove.
+        Args:
+            workspace_slug (str): Slug of workspace to remove members from.
+            member_ids (list[int]): Array of member user IDs to remove.
 
-        Returns
-        -------
-        bool
-            True if the members were removed successfully.
+        Returns:
+            bool: True if the members were removed successfully.
         """
         return self.delete(
             f"{self._WORKSPACES_URL}/{workspace_slug}/members",
@@ -2215,25 +1905,16 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of teams in a workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace to get teams for.
-        search : str, optional
-            Search for a team name or id including this term.
-        order : str, optional
-            Result order (ascending or descending), by default "ASC."
-        order_by : str, optional
-            Attribute to order by. One of "name" or "createdAt". By default "name"
-        limit : int, optional
-            Maximum items to fetch, by default 100. Useful for pagination.
-        offset : int, optional
-            Number of items to skip, by default 0. Useful for pagination.
+        Args:
+            workspace_slug (str): Slug of workspace to get teams for.
+            search (str, optional): Search for a team name or id including this term.
+            order (str, optional): Result order (ascending or descending), by default "ASC."
+            order_by (str, optional): Attribute to order by. One of "name" or "createdAt". By default "name"
+            limit (int, optional): Maximum items to fetch, by default 100. Useful for pagination.
+            offset (int, optional): Number of items to skip, by default 0. Useful for pagination.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the teams in the workspace.
+        Returns:
+            dict: A dictionary containing the teams in the workspace.
         """
         _query: dict[str, Any] = {}
         if search:
@@ -2252,17 +1933,12 @@ class Datawrapper:
     def get_workspace_team(self, workspace_slug: str, team_id: str) -> dict[str, Any]:
         """Get a team within a workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace the team belongs to.
-        team_id : str
-            ID of team to get.
+        Args:
+            workspace_slug (str): Slug of workspace the team belongs to.
+            team_id (str): ID of team to get.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the team's information.
+        Returns:
+            dict: A dictionary containing the team's information.
         """
         return self.get(f"{self._WORKSPACES_URL}/{workspace_slug}/teams/{team_id}")
 
@@ -2275,21 +1951,14 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Create a new team in a workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace to create team in.
-        name : str
-            Name of the team to be created.
-        is_private : bool, optional
-            Whether the team should be private, by default False.
-        icon : str, optional
-            Icon for the team (one of 183 available icons).
+        Args:
+            workspace_slug (str): Slug of workspace to create team in.
+            name (str): Name of the team to be created.
+            is_private (bool, optional): Whether the team should be private, by default False.
+            icon (str, optional): Icon for the team (one of 183 available icons).
 
-        Returns
-        -------
-        dict
-            A dictionary containing the team's information.
+        Returns:
+            dict: A dictionary containing the team's information.
         """
         _query: dict[str, Any] = {"name": name, "isPrivate": is_private}
         if icon:
@@ -2315,32 +1984,20 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Update a team within a workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace the team belongs to.
-        team_id : str
-            ID of team to update.
-        name : str, optional
-            New name for the team.
-        is_private : bool, optional
-            Whether the team should be private.
-        settings : dict, optional
-            Settings object for the team.
-        secrets : dict, optional
-            Secrets object for the team.
-        icon : str, optional
-            Icon for the team.
+        Args:
+            workspace_slug (str): Slug of workspace the team belongs to.
+            team_id (str): ID of team to update.
+            name (str, optional): New name for the team.
+            is_private (bool, optional): Whether the team should be private.
+            settings (dict, optional): Settings object for the team.
+            secrets (dict, optional): Secrets object for the team.
+            icon (str, optional): Icon for the team.
 
-        Returns
-        -------
-        dict
-            A dictionary with the team's updated metadata.
+        Returns:
+            dict: A dictionary with the team's updated metadata.
 
-        Raises
-        ------
-        Exception
-            If no parameters are supplied to update the team.
+        Raises:
+            Exception: If no parameters are supplied to update the team.
         """
         _query: dict[str, Any] = {}
         if name:
@@ -2372,20 +2029,14 @@ class Datawrapper:
     ) -> bool:
         """Delete a team within a workspace.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace the team belongs to.
-        team_id : str
-            ID of team to delete.
-        migration_team_id : str, optional
-            Target team ID for migrating team content. If not provided,
-            content will be migrated to the user's archive.
+        Args:
+            workspace_slug (str): Slug of workspace the team belongs to.
+            team_id (str): ID of team to delete.
+            migration_team_id (str, optional): Target team ID for migrating team content. If not provided,
+                content will be migrated to the user's archive.
 
-        Returns
-        -------
-        bool
-            True if the team was deleted successfully.
+        Returns:
+            bool: True if the team was deleted successfully.
         """
         _data = {}
         if migration_team_id:
@@ -2411,32 +2062,20 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of members in a workspace team.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace the team belongs to.
-        team_id : str
-            ID of team to get members for.
-        search : str, optional
-            Search for a user email or name including this term.
-        order : str, optional
-            Result order (ascending or descending), by default "ASC."
-        order_by : str, optional
-            Attribute to order by. One of "name", "visCount", "lastSeen",
-            "workspaceRole", or "role". By default "name"
-        limit : int, optional
-            Maximum items to fetch, by default 100. Useful for pagination.
-        offset : int, optional
-            Number of items to skip, by default 0. Useful for pagination.
-        role : str, optional
-            Filter by team role. One of "manager" or "member".
-        include_invites : bool, optional
-            Include pending invites for this team, by default False.
+        Args:
+            workspace_slug (str): Slug of workspace the team belongs to.
+            team_id (str): ID of team to get members for.
+            search (str, optional): Search for a user email or name including this term.
+            order (str, optional): Result order (ascending or descending), by default "ASC."
+            order_by (str, optional): Attribute to order by. One of "name", "visCount", "lastSeen",
+                "workspaceRole", or "role". By default "name"
+            limit (int, optional): Maximum items to fetch, by default 100. Useful for pagination.
+            offset (int, optional): Number of items to skip, by default 0. Useful for pagination.
+            role (str, optional): Filter by team role. One of "manager" or "member".
+            include_invites (bool, optional): Include pending invites for this team, by default False.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the members in the workspace team.
+        Returns:
+            dict: A dictionary containing the members in the workspace team.
         """
         _query: dict[str, Any] = {}
         if search:
@@ -2468,22 +2107,15 @@ class Datawrapper:
     ) -> bool:
         """Add one or multiple users to a workspace team.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace the team belongs to.
-        team_id : str
-            ID of team to add users to.
-        user_ids : list[int]
-            Array of user IDs to add to the team.
-        role : str, optional
-            Role to assign to the users in the team. One of "manager" or "member".
-            By default "member".
+        Args:
+            workspace_slug (str): Slug of workspace the team belongs to.
+            team_id (str): ID of team to add users to.
+            user_ids (list[int]): Array of user IDs to add to the team.
+            role (str, optional): Role to assign to the users in the team. One of "manager" or "member".
+                By default "member".
 
-        Returns
-        -------
-        bool
-            True if the users were added successfully.
+        Returns:
+            bool: True if the users were added successfully.
         """
         _query = {
             "userIds": user_ids,
@@ -2507,22 +2139,15 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Modify the role of users in a workspace team.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace the team belongs to.
-        team_id : str
-            ID of team to update members in.
-        member_ids : list[int]
-            IDs of the users to modify in the team.
-        role : str, optional
-            Role to assign to the users in the team. One of "manager" or "member".
-            By default "member".
+        Args:
+            workspace_slug (str): Slug of workspace the team belongs to.
+            team_id (str): ID of team to update members in.
+            member_ids (list[int]): IDs of the users to modify in the team.
+            role (str, optional): Role to assign to the users in the team. One of "manager" or "member".
+                By default "member".
 
-        Returns
-        -------
-        bool
-            True if the members were updated successfully.
+        Returns:
+            bool: True if the members were updated successfully.
         """
         _query = {
             "memberIds": member_ids,
@@ -2542,19 +2167,13 @@ class Datawrapper:
     ) -> bool:
         """Remove multiple users from a workspace team.
 
-        Parameters
-        ----------
-        workspace_slug : str
-            Slug of workspace the team belongs to.
-        team_id : str
-            ID of team to remove users from.
-        member_ids : list[int]
-            IDs of the users to remove from the team.
+        Args:
+            workspace_slug (str): Slug of workspace the team belongs to.
+            team_id (str): ID of team to remove users from.
+            member_ids (list[int]): IDs of the users to remove from the team.
 
-        Returns
-        -------
-        bool
-            True if the members were removed successfully.
+        Returns:
+            bool: True if the members were removed successfully.
         """
         return self.delete(
             f"{self._WORKSPACES_URL}/{workspace_slug}/teams/{team_id}/members",
@@ -2577,25 +2196,16 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of users in your Datawrapper account.
 
-        Parameters
-        ----------
-        team_id : str, optional
-            ID of team to get users for, by default None
-        search : str, optional
-            Search for users with a specific name, by default None
-        order : str, optional
-            Result order (ascending or descending), by default "ASC." Supply "DESC" for descending order.
-        order_by : str, optional
-            Attribute to order by. By default "id"
-        limit : int, optional
-            Maximum items to fetch, by default 100. Useful for pagination.
-        offset : int, optional
-            Offset for pagination, by default 0.
+        Args:
+            team_id (str, optional): ID of team to get users for, by default None
+            search (str, optional): Search for users with a specific name, by default None
+            order (str, optional): Result order (ascending or descending), by default "ASC." Supply "DESC" for descending order.
+            order_by (str, optional): Attribute to order by. By default "id"
+            limit (int, optional): Maximum items to fetch, by default 100. Useful for pagination.
+            offset (int, optional): Offset for pagination, by default 0.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the users in your Datawrapper account.
+        Returns:
+            dict: A dictionary containing the users in your Datawrapper account.
         """
         _query: dict[str, Any] = {}
         if team_id:
@@ -2616,15 +2226,11 @@ class Datawrapper:
     def get_user(self, user_id: str) -> dict[str, Any]:
         """Get an existing user.
 
-        Parameters
-        ----------
-        user_id : str
-            ID of user to get.
+        Args:
+            user_id (str): ID of user to get.
 
-        Returns
-        -------
-        dict
-            A dictionary containing the user's information.
+        Returns:
+            dict: A dictionary containing the user's information.
         """
         return self.get(f"{self._USERS_URL}/{user_id}")
 
@@ -2638,32 +2244,24 @@ class Datawrapper:
         activate_token: str | None = None,
         password: str | None = None,
         old_password: str | None = None,
-    ):
+    ) -> dict[str, Any]:
         """Update an existing user.
 
-        Parameters
-        ----------
-        user_id : str
-            ID of user to update.
-        name : str, optional
-            Name to change the user to.
-        email : str, optional
-            Email to change the user to.
-        role : str, optional
-            Role to change the user to. One of owner, admin, or member.
-        language : str, optional
-            Language to change the user preference to.
-        activate_token : str, optional
-            Activate token, typically used to unset it when activating user.
-        password : str, optional
-            Password to change the user to.
-        old_password : str, optional
-            Old password to change the user to.
+        Args:
+            user_id (str): ID of user to update.
+            name (str, optional): Name to change the user to.
+            email (str, optional): Email to change the user to.
+            role (str, optional): Role to change the user to. One of owner, admin, or member.
+            language (str, optional): Language to change the user preference to.
+            activate_token (str, optional): Activate token, typically used to unset it when activating user.
+            password (str, optional): Password to change the user to.
+            old_password (str, optional): Old password to change the user to.
 
-        Returns
-        -------
-        dict
-            A dictionary with the user's updated metadata
+        Returns:
+            dict: A dictionary with the user's updated metadata
+
+        Raises:
+            Exception: If no updates are submitted, or the password is changed without the old password.
         """
         _query: dict[str, Any] = {}
         if name:
@@ -2703,15 +2301,15 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Update your account information.
 
-        Parameters
-        ----------
-        active_team: str, optional
-            Your active team
+        Args:
+            user_id (int | str): ID of the user whose settings to update.
+            active_team (str, optional): Your active team
 
-        Returns
-        -------
-        dict
-            The user settings dictionary following the change.
+        Returns:
+            dict: The user settings dictionary following the change.
+
+        Raises:
+            Exception: If no updates are submitted.
         """
         _query: dict[str, Any] = {}
         if active_team:
@@ -2736,23 +2334,16 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of your recently edited charts.
 
-        Parameters
-        ----------
-        user_id: int | str
-            ID of user to get recently edited charts for.
-        limit: str | int
-            Maximum items to fetch. Useful for pagination. 100 by default.
-        offset: str | int
-            Number of items to skip. Useful for pagination. Zero by default.
-        min_last_edit_step: str | int
-            Filter visualizations by the last editor step they've
-            been opened in (1=upload, 2=describe, 3=visualize, etc).
-            Zero by default.
+        Args:
+            user_id (int | str): ID of user to get recently edited charts for.
+            limit (str | int): Maximum items to fetch. Useful for pagination. 100 by default.
+            offset (str | int): Number of items to skip. Useful for pagination. Zero by default.
+            min_last_edit_step (str | int): Filter visualizations by the last editor step they've
+                been opened in (1=upload, 2=describe, 3=visualize, etc).
+                Zero by default.
 
-        Returns
-        -------
-        dict
-            A dictionary with the list of charts and metadata about the selection.
+        Returns:
+            dict: A dictionary with the list of charts and metadata about the selection.
         """
         _query: dict[str, Any] = {}
         if limit:
@@ -2776,23 +2367,16 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of your recently published charts.
 
-        Parameters
-        ----------
-        user_id: int | str
-            ID of user to get recently published charts for.
-        limit: int
-            Maximum items to fetch. Useful for pagination. 100 by default.
-        offset: int
-            Number of items to skip. Useful for pagination. Zero by default.
-        min_last_edit_step: str | int
-            Filter visualizations by the last editor step they've
-            been opened in (1=upload, 2=describe, 3=visualize, etc).
-            Zero by default.
+        Args:
+            user_id (int | str): ID of user to get recently published charts for.
+            limit (int): Maximum items to fetch. Useful for pagination. 100 by default.
+            offset (int): Number of items to skip. Useful for pagination. Zero by default.
+            min_last_edit_step (str | int): Filter visualizations by the last editor step they've
+                been opened in (1=upload, 2=describe, 3=visualize, etc).
+                Zero by default.
 
-        Returns
-        -------
-        dict
-            A dictionary with the list of charts and metadata about the selection.
+        Returns:
+            dict: A dictionary with the list of charts and metadata about the selection.
         """
         _query: dict[str, Any] = {}
         if limit:

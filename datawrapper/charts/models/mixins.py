@@ -5,8 +5,9 @@ from typing import Any
 
 from pydantic import Field
 
-from ..enums import DateFormat, GridDisplay, NumberFormat
-from ..serializers import CustomRange, CustomTicks, ModelListSerializer
+from datawrapper.charts.enums import DateFormat, GridDisplay, NumberFormat
+from datawrapper.charts.serializers import CustomRange, CustomTicks, ModelListSerializer
+
 from .range_annotations import RangeAnnotation
 from .text_annotations import TextAnnotation
 

@@ -23,23 +23,22 @@ def test_get_themes():
                     "total": 10,
                     "next": None,
                 }
-            else:
-                return {
-                    "list": [
-                        {
-                            "id": "theme1",
-                            "title": "Theme 1",
-                            "createdAt": "2024-01-01T00:00:00.000Z",
-                        },
-                        {
-                            "id": "theme2",
-                            "title": "Theme 2",
-                            "createdAt": "2024-01-02T00:00:00.000Z",
-                        },
-                    ],
-                    "total": 10,
-                    "next": "/v3/themes?offset=2&limit=2",
-                }
+            return {
+                "list": [
+                    {
+                        "id": "theme1",
+                        "title": "Theme 1",
+                        "createdAt": "2024-01-01T00:00:00.000Z",
+                    },
+                    {
+                        "id": "theme2",
+                        "title": "Theme 2",
+                        "createdAt": "2024-01-02T00:00:00.000Z",
+                    },
+                ],
+                "total": 10,
+                "next": "/v3/themes?offset=2&limit=2",
+            }
 
         mock_get.side_effect = mock_get_side_effect
 

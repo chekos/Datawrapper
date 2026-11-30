@@ -31,7 +31,11 @@ class SubprocessRunner:
     """Run bootstrap commands in subprocesses."""
 
     def capture(self, command: Sequence[str], cwd: Path) -> str:
-        """Run a command and return its standard output."""
+        """Run a command and return its standard output.
+
+        Returns:
+            The command's standard output, as text.
+        """
         result = subprocess.run(  # noqa: S603 - Commands are never shell strings.
             command,
             cwd=cwd,
@@ -59,7 +63,11 @@ class GitCheckout:
 
     @classmethod
     def discover(cls, runner: Runner, cwd: Path) -> GitCheckout:
-        """Discover checkout paths from Git metadata."""
+        """Discover checkout paths from Git metadata.
+
+        Returns:
+            The checkout paths that Git reports.
+        """
         current_output = runner.capture(
             ("git", "rev-parse", "--show-toplevel"),
             cwd,
@@ -79,7 +87,11 @@ class GitCheckout:
 
 
 def parse_primary_checkout(output: str) -> Path:
-    """Return the primary checkout from Git's porcelain worktree listing."""
+    """Return the primary checkout from Git's porcelain worktree listing.
+
+    Raises:
+        ValueError: If the value is not valid.
+    """
     for line in output.splitlines():
         if line.startswith("worktree "):
             return Path(line.removeprefix("worktree ")).resolve()
@@ -88,7 +100,11 @@ def parse_primary_checkout(output: str) -> Path:
 
 
 def worktree_identifier(checkout: Path) -> str:
-    """Build a stable, environment-safe identifier for a checkout."""
+    """Build a stable, environment-safe identifier for a checkout.
+
+    Returns:
+        The identifier text for the checkout.
+    """
     resolved = checkout.resolve()
     slug = re.sub(r"[^a-z0-9]+", "-", resolved.name.lower()).strip("-")
     safe_slug = slug or "worktree"
@@ -97,7 +113,11 @@ def worktree_identifier(checkout: Path) -> str:
 
 
 def ensure_shared_env(checkout: GitCheckout) -> None:
-    """Link the primary .env into a linked worktree without overwriting files."""
+    """Link the primary .env into a linked worktree without overwriting files.
+
+    Raises:
+        FileExistsError: If the value is not valid.
+    """
     if not checkout.is_linked_worktree:
         return
 
@@ -116,7 +136,11 @@ def ensure_shared_env(checkout: GitCheckout) -> None:
 
 
 def ensure_worktree_override(checkout: Path, identifier: str) -> None:
-    """Create or update the managed identifier while preserving local settings."""
+    """Create or update the managed identifier while preserving local settings.
+
+    Raises:
+        ValueError: If the value is not valid.
+    """
     override = checkout / ".env.worktree"
     assignment = f"{WORKTREE_ID_VARIABLE}={identifier}"
     if not override.exists():
@@ -151,7 +175,11 @@ def ensure_worktree_override(checkout: Path, identifier: str) -> None:
 
 
 def bootstrap(cwd: Path, uv: str, runner: Runner) -> GitCheckout:
-    """Prepare local environment files and install locked dependencies."""
+    """Prepare local environment files and install locked dependencies.
+
+    Returns:
+        The checkout that was prepared.
+    """
     checkout = GitCheckout.discover(runner, cwd)
     ensure_shared_env(checkout)
     ensure_worktree_override(

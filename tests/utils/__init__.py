@@ -16,6 +16,7 @@ from .dict_comparison import (
 )
 
 __all__ = [
+    "_test_class",
     "compare_dict_structures",
     "compare_dict_values",
     "extract_field_paths",
@@ -23,7 +24,6 @@ __all__ = [
     "get_field_coverage",
     "print_comparison_summary",
     "summarize_comparison",
-    "_test_class",
 ]
 
 
@@ -31,7 +31,7 @@ class PydanticJSONEncoder(json.JSONEncoder):
     def default(self, obj):
         if isinstance(obj, BaseModel):
             return obj.model_dump(by_alias=True)
-        elif isinstance(obj, pd.DataFrame):
+        if isinstance(obj, pd.DataFrame):
             return obj.to_dict(orient="records")
         return super().default(obj)
 

@@ -4,7 +4,13 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from ..enums import ArrowHead, ConnectorLineType, StrokeType, StrokeWidth, TextAlign
+from datawrapper.charts.enums import (
+    ArrowHead,
+    ConnectorLineType,
+    StrokeType,
+    StrokeWidth,
+    TextAlign,
+)
 
 
 class ConnectorLine(BaseModel):
@@ -29,7 +35,14 @@ class ConnectorLine(BaseModel):
     @field_validator("enabled")
     @classmethod
     def validate_enabled(cls, v: bool) -> bool:
-        """Validate that enabled is not explicitly set to False."""
+        """Validate that enabled is not explicitly set to False.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if v is False:
             raise ValueError(
                 "ConnectorLine.enabled cannot be False. To disable connector lines, omit the connector_line field entirely."
@@ -44,7 +57,14 @@ class ConnectorLine(BaseModel):
     @field_validator("type")
     @classmethod
     def validate_type(cls, v: ConnectorLineType | str) -> ConnectorLineType | str:
-        """Validate that type is a valid ConnectorLineType value."""
+        """Validate that type is a valid ConnectorLineType value.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in ConnectorLineType]
             if v not in valid_values:
@@ -67,7 +87,14 @@ class ConnectorLine(BaseModel):
     @field_validator("stroke")
     @classmethod
     def validate_stroke(cls, v: StrokeWidth | int) -> StrokeWidth | int:
-        """Validate that stroke is a valid StrokeWidth value."""
+        """Validate that stroke is a valid StrokeWidth value.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if isinstance(v, int):
             valid_values = [e.value for e in StrokeWidth]
             if v not in valid_values:
@@ -96,6 +123,12 @@ class ConnectorLine(BaseModel):
         """Validate that circle_style is either solid or dashed (not dotted).
 
         Handles both string and enum inputs. DOTTED is not allowed.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
         """
         # Handle enum inputs
         if isinstance(v, StrokeType):
@@ -104,11 +137,10 @@ class ConnectorLine(BaseModel):
                     f"Invalid circle style: {v.value}. Must be either 'solid' or 'dashed'"
                 )
         # Handle string inputs
-        elif isinstance(v, str):
-            if v not in ["solid", "dashed"]:
-                raise ValueError(
-                    f"Invalid circle style: {v}. Must be either 'solid' or 'dashed'"
-                )
+        elif isinstance(v, str) and v not in ["solid", "dashed"]:
+            raise ValueError(
+                f"Invalid circle style: {v}. Must be either 'solid' or 'dashed'"
+            )
         return v
 
     #: The radius of the circle at the end of the connector line
@@ -188,7 +220,14 @@ class TextAnnotation(BaseModel):
     @field_validator("align")
     @classmethod
     def validate_align(cls, v: TextAlign | str) -> TextAlign | str:
-        """Validate that align is a valid TextAlign value."""
+        """Validate that align is a valid TextAlign value.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in TextAlign]
             if v not in valid_values:
@@ -212,7 +251,14 @@ class TextAnnotation(BaseModel):
     @field_validator("width")
     @classmethod
     def validate_width(cls, v: float) -> float:
-        """Validate that width is between 0.0 and 100.0."""
+        """Validate that width is between 0.0 and 100.0.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if not 0.0 <= v <= 100.0:
             raise ValueError(
                 f"Invalid width: {v}. Must be between 0.0 and 100.0 (inclusive)"
@@ -267,6 +313,9 @@ class TextAnnotation(BaseModel):
         """Serialize the model to a dictionary for the Datawrapper API.
 
         Note: The 'id' field is not included in the output as it's used as the dict key.
+
+        Returns:
+            A dictionary in the format the Datawrapper API expects.
         """
         model = {
             "bg": self.outline,
@@ -333,11 +382,12 @@ class TextAnnotation(BaseModel):
                 # Handle connector line deserialization (enabled by presence pattern)
                 if "connectorLine" in anno_dict:
                     connector = anno_dict["connectorLine"]
-                    if isinstance(connector, dict):
-                        # If enabled is False or missing, set to None (disabled)
-                        if not connector.get("enabled", False):
-                            anno_dict["connectorLine"] = None
-                        # Otherwise keep the connector line object (enabled)
+                    # If enabled is False or missing, set to None (disabled)
+                    # Otherwise keep the connector line object (enabled)
+                    if isinstance(connector, dict) and not connector.get(
+                        "enabled", False
+                    ):
+                        anno_dict["connectorLine"] = None
 
                 result.append(anno_dict)
 
@@ -357,11 +407,12 @@ class TextAnnotation(BaseModel):
                 # Handle connector line deserialization (enabled by presence pattern)
                 if "connectorLine" in anno_dict:
                     connector = anno_dict["connectorLine"]
-                    if isinstance(connector, dict):
-                        # If enabled is False or missing, set to None (disabled)
-                        if not connector.get("enabled", False):
-                            anno_dict["connectorLine"] = None
-                        # Otherwise keep the connector line object (enabled)
+                    # If enabled is False or missing, set to None (disabled)
+                    # Otherwise keep the connector line object (enabled)
+                    if isinstance(connector, dict) and not connector.get(
+                        "enabled", False
+                    ):
+                        anno_dict["connectorLine"] = None
 
                 result.append(anno_dict)
 

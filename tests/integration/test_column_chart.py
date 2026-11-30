@@ -13,14 +13,14 @@ from datawrapper import ColumnChart
 def load_sample_json(filename: str) -> dict:
     """Load a sample JSON file from tests/samples/column directory."""
     samples_dir = Path(__file__).parent.parent / "samples" / "column"
-    with open(samples_dir / filename) as f:
+    with (samples_dir / filename).open() as f:
         return json.load(f)
 
 
 def load_sample_csv(filename: str) -> str:
     """Load a sample CSV file from tests/samples/column directory."""
     samples_dir = Path(__file__).parent.parent / "samples" / "column"
-    with open(samples_dir / filename) as f:
+    with (samples_dir / filename).open() as f:
         return f.read()
 
 
