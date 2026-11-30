@@ -2,8 +2,7 @@
 
 
 def get_country_flag(country: str) -> str:
-    """
-    Get the country flag code for a given country.
+    """Get the country flag code for a given country.
 
     Args:
         country (str): The country name (e.g., "United States", "Germany").

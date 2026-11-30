@@ -265,6 +265,12 @@ class BaseChart(BaseModel):
         The base class deliberately avoids a hardcoded allowlist so it can act as a
         compatibility shim for chart, map and table types that do not yet have a
         typed Python class. Subclasses keep their narrower Literal annotations.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
         """
         if not isinstance(value, str) or not value.strip():
             raise ValueError("chart_type must be a non-empty string")
@@ -384,10 +390,9 @@ class BaseChart(BaseModel):
         # Convert to CSV
         if isinstance(self.data, pd.DataFrame):
             return self.data.to_csv(index=False, encoding="utf-8")
-        else:
-            # Convert list of dicts to DataFrame first, then to CSV
-            df = pd.DataFrame(self.data)
-            return df.to_csv(index=False, encoding="utf-8")
+        # Convert list of dicts to DataFrame first, then to CSV
+        df = pd.DataFrame(self.data)
+        return df.to_csv(index=False, encoding="utf-8")
 
     #
     # Deserialization methods for parsing API responses and input data
@@ -401,6 +406,9 @@ class BaseChart(BaseModel):
         This validator checks incoming data against the model's defined fields and their
         aliases, issuing warnings for any keys that don't match. This helps catch typos
         and misunderstandings about the API without breaking initialization.
+
+        Returns:
+            The resulting dictionary.
         """
         if not isinstance(data, dict):
             return data
@@ -416,7 +424,7 @@ class BaseChart(BaseModel):
 
         # Check for unrecognized keys (excluding private attributes)
         unrecognized = []
-        for key in data.keys():
+        for key in data:
             if not key.startswith("_") and key not in valid_keys:
                 unrecognized.append(key)
 
@@ -435,7 +443,11 @@ class BaseChart(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def convert_column_format_dicts(cls, data: dict[str, Any]) -> dict[str, Any]:
-        """Convert dictionary items in transformation to Transform objects."""
+        """Convert dictionary items in transformation to Transform objects.
+
+        Returns:
+            The resulting dictionary.
+        """
         if not isinstance(data, dict):
             return data
 
@@ -527,7 +539,7 @@ class BaseChart(BaseModel):
     # CRUD methods for Datawrapper API
     #
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         """Initialize the BaseChart with private attributes."""
         super().__init__(**data)
         self._client = None
@@ -556,6 +568,9 @@ class BaseChart(BaseModel):
 
         Returns:
             An instance of the Datawrapper client.
+
+        Raises:
+            ValueError: If the input is not valid.
         """
         if self._client is not None:
             return self._client
@@ -629,7 +644,7 @@ class BaseChart(BaseModel):
                 )
         except Exception as e:
             raise Exception(
-                f"Failed to fetch chart from Datawrapper API. Error: {str(e)}"
+                f"Failed to fetch chart from Datawrapper API. Error: {e!s}"
             ) from e
 
         # Verify chart type matches if this is a subclass
@@ -642,7 +657,7 @@ class BaseChart(BaseModel):
             data_response = client.get(f"{client._CHARTS_URL}/{chart_id}/data")
         except Exception as e:
             raise Exception(
-                f"Failed to fetch chart data from Datawrapper API. Error: {str(e)}"
+                f"Failed to fetch chart data from Datawrapper API. Error: {e!s}"
             ) from e
 
         # Parse metadata and data separately

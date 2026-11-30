@@ -4,7 +4,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from ..enums import StrokeType, StrokeWidth
+from datawrapper.charts.enums import StrokeType, StrokeWidth
 
 
 class RangeAnnotation(BaseModel):
@@ -40,7 +40,14 @@ class RangeAnnotation(BaseModel):
     @field_validator("type")
     @classmethod
     def validate_type(cls, v: str) -> str:
-        """Validate that type is either 'x' or 'y'."""
+        """Validate that type is either 'x' or 'y'.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if v not in ["x", "y"]:
             raise ValueError(f"Invalid type: {v}. Must be either 'x' or 'y'")
         return v
@@ -56,7 +63,14 @@ class RangeAnnotation(BaseModel):
     @field_validator("display")
     @classmethod
     def validate_display(cls, v: str) -> str:
-        """Validate that display is either 'line' or 'range'."""
+        """Validate that display is either 'line' or 'range'.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if v not in ["line", "range"]:
             raise ValueError(f"Invalid display: {v}. Must be either 'line' or 'range'")
         return v
@@ -67,7 +81,14 @@ class RangeAnnotation(BaseModel):
     @field_validator("opacity")
     @classmethod
     def validate_opacity(cls, v: int) -> int:
-        """Validate that opacity is between 0 and 100."""
+        """Validate that opacity is between 0 and 100.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if not 0 <= v <= 100:
             raise ValueError(f"Invalid opacity: {v}. Must be between 0 and 100")
         return v
@@ -106,7 +127,14 @@ class RangeAnnotation(BaseModel):
     @field_validator("stroke_type")
     @classmethod
     def validate_stroke_type(cls, v: StrokeType | str) -> StrokeType | str:
-        """Validate that stroke_type is a valid StrokeType value."""
+        """Validate that stroke_type is a valid StrokeType value.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in StrokeType]
             if v not in valid_values:
@@ -125,7 +153,14 @@ class RangeAnnotation(BaseModel):
     @field_validator("stroke_width")
     @classmethod
     def validate_stroke_width(cls, v: StrokeWidth | int) -> StrokeWidth | int:
-        """Validate that stroke_width is a valid StrokeWidth value."""
+        """Validate that stroke_width is a valid StrokeWidth value.
+
+        Returns:
+            The validated value, unchanged.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if isinstance(v, int):
             valid_values = [e.value for e in StrokeWidth]
             if v not in valid_values:
@@ -139,6 +174,9 @@ class RangeAnnotation(BaseModel):
 
         Note: The 'id' field is not included in the output as it's used as the dict key.
         Only includes position values that are not None.
+
+        Returns:
+            A dictionary in the format the Datawrapper API expects.
         """
         # Build position dict with only non-None values
         position = {}
@@ -232,7 +270,7 @@ class XRangeAnnotation(RangeAnnotation):
     Requires both x0 and x1 to be provided.
     """
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         """Initialize with type="x" and display="range" automatically set."""
         data.setdefault("type", "x")
         data.setdefault("display", "range")
@@ -240,7 +278,14 @@ class XRangeAnnotation(RangeAnnotation):
 
     @model_validator(mode="after")
     def validate_x_positions_required(self) -> "XRangeAnnotation":
-        """Validate that both x0 and x1 are provided."""
+        """Validate that both x0 and x1 are provided.
+
+        Returns:
+            The validated model.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if self.x0 is None or self.x1 is None:
             raise ValueError("XRangeAnnotation requires both x0 and x1 to be set")
         return self
@@ -253,7 +298,7 @@ class YRangeAnnotation(RangeAnnotation):
     Requires both y0 and y1 to be provided.
     """
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         """Initialize with type="y" and display="range" automatically set."""
         data.setdefault("type", "y")
         data.setdefault("display", "range")
@@ -261,7 +306,14 @@ class YRangeAnnotation(RangeAnnotation):
 
     @model_validator(mode="after")
     def validate_y_positions_required(self) -> "YRangeAnnotation":
-        """Validate that both y0 and y1 are provided."""
+        """Validate that both y0 and y1 are provided.
+
+        Returns:
+            The validated model.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if self.y0 is None or self.y1 is None:
             raise ValueError("YRangeAnnotation requires both y0 and y1 to be set")
         return self
@@ -274,7 +326,7 @@ class XLineAnnotation(RangeAnnotation):
     Requires x0 to be provided.
     """
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         """Initialize with type="x" and display="line" automatically set."""
         data.setdefault("type", "x")
         data.setdefault("display", "line")
@@ -282,7 +334,14 @@ class XLineAnnotation(RangeAnnotation):
 
     @model_validator(mode="after")
     def validate_x0_required(self) -> "XLineAnnotation":
-        """Validate that x0 is provided."""
+        """Validate that x0 is provided.
+
+        Returns:
+            The validated model.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if self.x0 is None:
             raise ValueError("XLineAnnotation requires x0 to be set")
         return self
@@ -295,7 +354,7 @@ class YLineAnnotation(RangeAnnotation):
     Requires y0 to be provided.
     """
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         """Initialize with type="y" and display="line" automatically set."""
         data.setdefault("type", "y")
         data.setdefault("display", "line")
@@ -303,7 +362,14 @@ class YLineAnnotation(RangeAnnotation):
 
     @model_validator(mode="after")
     def validate_y0_required(self) -> "YLineAnnotation":
-        """Validate that y0 is provided."""
+        """Validate that y0 is provided.
+
+        Returns:
+            The validated model.
+
+        Raises:
+            ValueError: If the value is not valid.
+        """
         if self.y0 is None:
             raise ValueError("YLineAnnotation requires y0 to be set")
         return self
