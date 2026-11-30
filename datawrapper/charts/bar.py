@@ -1,4 +1,4 @@
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -137,6 +137,9 @@ class BarChart(AnnotationsMixin, BaseChart):
             ]
         },
     )
+
+    #: This chart type sizes its own height from its data
+    sizes_own_height: ClassVar[bool] = True
 
     #: The type of datawrapper chart to create
     chart_type: Literal["d3-bars"] = Field(

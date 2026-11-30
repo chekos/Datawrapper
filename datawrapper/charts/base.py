@@ -2,7 +2,7 @@ import os
 import warnings
 from copy import deepcopy
 from io import StringIO
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 import pandas as pd
 from IPython.display import IFrame
@@ -14,6 +14,10 @@ from datawrapper.charts.models import Annotate, Describe, Publish, Transform, Vi
 
 class BaseChart(BaseModel):
     """A base class for Datawrapper charts published via its API."""
+
+    #: Whether this chart type sizes its own height from its data (as bar charts
+    #: do). Such charts should be exported with ``height="auto"``.
+    sizes_own_height: ClassVar[bool] = False
 
     model_config = ConfigDict(
         populate_by_name=True,
