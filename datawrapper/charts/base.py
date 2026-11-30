@@ -870,11 +870,11 @@ class BaseChart(BaseModel):
             Exception: If the API request fails.
 
         Example:
-            >>> chart = LineChart.get(chart_id="abc123")
-            >>> png_data = chart.export_png(zoom=3, transparent=True)
-            >>> Path("chart.png").write_bytes(png_data)
+            >>> chart = LineChart.get(chart_id="abc123")  # doctest: +SKIP
+            >>> png_data = chart.export_png(zoom=3, transparent=True)  # doctest: +SKIP
+            >>> Path("chart.png").write_bytes(png_data)  # doctest: +SKIP
             >>> # Render with a different theme without modifying the chart
-            >>> themed = chart.export_png(theme="my-other-theme")
+            >>> themed = chart.export_png(theme="my-other-theme")  # doctest: +SKIP
         """
         if not self.chart_id:
             raise ValueError(
@@ -982,9 +982,9 @@ class BaseChart(BaseModel):
             Exception: If the API request fails.
 
         Example:
-            >>> chart = BarChart.get(chart_id="abc123")
-            >>> pdf_data = chart.export_pdf(unit="mm", mode="cmyk")
-            >>> Path("chart.pdf").write_bytes(pdf_data)
+            >>> chart = BarChart.get(chart_id="abc123")  # doctest: +SKIP
+            >>> pdf_data = chart.export_pdf(unit="mm", mode="cmyk")  # doctest: +SKIP
+            >>> Path("chart.pdf").write_bytes(pdf_data)  # doctest: +SKIP
         """
         if not self.chart_id:
             raise ValueError(
@@ -1090,9 +1090,9 @@ class BaseChart(BaseModel):
             Exception: If the API request fails.
 
         Example:
-            >>> chart = ColumnChart.get(chart_id="abc123")
-            >>> svg_data = chart.export_svg(plain=True)
-            >>> Path("chart.svg").write_bytes(svg_data)
+            >>> chart = ColumnChart.get(chart_id="abc123")  # doctest: +SKIP
+            >>> svg_data = chart.export_svg(plain=True)  # doctest: +SKIP
+            >>> Path("chart.svg").write_bytes(svg_data)  # doctest: +SKIP
         """
         if not self.chart_id:
             raise ValueError(
@@ -1174,12 +1174,12 @@ class BaseChart(BaseModel):
             Exception: If an API request fails.
 
         Example:
-            >>> chart = BarChart.get(chart_id="abc123")
-            >>> files = chart.export_variants(
+            >>> chart = BarChart.get(chart_id="abc123")  # doctest: +SKIP
+            >>> files = chart.export_variants(  # doctest: +SKIP
             ...     {"square": (1080, 1080), "tall": (1080, 1920)},
             ...     theme="my-other-theme",
             ... )
-            >>> Path("square.png").write_bytes(files["square"])
+            >>> Path("square.png").write_bytes(files["square"])  # doctest: +SKIP
         """
         if format not in ("png", "svg"):
             raise ValueError(f"Invalid format: {format}. Must be 'png' or 'svg'.")

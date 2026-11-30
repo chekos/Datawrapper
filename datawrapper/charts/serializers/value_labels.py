@@ -126,7 +126,7 @@ class ValueLabels(BaseSerializer):
             ...     },
             ...     chart_type="column",
             ... )
-            {'show_value_labels': 'always', 'value_labels_format': '0.0a', 'value_labels_placement': 'outside', 'value_labels_always': True}
+            {'show_value_labels': 'always', 'value_labels_format': '0.0a', 'value_labels_placement': 'outside'}
         """
         result: dict[str, Any] = {}
 

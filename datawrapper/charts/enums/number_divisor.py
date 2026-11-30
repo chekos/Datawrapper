@@ -11,12 +11,15 @@ class NumberDivisor(str, Enum):
     - "auto" lets Datawrapper auto-detect the best divisor
 
     Examples:
+        >>> from datawrapper.charts import ColumnFormat
         >>> # Using enum (recommended - more readable)
-        >>> ColumnFormat(column="sales", number_divisor=NumberDivisor.DIVIDE_BY_MILLION)
+        >>> fmt = ColumnFormat(
+        ...     column="sales", number_divisor=NumberDivisor.DIVIDE_BY_MILLION
+        ... )
 
         >>> # Using raw API values (also supported)
-        >>> ColumnFormat(column="sales", number_divisor=6)
-        >>> ColumnFormat(column="sales", number_divisor="auto")
+        >>> fmt = ColumnFormat(column="sales", number_divisor=6)
+        >>> fmt = ColumnFormat(column="sales", number_divisor="auto")
     """
 
     NO_CHANGE = "0"
