@@ -51,6 +51,9 @@ change is committed.
 | Number-format transform | Column settings dropped when reading the API format | `...::test_deserialize_from_api_format` (`0 == 6`) |
 | Serializers | Flag replacement `enabled` inverted | `test_arrow_chart.py::TestArrowChartCreation::test_serialize_with_flags` and 25 more |
 | Serializers | Plot height `fixed` and `ratio` swapped | `test_column_chart.py::TestColumnChartCreation::test_serialize_plot_height_fixed` and 27 more |
+| Y grid (column charts) | `ColumnChart` read `y_grid` from `y-grid` instead of `grid-lines` | `tests/unit/test_y_grid_keys.py` (9 failed). Datawrapper draws the grid of a column chart from `grid-lines` and ignores `y-grid`, as checked on the live API. |
+| Y grid (column charts) | `ColumnChart` stopped writing `grid-lines` | `tests/unit/test_y_grid_keys.py::TestColumnChartYGrid::test_both_keys_are_written` and the save-and-read cases (11 failed) |
+| Y grid (multiple columns) | `MultipleColumnChart` wrote the ignored `grid-lines` key again | `test_y_grid_keys.py::TestYGridKeysDifferByChartType::test_only_column_charts_write_grid_lines` (1 failed), and `test_y_grid_is_written_only_as_y_grid` in `test_serializer_edge_cases.py` |
 
 One change was not tested for, on purpose. Dropping the `accept: */*` header from
 GET is invisible on the wire, because `requests` adds `Accept: */*` by default, so
