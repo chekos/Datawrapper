@@ -323,7 +323,7 @@ class TestArrowChartGet:
             assert chart.chart_type == "d3-arrow-plot"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_ev_sample(self):
         """Test get() with ev.json sample data."""
@@ -349,7 +349,7 @@ class TestArrowChartGet:
             assert chart.chart_type == "d3-arrow-plot"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_inequality_sample(self):
         """Test get() with inequality.json sample data."""
@@ -375,7 +375,7 @@ class TestArrowChartGet:
             assert chart.chart_type == "d3-arrow-plot"
 
             # Verify it parsed successfully
-            assert chart.title is not None
+            assert chart.title == chart_metadata["title"]
 
     def test_get_parses_flags_enabled(self):
         """Test get() correctly parses replace-flags when enabled."""

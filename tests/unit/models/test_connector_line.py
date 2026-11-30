@@ -38,7 +38,6 @@ class TestConnectorLineEnabledByPresence:
             connector_line=ConnectorLine(type="curveRight", stroke=2),
         )
 
-        assert anno.connector_line is not None
         assert anno.connector_line.enabled is True
         assert anno.connector_line.type == "curveRight"
         assert anno.connector_line.stroke == 2

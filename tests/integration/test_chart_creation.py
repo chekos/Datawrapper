@@ -23,7 +23,6 @@ class TestChartCreationWorkflow:
         # Verify chart properties
         assert chart.title == "Integration Test Chart"
         assert chart.chart_type == "d3-bars"
-        assert chart.data is not None
         assert len(chart.data) == len(sample_dataframe)
 
         # Test serialization
@@ -85,7 +84,6 @@ class TestChartCreationWorkflow:
             bar_column="values",
         )
 
-        assert chart.data is not None
         assert len(chart.data) == 3
 
         # Test serialization works
@@ -161,7 +159,6 @@ class TestChartCreationWorkflow:
         )
 
         # Verify chart handles large data
-        assert chart.data is not None
         assert len(chart.data) == len(large_dataframe)
 
         # Test serialization performance
@@ -209,7 +206,6 @@ class TestChartValidationWorkflow:
                     label_column="labels",
                     bar_column="values",
                 )
-                assert chart.data is not None
                 assert len(chart.data) == 0
 
     @pytest.mark.integration
@@ -260,8 +256,8 @@ class TestChartFactoryIntegration:
     def test_factory_chart_creation(self, simple_bar_chart):
         """Test chart created by factory works in full workflow."""
         # Chart should be fully functional
-        assert simple_bar_chart.title is not None
-        assert simple_bar_chart.data is not None
+        assert simple_bar_chart.title.strip()
+        assert len(simple_bar_chart.data) == 5
         assert simple_bar_chart.chart_type == "d3-bars"
 
         # Should serialize correctly

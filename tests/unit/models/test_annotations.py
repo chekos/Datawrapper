@@ -336,10 +336,12 @@ class TestRangeAnnotation:
     ):
         """Test RangeAnnotation using fixture."""
         assert isinstance(range_annotation, RangeAnnotation)
-        assert range_annotation.x0 is not None
-        assert range_annotation.x1 is not None
-        assert range_annotation.y0 is not None
-        assert range_annotation.y1 is not None
+        assert 0 <= range_annotation.x0 <= 50
+        assert (
+            range_annotation.x0 + 10 <= range_annotation.x1 <= range_annotation.x0 + 50
+        )
+        assert 0 <= range_annotation.y0 <= 50
+        assert 50 <= range_annotation.y1 <= 100
         assert_valid_serialization(range_annotation)
 
     @pytest.mark.unit

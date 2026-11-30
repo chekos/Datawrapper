@@ -88,14 +88,12 @@ class TestLineOptionalFields:
     def test_line_with_symbols_object(self):
         """Test creating Line with symbols object."""
         line = Line(column="sales", symbols={"shape": "square", "on": "last"})
-        assert line.symbols is not None
         assert line.symbols.enabled is True
         assert line.symbols.shape == "square"
 
     def test_line_with_value_labels_object(self):
         """Test creating Line with value_labels object."""
         line = Line(column="sales", value_labels={"last": True, "first": False})
-        assert line.value_labels is not None
         assert line.value_labels.enabled is True
         assert line.value_labels.last is True
 
@@ -135,7 +133,6 @@ class TestLineOptionalFields:
         """Test deserializing Line with symbols.enabled=True creates object."""
         api_config = {"symbols": {"enabled": True, "shape": "square"}}
         init_dict = Line.deserialize_model("sales", api_config)
-        assert init_dict["symbols"] is not None
         assert init_dict["symbols"].shape == "square"
 
     def test_line_deserialize_with_disabled_value_labels(self):
@@ -148,7 +145,6 @@ class TestLineOptionalFields:
         """Test deserializing Line with valueLabels.enabled=True creates object."""
         api_config = {"valueLabels": {"enabled": True, "last": True}}
         init_dict = Line.deserialize_model("sales", api_config)
-        assert init_dict["value_labels"] is not None
         assert init_dict["value_labels"].last is True
 
     def test_round_trip_with_symbols(self):
@@ -164,7 +160,6 @@ class TestLineOptionalFields:
         line2 = Line.model_validate(init_dict)
 
         # Verify
-        assert line2.symbols is not None
         assert line2.symbols.shape == "diamond"
         assert line2.symbols.on == "both"
 

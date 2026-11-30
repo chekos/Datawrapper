@@ -333,9 +333,8 @@ def assert_valid_chart():
 
     def _assert_valid_chart(chart: BaseChart):
         """Assert that a chart is valid."""
-        assert chart.title is not None
         assert len(chart.title.strip()) > 0
-        assert chart.chart_type is not None
+        assert chart.chart_type
 
         # Test serialization
         serialized = chart.serialize_model()

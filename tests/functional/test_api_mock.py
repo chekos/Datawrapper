@@ -108,7 +108,6 @@ def test_create_sample_bar_chart_mock():
 
         # Check that CSV data was provided
         csv_data = call_kwargs["data"]
-        assert csv_data is not None
         assert "Country,Turnout" in csv_data  # CSV header
         assert "Romania (2020),33.2" in csv_data  # Sample data row
 

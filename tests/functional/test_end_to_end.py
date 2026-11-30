@@ -87,7 +87,6 @@ class TestEndToEndWorkflows:
         )
 
         # Step 4: Verify chart handles the data correctly
-        assert chart.data is not None
         assert len(chart.data) == 4
         assert chart.sort_bars is True
 

@@ -75,7 +75,6 @@ class TestSampleLoading:
 
     def test_load_european_turnout_sample(self, european_turnout_sample):
         """Test that we can load the european turnout sample JSON."""
-        assert european_turnout_sample is not None
         assert isinstance(european_turnout_sample, dict)
 
     def test_sample_has_required_structure(self, european_turnout_sample):
@@ -403,7 +402,6 @@ class TestSampleDeserialization:
             assert chart.color_column == "Continent"
 
             # Verify overlays exist
-            assert chart.overlays is not None
             assert len(chart.overlays) > 0
 
 

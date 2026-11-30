@@ -924,8 +924,9 @@ def test_base_chart_create_method_chaining():
         assert result is chart
         assert result.chart_id == "chain123"
 
-        # Verify create_chart was called
+        # Verify create_chart was called with the chart's title
         mock_client.create_chart.assert_called_once()
+        assert mock_client.create_chart.call_args.kwargs["title"] == "Chained Chart"
 
 
 def test_base_chart_update_method_chaining():
@@ -965,8 +966,11 @@ def test_base_chart_update_method_chaining():
         assert result is chart
         assert result.chart_id == "update123"
 
-        # Verify update_chart was called
+        # Verify update_chart was called with the new title
         mock_client.update_chart.assert_called_once()
+        update_kwargs = mock_client.update_chart.call_args.kwargs
+        assert update_kwargs["chart_id"] == "update123"
+        assert update_kwargs["title"] == "Updated Title"
 
 
 def test_base_chart_full_method_chaining():
@@ -1012,10 +1016,15 @@ def test_base_chart_full_method_chaining():
         assert result is chart
         assert result.chart_id == "fullchain123"
 
-        # Verify all methods were called
-        mock_client.create_chart.assert_called_once()
-        mock_client.update_chart.assert_called_once()
-        mock_client.publish_chart.assert_called_once()
+        # Verify all methods were called, in order, for this chart
+        assert mock_client.create_chart.call_args.kwargs["title"] == "Initial Title"
+        assert mock_client.update_chart.call_args.kwargs["chart_id"] == "fullchain123"
+        mock_client.publish_chart.assert_called_once_with(chart_id="fullchain123")
+        assert [c[0] for c in mock_client.method_calls] == [
+            "create_chart",
+            "update_chart",
+            "publish_chart",
+        ]
 
 
 def test_base_chart_create_with_access_token_chaining():

@@ -14,12 +14,12 @@ class TestEnumImportsTopLevel:
             ValueLabelDisplay,
         )
 
-        # Verify they are the correct types
-        assert hasattr(GridDisplay, "ON")
-        assert hasattr(ValueLabelDisplay, "ALWAYS")
-        assert hasattr(ScatterShape, "CIRCLE")
-        assert hasattr(LineInterpolation, "LINEAR")
-        assert hasattr(ConnectorLineType, "STRAIGHT")
+        # Verify they are the real enums, not look-alikes
+        assert GridDisplay.ON.value == "on"
+        assert ValueLabelDisplay.ALWAYS.value == "always"
+        assert ScatterShape.CIRCLE.value == "symbolCircle"
+        assert LineInterpolation.LINEAR.value == "linear"
+        assert ConnectorLineType.STRAIGHT.value == "straight"
 
 
 class TestEnumImportsChartsLevel:
@@ -34,11 +34,11 @@ class TestEnumImportsChartsLevel:
             ValueLabelPlacement,
         )
 
-        # Verify they are the correct types
-        assert hasattr(GridDisplay, "OFF")
-        assert hasattr(ValueLabelPlacement, "OUTSIDE")
-        assert hasattr(ScatterSize, "FIXED")
-        assert hasattr(RegressionMethod, "LINEAR")
+        # Verify they are the real enums, not look-alikes
+        assert GridDisplay.OFF.value == "off"
+        assert ValueLabelPlacement.OUTSIDE.value == "outside"
+        assert ScatterSize.FIXED.value == "fixed"
+        assert RegressionMethod.LINEAR.value == "linear"
 
 
 class TestEnumImportsEnumsLevel:
@@ -53,11 +53,11 @@ class TestEnumImportsEnumsLevel:
             SymbolStyle,
         )
 
-        # Verify they are the correct types
-        assert hasattr(GridLabelPosition, "AUTO")
-        assert hasattr(GridLabelAlign, "LEFT")
-        assert hasattr(SymbolStyle, "FILL")
-        assert hasattr(ArrowHead, "LINES")
+        # Verify they are the real enums, not look-alikes
+        assert GridLabelPosition.AUTO.value == "auto"
+        assert GridLabelAlign.LEFT.value == "left"
+        assert SymbolStyle.FILL.value == "fill"
+        assert ArrowHead.LINES.value == "lines"
 
 
 class TestEnumValues:
