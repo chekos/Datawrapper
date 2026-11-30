@@ -801,8 +801,10 @@ class BaseChart(BaseModel):
         self,
         *,
         width: int | None = None,
-        height: int | None = None,
+        height: int | Literal["auto"] | None = None,
         plain: bool = False,
+        unit: Literal["px", "mm", "inch"] = "px",
+        mode: Literal["rgb", "cmyk"] = "rgb",
         scale: int = 1,
         zoom: int = 2,
         transparent: bool = False,
@@ -822,8 +824,10 @@ class BaseChart(BaseModel):
 
         Args:
             width: Width of visualization in pixels. If not specified, uses chart width.
-            height: Height of visualization in pixels. If not specified, uses chart height.
+            height: Height of visualization in pixels, or "auto" to let Datawrapper size the height from the chart content. If not specified, uses chart height.
             plain: If True, exports only the visualization without header/footer.
+            unit: Unit for measurements: "px", "mm", or "inch".
+            mode: Color mode: "rgb" or "cmyk".
             scale: Size multiplier that changes actual dimensions (e.g., 2 = 2x size).
             zoom: Resolution multiplier for sharper output at same visual size (e.g., 2 = 2x DPI).
             transparent: If True, exports with transparent background.
@@ -858,11 +862,18 @@ class BaseChart(BaseModel):
                 "No chart_id set. Use create() first or set chart_id manually."
             )
 
+        # Validate parameters
+        if unit not in ("px", "mm", "inch"):
+            raise ValueError(f"Invalid unit: {unit}. Must be 'px', 'mm', or 'inch'.")
+        if mode not in ("rgb", "cmyk"):
+            raise ValueError(f"Invalid mode: {mode}. Must be 'rgb' or 'cmyk'.")
+
         client = self._get_client(access_token)
 
         # Build query parameters with PNG-specific defaults
         params = {
-            "unit": "px",
+            "unit": unit,
+            "mode": mode,
             "plain": str(plain).lower(),
             "scale": str(scale),
             "zoom": str(zoom),
@@ -902,7 +913,7 @@ class BaseChart(BaseModel):
         self,
         *,
         width: int | None = None,
-        height: int | None = None,
+        height: int | Literal["auto"] | None = None,
         plain: bool = False,
         unit: Literal["px", "mm", "inch"] = "px",
         mode: Literal["rgb", "cmyk"] = "rgb",
@@ -925,7 +936,7 @@ class BaseChart(BaseModel):
 
         Args:
             width: Width of visualization. If not specified, uses chart width.
-            height: Height of visualization. If not specified, uses chart height.
+            height: Height of visualization, or "auto" to let Datawrapper size the height from the chart content. If not specified, uses chart height.
             plain: If True, exports only the visualization without header/footer.
             unit: Unit for measurements: "px", "mm", or "inch".
             mode: Color mode: "rgb" or "cmyk".
@@ -1012,8 +1023,9 @@ class BaseChart(BaseModel):
         self,
         *,
         width: int | None = None,
-        height: int | None = None,
+        height: int | Literal["auto"] | None = None,
         plain: bool = False,
+        unit: Literal["px", "mm", "inch"] = "px",
         scale: int = 1,
         zoom: int = 2,
         transparent: bool = False,
@@ -1033,8 +1045,9 @@ class BaseChart(BaseModel):
 
         Args:
             width: Width of visualization. If not specified, uses chart width.
-            height: Height of visualization. If not specified, uses chart height.
+            height: Height of visualization, or "auto" to let Datawrapper size the height from the chart content. If not specified, uses chart height.
             plain: If True, exports only the visualization without header/footer.
+            unit: Unit for measurements: "px", "mm", or "inch".
             scale: Size multiplier that changes actual dimensions (e.g., 2 = 2x size).
             zoom: Resolution multiplier for sharper output at same visual size (e.g., 2 = 2x DPI).
             transparent: If True, exports with transparent background.
@@ -1067,11 +1080,15 @@ class BaseChart(BaseModel):
                 "No chart_id set. Use create() first or set chart_id manually."
             )
 
+        # Validate parameters
+        if unit not in ("px", "mm", "inch"):
+            raise ValueError(f"Invalid unit: {unit}. Must be 'px', 'mm', or 'inch'.")
+
         client = self._get_client(access_token)
 
         # Build query parameters
         params = {
-            "unit": "px",
+            "unit": unit,
             "plain": str(plain).lower(),
             "scale": str(scale),
             "zoom": str(zoom),
