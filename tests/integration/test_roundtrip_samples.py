@@ -44,11 +44,17 @@ KNOWN_CHANGES = {
     "metadata.visualize.grid-lines": "text 'show' becomes a plain true",
     "metadata.visualize.grid-lines-x.type": "'ticks' is blanked",
     "metadata.visualize.custom-area-fills[*].useMixedColors": "false written as true",
+    "metadata.visualize.categoryLabels.*": (
+        "area chart category labels: 'direct' position and enabled replaced by defaults"
+    ),
 }
 
 # Settings the library fills in with its own defaults.
 KNOWN_INVENTED = {
     "metadata.visualize.text-annotations[*].width": "default width",
+    "metadata.visualize.text-annotations[*].bg": "default background",
+    "metadata.visualize.text-annotations[*].showDesktop": "default visibility",
+    "metadata.visualize.text-annotations[*].showMobile": "default visibility",
     "metadata.visualize.overlays[*].showInColorKey": "default legend setting",
     "metadata.visualize.custom-area-fills[*].interpolation": "default line shape",
     "metadata.visualize.fixed-shape": "default shape",
@@ -68,16 +74,6 @@ KNOWN_DROPPED = {
     "metadata.visualize.text-annotations[*].connectorLine.*": (
         "disabled connector line is left out"
     ),
-}
-
-# Samples the library cannot write back out at all. Datawrapper stores some
-# numbers as text or decimals where the library insists on whole numbers.
-CANNOT_SERIALIZE = {
-    ("area", "migration"): "range annotation opacity is text",
-    ("area", "plastic"): "text annotation dx is text",
-    ("area", "population"): "range annotation opacity is text",
-    ("line", "covid"): "text annotation dy is a decimal",
-    ("line", "crypto"): "range annotation opacity is text",
 }
 
 # Samples whose second save differs from the first.
@@ -106,9 +102,7 @@ def _param(key: tuple[str, str], broken: dict[tuple[str, str], str]):
     return pytest.param(*key, id="-".join(key), marks=marks)
 
 
-@pytest.mark.parametrize(
-    ("chart_dir", "name"), [_param(k, CANNOT_SERIALIZE) for k in ALL_SAMPLES]
-)
+@pytest.mark.parametrize(("chart_dir", "name"), [_param(k, {}) for k in ALL_SAMPLES])
 def test_sample_survives_round_trip(chart_dir: str, name: str) -> None:
     """Settings survive, and nothing is lost or made up without a known reason."""
     assert_round_trip(
@@ -124,7 +118,7 @@ def test_sample_survives_round_trip(chart_dir: str, name: str) -> None:
 
 @pytest.mark.parametrize(
     ("chart_dir", "name"),
-    [_param(k, {**CANNOT_SERIALIZE, **UNSTABLE}) for k in ALL_SAMPLES],
+    [_param(k, UNSTABLE) for k in ALL_SAMPLES],
 )
 def test_second_save_matches_first(chart_dir: str, name: str) -> None:
     """Reading a saved chart back in and saving again gives the same result."""
