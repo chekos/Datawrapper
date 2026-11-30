@@ -43,6 +43,10 @@ uv run ruff check
 uv run ty check
 ```
 
+`make type-regression` runs `ty` on tiny good and bad programs (in `tests/type_checking/`) with the
+real rules from `pyproject.toml`, so the rules can't be quietly weakened. It needs the `dev` group
+and is skipped when `ty` isn't installed.
+
 Tests run in random order (`pytest-randomly`) so hidden dependencies between tests show up, and a run
 no longer stops at the first failure. To repeat an order that failed, pass the seed printed at the top
 of the run: `uv run pytest -p randomly --randomly-seed=123`. Use `make test-parallel` for a faster run.

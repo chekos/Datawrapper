@@ -77,6 +77,12 @@ Static types are checked with `ty` (`make type-check`), configured in
 `[tool.ty]` in `pyproject.toml`. Prefer precise type hints over `Any`; add
 `# ty: ignore[...]` comments only with a reason.
 
+`make type-regression` (also part of `make check`) runs `ty` on tiny valid and
+invalid programs in `tests/type_checking/` using the real `[tool.ty.rules]`, so
+the rules cannot be silently weakened. It needs the `dev` group and skips when
+`ty` is missing. Adding or removing a rule in `pyproject.toml` requires
+updating those tests.
+
 ## Testing
 
 - Put fast, isolated validation in `tests/unit/`.
