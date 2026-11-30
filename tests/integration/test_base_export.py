@@ -610,6 +610,7 @@ class TestExportHeightUnitMode:
         """Test unit defaults to px and can be overridden."""
         assert _export_params(fmt)["unit"] == "px"
         assert _export_params(fmt, unit="mm")["unit"] == "mm"
+        assert _export_params(fmt, unit="inch")["unit"] == "inch"
 
     @pytest.mark.parametrize("fmt", ["png", "svg"])
     def test_invalid_unit_raises(self, fmt):

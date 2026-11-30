@@ -41,10 +41,13 @@ class TestAuthAndHeaders:
         Datawrapper(access_token="other").get(URL)
         assert dw_api.calls[0].request.headers["Authorization"] == "Bearer other"
 
-    def test_extra_headers_override_defaults(self, dw_api, dw_client):
+    @pytest.mark.parametrize("verb", ["post", "patch", "put", "delete"])
+    def test_extra_headers_override_defaults(self, dw_api, dw_client, verb):
         """Extra headers are merged in and can replace the defaults."""
-        dw_api.post(URL, json={})
-        dw_client.post(URL, extra_headers={"accept": "text/csv", "x-test": "1"})
+        dw_api.add(verb.upper(), URL, json={})
+        getattr(dw_client, verb)(
+            URL, extra_headers={"accept": "text/csv", "x-test": "1"}
+        )
         headers = dw_api.calls[0].request.headers
         assert headers["accept"] == "text/csv"
         assert headers["x-test"] == "1"
