@@ -32,7 +32,7 @@ def test_create_sample_bar_chart_with_datawrapper():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "bar" / "european-turnout.json"
     )
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         sample_data = json.load(f)
 
     # Extract chart configuration from sample
@@ -151,7 +151,6 @@ def test_create_sample_bar_chart_with_datawrapper():
     print(f"🔗 You can view the chart at: {public_url}")
 
     # Verify the chart was created successfully
-    assert chart_id is not None
     assert len(chart_id) > 0
     assert chart.chart_id == chart_id
 
@@ -224,7 +223,6 @@ def test_create_simple_bar_chart_with_api():
     print(f"🌐 Simple Chart URL: {public_url}")
 
     # Basic assertions
-    assert chart_id is not None
     assert len(chart_id) > 0
     assert public_url.startswith("https://")
 
@@ -252,7 +250,7 @@ def test_create_happiness_scores_bar_chart_with_datawrapper():
     sample_json_path = (
         Path(__file__).parent.parent / "samples" / "bar" / "happiness-scores.json"
     )
-    with open(sample_json_path) as f:
+    with Path(sample_json_path).open() as f:
         sample_data = json.load(f)
 
     # Extract chart configuration from sample
@@ -283,7 +281,7 @@ def test_create_happiness_scores_bar_chart_with_datawrapper():
     # Convert overlays dict to list format expected by BarChart
     # The overlays dict has overlay IDs as keys, we need to extract the overlay configs
     overlays_list = []
-    for _overlay_id, overlay_config in overlays_config.items():
+    for overlay_config in overlays_config.values():
         overlays_list.append(
             {
                 "type": overlay_config.get("type"),
@@ -371,7 +369,6 @@ def test_create_happiness_scores_bar_chart_with_datawrapper():
     print(f"🔗 You can view the chart at: {public_url}")
 
     # Verify the chart was created successfully
-    assert chart_id is not None
     assert len(chart_id) > 0
     assert chart.chart_id == chart_id
 

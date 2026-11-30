@@ -31,9 +31,9 @@ class NegativeColor(BaseSerializer):
 
         Example:
             >>> NegativeColor.serialize("#FF0000")
-            {'enabled': True, 'value': '#FF0000'}
+            {'value': '#FF0000', 'enabled': True}
             >>> NegativeColor.serialize(None)
-            {'enabled': False, 'value': ''}
+            {'value': '', 'enabled': False}
         """
         return {
             "value": color if color else "",
@@ -53,9 +53,9 @@ class NegativeColor(BaseSerializer):
         Example:
             >>> NegativeColor.deserialize({"enabled": True, "value": "#FF0000"})
             '#FF0000'
-            >>> NegativeColor.deserialize({"enabled": False, "value": "#E31A1C"})
+            >>> print(NegativeColor.deserialize({"enabled": False, "value": "#E31A1C"}))
             None
-            >>> NegativeColor.deserialize(None)
+            >>> print(NegativeColor.deserialize(None))
             None
         """
         if not isinstance(api_obj, dict):

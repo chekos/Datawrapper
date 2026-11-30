@@ -29,7 +29,7 @@ class BaseSerializer(ABC):
 
     @staticmethod
     @abstractmethod
-    def serialize(*args: Any, **kwargs: Any) -> Any:
+    def serialize(*args: Any, **kwargs: Any) -> object:
         """Convert Python objects to Datawrapper API format.
 
         This method should be implemented by subclasses to handle the
@@ -50,7 +50,7 @@ class BaseSerializer(ABC):
 
     @staticmethod
     @abstractmethod
-    def deserialize(*args: Any, **kwargs: Any) -> Any:
+    def deserialize(*args: Any, **kwargs: Any) -> object:
         """Convert Datawrapper API format to Python objects.
 
         This method should be implemented by subclasses to handle the

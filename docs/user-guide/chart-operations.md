@@ -150,6 +150,37 @@ Path("chart.pdf").write_bytes(pdf_data)
 Path("chart.svg").write_bytes(svg_data)
 ```
 
+To render an export with a different theme, pass the theme's slug. The chart itself is not changed:
+
+```python
+png_data = chart.export_png(theme="my-other-theme")
+```
+
+Charts such as bar charts size their own height from their data. Pass `height="auto"` to let Datawrapper decide, and use `unit` (`"px"`, `"mm"` or `"inch"`) on any format. PNG and PDF exports also accept `mode` (`"rgb"` or `"cmyk"`):
+
+```python
+png_data = chart.export_png(width=930, height="auto")
+png_cmyk = chart.export_png(unit="mm", mode="cmyk")
+svg_data = chart.export_svg(width=720, height="auto")
+```
+
+Some chart types, such as bar charts, stacked bar charts and arrow plots, size their own height from their data. Check the `sizes_own_height` attribute to decide whether to export with `height="auto"`:
+
+```python
+height = "auto" if chart.sizes_own_height else 846
+png_data = chart.export_png(width=930, height=height)
+```
+
+To make several sizes at once, use `export_variants`. It takes a name for each `(width, height)` pair and returns a dictionary of name to bytes. Charts that size their own height are exported with `height="auto"` automatically. Extra options such as `theme` apply to every export, and `format="svg"` switches the output:
+
+```python
+files = chart.export_variants(
+    {"square": (1080, 1080), "tall": (1080, 1920)},
+    theme="my-other-theme",
+)
+Path("square.png").write_bytes(files["square"])
+```
+
 ## Compatibility for maps, tables and newer Datawrapper types
 
 The object-oriented API is the preferred path for chart types that have dedicated

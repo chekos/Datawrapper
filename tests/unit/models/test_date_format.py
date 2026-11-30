@@ -143,13 +143,13 @@ class TestDateFormatEnum:
     def test_all_enum_members_accessible(self):
         """Test that all enum members are accessible."""
         # Test a few key members from each category
-        assert hasattr(DateFormat, "YEAR_FULL")
-        assert hasattr(DateFormat, "MONTH_ABBREVIATED")
-        assert hasattr(DateFormat, "YEAR_QUARTER")
-        assert hasattr(DateFormat, "LOCALE_DATE_LONG")
-        assert hasattr(DateFormat, "DAY_OF_WEEK_FULL")
-        assert hasattr(DateFormat, "HOUR_24_PADDED")
-        assert hasattr(DateFormat, "TIMEZONE_OFFSET")
+        assert DateFormat.YEAR_FULL.value == "YYYY"
+        assert DateFormat.MONTH_ABBREVIATED.value == "MMM"
+        assert DateFormat.YEAR_QUARTER.value == "YYYY [Q]Q"
+        assert DateFormat.LOCALE_DATE_LONG.value == "LL"
+        assert DateFormat.DAY_OF_WEEK_FULL.value == "dddd"
+        assert DateFormat.HOUR_24_PADDED.value == "HH"
+        assert DateFormat.TIMEZONE_OFFSET.value == "Z"
 
         # Test that we can iterate over all members
         all_formats = list(DateFormat)
@@ -157,6 +157,5 @@ class TestDateFormatEnum:
 
     def test_enum_docstring(self):
         """Test that the enum has proper documentation."""
-        assert DateFormat.__doc__ is not None
         assert "date" in DateFormat.__doc__.lower()
         assert "format" in DateFormat.__doc__.lower()

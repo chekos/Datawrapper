@@ -21,7 +21,7 @@ from datawrapper.charts import (
 )
 
 
-def test_get_chart_line_chart(clean_env):
+def test_get_chart_line_chart():
     """Test get_chart returns LineChart for d3-lines type."""
     # Create a mock Datawrapper client
     mock_client = MagicMock(spec=Datawrapper)
@@ -427,9 +427,9 @@ def _mock_api_client(chart_metadata: dict, csv: str) -> MagicMock:
 def test_get_chart_multiple_column_sample_without_mocked_get():
     """A real multiple-columns chart resolves to MultipleColumnChart end to end."""
     samples = Path(__file__).parent.parent / "samples" / "multiple_column"
-    with open(samples / "jobs.json") as f:
+    with Path(samples / "jobs.json").open() as f:
         chart_metadata = json.load(f)["chart"]["crdt"]["data"]
-    with open(samples / "jobs.csv") as f:
+    with Path(samples / "jobs.csv").open() as f:
         csv = f.read()
     mock_client = _mock_api_client(chart_metadata, csv)
 

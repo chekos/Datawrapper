@@ -34,11 +34,11 @@ def get_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
 
     Example:
         >>> from datawrapper import get_chart
-        >>> chart = get_chart("abc123")
-        >>> print(type(chart))
+        >>> chart = get_chart("abc123")  # doctest: +SKIP
+        >>> print(type(chart))  # doctest: +SKIP
         <class 'datawrapper.charts.line.LineChart'>
-        >>> chart.title = "Updated Title"
-        >>> chart.update()
+        >>> chart.title = "Updated Title"  # doctest: +SKIP
+        >>> chart.update()  # doctest: +SKIP
     """
     # Import here to avoid circular imports
     from datawrapper import Datawrapper

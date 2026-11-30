@@ -78,7 +78,14 @@ class AreaFill(BaseModel):
     @field_validator("opacity")
     @classmethod
     def validate_opacity(cls, v: float) -> float:
-        """Validate that opacity is between 0.0 and 1.0."""
+        """Validate that opacity is between 0.0 and 1.0.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if not 0.0 <= v <= 1.0:
             raise ValueError(
                 f"Invalid opacity: {v}. Must be between 0.0 and 1.0 (inclusive)"
@@ -109,7 +116,14 @@ class AreaFill(BaseModel):
     def validate_interpolation(
         cls, v: LineInterpolation | str
     ) -> LineInterpolation | str:
-        """Validate that interpolation is a valid LineInterpolation value."""
+        """Validate that interpolation is a valid LineInterpolation value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in LineInterpolation]
             if v not in valid_values:
@@ -124,6 +138,9 @@ class AreaFill(BaseModel):
 
         If a user provides a color_negative value (not None),
         automatically enable use_mixed_colors to make the feature work as expected.
+
+        Returns:
+            The result.
         """
         # Only auto-enable if color_negative is provided and use_mixed_colors is False
         if self.color_negative is not None and not self.use_mixed_colors:
@@ -135,6 +152,9 @@ class AreaFill(BaseModel):
 
         Note: The 'id' field is not included in the output as it's used as the dict key.
         Only includes colorNegative if it's not None.
+
+        Returns:
+            The serialized data as a dictionary.
         """
         result = {
             "from": self.from_column,
@@ -214,7 +234,14 @@ class LineSymbol(BaseModel):
     @field_validator("enabled")
     @classmethod
     def validate_enabled(cls, v: bool) -> bool:
-        """Validate that enabled is not explicitly set to False."""
+        """Validate that enabled is not explicitly set to False.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if v is False:
             raise ValueError(
                 "LineSymbol.enabled cannot be False. To disable symbols, omit the symbols field entirely."
@@ -270,7 +297,14 @@ class LineValueLabel(BaseModel):
     @field_validator("enabled")
     @classmethod
     def validate_enabled(cls, v: bool) -> bool:
-        """Validate that enabled is not explicitly set to False."""
+        """Validate that enabled is not explicitly set to False.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if v is False:
             raise ValueError(
                 "LineValueLabel.enabled cannot be False. To disable value labels, omit the value_labels field entirely."
@@ -331,7 +365,14 @@ class Line(BaseModel):
     def validate_interpolation(
         cls, v: LineInterpolation | str
     ) -> LineInterpolation | str:
-        """Validate that interpolation is a valid LineInterpolation value."""
+        """Validate that interpolation is a valid LineInterpolation value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in LineInterpolation]
             if v not in valid_values:
@@ -367,6 +408,12 @@ class Line(BaseModel):
         """Validate width is a valid value.
 
         Accepts LineWidth enum values or raw API string values.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
         """
         # If it's already a LineWidth enum, it's valid
         if isinstance(v, LineWidth):
@@ -388,6 +435,12 @@ class Line(BaseModel):
         """Validate dash is a valid value.
 
         Accepts LineDash enum values, raw API string values, or None.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
         """
         # None is valid (no dashing)
         if v is None:
@@ -686,7 +739,14 @@ class LineChart(
     def validate_interpolation(
         cls, v: LineInterpolation | str
     ) -> LineInterpolation | str:
-        """Validate that interpolation is a valid LineInterpolation value."""
+        """Validate that interpolation is a valid LineInterpolation value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in LineInterpolation]
             if v not in valid_values:
@@ -814,7 +874,14 @@ class LineChart(
     @field_validator("plot_height_mode")
     @classmethod
     def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value."""
+        """Validate that plot_height_mode is a valid PlotHeightMode value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in PlotHeightMode]
             if v not in valid_values:
@@ -849,6 +916,12 @@ class LineChart(
         convenience color names a column that is also present in color_category,
         the values must match. Raising here avoids silently choosing one source
         over the other for ambiguous input.
+
+        Returns:
+            The resulting dictionary.
+
+        Raises:
+            ValueError: If the input is not valid.
         """
         color_category = dict(self.color_category)
         for column, color in self._color_category_from_lines(lines).items():
@@ -864,7 +937,11 @@ class LineChart(
         return color_category
 
     def serialize_model(self) -> dict[str, Any]:
-        """Serialize the model to a dictionary."""
+        """Serialize the model to a dictionary.
+
+        Returns:
+            The serialized data as a dictionary.
+        """
         # Call the parent class's serialize_model method
         model = super().serialize_model()
         line_configs = self._validated_lines()
@@ -933,7 +1010,6 @@ class LineChart(
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
-            chart_data: The CSV data from the chart data endpoint
 
         Returns:
             Dictionary that can be used to initialize the LineChart model

@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 import datawrapper
-from tests.utils import _test_class
+from tests.utils import assert_examples_round_trip
 
 
 class TestColumnFormat:
@@ -12,7 +12,7 @@ class TestColumnFormat:
 
     def test_column_format_basic_validation(self):
         """Test basic ColumnFormat validation."""
-        _test_class(datawrapper.ColumnFormat)
+        assert_examples_round_trip(datawrapper.ColumnFormat)
 
     def test_column_format_defaults(self):
         """Test ColumnFormat default values."""

@@ -61,6 +61,7 @@ test = [
     "pytest-asyncio",
     "pytest-timeout",
     "pytest-xdist",
+    "pytest-randomly",
     "pytest-env",
     "factory-boy",
     "faker",
@@ -91,6 +92,8 @@ exclude = [
 ]
 
 [tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
 select = [
     "E",    # pycodestyle
     "F",    # pyflakes
@@ -99,16 +102,71 @@ select = [
     "I",    # isort - import sorting
     "UP",   # pyupgrade - modern Python idioms
     "N",    # pep8-naming - naming conventions
+    "ANN",  # flake8-annotations - type annotations
+    "YTT",  # flake8-2020 - sys.version_info checks
+    "S",    # flake8-bandit - security issues
+    "BLE",  # flake8-blind-except - blind except statements
+    "FA",   # flake8-future-annotations - future annotations
+    "ICN",  # flake8-import-conventions - import conventions
+    "PIE",  # flake8-pie - misc lints
     "Q",    # flake8-quotes - quote consistency
+    "RSE",  # flake8-raise - raise statement improvements
+    "RET",  # flake8-return - return statement improvements
+    "SLOT", # flake8-slots - __slots__ usage
+    "SIM",  # flake8-simplify - code simplification
+    "TID",  # flake8-tidy-imports - tidy imports
+    "PTH",  # flake8-use-pathlib - pathlib usage
+    "FLY",  # flynt - f-string conversion
+    "PERF", # perflint - performance improvements
+    "PGH003", # Require rule-specific type ignores
+    "PGH004", # Require rule-specific noqa comments
+    "RUF",  # ruff-specific rules
+    "T10",  # flake8-debugger - leftover breakpoint() and pdb calls
+    "D2",   # pydocstyle - blank lines and indentation in docstrings
+    "D3",   # pydocstyle - quotes and backslashes in docstrings
+    "D4",   # pydocstyle - summary lines and section names
+    "DOC201", # pydoclint - Returns section missing
+    "DOC501", # pydoclint - Raises section missing
+    "DOC102", # pydoclint - Args names an argument the function lacks
 ]
 ignore = [
-    "D100",
-    "D104",
     "E203",
     "E501",
     "D400",
     "D401",
-    "D202"
+    "D202",
+    "S101",    # Allow assert
+    "SIM103",  # Allow for True/False returns after a test
+    "SIM108",  # Don't force ternary expressions
+    "SIM117",  # Allow for nested with statements
+    "PERF401", # For for appending to a list
+    "RUF001",  # Allow for curly quotes
+    "RUF003",  # Allow for dashes in comments
+    "RUF005",  # Allow for adding lists
+    "UP042",   # The package supports Python 3.10, which has no StrEnum
+]
+
+[tool.ruff.lint.flake8-annotations]
+# Pydantic models and the serializer base class pass arbitrary keyword
+# arguments straight through, so `**kwargs: Any` is the honest type.
+allow-star-arg-any = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# MONOTONE_X and CURVED are deliberate aliases of MONOTONE for users.
+"datawrapper/charts/enums/interpolation.py" = ["PIE796"]
+"tests/*" = [
+    "D",       # Docstring style is not enforced in tests
+    "DOC",     # Docstring sections are not enforced in tests
+    "ANN",     # Annotations
+    "S105",    # Possible hardcoded password
+    "S106",    # Possible hardcoded password argument
+    "S108",    # Temp directory
+    "S110",    # Cleanup and expected-failure tests deliberately swallow errors
+    "S311",    # Random values are only used to build unique test names
+    "BLE001",  # Same as S110: cleanup code ignores any error
 ]
 
 [tool.ruff.format]
@@ -163,7 +221,6 @@ addopts = [
     "--cov-report=html",
     "--cov-report=xml",
     "--tb=short",
-    "--maxfail=1",
 ]
 markers = [
     "unit: Unit tests (fast, isolated)",
@@ -171,11 +228,13 @@ markers = [
     "functional: Functional tests (end-to-end)",
     "api: API tests (external dependencies)",
     "slow: Slow running tests",
+    "type_checking: Runs ty on small programs with the real type rules (needs the dev group)",
 ]
 filterwarnings = [
     "error",
-    "ignore::UserWarning",
-    "ignore::DeprecationWarning",
+    # The library's own deprecated Datawrapper client methods (create_chart,
+    # get_chart, ...) are still exercised on purpose by the functional tests.
+    "ignore:.*\\(\\) is deprecated (and will|for chart types):DeprecationWarning",
 ]
 
 [tool.coverage.run]

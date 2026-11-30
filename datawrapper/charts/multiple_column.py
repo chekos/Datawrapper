@@ -83,7 +83,11 @@ class MultipleColumnPanel(BaseModel):
     )
 
     def serialize_model(self) -> dict[str, Any]:
-        """Serialize the panel to the value stored under its column key."""
+        """Serialize the panel to the value stored under its column key.
+
+        Returns:
+            The serialized data as a dictionary.
+        """
         return self.model_dump(
             by_alias=True,
             exclude={"column"},
@@ -298,7 +302,7 @@ class MultipleColumnXRangeAnnotation(MultipleColumnRangeAnnotation):
     and validates that both x0 and x1 are provided.
     """
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         data.setdefault("type", "x")
         data.setdefault("display", "range")
         super().__init__(**data)
@@ -319,7 +323,7 @@ class MultipleColumnYRangeAnnotation(MultipleColumnRangeAnnotation):
     and validates that both y0 and y1 are provided.
     """
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         data.setdefault("type", "y")
         data.setdefault("display", "range")
         super().__init__(**data)
@@ -340,7 +344,7 @@ class MultipleColumnXLineAnnotation(MultipleColumnRangeAnnotation):
     and validates that x0 is provided.
     """
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         data.setdefault("type", "x")
         data.setdefault("display", "line")
         super().__init__(**data)
@@ -359,7 +363,7 @@ class MultipleColumnYLineAnnotation(MultipleColumnRangeAnnotation):
     and validates that y0 is provided.
     """
 
-    def __init__(self, **data):
+    def __init__(self, **data: Any) -> None:
         data.setdefault("type", "y")
         data.setdefault("display", "line")
         super().__init__(**data)
@@ -439,6 +443,12 @@ class MultipleColumnChart(
 
         Accepts both the Datawrapper API's keyed dictionary shape and the
         wrapper's historical list-of-dicts shape for backwards compatibility.
+
+        Returns:
+            The result.
+
+        Raises:
+            TypeError: If the input is not valid.
         """
         if not value:
             return []
@@ -622,7 +632,14 @@ class MultipleColumnChart(
     @field_validator("plot_height_mode")
     @classmethod
     def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value."""
+        """Validate that plot_height_mode is a valid PlotHeightMode value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in PlotHeightMode]
             if v not in valid_values:
@@ -638,6 +655,9 @@ class MultipleColumnChart(
 
         This ensures that when annotations are passed as dicts, they are converted
         to the proper annotation class so that serialize_model() includes the plot field.
+
+        Returns:
+            The result.
         """
         if not v:
             return []
@@ -661,6 +681,9 @@ class MultipleColumnChart(
 
         This ensures that when annotations are passed as dicts, they are converted
         to the proper annotation class so that serialize_model() includes the plot field.
+
+        Returns:
+            The result.
         """
         if not v:
             return []
@@ -754,7 +777,11 @@ class MultipleColumnChart(
     )
 
     def serialize_model(self) -> dict[str, Any]:
-        """Serialize the model to a dictionary."""
+        """Serialize the model to a dictionary.
+
+        Returns:
+            The serialized data as a dictionary.
+        """
         # Call the parent class's serialize_model method
         model = super().serialize_model()
 
@@ -835,7 +862,6 @@ class MultipleColumnChart(
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
-            chart_data: The CSV data from the chart data endpoint
 
         Returns:
             Dictionary that can be used to initialize the MultipleColumnChart model
