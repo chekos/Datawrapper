@@ -108,11 +108,17 @@ class TestMultipleColumnReaders:
         assert self._read({"grid-lines-x": {"enabled": False}})["x_grid"] == "off"
         assert self._read({"grid-lines-x": "bad"})["x_grid"] == "off"
 
-    def test_grid_lines_text_and_bool(self) -> None:
-        """Only the text 'show' or a true value turn the y grid on."""
-        assert self._read({"grid-lines": "show"})["y_grid"] is True
-        assert self._read({"grid-lines": True})["y_grid"] is True
-        assert self._read({"grid-lines": False})["y_grid"] is False
+    @pytest.mark.parametrize("value", ["on", "off", "ticks"])
+    def test_y_grid_is_read_from_the_y_grid_setting(self, value: str) -> None:
+        """The y grid comes from "y-grid", the setting Datawrapper draws it from."""
+        assert self._read({"y-grid": value})["y_grid"] == value
+
+    @pytest.mark.parametrize("old", ["show", "on", "off", "hide", True, False])
+    def test_old_grid_lines_key_is_ignored(self, old: object) -> None:
+        """Datawrapper ignores "grid-lines" for this chart type, so reading must too."""
+        assert self._read({"y-grid": "off", "grid-lines": old})["y_grid"] == "off"
+        assert self._read({"y-grid": "on", "grid-lines": old})["y_grid"] == "on"
+        assert "y_grid" not in self._read({"grid-lines": old})
 
     def test_y_axis_labels_object_and_fallback(self) -> None:
         """The yAxisLabels object wins; otherwise the plain fields are used."""
@@ -144,12 +150,17 @@ class TestMultipleColumnReaders:
         assert (read[0]["x0"], read[0]["x1"], read[0]["plot"]) == (1, 2, "A")
         assert read[0]["show_in_all_plots"] is True
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason="y grid 'on' is saved as 'on' but read back as False (only 'show' counts)",
-    )
-    def test_y_grid_on_is_kept(self) -> None:
-        """Known bug: the default y grid is switched off by a save and read."""
-        chart = MultipleColumnChart(title="t", data=DATA, y_grid="on")
+    @pytest.mark.parametrize("value", ["on", "off", "ticks"])
+    def test_y_grid_survives_a_save_and_read(self, value: str) -> None:
+        """A chart keeps its y grid when it is saved and read back."""
+        chart = MultipleColumnChart(title="t", data=DATA, y_grid=value)
         init = MultipleColumnChart.deserialize_model(chart.serialize_model())
-        assert init["y_grid"] in (True, "on")
+        assert init["y_grid"] == value
+
+    @pytest.mark.parametrize("value", ["on", "off", "ticks"])
+    def test_y_grid_is_written_only_as_y_grid(self, value: str) -> None:
+        """The y grid is saved as "y-grid"; the ignored "grid-lines" key is not written."""
+        chart = MultipleColumnChart(title="t", data=DATA, y_grid=value)
+        visualize = chart.serialize_model()["metadata"]["visualize"]
+        assert visualize["y-grid"] == value
+        assert "grid-lines" not in visualize

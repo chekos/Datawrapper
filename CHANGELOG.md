@@ -22,6 +22,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Keep a `MultipleColumnChart`'s y grid when a fetched chart is saved again.
+  The chart read `y_grid` from the old `grid-lines` key, which Datawrapper
+  ignores for this chart type, so a chart with the grid on read back as off and
+  `update()` turned the grid off. It now reads and writes `y-grid`, the setting
+  Datawrapper draws the grid from, and no longer writes `grid-lines`.
 - Accept annotation numbers the Datawrapper editor stores as strings or
   decimals: `RangeAnnotation.opacity` (`"10"`) and `TextAnnotation.dx` and
   `dy` (`"3"`, `-29.5`). Charts with such annotations loaded with `get()` but
