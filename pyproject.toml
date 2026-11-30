@@ -61,6 +61,7 @@ test = [
     "pytest-asyncio",
     "pytest-timeout",
     "pytest-xdist",
+    "pytest-randomly",
     "pytest-env",
     "factory-boy",
     "faker",
@@ -220,7 +221,6 @@ addopts = [
     "--cov-report=html",
     "--cov-report=xml",
     "--tb=short",
-    "--maxfail=1",
 ]
 markers = [
     "unit: Unit tests (fast, isolated)",
@@ -231,8 +231,9 @@ markers = [
 ]
 filterwarnings = [
     "error",
-    "ignore::UserWarning",
-    "ignore::DeprecationWarning",
+    # The library's own deprecated Datawrapper client methods (create_chart,
+    # get_chart, ...) are still exercised on purpose by the functional tests.
+    "ignore:.*\\(\\) is deprecated (and will|for chart types):DeprecationWarning",
 ]
 
 [tool.coverage.run]

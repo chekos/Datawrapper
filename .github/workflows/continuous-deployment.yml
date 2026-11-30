@@ -72,6 +72,10 @@ jobs:
         name: Run tests
         run: make test UV_PYTHON=${{ matrix.python }}
 
+      - id: doctests
+        name: Run doctests
+        run: make doctest UV_PYTHON=${{ matrix.python }}
+
       - name: Verify package distribution
         if: matrix.python == '3.13'
         run: make package-verify PACKAGE=datawrapper UV_PYTHON=${{ matrix.python }}

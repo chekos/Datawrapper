@@ -1,0 +1,17 @@
+# Modules whose >>> examples run in CI. One path per line, relative to the
+# repository root. Add a module only after its examples pass.
+datawrapper/charts/enums/annos.py
+datawrapper/charts/enums/grid_display.py
+datawrapper/charts/enums/grid_label.py
+datawrapper/charts/enums/interpolation.py
+datawrapper/charts/enums/plot_height.py
+datawrapper/charts/enums/replace_flags.py
+datawrapper/charts/enums/scatter_shape.py
+datawrapper/charts/enums/symbol_shape.py
+datawrapper/charts/enums/text_align.py
+datawrapper/charts/enums/value_label.py
+datawrapper/charts/serializers/base.py
+datawrapper/charts/serializers/color_category.py
+datawrapper/charts/serializers/custom_range.py
+datawrapper/charts/serializers/plot_height.py
+datawrapper/charts/serializers/replace_flags.py

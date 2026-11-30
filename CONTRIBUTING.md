@@ -30,7 +30,8 @@ Run the full local validation suite before opening a pull request:
 
 ```bash
 make check   # ruff lint/format, ty, deptry, zizmor
-make test    # pytest
+make test    # pytest, in random order
+make doctest # the >>> examples in docstrings
 make build   # sdist and wheel
 ```
 
@@ -41,6 +42,16 @@ typing; both are handled via pre-commit (ty on push). You can run either manuall
 uv run ruff check
 uv run ty check
 ```
+
+Tests run in random order (`pytest-randomly`) so hidden dependencies between tests show up, and a run
+no longer stops at the first failure. To repeat an order that failed, pass the seed printed at the top
+of the run: `uv run pytest -p randomly --randomly-seed=123`. Use `make test-parallel` for a faster run.
+
+The `>>>` examples in docstrings are tested too. The modules checked are listed in
+`tests/doctest_modules.txt`; add a module there once its examples pass.
+
+Warnings are errors in tests, except for the library's own deprecated `Datawrapper` client methods,
+which the functional tests call on purpose. Fix any other warning rather than ignoring it.
 
 See `AGENTS.md` for the full set of `make` targets, including `make check` (fast, non-mutating
 checks) and `make verify` (the full local CI suite).
