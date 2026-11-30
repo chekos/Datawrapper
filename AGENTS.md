@@ -44,6 +44,7 @@ make check   # Fast, non-mutating lint, format, and type checks
 make verify  # Full local CI suite: checks, tests, build, and docs
 make test-serial  # Debug tests without parallel workers
 make test-parallel  # Use for the full, independent test suite
+make doctest  # Run docstring examples for modules in tests/doctest_modules.txt
 ```
 
 Use `make fix` or `make format` only when changes to source files are
@@ -76,16 +77,40 @@ Static types are checked with `ty` (`make type-check`), configured in
 `[tool.ty]` in `pyproject.toml`. Prefer precise type hints over `Any`; add
 `# ty: ignore[...]` comments only with a reason.
 
+`make type-regression` (also part of `make check`) runs `ty` on tiny valid and
+invalid programs in `tests/type_checking/` using the real `[tool.ty.rules]`, so
+the rules cannot be silently weakened. It needs the `dev` group and skips when
+`ty` is missing. Adding or removing a rule in `pyproject.toml` requires
+updating those tests.
+
 ## Testing
 
 - Put fast, isolated validation in `tests/unit/`.
 - Put mocked multi-component behavior in `tests/integration/` or
   `tests/functional/`.
+- The folder sets the `unit`/`integration`/`functional` marker automatically (a hook in
+  `tests/conftest.py`). Do not add those markers by hand; collection fails for test files outside
+  those folders or with a conflicting marker.
+- Every test runs without `DATAWRAPPER_ACCESS_TOKEN` (an automatic fixture clears it, including the
+  copy the client captures at import). Set one inside the test when needed.
+- Assert real values or mock arguments, not `is not None`, `hasattr`, or bare `assert_called_once()`.
 - Mark tests that require the real Datawrapper API with `@pytest.mark.api`
   and a `DATAWRAPPER_ACCESS_TOKEN` skip guard. The default local and CI test
   runs must pass without credentials.
 - Prefer `responses`, `pytest-mock`, or `unittest.mock` over live HTTP calls
   for regression tests.
+- Tests run in random order (`pytest-randomly`) and do not stop at the first
+  failure. Tests must not depend on order; reproduce a failure with
+  `--randomly-seed=<seed>`.
+- Warnings are errors, except the library's own deprecated `Datawrapper`
+  client method warnings. Do not add broader ignores.
+- Docstring `>>>` examples are tested for modules listed in
+  `tests/doctest_modules.txt` (`make doctest`). They must pass without network
+  or credentials. Modules whose examples need the API are marked
+  `# doctest: +SKIP` and listed in `tests/doctest_unverified_modules.txt`.
+  `tests/unit/test_doctest_inventory.py` requires every source module with a
+  `>>>` example to be in exactly one of the two lists. For new API-dependent
+  examples, use `+SKIP` or a plain indented block without `>>>`.
 - When fixing a bug, add a regression test that would fail before the fix.
 
 ## Documentation

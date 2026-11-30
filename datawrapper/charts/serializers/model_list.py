@@ -28,8 +28,11 @@ class ModelListSerializer:
             ...     TextAnnotation(x=0, y=0, text="Label 1"),
             ...     {"x": 1, "y": 1, "text": "Label 2"},
             ... ]
-            >>> ModelListSerializer.serialize(annotations, TextAnnotation)
-            [{'x': 0, 'y': 0, 'text': 'Label 1', ...}, {'x': 1, 'y': 1, 'text': 'Label 2', ...}]
+            >>> result = ModelListSerializer.serialize(annotations, TextAnnotation)
+            >>> [item["text"] for item in result]
+            ['Label 1', 'Label 2']
+            >>> [item["position"] for item in result]
+            [{'x': 0, 'y': 0}, {'x': 1, 'y': 1}]
         """
         result: list[dict[str, Any]] = []
         for item in items:

@@ -19,7 +19,7 @@ def policy_poll_json():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "scatter" / "policy-poll.json"
     )
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         data = json.load(f)
         return data["chart"]["crdt"]["data"]
 
@@ -30,7 +30,7 @@ def policy_poll_csv():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "scatter" / "policy-poll.csv"
     )
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         return f.read()
 
 
@@ -52,7 +52,6 @@ def test_scatter_plot_deserialize_with_text_annotations(
         chart = ScatterPlot.get("test-id", access_token="test-token")
 
         # Verify the chart was created successfully
-        assert chart is not None
         assert isinstance(chart, ScatterPlot)
         assert chart.title == "Which party has a better policy? &nbsp;&nbsp; (Copy)"
 

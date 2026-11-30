@@ -16,13 +16,14 @@ class LineWidth(str, Enum):
         INVISIBLE: Hidden line
 
     Examples:
+        >>> from datawrapper.charts import Line
         >>> # Using enum (recommended - avoids confusion)
-        >>> Line(column="sales", width=LineWidth.THICK)  # ✓ Clearly 4px
-        >>> Line(column="sales", width=LineWidth.THINNEST)  # ✓ Clearly 1px
+        >>> line = Line(column="sales", width=LineWidth.THICK)  # ✓ Clearly 4px
+        >>> line = Line(column="sales", width=LineWidth.THINNEST)  # ✓ Clearly 1px
 
         >>> # Using raw API values (works but confusing)
-        >>> Line(column="sales", width="style2")  # 4px (thick, not thin!)
-        >>> Line(column="sales", width="style3")  # 1px (thinnest, not thickest!)
+        >>> line = Line(column="sales", width="style2")  # 4px (thick, not thin!)
+        >>> line = Line(column="sales", width="style3")  # 1px (thinnest, not thickest!)
     """
 
     THINNEST = "style3"  # 1px - ⚠️ Highest number, thinnest line!

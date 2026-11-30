@@ -1,15 +1,15 @@
 import pytest
 
 import datawrapper
-from tests.utils import _test_class
+from tests.utils import assert_examples_round_trip
 
 
 def test_annotate():
-    _test_class(datawrapper.Annotate)
+    assert_examples_round_trip(datawrapper.Annotate)
 
 
 def test_column_format():
-    _test_class(datawrapper.ColumnFormat)
+    assert_examples_round_trip(datawrapper.ColumnFormat)
 
     # Expect an error when no column is provided
     with pytest.raises(ValueError):
@@ -33,7 +33,7 @@ def test_column_format():
 
 
 def test_transform():
-    _test_class(datawrapper.Transform)
+    assert_examples_round_trip(datawrapper.Transform)
 
     # Expect an error when upload_method isn't in the literal
     with pytest.raises(ValueError):
@@ -45,11 +45,11 @@ def test_transform():
 
 
 def test_describe():
-    _test_class(datawrapper.Describe)
+    assert_examples_round_trip(datawrapper.Describe)
 
 
 def test_base_chart():
-    _test_class(datawrapper.BaseChart)
+    assert_examples_round_trip(datawrapper.BaseChart)
 
     # Expect an error when base chart types are provided
     with pytest.raises(ValueError):

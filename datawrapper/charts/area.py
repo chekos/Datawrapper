@@ -214,7 +214,14 @@ class AreaChart(
     def validate_interpolation(
         cls, v: LineInterpolation | str
     ) -> LineInterpolation | str:
-        """Validate that interpolation is a valid LineInterpolation value."""
+        """Validate that interpolation is a valid LineInterpolation value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in LineInterpolation]
             if v not in valid_values:
@@ -226,7 +233,14 @@ class AreaChart(
     @field_validator("plot_height_mode")
     @classmethod
     def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value."""
+        """Validate that plot_height_mode is a valid PlotHeightMode value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in PlotHeightMode]
             if v not in valid_values:
@@ -234,7 +248,11 @@ class AreaChart(
         return v
 
     def serialize_model(self) -> dict[str, Any]:
-        """Serialize the model to a dictionary."""
+        """Serialize the model to a dictionary.
+
+        Returns:
+            The serialized data as a dictionary.
+        """
         # Call the parent class's serialize_model method
         model = super().serialize_model()
 

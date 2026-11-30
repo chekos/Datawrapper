@@ -4,6 +4,7 @@ These tests use mocked API calls to verify the export_png, export_pdf, and expor
 methods work correctly without requiring actual API access.
 """
 
+from typing import ClassVar
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -37,7 +38,7 @@ class TestExportPNG:
 
             # Verify
             assert result == b"PNG_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             # Get the mock client that was created
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
@@ -79,7 +80,7 @@ class TestExportPNG:
 
             # Verify
             assert result == b"PNG_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             params = call_args[1]["params"]
@@ -118,7 +119,7 @@ class TestExportPNG:
 
             # Verify
             assert result == b"PNG_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with("custom_token")
 
 
 class TestExportPDF:
@@ -147,7 +148,7 @@ class TestExportPDF:
 
             # Verify
             assert result == b"PDF_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             assert (
@@ -198,7 +199,7 @@ class TestExportPDF:
 
             # Verify
             assert result == b"PDF_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             params = call_args[1]["params"]
@@ -246,7 +247,7 @@ class TestExportPDF:
 
             # Verify
             assert result == b"PDF_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with("custom_token")
 
 
 class TestExportSVG:
@@ -276,7 +277,7 @@ class TestExportSVG:
             # Verify
             assert result == b"<svg>SVG_DATA</svg>"
             assert isinstance(result, bytes)
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             assert (
@@ -322,7 +323,7 @@ class TestExportSVG:
 
             # Verify
             assert result == b"<svg>SVG_DATA</svg>"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             url = call_args[0][0]
@@ -370,7 +371,7 @@ class TestExportSVG:
 
             # Verify
             assert result == b"<svg>SVG_DATA</svg>"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with("custom_token")
 
 
 class TestExportMethodComparison:
@@ -400,7 +401,7 @@ class TestExportMethodComparison:
             # Verify both produce bytes
             assert isinstance(result_new, bytes)
             assert result_new == b"PNG_IMAGE_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
 
     def test_all_export_methods_return_bytes(self):
         """Test that all export methods return bytes."""
@@ -469,7 +470,7 @@ class TestExportParameterValidation:
 
             # Verify
             assert result == b"PNG_DATA"
-            mock_get_client.assert_called_once()
+            mock_get_client.assert_called_once_with(None)
             mock_client = created_clients[0]
             call_args = mock_client.get.call_args
             params = call_args[1]["params"]
@@ -528,3 +529,164 @@ class TestExportParameterValidation:
 
             # Verify both calls were made
             assert mock_get_client.call_count == 2
+
+
+class TestExportTheme:
+    """Test the optional theme parameter on export methods."""
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_theme_sent_when_provided(self, fmt):
+        """Test that theme is sent as a query parameter when provided."""
+        mock_client = MagicMock()
+        mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+        mock_client.get.return_value = b"DATA"
+
+        with patch(
+            "datawrapper.charts.base.BaseChart._get_client",
+            return_value=mock_client,
+        ):
+            chart = BarChart(title="Test Chart")
+            chart.chart_id = "abc123"
+            result = getattr(chart, f"export_{fmt}")(theme="my-theme")
+
+        assert result == b"DATA"
+        params = mock_client.get.call_args[1]["params"]
+        assert params["theme"] == "my-theme"
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_theme_absent_when_omitted(self, fmt):
+        """Test that no theme parameter is sent by default."""
+        mock_client = MagicMock()
+        mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+        mock_client.get.return_value = b"DATA"
+
+        with patch(
+            "datawrapper.charts.base.BaseChart._get_client",
+            return_value=mock_client,
+        ):
+            chart = BarChart(title="Test Chart")
+            chart.chart_id = "abc123"
+            getattr(chart, f"export_{fmt}")()
+
+        params = mock_client.get.call_args[1]["params"]
+        assert "theme" not in params
+
+
+def _export_params(fmt, **kwargs):
+    """Run an export with a mocked client and return the query params sent."""
+    mock_client = MagicMock()
+    mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+    mock_client.get.return_value = b"DATA"
+    with patch(
+        "datawrapper.charts.base.BaseChart._get_client",
+        return_value=mock_client,
+    ):
+        chart = BarChart(title="Test Chart")
+        chart.chart_id = "abc123"
+        getattr(chart, f"export_{fmt}")(**kwargs)
+    return mock_client.get.call_args[1]["params"]
+
+
+class TestExportHeightUnitMode:
+    """Test the height, unit and mode options on export methods."""
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_height_auto_sent(self, fmt):
+        """Test that height="auto" is passed through."""
+        assert _export_params(fmt, height="auto")["height"] == "auto"
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_height_int_sent(self, fmt):
+        """Test that an integer height is sent as a string."""
+        assert _export_params(fmt, height=600)["height"] == "600"
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_height_absent_by_default(self, fmt):
+        """Test that no height is sent by default."""
+        assert "height" not in _export_params(fmt)
+
+    @pytest.mark.parametrize("fmt", ["png", "svg"])
+    def test_unit_default_and_override(self, fmt):
+        """Test unit defaults to px and can be overridden."""
+        assert _export_params(fmt)["unit"] == "px"
+        assert _export_params(fmt, unit="mm")["unit"] == "mm"
+        assert _export_params(fmt, unit="inch")["unit"] == "inch"
+
+    @pytest.mark.parametrize("fmt", ["png", "svg"])
+    def test_invalid_unit_raises(self, fmt):
+        """Test an invalid unit raises ValueError."""
+        with pytest.raises(ValueError, match="Invalid unit"):
+            _export_params(fmt, unit="furlong")
+
+    def test_png_mode_default_and_override(self):
+        """Test PNG mode defaults to rgb and can be set to cmyk."""
+        assert _export_params("png")["mode"] == "rgb"
+        assert _export_params("png", mode="cmyk")["mode"] == "cmyk"
+
+    def test_png_invalid_mode_raises(self):
+        """Test an invalid PNG mode raises ValueError."""
+        with pytest.raises(ValueError, match="Invalid mode"):
+            _export_params("png", mode="gray")
+
+    def test_svg_has_no_mode(self):
+        """Test SVG exports do not send a mode."""
+        assert "mode" not in _export_params("svg")
+
+
+class TestExportVariants:
+    """Test exporting several sizes in one call."""
+
+    SIZES: ClassVar[dict[str, tuple[int, int]]] = {
+        "square": (1080, 1080),
+        "tall": (1080, 1920),
+    }
+
+    def _run(self, chart_class, **kwargs):
+        mock_client = MagicMock()
+        mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+        mock_client.get.return_value = b"DATA"
+        with patch(
+            "datawrapper.charts.base.BaseChart._get_client",
+            return_value=mock_client,
+        ):
+            chart = chart_class(title="Test Chart")
+            chart.chart_id = "abc123"
+            result = chart.export_variants(self.SIZES, **kwargs)
+        return result, mock_client
+
+    def test_fixed_height_chart_uses_given_heights(self):
+        """Test fixed-height charts send each size's height."""
+        from datawrapper.charts import ColumnChart
+
+        result, client = self._run(ColumnChart)
+        assert result == {"square": b"DATA", "tall": b"DATA"}
+        calls = [c[1]["params"] for c in client.get.call_args_list]
+        assert [(p["width"], p["height"]) for p in calls] == [
+            ("1080", "1080"),
+            ("1080", "1920"),
+        ]
+
+    def test_self_sizing_chart_uses_auto_height(self):
+        """Test self-sizing charts send height=auto."""
+        result, client = self._run(BarChart)
+        calls = [c[1]["params"] for c in client.get.call_args_list]
+        assert [p["height"] for p in calls] == ["auto", "auto"]
+        assert [p["width"] for p in calls] == ["1080", "1080"]
+        assert list(result) == ["square", "tall"]
+
+    def test_options_and_format_passed_through(self):
+        """Test extra options and the svg format reach every export call."""
+        _, client = self._run(BarChart, format="svg", theme="my-theme")
+        for call in client.get.call_args_list:
+            assert call[0][0].endswith("/export/svg")
+            assert call[1]["params"]["theme"] == "my-theme"
+
+    def test_invalid_format_raises(self):
+        """Test an unsupported format raises ValueError."""
+        with pytest.raises(ValueError, match="Invalid format"):
+            self._run(BarChart, format="pdf")
+
+    def test_width_in_options_raises(self):
+        """Test width and height must come from sizes."""
+        with pytest.raises(ValueError, match="through sizes"):
+            self._run(BarChart, width=500)

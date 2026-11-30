@@ -197,7 +197,7 @@ class TestImportAccessibility:
         import datawrapper
 
         assert "get_country_flag" in datawrapper.__all__
-        assert hasattr(datawrapper, "get_country_flag")
+        assert datawrapper.get_country_flag("Brazil") == ":br:"
 
 
 class TestComprehensiveCoverage:

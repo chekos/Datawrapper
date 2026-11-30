@@ -8,7 +8,7 @@ COVERAGE_FAIL_UNDER ?= 80
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
-.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check dependency-check workflow-check manifest-check test test-serial test-parallel coverage build package-check package-verify docs docs-check linkcheck build-docs serve-docs hooks clean
+.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -34,7 +34,7 @@ all: verify ## Run the complete verification suite
 
 check: diff-check lint format-check type-check dependency-check workflow-check ## Run fast, non-mutating code checks
 
-verify: check test manifest-check build docs-check ## Run all local CI checks
+verify: check test doctest manifest-check build docs-check ## Run all local CI checks
 
 diff-check: ## Check the diff for whitespace errors
 	git diff --check
@@ -55,6 +55,9 @@ fix: ## Apply Ruff lint fixes and formatting
 type-check: ## Check static types with ty
 	$(RUN) ty check
 
+type-regression: ## Check that the ty rules still catch mistakes (needs the dev group)
+	$(RUN) --group dev pytest tests/type_checking -m type_checking --no-cov -p no:randomly
+
 dependency-check: ## Check dependency declarations with Deptry
 	$(RUN) deptry .
 
@@ -71,6 +74,9 @@ test-serial: test ## Run tests without parallel workers
 
 test-parallel: ## Run tests with parallel workers
 	$(RUN) pytest -n auto $(TEST_ARGS)
+
+doctest: ## Run the >>> examples in the modules listed in tests/doctest_modules.txt
+	$(RUN) pytest --doctest-modules $$(grep -v '^\#' tests/doctest_modules.txt) -o addopts="" -p no:cacheprovider
 
 coverage: ## Enforce coverage for PACKAGE
 	@test -n "$(PACKAGE)" || { echo "Set PACKAGE to the library import name."; exit 2; }

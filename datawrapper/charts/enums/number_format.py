@@ -23,6 +23,9 @@ class NumberFormat(str, Enum):
     - e+0 = Scientific notation
 
     Examples:
+        >>> from datawrapper.charts import LineChart
+        >>> chart = LineChart(title="Example")
+
         >>> # Using enum (recommended - more readable)
         >>> chart.y_grid_format = NumberFormat.THOUSANDS_SEPARATOR
         >>> chart.value_labels_format = NumberFormat.PERCENT_TWO_DECIMALS

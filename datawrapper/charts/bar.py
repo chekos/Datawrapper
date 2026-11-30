@@ -1,4 +1,4 @@
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -137,6 +137,9 @@ class BarChart(AnnotationsMixin, BaseChart):
             ]
         },
     )
+
+    #: This chart type sizes its own height from its data
+    sizes_own_height: ClassVar[bool] = True
 
     #: The type of datawrapper chart to create
     chart_type: Literal["d3-bars"] = Field(
@@ -389,7 +392,14 @@ class BarChart(AnnotationsMixin, BaseChart):
     def validate_replace_flags(
         cls, v: ReplaceFlagsType | str
     ) -> ReplaceFlagsType | str:
-        """Validate that replace_flags is a valid ReplaceFlagsType value."""
+        """Validate that replace_flags is a valid ReplaceFlagsType value.
+
+        Returns:
+            The validated value.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         if isinstance(v, str):
             valid_values = [e.value for e in ReplaceFlagsType]
             if v not in valid_values:
@@ -399,7 +409,14 @@ class BarChart(AnnotationsMixin, BaseChart):
         return v
 
     def serialize_model(self) -> dict[str, Any]:
-        """Serialize the model to a dictionary."""
+        """Serialize the model to a dictionary.
+
+        Returns:
+            The serialized data as a dictionary.
+
+        Raises:
+            ValueError: If the input is not valid.
+        """
         # Call the parent class's serialize_model method
         model = super().serialize_model()
 

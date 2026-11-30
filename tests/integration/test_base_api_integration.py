@@ -86,8 +86,15 @@ class TestBaseChartAPIIntegration:
             call_args = mock_client.create_chart.call_args
             assert call_args[1]["title"] == "Test Chart"
             assert call_args[1]["chart_type"] == "d3-bars"
-            assert call_args[1]["data"] is not None
-            assert call_args[1]["metadata"] is not None
+            assert call_args[1]["data"] == "x,y\n1,4\n2,5\n3,6\n"
+            assert set(call_args[1]["metadata"]) == {
+                "data",
+                "describe",
+                "visualize",
+                "publish",
+                "annotate",
+                "custom",
+            }
 
     def test_create_chart_invalid_response(self):
         """Test chart creation with invalid API response."""
@@ -137,8 +144,15 @@ class TestBaseChartAPIIntegration:
             assert call_args[1]["chart_id"] == "existing-chart-id"
             assert call_args[1]["title"] == "Updated Chart"
             assert call_args[1]["chart_type"] == "d3-bars"
-            assert call_args[1]["data"] is not None
-            assert call_args[1]["metadata"] is not None
+            assert call_args[1]["data"] == "x,y\n1,7\n2,8\n3,9\n"
+            assert set(call_args[1]["metadata"]) == {
+                "data",
+                "describe",
+                "visualize",
+                "publish",
+                "annotate",
+                "custom",
+            }
 
     def test_update_chart_no_chart_id(self):
         """Test update raises error when no chart_id is set."""
@@ -187,6 +201,7 @@ class TestBaseChartAPIIntegration:
 
             # Verify create_chart was called for chart creation
             mock_client.create_chart.assert_called_once()
+            assert mock_client.create_chart.call_args.kwargs["title"] == chart.title
 
     def test_api_integration_excludes_private_fields(self):
         """Test that chart_id and _client are excluded from serialization."""

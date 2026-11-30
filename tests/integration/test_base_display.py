@@ -8,13 +8,6 @@ from IPython.display import IFrame
 from datawrapper.charts.base import BaseChart
 
 
-def test_base_chart_display_method_exists():
-    """Test that the display method exists on BaseChart."""
-    chart = BaseChart(chart_type="d3-lines", title="Test Chart")
-    assert hasattr(chart, "display")
-    assert callable(chart.display)
-
-
 def test_base_chart_display_requires_chart_id():
     """Test that display raises ValueError when chart_id is not set."""
     chart = BaseChart(chart_type="d3-lines", title="Test Chart")

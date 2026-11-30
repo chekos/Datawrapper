@@ -16,7 +16,7 @@ def european_turnout_sample():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "bar" / "european-turnout.json"
     )
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         return json.load(f)
 
 
@@ -75,7 +75,6 @@ class TestSampleLoading:
 
     def test_load_european_turnout_sample(self, european_turnout_sample):
         """Test that we can load the european turnout sample JSON."""
-        assert european_turnout_sample is not None
         assert isinstance(european_turnout_sample, dict)
 
     def test_sample_has_required_structure(self, european_turnout_sample):
@@ -365,13 +364,13 @@ class TestSampleDeserialization:
         sample_path = (
             Path(__file__).parent.parent / "samples" / "bar" / "happiness-scores.json"
         )
-        with open(sample_path) as f:
+        with Path(sample_path).open() as f:
             chart_metadata = json.load(f)["chart"]["crdt"]["data"]
 
         csv_path = (
             Path(__file__).parent.parent / "samples" / "bar" / "happiness-scores.csv"
         )
-        with open(csv_path) as f:
+        with Path(csv_path).open() as f:
             sample_csv = f.read()
 
         # Mock the Datawrapper client
@@ -403,7 +402,6 @@ class TestSampleDeserialization:
             assert chart.color_column == "Continent"
 
             # Verify overlays exist
-            assert chart.overlays is not None
             assert len(chart.overlays) > 0
 
 
