@@ -11,8 +11,6 @@ from datawrapper.exceptions import FailedRequestError, RateLimitError
 
 from .conftest import API, TOKEN, sent_json, sent_query
 
-pytestmark = pytest.mark.unit
-
 URL = f"{API}/v3/things"
 
 

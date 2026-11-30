@@ -88,6 +88,12 @@ updating those tests.
 - Put fast, isolated validation in `tests/unit/`.
 - Put mocked multi-component behavior in `tests/integration/` or
   `tests/functional/`.
+- The folder sets the `unit`/`integration`/`functional` marker automatically (a hook in
+  `tests/conftest.py`). Do not add those markers by hand; collection fails for test files outside
+  those folders or with a conflicting marker.
+- Every test runs without `DATAWRAPPER_ACCESS_TOKEN` (an automatic fixture clears it, including the
+  copy the client captures at import). Set one inside the test when needed.
+- Assert real values or mock arguments, not `is not None`, `hasattr`, or bare `assert_called_once()`.
 - Mark tests that require the real Datawrapper API with `@pytest.mark.api`
   and a `DATAWRAPPER_ACCESS_TOKEN` skip guard. The default local and CI test
   runs must pass without credentials.

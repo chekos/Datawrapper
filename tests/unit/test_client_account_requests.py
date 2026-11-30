@@ -6,8 +6,6 @@ import pytest
 
 from .conftest import API, sent_json, sent_query
 
-pytestmark = pytest.mark.unit
-
 
 class TestGetRequests:
     """Each read method hits the right URL with exactly the right query."""

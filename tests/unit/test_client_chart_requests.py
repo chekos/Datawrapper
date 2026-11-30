@@ -10,8 +10,6 @@ from datawrapper.exceptions import FailedRequestError, InvalidRequestError
 
 from .conftest import API, TOKEN, sent_json, sent_query
 
-pytestmark = pytest.mark.unit
-
 CHARTS = f"{API}/v3/charts"
 
 

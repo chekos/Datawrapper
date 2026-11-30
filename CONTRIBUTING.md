@@ -79,6 +79,16 @@ uv run pytest tests/functional/test_chart_factory.py -k unsupported
   coverage.
 - Put fast isolated tests in `tests/unit/`, mocked multi-component tests in `tests/integration/`
   or `tests/functional/`, and real API smoke tests behind the `api` marker.
+- Do not add `@pytest.mark.unit`, `integration` or `functional` yourself. The folder decides: the
+  marker is added automatically, and pytest stops with a clear message if a test file sits outside
+  `tests/unit/`, `tests/integration/`, `tests/functional/` or `tests/type_checking/`, or if a test
+  carries a layer marker that disagrees with its folder. Unknown markers are errors
+  (`--strict-markers`).
+- Every test starts without `DATAWRAPPER_ACCESS_TOKEN`, and the token the client read when it was
+  imported is reset too (an automatic fixture in `tests/conftest.py`). Set a token inside the test
+  (`monkeypatch.setenv` or the `env_with_token` fixture). Only tests marked `api` keep the real one.
+- Check real output. Avoid `assert x is not None`, `hasattr` checks, and bare `assert_called_once()`;
+  assert the value, or the arguments the mock received.
 
 ## Before submitting
 

@@ -9,7 +9,6 @@ from datawrapper import BarChart, RangeAnnotation, TextAnnotation
 class TestChartCreationWorkflow:
     """Test complete chart creation workflows."""
 
-    @pytest.mark.integration
     def test_bar_chart_creation_workflow(self, sample_dataframe):
         """Test complete bar chart creation workflow."""
         # Create chart
@@ -32,7 +31,6 @@ class TestChartCreationWorkflow:
         assert "title" in serialized
         assert serialized["title"] == "Integration Test Chart"
 
-    @pytest.mark.integration
     def test_chart_with_annotations_workflow(self, sample_dataframe):
         """Test chart creation with annotations."""
         # Create annotations
@@ -69,7 +67,6 @@ class TestChartCreationWorkflow:
         assert len(metadata["visualize"]["text-annotations"]) == 1
         assert len(metadata["visualize"]["range-annotations"]) == 1
 
-    @pytest.mark.integration
     def test_data_validation_workflow(self):
         """Test data validation in chart creation workflow."""
         # Test with valid data
@@ -90,7 +87,6 @@ class TestChartCreationWorkflow:
         serialized = chart.serialize_model()
         assert "metadata" in serialized
 
-    @pytest.mark.integration
     def test_chart_update_workflow(self, simple_bar_chart):
         """Test chart update workflow."""
         original_title = simple_bar_chart.title
@@ -112,7 +108,6 @@ class TestChartCreationWorkflow:
         assert serialized["title"] == "Updated Title"
         assert len(serialized["metadata"]["visualize"]["text-annotations"]) == 1
 
-    @pytest.mark.integration
     def test_multiple_chart_types_workflow(self, sample_dataframe):
         """Test workflow with multiple chart configurations."""
         charts = []
@@ -147,7 +142,6 @@ class TestChartCreationWorkflow:
             assert "metadata" in serialized
             assert "title" in serialized
 
-    @pytest.mark.integration
     @pytest.mark.slow
     def test_large_dataset_workflow(self, large_dataframe):
         """Test workflow with large dataset."""
@@ -166,7 +160,6 @@ class TestChartCreationWorkflow:
         assert isinstance(serialized, dict)
         assert "metadata" in serialized
 
-    @pytest.mark.integration
     def test_chart_serialization_roundtrip(self, simple_bar_chart):
         """Test complete serialization roundtrip."""
         # Serialize chart
@@ -194,7 +187,6 @@ class TestChartCreationWorkflow:
 class TestChartValidationWorkflow:
     """Test chart validation workflows."""
 
-    @pytest.mark.integration
     def test_invalid_data_handling(self, invalid_data_samples):
         """Test handling of invalid data in workflow."""
         for data_type, invalid_data in invalid_data_samples.items():
@@ -208,7 +200,6 @@ class TestChartValidationWorkflow:
                 )
                 assert len(chart.data) == 0
 
-    @pytest.mark.integration
     def test_annotation_validation_workflow(self):
         """Test annotation validation in complete workflow."""
         # Create chart
@@ -231,7 +222,6 @@ class TestChartValidationWorkflow:
         assert len(serialized["metadata"]["visualize"]["text-annotations"]) == 1
         assert len(serialized["metadata"]["visualize"]["range-annotations"]) == 1
 
-    @pytest.mark.integration
     def test_chart_metadata_workflow(self, chart_metadata_samples):
         """Test chart metadata handling workflow."""
         for metadata in chart_metadata_samples.values():
@@ -249,7 +239,6 @@ class TestChartValidationWorkflow:
             assert serialized["type"] == "d3-bars"
 
 
-@pytest.mark.integration
 class TestChartFactoryIntegration:
     """Test chart factory integration."""
 

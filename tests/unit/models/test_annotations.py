@@ -9,7 +9,6 @@ from datawrapper import ConnectorLine, RangeAnnotation, TextAnnotation
 class TestConnectorLine:
     """Test ConnectorLine model."""
 
-    @pytest.mark.unit
     def test_connector_line_defaults(self):
         """Test ConnectorLine with default values."""
         connector = ConnectorLine()
@@ -26,7 +25,6 @@ class TestConnectorLine:
         assert connector.inherit_color is False
         assert connector.target_padding == 4
 
-    @pytest.mark.unit
     def test_connector_line_custom_values(self):
         """Test ConnectorLine with custom values."""
         connector = ConnectorLine(
@@ -50,19 +48,16 @@ class TestConnectorLine:
         assert connector.inherit_color is True
         assert connector.target_padding == 8
 
-    @pytest.mark.unit
     def test_connector_line_invalid_type(self):
         """Test ConnectorLine with invalid type."""
         with pytest.raises(ValidationError):
             ConnectorLine(type="invalid")
 
-    @pytest.mark.unit
     def test_connector_line_invalid_stroke(self):
         """Test ConnectorLine with invalid stroke."""
         with pytest.raises(ValidationError):
             ConnectorLine(stroke=5)
 
-    @pytest.mark.unit
     def test_connector_line_serialization(self, assert_valid_serialization):
         """Test ConnectorLine serialization."""
         connector = ConnectorLine(type="curveLeft", stroke=2)
@@ -72,7 +67,6 @@ class TestConnectorLine:
 class TestTextAnnotation:
     """Test TextAnnotation model."""
 
-    @pytest.mark.unit
     def test_text_annotation_minimal(self):
         """Test TextAnnotation with minimal required fields."""
         annotation = TextAnnotation(text="Test", x=10, y=20)
@@ -94,7 +88,6 @@ class TestTextAnnotation:
         assert annotation.show_desktop is True
         assert annotation.mobile_fallback is False
 
-    @pytest.mark.unit
     def test_text_annotation_full(self):
         """Test TextAnnotation with all fields."""
         connector = ConnectorLine()
@@ -136,19 +129,16 @@ class TestTextAnnotation:
         assert isinstance(annotation.connector_line, ConnectorLine)
         assert annotation.mobile_fallback is True
 
-    @pytest.mark.unit
     def test_text_annotation_empty_text(self):
         """Test TextAnnotation with empty text."""
         with pytest.raises(ValidationError):
             TextAnnotation(text="", x=10, y=20)
 
-    @pytest.mark.unit
     def test_text_annotation_invalid_align(self):
         """Test TextAnnotation with invalid alignment."""
         with pytest.raises(ValidationError):
             TextAnnotation(text="Test", x=10, y=20, align="invalid")
 
-    @pytest.mark.unit
     def test_text_annotation_serialization(self):
         """Test TextAnnotation serialization without connector line."""
         annotation = TextAnnotation(
@@ -166,7 +156,6 @@ class TestTextAnnotation:
         # connectorLine should NOT be present when None (enabled by presence pattern)
         assert "connectorLine" not in serialized
 
-    @pytest.mark.unit
     def test_text_annotation_serialization_with_connector(self):
         """Test TextAnnotation serialization with connector line."""
         connector = ConnectorLine(type="curveLeft", stroke=2)
@@ -193,7 +182,6 @@ class TestTextAnnotation:
         assert serialized["connectorLine"]["stroke"] == 2
         assert serialized["connectorLine"]["enabled"] is True
 
-    @pytest.mark.unit
     def test_text_annotation_connector_line_dict(self):
         """Test TextAnnotation with connector line as dict."""
         connector_dict = {"type": "curveRight", "stroke": 2}
@@ -209,7 +197,6 @@ class TestTextAnnotation:
         )  # Always True when present
         assert serialized["connectorLine"]["stroke"] == 2
 
-    @pytest.mark.unit
     def test_text_annotation_with_fixture(self, text_annotation):
         """Test TextAnnotation using fixture."""
         assert isinstance(text_annotation, TextAnnotation)
@@ -237,7 +224,6 @@ class TestTextAnnotation:
 class TestRangeAnnotation:
     """Test RangeAnnotation model."""
 
-    @pytest.mark.unit
     def test_range_annotation_minimal(self):
         """Test RangeAnnotation with minimal required fields."""
         annotation = RangeAnnotation(x0=0, x1=10, y0=0, y1=10)
@@ -253,7 +239,6 @@ class TestRangeAnnotation:
         assert annotation.stroke_type == "solid"
         assert annotation.stroke_width == 2
 
-    @pytest.mark.unit
     def test_range_annotation_full(self):
         """Test RangeAnnotation with all fields."""
         annotation = RangeAnnotation(
@@ -280,31 +265,26 @@ class TestRangeAnnotation:
         assert annotation.stroke_type == "dashed"
         assert annotation.stroke_width == 3
 
-    @pytest.mark.unit
     def test_range_annotation_invalid_type(self):
         """Test RangeAnnotation with invalid type."""
         with pytest.raises(ValidationError):
             RangeAnnotation(type="z", x0=0, x1=10, y0=0, y1=10)
 
-    @pytest.mark.unit
     def test_range_annotation_invalid_display(self):
         """Test RangeAnnotation with invalid display."""
         with pytest.raises(ValidationError):
             RangeAnnotation(display="invalid", x0=0, x1=10, y0=0, y1=10)
 
-    @pytest.mark.unit
     def test_range_annotation_invalid_stroke_type(self):
         """Test RangeAnnotation with invalid stroke type."""
         with pytest.raises(ValidationError):
             RangeAnnotation(strokeType="invalid", x0=0, x1=10, y0=0, y1=10)
 
-    @pytest.mark.unit
     def test_range_annotation_invalid_stroke_width(self):
         """Test RangeAnnotation with invalid stroke width."""
         with pytest.raises(ValidationError):
             RangeAnnotation(strokeWidth=5, x0=0, x1=10, y0=0, y1=10)
 
-    @pytest.mark.unit
     def test_range_annotation_serialization(self):
         """Test RangeAnnotation serialization."""
         annotation = RangeAnnotation(
@@ -330,7 +310,6 @@ class TestRangeAnnotation:
         assert serialized["position"]["y1"] == 40
         assert serialized["strokeType"] == "dotted"
 
-    @pytest.mark.unit
     def test_range_annotation_with_fixture(
         self, range_annotation, assert_valid_serialization
     ):
@@ -344,7 +323,6 @@ class TestRangeAnnotation:
         assert 50 <= range_annotation.y1 <= 100
         assert_valid_serialization(range_annotation)
 
-    @pytest.mark.unit
     def test_range_annotation_string_positions(self):
         """Test RangeAnnotation with string positions (for data values)."""
         annotation = RangeAnnotation(x0="Category A", x1="Category C", y0=0, y1=100)
@@ -354,7 +332,6 @@ class TestRangeAnnotation:
         assert annotation.y0 == 0
         assert annotation.y1 == 100
 
-    @pytest.mark.unit
     @pytest.mark.parametrize(
         "annotation_type,expected",
         [
@@ -367,7 +344,6 @@ class TestRangeAnnotation:
         annotation = RangeAnnotation(type=annotation_type, x0=0, x1=10, y0=0, y1=10)
         assert annotation.type == expected
 
-    @pytest.mark.unit
     @pytest.mark.parametrize(
         "display_type,expected",
         [

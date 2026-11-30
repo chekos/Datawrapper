@@ -18,7 +18,7 @@ from datawrapper.charts import (
 )
 
 
-def test_get_chart_line_chart(clean_env):
+def test_get_chart_line_chart():
     """Test get_chart returns LineChart for d3-lines type."""
     # Create a mock Datawrapper client
     mock_client = MagicMock(spec=Datawrapper)

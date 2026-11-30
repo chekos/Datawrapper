@@ -12,7 +12,6 @@ from datawrapper import BarChart, RangeAnnotation, TextAnnotation
 class TestEndToEndWorkflows:
     """Test complete end-to-end workflows."""
 
-    @pytest.mark.functional
     def test_complete_chart_creation_and_publication_workflow(self, sample_dataframe):
         """Test complete workflow from data to published chart."""
         # Step 1: Create chart with data
@@ -59,7 +58,6 @@ class TestEndToEndWorkflows:
         assert axes["labels"] == "labels"
         assert axes["bars"] == "values"
 
-    @pytest.mark.functional
     def test_data_processing_workflow(self):
         """Test data processing from raw data to chart-ready format."""
         # Step 1: Start with messy real-world data
@@ -95,7 +93,6 @@ class TestEndToEndWorkflows:
         assert serialized["metadata"]["axes"]["labels"] == "Country Name"
         assert serialized["metadata"]["axes"]["bars"] == "GDP (Billions)"
 
-    @pytest.mark.functional
     def test_annotation_workflow(self, sample_dataframe):
         """Test complete annotation workflow."""
         # Step 1: Create base chart
@@ -146,7 +143,6 @@ class TestEndToEndWorkflows:
         assert range_annos[1]["type"] == "x"
         assert range_annos[1]["color"] == "#FF00FF"
 
-    @pytest.mark.functional
     def test_chart_customization_workflow(self, sample_dataframe):
         """Test complete chart customization workflow."""
         # Step 1: Create chart with basic customizations
@@ -198,7 +194,6 @@ class TestEndToEndWorkflows:
         assert visualize["show-color-key"] is True
         assert len(visualize["color-category"]["map"]) == 3
 
-    @pytest.mark.functional
     def test_error_handling_workflow(self):
         """Test error handling in complete workflows."""
         # Test 1: Valid chart creation with minimal required fields
@@ -235,7 +230,6 @@ class TestEndToEndWorkflows:
         assert serialized["title"] == "Annotation Error Test"
         assert "metadata" in serialized
 
-    @pytest.mark.functional
     @pytest.mark.slow
     def test_performance_workflow(self, large_dataframe):
         """Test performance with large datasets."""
@@ -270,7 +264,6 @@ class TestEndToEndWorkflows:
         assert len(serialized["metadata"]["visualize"]["text-annotations"]) == 10
         assert len(serialized["metadata"]["visualize"]["range-annotations"]) == 5
 
-    @pytest.mark.functional
     def test_json_export_workflow(self, simple_bar_chart):
         """Test JSON export workflow."""
         # Step 1: Add some annotations
@@ -298,7 +291,6 @@ class TestEndToEndWorkflows:
         text_anno = visualize["text-annotations"][0]
         assert text_anno["text"] == "Export test"
 
-    @pytest.mark.functional
     def test_chart_comparison_workflow(self, sample_dataframe):
         """Test workflow for comparing different chart configurations."""
         # Step 1: Create multiple chart variants
