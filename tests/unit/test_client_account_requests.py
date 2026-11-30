@@ -77,6 +77,12 @@ class TestGetRequests:
                 "/v3/me/recently-published-charts",
                 {"limit": "7", "offset": "1", "minLastEditStep": "2"},
             ),
+            (
+                "get_my_recently_published_charts",
+                {},
+                "/v3/me/recently-published-charts",
+                {"limit": "100"},
+            ),
             # Oembed
             (
                 "get_oembed",
@@ -237,9 +243,21 @@ class TestGetRequests:
             ("get_user", {"user_id": "42"}, "/v3/users/42", {}),
             (
                 "get_recently_edited_charts",
+                {"user_id": 42},
+                "/v3/users/42/recently-edited-charts",
+                {"limit": "100"},
+            ),
+            (
+                "get_recently_edited_charts",
                 {"user_id": 42, "limit": 5, "offset": 2, "min_last_edit_step": 3},
                 "/v3/users/42/recently-edited-charts",
                 {"limit": "5", "offset": "2", "minLastEditStep": "3"},
+            ),
+            (
+                "get_recently_published_charts",
+                {"user_id": "42", "min_last_edit_step": 2},
+                "/v3/users/42/recently-published-charts",
+                {"limit": "100", "minLastEditStep": "2"},
             ),
             (
                 "get_recently_published_charts",
@@ -352,6 +370,12 @@ class TestPostPatchPutDeleteRequests:
                 {"folder_id": 3, "name": "N"},
                 "/v3/folders/3",
                 {"name": "N"},
+            ),
+            (
+                "update_folder",
+                {"folder_id": 3, "parent_id": 9},
+                "/v3/folders/3",
+                {"parentId": 9},
             ),
             (
                 "update_folder",

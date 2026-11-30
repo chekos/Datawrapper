@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 import datawrapper
-from tests.utils import _test_class
+from tests.utils import assert_examples_round_trip
 
 
 class TestTransform:
@@ -12,7 +12,7 @@ class TestTransform:
 
     def test_transform_basic_validation(self):
         """Test basic Transform validation."""
-        _test_class(datawrapper.Transform)
+        assert_examples_round_trip(datawrapper.Transform)
 
     def test_transform_defaults(self):
         """Test Transform default values."""

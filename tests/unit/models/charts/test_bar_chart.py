@@ -1,10 +1,10 @@
 import datawrapper
-from tests.utils import _test_class
+from tests.utils import assert_examples_round_trip
 
 
 def test_bar_overlay():
-    _test_class(datawrapper.BarOverlay)
+    assert_examples_round_trip(datawrapper.BarOverlay)
 
 
 def test_bar_chart():
-    _test_class(datawrapper.BarChart)
+    assert_examples_round_trip(datawrapper.BarChart)

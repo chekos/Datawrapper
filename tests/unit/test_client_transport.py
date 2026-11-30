@@ -32,6 +32,11 @@ class TestAuthAndHeaders:
         """The helper returns exactly the bearer header."""
         assert dw_client._get_auth_header() == {"Authorization": f"Bearer {TOKEN}"}
 
+    def test_get_auth_header_returns_a_fresh_copy(self, dw_client):
+        """Changing a returned header does not leak into later requests."""
+        dw_client._get_auth_header()["content-type"] = "text/csv"
+        assert "content-type" not in dw_client._get_auth_header()
+
     def test_explicit_token_is_used(self, dw_api):
         """A token passed to the constructor wins over the environment."""
         dw_api.get(URL, json={})
