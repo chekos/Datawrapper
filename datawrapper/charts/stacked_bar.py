@@ -1,6 +1,6 @@
 """Stacked bar chart implementation for Datawrapper API."""
 
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 from pydantic import ConfigDict, Field, field_validator
 
@@ -19,6 +19,9 @@ class StackedBarChart(BaseChart):
         validate_default=True,
         use_enum_values=True,
     )
+
+    #: This chart type sizes its own height from its data
+    sizes_own_height: ClassVar[bool] = True
 
     #: The type of datawrapper chart to create
     chart_type: Literal["d3-bars-stacked"] = Field(
