@@ -528,3 +528,44 @@ class TestExportParameterValidation:
 
             # Verify both calls were made
             assert mock_get_client.call_count == 2
+
+
+class TestExportTheme:
+    """Test the optional theme parameter on export methods."""
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_theme_sent_when_provided(self, fmt):
+        """Test that theme is sent as a query parameter when provided."""
+        mock_client = MagicMock()
+        mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+        mock_client.get.return_value = b"DATA"
+
+        with patch(
+            "datawrapper.charts.base.BaseChart._get_client",
+            return_value=mock_client,
+        ):
+            chart = BarChart(title="Test Chart")
+            chart.chart_id = "abc123"
+            result = getattr(chart, f"export_{fmt}")(theme="my-theme")
+
+        assert result == b"DATA"
+        params = mock_client.get.call_args[1]["params"]
+        assert params["theme"] == "my-theme"
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_theme_absent_when_omitted(self, fmt):
+        """Test that no theme parameter is sent by default."""
+        mock_client = MagicMock()
+        mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+        mock_client.get.return_value = b"DATA"
+
+        with patch(
+            "datawrapper.charts.base.BaseChart._get_client",
+            return_value=mock_client,
+        ):
+            chart = BarChart(title="Test Chart")
+            chart.chart_id = "abc123"
+            getattr(chart, f"export_{fmt}")()
+
+        params = mock_client.get.call_args[1]["params"]
+        assert "theme" not in params

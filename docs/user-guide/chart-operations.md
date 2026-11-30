@@ -150,6 +150,12 @@ Path("chart.pdf").write_bytes(pdf_data)
 Path("chart.svg").write_bytes(svg_data)
 ```
 
+To render an export with a different theme, pass the theme's slug. The chart itself is not changed:
+
+```python
+png_data = chart.export_png(theme="my-other-theme")
+```
+
 ## Compatibility for maps, tables and newer Datawrapper types
 
 The object-oriented API is the preferred path for chart types that have dedicated
