@@ -24,3 +24,5 @@ datawrapper/charts/serializers/negative_color.py
 datawrapper/charts/serializers/plot_height.py
 datawrapper/charts/serializers/replace_flags.py
 datawrapper/charts/serializers/value_labels.py
+datawrapper/charts/models/range_annotations.py
+datawrapper/charts/models/text_annotations.py
