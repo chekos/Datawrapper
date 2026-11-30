@@ -11,7 +11,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from pydantic import ValidationError
 
 from datawrapper import (
     AreaChart,
@@ -42,17 +41,6 @@ SAMPLE_PATHS = sorted(
     path for folder in SAMPLE_CLASSES for path in (SAMPLES_DIR / folder).glob("*.json")
 )
 
-# These samples store annotation numbers as strings or floats ("opacity": "10",
-# "dy": -29.5). The typed annotation models accept them on load but reject them
-# when the chart is serialized again, a separate bug from the one tested here.
-TYPED_ANNOTATION_FAILURES = {
-    "area/migration",
-    "area/plastic",
-    "area/population",
-    "line/covid",
-    "line/crypto",
-}
-
 
 def sample_id(path: Path) -> str:
     """Name a sample by its folder and file stem, e.g. ``bar/happiness-scores``."""
@@ -60,20 +48,8 @@ def sample_id(path: Path) -> str:
 
 
 def typed_sample_params() -> list:
-    """Typed-class cases, marking the known annotation failures as xfail."""
-    params = []
-    for path in SAMPLE_PATHS:
-        marks = []
-        if sample_id(path) in TYPED_ANNOTATION_FAILURES:
-            marks.append(
-                pytest.mark.xfail(
-                    raises=ValidationError,
-                    strict=True,
-                    reason="annotation numbers stored as strings or floats",
-                )
-            )
-        params.append(pytest.param(path, id=sample_id(path), marks=marks))
-    return params
+    """Typed-class cases, one per bundled sample."""
+    return [pytest.param(path, id=sample_id(path)) for path in SAMPLE_PATHS]
 
 
 def load_sample(path: Path) -> dict[str, Any]:
