@@ -4,6 +4,7 @@ These tests use mocked API calls to verify the export_png, export_pdf, and expor
 methods work correctly without requiring actual API access.
 """
 
+from typing import ClassVar
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -634,7 +635,10 @@ class TestExportHeightUnitMode:
 class TestExportVariants:
     """Test exporting several sizes in one call."""
 
-    SIZES = {"square": (1080, 1080), "tall": (1080, 1920)}
+    SIZES: ClassVar[dict[str, tuple[int, int]]] = {
+        "square": (1080, 1080),
+        "tall": (1080, 1920),
+    }
 
     def _run(self, chart_class, **kwargs):
         mock_client = MagicMock()
