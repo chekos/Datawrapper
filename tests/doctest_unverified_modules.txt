@@ -1,0 +1,6 @@
+# Source modules with >>> examples that are marked `# doctest: +SKIP` because
+# they need the Datawrapper API or credentials. Their examples are
+# illustrations and are not run in CI. A module is listed here or in
+# doctest_modules.txt, never both.
+datawrapper/chart_factory.py
+datawrapper/charts/base.py

@@ -93,8 +93,12 @@ Static types are checked with `ty` (`make type-check`), configured in
 - Warnings are errors, except the library's own deprecated `Datawrapper`
   client method warnings. Do not add broader ignores.
 - Docstring `>>>` examples are tested for modules listed in
-  `tests/doctest_modules.txt` (`make doctest`). Add a module once its examples
-  pass.
+  `tests/doctest_modules.txt` (`make doctest`). They must pass without network
+  or credentials. Modules whose examples need the API are marked
+  `# doctest: +SKIP` and listed in `tests/doctest_unverified_modules.txt`.
+  `tests/unit/test_doctest_inventory.py` requires every source module with a
+  `>>>` example to be in exactly one of the two lists. For new API-dependent
+  examples, use `+SKIP` or a plain indented block without `>>>`.
 - When fixing a bug, add a regression test that would fail before the fix.
 
 ## Documentation

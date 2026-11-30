@@ -48,7 +48,9 @@ no longer stops at the first failure. To repeat an order that failed, pass the s
 of the run: `uv run pytest -p randomly --randomly-seed=123`. Use `make test-parallel` for a faster run.
 
 The `>>>` examples in docstrings are tested too. The modules checked are listed in
-`tests/doctest_modules.txt`; add a module there once its examples pass.
+`tests/doctest_modules.txt`; add a module there once its examples pass. Examples that need the API or
+credentials get `# doctest: +SKIP`, and their module is listed in `tests/doctest_unverified_modules.txt`
+instead. A test fails if a module with `>>>` examples is in neither list.
 
 Warnings are errors in tests, except for the library's own deprecated `Datawrapper` client methods,
 which the functional tests call on purpose. Fix any other warning rather than ignoring it.
