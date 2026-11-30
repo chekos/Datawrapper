@@ -411,7 +411,7 @@ class TestExportChart:
         """Test exporting chart as PNG."""
         with (
             patch.object(Datawrapper, "get") as mock_get,
-            patch("builtins.open", create=True) as mock_open,
+            patch("pathlib.Path.open") as mock_open,
         ):
             mock_get.return_value = b"fake png data"
             mock_file = mock_open.return_value.__enter__.return_value
@@ -434,7 +434,7 @@ class TestExportChart:
         """Test exporting chart as PDF."""
         with (
             patch.object(Datawrapper, "get") as mock_get,
-            patch("builtins.open", create=True) as mock_open,
+            patch("pathlib.Path.open") as mock_open,
         ):
             mock_get.return_value = b"fake pdf data"
             mock_file = mock_open.return_value.__enter__.return_value
@@ -456,7 +456,7 @@ class TestExportChart:
         """Test exporting chart as SVG."""
         with (
             patch.object(Datawrapper, "get") as mock_get,
-            patch("builtins.open", create=True) as mock_open,
+            patch("pathlib.Path.open") as mock_open,
         ):
             mock_get.return_value = b"<svg>fake svg data</svg>"
             mock_file = mock_open.return_value.__enter__.return_value

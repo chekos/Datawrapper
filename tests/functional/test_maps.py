@@ -1,6 +1,7 @@
 """Test map creation and manipulation."""
 
 import json
+import pathlib
 from unittest.mock import mock_open, patch
 
 from datawrapper import Datawrapper
@@ -159,7 +160,7 @@ def test_locator_map_areas():
         )
 
         # Open markers
-        with open("./tests/area_markers.json") as f:
+        with pathlib.Path("./tests/area_markers.json").open() as f:
             data = json.load(f)
 
         # Add markers

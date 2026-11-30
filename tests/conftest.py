@@ -1,5 +1,6 @@
 """Pytest configuration and global fixtures for datawrapper-api-classes tests."""
 
+import contextlib
 import json
 import os
 import tempfile
@@ -270,7 +271,7 @@ def temp_config_file():
     yield temp_path
 
     # Cleanup
-    os.unlink(temp_path)
+    Path(temp_path).unlink()
 
 
 @pytest.fixture
@@ -418,10 +419,8 @@ def cleanup_temp_files():
     # Cleanup any temporary files created during tests
     temp_dir = Path(tempfile.gettempdir())
     for temp_file in temp_dir.glob("pytest_*"):
-        try:
+        with contextlib.suppress(OSError):  # Ignore cleanup errors
             temp_file.unlink()
-        except (OSError, PermissionError):
-            pass  # Ignore cleanup errors
 
 
 def pytest_configure(config):

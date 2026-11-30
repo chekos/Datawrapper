@@ -23,7 +23,7 @@ def test_create_sample_bar_chart_mock():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "bar" / "european-turnout.json"
     )
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         sample_data = json.load(f)
 
     # Extract chart configuration from sample

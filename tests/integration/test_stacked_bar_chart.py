@@ -13,7 +13,7 @@ from datawrapper.charts import StackedBarChart
 def load_sample_json(filename: str) -> dict:
     """Load a sample JSON file from tests/samples/stacked_bar/."""
     sample_path = Path(__file__).parent.parent / "samples" / "stacked_bar" / filename
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         data = json.load(f)
         # Extract the actual chart data from the CRDT wrapper
         return data["chart"]["crdt"]["data"]
@@ -22,7 +22,7 @@ def load_sample_json(filename: str) -> dict:
 def load_sample_csv(filename: str) -> str:
     """Load a sample CSV file from tests/samples/stacked_bar/."""
     sample_path = Path(__file__).parent.parent / "samples" / "stacked_bar" / filename
-    with open(sample_path) as f:
+    with Path(sample_path).open() as f:
         return f.read()
 
 

@@ -56,8 +56,7 @@ def test_update_my_account(monkeypatch):
         call_count[0] += 1
         if call_count[0] == 1:
             return mock_account_foobar
-        else:
-            return mock_account_test_user
+        return mock_account_test_user
 
     # Patch the patch method
     monkeypatch.setattr("datawrapper.Datawrapper.patch", mock_patch)
@@ -114,12 +113,11 @@ def test_get_my_recently_edited_charts(monkeypatch):
         call_count[0] += 1
         if call_count[0] == 1:
             return mock_response_default
-        elif call_count[0] == 2:
+        if call_count[0] == 2:
             return mock_response_limit_1
-        elif call_count[0] == 3:
+        if call_count[0] == 3:
             return mock_response_limit_1_offset_2
-        else:
-            return mock_response_min_edit_step_3
+        return mock_response_min_edit_step_3
 
     # Patch the get method
     monkeypatch.setattr("datawrapper.Datawrapper.get", mock_get)
@@ -175,10 +173,9 @@ def test_get_my_recently_published_charts(monkeypatch):
         call_count[0] += 1
         if call_count[0] == 1:
             return mock_response_default
-        elif call_count[0] == 2:
+        if call_count[0] == 2:
             return mock_response_limit_1
-        else:
-            return mock_response_limit_1_offset_2
+        return mock_response_limit_1_offset_2
 
     # Patch the get method
     monkeypatch.setattr("datawrapper.Datawrapper.get", mock_get)
