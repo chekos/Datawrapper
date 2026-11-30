@@ -66,10 +66,31 @@ class RangeAnnotation(BaseModel):
 
     @field_validator("opacity", mode="before")
     @classmethod
-    def parse_opacity(cls, v: Any) -> Any:
-        """Accept opacities the Datawrapper editor stores as numeric strings."""
+    def parse_opacity(cls, v: object) -> object:
+        """Accept opacities the Datawrapper editor stores as numeric strings.
+
+        Args:
+            v: The raw opacity. Numbers pass through unchanged; a numeric string
+                such as ``"10"`` or ``"12.5"`` is converted to a whole number.
+
+        Returns:
+            The opacity as a whole number when ``v`` is a numeric string,
+            otherwise ``v`` unchanged (the next validator checks the 0-100 range).
+
+        Raises:
+            ValueError: If ``v`` is text that is not a finite number.
+
+        Examples:
+            >>> RangeAnnotation(x0="a", x1="b", opacity="10").opacity
+            10
+        """
         if isinstance(v, str):
-            return round(float(v))
+            try:
+                return round(float(v))
+            except OverflowError as error:
+                raise ValueError(
+                    f"opacity must be a finite number, got {v!r}"
+                ) from error
         return v
 
     @field_validator("opacity")

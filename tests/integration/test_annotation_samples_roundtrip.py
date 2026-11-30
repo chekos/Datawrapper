@@ -17,7 +17,7 @@ SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 
 def load_sample(folder: str, name: str) -> dict:
     """Load the chart metadata stored in a sample file."""
-    with open(SAMPLES_DIR / folder / f"{name}.json", encoding="utf-8") as f:
+    with (SAMPLES_DIR / folder / f"{name}.json").open(encoding="utf-8") as f:
         return json.load(f)["chart"]["crdt"]["data"]
 
 

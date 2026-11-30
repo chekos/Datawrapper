@@ -173,8 +173,24 @@ class TextAnnotation(BaseModel):
 
     @field_validator("dx", "dy", mode="before")
     @classmethod
-    def parse_offset(cls, v: Any) -> Any:
-        """Accept offsets the Datawrapper editor stores as numeric strings."""
+    def parse_offset(cls, v: object) -> object:
+        """Accept offsets the Datawrapper editor stores as numeric strings.
+
+        Args:
+            v: The raw ``dx`` or ``dy`` value. Numbers pass through unchanged; a
+                numeric string such as ``"3"`` or ``"-29.5"`` is converted.
+
+        Returns:
+            An ``int`` when ``v`` is a string holding a whole number, a ``float``
+            when it holds a decimal, otherwise ``v`` unchanged.
+
+        Raises:
+            ValueError: If ``v`` is text that is not a number.
+
+        Examples:
+            >>> TextAnnotation(x="a", y="b", text="Note", dx="3", dy="-29.5").dy
+            -29.5
+        """
         if isinstance(v, str):
             number = float(v)
             return int(number) if number.is_integer() else number
