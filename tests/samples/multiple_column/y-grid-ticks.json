@@ -1,0 +1,79 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "publicId": "xxxxx",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "chartHash": "00000000000000000000000000000000",
+        "id": "xxxxx",
+        "type": "multiple-columns",
+        "title": "Widgets made by region",
+        "lastEditStep": 3,
+        "publicVersion": 0,
+        "deleted": false,
+        "forkable": false,
+        "isFork": false,
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "y-grid": "ticks"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 400,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {}
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "utf8": false,
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "lastModifiedAt": "2026-01-01T00:00:00.000Z",
+        "forkedFrom": null,
+        "organizationId": "",
+        "authorId": 0,
+        "workspace": ""
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": "0-1"
+  },
+  "data": "Region,Widgets 2023,Widgets 2024\nNorth,120,135\nSouth,85,90\nEast,60,75\nWest,140,128\n"
+}
