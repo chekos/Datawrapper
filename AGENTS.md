@@ -44,6 +44,7 @@ make check   # Fast, non-mutating lint, format, and type checks
 make verify  # Full local CI suite: checks, tests, build, and docs
 make test-serial  # Debug tests without parallel workers
 make test-parallel  # Use for the full, independent test suite
+make doctest  # Run docstring examples for modules in tests/doctest_modules.txt
 ```
 
 Use `make fix` or `make format` only when changes to source files are
@@ -86,6 +87,14 @@ Static types are checked with `ty` (`make type-check`), configured in
   runs must pass without credentials.
 - Prefer `responses`, `pytest-mock`, or `unittest.mock` over live HTTP calls
   for regression tests.
+- Tests run in random order (`pytest-randomly`) and do not stop at the first
+  failure. Tests must not depend on order; reproduce a failure with
+  `--randomly-seed=<seed>`.
+- Warnings are errors, except the library's own deprecated `Datawrapper`
+  client method warnings. Do not add broader ignores.
+- Docstring `>>>` examples are tested for modules listed in
+  `tests/doctest_modules.txt` (`make doctest`). Add a module once its examples
+  pass.
 - When fixing a bug, add a regression test that would fail before the fix.
 
 ## Documentation
