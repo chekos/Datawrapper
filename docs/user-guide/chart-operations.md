@@ -27,6 +27,27 @@ chart = dw.BarChart(
 chart.create()
 ```
 
+### Footer and logo settings
+
+Your team and theme decide whether a new chart shows the logo, the "Get the data"
+link, the download buttons and the embed button. A chart you create from code
+gets those defaults, the same as one made in the editor. Set a value to override
+the default for that chart:
+
+```python
+chart = dw.BarChart(
+    title="Most Popular Programming Languages 2024",
+    data=data,
+    get_the_data=False,  # no "Get the data" link
+    embed=True,  # show the embed button
+    logo=False,  # no logo
+)
+```
+
+The settings are `logo` (and `logo_id`), `get_the_data`, `download_image`,
+`download_pdf`, `download_svg` and `embed`. A chart fetched with `get_chart()`
+keeps the settings it has.
+
 ## Getting an existing chart
 
 You can retrieve an existing chart with the ID, which is found in its URL.
