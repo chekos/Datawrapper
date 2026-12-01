@@ -165,9 +165,20 @@ def test_delimiter_is_guessed_from_the_first_lines_of_large_data():
     assert len(df) == 5000
 
 
-def test_empty_text_still_raises():
-    with pytest.raises(pd.errors.EmptyDataError):
-        READER.read("")
+@pytest.mark.parametrize("text", ["", "\n", "  \n \t\n"])
+@pytest.mark.parametrize("reader", [READER, ChartDataReader(keep_text=True)])
+def test_a_chart_with_no_data_reads_as_an_empty_table(reader, text):
+    """Datawrapper returns empty text for a chart that has no data yet."""
+    df = reader.read(text)
+    assert isinstance(df, pd.DataFrame)
+    assert df.empty
+    assert list(df.columns) == []
+
+
+def test_header_only_data_keeps_its_columns():
+    df = READER.read("a,b\n")
+    assert list(df.columns) == ["a", "b"]
+    assert len(df) == 0
 
 
 def test_chardet_stays_below_6_for_requests():
@@ -314,3 +325,30 @@ def test_messy_chart_data_is_uploaded_back_as_it_was_read():
     text_columns = ["county", "fips", "label", "population"]
     assert uploaded[text_columns].equals(original[text_columns])
     assert [float(value) for value in uploaded["rate"]] == [20.5, 3.1, 7.0]
+
+
+def test_chart_get_on_a_chart_with_no_data_returns_an_empty_table():
+    metadata = {"id": "abc12", "type": "d3-bars", "title": "New", "metadata": {}}
+
+    def fake_get(url, **kwargs):
+        if url.endswith("/data"):
+            return csv_response("")
+        response = Mock()
+        response.ok = True
+        response.headers = {"content-type": "application/json"}
+        response.json.return_value = metadata
+        return response
+
+    with patch("datawrapper.__main__.r.get", side_effect=fake_get):
+        chart = BaseChart.get("abc12", access_token="test_token")
+    assert chart.title == "New"
+    assert chart.data.empty
+    # update() uploads data only when there is some, so it cannot wipe a chart
+    assert chart.serialize_data() is None
+
+
+def test_client_get_on_a_chart_with_no_data_returns_an_empty_table():
+    with patch("datawrapper.__main__.r.get", return_value=csv_response("")):
+        df = Datawrapper(access_token="test_token").get("https://example.test/data")
+    assert isinstance(df, pd.DataFrame)
+    assert df.empty

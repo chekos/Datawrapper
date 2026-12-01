@@ -48,6 +48,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Fetch a chart that has no data yet. `BaseChart.get()`, `get_chart()` and
+  `Datawrapper.get()` failed with "No columns to parse from file" (wrapped in
+  "Failed to fetch chart data") because Datawrapper returns empty text for such a
+  chart. It now comes back with an empty `data` table, and `update()` leaves the
+  chart's data alone until you set some.
 - Keep `color-by-column` and `group-by-column` as Datawrapper stores them when a
   chart is read and saved again. They were switched on whenever the chart had a
   color map or a grouping column, but Datawrapper keeps them separately and a

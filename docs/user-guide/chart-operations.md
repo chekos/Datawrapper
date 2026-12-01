@@ -81,6 +81,11 @@ population = pd.to_numeric(existing_chart.data["Population"], errors="coerce")
 Only empty cells are missing values. A number can come back written another way
 when you update (`20.50` becomes `20.5`), and the chart is drawn the same.
 
+A chart that has no data yet comes back with an empty DataFrame
+(`existing_chart.data.empty` is `True`). Set `existing_chart.data` to your data
+and call `update()` to add it. Saving a chart whose data is still empty leaves
+the data it has alone.
+
 ## Updating an existing chart
 
 ```python
