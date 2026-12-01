@@ -39,6 +39,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Correct the `CustomTicks.deserialize` docstring, which said ticks are
+  converted to floats. Whole numbers become ints, other numbers floats, and
+  text stays text.
 - Point the deprecation warning of `Datawrapper.account_info()` at
   `get_my_account()`. It named `get_account_info()`, which does not exist. A new
   test checks that every method a deprecation warning names exists.
