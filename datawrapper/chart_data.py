@@ -44,6 +44,10 @@ class ChartDataReader:
     def read(self, text: str) -> pd.DataFrame:
         r"""Parse the text of a chart's data into a DataFrame.
 
+        Columns with a blank header are named "X.1", "X.2", ... as Datawrapper
+        names them in a chart's settings (``axes``, ``column-format``), instead
+        of pandas' "Unnamed: <position>".
+
         Args:
             text: The chart data as returned by the API, in any of the
                 delimiters Datawrapper accepts.
@@ -58,8 +62,79 @@ class ChartDataReader:
         Examples:
             >>> ChartDataReader().read("a,b\n1,2\n").to_dict("records")
             [{'a': 1, 'b': 2}]
+            >>> ChartDataReader().read(
+            ...     "\t1950\t2017\nAfrica\t228\t1256\n"
+            ... ).columns.tolist()
+            ['X.1', '1950', '2017']
         """
-        return pd.read_csv(StringIO(text), sep=self.guess_delimiter(text))
+        sep = self.guess_delimiter(text)
+        df = pd.read_csv(StringIO(text), sep=sep)
+        names = self._names_with_blanks_marked(text, sep, df.columns)
+        df.columns = self.name_blank_columns(names)
+        return df
+
+    def _written_headers(self, text: str, sep: str) -> list[str]:
+        r"""Read what the header row of the data says.
+
+        Args:
+            text: The chart data.
+            sep: The delimiter of ``text``.
+
+        Returns:
+            The cells of the header row as written, with blank cells as empty
+            text.
+
+        Raises:
+            pandas.errors.EmptyDataError: If ``text`` has no data.
+
+        Examples:
+            >>> ChartDataReader()._written_headers("a,,c\n1,2,3\n", ",")
+            ['a', '', 'c']
+        """
+        row = pd.read_csv(
+            StringIO(text),
+            sep=sep,
+            header=None,
+            nrows=1,
+            dtype=str,
+            keep_default_na=False,
+        )
+        return [str(cell) for cell in row.iloc[0]]
+
+    def _names_with_blanks_marked(
+        self, text: str, sep: str, pandas_names: pd.Index
+    ) -> list[str]:
+        r"""Take pandas' column names, but make a header the file left blank ''.
+
+        pandas calls a blank header "Unnamed: <position>", which a real column can
+        be called too, so the file's own header row decides what is blank.
+
+        Args:
+            text: The chart data.
+            sep: The delimiter of ``text``.
+            pandas_names: The column names pandas gave the parsed data.
+
+        Returns:
+            The column names, with an empty string where the header was blank.
+
+        Raises:
+            pandas.errors.EmptyDataError: If ``text`` has no data.
+
+        Examples:
+            >>> reader = ChartDataReader()
+            >>> names = pd.Index(["Unnamed: 3", "Unnamed: 1", "c"])
+            >>> reader._names_with_blanks_marked("Unnamed: 3,,c\n1,2,3\n", ",", names)
+            ['Unnamed: 3', '', 'c']
+        """
+        names = []
+        # strict=False: when the data rows are wider than the header, pandas uses
+        # the first column as the row index, so there can be fewer names.
+        for written, from_pandas in zip(
+            self._written_headers(text, sep), pandas_names, strict=False
+        ):
+            is_blank = written.strip() == ""
+            names.append("" if is_blank else str(from_pandas))
+        return names
 
     def guess_delimiter(self, text: str) -> str:
         r"""Guess the delimiter of chart data.
@@ -94,3 +169,42 @@ class ChartDataReader:
             return ","
         dialect = clevercsv.Sniffer().sniff(sample, delimiters=self.DELIMITERS)
         return dialect.delimiter if dialect and dialect.delimiter else ","
+
+    @staticmethod
+    def name_blank_columns(names: list[str]) -> list[str]:
+        """Name columns with a blank header as Datawrapper does.
+
+        Datawrapper's own CSV parser (``makeColumns`` in chart-core's
+        ``dw/dataset/delimited.js``) gives each blank header, from left to right,
+        the first of "X.1", "X.2", ... not taken by an earlier column, and adds a
+        number to a header an earlier column already took. Chart settings such as
+        ``axes`` refer to columns by those names.
+
+        Args:
+            names: Column names, where a blank header is an empty string or one
+                of only spaces.
+
+        Returns:
+            The names with blank headers replaced, other names unchanged unless
+            an earlier blank header took them.
+
+        Examples:
+            >>> ChartDataReader.name_blank_columns(["", "1950", ""])
+            ['X.1', '1950', 'X.2']
+            >>> ChartDataReader.name_blank_columns(["X.1", "X.2", "", "X.3"])
+            ['X.1', 'X.2', 'X.3', 'X.31']
+            >>> ChartDataReader.name_blank_columns(["Unnamed: 3", ""])
+            ['Unnamed: 3', 'X.1']
+        """
+        taken: set[str] = set()
+        result = []
+        for name in names:
+            if not name.strip():
+                base, suffix = "X.", 1
+            else:
+                base, suffix = name, None
+            while base + str(suffix or "") in taken:
+                suffix = (suffix or 0) + 1
+            taken.add(base + str(suffix or ""))
+            result.append(base + str(suffix or ""))
+        return result

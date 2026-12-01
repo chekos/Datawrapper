@@ -19,6 +19,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Replace `mypy` with [`ty`](https://github.com/astral-sh/ty) as the static
   type checker.
+- **Breaking:** name columns with a blank header `X.1`, `X.2`, ... in order, as
+  Datawrapper's own parser does, instead of pandas' `Unnamed: <position>`, so a
+  chart's settings that refer to them (`axes`, `column-format`) still match
+  after `update()`. Code that picks a blank-header column by its old name, such
+  as `df["Unnamed: 0"]`, needs `df["X.1"]`. A column that is really called
+  `Unnamed: 3` keeps its name.
 
 ### Fixed
 
