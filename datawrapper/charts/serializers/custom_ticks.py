@@ -28,20 +28,23 @@ class CustomTicks(BaseSerializer):
     def deserialize(ticks_str: str) -> list[Any]:
         """Parse comma-separated string to list of ticks from API.
 
-        Attempts to convert each tick to a float if possible, otherwise
-        keeps it as a string.
+        Each tick is read as a number when it is one: a whole number becomes an
+        ``int`` and any other number a ``float``. Text stays a string, and a
+        blank entry stays an empty string.
 
         Args:
             ticks_str: Comma-separated string of tick values
 
         Returns:
-            List of tick values (floats or strings)
+            List of tick values (ints, floats or strings)
 
         Example:
             >>> CustomTicks.deserialize("0,10,20,30")
             [0, 10, 20, 30]
             >>> CustomTicks.deserialize("2020,2021,2022")
             [2020, 2021, 2022]
+            >>> CustomTicks.deserialize("0.5, 1.5, low, ")
+            [0.5, 1.5, 'low', '']
             >>> CustomTicks.deserialize("")
             []
         """
@@ -55,7 +58,7 @@ class CustomTicks(BaseSerializer):
                 result.append(x)
                 continue
             try:
-                # Try to convert to float
+                # Try to read it as a number
                 num = float(x)
                 # If it's a whole number, convert to int
                 if num.is_integer():
