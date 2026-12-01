@@ -1,0 +1,159 @@
+"""Tests for ChartDataReader, which parses chart data with any delimiter Datawrapper accepts."""
+
+from importlib import metadata
+from unittest.mock import Mock, patch
+
+import pandas as pd
+import pytest
+
+from datawrapper import BaseChart, Datawrapper
+from datawrapper.chart_data import ChartDataReader
+
+READER = ChartDataReader()
+
+
+def test_comma():
+    df = READER.read("Party,Seats\nA,24\nB,18\n")
+    assert list(df.columns) == ["Party", "Seats"]
+    assert df["Seats"].tolist() == [24, 18]
+
+
+def test_semicolon_with_decimal_commas():
+    """Spreadsheets in many locales export semicolon-separated CSV with decimal commas."""
+    df = READER.read("Year;Rate\n2020;1,5\n2021;2,3\n")
+    assert list(df.columns) == ["Year", "Rate"]
+    assert df["Rate"].tolist() == ["1,5", "2,3"]
+
+
+def test_semicolon_with_spaces_in_header():
+    """Sniffing only the header line picked a wrong delimiter for this range plot data."""
+    text = (
+        "Event;Days before the vote;Vote day;Actor\n"
+        "Brazil · 40 % tariff;-431;0;US government\n"
+        "Brazil · Sanction;-354;0;US government\n"
+    )
+    df = READER.read(text)
+    assert list(df.columns) == ["Event", "Days before the vote", "Vote day", "Actor"]
+    assert df["Days before the vote"].tolist() == [-431, -354]
+
+
+def test_tab():
+    """The Datawrapper editor stores data pasted from a spreadsheet as TSV."""
+    df = READER.read("City\t2022\t2026\nBogotá\t61.2\t58.4\nCali\t47.3\t52.1\n")
+    assert list(df.columns) == ["City", "2022", "2026"]
+    assert df["2026"].tolist() == [58.4, 52.1]
+
+
+def test_quoted_commas_stay_in_their_cell():
+    df = READER.read('Group,Victims\nTeens,"7,649"\n"Early; childhood","3,207"\n')
+    assert list(df.columns) == ["Group", "Victims"]
+    assert df["Victims"].tolist() == ["7,649", "3,207"]
+    assert df["Group"].tolist() == ["Teens", "Early; childhood"]
+
+
+def test_single_column_falls_back_to_comma():
+    df = READER.read("Value\n3\n2\n")
+    assert list(df.columns) == ["Value"]
+    assert df["Value"].tolist() == [3, 2]
+
+
+def test_deserialize_data_uses_the_sniffed_delimiter():
+    df = BaseChart.deserialize_data("a;b\n1;2\n")
+    assert list(df.columns) == ["a", "b"]
+
+
+def test_client_get_parses_semicolon_csv_responses():
+    with patch("datawrapper.__main__.r.get") as mock_get:
+        mock_response = Mock()
+        mock_response.ok = True
+        mock_response.headers = {"content-type": "text/csv; charset=utf-8"}
+        mock_response.text = "a;b\n1;2\n3;4\n"
+        mock_get.return_value = mock_response
+
+        dw = Datawrapper(access_token="test_token")
+        df = dw.get("https://api.datawrapper.de/v3/charts/abc12/data")
+
+    assert isinstance(df, pd.DataFrame)
+    assert list(df.columns) == ["a", "b"]
+    assert df["b"].tolist() == [2, 4]
+
+
+@pytest.mark.parametrize(
+    ("text", "columns"),
+    [
+        pytest.param(
+            "City\tPopulation, 2020, estimate\nParis\t2.1\nRome\t2.8\n",
+            ["City", "Population, 2020, estimate"],
+            id="tab, header has commas",
+        ),
+        pytest.param(
+            "a\tb\tc\n1\t2\n3\n4\t5\t6\n",
+            ["a", "b", "c"],
+            id="tab, rows end in different numbers of empty cells",
+        ),
+        pytest.param(
+            "name\tnote\nA\tred, green, blue, pink\nB\tx, y, z, w\nC\tone, two, three, four\n",
+            ["name", "note"],
+            id="tab, long notes full of commas",
+        ),
+        pytest.param(
+            "year\tvalue\n2019\t1,000\n2020\t2,000\n2021\t3,000\n",
+            ["year", "value"],
+            id="tab, thousands separators",
+        ),
+        pytest.param("a|b|c\n1|2|3\n4|5|6\n", ["a", "b", "c"], id="pipe"),
+        pytest.param(
+            'a,b\n"x;y;z",2\n"p;q",3\n', ["a", "b"], id="comma, quoted semicolons"
+        ),
+        pytest.param(
+            "Region,Widgets 2023,Widgets 2024\nNorth,120,135\nSouth,85,90\n",
+            ["Region", "Widgets 2023", "Widgets 2024"],
+            id="comma, spaces in header",
+        ),
+        pytest.param("a,b,c\n", ["a", "b", "c"], id="header only"),
+    ],
+)
+def test_delimiter_is_guessed_for_tricky_data(text, columns):
+    """Cases that a header-only count or the standard library sniffer get wrong."""
+    assert list(READER.read(text).columns) == columns
+
+
+def test_delimiter_is_guessed_from_the_first_lines_of_large_data():
+    """Only the start of large data is read to guess, and the answer still holds."""
+    rows = "\n".join(f"item {i}\t{i}\tsome, notes" for i in range(5000))
+    df = READER.read("name\tvalue\tnote\n" + rows + "\n")
+    assert list(df.columns) == ["name", "value", "note"]
+    assert len(df) == 5000
+
+
+def test_empty_text_still_raises():
+    with pytest.raises(pd.errors.EmptyDataError):
+        READER.read("")
+
+
+def test_chardet_stays_below_6_for_requests():
+    """clevercsv needs chardet, and requests warns on import with chardet 6 or newer."""
+    assert int(metadata.version("chardet").split(".")[0]) < 6
+
+
+@pytest.mark.parametrize(
+    ("text", "delimiter"),
+    [
+        ("a,b\n1,2\n", ","),
+        ("a;b\n1;2\n", ";"),
+        ("a\tb\n1\t2\n", "\t"),
+        ("a|b\n1|2\n", "|"),
+        ("City\tPopulation, 2020, estimate\nParis\t2.1\nRome\t2.8\n", "\t"),
+        ("Party\nLabour\nTory\n", ","),
+        ("", ","),
+        ("\n\n", ","),
+    ],
+)
+def test_guess_delimiter(text, delimiter):
+    assert READER.guess_delimiter(text) == delimiter
+
+
+def test_sniff_lines_limits_how_much_is_read():
+    """With one line to go on, the guess comes from the header alone."""
+    text = "a;b\n" + "1,2,3,4\n" * 50
+    assert ChartDataReader(sniff_lines=1).guess_delimiter(text) == ";"

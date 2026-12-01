@@ -6,7 +6,6 @@ import json
 import logging
 import os
 import warnings
-from io import StringIO
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +13,7 @@ import pandas as pd
 import requests as r
 from IPython.display import IFrame, Image
 
+from .chart_data import ChartDataReader
 from .exceptions import FailedRequestError, InvalidRequestError, RateLimitError
 
 logger = logging.getLogger(__name__)
@@ -58,6 +58,7 @@ class Datawrapper:
     _USERS_URL = _BASE_URL + "/v3/users"  #: The endpoint for user methods
 
     _ACCESS_TOKEN = os.getenv("DATAWRAPPER_ACCESS_TOKEN")  #: The access token to use
+    _DATA_READER = ChartDataReader()  #: Reads the CSV text of a chart's data
 
     def __init__(self, access_token: str | None = _ACCESS_TOKEN) -> None:
         """Initialize a connection with the Datawrapper API.
@@ -165,7 +166,7 @@ class Datawrapper:
                 return response.json()
             # If it's a csv, read the text into a dataframe
             if "text/csv" in response.headers["content-type"]:
-                return pd.read_csv(StringIO(response.text))
+                return self._DATA_READER.read(response.text)
             # Otherwise just return the content
             return response.content
         # If not, raise an exception

@@ -46,6 +46,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `False` and replaced `publish.blocks` wholesale, dropping blocks such as
   `edit-in-datawrapper`. Sections are now merged deeply, with values set on the
   chart still taking precedence.
+- Read chart data separated by semicolons, tabs or pipes, not only commas.
+  `Datawrapper.get()` parsed every CSV response with a comma, so charts with
+  semicolon-separated data could not be fetched, and tab-separated data (what
+  the editor stores when you paste from a spreadsheet) came back as a single
+  column. `get()` and `BaseChart.deserialize_data()` now share a
+  `ChartDataReader` (new module `datawrapper.chart_data`) that guesses the
+  delimiter with [CleverCSV](https://github.com/alan-turing-institute/CleverCSV),
+  limited to the four delimiters Datawrapper accepts.
 
 ### Removed
 
