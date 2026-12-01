@@ -810,8 +810,9 @@ class MultipleColumnChart(
                 "type": "" if self.x_grid == "off" else self.x_grid,
                 "enabled": self.x_grid != "off",
             },
-            # Vertical axis (chart-specific)
-            "grid-lines": self.y_grid,
+            # Vertical axis (chart-specific). The y grid itself is the "y-grid"
+            # setting written by the grid mixin above; Datawrapper ignores the
+            # old "grid-lines" key for this chart type.
             "yAxisLabels": {
                 "enabled": self.y_grid_labels != "off",
                 "alignment": self.y_grid_label_align,
@@ -918,14 +919,9 @@ class MultipleColumnChart(
         else:
             init_data["x_grid"] = "off"
 
-        # Vertical axis (chart-specific)
-        # Parse grid-lines (can be bool or string "show")
-        if "grid-lines" in visualize:
-            grid_lines_val = visualize["grid-lines"]
-            if isinstance(grid_lines_val, str):
-                init_data["y_grid"] = grid_lines_val == "show"
-            else:
-                init_data["y_grid"] = bool(grid_lines_val)
+        # Vertical axis (chart-specific). y_grid is read from "y-grid" by the
+        # grid mixin above. The old "grid-lines" key is ignored by Datawrapper
+        # for this chart type, so it is not read here.
 
         # Parse yAxisLabels - check both yAxisLabels object and y-grid-labels field
         y_axis_labels = visualize.get("yAxisLabels", {})

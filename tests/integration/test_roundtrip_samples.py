@@ -41,7 +41,6 @@ KNOWN_CHANGES = {
     "metadata.visualize.group-by-column": "written as true when the original was false",
     "metadata.visualize.color-by-column": "written as true when the original was false",
     "metadata.visualize.valueLabels.show": "'hover' written as empty",
-    "metadata.visualize.grid-lines": "text 'show' becomes a plain true",
     "metadata.visualize.grid-lines-x.type": "'ticks' is blanked",
     "metadata.visualize.custom-area-fills[*].useMixedColors": "false written as true",
     "metadata.visualize.categoryLabels.*": (
@@ -65,8 +64,21 @@ KNOWN_INVENTED = {
     "metadata.visualize.y-grid": "default grid setting",
     "metadata.visualize.value-label*": "value label default",
     "metadata.visualize.valueLabels.show": "default 'hover'",
-    "metadata.visualize.grid-lines": "default grid setting",
     "metadata.visualize.yAxisLabels.*": "default axis label setting",
+    "metadata.visualize.gridLayout": "library default that a new chart does not store",
+    "metadata.visualize.gridColumnCount": "library default that a new chart does not store",
+    "metadata.visualize.gridColumnCountMobile": "library default that a new chart does not store",
+    "metadata.visualize.gridColumnMinWidth": "library default that a new chart does not store",
+    "metadata.visualize.gridRowHeightFixed": "library default that a new chart does not store",
+    "metadata.visualize.sort.by": "library default that a new chart does not store",
+    "metadata.visualize.x-grid-labels": "library default that a new chart does not store",
+    "metadata.visualize.bar-padding": "library default that a new chart does not store",
+    "metadata.visualize.plotHeightMode": "library default that a new chart does not store",
+    "metadata.visualize.plotHeightFixed": "library default that a new chart does not store",
+    "metadata.visualize.plotHeightRatio": "library default that a new chart does not store",
+    "metadata.visualize.show-tooltips": "library default that a new chart does not store",
+    "metadata.visualize.valueLabels.enabled": "library default that a new chart does not store",
+    "metadata.visualize.valueLabels.placement": "library default that a new chart does not store",
 }
 
 # Settings the library understands but leaves out when they hold defaults.
@@ -74,19 +86,6 @@ KNOWN_DROPPED = {
     "metadata.visualize.text-annotations[*].connectorLine.*": (
         "disabled connector line is left out"
     ),
-}
-
-# Samples whose second save differs from the first.
-UNSTABLE = {
-    ("multiple_column", "jobs"): "grid-lines written as 'off', read back as false",
-    (
-        "multiple_column",
-        "population",
-    ): "grid-lines written as 'off', read back as false",
-    (
-        "multiple_column",
-        "uk-spending",
-    ): "grid-lines written as 'on', read back as false",
 }
 
 ALL_SAMPLES = [(d, n) for d in CHART_CLASSES for n in sample_names(d)]
@@ -118,7 +117,7 @@ def test_sample_survives_round_trip(chart_dir: str, name: str) -> None:
 
 @pytest.mark.parametrize(
     ("chart_dir", "name"),
-    [_param(k, UNSTABLE) for k in ALL_SAMPLES],
+    [_param(k, {}) for k in ALL_SAMPLES],
 )
 def test_second_save_matches_first(chart_dir: str, name: str) -> None:
     """Reading a saved chart back in and saving again gives the same result."""

@@ -22,6 +22,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Keep a `MultipleColumnChart`'s y grid when a fetched chart is saved again.
+  The chart read `y_grid` from the old `grid-lines` key, which Datawrapper
+  ignores for this chart type, so a chart with the grid on read back as off and
+  `update()` turned the grid off. It now reads and writes `y-grid`, the setting
+  Datawrapper draws the grid from, and no longer writes `grid-lines`.
 - Accept annotation numbers the Datawrapper editor stores as strings or
   decimals: `RangeAnnotation.opacity` (`"10"`) and `TextAnnotation.dx` and
   `dy` (`"3"`, `-29.5`). Charts with such annotations loaded with `get()` but
@@ -33,6 +38,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   The factory keyed the class under `d3-bars-split`, so real multiple-column
   charts fell back to `BaseChart` and split-bar charts raised a chart type
   mismatch instead of falling back.
+- Keep chart settings that `BaseChart` does not model when a fetched chart is
+  saved again. `serialize_model()` merged its section defaults over the raw API
+  metadata one level deep, so an unchanged `get()` then `update()` reset
+  `describe` number formatting (`number-format`, `number-divisor`,
+  `number-prepend`, `number-append`), forced `visualize.sharing.auto` to
+  `False` and replaced `publish.blocks` wholesale, dropping blocks such as
+  `edit-in-datawrapper`. Sections are now merged deeply, with values set on the
+  chart still taking precedence.
 - Read chart data separated by semicolons, tabs or pipes, not only commas.
   `Datawrapper.get()` parsed every CSV response with a comma, so charts with
   semicolon-separated data could not be fetched, and tab-separated data (what
