@@ -68,6 +68,9 @@ class ChartDataReader:
         names them in a chart's settings (``axes``, ``column-format``), instead
         of pandas' "Unnamed: <position>".
 
+        A chart that has no data yet, which Datawrapper returns as empty text, is
+        read as an empty DataFrame.
+
         Args:
             text: The chart data as returned by the API, in any of the
                 delimiters Datawrapper accepts.
@@ -77,17 +80,20 @@ class ChartDataReader:
             text kept when ``keep_text`` is true.
 
         Raises:
-            pandas.errors.EmptyDataError: If ``text`` has no data.
             pandas.errors.ParserError: If ``text`` cannot be split into rows.
 
         Examples:
             >>> ChartDataReader().read("a,b\n1,2\n").to_dict("records")
             [{'a': 1, 'b': 2}]
+            >>> ChartDataReader().read("").empty
+            True
             >>> ChartDataReader().read(
             ...     "\t1950\t2017\nAfrica\t228\t1256\n"
             ... ).columns.tolist()
             ['X.1', '1950', '2017']
         """
+        if not text.strip():
+            return pd.DataFrame()
         sep = self.guess_delimiter(text)
         if self.keep_text:
             df = self._read_keeping_text(text, sep)
