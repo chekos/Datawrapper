@@ -69,22 +69,72 @@ class ChartDataReader:
         """
         sep = self.guess_delimiter(text)
         df = pd.read_csv(StringIO(text), sep=sep)
-        # pandas calls a blank header "Unnamed: <position>", which a real column
-        # can be called too, so find the blank ones in the header row itself.
-        header = pd.read_csv(
+        names = self._names_with_blanks_marked(text, sep, df.columns)
+        df.columns = self.name_blank_columns(names)
+        return df
+
+    def _written_headers(self, text: str, sep: str) -> list[str]:
+        r"""Read what the header row of the data says.
+
+        Args:
+            text: The chart data.
+            sep: The delimiter of ``text``.
+
+        Returns:
+            The cells of the header row as written, with blank cells as empty
+            text.
+
+        Raises:
+            pandas.errors.EmptyDataError: If ``text`` has no data.
+
+        Examples:
+            >>> ChartDataReader()._written_headers("a,,c\n1,2,3\n", ",")
+            ['a', '', 'c']
+        """
+        row = pd.read_csv(
             StringIO(text),
             sep=sep,
             header=None,
             nrows=1,
             dtype=str,
             keep_default_na=False,
-        ).iloc[0]
-        names = [
-            "" if not str(cell).strip() else str(name)
-            for cell, name in zip(header, df.columns, strict=False)
-        ]
-        df.columns = self.name_blank_columns(names)
-        return df
+        )
+        return [str(cell) for cell in row.iloc[0]]
+
+    def _names_with_blanks_marked(
+        self, text: str, sep: str, pandas_names: pd.Index
+    ) -> list[str]:
+        r"""Take pandas' column names, but make a header the file left blank ''.
+
+        pandas calls a blank header "Unnamed: <position>", which a real column can
+        be called too, so the file's own header row decides what is blank.
+
+        Args:
+            text: The chart data.
+            sep: The delimiter of ``text``.
+            pandas_names: The column names pandas gave the parsed data.
+
+        Returns:
+            The column names, with an empty string where the header was blank.
+
+        Raises:
+            pandas.errors.EmptyDataError: If ``text`` has no data.
+
+        Examples:
+            >>> reader = ChartDataReader()
+            >>> names = pd.Index(["Unnamed: 3", "Unnamed: 1", "c"])
+            >>> reader._names_with_blanks_marked("Unnamed: 3,,c\n1,2,3\n", ",", names)
+            ['Unnamed: 3', '', 'c']
+        """
+        names = []
+        # strict=False: when the data rows are wider than the header, pandas uses
+        # the first column as the row index, so there can be fewer names.
+        for written, from_pandas in zip(
+            self._written_headers(text, sep), pandas_names, strict=False
+        ):
+            is_blank = written.strip() == ""
+            names.append("" if is_blank else str(from_pandas))
+        return names
 
     def guess_delimiter(self, text: str) -> str:
         r"""Guess the delimiter of chart data.
