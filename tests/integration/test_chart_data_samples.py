@@ -7,6 +7,7 @@ for data that loaded before.
 """
 
 import json
+import re
 from io import StringIO
 from pathlib import Path
 
@@ -27,7 +28,12 @@ def test_reader_matches_previous_parser(path):
     previous = pd.read_csv(StringIO(text), sep=None, engine="python")
     df = ChartDataReader().read(text)
     # Only blank headers are named differently ("Unnamed: 0" becomes "X.1").
-    previous.columns = ChartDataReader.name_blank_columns(list(previous.columns))
+    previous.columns = ChartDataReader.name_blank_columns(
+        [
+            "" if re.fullmatch(r"Unnamed: \d+", str(name)) else str(name)
+            for name in previous.columns
+        ]
+    )
     assert list(df.columns) == list(previous.columns)
     assert df.dtypes.tolist() == previous.dtypes.tolist()
     # The python engine marks blank text cells None and the C engine NaN;

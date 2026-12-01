@@ -80,6 +80,21 @@ def test_header_taken_by_a_blank_column_gets_a_number():
     assert list(df.columns) == ["X.1", "X.2", "X.3", "X.31"]
 
 
+def test_a_column_really_named_unnamed_keeps_its_name():
+    """pandas calls a blank header "Unnamed: 3", but a real column can have that name."""
+    assert list(READER.read("Unnamed: 3,b\n1,2\n").columns) == ["Unnamed: 3", "b"]
+    assert list(READER.read("Unnamed: 1,,b\n1,2,3\n").columns) == [
+        "Unnamed: 1",
+        "X.1",
+        "b",
+    ]
+
+
+def test_name_blank_columns():
+    names = ChartDataReader.name_blank_columns(["", "a", "  ", "Unnamed: 0", "X.1"])
+    assert names == ["X.1", "a", "X.2", "Unnamed: 0", "X.11"]
+
+
 def test_deserialize_data_uses_the_sniffed_delimiter():
     df = BaseChart.deserialize_data("a;b\n1;2\n")
     assert list(df.columns) == ["a", "b"]

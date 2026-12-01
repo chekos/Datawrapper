@@ -7,7 +7,6 @@ turns that text into a DataFrame.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from io import StringIO
 from itertools import islice
@@ -68,8 +67,23 @@ class ChartDataReader:
             ... ).columns.tolist()
             ['X.1', '1950', '2017']
         """
-        df = pd.read_csv(StringIO(text), sep=self.guess_delimiter(text))
-        df.columns = self.name_blank_columns([str(name) for name in df.columns])
+        sep = self.guess_delimiter(text)
+        df = pd.read_csv(StringIO(text), sep=sep)
+        # pandas calls a blank header "Unnamed: <position>", which a real column
+        # can be called too, so find the blank ones in the header row itself.
+        header = pd.read_csv(
+            StringIO(text),
+            sep=sep,
+            header=None,
+            nrows=1,
+            dtype=str,
+            keep_default_na=False,
+        ).iloc[0]
+        names = [
+            "" if not str(cell).strip() else str(name)
+            for cell, name in zip(header, df.columns, strict=False)
+        ]
+        df.columns = self.name_blank_columns(names)
         return df
 
     def guess_delimiter(self, text: str) -> str:
@@ -117,23 +131,25 @@ class ChartDataReader:
         ``axes`` refer to columns by those names.
 
         Args:
-            names: Column names as pandas reads them, where a blank header is
-                "Unnamed: <position>".
+            names: Column names, where a blank header is an empty string or one
+                of only spaces.
 
         Returns:
             The names with blank headers replaced, other names unchanged unless
             an earlier blank header took them.
 
         Examples:
-            >>> ChartDataReader.name_blank_columns(["Unnamed: 0", "1950", "Unnamed: 2"])
+            >>> ChartDataReader.name_blank_columns(["", "1950", ""])
             ['X.1', '1950', 'X.2']
-            >>> ChartDataReader.name_blank_columns(["X.1", "X.2", "Unnamed: 2", "X.3"])
+            >>> ChartDataReader.name_blank_columns(["X.1", "X.2", "", "X.3"])
             ['X.1', 'X.2', 'X.3', 'X.31']
+            >>> ChartDataReader.name_blank_columns(["Unnamed: 3", ""])
+            ['Unnamed: 3', 'X.1']
         """
         taken: set[str] = set()
         result = []
         for name in names:
-            if re.fullmatch(r"Unnamed: \d+", name) or not name.strip():
+            if not name.strip():
                 base, suffix = "X.", 1
             else:
                 base, suffix = name, None
