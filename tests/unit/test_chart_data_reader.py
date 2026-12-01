@@ -1,4 +1,4 @@
-"""Tests for ChartDataReader, which parses chart data with any delimiter Datawrapper accepts."""
+"""Tests for ChartDataReader, which parses chart data the way Datawrapper stores it."""
 
 from importlib import metadata
 from unittest.mock import Mock, patch
@@ -95,7 +95,7 @@ def test_name_blank_columns():
     assert names == ["X.1", "a", "X.2", "Unnamed: 0", "X.11"]
 
 
-def test_deserialize_data_uses_the_sniffed_delimiter():
+def test_deserialize_data_guesses_the_delimiter():
     df = BaseChart.deserialize_data("a;b\n1;2\n")
     assert list(df.columns) == ["a", "b"]
 
@@ -195,3 +195,82 @@ def test_sniff_lines_limits_how_much_is_read():
     """With one line to go on, the guess comes from the header alone."""
     text = "a;b\n" + "1,2,3,4\n" * 50
     assert ChartDataReader(sniff_lines=1).guess_delimiter(text) == ";"
+
+
+KEEP_TEXT = ChartDataReader(keep_text=True)
+
+
+def test_codes_with_leading_zeros_stay_text():
+    df = KEEP_TEXT.read("Code,Town,Value\n05001,Medellin,3\n11001,Bogota,4\n")
+    assert df["Code"].tolist() == ["05001", "11001"]
+    assert df["Value"].tolist() == [3, 4]
+
+
+def test_labels_with_spaces_stay_text():
+    """A chart's settings refer to the label as written, trailing space included."""
+    df = KEEP_TEXT.read("Year|Births\n2025 |441537\n2026 |253175\n")
+    assert df["Year"].tolist() == ["2025 ", "2026 "]
+    assert df["Births"].tolist() == [441537, 253175]
+
+
+def test_only_empty_cells_are_missing():
+    df = KEEP_TEXT.read("Name,Note,Value\nA,N/A,1\nB,NA,\n")
+    assert df["Note"].tolist() == ["N/A", "NA"]
+    assert df["Value"].iloc[0] == 1
+    assert pd.isna(df["Value"].iloc[1])
+
+
+def test_default_read_is_unchanged():
+    """Without keep_text, pandas' usual types and missing values apply."""
+    df = READER.read("Code,Note\n05001,NA\n11001,x\n")
+    assert df["Code"].tolist() == [5001, 11001]
+    assert pd.isna(df["Note"].iloc[0])
+
+
+def test_deserialize_data_keeps_text():
+    df = BaseChart.deserialize_data("Code;Note\n05001;NA\n")
+    assert df.iloc[0].tolist() == ["05001", "NA"]
+
+
+def csv_response(text):
+    response = Mock()
+    response.ok = True
+    response.headers = {"content-type": "text/csv; charset=utf-8"}
+    response.text = text
+    return response
+
+
+def test_client_get_stays_typed():
+    """Datawrapper.get() keeps pandas' types unless it is given a reader that does not."""
+    with patch(
+        "datawrapper.__main__.r.get", return_value=csv_response("a\n05001\nNA\n")
+    ):
+        df = Datawrapper(access_token="test_token").get("https://example.test/data")
+    assert df["a"].iloc[0] == 5001
+    assert pd.isna(df["a"].iloc[1])
+
+
+def test_client_uses_the_reader_it_is_given():
+    with patch(
+        "datawrapper.__main__.r.get", return_value=csv_response("a\n05001\nNA\n")
+    ):
+        client = Datawrapper(access_token="test_token", data_reader=KEEP_TEXT)
+        df = client.get("https://example.test/data")
+    assert df["a"].tolist() == ["05001", "NA"]
+
+
+def test_chart_get_keeps_text():
+    metadata = {"id": "abc12", "type": "d3-bars", "title": "", "metadata": {}}
+
+    def fake_get(url, **kwargs):
+        if url.endswith("/data"):
+            return csv_response("Code,Value\n05001,3\n")
+        response = Mock()
+        response.ok = True
+        response.headers = {"content-type": "application/json"}
+        response.json.return_value = metadata
+        return response
+
+    with patch("datawrapper.__main__.r.get", side_effect=fake_get):
+        chart = BaseChart.get("abc12", access_token="test_token")
+    assert chart.data.iloc[0].tolist() == ["05001", 3]

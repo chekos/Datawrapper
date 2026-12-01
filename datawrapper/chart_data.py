@@ -7,6 +7,7 @@ turns that text into a DataFrame.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from io import StringIO
 from itertools import islice
@@ -25,6 +26,15 @@ class ChartDataReader:
     guesses which delimiter was used, so data in any of them loads the same way.
 
     Attributes:
+        keep_text: Keep the text of the cells, for data that will be uploaded
+            again. Only empty cells are missing values (not "NA" or "N/A"), and
+            a column stays text if any cell has a leading or trailing space or a
+            leading zero, so codes such as "05001" and labels such as "2025 "
+            come back as written. Other numeric columns are read as numbers, so
+            a number can come back written another way ("20.50" as "20.5",
+            "10" as "10.0" next to a blank cell); the chart draws the same.
+            ``BaseChart.get()`` uses it, because ``update()`` uploads the data it
+            read.
         sniff_lines: How many lines from the start of the data are looked at when
             guessing the delimiter. Large data is not read in full for this.
 
@@ -34,11 +44,21 @@ class ChartDataReader:
         [1.5, 2.3]
         >>> reader.read("City\t2026\nBogotá\t58.4\n").columns.tolist()
         ['City', '2026']
+        >>> keeping = ChartDataReader(keep_text=True)
+        >>> keeping.read("Code,Value\n05001,3\n")["Code"].tolist()
+        ['05001']
     """
 
     #: The delimiters Datawrapper accepts for chart data.
     DELIMITERS: ClassVar[tuple[str, ...]] = (",", ";", "\t", "|")
 
+    #: Text a number would not write back the same way: a leading or trailing
+    #: space, or a leading zero before another digit ("05001").
+    _TEXT_A_NUMBER_WOULD_CHANGE: ClassVar[re.Pattern[str]] = re.compile(
+        r"\s.*|.*\s|[+-]?0\d.*"
+    )
+
+    keep_text: bool = False
     sniff_lines: int = 1000
 
     def read(self, text: str) -> pd.DataFrame:
@@ -53,7 +73,8 @@ class ChartDataReader:
                 delimiters Datawrapper accepts.
 
         Returns:
-            The data as a DataFrame, with types inferred by pandas.
+            The data as a DataFrame, with types inferred by pandas, or with the
+            text kept when ``keep_text`` is true.
 
         Raises:
             pandas.errors.EmptyDataError: If ``text`` has no data.
@@ -68,9 +89,57 @@ class ChartDataReader:
             ['X.1', '1950', '2017']
         """
         sep = self.guess_delimiter(text)
-        df = pd.read_csv(StringIO(text), sep=sep)
+        if self.keep_text:
+            df = self._read_keeping_text(text, sep)
+        else:
+            df = pd.read_csv(StringIO(text), sep=sep)
         names = self._names_with_blanks_marked(text, sep, df.columns)
         df.columns = self.name_blank_columns(names)
+        return df
+
+    def _read_keeping_text(self, text: str, sep: str) -> pd.DataFrame:
+        r"""Read the data as text, making a column numeric only if that is safe.
+
+        Everything is read as text, where only empty cells are missing. A column
+        becomes numeric when it has no cell with a leading or trailing space or a
+        leading zero, so codes and labels like those stay text. A numeric column
+        can still write a number another way ("20.50" as "20.5").
+        Long decimals are parsed with ``astype(float)``, which is exact, where
+        pandas' default float parser is off by one unit in the last place on
+        some of them.
+
+        Args:
+            text: The chart data.
+            sep: The delimiter of ``text``.
+
+        Returns:
+            The data as a DataFrame with the text of the cells kept.
+
+        Raises:
+            pandas.errors.EmptyDataError: If ``text`` has no data.
+            pandas.errors.ParserError: If ``text`` cannot be split into rows.
+
+        Examples:
+            >>> df = ChartDataReader()._read_keeping_text("Code,N\n05001,3\n", ",")
+            >>> df["Code"].tolist(), df["N"].tolist()
+            (['05001'], [3])
+        """
+        df = pd.read_csv(
+            StringIO(text), sep=sep, dtype=str, keep_default_na=False, na_values=[""]
+        )
+        for column in df.columns:
+            values = df[column].dropna()
+            if values.str.fullmatch(self._TEXT_A_NUMBER_WOULD_CHANGE).any():
+                continue
+            numbers = pd.to_numeric(df[column], errors="coerce")
+            if numbers.notna().sum() == len(values):
+                # to_numeric can be off by the last digit on long decimals;
+                # astype(float) parses them exactly.
+                df[column] = (
+                    numbers
+                    if pd.api.types.is_integer_dtype(numbers)
+                    else df[column].astype(float)
+                )
         return df
 
     def _written_headers(self, text: str, sep: str) -> list[str]:

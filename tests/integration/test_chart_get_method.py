@@ -9,6 +9,7 @@ import pandas as pd
 import pytest
 
 from datawrapper import BarChart, BaseChart
+from datawrapper.chart_data import ChartDataReader
 
 
 # Helper to load sample files
@@ -95,7 +96,10 @@ class TestBaseChartGet:
             ) as mock_dw:
                 chart = BaseChart.get("test-id")
 
-                mock_dw.assert_called_once_with(access_token="env-token")
+                mock_dw.assert_called_once_with(
+                    access_token="env-token",
+                    data_reader=ChartDataReader(keep_text=True),
+                )
                 assert chart.chart_id == "test-id"
 
     def test_get_no_token_raises_error(self):

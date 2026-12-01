@@ -58,17 +58,25 @@ class Datawrapper:
     _USERS_URL = _BASE_URL + "/v3/users"  #: The endpoint for user methods
 
     _ACCESS_TOKEN = os.getenv("DATAWRAPPER_ACCESS_TOKEN")  #: The access token to use
-    _DATA_READER = ChartDataReader()  #: Reads the CSV text of a chart's data
 
-    def __init__(self, access_token: str | None = _ACCESS_TOKEN) -> None:
+    def __init__(
+        self,
+        access_token: str | None = _ACCESS_TOKEN,
+        data_reader: ChartDataReader | None = None,
+    ) -> None:
         """Initialize a connection with the Datawrapper API.
 
         Args:
             access_token (str, optional): The access token to use, by default it will look for DATAWRAPPER_ACCESS_TOKEN environment variable.
                 To create a token head to app.datawrapper.de/account/api-tokens.
+            data_reader (ChartDataReader, optional): Reads the CSV text of a
+                chart's data. By default pandas' usual types and missing values
+                apply. ``BaseChart.get()`` passes a reader that keeps the text
+                of every cell, because ``update()`` uploads the data again.
         """
 
         self._access_token = access_token
+        self._data_reader = data_reader or ChartDataReader()
 
     def _get_auth_header(self) -> dict[str, Any]:
         """Get the authentication header for the Datawrapper API.
@@ -166,7 +174,7 @@ class Datawrapper:
                 return response.json()
             # If it's a csv, read the text into a dataframe
             if "text/csv" in response.headers["content-type"]:
-                return self._DATA_READER.read(response.text)
+                return self._data_reader.read(response.text)
             # Otherwise just return the content
             return response.content
         # If not, raise an exception

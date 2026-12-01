@@ -484,6 +484,9 @@ class BaseChart(BaseModel):
     def deserialize_data(cls, csv_data: str | pd.DataFrame) -> pd.DataFrame:
         """Parse CSV string from Datawrapper API into DataFrame.
 
+        The text of the cells is kept, because ``update()`` uploads this data
+        again (see ``ChartDataReader``).
+
         Args:
             csv_data: The CSV data from the chart data endpoint
 
@@ -492,7 +495,7 @@ class BaseChart(BaseModel):
         """
         if isinstance(csv_data, pd.DataFrame):
             return csv_data
-        return ChartDataReader().read(csv_data)
+        return ChartDataReader(keep_text=True).read(csv_data)
 
     @classmethod
     def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
@@ -654,8 +657,11 @@ class BaseChart(BaseModel):
                 "Set DATAWRAPPER_ACCESS_TOKEN environment variable or pass access_token parameter."
             )
 
-        # Create a Datawrapper client instance
-        client = Datawrapper(access_token=token)
+        # Create a Datawrapper client instance. The chart's data is uploaded
+        # again on update(), so the client keeps the text of the CSV it fetches.
+        client = Datawrapper(
+            access_token=token, data_reader=ChartDataReader(keep_text=True)
+        )
 
         try:
             # Fetch chart metadata

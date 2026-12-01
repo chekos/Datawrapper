@@ -60,6 +60,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `ChartDataReader` (new module `datawrapper.chart_data`) that guesses the
   delimiter with [CleverCSV](https://github.com/alan-turing-institute/CleverCSV),
   limited to the four delimiters Datawrapper accepts.
+- Keep the text of the data `BaseChart.get()` fetches, which `update()`
+  uploads again. Codes with leading zeros (`05001`) became numbers, labels
+  with spaces (`2025 `) lost them, so settings such as `highlighted-series`
+  no longer matched, cells reading `NA` or `N/A` were emptied, and long
+  decimals lost their last digit. Such columns now stay text, and only empty
+  cells are missing values. `Datawrapper.get()` is unchanged.
 
 ### Removed
 

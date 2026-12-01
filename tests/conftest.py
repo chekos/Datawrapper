@@ -261,7 +261,12 @@ def isolate_datawrapper_token(request, monkeypatch):
     if request.node.get_closest_marker("api"):
         return
     monkeypatch.delenv("DATAWRAPPER_ACCESS_TOKEN", raising=False)
-    monkeypatch.setattr(Datawrapper.__init__, "__defaults__", (None,))
+    # Reset only the token default, the first one, and keep the other defaults.
+    monkeypatch.setattr(
+        Datawrapper.__init__,
+        "__defaults__",
+        (None, *Datawrapper.__init__.__defaults__[1:]),
+    )
 
 
 # ============================================================================
