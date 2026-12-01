@@ -354,3 +354,133 @@ class AnnotationsMixin:
             )
 
         return result
+
+
+class ColorByColumnMixin:
+    """Mixin for charts that can color their data by a column.
+
+    Datawrapper stores whether the colors come from a column in
+    ``color-by-column``, separately from the ``color-category`` map of custom
+    colors. A chart can have a color map and still have the flag off, and turning
+    it on changes how the chart is drawn, so the flag is kept as it was read.
+
+    When it is not set, the flag is on if the chart has a color map, as before.
+    """
+
+    color_by_column: bool | None = Field(
+        default=None,
+        description=(
+            "Whether the colors come from a column of the data. When not set, "
+            "it is on if the chart has a color map."
+        ),
+    )
+
+    def _serialize_color_by_column(self, has_color_map: bool) -> bool:
+        """Work out the value of ``color-by-column`` to write.
+
+        Args:
+            has_color_map: Whether the chart has a map of custom colors, which
+                decides the flag when ``color_by_column`` is not set.
+
+        Returns:
+            ``color_by_column`` when it is set, otherwise ``has_color_map``.
+
+        Examples:
+            >>> class Chart(ColorByColumnMixin):
+            ...     color_by_column = None
+            >>> Chart()._serialize_color_by_column(True)
+            True
+            >>> Chart.color_by_column = False
+            >>> Chart()._serialize_color_by_column(True)
+            False
+        """
+        if self.color_by_column is not None:
+            return self.color_by_column
+        return has_color_map
+
+    @staticmethod
+    def _deserialize_color_by_column(visualize: dict[str, Any]) -> dict[str, Any]:
+        """Read ``color-by-column`` from the API's visualize settings.
+
+        Args:
+            visualize: The ``visualize`` section of the chart's metadata.
+
+        Returns:
+            ``{"color_by_column": value}`` when the flag is a true or false value,
+            otherwise an empty dict.
+
+        Examples:
+            >>> ColorByColumnMixin._deserialize_color_by_column(
+            ...     {"color-by-column": False}
+            ... )
+            {'color_by_column': False}
+            >>> ColorByColumnMixin._deserialize_color_by_column({})
+            {}
+        """
+        value = visualize.get("color-by-column")
+        return {"color_by_column": value} if isinstance(value, bool) else {}
+
+
+class GroupByColumnMixin:
+    """Mixin for charts that can group their data by a column.
+
+    Datawrapper stores the grouping column in ``axes.groups`` and, separately,
+    whether grouping is on in ``group-by-column``. A chart can have a grouping
+    column chosen and grouping switched off, and switching it on changes how the
+    chart is drawn, so the flag is kept as it was read.
+
+    When it is not set, grouping is on if a grouping column is set, as before.
+    """
+
+    group_by_column: bool | None = Field(
+        default=None,
+        description=(
+            "Whether the data is grouped by the grouping column. When not set, "
+            "it is on if a grouping column is set."
+        ),
+    )
+
+    def _serialize_group_by_column(self, has_groups_column: bool) -> bool:
+        """Work out the value of ``group-by-column`` to write.
+
+        Args:
+            has_groups_column: Whether a grouping column is set, which decides the
+                flag when ``group_by_column`` is not set.
+
+        Returns:
+            ``group_by_column`` when it is set, otherwise ``has_groups_column``.
+
+        Examples:
+            >>> class Chart(GroupByColumnMixin):
+            ...     group_by_column = None
+            >>> Chart()._serialize_group_by_column(True)
+            True
+            >>> Chart.group_by_column = False
+            >>> Chart()._serialize_group_by_column(True)
+            False
+        """
+        if self.group_by_column is not None:
+            return self.group_by_column
+        return has_groups_column
+
+    @staticmethod
+    def _deserialize_group_by_column(visualize: dict[str, Any]) -> dict[str, Any]:
+        """Read ``group-by-column`` from the API's visualize settings.
+
+        Args:
+            visualize: The ``visualize`` section of the chart's metadata.
+
+        Returns:
+            ``{"group_by_column": value}`` when the flag is a true or false value,
+            otherwise an empty dict.
+
+        Examples:
+            >>> GroupByColumnMixin._deserialize_group_by_column(
+            ...     {"group-by-column": False}
+            ... )
+            {'group_by_column': False}
+            >>> GroupByColumnMixin._deserialize_group_by_column({})
+            {}
+        """
+        value = visualize.get("group-by-column")
+        return {"group_by_column": value} if isinstance(value, bool) else {}

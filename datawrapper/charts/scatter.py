@@ -14,11 +14,11 @@ from .enums import (
     ScatterShape,
     ScatterSize,
 )
-from .models import AnnotationsMixin
+from .models import AnnotationsMixin, ColorByColumnMixin
 from .serializers import ColorCategory, PlotHeight
 
 
-class ScatterPlot(AnnotationsMixin, BaseChart):
+class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     """A base class for the Datawrapper API's scatter plot chart."""
 
     model_config = ConfigDict(
@@ -582,7 +582,9 @@ class ScatterPlot(AnnotationsMixin, BaseChart):
                     self.category_order,
                     self.exclude_from_color_key,
                 ),
-                "color-by-column": bool(self.color_category),
+                "color-by-column": self._serialize_color_by_column(
+                    bool(self.color_category)
+                ),
                 # Size
                 "size": self.size,
                 "fixed-size": self.fixed_size,
@@ -710,6 +712,7 @@ class ScatterPlot(AnnotationsMixin, BaseChart):
 
         # Parse color-category using utility
         init_data.update(ColorCategory.deserialize(visualize.get("color-category")))
+        init_data.update(cls._deserialize_color_by_column(visualize))
 
         # Size
         if "size" in visualize:

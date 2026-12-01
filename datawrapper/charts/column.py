@@ -15,6 +15,7 @@ from .enums import (
 )
 from .models import (
     AnnotationsMixin,
+    ColorByColumnMixin,
     CustomRangeMixin,
     CustomTicksMixin,
     GridDisplayMixin,
@@ -30,6 +31,7 @@ from .serializers import (
 
 class ColumnChart(
     AnnotationsMixin,
+    ColorByColumnMixin,
     GridDisplayMixin,
     GridFormatMixin,
     CustomRangeMixin,
@@ -380,7 +382,9 @@ class ColumnChart(
                 self.category_order,
                 self.exclude_from_color_key,
             ),
-            "color-by-column": bool(self.color_category),
+            "color-by-column": self._serialize_color_by_column(
+                bool(self.color_category)
+            ),
             **PlotHeight.serialize(
                 self.plot_height_mode,
                 self.plot_height_fixed,
@@ -449,6 +453,7 @@ class ColumnChart(
 
         # Parse color-category using utility
         init_data.update(ColorCategory.deserialize(visualize.get("color-category")))
+        init_data.update(cls._deserialize_color_by_column(visualize))
 
         if "bar-padding" in visualize:
             init_data["bar_padding"] = visualize["bar-padding"]
