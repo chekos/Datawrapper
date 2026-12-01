@@ -40,6 +40,26 @@ print(existing_chart.title)
 print(existing_chart.chart_id)
 ```
 
+### The data of an existing chart
+
+The chart's data is in `existing_chart.data`, a pandas DataFrame. It keeps the
+text of the cells as Datawrapper stores it, because `update()` uploads the same
+data again and your chart's settings can refer to it. A code such as `05001`
+stays `05001`, and a label such as `2025 ` keeps its trailing space.
+
+That means a column is numeric only when it holds clean numbers. A column with
+`NA`, `-`, padded values or codes with leading zeros comes back as text. Convert
+it when you need numbers:
+
+```python
+import pandas as pd
+
+population = pd.to_numeric(existing_chart.data["Population"], errors="coerce")
+```
+
+Only empty cells are missing values. A number can come back written another way
+when you update (`20.50` becomes `20.5`), and the chart is drawn the same.
+
 ## Updating an existing chart
 
 ```python

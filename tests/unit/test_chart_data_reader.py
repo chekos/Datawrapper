@@ -1,6 +1,7 @@
 """Tests for ChartDataReader, which parses chart data the way Datawrapper stores it."""
 
 from importlib import metadata
+from io import StringIO
 from unittest.mock import Mock, patch
 
 import pandas as pd
@@ -274,3 +275,42 @@ def test_chart_get_keeps_text():
     with patch("datawrapper.__main__.r.get", side_effect=fake_get):
         chart = BaseChart.get("abc12", access_token="test_token")
     assert chart.data.iloc[0].tolist() == ["05001", 3]
+
+
+MESSY = (
+    "county,fips,label,population,rate\n"
+    "A,05001,2025 ,1200,20.50\n"
+    "B,05002,2026 ,NA,3.10\n"
+    "C,11001,2027 ,3000,7\n"
+)
+
+
+def test_messy_chart_data_is_uploaded_back_as_it_was_read():
+    """Codes, padded labels and NA survive BaseChart.get() then update()."""
+    metadata_response = {"id": "abc12", "type": "d3-bars", "title": "", "metadata": {}}
+
+    def fake_get(url, **kwargs):
+        if url.endswith("/data"):
+            return csv_response(MESSY)
+        response = Mock()
+        response.ok = True
+        response.headers = {"content-type": "application/json"}
+        response.json.return_value = metadata_response
+        return response
+
+    with patch("datawrapper.__main__.r.get", side_effect=fake_get):
+        chart = BaseChart.get("abc12", access_token="test_token")
+
+    assert chart.data["fips"].tolist() == ["05001", "05002", "11001"]
+    assert chart.data["label"].tolist() == ["2025 ", "2026 ", "2027 "]
+    assert chart.data["population"].tolist() == ["1200", "NA", "3000"]
+
+    # update() uploads chart.serialize_data(). Every column is the same text,
+    # except the number column, whose numbers are written another way.
+    uploaded = pd.read_csv(
+        StringIO(chart.serialize_data()), dtype=str, keep_default_na=False
+    )
+    original = pd.read_csv(StringIO(MESSY), dtype=str, keep_default_na=False)
+    text_columns = ["county", "fips", "label", "population"]
+    assert uploaded[text_columns].equals(original[text_columns])
+    assert [float(value) for value in uploaded["rate"]] == [20.5, 3.1, 7.0]
