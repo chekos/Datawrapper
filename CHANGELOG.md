@@ -36,6 +36,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `pd.to_numeric(chart.data["column"], errors="coerce")`. A number can come back
   written another way (`20.50` as `20.5`); the chart is drawn the same.
   `Datawrapper.get()` is unchanged.
+- **Breaking:** a new chart no longer turns off the theme's logo and the team's
+  footer settings. `serialize_model()` always sent `logo`, `get-the-data`,
+  `download-image`, `download-pdf`, `download-svg` and `embed` as `False` when
+  they were not set, which overrides what the team and theme apply (a chart made
+  in the editor gets them, one made from code did not). It now sends only the
+  publish settings that were set in code or read from the API, so a chart made
+  from code without them gets the team's and theme's defaults, as one made in the
+  editor does. To keep one off, set it to `False`, for example `logo=False`.
+  Charts fetched with `get()` are unchanged.
 
 ### Fixed
 
@@ -85,11 +94,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `ChartDataReader` (new module `datawrapper.chart_data`) that guesses the
   delimiter with [CleverCSV](https://github.com/alan-turing-institute/CleverCSV),
   limited to the four delimiters Datawrapper accepts.
-- Stop turning off the theme's logo and the team's footer settings on new
-  charts. `serialize_model()` always sent `logo`, `get-the-data`,
-  `download-*` and `embed` with the model defaults (all `False`), which
-  override what the team and theme would otherwise apply. It now sends only
-  the publish blocks that were set or read from the API.
 
 ### Removed
 

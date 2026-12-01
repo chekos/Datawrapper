@@ -192,28 +192,50 @@ class BaseChart(BaseModel):
     get_the_data: bool = Field(
         default=False,
         alias="get-the-data",
-        description="Whether to allow data downloads",
+        description=(
+            "Whether to allow data downloads. When not set, the default of the "
+            "team and theme applies."
+        ),
     )
 
     #: Whether to allow PNG download
     download_image: bool = Field(
         default=False,
         alias="download-image",
-        description="Whether to allow PNG download",
+        description=(
+            "Whether to allow PNG download. When not set, the default of the "
+            "team and theme applies."
+        ),
     )
 
     #: Whether to allow PDF download
     download_pdf: bool = Field(
-        default=False, alias="download-pdf", description="Whether to allow PDF download"
+        default=False,
+        alias="download-pdf",
+        description=(
+            "Whether to allow PDF download. When not set, the default of the "
+            "team and theme applies."
+        ),
     )
 
     #: Whether to allow SVG download
     download_svg: bool = Field(
-        default=False, alias="download-svg", description="Whether to allow SVG download"
+        default=False,
+        alias="download-svg",
+        description=(
+            "Whether to allow SVG download. When not set, the default of the "
+            "team and theme applies."
+        ),
     )
 
     #: Whether to allow embedding
-    embed: bool = Field(default=False, description="Whether to allow embedding")
+    embed: bool = Field(
+        default=False,
+        description=(
+            "Whether to allow embedding. When not set, the default of the team "
+            "and theme applies."
+        ),
+    )
 
     #: Whether to attribute the chart to datawrapper
     force_attribution: bool = Field(
@@ -231,10 +253,22 @@ class BaseChart(BaseModel):
     share_url: str = Field(default="", description="What URL to share")
 
     #: Whether to show a logo
-    logo: bool = Field(default=False, description="Whether to show a logo")
+    logo: bool = Field(
+        default=False,
+        description=(
+            "Whether to show a logo. When not set, the default of the team and "
+            "theme applies."
+        ),
+    )
 
     #: The id of the logo to show
-    logo_id: str = Field(default="", description="The id of the logo to show")
+    logo_id: str = Field(
+        default="",
+        description=(
+            "The id of the logo to show. When not set, the default of the team "
+            "and theme applies."
+        ),
+    )
 
     #: A dictionary of custom tags to attach to the chart
     custom: dict[str, Any] = Field(
