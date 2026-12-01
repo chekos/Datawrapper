@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import inspect
 import logging
+import re
 
 import pytest
+
+from datawrapper import Datawrapper
 
 API = "https://api.datawrapper.de/v3"
 
@@ -14,16 +18,7 @@ API = "https://api.datawrapper.de/v3"
     [
         ("chart_properties", ("abc12",), f"{API}/charts/abc12", "get_chart"),
         ("chart_data", ("abc12",), f"{API}/charts/abc12/data", "get_data"),
-        pytest.param(
-            "account_info",
-            (),
-            f"{API}/me",
-            "get_my_account",
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="The warning names get_account_info, which does not exist.",
-            ),
-        ),
+        ("account_info", (), f"{API}/me", "get_my_account"),
     ],
 )
 def test_alias_logs_replacement_and_makes_the_same_request(
@@ -45,3 +40,22 @@ def test_update_metadata_alias_logs_replacement(dw_api, dw_client, caplog):
         dw_client.update_metadata("abc12", {"k": "v"})
     assert "deprecated" in caplog.text
     assert "update_chart" in caplog.text
+
+
+def _replacements_named_in_warnings() -> list[str]:
+    """Every method a deprecation warning in the client tells the caller to use."""
+    source = inspect.getsource(Datawrapper)
+    return sorted(set(re.findall(r'"Use (\w+) instead\."', source)))
+
+
+@pytest.mark.parametrize("name", _replacements_named_in_warnings())
+def test_a_warning_names_a_method_that_exists(name):
+    """A deprecation warning must point at something the caller can actually call."""
+    assert callable(getattr(Datawrapper, name, None))
+
+
+def test_the_warning_check_finds_the_replacements():
+    """The scan above would pass by checking nothing, so make sure it finds some."""
+    assert {"get_chart", "get_data", "get_my_account", "update_chart"} <= set(
+        _replacements_named_in_warnings()
+    )

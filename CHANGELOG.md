@@ -39,6 +39,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Point the deprecation warning of `Datawrapper.account_info()` at
+  `get_my_account()`. It named `get_account_info()`, which does not exist. A new
+  test checks that every method a deprecation warning names exists.
 - Keep a `MultipleColumnChart`'s y grid when a fetched chart is saved again.
   The chart read `y_grid` from the old `grid-lines` key, which Datawrapper
   ignores for this chart type, so a chart with the grid on read back as off and
