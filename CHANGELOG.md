@@ -39,6 +39,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Keep `color-by-column` and `group-by-column` as Datawrapper stores them when a
+  chart is read and saved again. They were switched on whenever the chart had a
+  color map or a grouping column, but Datawrapper keeps them separately and a
+  chart can have both set with the flags off. Turning them on changed how the
+  chart is drawn (checked on the live API). The bar, column, scatter, arrow,
+  stacked bar and multiple column charts now have `color_by_column`, and the
+  bar, arrow and stacked bar charts `group_by_column`. When they are not set,
+  the old rule applies, so charts built in code are unchanged.
 - Correct the `CustomTicks.deserialize` docstring, which said ticks are
   converted to floats. Whole numbers become ints, other numbers floats, and
   text stays text.

@@ -5,10 +5,11 @@ from pydantic import ConfigDict, Field, field_validator
 
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType
+from .models import ColorByColumnMixin, GroupByColumnMixin
 from .serializers import ColorCategory, CustomRange, ReplaceFlags
 
 
-class ArrowChart(BaseChart):
+class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
     """A base class for the Datawrapper API's arrow chart."""
 
     model_config = ConfigDict(
@@ -235,8 +236,12 @@ class ArrowChart(BaseChart):
                 "custom-range": CustomRange.serialize(self.custom_range),
                 "range-extent": self.range_extent,
                 "value-label-format": self.value_label_format,
-                "color-by-column": bool(self.color_category),
-                "group-by-column": self.groups_column is not None,
+                "color-by-column": self._serialize_color_by_column(
+                    bool(self.color_category)
+                ),
+                "group-by-column": self._serialize_group_by_column(
+                    bool(self.groups_column)
+                ),
                 "replace-flags": ReplaceFlags.serialize(self.replace_flags),
                 "show-arrow-key": self.arrow_key,
             }
@@ -295,6 +300,8 @@ class ArrowChart(BaseChart):
         # Parse color-category using utility
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
         init_data["color_category"] = color_data["color_category"]
+        init_data.update(cls._deserialize_color_by_column(visualize))
+        init_data.update(cls._deserialize_group_by_column(visualize))
 
         # Labels & formatting
         if "range-value-labels" in visualize:

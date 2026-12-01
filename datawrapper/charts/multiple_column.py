@@ -23,6 +23,7 @@ from .enums import (
 )
 from .models import (
     AnnotationsMixin,
+    ColorByColumnMixin,
     CustomRangeMixin,
     CustomTicksMixin,
     GridDisplayMixin,
@@ -376,6 +377,7 @@ class MultipleColumnYLineAnnotation(MultipleColumnRangeAnnotation):
 
 
 class MultipleColumnChart(
+    ColorByColumnMixin,
     GridDisplayMixin,
     GridFormatMixin,
     CustomRangeMixin,
@@ -823,7 +825,9 @@ class MultipleColumnChart(
             "negativeColor": NegativeColor.serialize(self.negative_color),
             "bar-padding": self.bar_padding,
             "color-category": ColorCategory.serialize(self.color_category),
-            "color-by-column": bool(self.color_category),
+            "color-by-column": self._serialize_color_by_column(
+                bool(self.color_category)
+            ),
             **PlotHeight.serialize(
                 self.plot_height_mode,
                 self.plot_height_fixed,
@@ -949,6 +953,7 @@ class MultipleColumnChart(
         # Parse color-category using utility
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
         init_data["color_category"] = color_data["color_category"]
+        init_data.update(cls._deserialize_color_by_column(visualize))
 
         # Parse negativeColor
         if "negativeColor" in visualize:

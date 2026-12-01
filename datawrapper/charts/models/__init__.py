@@ -11,10 +11,12 @@ from .api_sections import (
 )
 from .mixins import (
     AnnotationsMixin,
+    ColorByColumnMixin,
     CustomRangeMixin,
     CustomTicksMixin,
     GridDisplayMixin,
     GridFormatMixin,
+    GroupByColumnMixin,
 )
 from .range_annotations import (
     RangeAnnotation,
@@ -35,6 +37,7 @@ from .transforms import (
 __all__ = [
     "Annotate",
     "AnnotationsMixin",
+    "ColorByColumnMixin",
     "ColumnFormat",
     "ColumnFormatList",
     "ConnectorLine",
@@ -45,6 +48,7 @@ __all__ = [
     "Describe",
     "GridDisplayMixin",
     "GridFormatMixin",
+    "GroupByColumnMixin",
     "Logo",
     "Publish",
     "PublishBlocks",

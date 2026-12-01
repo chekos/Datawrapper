@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
-from .models import AnnotationsMixin
+from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
 from .serializers import ColorCategory, CustomRange, ReplaceFlags
 
 
@@ -75,7 +75,7 @@ class BarOverlay(BaseModel):
     )
 
 
-class BarChart(AnnotationsMixin, BaseChart):
+class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseChart):
     """A base class for the Datawrapper API's bar chart."""
 
     model_config = ConfigDict(
@@ -447,15 +447,18 @@ class BarChart(AnnotationsMixin, BaseChart):
                     self.category_order,
                     self.exclude_from_color_key,
                 ),
-                "color-by-column": bool(self.color_category),
+                "color-by-column": self._serialize_color_by_column(
+                    bool(self.color_category)
+                ),
                 "rules": self.rules,
                 "thick": self.thick_bars,
                 "background": self.background,
                 # Sorting and grouping
                 "sort-bars": self.sort_bars,
                 "reverse-order": self.reverse_order,
-                "group-by-column": self.groups_column is not None
-                and self.groups_column != "",
+                "group-by-column": self._serialize_group_by_column(
+                    bool(self.groups_column)
+                ),
                 "show-group-labels": self.show_group_labels,
                 "show-category-labels": self.show_category_labels,
                 # Overlays
@@ -576,6 +579,8 @@ class BarChart(AnnotationsMixin, BaseChart):
 
         # Parse color-category using utility
         init_data.update(ColorCategory.deserialize(visualize.get("color-category")))
+        init_data.update(cls._deserialize_color_by_column(visualize))
+        init_data.update(cls._deserialize_group_by_column(visualize))
 
         if "rules" in visualize:
             init_data["rules"] = visualize["rules"]

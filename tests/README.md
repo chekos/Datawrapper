@@ -54,6 +54,7 @@ change is committed.
 | Y grid (column charts) | `ColumnChart` read `y_grid` from `y-grid` instead of `grid-lines` | `tests/unit/test_y_grid_keys.py` (9 failed). Datawrapper draws the grid of a column chart from `grid-lines` and ignores `y-grid`, as checked on the live API. |
 | Y grid (column charts) | `ColumnChart` stopped writing `grid-lines` | `tests/unit/test_y_grid_keys.py::TestColumnChartYGrid::test_both_keys_are_written` and the save-and-read cases (11 failed) |
 | Y grid (multiple columns) | `MultipleColumnChart` wrote the ignored `grid-lines` key again | `test_y_grid_keys.py::TestYGridKeysDifferByChartType::test_only_column_charts_write_grid_lines` (1 failed), and `test_y_grid_is_written_only_as_y_grid` in `test_serializer_edge_cases.py` |
+| Color and group flags | `color-by-column` and `group-by-column` ignored what was read and were worked out from the color map and the grouping column again | `tests/unit/test_color_and_group_by_column.py` (24 failed across the six chart classes) and `test_roundtrip_samples.py::test_sample_survives_round_trip` for `bar/european-turnout`, `stacked_bar/sugar` and three `multiple_column` samples |
 
 One change was not tested for, on purpose. Dropping the `accept: */*` header from
 GET is invisible on the wire, because `requests` adds `Accept: */*` by default, so

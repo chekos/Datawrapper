@@ -27,3 +27,4 @@ datawrapper/charts/serializers/value_labels.py
 datawrapper/charts/models/range_annotations.py
 datawrapper/charts/models/text_annotations.py
 datawrapper/chart_data.py
+datawrapper/charts/models/mixins.py

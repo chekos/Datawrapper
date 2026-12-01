@@ -33,15 +33,17 @@ CHART_CLASSES = {
 }
 
 # Differences in settings the original already had. Each is something the
-# library writes differently from how Datawrapper stored it.
+# library writes differently from how Datawrapper stored it. A live check on
+# throwaway charts (December 2026) found that none of these changes how the
+# chart is drawn: each setting is switched off in the original, or a test with
+# the original value on a chart that does use it looked the same. The two that
+# did change the picture, group-by-column and color-by-column, are kept as they
+# were read, so they are no longer listed here.
 KNOWN_CHANGES = {
-    "metadata.visualize.sharing.auto": "always written as false",
-    "metadata.visualize.replace-flags.style": "flag style is blanked",
-    "metadata.visualize.negativeColor.value": "negative color is blanked",
-    "metadata.visualize.group-by-column": "written as true when the original was false",
-    "metadata.visualize.color-by-column": "written as true when the original was false",
-    "metadata.visualize.valueLabels.show": "'hover' written as empty",
-    "metadata.visualize.grid-lines-x.type": "'ticks' is blanked",
+    "metadata.visualize.replace-flags.style": "flag style is blanked (flags off)",
+    "metadata.visualize.negativeColor.value": "negative color is blanked (off)",
+    "metadata.visualize.valueLabels.show": "'hover' written as empty (labels off)",
+    "metadata.visualize.grid-lines-x.type": "'ticks' is blanked (x grid off)",
     "metadata.visualize.custom-area-fills[*].useMixedColors": "false written as true",
     "metadata.visualize.categoryLabels.*": (
         "area chart category labels: 'direct' position and enabled replaced by defaults"
