@@ -51,7 +51,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   semicolon-separated data could not be fetched, and tab-separated data (what
   the editor stores when you paste from a spreadsheet) came back as a single
   column. `get()` and `BaseChart.deserialize_data()` now share a
-  `read_csv()` helper that guesses the delimiter from the header line.
+  `ChartDataReader` (new module `datawrapper.chart_data`) that guesses the
+  delimiter with [CleverCSV](https://github.com/alan-turing-institute/CleverCSV),
+  limited to the four delimiters Datawrapper accepts.
 
 ### Removed
 

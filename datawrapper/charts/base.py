@@ -8,7 +8,8 @@ import pandas as pd
 from IPython.display import IFrame
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from datawrapper.__main__ import Datawrapper, read_csv
+from datawrapper.__main__ import Datawrapper
+from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts.models import Annotate, Describe, Publish, Transform, Visualize
 
 
@@ -491,7 +492,7 @@ class BaseChart(BaseModel):
         """
         if isinstance(csv_data, pd.DataFrame):
             return csv_data
-        return read_csv(csv_data)
+        return ChartDataReader().read(csv_data)
 
     @classmethod
     def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:

@@ -1,4 +1,4 @@
-"""Tests for read_csv, which parses chart data with any delimiter Datawrapper accepts."""
+"""Tests for ChartDataReader, which parses chart data with any delimiter Datawrapper accepts."""
 
 from importlib import metadata
 from unittest.mock import Mock, patch
@@ -7,18 +7,20 @@ import pandas as pd
 import pytest
 
 from datawrapper import BaseChart, Datawrapper
-from datawrapper.__main__ import read_csv
+from datawrapper.chart_data import ChartDataReader
+
+READER = ChartDataReader()
 
 
 def test_comma():
-    df = read_csv("Party,Seats\nA,24\nB,18\n")
+    df = READER.read("Party,Seats\nA,24\nB,18\n")
     assert list(df.columns) == ["Party", "Seats"]
     assert df["Seats"].tolist() == [24, 18]
 
 
 def test_semicolon_with_decimal_commas():
     """Spreadsheets in many locales export semicolon-separated CSV with decimal commas."""
-    df = read_csv("Year;Rate\n2020;1,5\n2021;2,3\n")
+    df = READER.read("Year;Rate\n2020;1,5\n2021;2,3\n")
     assert list(df.columns) == ["Year", "Rate"]
     assert df["Rate"].tolist() == ["1,5", "2,3"]
 
@@ -30,27 +32,27 @@ def test_semicolon_with_spaces_in_header():
         "Brazil · 40 % tariff;-431;0;US government\n"
         "Brazil · Sanction;-354;0;US government\n"
     )
-    df = read_csv(text)
+    df = READER.read(text)
     assert list(df.columns) == ["Event", "Days before the vote", "Vote day", "Actor"]
     assert df["Days before the vote"].tolist() == [-431, -354]
 
 
 def test_tab():
     """The Datawrapper editor stores data pasted from a spreadsheet as TSV."""
-    df = read_csv("City\t2022\t2026\nBogotá\t61.2\t58.4\nCali\t47.3\t52.1\n")
+    df = READER.read("City\t2022\t2026\nBogotá\t61.2\t58.4\nCali\t47.3\t52.1\n")
     assert list(df.columns) == ["City", "2022", "2026"]
     assert df["2026"].tolist() == [58.4, 52.1]
 
 
 def test_quoted_commas_stay_in_their_cell():
-    df = read_csv('Group,Victims\nTeens,"7,649"\n"Early; childhood","3,207"\n')
+    df = READER.read('Group,Victims\nTeens,"7,649"\n"Early; childhood","3,207"\n')
     assert list(df.columns) == ["Group", "Victims"]
     assert df["Victims"].tolist() == ["7,649", "3,207"]
     assert df["Group"].tolist() == ["Teens", "Early; childhood"]
 
 
 def test_single_column_falls_back_to_comma():
-    df = read_csv("Value\n3\n2\n")
+    df = READER.read("Value\n3\n2\n")
     assert list(df.columns) == ["Value"]
     assert df["Value"].tolist() == [3, 2]
 
@@ -113,22 +115,45 @@ def test_client_get_parses_semicolon_csv_responses():
 )
 def test_delimiter_is_guessed_for_tricky_data(text, columns):
     """Cases that a header-only count or the standard library sniffer get wrong."""
-    assert list(read_csv(text).columns) == columns
+    assert list(READER.read(text).columns) == columns
 
 
 def test_delimiter_is_guessed_from_the_first_lines_of_large_data():
     """Only the start of large data is read to guess, and the answer still holds."""
     rows = "\n".join(f"item {i}\t{i}\tsome, notes" for i in range(5000))
-    df = read_csv("name\tvalue\tnote\n" + rows + "\n")
+    df = READER.read("name\tvalue\tnote\n" + rows + "\n")
     assert list(df.columns) == ["name", "value", "note"]
     assert len(df) == 5000
 
 
 def test_empty_text_still_raises():
     with pytest.raises(pd.errors.EmptyDataError):
-        read_csv("")
+        READER.read("")
 
 
 def test_chardet_stays_below_6_for_requests():
     """clevercsv needs chardet, and requests warns on import with chardet 6 or newer."""
     assert int(metadata.version("chardet").split(".")[0]) < 6
+
+
+@pytest.mark.parametrize(
+    ("text", "delimiter"),
+    [
+        ("a,b\n1,2\n", ","),
+        ("a;b\n1;2\n", ";"),
+        ("a\tb\n1\t2\n", "\t"),
+        ("a|b\n1|2\n", "|"),
+        ("City\tPopulation, 2020, estimate\nParis\t2.1\nRome\t2.8\n", "\t"),
+        ("Party\nLabour\nTory\n", ","),
+        ("", ","),
+        ("\n\n", ","),
+    ],
+)
+def test_guess_delimiter(text, delimiter):
+    assert READER.guess_delimiter(text) == delimiter
+
+
+def test_sniff_lines_limits_how_much_is_read():
+    """With one line to go on, the guess comes from the header alone."""
+    text = "a;b\n" + "1,2,3,4\n" * 50
+    assert ChartDataReader(sniff_lines=1).guess_delimiter(text) == ";"

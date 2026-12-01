@@ -6,16 +6,14 @@ import json
 import logging
 import os
 import warnings
-from io import StringIO
-from itertools import islice
 from pathlib import Path
 from typing import Any
 
-import clevercsv
 import pandas as pd
 import requests as r
 from IPython.display import IFrame, Image
 
+from .chart_data import ChartDataReader
 from .exceptions import FailedRequestError, InvalidRequestError, RateLimitError
 
 logger = logging.getLogger(__name__)
@@ -23,68 +21,6 @@ logger = logging.getLogger(__name__)
 # The shape of a GET response depends on the content type: parsed JSON, a
 # DataFrame for CSV, or raw bytes. Callers narrow it themselves, so it stays loose.
 ApiResponse = Any
-
-
-#: The delimiters Datawrapper accepts for chart data.
-_DELIMITERS = (",", ";", "\t", "|")
-
-#: How many lines of chart data to look at when guessing the delimiter.
-_SNIFF_LINES = 1000
-
-
-def _guess_delimiter(text: str) -> str:
-    r"""Guess the delimiter of chart data.
-
-    Uses `CleverCSV <https://github.com/alan-turing-institute/CleverCSV>`_, which
-    scores each candidate by how regular the rows and cells look, so it copes
-    with tab-separated data whose rows end in different numbers of empty cells
-    (where ``csv.Sniffer`` fails) and with commas inside labels. Only the four
-    delimiters Datawrapper accepts are considered, and only the first lines of
-    large data are read.
-
-    Args:
-        text: The chart data.
-
-    Returns:
-        The delimiter, or a comma when none of the candidates stands out, as
-        happens with a single column of data.
-
-    Examples:
-        >>> _guess_delimiter("Event;Days before the vote\nA;-431\nB;12\n")
-        ';'
-        >>> _guess_delimiter("City\tPopulation, 2020\nParis\t2.1\nRome\t2.8\n")
-        '\t'
-        >>> _guess_delimiter("Party\nLabour\nTory\n")
-        ','
-    """
-    sample = "".join(islice(StringIO(text), _SNIFF_LINES))
-    if not sample.strip():
-        return ","
-    dialect = clevercsv.Sniffer().sniff(sample, delimiters=_DELIMITERS)
-    return dialect.delimiter if dialect and dialect.delimiter else ","
-
-
-def read_csv(text: str) -> pd.DataFrame:
-    r"""Parse chart data the way Datawrapper does.
-
-    Datawrapper accepts comma, semicolon, tab and pipe separated data, and its
-    editor stores data pasted from a spreadsheet as tab separated. The
-    delimiter is guessed from the header line, falling back to a comma.
-
-    Args:
-        text: The chart data as returned by the API, a CSV in any of the
-            delimiters above.
-
-    Returns:
-        The data as a DataFrame, with types inferred by pandas.
-
-    Examples:
-        >>> read_csv("Year;Rate\n2020;1.5\n2021;2.3\n")["Rate"].tolist()
-        [1.5, 2.3]
-        >>> read_csv("City\t2026\nBogotá\t58.4\n").columns.tolist()
-        ['City', '2026']
-    """
-    return pd.read_csv(StringIO(text), sep=_guess_delimiter(text))
 
 
 class Datawrapper:
@@ -122,6 +58,7 @@ class Datawrapper:
     _USERS_URL = _BASE_URL + "/v3/users"  #: The endpoint for user methods
 
     _ACCESS_TOKEN = os.getenv("DATAWRAPPER_ACCESS_TOKEN")  #: The access token to use
+    _DATA_READER = ChartDataReader()  #: Reads the CSV text of a chart's data
 
     def __init__(self, access_token: str | None = _ACCESS_TOKEN) -> None:
         """Initialize a connection with the Datawrapper API.
@@ -229,7 +166,7 @@ class Datawrapper:
                 return response.json()
             # If it's a csv, read the text into a dataframe
             if "text/csv" in response.headers["content-type"]:
-                return read_csv(response.text)
+                return self._DATA_READER.read(response.text)
             # Otherwise just return the content
             return response.content
         # If not, raise an exception

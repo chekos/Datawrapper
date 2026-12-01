@@ -26,4 +26,4 @@ datawrapper/charts/serializers/replace_flags.py
 datawrapper/charts/serializers/value_labels.py
 datawrapper/charts/models/range_annotations.py
 datawrapper/charts/models/text_annotations.py
-datawrapper/__main__.py
+datawrapper/chart_data.py

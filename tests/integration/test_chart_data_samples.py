@@ -1,7 +1,7 @@
-"""read_csv() on the data of real charts stored in tests/samples.
+"""ChartDataReader on the data of real charts stored in tests/samples.
 
 The samples are comma and tab separated, which the old parser
-(``sep=None`` with the python engine) already read correctly. read_csv()
+(``sep=None`` with the python engine) already read correctly. ChartDataReader
 must read them the same way, so sniffing more delimiters changes nothing
 for data that loaded before.
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from datawrapper.__main__ import read_csv
+from datawrapper.chart_data import ChartDataReader
 
 SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 SAMPLE_CSVS = sorted(SAMPLES_DIR.glob("*/*.csv"))
@@ -21,10 +21,10 @@ SAMPLE_CSVS = sorted(SAMPLES_DIR.glob("*/*.csv"))
 @pytest.mark.parametrize(
     "path", SAMPLE_CSVS, ids=[f"{p.parent.name}/{p.stem}" for p in SAMPLE_CSVS]
 )
-def test_read_csv_matches_previous_parser(path):
+def test_reader_matches_previous_parser(path):
     text = path.read_text(encoding="utf-8")
     previous = pd.read_csv(StringIO(text), sep=None, engine="python")
-    df = read_csv(text)
+    df = ChartDataReader().read(text)
     assert list(df.columns) == list(previous.columns)
     assert df.dtypes.tolist() == previous.dtypes.tolist()
     # The python engine marks blank text cells None and the C engine NaN;
