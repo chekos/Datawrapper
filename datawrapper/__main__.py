@@ -1482,6 +1482,7 @@ class Datawrapper:
         limit: int = 100,
         offset: int = 0,
         min_last_edit_step: str | int = 0,
+        workspace: str | None = None,
     ) -> dict[str, Any]:
         """Get a list of your recently edited charts.
 
@@ -1491,6 +1492,9 @@ class Datawrapper:
             min_last_edit_step (int): Filter visualizations by the last editor step they've
                 been opened in (1=upload, 2=describe, 3=visualize, etc).
                 Zero by default.
+            workspace (str, optional): Slug of the workspace to list charts from. Datawrapper now
+                requires it, so pass the slug of one of your workspaces (see ``get_workspaces()``).
+                Nothing is sent by default.
 
         Returns:
             dict: A dictionary with the list of charts and metadata about the selection.
@@ -1502,6 +1506,8 @@ class Datawrapper:
             _query["offset"] = offset
         if min_last_edit_step:
             _query["minLastEditStep"] = min_last_edit_step
+        if workspace:
+            _query["workspace"] = workspace
 
         return self.get(
             self._ME_URL + "/recently-edited-charts",
@@ -1513,6 +1519,7 @@ class Datawrapper:
         limit: int = 100,
         offset: int = 0,
         min_last_edit_step: int = 0,
+        workspace: str | None = None,
     ) -> dict[str, Any]:
         """Get a list of your recently published charts.
 
@@ -1522,6 +1529,9 @@ class Datawrapper:
             min_last_edit_step (int): Filter visualizations by the last editor step they've
                 been opened in (1=upload, 2=describe, 3=visualize, etc).
                 Zero by default.
+            workspace (str, optional): Slug of the workspace to list charts from. Datawrapper now
+                requires it, so pass the slug of one of your workspaces (see ``get_workspaces()``).
+                Nothing is sent by default.
 
         Returns:
             dict: A dictionary with the list of charts and metadata about the selection.
@@ -1533,6 +1543,8 @@ class Datawrapper:
             _query["offset"] = offset
         if min_last_edit_step:
             _query["minLastEditStep"] = min_last_edit_step
+        if workspace:
+            _query["workspace"] = workspace
 
         return self.get(
             self._ME_URL + "/recently-published-charts",
@@ -2340,6 +2352,7 @@ class Datawrapper:
         limit: int = 100,
         offset: int = 0,
         min_last_edit_step: str | int = 0,
+        workspace: str | None = None,
     ) -> dict[str, Any]:
         """Get a list of your recently edited charts.
 
@@ -2350,6 +2363,9 @@ class Datawrapper:
             min_last_edit_step (str | int): Filter visualizations by the last editor step they've
                 been opened in (1=upload, 2=describe, 3=visualize, etc).
                 Zero by default.
+            workspace (str, optional): Slug of the workspace to list charts from. Datawrapper now
+                requires it, so pass the slug of one of your workspaces (see ``get_workspaces()``).
+                Nothing is sent by default.
 
         Returns:
             dict: A dictionary with the list of charts and metadata about the selection.
@@ -2361,6 +2377,8 @@ class Datawrapper:
             _query["offset"] = offset
         if min_last_edit_step:
             _query["minLastEditStep"] = min_last_edit_step
+        if workspace:
+            _query["workspace"] = workspace
 
         return self.get(
             self._USERS_URL + f"/{user_id}/recently-edited-charts",
@@ -2373,6 +2391,7 @@ class Datawrapper:
         limit: int = 100,
         offset: int = 0,
         min_last_edit_step: str | int = 0,
+        workspace: str | None = None,
     ) -> dict[str, Any]:
         """Get a list of your recently published charts.
 
@@ -2383,6 +2402,9 @@ class Datawrapper:
             min_last_edit_step (str | int): Filter visualizations by the last editor step they've
                 been opened in (1=upload, 2=describe, 3=visualize, etc).
                 Zero by default.
+            workspace (str, optional): Slug of the workspace to list charts from. Datawrapper now
+                requires it, so pass the slug of one of your workspaces (see ``get_workspaces()``).
+                Nothing is sent by default.
 
         Returns:
             dict: A dictionary with the list of charts and metadata about the selection.
@@ -2394,6 +2416,8 @@ class Datawrapper:
             _query["offset"] = offset
         if min_last_edit_step:
             _query["minLastEditStep"] = min_last_edit_step
+        if workspace:
+            _query["workspace"] = workspace
 
         return self.get(
             self._USERS_URL + f"/{user_id}/recently-published-charts",

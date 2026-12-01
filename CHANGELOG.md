@@ -59,6 +59,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Let the four "recently edited" and "recently published" methods
+  (`get_my_recently_edited_charts`, `get_my_recently_published_charts`,
+  `get_recently_edited_charts` and `get_recently_published_charts`) send a
+  `workspace`. Datawrapper's API now requires one and answered 400 "workspace is
+  required", and the methods had no way to pass it. Without `workspace`, nothing is
+  sent, as before.
 - Fix the documentation build, which had 34 warnings. The index linked to a page
   that does not exist, 13 classes (the annotation models and the mixins) were
   missing from the API reference because their module paths had moved, and chart

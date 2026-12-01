@@ -37,27 +37,30 @@ print(f"Role: {account_info['role']}")
 
 ### Get Recently Edited Charts
 
-Retrieve your recently edited charts. The answer is a dictionary whose `list` holds the
-charts:
+Retrieve your recently edited charts. Datawrapper needs the slug of one of your
+workspaces, which you can get from `get_workspaces()`. The answer is a dictionary
+whose `list` holds the charts:
 
 ```python
-recent_charts = client.get_my_recently_edited_charts(limit=10)
+workspace = client.get_workspaces()["list"][0]["slug"]
+
+recent_charts = client.get_my_recently_edited_charts(limit=10, workspace=workspace)
 for chart in recent_charts["list"]:
     print(f"{chart['id']}: {chart['title']}")
 ```
 
 ### Get Published Charts
 
-Retrieve your recently published charts:
+Retrieve your recently published charts the same way:
 
 ```python
-published_charts = client.get_my_recently_published_charts(limit=10)
+published_charts = client.get_my_recently_published_charts(
+    limit=10, workspace=workspace
+)
 for chart in published_charts["list"]:
     print(f"{chart['id']}: {chart['title']}")
 ```
 
-```{warning}
-Datawrapper now requires a workspace for these two calls, and the methods cannot send
-one yet, so on an account with workspaces they fail with "workspace is required".
-This is tracked in [issue 601](https://github.com/chekos/Datawrapper/issues/601).
-```
+The same `workspace` option is available on `get_recently_edited_charts()` and
+`get_recently_published_charts()`, which take a user ID. Without it, Datawrapper
+answers `400` with "workspace is required".

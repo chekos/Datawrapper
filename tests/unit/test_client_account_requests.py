@@ -70,6 +70,18 @@ class TestGetRequests:
                 {"limit": "5", "offset": "2", "minLastEditStep": "3"},
             ),
             (
+                "get_my_recently_edited_charts",
+                {"workspace": "my-team", "limit": 3},
+                "/v3/me/recently-edited-charts",
+                {"limit": "3", "workspace": "my-team"},
+            ),
+            (
+                "get_my_recently_published_charts",
+                {"workspace": "my-team"},
+                "/v3/me/recently-published-charts",
+                {"limit": "100", "workspace": "my-team"},
+            ),
+            (
                 "get_my_recently_published_charts",
                 {"limit": 7, "offset": 1, "min_last_edit_step": 2},
                 "/v3/me/recently-published-charts",
@@ -250,6 +262,18 @@ class TestGetRequests:
                 {"user_id": 42, "limit": 5, "offset": 2, "min_last_edit_step": 3},
                 "/v3/users/42/recently-edited-charts",
                 {"limit": "5", "offset": "2", "minLastEditStep": "3"},
+            ),
+            (
+                "get_recently_edited_charts",
+                {"user_id": 42, "workspace": "my-team"},
+                "/v3/users/42/recently-edited-charts",
+                {"limit": "100", "workspace": "my-team"},
+            ),
+            (
+                "get_recently_published_charts",
+                {"user_id": "42", "workspace": "my-team", "offset": 8},
+                "/v3/users/42/recently-published-charts",
+                {"limit": "100", "offset": "8", "workspace": "my-team"},
             ),
             (
                 "get_recently_published_charts",
