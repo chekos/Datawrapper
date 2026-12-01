@@ -63,28 +63,30 @@ print(existing_chart.chart_id)
 
 ### The data of an existing chart
 
-The chart's data is in `existing_chart.data`, a pandas DataFrame. It keeps the
-text of the cells as Datawrapper stores it, because `update()` uploads the same
-data again and your chart's settings can refer to it. A code such as `05001`
-stays `05001`, and a label such as `2025 ` keeps its trailing space.
+The chart's data is in `existing_chart.data`, a pandas DataFrame. It keeps the text of
+the cells as Datawrapper stores it, because `update()` uploads the same data again. A
+code such as `05001` stays `05001`, and a column holding `NA` or padded values comes back
+as text. A chart with no data yet comes back with an empty DataFrame.
 
-That means a column is numeric only when it holds clean numbers. A column with
-`NA`, `-`, padded values or codes with leading zeros comes back as text. Convert
-it when you need numbers:
+See [Working with chart data](chart-data.md) for what to expect and how to convert
+columns to numbers.
+
+### Color and grouping settings
+
+For bar, column, scatter, arrow, stacked bar and multiple column charts, Datawrapper
+stores whether the colors come from a column of the data (`color-by-column`)
+separately from the map of custom colors. Bar, arrow and stacked bar charts do the
+same for grouping (`group-by-column`). A fetched chart keeps both as they were,
+because turning them on changes how a chart is drawn. They are available as
+`color_by_column` and `group_by_column`, and when you do not set them they follow the
+color map and the grouping column, as they always did.
 
 ```python
-import pandas as pd
-
-population = pd.to_numeric(existing_chart.data["Population"], errors="coerce")
+chart = dw.get_chart("abc12")
+chart.group_by_column  # False when grouping is switched off, even if a column is chosen
+chart.group_by_column = True
+chart.update()
 ```
-
-Only empty cells are missing values. A number can come back written another way
-when you update (`20.50` becomes `20.5`), and the chart is drawn the same.
-
-A chart that has no data yet comes back with an empty DataFrame
-(`existing_chart.data.empty` is `True`). Set `existing_chart.data` to your data
-and call `update()` to add it. Saving a chart whose data is still empty leaves
-the data it has alone.
 
 ## Updating an existing chart
 
@@ -119,13 +121,17 @@ chart.create().publish()
 
 ## Exporting a chart
 
-```python
-# Export as PNG (default)
-chart.export(filepath="chart.png")
+Export a chart as a PNG, SVG or PDF. The methods return bytes, so you decide where
+the file goes:
 
-# Export with custom dimensions
-chart.export(filepath="chart.png", unit="px", width=800, height=600)
+```python
+from pathlib import Path
+
+Path("chart.png").write_bytes(chart.export_png(width=800, height=600))
+Path("chart.pdf").write_bytes(chart.export_pdf(width=800, height=600))
 ```
+
+See [Exporting charts](exporting.md) for sizes, themes and several sizes at once.
 
 ## Duplicating a chart
 
@@ -139,6 +145,16 @@ print(f"Duplicate: {duplicate_chart.chart_id}")
 # You can now modify the duplicate independently
 duplicate_chart.title = "Copy of Programming Languages"
 duplicate_chart.update()
+```
+
+## Forking a chart
+
+Fork a chart to create an editable copy. Like `duplicate()`, it returns a new chart
+object with its own ID:
+
+```python
+forked_chart = chart.fork()
+print(forked_chart.chart_id)
 ```
 
 ## Deleting a chart
@@ -156,6 +172,24 @@ Get the Datawrapper URL to continue editing your chart:
 
 ```python
 chart.get_editor_url()
+```
+
+## Getting the public and display URLs
+
+The public URL of a chart follows from its ID. It only works once the chart is
+published:
+
+```python
+chart.get_public_url()
+# 'https://datawrapper.dwcdn.net/abc12/'
+```
+
+For the links Datawrapper itself offers for a published chart, such as the one for
+sharing, ask for its display URLs:
+
+```python
+chart.get_display_urls()
+# [{'id': 'standalone', 'url': 'https://www.datawrapper.de/_/abc12/', 'name': 'For sharing'}]
 ```
 
 ## Getting iframe code
@@ -178,53 +212,6 @@ Get the fallback image URL for use in noscript tags:
 png_url = chart.get_png_url()
 
 html = f'<noscript><img src="{png_url}" alt="Chart" /></noscript>'
-```
-
-## Exporting a chart in multiple formats
-
-You can export charts in various formats such as PNG, PDF, and SVG using the chart object's export methods:
-
-```python
-# Get the data in bytes
-png_data = chart.export_png(width=800, height=600)
-pdf_data = chart.export_pdf(mode="cmyk")
-svg_data = chart.export_svg(plain=True)
-
-# Save to disk
-Path("chart.png").write_bytes(png_data)
-Path("chart.pdf").write_bytes(pdf_data)
-Path("chart.svg").write_bytes(svg_data)
-```
-
-To render an export with a different theme, pass the theme's slug. The chart itself is not changed:
-
-```python
-png_data = chart.export_png(theme="my-other-theme")
-```
-
-Charts such as bar charts size their own height from their data. Pass `height="auto"` to let Datawrapper decide, and use `unit` (`"px"`, `"mm"` or `"inch"`) on any format. PNG and PDF exports also accept `mode` (`"rgb"` or `"cmyk"`):
-
-```python
-png_data = chart.export_png(width=930, height="auto")
-png_cmyk = chart.export_png(unit="mm", mode="cmyk")
-svg_data = chart.export_svg(width=720, height="auto")
-```
-
-Some chart types, such as bar charts, stacked bar charts and arrow plots, size their own height from their data. Check the `sizes_own_height` attribute to decide whether to export with `height="auto"`:
-
-```python
-height = "auto" if chart.sizes_own_height else 846
-png_data = chart.export_png(width=930, height=height)
-```
-
-To make several sizes at once, use `export_variants`. It takes a name for each `(width, height)` pair and returns a dictionary of name to bytes. Charts that size their own height are exported with `height="auto"` automatically. Extra options such as `theme` apply to every export, and `format="svg"` switches the output:
-
-```python
-files = chart.export_variants(
-    {"square": (1080, 1080), "tall": (1080, 1920)},
-    theme="my-other-theme",
-)
-Path("square.png").write_bytes(files["square"])
 ```
 
 ## Compatibility for maps, tables and newer Datawrapper types

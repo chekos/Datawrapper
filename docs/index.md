@@ -9,6 +9,9 @@ caption: Getting started
 ---
 user-guide/quickstart.md
 user-guide/chart-operations.md
+user-guide/chart-data.md
+user-guide/exporting.md
+user-guide/upgrading.md
 ```
 
 ```{toctree}
@@ -44,6 +47,7 @@ caption: API Reference
 ---
 user-guide/api/main-client.rst
 user-guide/api/chart-classes.rst
+user-guide/api/chart-data.rst
 user-guide/api/models.rst
 user-guide/api/mixins.rst
 user-guide/api/enums.rst
@@ -53,7 +57,8 @@ user-guide/api/exceptions.rst
 ```{toctree}
 ---
 maxdepth: 1
-caption: Contributing
+caption: Project
 ---
 user-guide/contributing.md
+changelog.md
 ```

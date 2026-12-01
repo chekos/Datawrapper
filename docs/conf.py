@@ -47,5 +47,10 @@ autosummary_generate = True
 # Every chart page has a "Reference" heading, so section labels need the page name.
 autosectionlabel_prefix_document = True
 
+# Let Markdown pages link to headings with [text](page.md#heading-name).
+myst_heading_anchors = 3
+# The changelog repeats headings such as "Added" under every release.
+suppress_warnings = ["autosectionlabel.changelog"]
+
 # colorbrewer2.org is a single-page app, so the link checker cannot find its anchors.
 linkcheck_anchors_ignore_for_url = [r"https://colorbrewer2\.org/"]

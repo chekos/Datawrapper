@@ -6,12 +6,16 @@ Managing organizational structures in Datawrapper, including folders, themes, an
 
 ### List Folders
 
-Get all folders in your account:
+Get the folders in your account. The answer has one entry for your own folders
+(`type` is `"user"`) and one for each team you belong to (`type` is `"team"`), and
+each entry holds its folders:
 
 ```python
 folders = client.get_folders()
-for folder in folders:
-    print(f"{folder['id']}: {folder['name']}")
+for owner in folders["list"]:
+    print(f"{owner['type']} {owner['id']}")
+    for folder in owner["folders"]:
+        print(f"  {folder['id']}: {folder['name']}")
 ```
 
 ### Create a Folder
@@ -39,7 +43,7 @@ Get all themes available to your account:
 
 ```python
 themes = client.get_themes()
-for theme in themes:
+for theme in themes["list"]:
     print(f"{theme['id']}: {theme['title']}")
 ```
 
@@ -51,25 +55,37 @@ Apply a theme when creating or updating a chart:
 import datawrapper as dw
 
 chart = dw.BarChart(title="Themed Chart", data=df, theme="my-custom-theme")
-chart_id = chart.create()
+chart.create()
+print(chart.chart_id)
 ```
 
 ## Teams and Workspaces
 
-### Get Team Information
+### List Workspaces
 
-If you're part of a team, retrieve team information:
+Get the workspaces you belong to. Each has a `slug` that the team methods use:
 
 ```python
-teams = client.get_teams()
+workspaces = client.get_workspaces()["list"]
+for workspace in workspaces:
+    print(f"{workspace['slug']}: {workspace['name']}")
+```
+
+### List Teams
+
+Get the teams in a workspace:
+
+```python
+slug = workspaces[0]["slug"]
+teams = client.get_workspace_teams(slug)["list"]
 for team in teams:
     print(f"{team['id']}: {team['name']}")
 ```
 
-### Get Team Settings
+### Get a Team
 
-Get settings for a specific team:
+Get one team in a workspace:
 
 ```python
-team_settings = client.get_team_settings(team_id="team123")
+team = client.get_workspace_team(slug, teams[0]["id"])
 ```

@@ -37,20 +37,27 @@ print(f"Role: {account_info['role']}")
 
 ### Get Recently Edited Charts
 
-Retrieve your recently edited charts:
+Retrieve your recently edited charts. The answer is a dictionary whose `list` holds the
+charts:
 
 ```python
 recent_charts = client.get_my_recently_edited_charts(limit=10)
-for chart in recent_charts:
+for chart in recent_charts["list"]:
     print(f"{chart['id']}: {chart['title']}")
 ```
 
 ### Get Published Charts
 
-Retrieve your published charts:
+Retrieve your recently published charts:
 
 ```python
 published_charts = client.get_my_recently_published_charts(limit=10)
-for chart in published_charts:
-    print(f"{chart['id']}: {chart['title']} - {chart['publicUrl']}")
+for chart in published_charts["list"]:
+    print(f"{chart['id']}: {chart['title']}")
+```
+
+```{warning}
+Datawrapper now requires a workspace for these two calls, and the methods cannot send
+one yet, so on an account with workspaces they fail with "workspace is required".
+This is tracked in [issue 601](https://github.com/chekos/Datawrapper/issues/601).
 ```
