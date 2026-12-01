@@ -25,6 +25,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   after `update()`. Code that picks a blank-header column by its old name, such
   as `df["Unnamed: 0"]`, needs `df["X.1"]`. A column that is really called
   `Unnamed: 3` keeps its name.
+- **Breaking:** `BaseChart.get()` and `get_chart()` keep the text of a chart's
+  data, because `update()` uploads that data again. Codes with leading zeros
+  (`05001`) became numbers, labels with spaces (`2025 `) lost them, so settings
+  such as `highlighted-series` no longer matched, cells reading `NA` or `N/A`
+  were emptied, and long decimals lost their last digit. Only empty cells are
+  missing values now, and a column is numeric only if no cell has a leading or
+  trailing space or a leading zero. A numeric column that holds `NA`, `-`,
+  padded values or leading zeros therefore comes back as text; convert it with
+  `pd.to_numeric(chart.data["column"], errors="coerce")`. A number can come back
+  written another way (`20.50` as `20.5`); the chart is drawn the same.
+  `Datawrapper.get()` is unchanged.
 
 ### Fixed
 
