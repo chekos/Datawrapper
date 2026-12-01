@@ -8,6 +8,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Export options on the chart classes: `export_png`, `export_svg` and `export_pdf`
+  take a `theme`, which renders the export with another theme without changing the
+  chart, and `height` can be `"auto"` to let Datawrapper size it. `unit` is
+  available on all three, and `mode` on PNG and PDF. `sizes_own_height` on the
+  chart classes says whether a chart sizes its own height, and `export_variants`
+  makes several sizes from one chart in a single call. See the new "Exporting
+  charts" guide.
+- `ChartDataReader` in `datawrapper.chart_data`, and an optional `data_reader` for
+  `Datawrapper`. See the new "Working with chart data" guide.
+- Guides for exporting charts, working with chart data and upgrading, a changelog
+  page, and an API reference entry for `ChartDataReader`.
 - Adopt the `palewire/python-open-source-template` development and agentic
   tooling: `AGENTS.md`, an expanded `Makefile`, PEP 735 `dependency-groups`,
   `ty` type checking, `deptry`, `zizmor`, `check-manifest`, and expanded
