@@ -7,7 +7,7 @@ Model classes provide structured configuration for chart elements and features.
 
 Annotations
 -----------
-.. currentmodule:: datawrapper.charts.annos
+.. currentmodule:: datawrapper.charts
 
 .. autoclass:: TextAnnotation
    :members:

@@ -38,6 +38,14 @@ html_static_path = ["static"]
 html_theme = "sphinx_rtd_theme"
 html_title = "datawrapper"
 
-autodoc_default_flags = ["members", "inherited-members"]
 autodoc_member_order = "groupwise"
+# pydantic's own model_json_schema docstring is not valid reStructuredText, and it
+# is repeated on every chart class that inherits it.
+autodoc_default_options = {"exclude-members": "model_json_schema"}
 autosummary_generate = True
+
+# Every chart page has a "Reference" heading, so section labels need the page name.
+autosectionlabel_prefix_document = True
+
+# colorbrewer2.org is a single-page app, so the link checker cannot find its anchors.
+linkcheck_anchors_ignore_for_url = [r"https://colorbrewer2\.org/"]

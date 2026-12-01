@@ -48,6 +48,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Fix the documentation build, which had 34 warnings. The index linked to a page
+  that does not exist, 13 classes (the annotation models and the mixins) were
+  missing from the API reference because their module paths had moved, and chart
+  pages shared section names. CI now builds the docs with warnings as errors, so
+  this cannot creep back. Redirected links in the docs point at their new
+  addresses.
 - Fetch a chart that has no data yet. `BaseChart.get()`, `get_chart()` and
   `Datawrapper.get()` failed with "No columns to parse from file" (wrapped in
   "Failed to fetch chart data") because Datawrapper returns empty text for such a

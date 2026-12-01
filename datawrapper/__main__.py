@@ -644,7 +644,7 @@ class Datawrapper:
 
         Args:
             title (str): Title for new chart, table or map, by default "New Chart"
-            chart_type (str): Chart type to be created. See https://developer.datawrapper.de/docs/chart-types
+            chart_type (str): Chart type to be created. See https://www.datawrapper.de/developer/visualization-types
             theme (str, optional): Theme to use for new chart, table or map, by default None
             data (pd.DataFrame | str, optional): A pandas DataFrame or string containing the data to be added,
                 by default None
@@ -726,7 +726,7 @@ class Datawrapper:
         Args:
             chart_id (str): ID Of chart, table, or map.
             title (str, optional): New title
-            chart_type (str, optional): New chart type. See https://developer.datawrapper.de/docs/chart-types
+            chart_type (str, optional): New chart type. See https://www.datawrapper.de/developer/visualization-types
             theme (str, optional): New theme
             data (pd.DataFrame | str, optional): A pandas DataFrame or string containing the data to be added,
                 by default None
