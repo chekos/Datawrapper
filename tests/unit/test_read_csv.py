@@ -1,8 +1,10 @@
 """Tests for read_csv, which parses chart data with any delimiter Datawrapper accepts."""
 
+from importlib import metadata
 from unittest.mock import Mock, patch
 
 import pandas as pd
+import pytest
 
 from datawrapper import BaseChart, Datawrapper
 from datawrapper.__main__ import read_csv
@@ -72,3 +74,61 @@ def test_client_get_parses_semicolon_csv_responses():
     assert isinstance(df, pd.DataFrame)
     assert list(df.columns) == ["a", "b"]
     assert df["b"].tolist() == [2, 4]
+
+
+@pytest.mark.parametrize(
+    ("text", "columns"),
+    [
+        pytest.param(
+            "City\tPopulation, 2020, estimate\nParis\t2.1\nRome\t2.8\n",
+            ["City", "Population, 2020, estimate"],
+            id="tab, header has commas",
+        ),
+        pytest.param(
+            "a\tb\tc\n1\t2\n3\n4\t5\t6\n",
+            ["a", "b", "c"],
+            id="tab, rows end in different numbers of empty cells",
+        ),
+        pytest.param(
+            "name\tnote\nA\tred, green, blue, pink\nB\tx, y, z, w\nC\tone, two, three, four\n",
+            ["name", "note"],
+            id="tab, long notes full of commas",
+        ),
+        pytest.param(
+            "year\tvalue\n2019\t1,000\n2020\t2,000\n2021\t3,000\n",
+            ["year", "value"],
+            id="tab, thousands separators",
+        ),
+        pytest.param("a|b|c\n1|2|3\n4|5|6\n", ["a", "b", "c"], id="pipe"),
+        pytest.param(
+            'a,b\n"x;y;z",2\n"p;q",3\n', ["a", "b"], id="comma, quoted semicolons"
+        ),
+        pytest.param(
+            "Region,Widgets 2023,Widgets 2024\nNorth,120,135\nSouth,85,90\n",
+            ["Region", "Widgets 2023", "Widgets 2024"],
+            id="comma, spaces in header",
+        ),
+        pytest.param("a,b,c\n", ["a", "b", "c"], id="header only"),
+    ],
+)
+def test_delimiter_is_guessed_for_tricky_data(text, columns):
+    """Cases that a header-only count or the standard library sniffer get wrong."""
+    assert list(read_csv(text).columns) == columns
+
+
+def test_delimiter_is_guessed_from_the_first_lines_of_large_data():
+    """Only the start of large data is read to guess, and the answer still holds."""
+    rows = "\n".join(f"item {i}\t{i}\tsome, notes" for i in range(5000))
+    df = read_csv("name\tvalue\tnote\n" + rows + "\n")
+    assert list(df.columns) == ["name", "value", "note"]
+    assert len(df) == 5000
+
+
+def test_empty_text_still_raises():
+    with pytest.raises(pd.errors.EmptyDataError):
+        read_csv("")
+
+
+def test_chardet_stays_below_6_for_requests():
+    """clevercsv needs chardet, and requests warns on import with chardet 6 or newer."""
+    assert int(metadata.version("chardet").split(".")[0]) < 6

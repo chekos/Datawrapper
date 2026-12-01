@@ -7,6 +7,8 @@ name = "datawrapper"
 dynamic = ["version"]
 requires-python = ">=3.10.0"
 dependencies = [
+    "chardet<6",  # needed by clevercsv; requests warns on import with chardet 6 or newer
+    "clevercsv>=0.8.5",
     "importlib_metadata",
     "requests",
     "pandas",
@@ -178,6 +180,11 @@ force-single-line = false
 
 [tool.deptry]
 extend_exclude = ["docs"]
+
+[tool.deptry.per_rule_ignores]
+# Not imported here. It is a dependency of clevercsv, capped below 6 so that
+# requests does not warn when it is imported.
+DEP002 = ["chardet"]
 
 [tool.ty.environment]
 python-version = "3.10"

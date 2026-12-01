@@ -5,12 +5,13 @@ from __future__ import annotations
 import json
 import logging
 import os
-import re
 import warnings
 from io import StringIO
+from itertools import islice
 from pathlib import Path
 from typing import Any
 
+import clevercsv
 import pandas as pd
 import requests as r
 from IPython.display import IFrame, Image
@@ -24,32 +25,43 @@ logger = logging.getLogger(__name__)
 ApiResponse = Any
 
 
-def _guess_delimiter(text: str) -> str:
-    r"""Guess the delimiter of chart data from its header line.
+#: The delimiters Datawrapper accepts for chart data.
+_DELIMITERS = (",", ";", "\t", "|")
 
-    The candidate that appears most often in the first non-blank line wins,
-    ignoring quoted text. Ties go to the earlier candidate: tab, semicolon,
-    pipe, then comma, since commas also show up inside unquoted labels.
-    ``csv.Sniffer`` was not used because it misreads tab-separated data
-    whose rows have different numbers of trailing empty cells.
+#: How many lines of chart data to look at when guessing the delimiter.
+_SNIFF_LINES = 1000
+
+
+def _guess_delimiter(text: str) -> str:
+    r"""Guess the delimiter of chart data.
+
+    Uses `CleverCSV <https://github.com/alan-turing-institute/CleverCSV>`_, which
+    scores each candidate by how regular the rows and cells look, so it copes
+    with tab-separated data whose rows end in different numbers of empty cells
+    (where ``csv.Sniffer`` fails) and with commas inside labels. Only the four
+    delimiters Datawrapper accepts are considered, and only the first lines of
+    large data are read.
 
     Args:
         text: The chart data.
 
     Returns:
-        The delimiter, or a comma when no candidate appears in the header.
+        The delimiter, or a comma when none of the candidates stands out, as
+        happens with a single column of data.
 
     Examples:
-        >>> _guess_delimiter("Event;Days before the vote\nA;-431\n")
+        >>> _guess_delimiter("Event;Days before the vote\nA;-431\nB;12\n")
         ';'
-        >>> _guess_delimiter("Party\n")
+        >>> _guess_delimiter("City\tPopulation, 2020\nParis\t2.1\nRome\t2.8\n")
+        '\t'
+        >>> _guess_delimiter("Party\nLabour\nTory\n")
         ','
     """
-    header = next((line for line in text.splitlines() if line.strip()), "")
-    header = re.sub(r'"[^"]*"', "", header)
-    counts = {sep: header.count(sep) for sep in "\t;|,"}
-    best = max(counts, key=counts.__getitem__)
-    return best if counts[best] else ","
+    sample = "".join(islice(StringIO(text), _SNIFF_LINES))
+    if not sample.strip():
+        return ","
+    dialect = clevercsv.Sniffer().sniff(sample, delimiters=_DELIMITERS)
+    return dialect.delimiter if dialect and dialect.delimiter else ","
 
 
 def read_csv(text: str) -> pd.DataFrame:
