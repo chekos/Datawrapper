@@ -54,6 +54,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `ChartDataReader` (new module `datawrapper.chart_data`) that guesses the
   delimiter with [CleverCSV](https://github.com/alan-turing-institute/CleverCSV),
   limited to the four delimiters Datawrapper accepts.
+- Name columns with a blank header `X.1`, `X.2`, ... in order, as
+  Datawrapper's own parser does, instead of pandas' `Unnamed: <position>`, so
+  a chart's settings that refer to them (`axes`, `column-format`) still match
+  after `update()`.
 
 ### Removed
 

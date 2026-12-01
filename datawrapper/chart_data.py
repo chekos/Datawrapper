@@ -7,6 +7,7 @@ turns that text into a DataFrame.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from io import StringIO
 from itertools import islice
@@ -44,6 +45,10 @@ class ChartDataReader:
     def read(self, text: str) -> pd.DataFrame:
         r"""Parse the text of a chart's data into a DataFrame.
 
+        Columns with a blank header are named "X.1", "X.2", ... as Datawrapper
+        names them in a chart's settings (``axes``, ``column-format``), instead
+        of pandas' "Unnamed: <position>".
+
         Args:
             text: The chart data as returned by the API, in any of the
                 delimiters Datawrapper accepts.
@@ -58,8 +63,14 @@ class ChartDataReader:
         Examples:
             >>> ChartDataReader().read("a,b\n1,2\n").to_dict("records")
             [{'a': 1, 'b': 2}]
+            >>> ChartDataReader().read(
+            ...     "\t1950\t2017\nAfrica\t228\t1256\n"
+            ... ).columns.tolist()
+            ['X.1', '1950', '2017']
         """
-        return pd.read_csv(StringIO(text), sep=self.guess_delimiter(text))
+        df = pd.read_csv(StringIO(text), sep=self.guess_delimiter(text))
+        df.columns = self.name_blank_columns([str(name) for name in df.columns])
+        return df
 
     def guess_delimiter(self, text: str) -> str:
         r"""Guess the delimiter of chart data.
@@ -94,3 +105,40 @@ class ChartDataReader:
             return ","
         dialect = clevercsv.Sniffer().sniff(sample, delimiters=self.DELIMITERS)
         return dialect.delimiter if dialect and dialect.delimiter else ","
+
+    @staticmethod
+    def name_blank_columns(names: list[str]) -> list[str]:
+        """Name columns with a blank header as Datawrapper does.
+
+        Datawrapper's own CSV parser (``makeColumns`` in chart-core's
+        ``dw/dataset/delimited.js``) gives each blank header, from left to right,
+        the first of "X.1", "X.2", ... not taken by an earlier column, and adds a
+        number to a header an earlier column already took. Chart settings such as
+        ``axes`` refer to columns by those names.
+
+        Args:
+            names: Column names as pandas reads them, where a blank header is
+                "Unnamed: <position>".
+
+        Returns:
+            The names with blank headers replaced, other names unchanged unless
+            an earlier blank header took them.
+
+        Examples:
+            >>> ChartDataReader.name_blank_columns(["Unnamed: 0", "1950", "Unnamed: 2"])
+            ['X.1', '1950', 'X.2']
+            >>> ChartDataReader.name_blank_columns(["X.1", "X.2", "Unnamed: 2", "X.3"])
+            ['X.1', 'X.2', 'X.3', 'X.31']
+        """
+        taken: set[str] = set()
+        result = []
+        for name in names:
+            if re.fullmatch(r"Unnamed: \d+", name) or not name.strip():
+                base, suffix = "X.", 1
+            else:
+                base, suffix = name, None
+            while base + str(suffix or "") in taken:
+                suffix = (suffix or 0) + 1
+            taken.add(base + str(suffix or ""))
+            result.append(base + str(suffix or ""))
+        return result

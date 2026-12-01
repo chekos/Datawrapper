@@ -57,6 +57,29 @@ def test_single_column_falls_back_to_comma():
     assert df["Value"].tolist() == [3, 2]
 
 
+def test_blank_headers_get_datawrapper_names():
+    """Settings such as axes refer to blank-header columns as X.1, X.2, ..."""
+    df = READER.read("Item,,\nFunding,10,62%\nDebt,5,24%\n")
+    assert list(df.columns) == ["Item", "X.1", "X.2"]
+
+
+def test_blank_headers_are_numbered_in_order_not_by_position():
+    """A donut whose axes.slices is "X.2" means the second blank column."""
+    df = READER.read("\tShare\t\t\nA\t1\t2\t3\n")
+    assert list(df.columns) == ["X.1", "Share", "X.2", "X.3"]
+
+
+def test_whitespace_header_is_blank():
+    df = READER.read("Item;  ;Value\nA;1;2\n")
+    assert list(df.columns) == ["Item", "X.1", "Value"]
+
+
+def test_header_taken_by_a_blank_column_gets_a_number():
+    """Datawrapper's parser names the later "X.3" header "X.31"."""
+    df = READER.read("X.1,X.2,,X.3\n1,2,3,4\n")
+    assert list(df.columns) == ["X.1", "X.2", "X.3", "X.31"]
+
+
 def test_deserialize_data_uses_the_sniffed_delimiter():
     df = BaseChart.deserialize_data("a;b\n1;2\n")
     assert list(df.columns) == ["a", "b"]
