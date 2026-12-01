@@ -3,7 +3,7 @@ Mixins
 
 The mixins module provides reusable functionality that can be shared across multiple chart types. These mixins handle common chart configuration patterns like grid display, formatting, and axis customization.
 
-.. currentmodule:: datawrapper.charts.mixins
+.. currentmodule:: datawrapper.charts.models.mixins
 
 Annotations Configuration
 -------------------------
@@ -60,6 +60,29 @@ CustomTicksMixin
 Sets custom tick mark positions on chart axes.
 
 .. autoclass:: CustomTicksMixin
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+Color and grouping
+------------------
+
+ColorByColumnMixin
+~~~~~~~~~~~~~~~~~~
+
+Keeps whether a chart's colors come from a column of the data, separately from its color map, as Datawrapper stores it.
+
+.. autoclass:: ColorByColumnMixin
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+GroupByColumnMixin
+~~~~~~~~~~~~~~~~~~
+
+Keeps whether a chart's data is grouped by the grouping column, separately from the choice of that column, as Datawrapper stores it.
+
+.. autoclass:: GroupByColumnMixin
    :members:
    :inherited-members:
    :show-inheritance:

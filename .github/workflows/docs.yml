@@ -44,7 +44,7 @@ jobs:
 
       - id: build-sphinx-documentation
         name: Build Sphinx documentation
-        run: make docs
+        run: make docs-check
 
       - name: Prune uv cache
         run: uv cache prune --ci
