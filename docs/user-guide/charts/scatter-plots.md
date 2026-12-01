@@ -334,6 +334,45 @@ chart = dw.ScatterPlot(
 chart.create()
 ```
 
+## The data
+
+One row per point. By default the first column of numbers is the x axis and the second the y axis. To use other columns, name them with `x_column` and `y_column`. Other columns can set the size (`size_column`), color (`color_column`), shape (`shape_column`) and label (`label_column`) of each point.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.ScatterPlot(
+    title="Life expectancy and income",
+    data=pd.DataFrame(
+        {"Country": ["A", "B", "C"], "Income": [1, 10, 100], "Life": [55, 70, 80]}
+    ),
+    x_column="Income",
+    y_column="Life",
+    x_log=True,
+    regression=True,
+)
+```
+
+## Key settings
+
+These are the settings you are most likely to want. The reference below lists all of them.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `x_column` | The column for the x axis. | `None` |
+| `y_column` | The column for the y axis. | `None` |
+| `size_column` | A column to size the points by. | `None` |
+| `color_column` | A column to color the points by. | empty |
+| `shape_column` | A column to choose the point shapes by. | `None` |
+| `label_column` | The column to label the points with. | `None` |
+| `x_log` | Put the x axis on a logarithmic scale. `y_log` does the same for y. | `False` |
+| `regression` | Draw a regression line. `regression_method` picks the kind. | `False` |
+| `opacity` | How see-through the points are. | `1.0` |
+| `fixed_size` | The size of every point, when they are not sized by a column. `max_size` limits the largest. | `5` |
+| `auto_labels` | Label the points automatically. `add_labels` adds labels for particular values. | `True` |
+| `tooltip_enabled` | Show a tooltip when you hover over a point. | `True` |
+
 ## Reference
 
 ```{eval-rst}

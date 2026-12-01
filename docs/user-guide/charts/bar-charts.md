@@ -121,6 +121,42 @@ chart = dw.BarChart(
 chart.create()
 ```
 
+## The data
+
+One row per bar. By default the first column holds the labels and the first column of numbers holds the bar lengths, and any further columns are ignored. To use other columns, name them with `label_column` and `bar_column`.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.BarChart(
+    title="Share by country",
+    data=pd.DataFrame(
+        {"Country": ["A", "B", "C"], "Share": [10, 20, 30], "Change": [3, 1, 2]}
+    ),
+    bar_column="Change",
+    sort_bars=True,
+)
+```
+
+## Key settings
+
+These are the settings you are most likely to want. The reference below lists all of them.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `label_column` | The column with the bar labels. | empty |
+| `bar_column` | The column with the bar values. | empty |
+| `sort_bars` | Sort the bars by value. `reverse_order` flips the order. | `False` |
+| `show_value_labels` | Show the value at the end of each bar. | `True` |
+| `value_label_format` | How to write the values, for example with a `NumberFormat`. | empty |
+| `thick_bars` | Draw thicker bars. | `False` |
+| `base_color` | The default bar color, as a palette index or a hex string. | `0` |
+| `color_category` | Colors for particular labels, as a dictionary of label to color. | none |
+| `groups_column` | A column to group the bars by. `group_by_column` switches the grouping on or off. | `None` |
+| `highlighted_series` | Labels to highlight. | none |
+| `custom_range` | Set the minimum and maximum of the axis. | none |
+
 ## Reference
 
 ```{eval-rst}

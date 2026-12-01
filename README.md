@@ -4,11 +4,13 @@ A lightweight Python wrapper for the Datawrapper API
 
 ## Features
 
-* Create, get, update, export and delete charts, tables and maps
-* Add data from a `pandas.DataFrame` or a GeoJSON file with one simple call
-* Get, update and delete folders, users and teams.
-* Retrieve lists of recently edited and updated charts
-* Access metadata about your account
+* A class for each chart type (bar, stacked bar, arrow, column, line, area, multiple column and scatter) that builds a chart from a `pandas.DataFrame`, then creates, updates, publishes and deletes it
+* Fetch an existing chart with `get_chart()`, change it and save it
+* Export charts as PNG, SVG or PDF, with another theme if you like, and in several sizes at once
+* Work with maps, tables and newer chart types through `BaseChart` and the client methods
+* Manage folders, workspaces and teams, and get and update users
+* List your recently edited and published charts
+* Get details about your account
 
 ## Installation
 
@@ -41,7 +43,7 @@ chart = dw.BarChart(
 chart.create()
 chart.publish()
 ```
-See the [full documentation](https://datawrapper.readthedocs.io/) for comprehensive guides on all chart types.
+See the [full documentation](https://datawrapper.readthedocs.io/) for guides on every chart type, exporting and working with chart data. [CHANGELOG.md](CHANGELOG.md) lists what is new and what could break existing code.
 
 ### Contributing
 

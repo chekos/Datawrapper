@@ -1,6 +1,6 @@
-# Chart Operations
+# Legacy chart methods
 
-Chart operations that have been largely deprecated by our object-oriented models. Maintained for backwards compatibility and advanced use cases. Where possible, you should use the chart classes and methods instead.
+The chart methods on the `Datawrapper` client, most of which have been largely deprecated by our object-oriented models. Maintained for backwards compatibility and advanced use cases. Where possible, you should use the chart classes and methods instead.
 
 ## Chart Management
 

@@ -145,6 +145,45 @@ chart = dw.LineChart(
 See the {doc}`extra models API reference <../api/models>` for the complete
 parameter list for `dw.Line`, `dw.LineSymbol`, and `dw.LineValueLabel`.
 
+## The data
+
+The first column is the x axis, for example dates or categories, and every other column becomes a line. To use a different column for the x axis, name it with `x_column`.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.LineChart(
+    title="Average temperature",
+    data=pd.DataFrame(
+        {
+            "Year": ["2019", "2020", "2021"],
+            "City": [3.1, 3.4, 3.9],
+            "Rural": [2.2, 2.5, 2.4],
+        }
+    ),
+    interpolation="monotone-x",
+)
+```
+
+## Key settings
+
+These are the settings you are most likely to want. The reference below lists all of them.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `x_column` | The column for the x axis. | `None` |
+| `interpolation` | How the lines are drawn between points, for example straight or smoothed. | `"linear"` |
+| `lines` | Settings for individual lines, such as width, color and symbols. | none |
+| `area_fills` | Fill the space between two lines, or between a line and the baseline. | none |
+| `connector_lines` | Draw a line between each line and its label. | `False` |
+| `label_colors` | Color the labels like their lines. | `False` |
+| `value_labels_format` | How to write the value labels. | empty |
+| `scale_y` | How the y axis is scaled. | `"linear"` |
+| `y_grid_labels` | Where the labels of the y axis go. | `"auto"` |
+| `show_tooltips` | Show a tooltip when you hover over the chart. | `True` |
+| `plot_height_mode` | Whether the plot height is fixed or a ratio. | `"fixed"` |
+
 ## Reference
 
 ```{eval-rst}

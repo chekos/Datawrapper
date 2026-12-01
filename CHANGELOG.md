@@ -19,6 +19,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `Datawrapper`. See the new "Working with chart data" guide.
 - Guides for exporting charts, working with chart data and upgrading, a changelog
   page, and an API reference entry for `ChartDataReader`.
+- Document what each chart type expects and its key settings: every chart page
+  now has "The data" and "Key settings" sections, checked against the live API.
+  The quickstart ends with next steps, the README feature list matches what the
+  library does, and the "Chart Operations" page under "Advanced usage" is now
+  called "Legacy chart methods".
 - Adopt the `palewire/python-open-source-template` development and agentic
   tooling: `AGENTS.md`, an expanded `Makefile`, PEP 735 `dependency-groups`,
   `ty` type checking, `deptry`, `zizmor`, `check-manifest`, and expanded
