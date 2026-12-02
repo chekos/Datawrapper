@@ -1,6 +1,5 @@
 from typing import Any, ClassVar, Literal
 
-import pandas as pd
 from pydantic import ConfigDict, Field, field_validator
 
 from .base import BaseChart
@@ -24,13 +23,12 @@ class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
                     "chart-type": "d3-arrow-plot",
                     "title": "Population Change by Region",
                     "source_name": "Census Bureau",
-                    "data": pd.DataFrame(
-                        {
-                            "Region": ["North", "South", "East", "West"],
-                            "2020": [100, 150, 120, 90],
-                            "2023": [110, 160, 115, 95],
-                        }
-                    ),
+                    "data": [
+                        {"Region": "North", "2020": 100, "2023": 110},
+                        {"Region": "South", "2020": 150, "2023": 160},
+                        {"Region": "East", "2020": 120, "2023": 115},
+                        {"Region": "West", "2020": 90, "2023": 95},
+                    ],
                     "start_column": "2020",
                     "end_column": "2023",
                     "thick_arrows": True,
@@ -43,7 +41,7 @@ class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
     sizes_own_height: ClassVar[bool] = True
 
     #: The type of datawrapper chart to create
-    chart_type: Literal["d3-arrow-plot"] = Field(
+    chart_type: Literal["d3-arrow-plot"] = Field(  # ty: ignore[incompatible-mutable-override]
         default="d3-arrow-plot",
         alias="chart-type",
         description="The type of datawrapper chart to create",

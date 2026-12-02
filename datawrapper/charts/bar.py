@@ -1,6 +1,5 @@
 from typing import Any, ClassVar, Literal
 
-import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .base import BaseChart
@@ -103,36 +102,19 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
                     "background": True,
                     "sort-bars": True,
                     "tick-position": "top",
-                    "data": pd.DataFrame(
-                        {
-                            "Country": [
-                                "Malta (2022)",
-                                "Turkey (2023)",
-                                "Belgium (2024)",
-                                "Romania (2020)",
-                                "Bulgaria (2024)",
-                                "Albania (2021)",
-                                "United Kingdom (2024)",
-                                "Germany (2021)",
-                                "Sweden (2022)",
-                                "Spain (2023)",
-                                "France (2024)",
-                            ],
-                            "turnout": [
-                                "85.6",
-                                "87.0",
-                                "88.5",
-                                "33.2",
-                                "33.4",
-                                "46.3",
-                                "60.0",
-                                "76.4",
-                                "83.8",
-                                "66.0",
-                                "66.7",
-                            ],
-                        }
-                    ),
+                    "data": [
+                        {"Country": "Malta (2022)", "turnout": "85.6"},
+                        {"Country": "Turkey (2023)", "turnout": "87.0"},
+                        {"Country": "Belgium (2024)", "turnout": "88.5"},
+                        {"Country": "Romania (2020)", "turnout": "33.2"},
+                        {"Country": "Bulgaria (2024)", "turnout": "33.4"},
+                        {"Country": "Albania (2021)", "turnout": "46.3"},
+                        {"Country": "United Kingdom (2024)", "turnout": "60.0"},
+                        {"Country": "Germany (2021)", "turnout": "76.4"},
+                        {"Country": "Sweden (2022)", "turnout": "83.8"},
+                        {"Country": "Spain (2023)", "turnout": "66.0"},
+                        {"Country": "France (2024)", "turnout": "66.7"},
+                    ],
                 }
             ]
         },
@@ -142,7 +124,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
     sizes_own_height: ClassVar[bool] = True
 
     #: The type of datawrapper chart to create
-    chart_type: Literal["d3-bars"] = Field(
+    chart_type: Literal["d3-bars"] = Field(  # ty: ignore[incompatible-mutable-override]
         default="d3-bars",
         alias="chart-type",
         description="The type of datawrapper chart to create",

@@ -1,6 +1,5 @@
 from typing import Any, Literal
 
-import pandas as pd
 from pydantic import ConfigDict, Field, field_validator
 
 from .base import BaseChart
@@ -32,14 +31,26 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 {
                     "chart-type": "d3-scatter-plot",
                     "title": "GDP vs Life Expectancy",
-                    "data": pd.DataFrame(
+                    "data": [
                         {
-                            "Country": ["USA", "China", "India"],
-                            "GDP": [60000, 15000, 7000],
-                            "Life Expectancy": [79, 76, 69],
-                            "Population": [330, 1400, 1380],
-                        }
-                    ),
+                            "Country": "USA",
+                            "GDP": 60000,
+                            "Life Expectancy": 79,
+                            "Population": 330,
+                        },
+                        {
+                            "Country": "China",
+                            "GDP": 15000,
+                            "Life Expectancy": 76,
+                            "Population": 1400,
+                        },
+                        {
+                            "Country": "India",
+                            "GDP": 7000,
+                            "Life Expectancy": 69,
+                            "Population": 1380,
+                        },
+                    ],
                     "x_column": "GDP",
                     "y_column": "Life Expectancy",
                     "size_column": "Population",
@@ -49,7 +60,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     )
 
     #: The type of datawrapper chart to create
-    chart_type: Literal["d3-scatter-plot"] = Field(
+    chart_type: Literal["d3-scatter-plot"] = Field(  # ty: ignore[incompatible-mutable-override]
         default="d3-scatter-plot",
         alias="chart-type",
         description="The type of datawrapper chart to create",

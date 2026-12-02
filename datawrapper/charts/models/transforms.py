@@ -242,7 +242,7 @@ class ColumnFormatList(BaseModel):
 
         return result
 
-    def __iter__(self) -> Iterator[ColumnFormat]:  # ty: ignore[invalid-method-override]
+    def __iter__(self) -> Iterator[ColumnFormat]:  # ty: ignore[incompatible-method-override]
         """Allow iteration over the formats list.
 
         Returns:
@@ -410,7 +410,7 @@ class DataChangeList(BaseModel):
             return dict(zip(self.keys, serialized, strict=True))
         return serialized
 
-    def __iter__(self) -> Iterator[DataChange]:  # ty: ignore[invalid-method-override]
+    def __iter__(self) -> Iterator[DataChange]:  # ty: ignore[incompatible-method-override]
         """Allow iteration over the changes list.
 
         Returns:

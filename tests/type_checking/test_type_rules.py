@@ -23,18 +23,18 @@ pytestmark = [
 # One program per rule that must be reported, and one that must pass.
 INVALID = {
     "invalid-argument-type": "def accept(value: int) -> None: pass\naccept('wrong')\n",
-    "invalid-return-type": "def answer() -> int: return 'wrong'\n",
-    "invalid-key": (
+    "invalid-explicit-return": "def answer() -> int: return 'wrong'\n",
+    "invalid-typed-dict-key": (
         "from typing import TypedDict\n"
         "class Record(TypedDict):\n    count: int\n"
         "record: Record = {'count': 1}\nrecord['missing']\n"
     ),
     "invalid-assignment": "count: int = 'wrong'\n",
-    "invalid-method-override": (
+    "incompatible-method-override": (
         "class Parent:\n    def accept(self, value: int) -> None: pass\n"
         "class Child(Parent):\n    def accept(self, value: str) -> None: pass\n"
     ),
-    "unresolved-attribute": "'text'.missing_attribute\n",
+    "missing-attribute": "'text'.missing_attribute\n",
     "possibly-missing-attribute": (
         "enabled = bool(input())\n"
         "class Record:\n    if enabled: count = 1\n"
@@ -48,7 +48,7 @@ INVALID = {
         "def accept(value: int | str) -> int | str: return value\n"
         "accept(1.5)\n"
     ),
-    "unsound-return-statement": (
+    "unsound-return": (
         "from typing import Any\n"
         "def untyped() -> Any: return 'text'\n"
         "def answer() -> int:\n    return untyped()\n"
@@ -61,18 +61,18 @@ INVALID = {
 
 VALID = {
     "invalid-argument-type": "def accept(value: int) -> None: pass\naccept(1)\n",
-    "invalid-return-type": "def answer() -> int: return 1\n",
-    "invalid-key": (
+    "invalid-explicit-return": "def answer() -> int: return 1\n",
+    "invalid-typed-dict-key": (
         "from typing import TypedDict\n"
         "class Record(TypedDict):\n    count: int\n"
         "record: Record = {'count': 1}\nrecord['count']\n"
     ),
     "invalid-assignment": "count: int = 1\n",
-    "invalid-method-override": (
+    "incompatible-method-override": (
         "class Parent:\n    def accept(self, value: int) -> None: pass\n"
         "class Child(Parent):\n    def accept(self, value: int) -> None: pass\n"
     ),
-    "unresolved-attribute": "'text'.upper()\n",
+    "missing-attribute": "'text'.upper()\n",
     "possibly-missing-attribute": ("class Record:\n    count = 1\nRecord.count\n"),
     "missing-type-argument": "names: list[str] = []\n",
     "no-matching-overload": (
@@ -82,7 +82,7 @@ VALID = {
         "def accept(value: int | str) -> int | str: return value\n"
         "accept(1)\n"
     ),
-    "unsound-return-statement": (
+    "unsound-return": (
         "def untyped() -> int: return 1\ndef answer() -> int:\n    return untyped()\n"
     ),
     "possibly-unresolved-reference": (
