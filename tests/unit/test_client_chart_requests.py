@@ -169,6 +169,12 @@ class TestCreateChart:
         assert upload.body == b"a,b\n1,2\n"
         assert upload.headers["content-type"] == "text/csv"
 
+    def test_forkable_false_is_sent(self, dw_api, dw_client):
+        """forkable=False is sent as "false", not dropped."""
+        dw_api.post(CHARTS, json={"id": "new01"})
+        dw_client.create_chart("Title", "d3-bars", forkable=False)
+        assert sent_json(dw_api.calls[0].request)["forkable"] == "false"
+
 
 class TestUpdateChart:
     """update_chart patches only what changed."""
@@ -201,6 +207,12 @@ class TestUpdateChart:
             "language": "fr-FR",
             "metadata": {"a": 1},
         }
+
+    def test_forkable_false_is_sent(self, dw_api, dw_client):
+        """forkable=False is sent as "false", not dropped."""
+        dw_api.patch(f"{CHARTS}/abc12", json={"id": "abc12"})
+        dw_client.update_chart("abc12", forkable=False)
+        assert sent_json(dw_api.calls[0].request) == {"forkable": "false"}
 
     def test_data_only_reads_then_uploads(self, dw_api, dw_client):
         """With only data, the chart is fetched (no PATCH) and the data uploaded."""

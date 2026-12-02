@@ -55,11 +55,24 @@ class TestBaseChartAPIIntegration:
         """Test _get_client reuses existing client instance."""
         chart = BaseChart(**{"chart-type": "d3-bars", "title": "Test Chart"})
         mock_client = Mock()
+        mock_client._access_token = "test-token"
         chart._client = mock_client
 
-        client = chart._get_client(access_token="test-token")
+        assert chart._get_client(access_token="test-token") is mock_client
+        assert chart._get_client() is mock_client
 
-        assert client == mock_client
+    def test_get_client_rebuilds_for_a_different_token(self):
+        """A different access_token on a later call is used, not ignored."""
+        chart = BaseChart(**{"chart-type": "d3-bars", "title": "Test Chart"})
+
+        first = chart._get_client("token-A")
+        second = chart._get_client("token-B")
+
+        assert first is not second
+        assert first._access_token == "token-A"
+        assert second._access_token == "token-B"
+        # Later calls without a token keep the latest client.
+        assert chart._get_client() is second
 
     def test_create_chart_success(self):
         """Test successful chart creation."""
@@ -153,6 +166,20 @@ class TestBaseChartAPIIntegration:
                 "annotate",
                 "custom",
             }
+
+    @pytest.mark.parametrize("forkable", [True, False])
+    def test_update_sends_forkable(self, forkable):
+        """update() sends the chart's forkable setting, including False."""
+        chart = BaseChart(
+            **{"chart-type": "d3-bars", "title": "T", "forkable": forkable}
+        )
+        chart.chart_id = "existing-chart-id"
+        mock_client = Mock()
+
+        with patch.object(chart, "_get_client", return_value=mock_client):
+            chart.update()
+
+        assert mock_client.update_chart.call_args[1]["forkable"] is forkable
 
     def test_update_chart_no_chart_id(self):
         """Test update raises error when no chart_id is set."""

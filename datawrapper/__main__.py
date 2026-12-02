@@ -677,7 +677,7 @@ class Datawrapper:
             _query["folderId"] = folder_id
         if organization_id:
             _query["organizationId"] = organization_id
-        if forkable:
+        if forkable is not None:
             _query["forkable"] = json.dumps(forkable)
         if language:
             _query["language"] = language
@@ -766,7 +766,7 @@ class Datawrapper:
             _query["folderId"] = folder_id
         if organization_id:
             _query["organizationId"] = organization_id
-        if forkable:
+        if forkable is not None:
             _query["forkable"] = json.dumps(forkable)
         if language:
             _query["language"] = language

@@ -675,6 +675,10 @@ class BaseChart(BaseModel):
     def _get_client(self, access_token: str | None = None) -> Datawrapper:
         """Get or create a Datawrapper client instance.
 
+        The client is kept between calls. If a call passes a different
+        ``access_token`` than the one the kept client uses, a new client is built
+        for that token instead of silently reusing the old one.
+
         Args:
             access_token: Optional Datawrapper API access token.
                            If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
@@ -685,7 +689,9 @@ class BaseChart(BaseModel):
         Raises:
             ValueError: If the input is not valid.
         """
-        if self._client is not None:
+        if self._client is not None and (
+            access_token is None or access_token == self._client._access_token
+        ):
             return self._client
 
         # Try to get access token from parameter, environment, or raise error
@@ -883,6 +889,7 @@ class BaseChart(BaseModel):
                 chart_type=metadata["type"],
                 theme=metadata.get("theme") or None,
                 data=self.serialize_data(),
+                forkable=self.forkable,
                 language=metadata.get("language"),
                 metadata=metadata["metadata"],
             )
