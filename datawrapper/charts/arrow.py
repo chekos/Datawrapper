@@ -4,12 +4,14 @@ from pydantic import ConfigDict, Field
 
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType
-from .models import ColorByColumnMixin, GroupByColumnMixin
+from .models import CategoryLabelsOrderMixin, ColorByColumnMixin, GroupByColumnMixin
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, ReplaceFlags
 
 
-class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
+class ArrowChart(
+    CategoryLabelsOrderMixin, ColorByColumnMixin, GroupByColumnMixin, BaseChart
+):
     """A base class for the Datawrapper API's arrow chart."""
 
     model_config = ConfigDict(
@@ -209,7 +211,9 @@ class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
                 "reverse-order": self.reverse_order,
                 "thick-arrows": self.thick_arrows,
                 "base-color": self.base_color,
-                "color-category": ColorCategory.serialize(self.color_category),
+                "color-category": ColorCategory.serialize(
+                    self.color_category, self.category_labels, self.category_order
+                ),
                 "range-value-labels": self.range_value_labels,
                 "sort-range": {
                     "by": self.sort_by,
@@ -285,6 +289,8 @@ class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         # Parse color-category using utility
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
         init_data["color_category"] = color_data["color_category"]
+        init_data["category_labels"] = color_data["category_labels"]
+        init_data["category_order"] = color_data["category_order"]
         init_data.update(cls._deserialize_color_by_column(visualize))
         init_data.update(cls._deserialize_group_by_column(visualize))
 

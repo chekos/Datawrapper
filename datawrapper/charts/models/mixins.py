@@ -488,3 +488,27 @@ class GroupByColumnMixin:
         """
         value = visualize.get("group-by-column")
         return {"group_by_column": value} if isinstance(value, bool) else {}
+
+
+class CategoryLabelsOrderMixin:
+    """Mixin for charts that can relabel and reorder the categories in the color key.
+
+    Datawrapper stores these in the ``color-category`` setting, as
+    ``categoryLabels`` and ``categoryOrder``. They are only written when they
+    are not empty, so a chart that does not use them saves exactly what it did
+    before.
+    """
+
+    #: Dictionary mapping category names to their display labels in the color legend
+    category_labels: dict[str, str] = Field(
+        default_factory=dict,
+        alias="category-labels",
+        description="Dictionary mapping category names to their display labels in the color legend",
+    )
+
+    #: List defining the order in which categories appear in the chart and legend
+    category_order: list[str] = Field(
+        default_factory=list,
+        alias="category-order",
+        description="List defining the order in which categories appear in the chart and legend",
+    )

@@ -6,12 +6,14 @@ from pydantic import ConfigDict, Field
 
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelMode
-from .models import ColorByColumnMixin, GroupByColumnMixin
+from .models import CategoryLabelsOrderMixin, ColorByColumnMixin, GroupByColumnMixin
 from .models.validators import choice_validator
 from .serializers import ColorCategory, NegativeColor, ReplaceFlags
 
 
-class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
+class StackedBarChart(
+    CategoryLabelsOrderMixin, ColorByColumnMixin, GroupByColumnMixin, BaseChart
+):
     """A Pydantic model for the Datawrapper API's stacked bar chart."""
 
     model_config = ConfigDict(
@@ -178,7 +180,9 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         model["metadata"]["visualize"].update(
             {
                 "reverse-order": self.reverse_order,
-                "color-category": ColorCategory.serialize(self.color_category),
+                "color-category": ColorCategory.serialize(
+                    self.color_category, self.category_labels, self.category_order
+                ),
                 "range-value-labels": self.range_value_labels,
                 "show-color-key": self.show_color_key,
                 "value-label-format": self.value_label_format,
@@ -236,6 +240,8 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         # Parse color-category using utility
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
         init_data["color_category"] = color_data["color_category"]
+        init_data["category_labels"] = color_data["category_labels"]
+        init_data["category_order"] = color_data["category_order"]
         init_data.update(cls._deserialize_color_by_column(visualize))
         init_data.update(cls._deserialize_group_by_column(visualize))
 

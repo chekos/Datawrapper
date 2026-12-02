@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `category_labels` and `category_order` on stacked bar, arrow and multiple column
+  charts, and `exclude_from_color_key` on multiple column charts. They change the
+  names, the order and the entries shown in the color key, as they already do on
+  bar, column and scatter charts. A chart that does not set them saves exactly
+  what it did before.
 - API reference entries for `Annotate`, `Describe`, `Transform`, `Visualize`,
   `Sharing`, `Logo`, `PublishBlocks`, `Publish`, `BarOverlay`, `PlotHeightMode`,
   the six `MultipleColumn*Annotation` classes, `get_chart` and `get_country_flag`.
