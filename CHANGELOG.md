@@ -42,6 +42,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Chart defaults now match Datawrapper's own.** A chart built in code with
+  default settings now looks the same as one started in the Datawrapper editor. The
+  settings below had a different default in this library, so **a chart you build
+  without setting them will look different from before**. To keep the old look,
+  pass the old value explicitly, for example `AreaChart(..., stack_areas=False)`.
+  Settings not listed here are unchanged.
+
+  | Chart | Setting | Old default | New default |
+  | --- | --- | --- | --- |
+  | `MultipleColumnChart` | `bar_padding` | `30` | `60` |
+  | `MultipleColumnChart` | `grid_column` (panels across on a desktop) | `2` | `4` |
+  | `MultipleColumnChart` | `sync_multiple_tooltips` | `False` | `True` |
+  | `AreaChart` | `area_opacity` | `0.8` | `0.5` |
+  | `AreaChart` | `show_color_key` | `False` | `True` |
+  | `AreaChart` | `stack_areas` | `False` | `True` |
+  | `AreaChart` | `area_separator_color` | `"#4682b4"` | `0` (use the area's own color) |
+  | `LineChart` | `connector_lines` | `False` | `True` |
+  | `LineChart` | `value_label_colors` | `False` | `True` |
+  | `ArrowChart` | `sort_by` | `"end"` | `"start"` |
+  | `ArrowChart` | `thick_arrows` | `True` | `False` |
+  | `ArrowChart` | `range_value_labels` | `""` | `"start"` |
+  | `ScatterPlot` | `max_size` | `25` | `10` |
+  | `ScatterPlot` | `color_outline` | `"#000000"` | `"#fff"` |
+  | `ScatterPlot` | `size_legend_title_enabled` | `False` | `True` |
+  | `ScatterPlot` | `size_legend_label_position` | `"below"` | `"right"` |
+
+  Two defaults that Datawrapper lists differently from how it draws a new chart
+  were left alone because the live check showed the library already matched what
+  is drawn: `ColumnChart.bar_padding` (`30`) and `StackedBarChart.show_color_key`
+  (`False`).
+
 - `get()`, `create()`, `update()`, `publish()`, `duplicate()` and `fork()` are now
   typed as returning the chart class they are called on, so `ColumnChart.get()`
   keeps its column-chart fields in an editor.

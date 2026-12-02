@@ -94,7 +94,7 @@ class AreaChart(
 
     #: The opacity of the areas
     area_opacity: float = Field(
-        default=0.8,
+        default=0.5,
         alias="area-opacity",
         description="The opacity of the areas",
     )
@@ -114,7 +114,7 @@ class AreaChart(
 
     #: Whether or not to stack areas
     stack_areas: bool = Field(
-        default=False,
+        default=True,
         alias="stack-areas",
         description="Whether or not to stack areas",
     )
@@ -135,7 +135,7 @@ class AreaChart(
 
     #: The color of the separator lines between areas
     area_separator_color: str | int = Field(
-        default="#4682b4",
+        default=0,
         alias="area-separator-color",
         description="The color of the separator lines between areas",
     )
@@ -153,7 +153,7 @@ class AreaChart(
 
     #: Whether or not to show the color key above the chart
     show_color_key: bool = Field(
-        default=False,
+        default=True,
         alias="show-color-key",
         description="Whether or not to show the color key above the chart",
     )
@@ -310,7 +310,7 @@ class AreaChart(
             init_data["area_opacity"] = (
                 float(area_opacity_val)
                 if area_opacity_val is not None and area_opacity_val != ""
-                else 0.8
+                else 0.5
             )
 
         if "interpolation" in visualize:

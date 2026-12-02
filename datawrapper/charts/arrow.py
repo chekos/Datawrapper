@@ -70,7 +70,7 @@ class ArrowChart(
 
     #: Thicken the arrows
     thick_arrows: bool = Field(
-        default=True,
+        default=False,
         alias="thick-arrows",
         description="Thicken the arrows",
     )
@@ -104,7 +104,7 @@ class ArrowChart(
 
     #: How to sort the ranges
     sort_by: Literal["end", "start", "difference", "change"] = Field(
-        default="end",
+        default="start",
         alias="sort-by",
         description="How to sort the ranges",
     )
@@ -129,7 +129,7 @@ class ArrowChart(
 
     #: The field you want to use for the value labels
     range_value_labels: str = Field(
-        default="",
+        default="start",
         alias="range-value-labels",
         description="The field you want to use for the value labels",
     )
@@ -303,10 +303,10 @@ class ArrowChart(
         # Sorting & ordering
         sort_range_obj = visualize.get("sort-range", {})
         if isinstance(sort_range_obj, dict):
-            init_data["sort_by"] = sort_range_obj.get("by", "end")
+            init_data["sort_by"] = sort_range_obj.get("by", "start")
             init_data["sort_ranges"] = sort_range_obj.get("enabled", False)
         else:
-            init_data["sort_by"] = "end"
+            init_data["sort_by"] = "start"
             init_data["sort_ranges"] = False
 
         # Parse replace-flags using utility

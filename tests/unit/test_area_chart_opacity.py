@@ -1,4 +1,4 @@
-"""An area chart's opacity of 0 is a real setting and must not read back as 0.8."""
+"""An area chart's opacity of 0 is a real setting and must not read back as 0.5."""
 
 import pytest
 
@@ -24,12 +24,12 @@ def _read(value: object) -> dict:
         ("0", 0.0),
         (0.3, 0.3),
         ("0.5", 0.5),
-        ("", 0.8),
-        (None, 0.8),
+        ("", 0.5),
+        (None, 0.5),
     ],
 )
 def test_area_opacity_read_back(api_value: object, expected: float) -> None:
-    """Zero stays zero; a missing or empty value gives the default of 0.8."""
+    """Zero stays zero; a missing or empty value gives the default of 0.5."""
     assert _read(api_value)["area_opacity"] == expected
 
 
