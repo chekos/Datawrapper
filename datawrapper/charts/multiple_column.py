@@ -22,6 +22,7 @@ from .enums import (
 )
 from .models import (
     AnnotationsMixin,
+    CategoryLabelsOrderMixin,
     ColorByColumnMixin,
     CustomRangeMixin,
     CustomTicksMixin,
@@ -377,6 +378,7 @@ class MultipleColumnYLineAnnotation(MultipleColumnRangeAnnotation):
 
 
 class MultipleColumnChart(
+    CategoryLabelsOrderMixin,
     ColorByColumnMixin,
     GridDisplayMixin,
     GridFormatMixin,
@@ -601,6 +603,13 @@ class MultipleColumnChart(
         description="A mapping of layer names to colors",
     )
 
+    #: A list of columns to exclude from the color key
+    exclude_from_color_key: list[str] = Field(
+        default_factory=list,
+        alias="exclude-from-color-key",
+        description="A list of columns to exclude from the color key",
+    )
+
     #: The padding between bars as a percentage of the bar width
     bar_padding: int = Field(
         default=30,
@@ -818,7 +827,13 @@ class MultipleColumnChart(
             "base-color": self.base_color,
             "negativeColor": NegativeColor.serialize(self.negative_color),
             "bar-padding": self.bar_padding,
-            "color-category": ColorCategory.serialize(self.color_category),
+            "color-category": ColorCategory.serialize(
+                self.color_category,
+                self.category_labels,
+                self.category_order,
+                # Only written when set, so existing charts save what they did before.
+                self.exclude_from_color_key or None,
+            ),
             "color-by-column": self._serialize_color_by_column(
                 bool(self.color_category)
             ),
@@ -948,6 +963,9 @@ class MultipleColumnChart(
         # Parse color-category using utility
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
         init_data["color_category"] = color_data["color_category"]
+        init_data["category_labels"] = color_data["category_labels"]
+        init_data["category_order"] = color_data["category_order"]
+        init_data["exclude_from_color_key"] = color_data["exclude_from_color_key"]
         init_data.update(cls._deserialize_color_by_column(visualize))
 
         # Parse negativeColor

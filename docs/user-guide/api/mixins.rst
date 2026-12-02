@@ -67,6 +67,16 @@ Sets custom tick mark positions on chart axes.
 Color and grouping
 ------------------
 
+CategoryLabelsOrderMixin
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Lets a chart relabel and reorder the categories in its color key.
+
+.. autoclass:: CategoryLabelsOrderMixin
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 ColorByColumnMixin
 ~~~~~~~~~~~~~~~~~~
 

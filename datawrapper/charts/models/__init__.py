@@ -11,6 +11,7 @@ from .api_sections import (
 )
 from .mixins import (
     AnnotationsMixin,
+    CategoryLabelsOrderMixin,
     ColorByColumnMixin,
     CustomRangeMixin,
     CustomTicksMixin,
@@ -37,6 +38,7 @@ from .transforms import (
 __all__ = [
     "Annotate",
     "AnnotationsMixin",
+    "CategoryLabelsOrderMixin",
     "ColorByColumnMixin",
     "ColumnFormat",
     "ColumnFormatList",

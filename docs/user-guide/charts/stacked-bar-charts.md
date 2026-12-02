@@ -83,6 +83,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `thick_bars` | Draw thicker bars. | `False` |
 | `groups_column` | A column to group the bars by. `group_by_column` switches the grouping on or off. | `None` |
 | `color_category` | Colors for particular segments, as a dictionary of name to color. | none |
+| `category_labels` | Names to show in the color key instead of the column names, as a dictionary of name to label. | none |
+| `category_order` | The order of the categories in the color key, as a list of names. | none |
 
 ## Reference
 
