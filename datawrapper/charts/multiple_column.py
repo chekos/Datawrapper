@@ -564,7 +564,7 @@ class MultipleColumnChart(
 
     #: The labeling of the y grid labels
     y_grid_labels: GridLabelPosition | str = Field(
-        default="outside",
+        default="inside",
         alias="y-grid-labels",
         description="The labeling of the y grid labels",
     )
@@ -810,12 +810,10 @@ class MultipleColumnChart(
             },
             # Vertical axis (chart-specific). The y grid itself is the "y-grid"
             # setting written by the grid mixin above; Datawrapper ignores the
-            # old "grid-lines" key for this chart type.
-            "yAxisLabels": {
-                "enabled": self.y_grid_labels != "off",
-                "alignment": self.y_grid_label_align,
-                "placement": "" if self.y_grid_labels == "off" else self.y_grid_labels,
-            },
+            # old "grid-lines" key and the old "yAxisLabels" object for this
+            # chart type.
+            "y-grid-labels": self.y_grid_labels,
+            "y-grid-label-align": self.y_grid_label_align,
             # Appearance
             "base-color": self.base_color,
             "negativeColor": NegativeColor.serialize(self.negative_color),
@@ -923,21 +921,22 @@ class MultipleColumnChart(
         # grid mixin above. The old "grid-lines" key is ignored by Datawrapper
         # for this chart type, so it is not read here.
 
-        # Parse yAxisLabels - check both yAxisLabels object and y-grid-labels field
+        # Prefer the keys Datawrapper reads. Older responses may only have the
+        # "yAxisLabels" object, so fall back to that when the keys are missing.
         y_axis_labels = visualize.get("yAxisLabels", {})
-        if isinstance(y_axis_labels, dict) and y_axis_labels:
-            # If yAxisLabels object exists, use it
+        if not isinstance(y_axis_labels, dict):
+            y_axis_labels = {}
+        if "y-grid-labels" in visualize:
+            init_data["y_grid_labels"] = visualize["y-grid-labels"]
+        elif y_axis_labels:
             if y_axis_labels.get("enabled", True):
-                init_data["y_grid_labels"] = y_axis_labels.get("placement", "outside")
+                init_data["y_grid_labels"] = y_axis_labels.get("placement", "inside")
             else:
                 init_data["y_grid_labels"] = "off"
-            init_data["y_grid_label_align"] = y_axis_labels.get("alignment", "left")
-        else:
-            # Fall back to y-grid-labels field
-            if "y-grid-labels" in visualize:
-                init_data["y_grid_labels"] = visualize["y-grid-labels"]
-            if "y-grid-label-align" in visualize:
-                init_data["y_grid_label_align"] = visualize["y-grid-label-align"]
+        if "y-grid-label-align" in visualize:
+            init_data["y_grid_label_align"] = visualize["y-grid-label-align"]
+        elif "alignment" in y_axis_labels:
+            init_data["y_grid_label_align"] = y_axis_labels["alignment"]
 
         # Appearance
         if "base-color" in visualize:
