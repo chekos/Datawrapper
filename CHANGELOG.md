@@ -100,6 +100,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Make `ScatterPlot.fixed_shape` take effect. It was saved as `fixed-shape`, a key
+  Datawrapper ignores; Datawrapper draws the point shape from `fixed-symbol`. A
+  throwaway chart rendered the same picture with `fixed-shape` set as with nothing
+  set, and a different picture with `fixed-symbol` set. The field keeps its name.
 - `ScatterPlot.y_position` now defaults to `"left"`, which is what Datawrapper uses
   for a scatter plot's y axis (it was `"bottom"`). A chart that does not set it
   now saves `y-pos: "left"`.

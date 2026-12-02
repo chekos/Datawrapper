@@ -58,7 +58,6 @@ KNOWN_INVENTED = {
     "metadata.visualize.text-annotations[*].showMobile": "default visibility",
     "metadata.visualize.overlays[*].showInColorKey": "default legend setting",
     "metadata.visualize.custom-area-fills[*].interpolation": "default line shape",
-    "metadata.visualize.fixed-shape": "default shape",
     "metadata.visualize.tooltip.migrated": "migration flag",
     "metadata.visualize.categoryLabels.*": "default category label setting",
     "metadata.visualize.lines.*": "per-line defaults",

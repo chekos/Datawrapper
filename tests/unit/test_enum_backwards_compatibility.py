@@ -512,7 +512,7 @@ class TestEnumSerialization:
             x_position=ScatterAxisPosition.TOP,
         )
         serialized = chart.serialize_model()
-        assert serialized["metadata"]["visualize"]["fixed-shape"] == "symbolDiamond"
+        assert serialized["metadata"]["visualize"]["fixed-symbol"] == "symbolDiamond"
         assert serialized["metadata"]["visualize"]["x-pos"] == "top"
 
     def test_connector_line_serialization(self):
