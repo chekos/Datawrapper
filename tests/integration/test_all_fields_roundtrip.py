@@ -70,7 +70,6 @@ SKIPPED_FIELDS = {
 
 # Fields that fail today, keyed by (chart class name, field name).
 KNOWN_FAILURES = {
-    ("StackedBarChart", "sort_ranges"): "#607 sort_ranges is never saved or read",
     ("ColumnChart", "x_grid"): "#608 x_grid is lost when read back",
 }
 

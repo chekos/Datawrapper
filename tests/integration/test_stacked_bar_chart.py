@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 import pandas as pd
+import pytest
 
 from datawrapper.charts import StackedBarChart
 
@@ -564,7 +565,6 @@ class TestStackedBarChartCompatibility:
         assert chart.chart_type == "d3-bars-stacked"
         assert chart.color_category == {}
         assert chart.replace_flags == "off"
-        assert chart.sort_ranges is False
         assert chart.thick_bars is False
         assert chart.reverse_order is False
         assert chart.value_label_format == ""
@@ -590,3 +590,26 @@ class TestStackedBarChartCompatibility:
         from datawrapper import StackedBarChart as ImportedChart
 
         assert ImportedChart is StackedBarChart
+
+
+class TestStackedBarChartHasNoSortRanges:
+    """Stacked bar charts have no range sorting; sort_bars and sort_by do the job."""
+
+    def test_field_is_gone(self):
+        """sort_ranges is not a field, and it is never written."""
+        assert "sort_ranges" not in StackedBarChart.model_fields
+        chart = StackedBarChart(
+            title="Test", data=pd.DataFrame({"A": [1], "B": [2]}), sort_bars=True
+        )
+        visualize = chart.serialize_model()["metadata"]["visualize"]
+        assert visualize["sort-bars"] is True
+        assert "sort-ranges" not in visualize
+        assert "sort-range" not in visualize
+
+    def test_passing_it_warns_and_is_ignored(self):
+        """Old code that passes sort_ranges gets the unrecognized-field warning."""
+        with pytest.warns(UserWarning, match="sort_ranges"):
+            chart = StackedBarChart(
+                title="Test", data=pd.DataFrame({"A": [1]}), sort_ranges=True
+            )
+        assert not hasattr(chart, "sort_ranges")
