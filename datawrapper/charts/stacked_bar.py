@@ -45,13 +45,6 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         description="Whether to replace country codes with flags. Use ReplaceFlagsType enum for type safety or provide raw strings.",
     )
 
-    #: Whether to sort the ranges
-    sort_ranges: bool = Field(
-        default=False,
-        alias="sort-ranges",
-        description="Whether to sort the ranges",
-    )
-
     #: Whether to use thick bars
     thick_bars: bool = Field(
         default=False,

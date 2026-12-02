@@ -133,6 +133,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- Remove `StackedBarChart.sort_ranges`. It was never saved to or read from
+  Datawrapper, so setting it did nothing (it was probably copied from the arrow
+  chart). A live check found that a stacked bar chart has no range-sorting
+  setting: `sort-ranges` and `sort-range` left the picture unchanged, while
+  `sort-bars` changed it. Use `sort_bars` and `sort_by`. Passing `sort_ranges`
+  now gives the usual "unrecognized field" warning and is ignored. The arrow
+  chart's `sort_ranges` is unchanged.
 - Remove the unused `rich` and `exceptiongroup` runtime dependencies.
 - Remove the `mypy` optional dependency group (superseded by the `ty` entry
   in the `dev` dependency group).
