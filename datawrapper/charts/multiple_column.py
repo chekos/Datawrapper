@@ -1,7 +1,6 @@
 from collections.abc import Sequence
 from typing import Any, Literal
 
-import pandas as pd
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -403,14 +402,12 @@ class MultipleColumnChart(
                 {
                     "chart-type": "multiple-columns",
                     "title": "Regional Sales Comparison",
-                    "data": pd.DataFrame(
-                        {
-                            "Year": [2020, 2021, 2022, 2023],
-                            "North": [100, 110, 120, 130],
-                            "South": [90, 95, 100, 105],
-                            "East": [80, 85, 90, 95],
-                        }
-                    ),
+                    "data": [
+                        {"Year": 2020, "North": 100, "South": 90, "East": 80},
+                        {"Year": 2021, "North": 110, "South": 95, "East": 85},
+                        {"Year": 2022, "North": 120, "South": 100, "East": 90},
+                        {"Year": 2023, "North": 130, "South": 105, "East": 95},
+                    ],
                     "grid_column": 3,
                     "grid_row_height": 140,
                 }
@@ -419,7 +416,7 @@ class MultipleColumnChart(
     )
 
     #: The type of datawrapper chart to create
-    chart_type: Literal["multiple-columns"] = Field(
+    chart_type: Literal["multiple-columns"] = Field(  # ty: ignore[incompatible-mutable-override]
         default="multiple-columns",
         alias="chart-type",
         description="The type of datawrapper chart to create",

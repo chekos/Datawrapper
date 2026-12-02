@@ -1,6 +1,5 @@
 from typing import Any, Literal
 
-import pandas as pd
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -652,12 +651,11 @@ class LineChart(
                     "chart-type": "d3-lines",
                     "title": "Temperature Over Time",
                     "source_name": "Weather Station",
-                    "data": pd.DataFrame(
-                        {
-                            "date": ["2020/01", "2020/02", "2020/03"],
-                            "Temperature": [15.0, 18.0, 22.0],
-                        }
-                    ),
+                    "data": [
+                        {"date": "2020/01", "Temperature": 15.0},
+                        {"date": "2020/02", "Temperature": 18.0},
+                        {"date": "2020/03", "Temperature": 22.0},
+                    ],
                     "y_grid": "on",
                     "interpolation": "monotone-x",
                 }
@@ -666,7 +664,7 @@ class LineChart(
     )
 
     #: The type of datawrapper chart to create
-    chart_type: Literal["d3-lines"] = Field(
+    chart_type: Literal["d3-lines"] = Field(  # ty: ignore[incompatible-mutable-override]
         default="d3-lines",
         alias="chart-type",
         description="The type of datawrapper chart to create",

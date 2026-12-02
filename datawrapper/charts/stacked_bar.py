@@ -25,7 +25,7 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
     sizes_own_height: ClassVar[bool] = True
 
     #: The type of datawrapper chart to create
-    chart_type: Literal["d3-bars-stacked"] = Field(
+    chart_type: Literal["d3-bars-stacked"] = Field(  # ty: ignore[incompatible-mutable-override]
         default="d3-bars-stacked",
         alias="chart-type",
         description="The type of datawrapper chart to create",

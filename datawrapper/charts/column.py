@@ -1,6 +1,5 @@
 from typing import Any, Literal
 
-import pandas as pd
 from pydantic import ConfigDict, Field, field_validator
 
 from .base import BaseChart
@@ -52,12 +51,11 @@ class ColumnChart(
                     "chart-type": "column-chart",
                     "title": "Unemployment Rate Over Time",
                     "source_name": "Bureau of Labor Statistics",
-                    "data": pd.DataFrame(
-                        {
-                            "date": ["2020/01", "2020/02", "2020/03"],
-                            "Value": [4.0, 3.8, 4.5],
-                        }
-                    ),
+                    "data": [
+                        {"date": "2020/01", "Value": 4.0},
+                        {"date": "2020/02", "Value": 3.8},
+                        {"date": "2020/03", "Value": 4.5},
+                    ],
                     "y_grid": True,
                     "value_labels": "always",
                 }
@@ -66,7 +64,7 @@ class ColumnChart(
     )
 
     #: The type of datawrapper chart to create
-    chart_type: Literal["column-chart"] = Field(
+    chart_type: Literal["column-chart"] = Field(  # ty: ignore[incompatible-mutable-override]
         default="column-chart",
         alias="chart-type",
         description="The type of datawrapper chart to create",

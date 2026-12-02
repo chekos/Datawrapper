@@ -1,6 +1,5 @@
 from typing import Any, Literal
 
-import pandas as pd
 from pydantic import ConfigDict, Field, field_validator
 
 from .base import BaseChart
@@ -47,13 +46,11 @@ class AreaChart(
                     "chart-type": "d3-area",
                     "title": "Population Growth Over Time",
                     "source_name": "Census Bureau",
-                    "data": pd.DataFrame(
-                        {
-                            "year": ["2020", "2021", "2022"],
-                            "Region A": [100, 120, 140],
-                            "Region B": [80, 90, 100],
-                        }
-                    ),
+                    "data": [
+                        {"year": "2020", "Region A": 100, "Region B": 80},
+                        {"year": "2021", "Region A": 120, "Region B": 90},
+                        {"year": "2022", "Region A": 140, "Region B": 100},
+                    ],
                     "stack_areas": True,
                     "area_opacity": 0.8,
                 }
@@ -62,7 +59,7 @@ class AreaChart(
     )
 
     #: The type of datawrapper chart to create
-    chart_type: Literal["d3-area"] = Field(
+    chart_type: Literal["d3-area"] = Field(  # ty: ignore[incompatible-mutable-override]
         default="d3-area",
         alias="chart-type",
         description="The type of datawrapper chart to create",

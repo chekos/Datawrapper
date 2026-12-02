@@ -92,6 +92,11 @@ class BaseChart(BaseModel):
     #: field to the chart types they fully model, while BaseChart intentionally
     #: accepts any non-empty type supported by the Datawrapper API so maps, tables
     #: and newly added visualization types still have an object-oriented path.
+    #: Each subclass narrows this to one fixed value, which ty reports as an unsafe
+    #: override of a writable field (``incompatible-mutable-override``). The narrowing
+    #: is kept so editors see the exact type, and pydantic rejects other values on
+    #: assignment (``validate_assignment=True``), so each subclass line carries a
+    #: ``ty: ignore`` for that one rule.
     chart_type: str = Field(
         alias="chart-type", description="The type of datawrapper chart to create"
     )

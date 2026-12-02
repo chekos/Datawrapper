@@ -33,6 +33,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Upgrade the `ty` type checker to 1.0 (now pinned as `ty>=1.0`). The built-in
+  `json_schema_extra` examples on the chart classes now hold their data as plain
+  lists of rows instead of a pandas DataFrame, so they are valid JSON.
 - Replace `mypy` with [`ty`](https://github.com/astral-sh/ty) as the static
   type checker.
 - **Breaking:** name columns with a blank header `X.1`, `X.2`, ... in order, as
