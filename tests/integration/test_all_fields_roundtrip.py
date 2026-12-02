@@ -69,9 +69,7 @@ SKIPPED_FIELDS = {
 }
 
 # Fields that fail today, keyed by (chart class name, field name).
-KNOWN_FAILURES = {
-    ("ColumnChart", "x_grid"): "#608 x_grid is lost when read back",
-}
+KNOWN_FAILURES = {}
 
 # Test values for fields where a value made from the type alone would not be
 # meaningful (for example a color, or text that has to look like a list).
@@ -95,6 +93,8 @@ VALUE_OVERRIDES: dict[str, Any] = {
 CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
     # Column charts read the y grid as on or off only (see test_y_grid_keys.py).
     ("ColumnChart", "y_grid"): False,
+    # "on" is saved as full "lines", so it would read back as "lines".
+    ("ColumnChart", "x_grid"): "ticks",
     ("MultipleColumnChart", "text_annotations"): [
         MultipleColumnTextAnnotation(text="Note", x="2020", y=5)
     ],
