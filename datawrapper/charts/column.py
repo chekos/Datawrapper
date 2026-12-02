@@ -57,7 +57,7 @@ class ColumnChart(
                         {"date": "2020/03", "Value": 4.5},
                     ],
                     "y_grid": True,
-                    "value_labels": "always",
+                    "show_value_labels": "always",
                 }
             ]
         },

@@ -341,11 +341,11 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         description="Whether to show the group labels",
     )
 
-    #: Whether to show the value labels
+    #: Whether to show the category labels
     show_category_labels: bool = Field(
         default=True,
         alias="show-category-labels",
-        description="Whether to show the value labels",
+        description="Whether to show the category labels",
     )
 
     #

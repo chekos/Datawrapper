@@ -22,11 +22,15 @@ class GridDisplayMixin:
     - x_grid: "off" (no vertical grid lines by default)
     - y_grid: "on" (horizontal grid lines shown by default)
 
-    Supports backwards compatibility with boolean values:
-    - True → "on" during serialization
-    - False → "off" during serialization
-    - API "on" → True during deserialization
-    - API "off" → False during deserialization
+    A grid setting can be given as a ``GridDisplay`` value, as text such as
+    ``"on"``, or as a boolean for backwards compatibility. When saving to the
+    API:
+    - True → "on"
+    - False → "off"
+    - A ``GridDisplay`` value or text is sent as its text value
+
+    When reading from the API, the value is kept exactly as Datawrapper sent it
+    (for example "on" stays "on"; it is not turned into True).
     """
 
     x_grid: GridDisplay | str | bool | None = Field(
@@ -95,7 +99,7 @@ class GridFormatMixin:
     Provides x_grid_format and y_grid_format fields for controlling how grid labels
     are displayed, along with serialization/deserialization methods.
 
-    Used by: LineChart, AreaChart, ColumnChart, MultipleColumnChart, ScatterPlot
+    Used by: LineChart, AreaChart, ColumnChart, MultipleColumnChart
     """
 
     x_grid_format: DateFormat | NumberFormat | str | None = Field(

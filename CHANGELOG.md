@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- API reference entries for `Annotate`, `Describe`, `Transform`, `Visualize`,
+  `Sharing`, `Logo`, `PublishBlocks`, `Publish`, `BarOverlay`, `PlotHeightMode`,
+  the six `MultipleColumn*Annotation` classes, `get_chart` and `get_country_flag`.
+  A test now checks that every exported name has an entry.
 - Export options on the chart classes: `export_png`, `export_svg` and `export_pdf`
   take a `theme`, which renders the export with another theme without changing the
   chart, and `height` can be `"auto"` to let Datawrapper size it. `unit` is
@@ -104,6 +108,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Keep an area chart's `area_opacity` of 0 when the chart is read back. It came
   back as 0.8 because 0 was treated as "not set". Only a missing or empty value
   gives the default now. No other chart had the same mistake.
+- `datawrapper.__all__` now lists `ColumnFormatList`, `Logo`, `Publish`,
+  `PublishBlocks`, `Sharing` and `Visualize`, so `from datawrapper import *` and
+  editors see them like the rest of `datawrapper.charts`.
+- Fix wrong documentation and examples: the `ColumnChart` example used a field that
+  does not exist (`value_labels`, now `show_value_labels`), `show_category_labels`
+  was described as value labels, the grid mixin docstrings described behavior the
+  code does not have, a `MultipleColumnChart` description was missing a word, and the
+  two `BaseChart` transform examples were identical. `StackedBarChart` now has its
+  own working example instead of inheriting one that failed validation.
 - Axis ranges read from Datawrapper keep the text "nan" and "inf" as text
   instead of turning it into a float.
 - `chart.update()` now sends `forkable`, so changing it reaches Datawrapper.

@@ -49,6 +49,84 @@ Multiple Column Panels
    :members:
    :show-inheritance:
 
+Multiple Column Annotations
+---------------------------
+.. currentmodule:: datawrapper.charts.multiple_column
+
+These annotation classes are the multiple column versions of the annotations above.
+They add the option to show an annotation on every panel or on chosen panels only.
+
+.. autoclass:: MultipleColumnTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MultipleColumnRangeAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MultipleColumnXRangeAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MultipleColumnYRangeAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MultipleColumnXLineAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MultipleColumnYLineAnnotation
+   :members:
+   :show-inheritance:
+
+Bar Overlays
+------------
+.. currentmodule:: datawrapper.charts.bar
+
+.. autoclass:: BarOverlay
+   :members:
+   :show-inheritance:
+
+API Sections
+------------
+.. currentmodule:: datawrapper.charts.models
+
+These models describe the sections of the metadata that Datawrapper stores for
+a chart. Each chart class builds them for you, so you rarely need them directly.
+
+.. autoclass:: Annotate
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Describe
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Transform
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Visualize
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Sharing
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Logo
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PublishBlocks
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Publish
+   :members:
+   :show-inheritance:
+
 Column Format
 -------------
 .. currentmodule:: datawrapper.charts.models
