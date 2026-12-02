@@ -1,10 +1,11 @@
 from typing import Any, ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field
 
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
+from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
 
@@ -58,6 +59,8 @@ class BarOverlay(BaseModel):
         default="solid",
         description="The pattern of the overlay when the type is 'range'",
     )
+
+    check_opacity = range_validator("opacity", minimum=0, maximum=1)
 
     #: Whether or not to show the overlay in the color key
     show_in_color_key: bool = Field(
@@ -169,6 +172,10 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         description="The alignment of the value labels",
     )
 
+    check_value_label_alignment = choice_validator(
+        "value_label_alignment", enum=ValueLabelAlignment
+    )
+
     #: The format of the value labels (use DateFormat or NumberFormat enum or custom format strings)
     value_label_format: DateFormat | NumberFormat | str = Field(
         default="",
@@ -189,6 +196,8 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         alias="replace-flags",
         description="Whether to replace country codes with flag",
     )
+
+    check_replace_flags = choice_validator("replace_flags", enum=ReplaceFlagsType)
 
     #: Whether to show the color key
     show_color_key: bool = Field(
@@ -228,6 +237,8 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         alias="custom-range",
         description="The custom range for the x axis",
     )
+
+    check_custom_range = pair_validator("custom_range")
 
     #: Whether or not to show the x grid
     force_grid: bool = Field(
@@ -368,27 +379,6 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         alias="highlighted-series",
         description="A list of the highlighted series",
     )
-
-    @field_validator("replace_flags")
-    @classmethod
-    def validate_replace_flags(
-        cls, v: ReplaceFlagsType | str
-    ) -> ReplaceFlagsType | str:
-        """Validate that replace_flags is a valid ReplaceFlagsType value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in ReplaceFlagsType]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid replace_flags: {v}. Must be one of {valid_values}"
-                )
-        return v
 
     def serialize_model(self) -> dict[str, Any]:
         """Serialize the model to a dictionary.

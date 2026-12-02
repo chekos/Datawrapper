@@ -1,6 +1,6 @@
 from typing import Any, Literal
 
-from pydantic import ConfigDict, Field, field_validator
+from pydantic import ConfigDict, Field
 
 from .base import BaseChart
 from .enums import (
@@ -14,7 +14,8 @@ from .enums import (
     ScatterSize,
 )
 from .models import AnnotationsMixin, ColorByColumnMixin
-from .serializers import ColorCategory, PlotHeight
+from .models.validators import choice_validator, pair_validator, range_validator
+from .serializers import ColorCategory, CustomRange, PlotHeight
 
 
 class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
@@ -441,22 +442,22 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         description="The ratio of the plot height",
     )
 
-    @field_validator("plot_height_mode")
-    @classmethod
-    def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in PlotHeightMode]
-            if v not in valid_values:
-                raise ValueError(f"Invalid value: {v}. Must be one of {valid_values}")
-        return v
+    check_plot_height_mode = choice_validator("plot_height_mode", enum=PlotHeightMode)
+    check_axis_positions = choice_validator(
+        "x_position", "y_position", enum=ScatterAxisPosition
+    )
+    check_grid_lines = choice_validator(
+        "x_grid_lines", "y_grid_lines", enum=ScatterGridLines
+    )
+    check_size = choice_validator("size", enum=ScatterSize)
+    check_fixed_shape = choice_validator("fixed_shape", enum=ScatterShape)
+    check_regression_method = choice_validator(
+        "regression_method",
+        enum=RegressionMethod,
+        extra=("polynomial-2", "polynomial-3"),
+    )
+    check_opacity = range_validator("opacity", minimum=0, maximum=1)
+    check_ranges = pair_validator("x_range", "y_range")
 
     #
     # Annotations
@@ -570,7 +571,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 # Horizontal axis
                 "x-axis": {
                     "log": self.x_log,
-                    "range": self.x_range,
+                    "range": CustomRange.serialize(self.x_range),
                     "ticks": self.x_ticks,
                 },
                 "x-format": self.x_format,
@@ -579,7 +580,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 # Vertical axis
                 "y-axis": {
                     "log": self.y_log,
-                    "range": self.y_range,
+                    "range": CustomRange.serialize(self.y_range),
                     "ticks": self.y_ticks,
                 },
                 "y-format": self.y_format,

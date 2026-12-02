@@ -1,10 +1,11 @@
 from typing import Any, Literal
 
-from pydantic import ConfigDict, Field, field_validator
+from pydantic import ConfigDict, Field
 
 from .base import BaseChart
 from .enums import (
     DateFormat,
+    GridDisplay,
     GridLabelAlign,
     GridLabelPosition,
     LineInterpolation,
@@ -18,6 +19,7 @@ from .models import (
     GridDisplayMixin,
     GridFormatMixin,
 )
+from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import (
     ColorCategory,
     PlotHeight,
@@ -206,43 +208,13 @@ class AreaChart(
         description="The ratio of the plot height",
     )
 
-    @field_validator("interpolation")
-    @classmethod
-    def validate_interpolation(
-        cls, v: LineInterpolation | str
-    ) -> LineInterpolation | str:
-        """Validate that interpolation is a valid LineInterpolation value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in LineInterpolation]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid interpolation: {v}. Must be one of {valid_values}"
-                )
-        return v
-
-    @field_validator("plot_height_mode")
-    @classmethod
-    def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in PlotHeightMode]
-            if v not in valid_values:
-                raise ValueError(f"Invalid value: {v}. Must be one of {valid_values}")
-        return v
+    check_interpolation = choice_validator("interpolation", enum=LineInterpolation)
+    check_plot_height_mode = choice_validator("plot_height_mode", enum=PlotHeightMode)
+    check_grid = choice_validator("x_grid", "y_grid", enum=GridDisplay, allow_bool=True)
+    check_y_labels = choice_validator("y_grid_labels", enum=GridLabelPosition)
+    check_y_label_align = choice_validator("y_grid_label_align", enum=GridLabelAlign)
+    check_area_opacity = range_validator("area_opacity", minimum=0, maximum=1)
+    check_custom_ranges = pair_validator("custom_range_x", "custom_range_y")
 
     def serialize_model(self) -> dict[str, Any]:
         """Serialize the model to a dictionary.

@@ -86,10 +86,10 @@ class TestGridLabelEnums:
         chart = AreaChart(
             title="Test",
             y_grid_labels="outside",
-            y_grid_label_align="center",
+            y_grid_label_align="right",
         )
         assert chart.y_grid_labels == "outside"
-        assert chart.y_grid_label_align == "center"
+        assert chart.y_grid_label_align == "right"
 
 
 class TestLineInterpolationEnum:
@@ -563,14 +563,14 @@ class TestEnumDeserialization:
             "metadata": {
                 "visualize": {
                     "replace-flags": {"enabled": True, "style": "4x3"},
-                    "value-label-alignment": "center",
+                    "value-label-alignment": "right",
                 }
             },
         }
         init_data = BarChart.deserialize_model(api_response)
         chart = BarChart(**init_data)
         assert chart.replace_flags == "4x3"
-        assert chart.value_label_alignment == "center"
+        assert chart.value_label_alignment == "right"
 
     def test_column_chart_deserialization(self):
         """Test ColumnChart deserialization to enums."""

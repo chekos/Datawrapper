@@ -1,10 +1,11 @@
 from typing import Any, ClassVar, Literal
 
-from pydantic import ConfigDict, Field, field_validator
+from pydantic import ConfigDict, Field
 
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType
 from .models import ColorByColumnMixin, GroupByColumnMixin
+from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, ReplaceFlags
 
 
@@ -86,6 +87,8 @@ class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         description="Whether to replace country codes with flags. Use ReplaceFlagsType enum for type safety or provide raw strings.",
     )
 
+    check_replace_flags = choice_validator("replace_flags", enum=ReplaceFlagsType)
+
     #
     # Sorting & ordering
     #
@@ -140,6 +143,8 @@ class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         description="The custom range for the x axis",
     )
 
+    check_custom_range = pair_validator("custom_range")
+
     #: The type of range on the x-axis
     range_extent: Literal["nice", "custom", "data"] = Field(
         default="nice",
@@ -187,27 +192,6 @@ class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         alias="arrow-key",
         description="Label on the first arrow that shows column names",
     )
-
-    @field_validator("replace_flags")
-    @classmethod
-    def validate_replace_flags(
-        cls, v: ReplaceFlagsType | str
-    ) -> ReplaceFlagsType | str:
-        """Validate that replace_flags is a valid ReplaceFlagsType value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in ReplaceFlagsType]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid replace_flags: {v}. Must be one of {valid_values}"
-                )
-        return v
 
     def serialize_model(self) -> dict[str, Any]:
         """Serialize the model to a dictionary.

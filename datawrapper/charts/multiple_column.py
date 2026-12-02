@@ -30,6 +30,7 @@ from .models import (
     RangeAnnotation,
     TextAnnotation,
 )
+from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import (
     ColorCategory,
     NegativeColor,
@@ -628,22 +629,20 @@ class MultipleColumnChart(
         description="The ratio of the plot height",
     )
 
-    @field_validator("plot_height_mode")
-    @classmethod
-    def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in PlotHeightMode]
-            if v not in valid_values:
-                raise ValueError(f"Invalid value: {v}. Must be one of {valid_values}")
-        return v
+    check_plot_height_mode = choice_validator("plot_height_mode", enum=PlotHeightMode)
+    check_grid = choice_validator("x_grid", "y_grid", enum=GridDisplay, allow_bool=True)
+    check_x_grid_all = choice_validator("x_grid_all", enum=GridDisplay)
+    check_y_labels = choice_validator("y_grid_labels", enum=GridLabelPosition)
+    check_y_label_align = choice_validator("y_grid_label_align", enum=GridLabelAlign)
+    check_show_value_labels = choice_validator(
+        "show_value_labels", enum=ValueLabelDisplay
+    )
+    check_value_labels_placement = choice_validator(
+        "value_labels_placement", enum=ValueLabelPlacement
+    )
+    check_bar_padding = range_validator("bar_padding", minimum=0)
+    check_grid_columns = range_validator("grid_column", "grid_column_mobile", minimum=1)
+    check_custom_ranges = pair_validator("custom_range_x", "custom_range_y")
 
     @field_validator("text_annotations", mode="before")
     @classmethod

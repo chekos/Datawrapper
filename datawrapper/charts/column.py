@@ -1,10 +1,11 @@
 from typing import Any, Literal
 
-from pydantic import ConfigDict, Field, field_validator
+from pydantic import ConfigDict, Field
 
 from .base import BaseChart
 from .enums import (
     DateFormat,
+    GridDisplay,
     GridLabelAlign,
     GridLabelPosition,
     NumberFormat,
@@ -20,6 +21,7 @@ from .models import (
     GridDisplayMixin,
     GridFormatMixin,
 )
+from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import (
     ColorCategory,
     NegativeColor,
@@ -205,22 +207,18 @@ class ColumnChart(
         description="A list of the highlighted series",
     )
 
-    @field_validator("plot_height_mode")
-    @classmethod
-    def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in PlotHeightMode]
-            if v not in valid_values:
-                raise ValueError(f"Invalid value: {v}. Must be one of {valid_values}")
-        return v
+    check_plot_height_mode = choice_validator("plot_height_mode", enum=PlotHeightMode)
+    check_grid = choice_validator("x_grid", "y_grid", enum=GridDisplay, allow_bool=True)
+    check_y_labels = choice_validator("y_grid_labels", enum=GridLabelPosition)
+    check_y_label_align = choice_validator("y_grid_label_align", enum=GridLabelAlign)
+    check_show_value_labels = choice_validator(
+        "show_value_labels", enum=ValueLabelDisplay
+    )
+    check_value_labels_placement = choice_validator(
+        "value_labels_placement", enum=ValueLabelPlacement
+    )
+    check_bar_padding = range_validator("bar_padding", minimum=0)
+    check_custom_ranges = pair_validator("custom_range_x", "custom_range_y")
 
     @classmethod
     def _deserialize_grid_config(cls, visualize: dict[str, Any]) -> dict[str, Any]:
