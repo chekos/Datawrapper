@@ -1,0 +1,247 @@
+"""Every setting on every chart class survives a save and a read back.
+
+For each chart class, the test walks the class's own list of fields (so a new
+field is picked up automatically). It sets one field at a time to a value that
+differs from its default, writes the chart with ``serialize_model()``, reads
+that output back with ``deserialize_model()``, and checks the field still holds
+the same value.
+
+Fields that are known to fail are marked as expected failures that point at
+their issue. They are "strict", so when a fix lands the test fails until the
+marker is removed.
+
+If a new field fails here, either the save and read code is missing it (fix
+that), or the generic test value is wrong for it (add an entry to
+``VALUE_OVERRIDES``).
+"""
+
+import enum
+import types
+import typing
+from typing import Any
+
+import pandas as pd
+import pytest
+from pydantic import BaseModel
+
+from datawrapper.charts import (
+    AreaChart,
+    ArrowChart,
+    BarChart,
+    ColumnChart,
+    LineChart,
+    MultipleColumnChart,
+    ScatterPlot,
+    StackedBarChart,
+)
+from datawrapper.charts.bar import BarOverlay
+from datawrapper.charts.base import BaseChart
+from datawrapper.charts.line import AreaFill, Line
+from datawrapper.charts.models import RangeAnnotation, TextAnnotation
+from datawrapper.charts.multiple_column import (
+    MultipleColumnPanel,
+    MultipleColumnRangeAnnotation,
+    MultipleColumnTextAnnotation,
+)
+
+CHART_CLASSES: list[type[BaseChart]] = [
+    AreaChart,
+    ArrowChart,
+    BarChart,
+    ColumnChart,
+    LineChart,
+    MultipleColumnChart,
+    ScatterPlot,
+    StackedBarChart,
+]
+
+DATA = pd.DataFrame({"a": ["x", "y"], "b": [1, 2], "c": [3, 4]})
+
+# Fields that are deliberately not part of what is saved as the chart's
+# settings, with the reason.
+SKIPPED_FIELDS = {
+    "chart_type": "fixed by the chart class; it is the chart's identity, not a setting",
+    "data": "uploaded and downloaded as a separate step, not in the settings",
+    "transformations": "saved with the data, not in the visualize settings",
+    "chart_id": "assigned by Datawrapper after the chart is created",
+    "raw_metadata": "a copy of the response the chart was read from",
+    "forkable": "decided by the account on Datawrapper, not saved from the chart",
+}
+
+# Fields that fail today, keyed by (chart class name, field name).
+KNOWN_FAILURES = {
+    ("StackedBarChart", "sort_ranges"): "#607 sort_ranges is never saved or read",
+    ("ColumnChart", "x_grid"): "#608 x_grid is lost when read back",
+}
+
+# Test values for fields where a value made from the type alone would not be
+# meaningful (for example a color, or text that has to look like a list).
+VALUE_OVERRIDES: dict[str, Any] = {
+    "area_opacity": 0.3,
+    "base_color": "#123456",
+    "area_separator_color": "#654321",
+    "color_outline": "#123456",
+    "negative_color": "#aa0000",
+    "language": "fr-FR",
+    "overlays": [BarOverlay(to_column="b")],
+    "lines": [Line(column="b", title="Bee")],
+    "area_fills": [AreaFill(from_column="b", to_column="c")],
+    "panels": [MultipleColumnPanel(column="b", title="Bee")],
+    "category_order": ["p", "q"],
+    "exclude_from_color_key": ["p", "q"],
+    "highlighted_series": ["p", "q"],
+}
+
+# Test values that only apply to one chart class, keyed by (class name, field).
+CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
+    # Column charts read the y grid as on or off only (see test_y_grid_keys.py).
+    ("ColumnChart", "y_grid"): False,
+    ("MultipleColumnChart", "text_annotations"): [
+        MultipleColumnTextAnnotation(text="Note", x="2020", y=5)
+    ],
+    ("MultipleColumnChart", "range_annotations"): [
+        # This class writes an id of "temp-<position>"; give it that id up front.
+        MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
+    ],
+}
+for _class in CHART_CLASSES:
+    if _class.__name__ != "MultipleColumnChart":
+        CLASS_VALUE_OVERRIDES[(_class.__name__, "text_annotations")] = [
+            TextAnnotation(text="Note", x="2020", y=5)
+        ]
+        CLASS_VALUE_OVERRIDES[(_class.__name__, "range_annotations")] = [
+            RangeAnnotation(type="x", x0="2019", x1="2020")
+        ]
+
+
+def _members(annotation: Any) -> list[Any]:
+    """Break a type hint such as ``A | B | None`` into its parts."""
+    if typing.get_origin(annotation) in (typing.Union, types.UnionType):
+        return [part for arg in typing.get_args(annotation) for part in _members(arg)]
+    return [annotation]
+
+
+def make_value(annotation: Any, default: Any) -> Any:
+    """Make a test value of the right type that differs from the default.
+
+    Args:
+        annotation: The field's type hint.
+        default: The field's default, which the result must differ from.
+
+    Returns:
+        A value the field accepts and that is not the default.
+    """
+    parts = _members(annotation)
+    for part in parts:
+        if isinstance(part, type) and issubclass(part, enum.Enum):
+            for member in part:
+                if member.value != getattr(default, "value", default):
+                    return member.value
+    for part in parts:
+        if typing.get_origin(part) is typing.Literal:
+            for choice in typing.get_args(part):
+                if choice != default:
+                    return choice
+    if bool in parts:
+        return not default
+    if int in parts or float in parts:
+        return (default if isinstance(default, int | float) else 0) + 7
+    if str in parts:
+        return "other"
+    for part in parts:
+        origin = typing.get_origin(part)
+        if origin is dict:
+            return {"a": "#112233"}
+        if origin in (list, tuple):
+            return [1, 2]
+    raise AssertionError(f"Add a VALUE_OVERRIDES entry for type {annotation!r}")
+
+
+def _plain(value: Any) -> Any:
+    """Reduce a value to plain types so equal meanings compare equal."""
+    if isinstance(value, enum.Enum):
+        return value.value
+    if isinstance(value, BaseModel):
+        return _plain(value.model_dump())
+    if isinstance(value, list | tuple):
+        return [_plain(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _plain(v) for k, v in value.items()}
+    if isinstance(value, int | float) and not isinstance(value, bool):
+        return float(value)
+    return value
+
+
+def field_cases() -> list:
+    """List one test case per chart class and field."""
+    cases = []
+    for chart_class in CHART_CLASSES:
+        for name in chart_class.model_fields:
+            if name in SKIPPED_FIELDS:
+                continue
+            marks = []
+            reason = KNOWN_FAILURES.get((chart_class.__name__, name))
+            if reason:
+                marks.append(pytest.mark.xfail(reason=reason, strict=True))
+            cases.append(
+                pytest.param(
+                    chart_class, name, marks=marks, id=f"{chart_class.__name__}-{name}"
+                )
+            )
+    return cases
+
+
+@pytest.mark.parametrize(("chart_class", "name"), field_cases())
+def test_field_survives_round_trip(chart_class: type[BaseChart], name: str) -> None:
+    """A field set to a non-default value reads back unchanged."""
+    field = chart_class.model_fields[name]
+    value = CLASS_VALUE_OVERRIDES.get(
+        (chart_class.__name__, name), VALUE_OVERRIDES.get(name)
+    )
+    if value is None:
+        value = make_value(field.annotation, field.default)
+    assert_round_trip(chart_class, name, value)
+
+
+@pytest.mark.parametrize(
+    ("chart_class", "name", "value"),
+    [
+        pytest.param(
+            AreaChart,
+            "area_opacity",
+            0,
+            marks=pytest.mark.xfail(
+                reason="#609 an opacity of 0 reads back as 0.8", strict=True
+            ),
+            id="AreaChart-area_opacity-zero",
+        ),
+    ],
+)
+def test_edge_value_survives_round_trip(
+    chart_class: type[BaseChart], name: str, value: Any
+) -> None:
+    """Values that are easy to mistake for "not set" (such as 0) read back unchanged."""
+    assert_round_trip(chart_class, name, value)
+
+
+def assert_round_trip(chart_class: type[BaseChart], name: str, value: Any) -> None:
+    """Save a chart with one field set, read it back, and compare that field.
+
+    Args:
+        chart_class: The chart class to test.
+        name: The field to set.
+        value: The value to set it to.
+    """
+    chart = chart_class(**{"title": "t", "data": DATA, name: value})
+    expected = getattr(chart, name)
+
+    saved = chart.serialize_model()
+    restored = chart_class(**{**chart_class.deserialize_model(saved), "data": DATA})
+
+    assert _plain(getattr(restored, name)) == _plain(expected)
+
+
+def test_skipped_fields_exist() -> None:
+    """Every skipped field is a real field, so the list cannot go stale."""
+    all_fields = {n for c in CHART_CLASSES for n in c.model_fields}
+    assert set(SKIPPED_FIELDS) <= all_fields
