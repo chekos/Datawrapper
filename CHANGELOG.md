@@ -64,6 +64,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Draw and keep a column chart's `x_grid`. The class saved it as `x-grid`, which
+  Datawrapper ignores for column charts (checked on the live API), so the grid
+  was never drawn and the value was lost when the chart was read back. It is now
+  saved as `grid-lines-x`, the setting Datawrapper reads: `"ticks"` and
+  `"lines"` are drawn, `"on"` and `True` are saved as `"lines"`, and `"off"` or
+  `False` turns the grid off. A chart with only a `y-grid` setting still leaves
+  `y_grid` unset, because Datawrapper ignores that too.
 - Keep an area chart's `area_opacity` of 0 when the chart is read back. It came
   back as 0.8 because 0 was treated as "not set". Only a missing or empty value
   gives the default now. No other chart had the same mistake.

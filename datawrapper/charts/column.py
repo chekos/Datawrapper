@@ -229,7 +229,8 @@ class ColumnChart(
         """Override to handle ColumnChart-specific grid fields.
 
         ColumnChart uses different API fields than other charts:
-        - x_grid: Parsed from 'grid-lines-x' dict (not 'x-grid' string)
+        - x_grid: Parsed from 'grid-lines-x' dict (not 'x-grid' string): the
+          dict's type ("ticks" or "lines") when enabled, otherwise "off"
         - y_grid: Parsed from 'grid-lines' boolean (not 'y-grid' string)
 
         Returns:
@@ -243,7 +244,7 @@ class ColumnChart(
             if isinstance(grid_lines_x, dict):
                 enabled = grid_lines_x.get("enabled", False)
                 grid_type = grid_lines_x.get("type", "")
-                result["x_grid"] = grid_type if enabled else "off"
+                result["x_grid"] = grid_type if enabled and grid_type else "off"
 
         # Parse grid-lines (boolean)
         if "grid-lines" in visualize:
@@ -254,14 +255,32 @@ class ColumnChart(
     def _serialize_grid_config(self) -> dict[str, Any]:
         """Override to add ColumnChart-specific grid-lines field.
 
-        ColumnChart uses both the standard y-grid field (from mixin) and an
-        additional grid-lines boolean field that mirrors the y-grid on/off state.
+        ColumnChart uses both the standard x-grid and y-grid fields (from mixin)
+        and two fields that Datawrapper actually reads: a ``grid-lines``
+        boolean that mirrors the y-grid on/off state, and a ``grid-lines-x``
+        dict (``type`` and ``enabled``) for the x grid. A live check showed
+        Datawrapper ignores ``x-grid`` for column charts.
 
         Returns:
             The serialized data as a dictionary.
         """
         # Get the standard grid config from the mixin
         result = super()._serialize_grid_config()
+
+        # The x grid is drawn from grid-lines-x: "ticks" and "lines" draw it,
+        # anything else is off. "on" means full lines.
+        if self.x_grid is not None:
+            x_grid = self.x_grid
+            if isinstance(x_grid, bool):
+                x_grid = "lines" if x_grid else "off"
+            x_grid = str(getattr(x_grid, "value", x_grid)).lower()
+            if x_grid == "on":
+                x_grid = "lines"
+            enabled = x_grid in ("ticks", "lines")
+            result["grid-lines-x"] = {
+                "type": x_grid if enabled else "",
+                "enabled": enabled,
+            }
 
         # Add the ColumnChart-specific grid-lines boolean field
         # This mirrors the y_grid on/off state
