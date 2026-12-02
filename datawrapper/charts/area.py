@@ -337,8 +337,11 @@ class AreaChart(
         # Parse area_opacity (may come as string or float)
         if "area-opacity" in visualize:
             area_opacity_val = visualize["area-opacity"]
+            # An opacity of 0 is a real value, so only None or "" mean "not set".
             init_data["area_opacity"] = (
-                float(area_opacity_val) if area_opacity_val else 0.8
+                float(area_opacity_val)
+                if area_opacity_val is not None and area_opacity_val != ""
+                else 0.8
             )
 
         if "interpolation" in visualize:
