@@ -389,7 +389,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     #: Options for the shape
     fixed_shape: ScatterShape | str = Field(
         default="symbolCircle",
-        alias="fixed-shape",
+        alias="fixed-symbol",
         description="Options for the shape",
     )
 
@@ -620,7 +620,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 "size-legend-title-width": self.size_legend_title_width,
                 # Shapes
                 "shape": self.shape,
-                "fixed-shape": self.fixed_shape,
+                "fixed-symbol": self.fixed_shape,
                 # Trend line
                 "regression": self.regression,
                 "regression-method": self.regression_method,
@@ -777,8 +777,8 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         # Shape
         if "shape" in visualize:
             init_data["shape"] = visualize["shape"]
-        if "fixed-shape" in visualize:
-            init_data["fixed_shape"] = visualize["fixed-shape"]
+        if "fixed-symbol" in visualize:
+            init_data["fixed_shape"] = visualize["fixed-symbol"]
 
         # Trend line
         if "regression" in visualize:

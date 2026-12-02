@@ -396,7 +396,7 @@ class TestScatterPlotSerialization:
 
         assert visualize["shape"] == "dynamic"
         assert serialized["metadata"]["axes"]["shape"] == "Shape"
-        assert visualize["fixed-shape"] == "symbolSquare"
+        assert visualize["fixed-symbol"] == "symbolSquare"
 
     def test_serialize_regression(self):
         """Test serialization of regression line settings."""
