@@ -161,7 +161,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
 
     #: The position of the y-axis ticks and labels
     y_position: ScatterAxisPosition | str = Field(
-        default="bottom",
+        default="left",
         alias="y-position",
         description="The position of the y-axis ticks and labels",
     )

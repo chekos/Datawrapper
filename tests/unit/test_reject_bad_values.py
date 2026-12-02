@@ -296,3 +296,12 @@ def test_multiple_column_sort_by_and_layout() -> None:
         MultipleColumnChart(title="t", sort_by="alphabet")
     with pytest.raises(ValidationError, match="grid_layout"):
         MultipleColumnChart(title="t", grid_layout="wide")
+
+
+def test_scatter_axis_position_defaults_match_datawrapper() -> None:
+    """Datawrapper puts a scatter plot's x axis at the bottom and y axis at the left."""
+    visualize = ScatterPlot(title="t").serialize_model()["metadata"]["visualize"]
+    assert visualize["x-pos"] == "bottom"
+    assert visualize["y-pos"] == "left"
+    chart = ScatterPlot(title="t", y_position="right")
+    assert chart.serialize_model()["metadata"]["visualize"]["y-pos"] == "right"

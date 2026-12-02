@@ -100,6 +100,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `ScatterPlot.y_position` now defaults to `"left"`, which is what Datawrapper uses
+  for a scatter plot's y axis (it was `"bottom"`). A chart that does not set it
+  now saves `y-pos: "left"`.
 - Keep the `axes` settings Datawrapper stores that the library has no field for
   (such as `labels` and `bars` on a stacked bar chart) when a fetched chart is
   saved again. The stacked bar, line, scatter, arrow and bar charts replaced the
