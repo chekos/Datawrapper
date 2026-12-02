@@ -54,6 +54,36 @@ chart = dw.StackedBarChart(
 chart.create()
 ```
 
+## The data
+
+One row per bar, with one column for each segment: every column after the first becomes a segment of the stacked bar.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.StackedBarChart(
+    title="Do you trust the media?",
+    data=pd.DataFrame({"Group": ["A", "B"], "Yes": [40, 50], "No": [60, 50]}),
+    stack_percentages=True,
+)
+```
+
+## Key settings
+
+These are the settings you are most likely to want. The reference below lists all of them.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `stack_percentages` | Show each bar as percentages of its total. | `False` |
+| `sort_bars` | Sort the bars. `sort_by` picks the column to sort on. | `False` |
+| `reverse_order` | Reverse the order of the segments. | `False` |
+| `value_label_mode` | Where the labels over the bars go. | `"left"` |
+| `negative_color` | A color for negative values, if you want one. | `None` |
+| `thick_bars` | Draw thicker bars. | `False` |
+| `groups_column` | A column to group the bars by. `group_by_column` switches the grouping on or off. | `None` |
+| `color_category` | Colors for particular segments, as a dictionary of name to color. | none |
+
 ## Reference
 
 ```{eval-rst}

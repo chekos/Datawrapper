@@ -51,6 +51,39 @@ chart = dw.ArrowChart(
 chart.create()
 ```
 
+## The data
+
+One row per arrow. By default the first column holds the labels, the next column where each arrow starts and the one after it where it ends. To use other columns, name them with `label_column`, `start_column` and `end_column`.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.ArrowChart(
+    title="Income before and after",
+    data=pd.DataFrame({"Country": ["A", "B"], "Start": [10, 20], "End": [15, 18]}),
+    label_column="Country",
+    start_column="Start",
+    end_column="End",
+)
+```
+
+## Key settings
+
+These are the settings you are most likely to want. The reference below lists all of them.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `label_column` | The column with the labels. | `None` |
+| `start_column` | The column where each arrow starts. | `None` |
+| `end_column` | The column where each arrow ends. | `None` |
+| `color_column` | A column to color the arrows by. | `None` |
+| `thick_arrows` | Draw thicker arrows. | `True` |
+| `range_extent` | How the axis range is chosen. | `"nice"` |
+| `custom_range` | Set the minimum and maximum of the axis. | none |
+| `sort_ranges` | Sort the arrows. `sort_by` picks how. | `False` |
+| `arrow_key` | Add a label to the first arrow that names the columns. | `False` |
+
 ## Reference
 
 ```{eval-rst}

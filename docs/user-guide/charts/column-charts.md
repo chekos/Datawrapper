@@ -66,6 +66,37 @@ chart = dw.ColumnChart(
 chart.create()
 ```
 
+## The data
+
+One row per column, with one column of values. By default the first column holds the labels and the second column the heights, and further columns are not drawn. To compare several series side by side, see [multiple column charts](multiple-column-charts.md).
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.ColumnChart(
+    title="Unemployment rate",
+    data=pd.DataFrame({"Year": ["2020", "2021", "2022"], "Rate": [8.1, 5.4, 3.6]}),
+    show_value_labels="always",
+)
+```
+
+## Key settings
+
+These are the settings you are most likely to want. The reference below lists all of them.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `base_color` | The color of the columns, as a palette index or a hex string. | `0` |
+| `negative_color` | A color for negative values, if you want one. | `None` |
+| `bar_padding` | The space between columns, as a percentage of a column's width. | `30` |
+| `show_value_labels` | When to show value labels. | `"hover"` |
+| `value_labels_format` | How to write the values. | empty |
+| `value_labels_placement` | Where to put the value labels. | `"outside"` |
+| `highlighted_series` | Columns to highlight. | none |
+| `plot_height_mode` | Whether the plot height is fixed or a ratio. `plot_height_fixed` sets the fixed height. | `"fixed"` |
+| `y_grid_labels` | Where the labels of the y axis go. | `"outside"` |
+
 ## Reference
 
 ```{eval-rst}

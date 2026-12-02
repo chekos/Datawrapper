@@ -60,7 +60,7 @@ chart = dw.BarChart(
 chart.create()
 
 # You could also provide the token at runtime
-# chart_id = chart.create(access_token="your_token_here")
+# chart.create(access_token="your_token_here")
 
 # Publish the chart
 chart.publish()
@@ -88,3 +88,11 @@ for category in ["Sales", "Revenue", "Profit"]:
 ```
 
 Happy charting! 📊
+
+## Where to go next
+
+- [Working with chart objects](chart-operations.md) covers getting, updating, publishing and duplicating charts.
+- Each chart type has its own page, with the data it expects and its key settings, from [bar charts](charts/bar-charts.md) to [scatter plots](charts/scatter-plots.md).
+- [Working with chart data](chart-data.md) explains what you get back when you read the data of an existing chart.
+- [Exporting charts](exporting.md) shows how to save a chart as a PNG, SVG or PDF.
+- [Upgrading](upgrading.md) lists changes that can affect code you already have.

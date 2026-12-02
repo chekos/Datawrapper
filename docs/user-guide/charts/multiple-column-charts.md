@@ -198,6 +198,40 @@ chart = dw.MultipleColumnChart(
 chart.create()
 ```
 
+## The data
+
+The first column is the x axis, and every other column becomes a small chart of its own, called a panel.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.MultipleColumnChart(
+    title="Population by region",
+    data=pd.DataFrame(
+        {"Year": ["2019", "2020", "2021"], "Asia": [3, 4, 5], "Europe": [4, 3, 3]}
+    ),
+    grid_column=3,
+    sort=True,
+)
+```
+
+## Key settings
+
+These are the settings you are most likely to want. The reference below lists all of them.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `panels` | Settings for individual panels. | none |
+| `grid_layout` | Whether the panels use a fixed number of columns or fit the width. | `"fixedCount"` |
+| `grid_column` | How many panels go across on a desktop. | `2` |
+| `grid_row_height` | The height of each row of panels. | `140` |
+| `sort` | Sort the panels. `sort_by` picks how, and `sort_reverse` flips the order. | `False` |
+| `show_value_labels` | Show value labels on the columns. | `"off"` |
+| `x_grid_labels` | Show the labels of the x axis. | `"on"` |
+| `negative_color` | A color for negative values, if you want one. | `None` |
+| `plot_height_mode` | Whether the plot height is fixed or a ratio. | `"fixed"` |
+
 ## Reference
 
 ### Chart parameters
