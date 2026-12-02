@@ -206,15 +206,7 @@ def test_field_survives_round_trip(chart_class: type[BaseChart], name: str) -> N
 @pytest.mark.parametrize(
     ("chart_class", "name", "value"),
     [
-        pytest.param(
-            AreaChart,
-            "area_opacity",
-            0,
-            marks=pytest.mark.xfail(
-                reason="#609 an opacity of 0 reads back as 0.8", strict=True
-            ),
-            id="AreaChart-area_opacity-zero",
-        ),
+        pytest.param(AreaChart, "area_opacity", 0, id="AreaChart-area_opacity-zero"),
     ],
 )
 def test_edge_value_survives_round_trip(
