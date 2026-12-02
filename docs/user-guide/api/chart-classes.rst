@@ -7,6 +7,14 @@ Chart classes provide high-level interfaces for creating and configuring differe
 
 .. currentmodule:: datawrapper.charts
 
+Get a chart by ID
+-----------------
+.. currentmodule:: datawrapper
+
+.. autofunction:: get_chart
+
+.. currentmodule:: datawrapper.charts
+
 Base Chart
 ----------
 .. autoclass:: BaseChart

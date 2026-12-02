@@ -101,9 +101,9 @@ class MultipleColumnTextAnnotation(TextAnnotation):
     This subclass extends TextAnnotation to support multi-panel charts where
     annotations can be associated with specific plots/panels.
 
-    Attributes:
-        plot: Which plot/panel this annotation applies to (e.g., "Paris", "London")
-        showInAllPlots: Whether to show this annotation in all plots (defaults to False)
+    It adds two fields: ``plot``, the plot/panel the annotation applies to (for
+    example "Paris" or "London"), and ``show_in_all_plots``, which says whether to
+    show the annotation in every plot (it defaults to False).
     """
 
     #: Which plot/panel this annotation applies to
@@ -194,9 +194,9 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
     This subclass extends RangeAnnotation to support multi-panel charts where
     annotations can be associated with specific plots/panels.
 
-    Attributes:
-        plot: Which plot/panel this annotation applies to (e.g., "Paris", "London")
-        showInAllPlots: Whether to show this annotation in all plots (defaults to True)
+    It adds two fields: ``plot``, the plot/panel the annotation applies to (for
+    example "Paris" or "London"), and ``show_in_all_plots``, which says whether to
+    show the annotation in every plot (it defaults to True).
     """
 
     #: Which plot/panel this annotation applies to
@@ -726,11 +726,11 @@ class MultipleColumnChart(
     # Labels
     #
 
-    #: Whether or not to column labels the same as the column
+    #: Whether or not to color the column labels the same as the column
     label_colors: bool = Field(
         default=False,
         alias="label-colors",
-        description="Whether or not to column labels the same as the column",
+        description="Whether or not to color the column labels the same as the column",
     )
 
     #: Whether or not to show the color key above the chart

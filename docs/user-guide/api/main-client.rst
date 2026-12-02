@@ -11,3 +11,8 @@ The main Datawrapper client provides methods for interacting with the Datawrappe
    :members:
    :inherited-members:
    :show-inheritance:
+
+Country flags
+-------------
+
+.. autofunction:: get_country_flag

@@ -19,6 +19,21 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         validate_assignment=True,
         validate_default=True,
         use_enum_values=True,
+        json_schema_extra={
+            "examples": [
+                {
+                    "chart-type": "d3-bars-stacked",
+                    "title": "Share of Energy by Source",
+                    "source_name": "Energy Agency",
+                    "data": [
+                        {"Country": "France", "Nuclear": 65, "Wind": 10, "Other": 25},
+                        {"Country": "Germany", "Nuclear": 5, "Wind": 25, "Other": 70},
+                        {"Country": "Spain", "Nuclear": 20, "Wind": 22, "Other": 58},
+                    ],
+                    "thick_bars": True,
+                }
+            ]
+        },
     )
 
     #: This chart type sizes its own height from its data

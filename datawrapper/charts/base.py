@@ -53,7 +53,7 @@ class BaseChart(BaseModel):
                     "source_name": "Reuters",
                     "language": "en-US",
                 },
-                # Example 2: Transform as dict
+                # Example 2: Transform as dict (using Python field names)
                 {
                     "chart_type": "d3-lines",
                     "title": "Sample Chart Title",
@@ -61,18 +61,13 @@ class BaseChart(BaseModel):
                     "language": "en-US",
                     "transformations": {
                         "transpose": False,
-                        "vertical-header": True,
-                        "horizontal-header": True,
-                        "column-order": [0, 1, 2],
-                        "column-format": [
-                            {"column": "sales", "type": "number", "number-prepend": "$"}
-                        ],
-                        "external-data": "",
-                        "use-datawrapper-cdn": True,
-                        "upload-method": "copy",
+                        "vertical_header": True,
+                        "horizontal_header": True,
+                        "column_order": [0, 1, 2],
+                        "column_format": [{"column": "sales", "type": "number"}],
                     },
                 },
-                # Example 3: Transform as Transform object (using aliases)
+                # Example 3: Transform as dict (using the API's names, called aliases)
                 {
                     "chart_type": "d3-lines",
                     "title": "Sample Chart Title",

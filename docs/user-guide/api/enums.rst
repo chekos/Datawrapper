@@ -130,6 +130,17 @@ NumberFormat
 
 .. enum-table:: datawrapper.charts.enums.NumberFormat
 
+PlotHeightMode
+--------------
+
+.. code-block:: python
+
+   import datawrapper as dw
+
+   chart = dw.ScatterPlot(plot_height_mode=dw.PlotHeightMode.RATIO, plot_height_ratio=0.5)
+
+.. enum-table:: datawrapper.charts.enums.PlotHeightMode
+
 RegressionMethod
 ----------------
 
