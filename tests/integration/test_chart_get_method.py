@@ -10,6 +10,7 @@ import pytest
 
 from datawrapper import BarChart, BaseChart
 from datawrapper.chart_data import ChartDataReader
+from datawrapper.exceptions import FailedRequestError, InvalidRequestError
 
 
 # Helper to load sample files
@@ -117,7 +118,31 @@ class TestBaseChartGet:
         mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
 
         with patch("datawrapper.charts.base.Datawrapper", return_value=mock_client):
-            with pytest.raises(Exception, match="Failed to fetch chart"):
+            with pytest.raises(InvalidRequestError, match="Failed to fetch chart") as e:
+                BaseChart.get("test-id", access_token="test-token")
+        assert str(e.value.__cause__) == "API Error"
+
+    def test_get_passes_package_errors_through(self):
+        """A FailedRequestError from the client reaches the caller unchanged."""
+        response = Mock(status_code=404, content=b"not found")
+        failure = FailedRequestError(response)
+        mock_client = Mock()
+        mock_client.get.side_effect = failure
+        mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+
+        with patch("datawrapper.charts.base.Datawrapper", return_value=mock_client):
+            with pytest.raises(FailedRequestError) as e:
+                BaseChart.get("test-id", access_token="test-token")
+        assert e.value is failure
+
+    def test_get_missing_type_raises_package_error(self):
+        """A reply with no chart type raises InvalidRequestError, even under -O."""
+        mock_client = Mock()
+        mock_client.get.return_value = {"id": "test-id"}
+        mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
+
+        with patch("datawrapper.charts.base.Datawrapper", return_value=mock_client):
+            with pytest.raises(InvalidRequestError, match="missing 'type'"):
                 BaseChart.get("test-id", access_token="test-token")
 
     def test_get_invalid_response_type(self):
@@ -127,7 +152,7 @@ class TestBaseChartGet:
         mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
 
         with patch("datawrapper.charts.base.Datawrapper", return_value=mock_client):
-            with pytest.raises(Exception, match="Failed to fetch chart"):
+            with pytest.raises(InvalidRequestError, match="Failed to fetch chart"):
                 BaseChart.get("test-id", access_token="test-token")
 
     def test_get_parses_common_fields(self):
