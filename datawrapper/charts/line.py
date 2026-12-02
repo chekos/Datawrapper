@@ -11,6 +11,7 @@ from pydantic import (
 from .base import BaseChart
 from .enums import (
     DateFormat,
+    GridDisplay,
     GridLabelAlign,
     GridLabelPosition,
     LineDash,
@@ -29,6 +30,7 @@ from .models import (
     GridDisplayMixin,
     GridFormatMixin,
 )
+from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import (
     ColorCategory,
     ModelListSerializer,
@@ -110,26 +112,7 @@ class AreaFill(BaseModel):
         default="linear", description="The interpolation method to use"
     )
 
-    @field_validator("interpolation")
-    @classmethod
-    def validate_interpolation(
-        cls, v: LineInterpolation | str
-    ) -> LineInterpolation | str:
-        """Validate that interpolation is a valid LineInterpolation value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in LineInterpolation]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid interpolation: {v}. Must be one of {valid_values}"
-                )
-        return v
+    check_interpolation = choice_validator("interpolation", enum=LineInterpolation)
 
     @model_validator(mode="after")
     def auto_enable_mixed_colors(self) -> "AreaFill":
@@ -277,6 +260,8 @@ class LineSymbol(BaseModel):
         description="The opacity of the symbols between 0 and 1",
     )
 
+    check_opacity = range_validator("opacity", minimum=0, maximum=1)
+
 
 class LineValueLabel(BaseModel):
     """Configure the value labels for an individual line on a Datawrapper line chart.
@@ -359,26 +344,7 @@ class Line(BaseModel):
         description="The interpolation method to use when drawing lines",
     )
 
-    @field_validator("interpolation")
-    @classmethod
-    def validate_interpolation(
-        cls, v: LineInterpolation | str
-    ) -> LineInterpolation | str:
-        """Validate that interpolation is a valid LineInterpolation value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in LineInterpolation]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid interpolation: {v}. Must be one of {valid_values}"
-                )
-        return v
+    check_interpolation = choice_validator("interpolation", enum=LineInterpolation)
 
     #: The width of the line (use LineWidth enum or raw API values)
     width: LineWidth | str = Field(
@@ -732,27 +698,6 @@ class LineChart(
         description="The interpolation method to use when drawing lines",
     )
 
-    @field_validator("interpolation")
-    @classmethod
-    def validate_interpolation(
-        cls, v: LineInterpolation | str
-    ) -> LineInterpolation | str:
-        """Validate that interpolation is a valid LineInterpolation value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in LineInterpolation]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid interpolation: {v}. Must be one of {valid_values}"
-                )
-        return v
-
     #: Whether or not to draw a connector line between lines and labels
     connector_lines: bool = Field(
         default=False,
@@ -869,22 +814,12 @@ class LineChart(
         description="The ratio of the plot height",
     )
 
-    @field_validator("plot_height_mode")
-    @classmethod
-    def validate_plot_height_mode(cls, v: PlotHeightMode | str) -> PlotHeightMode | str:
-        """Validate that plot_height_mode is a valid PlotHeightMode value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in PlotHeightMode]
-            if v not in valid_values:
-                raise ValueError(f"Invalid value: {v}. Must be one of {valid_values}")
-        return v
+    check_interpolation = choice_validator("interpolation", enum=LineInterpolation)
+    check_plot_height_mode = choice_validator("plot_height_mode", enum=PlotHeightMode)
+    check_grid = choice_validator("x_grid", "y_grid", enum=GridDisplay, allow_bool=True)
+    check_y_labels = choice_validator("y_grid_labels", enum=GridLabelPosition)
+    check_y_label_align = choice_validator("y_grid_label_align", enum=GridLabelAlign)
+    check_custom_ranges = pair_validator("custom_range_x", "custom_range_y")
 
     def _validated_lines(self) -> list[Line]:
         """Return line configs as Line models, validating dict inputs once."""

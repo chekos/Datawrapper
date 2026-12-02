@@ -75,6 +75,7 @@ KNOWN_FAILURES = {}
 # meaningful (for example a color, or text that has to look like a list).
 VALUE_OVERRIDES: dict[str, Any] = {
     "area_opacity": 0.3,
+    "opacity": 0.5,
     "base_color": "#123456",
     "area_separator_color": "#654321",
     "color_outline": "#123456",

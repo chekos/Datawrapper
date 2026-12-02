@@ -2,11 +2,12 @@
 
 from typing import Any, ClassVar, Literal
 
-from pydantic import ConfigDict, Field, field_validator
+from pydantic import ConfigDict, Field
 
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelMode
 from .models import ColorByColumnMixin, GroupByColumnMixin
+from .models.validators import choice_validator
 from .serializers import ColorCategory, NegativeColor, ReplaceFlags
 
 
@@ -60,6 +61,8 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         description="Whether to replace country codes with flags. Use ReplaceFlagsType enum for type safety or provide raw strings.",
     )
 
+    check_replace_flags = choice_validator("replace_flags", enum=ReplaceFlagsType)
+
     #: Whether to use thick bars
     thick_bars: bool = Field(
         default=False,
@@ -108,6 +111,8 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         alias="value-label-mode",
         description="How to place the over-bar labels. Use ValueLabelMode enum for type safety or provide raw strings.",
     )
+
+    check_value_label_mode = choice_validator("value_label_mode", enum=ValueLabelMode)
 
     # Additional fields found in sample data
 
@@ -159,46 +164,6 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         alias="groups-column",
         description="The column to use for grouping",
     )
-
-    @field_validator("replace_flags")
-    @classmethod
-    def validate_replace_flags(
-        cls, v: ReplaceFlagsType | str
-    ) -> ReplaceFlagsType | str:
-        """Validate that replace_flags is a valid ReplaceFlagsType value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in ReplaceFlagsType]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid replace_flags: {v}. Must be one of {valid_values}"
-                )
-        return v
-
-    @field_validator("value_label_mode")
-    @classmethod
-    def validate_value_label_mode(cls, v: ValueLabelMode | str) -> ValueLabelMode | str:
-        """Validate that value_label_mode is a valid ValueLabelMode value.
-
-        Returns:
-            The validated value.
-
-        Raises:
-            ValueError: If the input is not valid.
-        """
-        if isinstance(v, str):
-            valid_values = [e.value for e in ValueLabelMode]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid value_label_mode: {v}. Must be one of {valid_values}"
-                )
-        return v
 
     def serialize_model(self) -> dict[str, Any]:
         """Serialize the model to a dictionary.

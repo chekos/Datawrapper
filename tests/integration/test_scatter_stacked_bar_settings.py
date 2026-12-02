@@ -173,7 +173,7 @@ class TestScatterPlotSettings:
 
     def test_invalid_plot_height_mode_is_rejected(self) -> None:
         """A plot height mode that does not exist raises a clear error."""
-        with pytest.raises(ValidationError, match="Invalid value: tall"):
+        with pytest.raises(ValidationError, match="Invalid plot_height_mode: tall"):
             ScatterPlot(title="t", data=DATA, plot_height_mode="tall")
 
 

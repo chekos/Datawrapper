@@ -140,6 +140,8 @@ class TestBarOverlay:
         overlay = datawrapper.BarOverlay(to="sales", opacity=1.0)
         assert overlay.opacity == 1.0
 
-        # Test with opacity outside typical bounds (Pydantic may or may not enforce this)
-        overlay = datawrapper.BarOverlay(to="sales", opacity=1.5)
-        assert overlay.opacity == 1.5  # Pydantic doesn't enforce 0-1 range by default
+        # Opacity outside 0 to 1 is rejected
+        with pytest.raises(ValueError, match=r"Invalid opacity: 1\.5"):
+            datawrapper.BarOverlay(to="sales", opacity=1.5)
+        with pytest.raises(ValueError, match=r"Invalid opacity: -0\.1"):
+            datawrapper.BarOverlay(to="sales", opacity=-0.1)

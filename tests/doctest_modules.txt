@@ -28,3 +28,4 @@ datawrapper/charts/models/range_annotations.py
 datawrapper/charts/models/text_annotations.py
 datawrapper/chart_data.py
 datawrapper/charts/models/mixins.py
+datawrapper/charts/models/validators.py

@@ -51,6 +51,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   not exactly two, instead of silently writing a blank range.
 - `export_png()`, `export_pdf()` and `export_svg()` now reject a `logo` other than
   `"auto"`, `"on"` or `"off"` with `ValueError`, instead of sending it to Datawrapper.
+- **Breaking:** settings with a fixed list of choices now raise `ValueError`
+  for any other text, where before they accepted it silently: `x_grid`, `y_grid`,
+  `y_grid_labels`, `y_grid_label_align`, `x_grid_all`, `value_label_alignment`,
+  `value_labels_placement`, `show_value_labels` (Column and MultipleColumn),
+  `StackedBarChart.value_label_mode` and, on `ScatterPlot`, `x_position`,
+  `y_position`, `x_grid_lines`, `y_grid_lines`, `size`, `fixed_shape` and
+  `regression_method` (the enum values plus `polynomial-2` and `polynomial-3`,
+  which Datawrapper uses). Numbers are range checked too: `opacity` and
+  `area_opacity` must be 0 to 1 (also bar overlays and line symbols),
+  `bar_padding` at least 0, and `grid_column` and `grid_column_mobile` at least 1.
+  A `custom_range`, `custom_range_x`, `custom_range_y`, `x_range` or `y_range`
+  with some values must have exactly two, and `ScatterPlot` ranges are now saved
+  through the same check. Fields that take custom text or a column name, such as
+  `StackedBarChart.sort_by`, `ScatterPlot.shape` and the format fields, are
+  unchanged. The shared checks live in `datawrapper.charts.models.validators`.
 - Upgrade the `ty` type checker to 1.0 (now pinned as `ty>=1.0`). The built-in
   `json_schema_extra` examples on the chart classes now hold their data as plain
   lists of rows instead of a pandas DataFrame, so they are valid JSON.
