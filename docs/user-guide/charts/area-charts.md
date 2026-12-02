@@ -180,11 +180,11 @@ These are the settings you are most likely to want. The reference below lists al
 
 | Setting | What it does | Default |
 |---|---|---|
-| `stack_areas` | Stack the areas on top of each other. `stack_to_100` makes them fill the full height. | `False` |
-| `area_opacity` | How see-through the areas are. | `0.8` |
+| `stack_areas` | Stack the areas on top of each other. `stack_to_100` makes them fill the full height. | `True` |
+| `area_opacity` | How see-through the areas are. | `0.5` |
 | `interpolation` | How the edges are drawn between points. | `"linear"` |
 | `sort_areas` | How the areas are ordered. | `"keep"` |
-| `show_color_key` | Show a color key above the chart. | `False` |
+| `show_color_key` | Show a color key above the chart. | `True` |
 | `area_separator_lines` | Draw lines between the areas. | `False` |
 | `plot_height_mode` | Whether the plot height is fixed or a ratio. | `"fixed"` |
 

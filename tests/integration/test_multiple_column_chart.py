@@ -45,7 +45,7 @@ class TestMultipleColumnChartCreation:
 
         assert chart.chart_type == "multiple-columns"
         assert chart.title == "Regional Sales"
-        assert chart.grid_column == 2
+        assert chart.grid_column == 4
         assert chart.grid_row_height == 140
 
     def test_create_with_layout_options(self):

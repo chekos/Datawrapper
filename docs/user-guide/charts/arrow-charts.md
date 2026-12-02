@@ -78,7 +78,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `start_column` | The column where each arrow starts. | `None` |
 | `end_column` | The column where each arrow ends. | `None` |
 | `color_column` | A column to color the arrows by. | `None` |
-| `thick_arrows` | Draw thicker arrows. | `True` |
+| `thick_arrows` | Draw thicker arrows. | `False` |
 | `range_extent` | How the axis range is chosen. | `"nice"` |
 | `custom_range` | Set the minimum and maximum of the axis. | none |
 | `sort_ranges` | Sort the arrows. `sort_by` picks how. | `False` |

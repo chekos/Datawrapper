@@ -224,7 +224,7 @@ These are the settings you are most likely to want. The reference below lists al
 |---|---|---|
 | `panels` | Settings for individual panels. | none |
 | `grid_layout` | Whether the panels use a fixed number of columns or fit the width. | `"fixedCount"` |
-| `grid_column` | How many panels go across on a desktop. | `2` |
+| `grid_column` | How many panels go across on a desktop. | `4` |
 | `grid_row_height` | The height of each row of panels. | `140` |
 | `sort` | Sort the panels. `sort_by` picks how, and `sort_reverse` flips the order. | `False` |
 | `show_value_labels` | Show value labels on the columns. | `"off"` |

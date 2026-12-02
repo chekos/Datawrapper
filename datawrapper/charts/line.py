@@ -700,7 +700,7 @@ class LineChart(
 
     #: Whether or not to draw a connector line between lines and labels
     connector_lines: bool = Field(
-        default=False,
+        default=True,
         alias="connector-lines",
         description="Whether or not to draw a connector line between lines and labels",
     )
@@ -759,7 +759,7 @@ class LineChart(
 
     #: Whether to color number values labels the same as the line
     value_label_colors: bool = Field(
-        default=False,
+        default=True,
         alias="value-label-colors",
         description="Whether to color number values labels the same as the line",
     )

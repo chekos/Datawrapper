@@ -496,7 +496,7 @@ class MultipleColumnChart(
 
     #: How the panels are laid out on desktop
     grid_column: int = Field(
-        default=2,
+        default=4,
         alias="grid-column",
         description="How the panels are laid out on desktop",
     )
@@ -612,7 +612,7 @@ class MultipleColumnChart(
 
     #: The padding between bars as a percentage of the bar width
     bar_padding: int = Field(
-        default=30,
+        default=60,
         alias="bar-padding",
         description="The padding between bars as a percentage of the bar width",
     )
@@ -718,7 +718,7 @@ class MultipleColumnChart(
 
     #: Whether to show tooltips synchronously across all panels
     sync_multiple_tooltips: bool = Field(
-        default=False,
+        default=True,
         alias="syncMultipleTooltips",
         description="Whether to show tooltips synchronously across all panels",
     )

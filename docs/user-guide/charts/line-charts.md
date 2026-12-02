@@ -176,7 +176,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `interpolation` | How the lines are drawn between points, for example straight or smoothed. | `"linear"` |
 | `lines` | Settings for individual lines, such as width, color and symbols. | none |
 | `area_fills` | Fill the space between two lines, or between a line and the baseline. | none |
-| `connector_lines` | Draw a line between each line and its label. | `False` |
+| `connector_lines` | Draw a line between each line and its label. | `True` |
 | `label_colors` | Color the labels like their lines. | `False` |
 | `value_labels_format` | How to write the value labels. | empty |
 | `scale_y` | How the y axis is scaled. | `"linear"` |

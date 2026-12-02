@@ -198,7 +198,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
 
     #: The color of the outline stroke
     color_outline: str = Field(
-        default="#000000",
+        default="#fff",
         alias="color-outline",
         description="The color of the outline stroke",
     )
@@ -271,7 +271,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
 
     #: The maximum size of a dynamic setting
     max_size: int | float = Field(
-        default=25,
+        default=10,
         alias="max-size",
         description="The maximum size of a dynamic setting",
     )
@@ -336,7 +336,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
 
     #: Where to put the value labels on the size legend
     size_legend_label_position: Literal["below", "right"] = Field(
-        default="below",
+        default="right",
         alias="size-legend-label-position",
         description="Where to put the value labels on the size legend",
     )
@@ -350,7 +350,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
 
     #: Whether to show a size legend title
     size_legend_title_enabled: bool = Field(
-        default=False,
+        default=True,
         alias="size-legend-title-enabled",
         description="Whether to show a size legend title",
     )

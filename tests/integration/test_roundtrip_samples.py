@@ -69,6 +69,7 @@ KNOWN_INVENTED = {
     "metadata.visualize.y-grid-labels": "library default that a new chart does not store",
     "metadata.visualize.y-grid-label-align": "library default that a new chart does not store",
     "metadata.visualize.gridLayout": "library default that a new chart does not store",
+    "metadata.visualize.syncMultipleTooltips": "library default that a new chart does not store",
     "metadata.visualize.gridColumnCount": "library default that a new chart does not store",
     "metadata.visualize.gridColumnCountMobile": "library default that a new chart does not store",
     "metadata.visualize.gridColumnMinWidth": "library default that a new chart does not store",
