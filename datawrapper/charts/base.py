@@ -326,6 +326,42 @@ class BaseChart(BaseModel):
     # Serialization methods for preparing data for API upload
     #
 
+    @staticmethod
+    def _merge_axes(
+        model: dict[str, Any], axes: dict[str, Any], modelled: tuple[str, ...]
+    ) -> None:
+        """Add column settings to the chart's ``axes`` without dropping others.
+
+        A chart read from Datawrapper can hold ``axes`` entries this library does
+        not model (for example ``labels`` and ``bars`` on a stacked bar chart).
+        Assigning a new dict would throw those away, so the new entries are
+        merged into the existing ones instead. The keys in ``modelled`` belong to
+        this chart's own fields: they are taken from ``axes`` only, so clearing a
+        field in code also clears it here.
+
+        Args:
+            model: The serialized chart; its ``metadata["axes"]`` is updated in place.
+            axes: The axes entries this chart writes, such as ``{"x": "year"}``.
+            modelled: Every axes key this chart has a field for.
+
+        Returns:
+            None. The ``model`` is changed in place.
+
+        Example:
+            If the saved chart already has ``{"labels": "Name", "bars": ["a"]}``,
+            ``axes`` is ``{"groups": "g"}`` and ``modelled`` is ``("groups",)``,
+            the result is ``{"labels": "Name", "bars": ["a"], "groups": "g"}``.
+        """
+        existing = model["metadata"].get("axes")
+        merged = {
+            key: value
+            for key, value in (existing if isinstance(existing, dict) else {}).items()
+            if key not in modelled
+        }
+        merged.update(axes)
+        if merged or "axes" in model["metadata"]:
+            model["metadata"]["axes"] = merged
+
     def serialize_model(self) -> dict[str, Any]:
         # Create a dict with the bare minimum provided by the base chart class
         # This will be supplemented by subclasses tailored to individual chart types

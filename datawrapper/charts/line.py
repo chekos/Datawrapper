@@ -947,9 +947,10 @@ class LineChart(
         line_configs = self._validated_lines()
         color_category = self._merged_color_category(line_configs)
 
-        # Set the axes setting if x_column is provided
-        if self.x_column:
-            model["metadata"]["axes"] = {"x": self.x_column}
+        # Set the x column in the axes, keeping Datawrapper's own entries
+        self._merge_axes(
+            model, {"x": self.x_column} if self.x_column else {}, modelled=("x",)
+        )
 
         # Add chart specific properties
         visualize_data = {

@@ -547,7 +547,11 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
             axes["color"] = self.color_column
 
         # Add axes to metadata
-        model["metadata"]["axes"] = axes
+        self._merge_axes(
+            model,
+            axes,
+            modelled=("x", "y", "size", "shape", "labels", "color"),
+        )
 
         # Add chart specific properties to visualize section
         model["metadata"]["visualize"].update(

@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
-from .serializers import ColorCategory, CustomRange, ReplaceFlags
+from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
 
 class BarOverlay(BaseModel):
@@ -498,7 +498,9 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         if self.groups_column:
             axes_config["groups"] = self.groups_column
 
-        model["metadata"]["axes"] = axes_config
+        self._merge_axes(
+            model, axes_config, modelled=("colors", "bars", "labels", "groups")
+        )
 
         # Return the serialized data
         return model
@@ -561,10 +563,11 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         if "custom-grid-lines" in visualize:
             grid_lines_str = visualize["custom-grid-lines"]
             if grid_lines_str:
-                init_data["custom_grid_lines"] = [
-                    float(x.strip()) if x.strip() else x.strip()
-                    for x in grid_lines_str.split(",")
-                ]
+                # Whole numbers stay ints, other numbers become floats, and text
+                # (or a blank entry) is kept as it is instead of raising.
+                init_data["custom_grid_lines"] = CustomTicks.deserialize(
+                    str(grid_lines_str)
+                )
 
         if "tick-position" in visualize:
             init_data["tick_position"] = visualize["tick-position"]
@@ -574,7 +577,9 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         # Appearance
         if "base-color" in visualize:
             init_data["base_color"] = visualize["base-color"]
-        if "colors" in axes:
+        # Saving writes colors = color_column or label_column, so a "colors" entry
+        # that equals the label column means no color column was set.
+        if "colors" in axes and axes["colors"] != axes.get("labels"):
             init_data["color_column"] = axes["colors"]
 
         # Parse color-category using utility

@@ -260,9 +260,12 @@ class ArrowChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
         if self.groups_column is not None:
             axes_dict["groups"] = self.groups_column
 
-        # Only add axes section if there are fields to include
-        if axes_dict:
-            model["metadata"]["axes"] = axes_dict
+        # Merge into the axes section, keeping Datawrapper's own entries
+        self._merge_axes(
+            model,
+            axes_dict,
+            modelled=("start", "end", "colors", "labels", "groups"),
+        )
 
         # Return the serialized data
         return model

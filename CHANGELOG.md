@@ -64,6 +64,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Keep the `axes` settings Datawrapper stores that the library has no field for
+  (such as `labels` and `bars` on a stacked bar chart) when a fetched chart is
+  saved again. The stacked bar, line, scatter, arrow and bar charts replaced the
+  whole `axes` section, so those entries were dropped. They now merge into it.
+  The fields the classes do have still win, and setting one to `None` removes
+  its entry.
+- Stop `BarChart.color_column` from changing when a chart is read. Saving writes
+  the label column as `colors` when there is no color column, and reading put
+  that back as a color column. It is now only set when it differs from the label
+  column.
+- Read `BarChart.custom_grid_lines` the way custom ticks are read. `"10, abc"`
+  raised an error, and whole numbers came back as floats (`[10.0, 20.0]`). Whole
+  numbers stay ints, other numbers become floats, and text is kept.
 - Draw and keep a column chart's `x_grid`. The class saved it as `x-grid`, which
   Datawrapper ignores for column charts (checked on the live API), so the grid
   was never drawn and the value was lost when the chart was read back. It is now

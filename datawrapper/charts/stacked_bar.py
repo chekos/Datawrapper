@@ -221,9 +221,12 @@ class StackedBarChart(ColorByColumnMixin, GroupByColumnMixin, BaseChart):
             }
         )
 
-        # Add axes if groups_column is set
-        if self.groups_column:
-            model["metadata"]["axes"] = {"groups": self.groups_column}
+        # Add the groups column to the axes, keeping Datawrapper's own entries
+        self._merge_axes(
+            model,
+            {"groups": self.groups_column} if self.groups_column else {},
+            modelled=("groups",),
+        )
 
         # Return the serialized data
         return model
