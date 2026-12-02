@@ -90,6 +90,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Keep an area chart's `area_opacity` of 0 when the chart is read back. It came
   back as 0.8 because 0 was treated as "not set". Only a missing or empty value
   gives the default now. No other chart had the same mistake.
+- `chart.update()` now sends `forkable`, so changing it reaches Datawrapper.
+  The legacy `create_chart()` and `update_chart()` now send `forkable=False`
+  instead of dropping it. A different `access_token` passed on a later call to a
+  chart method is now used, instead of the first token being reused.
 - Let the four "recently edited" and "recently published" methods
   (`get_my_recently_edited_charts`, `get_my_recently_published_charts`,
   `get_recently_edited_charts` and `get_recently_published_charts`) send a
