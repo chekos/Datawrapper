@@ -296,10 +296,14 @@ class TextAnnotation(BaseModel):
     )
 
     #: The x position of the annotation
-    x: Any = Field(description="The x position of the annotation")
+    x: int | float | str = Field(
+        description="The x position of the annotation: a number, or text such as a date"
+    )
 
     #: The y position of the annotation
-    y: Any = Field(description="The y position of the annotation")
+    y: int | float | str = Field(
+        description="The y position of the annotation: a number, or text such as a date"
+    )
 
     #: Whether or not to underline the text
     underline: bool = Field(

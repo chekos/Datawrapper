@@ -79,7 +79,7 @@ These options work on all three methods unless the table says otherwise.
 | `plain` | `True` exports only the chart, without the header and footer. |
 | `transparent` | `True` leaves the background transparent. |
 | `border_width`, `border_color` | A margin around the chart, and its color. |
-| `logo`, `logo_id` | `"auto"`, `"on"` or `"off"`, and which logo to use. |
+| `logo`, `logo_id` | `"auto"`, `"on"` or `"off"` (anything else raises `ValueError`), and which logo to use. |
 | `theme` | Render the export with another theme. See below. |
 | `dark` | `True` exports the dark-mode version. |
 | `ligatures` | `True` (the default) joins letter pairs such as "fi". |

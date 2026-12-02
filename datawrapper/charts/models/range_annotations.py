@@ -123,25 +123,25 @@ class RangeAnnotation(BaseModel):
         return v
 
     #: The first x position (required for type="x" annotations)
-    x0: Any | None = Field(
+    x0: int | float | str | None = Field(
         default=None,
         description="The first x position (required for type='x' annotations)",
     )
 
     #: The second x position (required for type="x" range annotations)
-    x1: Any | None = Field(
+    x1: int | float | str | None = Field(
         default=None,
         description="The second x position (required for type='x' range annotations)",
     )
 
     #: The first y position (required for type="y" annotations)
-    y0: Any | None = Field(
+    y0: int | float | str | None = Field(
         default=None,
         description="The first y position (required for type='y' annotations)",
     )
 
     #: The second y position (required for type="y" range annotations)
-    y1: Any | None = Field(
+    y1: int | float | str | None = Field(
         default=None,
         description="The second y position (required for type='y' range annotations)",
     )

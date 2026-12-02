@@ -29,10 +29,21 @@ class TestCustomTicks:
 class TestCustomRange:
     """Reading and writing axis ranges."""
 
-    @pytest.mark.parametrize("bad", [None, [], [1], [1, 2, 3]])
-    def test_write_wrong_length_gives_blank_pair(self, bad: list | None) -> None:
-        """Anything that is not a pair is written as a blank pair."""
-        assert CustomRange.serialize(bad) == ["", ""]
+    @pytest.mark.parametrize("empty", [None, []])
+    def test_write_nothing_gives_blank_pair(self, empty: list | None) -> None:
+        """No range at all is written as a blank pair."""
+        assert CustomRange.serialize(empty) == ["", ""]
+
+    @pytest.mark.parametrize("bad", [[1], [1, 2, 3], (1,)])
+    def test_write_wrong_length_raises(self, bad: list | tuple) -> None:
+        """A range with some values, but not exactly two, is an error."""
+        with pytest.raises(ValueError, match="exactly two values"):
+            CustomRange.serialize(bad)
+
+    @pytest.mark.parametrize("word", ["nan", "NaN", "inf", "-inf", "Infinity"])
+    def test_read_keeps_float_words_as_text(self, word: str) -> None:
+        """Text that Python reads as a special float stays text."""
+        assert CustomRange.deserialize([word, "5"]) == [word, 5]
 
     def test_read_converts_numeric_text(self) -> None:
         """Numeric text becomes numbers and blanks stay blank."""

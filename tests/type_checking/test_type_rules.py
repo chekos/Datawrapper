@@ -281,3 +281,111 @@ def test_public_api_rejects_wrong_constructor_argument(tmp_path: Path) -> None:
     text = output_of(result)
     assert result.returncode == 1, text
     assert "error[" in text, text
+
+
+CHART_CLASSES = [
+    "AreaChart",
+    "ArrowChart",
+    "BarChart",
+    "ColumnChart",
+    "LineChart",
+    "MultipleColumnChart",
+    "ScatterPlot",
+    "StackedBarChart",
+]
+
+
+@pytest.mark.parametrize("name", CHART_CLASSES)
+def test_every_chart_class_keeps_its_own_type(tmp_path: Path, name: str) -> None:
+    """Check that every chart class returns itself from its fetch and save methods.
+
+    Args:
+        tmp_path: Temporary project directory.
+        name: Name of the chart class in ``datawrapper``.
+
+    Returns:
+        None.
+
+    Examples:
+        ``ColumnChart.get("abc12")`` is a ``ColumnChart``, and so is
+        ``ColumnChart().create().update().publish()``.
+    """
+    result = run_ty(
+        tmp_path,
+        "import datawrapper as dw\n"
+        f"chart: dw.{name} = dw.{name}.get('abc12')\n"
+        f"created: dw.{name} = chart.create()\n"
+        f"updated: dw.{name} = chart.update()\n"
+        f"published: dw.{name} = chart.publish()\n"
+        f"copied: dw.{name} = chart.duplicate()\n"
+        f"forked: dw.{name} = chart.fork()\n"
+        "data: bytes = chart.export_svg(logo='off')\n"
+        "settings: dict[str, object] = chart.serialize_model()\n"
+        f"parsed: dict[str, object] = dw.{name}.deserialize_model({{'type': 'x'}})\n",
+        use_package=True,
+    )
+    assert result.returncode == 0, output_of(result)
+
+
+def test_get_chart_returns_a_base_chart(tmp_path: Path) -> None:
+    """Check that ``get_chart`` is typed as a ``BaseChart``.
+
+    The class is only known once the chart type has been read from Datawrapper,
+    so the most precise honest type is the shared base class.
+
+    Args:
+        tmp_path: Temporary project directory.
+
+    Returns:
+        None.
+
+    Examples:
+        ``get_chart("abc12")`` is a ``BaseChart``.
+    """
+    result = run_ty(
+        tmp_path,
+        "import datawrapper as dw\nchart: dw.BaseChart = dw.get_chart('abc12')\n",
+        use_package=True,
+    )
+    assert result.returncode == 0, output_of(result)
+
+    # It must not claim a more specific class than it can know.
+    second = tmp_path / "second"
+    second.mkdir()
+    result = run_ty(
+        second,
+        "import datawrapper as dw\nchart: dw.BarChart = dw.get_chart('abc12')\n",
+        use_package=True,
+    )
+    assert result.returncode == 1, output_of(result)
+
+
+@pytest.mark.parametrize(
+    "call",
+    [
+        "dw.BarChart.deserialize_model('not a dict')",
+        "dw.BarChart.deserialize_model()",
+        "dw.ColumnChart.get(5)",
+        "dw.BarChart(title='x').export_png(logo='bogus')",
+        "dw.BarChart(title='x').export_pdf(mode='gray')",
+        "dw.BarChart(title='x').export_svg(unit='furlong')",
+    ],
+)
+def test_more_wrong_public_calls_are_reported(tmp_path: Path, call: str) -> None:
+    """Reject wrong arguments to ``deserialize_model``, ``get`` and exports.
+
+    Args:
+        tmp_path: Temporary project directory.
+        call: Call expression containing a mistake.
+
+    Returns:
+        None.
+
+    Examples:
+        ``dw.BarChart.deserialize_model('not a dict')`` is an
+        ``invalid-argument-type``.
+    """
+    result = run_ty(tmp_path, f"import datawrapper as dw\n{call}\n", use_package=True)
+    text = output_of(result)
+    assert result.returncode == 1, text
+    assert "error[" in text, text

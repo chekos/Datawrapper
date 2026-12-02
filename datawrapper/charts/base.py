@@ -2,7 +2,7 @@ import os
 import warnings
 from copy import deepcopy
 from functools import reduce
-from typing import Any, ClassVar, Literal
+from typing import Any, ClassVar, Literal, TypeVar
 
 import pandas as pd
 from IPython.display import IFrame
@@ -11,6 +11,13 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts.models import Annotate, Describe, Publish, Transform, Visualize
+from datawrapper.exceptions import FailedRequestError, InvalidRequestError
+
+#: Stands for the chart class a method is called on, so ``ColumnChart.get()`` is
+#: typed as a ``ColumnChart``. Python 3.10 has no ``typing.Self``, and the
+#: package does not list ``typing_extensions`` as a dependency, so a bound
+#: TypeVar does the same job.
+_ChartT = TypeVar("_ChartT", bound="BaseChart")
 
 
 def _deep_merge(base: dict[str, Any], overlay: dict[str, Any]) -> dict[str, Any]:
@@ -727,7 +734,9 @@ class BaseChart(BaseModel):
                     )
 
     @classmethod
-    def get(cls, chart_id: str, access_token: str | None = None) -> "BaseChart":
+    def get(
+        cls: type[_ChartT], chart_id: str, access_token: str | None = None
+    ) -> _ChartT:
         """Fetch an existing chart from the Datawrapper API.
 
         Args:
@@ -740,7 +749,9 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no access token is available or chart type doesn't match.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
+            InvalidRequestError: If the request cannot be made or the answer is
+                not usable, for example when it has no chart type.
         """
         # Get token from parameter or environment
         token = access_token or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
@@ -764,21 +775,27 @@ class BaseChart(BaseModel):
                 raise ValueError(
                     f"Unexpected response type from API: {type(metadata_response)}"
                 )
+        except (FailedRequestError, InvalidRequestError):
+            # The package's own errors already say what went wrong.
+            raise
         except Exception as e:
-            raise Exception(
+            raise InvalidRequestError(
                 f"Failed to fetch chart from Datawrapper API. Error: {e!s}"
             ) from e
 
         # Verify chart type matches if this is a subclass
         chart_type = metadata_response.get("type")
-        assert chart_type is not None, "API response missing 'type' field"
+        if chart_type is None:
+            raise InvalidRequestError("API response missing 'type' field")
         cls._validate_chart_type(chart_type)
 
         try:
             # Fetch chart data
             data_response = client.get(f"{client._CHARTS_URL}/{chart_id}/data")
+        except (FailedRequestError, InvalidRequestError):
+            raise
         except Exception as e:
-            raise Exception(
+            raise InvalidRequestError(
                 f"Failed to fetch chart data from Datawrapper API. Error: {e!s}"
             ) from e
 
@@ -798,8 +815,8 @@ class BaseChart(BaseModel):
         return instance
 
     def create(
-        self, access_token: str | None = None, folder_id: int | None = None
-    ) -> "BaseChart":
+        self: _ChartT, access_token: str | None = None, folder_id: int | None = None
+    ) -> _ChartT:
         """Create a new chart via the Datawrapper API.
 
         Args:
@@ -850,7 +867,7 @@ class BaseChart(BaseModel):
         self.chart_id = chart_id
         return self
 
-    def update(self, access_token: str | None = None) -> "BaseChart":
+    def update(self: _ChartT, access_token: str | None = None) -> _ChartT:
         """Update an existing chart via the Datawrapper API.
 
         Args:
@@ -898,9 +915,9 @@ class BaseChart(BaseModel):
         return self
 
     def publish(
-        self,
+        self: _ChartT,
         access_token: str | None = None,
-    ) -> "BaseChart":
+    ) -> _ChartT:
         """Publish the chart via the Datawrapper API.
 
         Args:
@@ -938,6 +955,147 @@ class BaseChart(BaseModel):
 
         # Return self for chaining
         return self
+
+    def _export(
+        self,
+        file_format: Literal["png", "pdf", "svg"],
+        *,
+        width: int | None,
+        height: int | Literal["auto"] | None,
+        plain: bool,
+        unit: str,
+        scale: int,
+        zoom: int,
+        transparent: bool,
+        border_width: int,
+        border_color: str | None,
+        logo: str,
+        logo_id: str | None,
+        theme: str | None,
+        dark: bool,
+        ligatures: bool,
+        full_vector: bool,
+        download: bool,
+        access_token: str | None,
+        timeout: int,
+        mode: str | None = None,
+    ) -> bytes:
+        """Check the export options, ask Datawrapper for the file and return it.
+
+        This is the one place that ``export_png``, ``export_pdf`` and
+        ``export_svg`` share. See those methods for what each option means.
+
+        Args:
+            file_format: The file type to export: "png", "pdf" or "svg".
+            width: Width of the export, or None to use the chart width.
+            height: Height of the export, "auto", or None to use the chart height.
+            plain: If True, export only the visualization.
+            unit: Unit for measurements: "px", "mm" or "inch".
+            scale: Size multiplier.
+            zoom: Resolution multiplier.
+            transparent: If True, use a transparent background.
+            border_width: Margin around the visualization.
+            border_color: Border color, or None to use the chart background.
+            logo: Logo display mode: "auto", "on" or "off".
+            logo_id: Id of a custom logo, or None.
+            theme: Theme slug to render with, or None to use the chart's theme.
+            dark: If True, export in dark mode.
+            ligatures: If True, enable typography ligatures.
+            full_vector: If True, export full vector output.
+            download: If True, include download headers.
+            access_token: Optional Datawrapper API access token.
+            timeout: Timeout for the API request in seconds.
+            mode: Color mode, "rgb" or "cmyk". Use None for SVG, which has no
+                color mode.
+
+        Returns:
+            The raw bytes of the exported file.
+
+        Raises:
+            ValueError: If no chart_id is set, ``unit``, ``mode`` or ``logo`` is
+                not an allowed value, or the API returns something other than bytes.
+
+        Example:
+            >>> chart = BaseChart(chart_type="d3-bars")
+            >>> chart._export(
+            ...     "png",
+            ...     width=None,
+            ...     height=None,
+            ...     plain=False,
+            ...     unit="furlong",
+            ...     scale=1,
+            ...     zoom=2,
+            ...     transparent=False,
+            ...     border_width=0,
+            ...     border_color=None,
+            ...     logo="auto",
+            ...     logo_id=None,
+            ...     theme=None,
+            ...     dark=False,
+            ...     ligatures=True,
+            ...     full_vector=False,
+            ...     download=False,
+            ...     access_token=None,
+            ...     timeout=30,
+            ...     mode="rgb",
+            ... )
+            Traceback (most recent call last):
+            ...
+            ValueError: No chart_id set. Use create() first or set chart_id manually.
+        """
+        if not self.chart_id:
+            raise ValueError(
+                "No chart_id set. Use create() first or set chart_id manually."
+            )
+
+        # Validate parameters
+        if unit not in ("px", "mm", "inch"):
+            raise ValueError(f"Invalid unit: {unit}. Must be 'px', 'mm', or 'inch'.")
+        if mode is not None and mode not in ("rgb", "cmyk"):
+            raise ValueError(f"Invalid mode: {mode}. Must be 'rgb' or 'cmyk'.")
+        if logo not in ("auto", "on", "off"):
+            raise ValueError(f"Invalid logo: {logo}. Must be 'auto', 'on', or 'off'.")
+
+        client = self._get_client(access_token)
+
+        # Build query parameters
+        params = {
+            "unit": unit,
+            "plain": str(plain).lower(),
+            "scale": str(scale),
+            "zoom": str(zoom),
+            "transparent": str(transparent).lower(),
+            "borderWidth": str(border_width),
+            "logo": logo,
+            "dark": str(dark).lower(),
+            "ligatures": str(ligatures).lower(),
+            "fullVector": str(full_vector).lower(),
+            "download": str(download).lower(),
+        }
+        if mode is not None:
+            params["mode"] = mode
+        if width is not None:
+            params["width"] = str(width)
+        if height is not None:
+            params["height"] = str(height)
+        if border_color is not None:
+            params["borderColor"] = border_color
+        if logo_id is not None:
+            params["logoId"] = logo_id
+        if theme is not None:
+            params["theme"] = theme
+
+        # Make the API request
+        response = client.get(
+            f"{client._CHARTS_URL}/{self.chart_id}/export/{file_format}",
+            params=params,
+            timeout=timeout,
+        )
+
+        # Return raw bytes
+        if isinstance(response, bytes):
+            return response
+        raise ValueError(f"Unexpected response type from API: {type(response)}")
 
     def export_png(
         self,
@@ -989,7 +1147,8 @@ class BaseChart(BaseModel):
             Raw PNG image data as bytes.
 
         Raises:
-            ValueError: If no chart_id is set.
+            ValueError: If no chart_id is set, or ``unit``, ``mode`` or ``logo`` is
+                not an allowed value.
             Exception: If the API request fails.
 
         Example:
@@ -999,57 +1158,28 @@ class BaseChart(BaseModel):
             >>> # Render with a different theme without modifying the chart
             >>> themed = chart.export_png(theme="my-other-theme")  # doctest: +SKIP
         """
-        if not self.chart_id:
-            raise ValueError(
-                "No chart_id set. Use create() first or set chart_id manually."
-            )
-
-        # Validate parameters
-        if unit not in ("px", "mm", "inch"):
-            raise ValueError(f"Invalid unit: {unit}. Must be 'px', 'mm', or 'inch'.")
-        if mode not in ("rgb", "cmyk"):
-            raise ValueError(f"Invalid mode: {mode}. Must be 'rgb' or 'cmyk'.")
-
-        client = self._get_client(access_token)
-
-        # Build query parameters with PNG-specific defaults
-        params = {
-            "unit": unit,
-            "mode": mode,
-            "plain": str(plain).lower(),
-            "scale": str(scale),
-            "zoom": str(zoom),
-            "transparent": str(transparent).lower(),
-            "borderWidth": str(border_width),
-            "logo": logo,
-            "dark": str(dark).lower(),
-            "ligatures": str(ligatures).lower(),
-            "fullVector": str(full_vector).lower(),
-            "download": str(download).lower(),
-        }
-
-        if width is not None:
-            params["width"] = str(width)
-        if height is not None:
-            params["height"] = str(height)
-        if border_color is not None:
-            params["borderColor"] = border_color
-        if logo_id is not None:
-            params["logoId"] = logo_id
-        if theme is not None:
-            params["theme"] = theme
-
-        # Make the API request
-        response = client.get(
-            f"{client._CHARTS_URL}/{self.chart_id}/export/png",
-            params=params,
+        return self._export(
+            "png",
+            mode=mode,
+            width=width,
+            height=height,
+            plain=plain,
+            unit=unit,
+            scale=scale,
+            zoom=zoom,
+            transparent=transparent,
+            border_width=border_width,
+            border_color=border_color,
+            logo=logo,
+            logo_id=logo_id,
+            theme=theme,
+            dark=dark,
+            ligatures=ligatures,
+            full_vector=full_vector,
+            download=download,
+            access_token=access_token,
             timeout=timeout,
         )
-
-        # Return raw bytes
-        if isinstance(response, bytes):
-            return response
-        raise ValueError(f"Unexpected response type from API: {type(response)}")
 
     def export_pdf(
         self,
@@ -1109,57 +1239,28 @@ class BaseChart(BaseModel):
             >>> pdf_data = chart.export_pdf(unit="mm", mode="cmyk")  # doctest: +SKIP
             >>> Path("chart.pdf").write_bytes(pdf_data)  # doctest: +SKIP
         """
-        if not self.chart_id:
-            raise ValueError(
-                "No chart_id set. Use create() first or set chart_id manually."
-            )
-
-        # Validate parameters
-        if unit not in ("px", "mm", "inch"):
-            raise ValueError(f"Invalid unit: {unit}. Must be 'px', 'mm', or 'inch'.")
-        if mode not in ("rgb", "cmyk"):
-            raise ValueError(f"Invalid mode: {mode}. Must be 'rgb' or 'cmyk'.")
-
-        client = self._get_client(access_token)
-
-        # Build query parameters
-        params = {
-            "unit": unit,
-            "mode": mode,
-            "plain": str(plain).lower(),
-            "scale": str(scale),
-            "zoom": str(zoom),
-            "transparent": str(transparent).lower(),
-            "borderWidth": str(border_width),
-            "logo": logo,
-            "dark": str(dark).lower(),
-            "ligatures": str(ligatures).lower(),
-            "fullVector": str(full_vector).lower(),
-            "download": str(download).lower(),
-        }
-
-        if width is not None:
-            params["width"] = str(width)
-        if height is not None:
-            params["height"] = str(height)
-        if border_color is not None:
-            params["borderColor"] = border_color
-        if logo_id is not None:
-            params["logoId"] = logo_id
-        if theme is not None:
-            params["theme"] = theme
-
-        # Make the API request
-        response = client.get(
-            f"{client._CHARTS_URL}/{self.chart_id}/export/pdf",
-            params=params,
+        return self._export(
+            "pdf",
+            mode=mode,
+            width=width,
+            height=height,
+            plain=plain,
+            unit=unit,
+            scale=scale,
+            zoom=zoom,
+            transparent=transparent,
+            border_width=border_width,
+            border_color=border_color,
+            logo=logo,
+            logo_id=logo_id,
+            theme=theme,
+            dark=dark,
+            ligatures=ligatures,
+            full_vector=full_vector,
+            download=download,
+            access_token=access_token,
             timeout=timeout,
         )
-
-        # Return raw bytes
-        if isinstance(response, bytes):
-            return response
-        raise ValueError(f"Unexpected response type from API: {type(response)}")
 
     def export_svg(
         self,
@@ -1209,7 +1310,8 @@ class BaseChart(BaseModel):
             Raw SVG document data as bytes.
 
         Raises:
-            ValueError: If no chart_id is set.
+            ValueError: If no chart_id is set, or ``unit``, ``mode`` or ``logo`` is
+                not an allowed value.
             Exception: If the API request fails.
 
         Example:
@@ -1217,54 +1319,27 @@ class BaseChart(BaseModel):
             >>> svg_data = chart.export_svg(plain=True)  # doctest: +SKIP
             >>> Path("chart.svg").write_bytes(svg_data)  # doctest: +SKIP
         """
-        if not self.chart_id:
-            raise ValueError(
-                "No chart_id set. Use create() first or set chart_id manually."
-            )
-
-        # Validate parameters
-        if unit not in ("px", "mm", "inch"):
-            raise ValueError(f"Invalid unit: {unit}. Must be 'px', 'mm', or 'inch'.")
-
-        client = self._get_client(access_token)
-
-        # Build query parameters
-        params = {
-            "unit": unit,
-            "plain": str(plain).lower(),
-            "scale": str(scale),
-            "zoom": str(zoom),
-            "transparent": str(transparent).lower(),
-            "borderWidth": str(border_width),
-            "logo": logo,
-            "dark": str(dark).lower(),
-            "ligatures": str(ligatures).lower(),
-            "fullVector": str(full_vector).lower(),
-            "download": str(download).lower(),
-        }
-
-        if width is not None:
-            params["width"] = str(width)
-        if height is not None:
-            params["height"] = str(height)
-        if border_color is not None:
-            params["borderColor"] = border_color
-        if logo_id is not None:
-            params["logoId"] = logo_id
-        if theme is not None:
-            params["theme"] = theme
-
-        # Make the API request
-        response = client.get(
-            f"{client._CHARTS_URL}/{self.chart_id}/export/svg",
-            params=params,
+        return self._export(
+            "svg",
+            width=width,
+            height=height,
+            plain=plain,
+            unit=unit,
+            scale=scale,
+            zoom=zoom,
+            transparent=transparent,
+            border_width=border_width,
+            border_color=border_color,
+            logo=logo,
+            logo_id=logo_id,
+            theme=theme,
+            dark=dark,
+            ligatures=ligatures,
+            full_vector=full_vector,
+            download=download,
+            access_token=access_token,
             timeout=timeout,
         )
-
-        # Return raw bytes
-        if isinstance(response, bytes):
-            return response
-        raise ValueError(f"Unexpected response type from API: {type(response)}")
 
     def export_variants(
         self,
@@ -1350,7 +1425,7 @@ class BaseChart(BaseModel):
 
         return result
 
-    def duplicate(self, access_token: str | None = None) -> "BaseChart":
+    def duplicate(self: _ChartT, access_token: str | None = None) -> _ChartT:
         """Duplicate the chart and create a new editable copy via the Datawrapper API.
 
         Args:
@@ -1385,7 +1460,7 @@ class BaseChart(BaseModel):
         # Fetch the full chart data using the class's get method
         return self.__class__.get(chart_id=new_chart_id, access_token=access_token)
 
-    def fork(self, access_token: str | None = None) -> "BaseChart":
+    def fork(self: _ChartT, access_token: str | None = None) -> _ChartT:
         """Fork the chart and create an editable copy via the Datawrapper API.
 
         Args:

@@ -628,6 +628,23 @@ class TestExportHeightUnitMode:
         with pytest.raises(ValueError, match="Invalid mode"):
             _export_params("png", mode="gray")
 
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    @pytest.mark.parametrize("logo", ["auto", "on", "off"])
+    def test_logo_values_are_sent(self, fmt, logo):
+        """Test each allowed logo value is passed through."""
+        assert _export_params(fmt, logo=logo)["logo"] == logo
+
+    @pytest.mark.parametrize("fmt", ["png", "svg", "pdf"])
+    def test_invalid_logo_raises_before_any_request(self, fmt):
+        """Test a bad logo value raises ValueError and nothing is sent."""
+        with pytest.raises(ValueError, match="Invalid logo: bogus"):
+            _export_params(fmt, logo="bogus")
+
+    def test_pdf_invalid_mode_raises(self):
+        """Test an invalid PDF mode raises ValueError."""
+        with pytest.raises(ValueError, match="Invalid mode"):
+            _export_params("pdf", mode="gray")
+
     def test_svg_has_no_mode(self):
         """Test SVG exports do not send a mode."""
         assert "mode" not in _export_params("svg")

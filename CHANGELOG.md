@@ -33,6 +33,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `get()`, `create()`, `update()`, `publish()`, `duplicate()` and `fork()` are now
+  typed as returning the chart class they are called on, so `ColumnChart.get()`
+  keeps its column-chart fields in an editor.
+- `get()` now raises the package's own `FailedRequestError` or
+  `InvalidRequestError` (both still ordinary `Exception`s) instead of a bare
+  `Exception`, and a reply without a chart type is an `InvalidRequestError`
+  instead of an `AssertionError`.
+- Annotation positions (`x` and `y` on text annotations, `x0`, `x1`, `y0` and `y1`
+  on range annotations) accept a number or text such as a date. Dates and other
+  values that cannot be sent as JSON are now rejected up front.
+- `CustomRange.serialize()` raises `ValueError` for a range with some values but
+  not exactly two, instead of silently writing a blank range.
+- `export_png()`, `export_pdf()` and `export_svg()` now reject a `logo` other than
+  `"auto"`, `"on"` or `"off"` with `ValueError`, instead of sending it to Datawrapper.
 - Upgrade the `ty` type checker to 1.0 (now pinned as `ty>=1.0`). The built-in
   `json_schema_extra` examples on the chart classes now hold their data as plain
   lists of rows instead of a pandas DataFrame, so they are valid JSON.
@@ -90,6 +104,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Keep an area chart's `area_opacity` of 0 when the chart is read back. It came
   back as 0.8 because 0 was treated as "not set". Only a missing or empty value
   gives the default now. No other chart had the same mistake.
+- Axis ranges read from Datawrapper keep the text "nan" and "inf" as text
+  instead of turning it into a float.
 - `chart.update()` now sends `forkable`, so changing it reaches Datawrapper.
   The legacy `create_chart()` and `update_chart()` now send `forkable=False`
   instead of dropping it. A different `access_token` passed on a later call to a
