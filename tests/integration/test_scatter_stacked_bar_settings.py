@@ -44,6 +44,7 @@ SCATTER_SETTINGS: dict[str, Any] = {
     "size_legend_position": "inside-left-top",
     "legend_offset_x": 5,
     "legend_offset_y": 6,
+    "size_legend_type": "nested",
     "size_legend_values_format": "custom",
     "size_legend_values": [1, 5],
     "size_legend_label_position": "right",
@@ -119,6 +120,7 @@ class TestScatterPlotSettings:
         assert viz["y-grid-lines"] == "no-labels"
         assert viz["size-legend-values-setting"] == "custom"
         assert viz["size-legend-title-width"] == 80
+        assert viz["size-legend-type"] == "nested"
         assert viz["regression-method"] == "linear"
         assert viz["tooltip"] == {
             "body": "B",
