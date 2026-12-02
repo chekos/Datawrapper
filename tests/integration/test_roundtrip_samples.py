@@ -66,6 +66,8 @@ KNOWN_INVENTED = {
     "metadata.visualize.value-label*": "value label default",
     "metadata.visualize.valueLabels.show": "default 'hover'",
     "metadata.visualize.yAxisLabels.*": "default axis label setting",
+    "metadata.visualize.y-grid-labels": "library default that a new chart does not store",
+    "metadata.visualize.y-grid-label-align": "library default that a new chart does not store",
     "metadata.visualize.gridLayout": "library default that a new chart does not store",
     "metadata.visualize.gridColumnCount": "library default that a new chart does not store",
     "metadata.visualize.gridColumnCountMobile": "library default that a new chart does not store",

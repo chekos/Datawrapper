@@ -236,30 +236,103 @@ class TestMultipleColumnChartSerialization:
         assert grid_lines_x_on["type"] == "ticks"
 
     def test_serialize_y_axis_labels(self):
-        """Test that yAxisLabels is serialized correctly."""
+        """Y-axis label settings are saved under the keys Datawrapper reads."""
         data = pd.DataFrame({"Year": [2020, 2021], "Value": [100, 110]})
 
-        # Test with labels on
-        chart_on = MultipleColumnChart(
+        chart = MultipleColumnChart(
             title="Test",
             data=data,
-            y_grid_labels="inside",
+            y_grid_labels="outside",
             y_grid_label_align="right",
         )
-        serialized_on = chart_on.serialize_model()
-        y_labels_on = serialized_on["metadata"]["visualize"]["yAxisLabels"]
+        visualize = chart.serialize_model()["metadata"]["visualize"]
 
-        assert y_labels_on["enabled"] is True
-        assert y_labels_on["placement"] == "inside"
-        assert y_labels_on["alignment"] == "right"
+        assert visualize["y-grid-labels"] == "outside"
+        assert visualize["y-grid-label-align"] == "right"
+        assert "yAxisLabels" not in visualize
 
-        # Test with labels off
-        chart_off = MultipleColumnChart(title="Test", data=data, y_grid_labels="off")
-        serialized_off = chart_off.serialize_model()
-        y_labels_off = serialized_off["metadata"]["visualize"]["yAxisLabels"]
+        off = MultipleColumnChart(title="Test", data=data, y_grid_labels="off")
+        assert off.serialize_model()["metadata"]["visualize"]["y-grid-labels"] == "off"
 
-        assert y_labels_off["enabled"] is False
-        assert y_labels_off["placement"] == ""
+    def test_default_y_axis_labels_match_datawrapper(self):
+        """The defaults are Datawrapper's own, so a new chart looks the same."""
+        data = pd.DataFrame({"Year": [2020, 2021], "Value": [100, 110]})
+        visualize = MultipleColumnChart(title="Test", data=data).serialize_model()[
+            "metadata"
+        ]["visualize"]
+
+        assert visualize["y-grid-labels"] == "inside"
+        assert visualize["y-grid-label-align"] == "left"
+
+    def test_y_axis_labels_round_trip(self):
+        """Saved y-axis label settings read back to the same values."""
+        data = pd.DataFrame({"Year": [2020, 2021], "Value": [100, 110]})
+        chart = MultipleColumnChart(
+            title="Test", data=data, y_grid_labels="off", y_grid_label_align="right"
+        )
+        api = chart.serialize_model()
+        restored = MultipleColumnChart.deserialize_model(
+            {"id": "abc12", "title": "Test", "type": "multiple-columns", **api}
+        )
+
+        assert restored["y_grid_labels"] == "off"
+        assert restored["y_grid_label_align"] == "right"
+
+    def test_old_y_axis_labels_object_still_reads(self):
+        """A response with only the old yAxisLabels object is still understood."""
+        restored = MultipleColumnChart.deserialize_model(
+            {
+                "id": "abc12",
+                "title": "Test",
+                "type": "multiple-columns",
+                "metadata": {
+                    "visualize": {
+                        "yAxisLabels": {
+                            "enabled": True,
+                            "alignment": "right",
+                            "placement": "outside",
+                        }
+                    }
+                },
+            }
+        )
+        assert restored["y_grid_labels"] == "outside"
+        assert restored["y_grid_label_align"] == "right"
+
+        disabled = MultipleColumnChart.deserialize_model(
+            {
+                "id": "abc12",
+                "title": "Test",
+                "type": "multiple-columns",
+                "metadata": {
+                    "visualize": {"yAxisLabels": {"enabled": False, "placement": ""}}
+                },
+            }
+        )
+        assert disabled["y_grid_labels"] == "off"
+
+    def test_datawrapper_keys_win_over_old_object(self):
+        """When both forms are present, the keys Datawrapper reads are used."""
+        restored = MultipleColumnChart.deserialize_model(
+            {
+                "id": "abc12",
+                "title": "Test",
+                "type": "multiple-columns",
+                "metadata": {
+                    "visualize": {
+                        "y-grid-labels": "off",
+                        "y-grid-label-align": "right",
+                        "yAxisLabels": {
+                            "enabled": True,
+                            "alignment": "left",
+                            "placement": "inside",
+                        },
+                    }
+                },
+            }
+        )
+        assert restored["y_grid_labels"] == "off"
+        assert restored["y_grid_label_align"] == "right"
 
     def test_serialize_negative_color(self):
         """Test that negativeColor is serialized correctly."""

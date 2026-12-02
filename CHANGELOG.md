@@ -100,6 +100,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Multiple column charts now save the y-axis label settings (`y_grid_labels` and
+  `y_grid_label_align`) under the keys Datawrapper reads, `y-grid-labels` and
+  `y-grid-label-align`. Before, they were saved in a `yAxisLabels` block that
+  Datawrapper ignores, so turning the labels off or moving them had no effect.
+  Charts saved the old way still load. The default for `y_grid_labels` is now
+  `"inside"`, which is Datawrapper's own default, so a new chart looks the same
+  as before.
+
 - Make `ScatterPlot.fixed_shape` take effect. It was saved as `fixed-shape`, a key
   Datawrapper ignores; Datawrapper draws the point shape from `fixed-symbol`. A
   throwaway chart rendered the same picture with `fixed-shape` set as with nothing
