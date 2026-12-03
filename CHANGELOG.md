@@ -86,6 +86,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- A scatter plot with a size column and no `size` chosen is now saved with
+  `size="dynamic"` (before: `"fixed"`, which hid the sizes). This is what
+  Datawrapper itself does, so the picture now matches a chart left to Datawrapper's
+  defaults. Set `size="fixed"` to keep the old result.
 - **Chart defaults now match Datawrapper's own.** A chart built in code with
   default settings now looks the same as one started in the Datawrapper editor. The
   settings below had a different default in this library, so **a chart you build
@@ -180,6 +184,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A scatter plot saved by the library now looks the same as one left to
+  Datawrapper's defaults (fixes #636). The cause was a missing setting:
+  Datawrapper draws the points at a different size when `fixed-size` is saved
+  without `shape-size-version`. The library now always saves it, through the new
+  `shape_size_version` field (default `1`, Datawrapper's value; 0, 1 and 2 drew
+  the same picture in a live test).
 - Multiple column charts now save the y-axis label settings (`y_grid_labels` and
   `y_grid_label_align`) under the keys Datawrapper reads, `y-grid-labels` and
   `y-grid-label-align`. Before, they were saved in a `yAxisLabels` block that
