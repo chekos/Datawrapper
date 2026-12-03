@@ -157,6 +157,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `groups_column` | A column to group the bars by. `group_by_column` switches the grouping on or off. | `None` |
 | `highlighted_series` | Labels to highlight. | none |
 | `custom_range` | Set the minimum and maximum of the axis. | none |
+| `category_labels` | Names to show in the color key instead of the category names, as a dictionary of name to label. | none |
+| `category_order` | The order of the categories in the color key, as a list of names. | none |
 
 ## Reference
 

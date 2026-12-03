@@ -90,6 +90,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `show_group_labels` | Show the group labels when the arrows are grouped. | `True` |
 | `date_label_format` | How dates in the labels are written. | `"YYYY"` |
 | `arrow_key` | Add a label to the first arrow that names the columns. | `False` |
+| `category_labels` | Names to show in the color key instead of the column names, as a dictionary of name to label. | none |
+| `category_order` | The order of the categories in the color key, as a list of names. | none |
 
 ## Reference
 
