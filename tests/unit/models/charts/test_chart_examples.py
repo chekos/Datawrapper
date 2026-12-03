@@ -4,19 +4,10 @@ import warnings
 
 import pytest
 
-import datawrapper
+from tests.registry import CLASSES
 from tests.utils import assert_examples_round_trip
 
-CHART_CLASSES = [
-    datawrapper.AreaChart,
-    datawrapper.ArrowChart,
-    datawrapper.BarChart,
-    datawrapper.ColumnChart,
-    datawrapper.LineChart,
-    datawrapper.MultipleColumnChart,
-    datawrapper.ScatterPlot,
-    datawrapper.StackedBarChart,
-]
+CHART_CLASSES = CLASSES
 
 
 @pytest.mark.parametrize("chart_class", CHART_CLASSES, ids=lambda c: c.__name__)

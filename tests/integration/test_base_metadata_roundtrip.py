@@ -12,30 +12,11 @@ from typing import Any
 
 import pytest
 
-from datawrapper import (
-    AreaChart,
-    ArrowChart,
-    BarChart,
-    BaseChart,
-    ColumnChart,
-    LineChart,
-    MultipleColumnChart,
-    ScatterPlot,
-    StackedBarChart,
-)
+from datawrapper import BarChart, BaseChart
+from tests.registry import SAMPLE_CLASSES
 
 SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 
-SAMPLE_CLASSES: dict[str, type[BaseChart]] = {
-    "area": AreaChart,
-    "arrow": ArrowChart,
-    "bar": BarChart,
-    "column": ColumnChart,
-    "line": LineChart,
-    "multiple_column": MultipleColumnChart,
-    "scatter": ScatterPlot,
-    "stacked_bar": StackedBarChart,
-}
 
 SAMPLE_PATHS = sorted(
     path for folder in SAMPLE_CLASSES for path in (SAMPLES_DIR / folder).glob("*.json")

@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.registry import CLASS_NAMES
+
 ROOT = Path(__file__).parents[2]
 TY = shutil.which("ty")
 
@@ -283,16 +285,7 @@ def test_public_api_rejects_wrong_constructor_argument(tmp_path: Path) -> None:
     assert "error[" in text, text
 
 
-CHART_CLASSES = [
-    "AreaChart",
-    "ArrowChart",
-    "BarChart",
-    "ColumnChart",
-    "LineChart",
-    "MultipleColumnChart",
-    "ScatterPlot",
-    "StackedBarChart",
-]
+CHART_CLASSES = CLASS_NAMES
 
 
 @pytest.mark.parametrize("name", CHART_CLASSES)

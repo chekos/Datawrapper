@@ -1,0 +1,35 @@
+"""The one list of chart classes that Datawrapper chart types map to.
+
+``get_chart`` reads this list to pick a class for a chart it fetches. The test
+suite reads it too, so a class added here is automatically held to every
+guardrail described in ``docs/user-guide/design-notes.md``.
+"""
+
+from __future__ import annotations
+
+from .area import AreaChart
+from .arrow import ArrowChart
+from .bar import BarChart
+from .base import BaseChart
+from .column import ColumnChart
+from .line import LineChart
+from .multiple_column import MultipleColumnChart
+from .scatter import ScatterPlot
+from .stacked_bar import StackedBarChart
+
+CHART_CLASSES: dict[str, type[BaseChart]] = {
+    "d3-lines": LineChart,
+    "d3-bars": BarChart,
+    "column-chart": ColumnChart,
+    "d3-area": AreaChart,
+    "d3-arrow-plot": ArrowChart,
+    "multiple-columns": MultipleColumnChart,
+    "d3-scatter-plot": ScatterPlot,
+    "d3-bars-stacked": StackedBarChart,
+}
+"""Maps each Datawrapper chart type to the class that handles it.
+
+Add a new chart class here, and nowhere else, to make ``get_chart`` return it.
+
+For example, ``CHART_CLASSES["d3-bars"]`` is ``BarChart``.
+"""

@@ -19,6 +19,7 @@ from datawrapper.charts import (
     ScatterPlot,
     StackedBarChart,
 )
+from datawrapper.charts.registry import CHART_CLASSES
 
 
 def test_get_chart_line_chart():
@@ -368,16 +369,7 @@ def test_get_chart_unsupported_type_returns_base_chart():
 
 def test_get_chart_all_supported_types():
     """Test that all supported chart types are correctly mapped."""
-    supported_types = {
-        "d3-lines": LineChart,
-        "d3-bars": BarChart,
-        "column-chart": ColumnChart,
-        "d3-area": AreaChart,
-        "d3-arrow-plot": ArrowChart,
-        "multiple-columns": MultipleColumnChart,
-        "d3-scatter-plot": ScatterPlot,
-        "d3-bars-stacked": StackedBarChart,
-    }
+    supported_types = CHART_CLASSES
 
     for chart_type, expected_class in supported_types.items():
         # The mapped class must accept the API type, or its real .get() raises
