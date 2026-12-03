@@ -26,6 +26,7 @@ from .range_annotations import (
     YLineAnnotation,
     YRangeAnnotation,
 )
+from .settings import SettingsReader
 from .text_annotations import ConnectorLine, TextAnnotation
 from .transforms import (
     ColumnFormat,
@@ -55,6 +56,7 @@ __all__ = [
     "Publish",
     "PublishBlocks",
     "RangeAnnotation",
+    "SettingsReader",
     "Sharing",
     "TextAnnotation",
     "Transform",

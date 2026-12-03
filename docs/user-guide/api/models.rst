@@ -153,6 +153,19 @@ a chart. Each chart class builds them for you, so you rarely need them directly.
    :members:
    :show-inheritance:
 
+Reading Datawrapper's settings
+------------------------------
+.. currentmodule:: datawrapper.charts.models
+
+``SettingsReader`` is how the chart classes read the dictionary of settings that
+Datawrapper sends. Each getter returns the value only when it is the right kind
+and otherwise gives the default, so one unexpected value never stops a chart from
+loading. It is meant for people adding or changing chart classes.
+
+.. autoclass:: SettingsReader
+   :members:
+   :show-inheritance:
+
 Column Format
 -------------
 .. currentmodule:: datawrapper.charts.models
