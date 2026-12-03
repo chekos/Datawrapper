@@ -29,7 +29,8 @@ saves, draws what Datawrapper draws, and cannot skip any check without a test fa
 3. **Get example charts.** Samples come from the charts Datawrapper itself publishes on
    its [Academy](https://www.datawrapper.de/academy) and chart example pages, so nothing
    is invented. Ask the maintainer for example chart ids (five characters, found in the
-   page's embed code as `datawrapper.dwcdn.net/<id>/`). You need no token for this.
+   page's embed code as `datawrapper.dwcdn.net/<id>/`), and whether scripted fetching and
+   reuse of those charts are allowed. You need no token for this.
 4. **Ask about credits.** Live checks spend Datawrapper API credits. Ask the maintainer
    how many charts you may create before you start.
 5. **Make a tracking issue** that says in plain words what the class will do, and one
@@ -39,7 +40,15 @@ saves, draws what Datawrapper draws, and cannot skip any check without a test fa
 
 Work in small branches that stack: each branch starts from the tip of the one before it
 and adds one group of settings. Run `make check`, `make test`, `make doctest`,
-`make type-regression`, `make docs-check` and `make manifest-check` before each push.
+`make type-regression`, `make docs-check` and `make manifest-check` before each push
+(`git add` new files first, or `manifest-check` calls them missing).
+
+Two checks cannot pass until a class exists: a sample folder with no class fails
+`test_every_sample_folder_is_covered`, and a registered class with no docs page fails
+the contract check. So the samples branch is red on its own (open it together with the
+class branch), and the class branch must already include the docs page. Later branches add
+settings that need live evidence, then the changelog and the mentions in the README and
+other docs.
 
 ### 1. Capture samples
 
@@ -47,24 +56,56 @@ Capture at least four published examples per type. One must have annotations and
 must use non-default key settings (custom colors, ranges, ticks or sorting).
 
 ```bash
-uv run python scripts/capture_sample.py CHART_ID FOLDER NAME
 uv run python scripts/capture_sample.py CHART_ID FOLDER NAME --dry-run
+uv run python scripts/capture_sample.py CHART_ID FOLDER NAME
 ```
 
+Name each sample after what the chart shows, in lower case with dashes (`nuclear-power`).
 `FOLDER` is the class name in lower snake case without "Chart" or "Plot" (a class
 called `GroupedBarChart` uses `grouped_bar`); the script warns that it is a new folder. The script removes
 account identifiers, writes `<name>.json` and `<name>.csv`, and adds the sample to
-`tests/samples/manifest.json` with its source link. Check the manifest entry notes the
-annotations and the key settings. Rules and the fallback for unpublished charts are in
+`tests/samples/manifest.json` with its source link. Check the manifest entry's `exercises`
+block (annotation counts and key settings), and add a row for the folder to the table in
+`tests/samples/README.md`. Rules and the fallback for unpublished charts are in
 `tests/samples/README.md`.
 
 ### 2. Start the class from the closest one
 
-Copy the class that `compare_chart_types.py --type ID` names, rename it, and change what
-differs. The "new" list is your work; the "missing" list is what to remove. Add the file
-in `datawrapper/charts/`, export it from `datawrapper/charts/__init__.py` and
-`datawrapper/__init__.py` (both `__all__` lists), and add it to `CHART_CLASSES` in
-`datawrapper/charts/registry.py`. From that moment the contract checks run on it.
+Copy the class that `compare_chart_types.py --type ID` names into a new file, rename it,
+and change what differs. Copy; do not subclass. A subclass cannot drop settings the type
+lacks, would need the same `chart_type` override comment anyway, and
+`isinstance(chart, BarChart)` would then be true for the new type.
+`StackedBarChart` is a copy for the same reasons.
+
+The "new" list is your work. Do not trust the "missing" list as a list to remove: the
+saved definition is incomplete, and real samples can use settings it omits (grouped bars
+use `sort-bars`, `swap-labels` and `show-category-labels`). Keep what the samples use,
+and drop the rest only after `sample_coverage.py` and the round-trip tests agree. A setting
+that some samples have and others lack should be `bool | None = None` and written only
+when set; a plain default makes the round trip invent the key.
+
+Check the sample annotations' `position` keys. If they differ from `TextAnnotation`
+(for example `rowIndex` and `rowOffset` with no `y`), write a small subclass like
+`ArrowTextAnnotation`, and keep the entry's `id` if Datawrapper saves annotations as a
+list with ids inside.
+
+Files to touch, found by the checks that fail otherwise:
+
+- `datawrapper/charts/<name>.py`, `datawrapper/charts/__init__.py` and
+  `datawrapper/__init__.py` (both `__all__` lists, and any annotation class), and
+  `CHART_CLASSES` in `datawrapper/charts/registry.py`. From then on the contract checks run.
+- `tests/doctest_modules.txt` (the new module), `tests/unit/test_sample_coverage_floor.py`
+  (`PINNED`), `tests/unit/test_default_settings_parity.py` (`LIBRARY_ONLY_COUNTS`, and
+  `KNOWN_DIFFERENCES` only with live evidence), `tests/unit/test_sizes_own_height.py` and
+  the sentence in `docs/user-guide/exporting.md` if the type sizes its own height, and
+  `tests/integration/test_all_fields_roundtrip.py` if the class has its own annotation
+  class.
+- `docs/user-guide/api/chart-classes.rst` and `models.rst`, the docs page, `docs/index.md`.
+- A line in `tests/functional/test_chart_factory.py` that `get_chart` returns the class.
+
+The `Any` limit in `tests/unit/test_ratchets.py` only goes down. Use exact types where you
+can, and `JsonObject` (from `datawrapper.charts.base`, a name for `dict[str, Any]`) in the
+`serialize_model` and `deserialize_model` signatures.
 
 ### 3. Build in groups of settings
 
@@ -93,10 +134,14 @@ type is missing from the saved copy, refresh it (needs a token, reads only, no c
 uv run --env-file .env python scripts/refresh_default_settings.py
 ```
 
-For each difference, either change the library default to match Datawrapper, or, if
-only the way an empty value is written differs or the definition does not match what is
+For each difference, change the library default to match Datawrapper's definition. Only
+if the way an empty value is written differs, or the definition does not match what is
 drawn, prove it with a live check (below) and add an entry with a plain reason to
-`KNOWN_DIFFERENCES`. A listed difference that goes away must be removed.
+`KNOWN_DIFFERENCES`. A new class should need few or none. A listed difference that goes
+away must be removed. Then run `scripts/live_check_defaults.py` for the class: it must say
+SAME (a chart saved with the library's defaults draws the same as one with nothing
+saved); if it says DIFFERENT it names the setting to fix. For grouped bars it caught
+`show-color-key`, which the definition says is on but Datawrapper draws off.
 
 ### 6. Live checks and the evidence rule
 
@@ -112,6 +157,13 @@ make live-strays
 ```
 
 - Reuse one chart. Change its settings and draw it again; do not make a chart per case.
+  `live_check_defaults.py` makes 1 chart if SAME and 2 if DIFFERENT; `live_check_settings.py`
+  makes 1 per case file; `make live-credits` also makes 1. The scripts delete their charts.
+- A case file can change only `visualize` settings (not `axes`), and its baseline must hold
+  every key a case sets, including each inner key of an object such as `color-category`.
+- A setting that a real sample uses is kept even if a live render shows no change on your
+  data (note it in the pull request); a setting with no sample and no visible change is
+  dropped (grouped bars: `axis-label-format`).
 - Stay inside the budget the maintainer gave you (the default is 3 charts a session, never
   more than 20).
 - Stop at the first 402 ("Insufficient API credits"). Do not retry.
@@ -123,7 +175,8 @@ make live-strays
 - `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`) with exactly the sections
   "The data", "Key settings" and "Reference". Copy a neighbor. Examples run with
   `make docs-examples`.
-- Add the page to the toctree in `docs/index.md`.
+- Add the page to the toctree in `docs/index.md`. Name the class where chart classes are
+  listed in `README.md`, `design-notes.md` and `chart-operations.md`.
 - Add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`.
 - Add a changelog entry under `Unreleased` in `CHANGELOG.md`.
 - If the change can break existing code, add a note to `docs/user-guide/upgrading.md`.
@@ -167,13 +220,12 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 
 ## Which types are left
 
-From `uv run python scripts/compare_chart_types.py` (17 types, closest class first).
+From `uv run python scripts/compare_chart_types.py` (16 types, closest class first).
 "Overlap" is the share of default settings in common with the closest class; "new" is how
 many settings the type has that the class lacks.
 
 | Datawrapper type | Closest class | Overlap | New |
 | --- | --- | --- | --- |
-| `d3-bars-grouped` | `BarChart` | 86% | 1 |
 | `d3-dot-plot` | `ArrowChart` | 77% | 1 |
 | `stacked-column-chart` | `ColumnChart` | 69% | 5 |
 | `d3-bars-split` | `BarChart` | 69% | 4 |
@@ -193,9 +245,9 @@ many settings the type has that the class lacks.
 
 Recommended order:
 
-1. **Pilot: `d3-bars-grouped`** (grouped bars). It is `BarChart` with one new setting, so
-   it tests this procedure at the least risk.
-2. **Second: `d3-dot-plot`**, close to `ArrowChart` with one new setting.
+1. **Done (the pilot): `d3-bars-grouped`** as `GroupedBarChart`. Its lessons are folded
+   into this page.
+2. **Next: `d3-dot-plot`**, close to `ArrowChart` with one new setting.
 3. Then the types above 59 percent: stacked and grouped columns, split bars, bullet bars,
    range plot and multiple lines. Each is a variation on a class we have.
 4. Pies, donuts and the election donut share about a tenth of their settings with

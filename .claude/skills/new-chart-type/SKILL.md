@@ -10,7 +10,7 @@ The full procedure is `docs/user-guide/new-chart-types.md`. Read it first. This 
 ## Ask the maintainer first
 
 1. Which chart type (or which settings of which class)?
-2. Example chart ids from Datawrapper's own Academy or chart example pages (at least four per new type; one with annotations, one with non-default key settings). Do not invent charts.
+2. Example chart ids from Datawrapper's own Academy or chart example pages (at least four per new type; one with annotations, one with non-default key settings), and whether scripted fetching and reuse of them are allowed. Do not invent charts.
 3. The API credit budget for live checks (how many charts you may create). If none is given, do not run live checks.
 
 ## Rules that never bend
@@ -34,15 +34,15 @@ The full procedure is `docs/user-guide/new-chart-types.md`. Read it first. This 
    uv run python scripts/capture_sample.py CHART_ID FOLDER NAME --dry-run
    uv run python scripts/capture_sample.py CHART_ID FOLDER NAME
    ```
-   Check `git diff` shows only the files you expect. See `tests/samples/README.md`.
-3. Start the class by copying the closest one. Export it from `datawrapper/charts/__init__.py` and `datawrapper/__init__.py`, and add it to `CHART_CLASSES` in `datawrapper/charts/registry.py`.
+   Name samples after what they show (`nuclear-power`). Check `git diff` shows only the files you expect, and add a row to the table in `tests/samples/README.md`. The samples branch cannot pass `make test` alone (no class for the folder yet); `git add` before `make manifest-check`.
+3. Start the class by copying the closest one into a new file (copy, do not subclass; see the page). Decide what to keep from the samples, not from the "missing" list: the saved definition is incomplete. If a setting is in some samples only, make it `bool | None = None` and write it only when set. If sample annotations place text differently (no `y`), write a small annotation subclass. Export the class from `datawrapper/charts/__init__.py` and `datawrapper/__init__.py`, and add it to `CHART_CLASSES` in `datawrapper/charts/registry.py`. The page lists the other files the checks make you touch (doctest list, coverage floor, parity counts, API reference, docs page, factory test). The docs page belongs in this same branch. Use `JsonObject` instead of `dict[str, Any]` in signatures, because the `Any` limit only goes down.
 4. Build one group of settings per branch. After each:
    ```bash
    uv run python scripts/sample_coverage.py --list
    make test
    ```
    Fix every round-trip difference; avoid new known-difference exceptions. Pin coverage in `tests/unit/test_sample_coverage_floor.py`.
-5. Defaults: add the class to `tests/unit/test_default_settings_parity.py`. Refresh the saved defaults only if the type is missing (`uv run --env-file .env python scripts/refresh_default_settings.py`, which the maintainer should run if you may not read `.env`). Explain any `KNOWN_DIFFERENCES` entry with a plain reason backed by a live check.
+5. Defaults: add the class to `LIBRARY_ONLY_COUNTS` in `tests/unit/test_default_settings_parity.py`; match Datawrapper's definition values, and run `live_check_defaults.py` (it must say SAME). Refresh the saved defaults only if the type is missing (`uv run --env-file .env python scripts/refresh_default_settings.py`, which the maintainer should run if you may not read `.env`). Explain any `KNOWN_DIFFERENCES` entry with a plain reason backed by a live check.
 6. Live checks (only with a budget):
    ```bash
    make live-credits
@@ -50,7 +50,7 @@ The full procedure is `docs/user-guide/new-chart-types.md`. Read it first. This 
    uv run python scripts/live_check_settings.py CASES.json
    make live-strays
    ```
-   `scripts/examples/live_cases_example.json` shows the case file format.
+   `scripts/examples/live_cases_example.json` shows the case file format (`visualize` settings only; the baseline must hold every key and inner key a case sets). The defaults check uses 1 or 2 charts, a settings file 1, `live-credits` 1; the scripts delete their charts. A setting a sample uses stays even if a live render shows no change; one with neither is dropped.
 7. Docs: `docs/user-guide/charts/<name>-charts.md` with "The data", "Key settings", "Reference"; add it to `docs/index.md`; add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`; changelog entry under `Unreleased`; an upgrade note in `docs/user-guide/upgrading.md` if the change breaks existing code.
 
 ## Pull requests
