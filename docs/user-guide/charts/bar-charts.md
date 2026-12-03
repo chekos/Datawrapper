@@ -150,6 +150,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `sort_bars` | Sort the bars by value. `reverse_order` flips the order. | `False` |
 | `show_value_labels` | Show the value at the end of each bar. | `True` |
 | `value_label_format` | How to write the values, for example with a `NumberFormat`. | empty |
+| `date_label_format` | How dates in the labels are written. | `"YYYY"` |
 | `thick_bars` | Draw thicker bars. | `False` |
 | `base_color` | The default bar color, as a palette index or a hex string. | `0` |
 | `color_category` | Colors for particular labels, as a dictionary of label to color. | none |

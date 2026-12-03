@@ -1,0 +1,66 @@
+"""Check the bar and arrow label settings are written and read under Datawrapper's keys."""
+
+from typing import Any
+
+import pandas as pd
+import pytest
+from pydantic import ValidationError
+
+from datawrapper.charts import ArrowChart, BarChart
+
+DATA = pd.DataFrame({"a": ["x", "y"], "b": [1, 2], "c": [3, 4]})
+
+# (chart class, field name, Datawrapper key, Datawrapper's default, a new value)
+SETTINGS: list[tuple[type, str, str, Any, Any]] = [
+    (BarChart, "date_label_format", "date-label-format", "YYYY", "MMM YYYY"),
+    (ArrowChart, "date_label_format", "date-label-format", "YYYY", "MMM YYYY"),
+    (ArrowChart, "axis_label_format", "axis-label-format", "", "0,0.0"),
+    (ArrowChart, "tick_position", "tick-position", "bottom", "top"),
+    (ArrowChart, "label_alignment", "label-alignment", "left", "right"),
+    (ArrowChart, "show_value_labels", "show-value-labels", True, False),
+    (ArrowChart, "show_group_labels", "show-group-labels", True, False),
+]
+
+
+@pytest.mark.parametrize(("cls", "field", "key", "default", "value"), SETTINGS)
+def test_default_matches_datawrapper(
+    cls: Any, field: str, key: str, default: Any, value: Any
+) -> None:
+    """The default is Datawrapper's own and is written under its key."""
+    chart = cls(title="t", data=DATA)
+    assert getattr(chart, field) == default
+    assert chart.serialize_model()["metadata"]["visualize"][key] == default
+
+
+@pytest.mark.parametrize(("cls", "field", "key", "default", "value"), SETTINGS)
+def test_roundtrip(cls: Any, field: str, key: str, default: Any, value: Any) -> None:
+    """A changed value is written under the exact key and read back."""
+    model = cls(title="t", data=DATA, **{field: value}).serialize_model()
+    assert model["metadata"]["visualize"][key] == value
+    assert cls.deserialize_model(model)[field] == value
+
+
+@pytest.mark.parametrize(
+    ("field", "bad"), [("tick_position", "middle"), ("label_alignment", "center")]
+)
+def test_arrow_rejects_unknown_choice(field: str, bad: str) -> None:
+    """Fixed-choice settings refuse values Datawrapper does not offer."""
+    with pytest.raises(ValidationError):
+        ArrowChart(title="t", data=DATA, **{field: bad})
+
+
+def test_arrow_custom_grid_lines_roundtrip() -> None:
+    """Custom grid lines are written as comma-separated text and read back."""
+    model = ArrowChart(title="t", data=DATA, custom_grid_lines=[2, 5]).serialize_model()
+    assert model["metadata"]["visualize"]["custom-grid-lines"] == "2,5"
+    assert ArrowChart.deserialize_model(model)["custom_grid_lines"] == [2, 5]
+    default = ArrowChart(title="t", data=DATA).serialize_model()
+    assert default["metadata"]["visualize"]["custom-grid-lines"] == ""
+
+
+def test_arrow_null_axis_label_format_loads() -> None:
+    """Datawrapper stores no axis format as null, which must still load."""
+    model = ArrowChart(title="t", data=DATA).serialize_model()
+    model["metadata"]["visualize"]["axis-label-format"] = None
+    init = ArrowChart.deserialize_model(model)
+    assert ArrowChart.model_validate(init).axis_label_format == ""

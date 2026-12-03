@@ -6,7 +6,7 @@ from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType
 from .models import CategoryLabelsOrderMixin, ColorByColumnMixin, GroupByColumnMixin
 from .models.validators import choice_validator, pair_validator
-from .serializers import ColorCategory, CustomRange, ReplaceFlags
+from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
 
 class ArrowChart(
@@ -134,9 +134,58 @@ class ArrowChart(
         description="The field you want to use for the value labels",
     )
 
+    #: The date format used for the labels (use DateFormat enum or custom format strings)
+    date_label_format: DateFormat | str = Field(
+        default="YYYY",
+        alias="date-label-format",
+        description="The date format used for the labels. Use DateFormat enum for common formats or provide custom format strings.",
+    )
+
+    #: On which side the labels are aligned
+    label_alignment: Literal["left", "right"] = Field(
+        default="left",
+        alias="label-alignment",
+        description="On which side the labels are aligned",
+    )
+
+    #: Whether to show the value labels
+    show_value_labels: bool = Field(
+        default=True,
+        alias="show-value-labels",
+        description="Whether to show the value labels",
+    )
+
+    #: Whether to show the group labels
+    show_group_labels: bool = Field(
+        default=True,
+        alias="show-group-labels",
+        description="Whether to show the group labels",
+    )
+
     #
     # Axes
     #
+
+    #: The format of the axis labels (use DateFormat or NumberFormat enum or custom format strings)
+    axis_label_format: DateFormat | NumberFormat | str = Field(
+        default="",
+        alias="axis-label-format",
+        description="The format of the axis labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
+    )
+
+    #: Set custom grid lines
+    custom_grid_lines: list[Any] = Field(
+        default_factory=list,
+        alias="custom-grid-lines",
+        description="Set custom grid lines",
+    )
+
+    #: The position of the ticks
+    tick_position: Literal["top", "bottom"] = Field(
+        default="bottom",
+        alias="tick-position",
+        description="The position of the ticks",
+    )
 
     #: The custom range for the x axis
     custom_range: list[Any] | tuple[Any, Any] = Field(
@@ -222,6 +271,13 @@ class ArrowChart(
                 "custom-range": CustomRange.serialize(self.custom_range),
                 "range-extent": self.range_extent,
                 "value-label-format": self.value_label_format,
+                "date-label-format": self.date_label_format,
+                "label-alignment": self.label_alignment,
+                "show-value-labels": self.show_value_labels,
+                "show-group-labels": self.show_group_labels,
+                "axis-label-format": self.axis_label_format,
+                "custom-grid-lines": ",".join(str(t) for t in self.custom_grid_lines),
+                "tick-position": self.tick_position,
                 "color-by-column": self._serialize_color_by_column(
                     bool(self.color_category)
                 ),
@@ -300,6 +356,15 @@ class ArrowChart(
         if "value-label-format" in visualize:
             init_data["value_label_format"] = visualize["value-label-format"]
 
+        if "date-label-format" in visualize:
+            init_data["date_label_format"] = visualize["date-label-format"]
+        if "label-alignment" in visualize:
+            init_data["label_alignment"] = visualize["label-alignment"]
+        if "show-value-labels" in visualize:
+            init_data["show_value_labels"] = visualize["show-value-labels"]
+        if "show-group-labels" in visualize:
+            init_data["show_group_labels"] = visualize["show-group-labels"]
+
         # Sorting & ordering
         sort_range_obj = visualize.get("sort-range", {})
         if isinstance(sort_range_obj, dict):
@@ -319,6 +384,16 @@ class ArrowChart(
         init_data["custom_range"] = CustomRange.deserialize(
             visualize.get("custom-range")
         )
+        # Datawrapper saves "no format" as null
+        if visualize.get("axis-label-format") is not None:
+            init_data["axis_label_format"] = visualize["axis-label-format"]
+        # Custom grid lines come as a comma-separated string
+        if visualize.get("custom-grid-lines"):
+            init_data["custom_grid_lines"] = CustomTicks.deserialize(
+                str(visualize["custom-grid-lines"])
+            )
+        if "tick-position" in visualize:
+            init_data["tick_position"] = visualize["tick-position"]
         if "range-extent" in visualize:
             init_data["range_extent"] = visualize["range-extent"]
 
