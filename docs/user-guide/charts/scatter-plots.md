@@ -372,6 +372,9 @@ These are the settings you are most likely to want. The reference below lists al
 | `fixed_size` | The size of every point, when they are not sized by a column. `max_size` limits the largest. | `5` |
 | `auto_labels` | Label the points automatically. `add_labels` adds labels for particular values. | `True` |
 | `size_legend_type` | How the size legend circles are drawn: `"stacked"` or `"nested"`. | `"stacked"` |
+| `label_format` | How point labels are formatted when the label column holds numbers or dates. | `"auto"` |
+| `symbol` | Which shape each category gets when the shape comes from a column. | `{}` |
+| `stack_color_legend` | Stack the color key and size legend on top of one another. | `False` |
 | `tooltip_enabled` | Show a tooltip when you hover over a point. | `True` |
 
 ## Reference
