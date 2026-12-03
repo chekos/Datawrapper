@@ -1,0 +1,644 @@
+{
+  "samples": [
+    {
+      "path": "area/migration.json",
+      "type": "d3-area",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 21,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 2,
+        "overlays": 0,
+        "visualize_settings_set": 278,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "area/plastic.json",
+      "type": "d3-area",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 66,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 98,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "area/population.json",
+      "type": "d3-area",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 224,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "area/tate.json",
+      "type": "d3-area",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 179,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 56,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "arrow/babies.json",
+      "type": "d3-arrow-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 18,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 114,
+        "key_settings": [
+          "color-by-column",
+          "custom-area-fills",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "highlighted-series",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "arrow/english.json",
+      "type": "d3-arrow-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 15,
+      "exercises": {
+        "text_annotations": 3,
+        "range_annotations": 3,
+        "overlays": 0,
+        "visualize_settings_set": 138,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "arrow/ev.json",
+      "type": "d3-arrow-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 16,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 133,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "arrow/inequality.json",
+      "type": "d3-arrow-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 11,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 47,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "bar/european-turnout.json",
+      "type": "d3-bars",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": null,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 137,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "highlighted-series",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "bar/happiness-scores.json",
+      "type": "d3-bars",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 29,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 1,
+        "visualize_settings_set": 105,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "column/claims.json",
+      "type": "column-chart",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 50,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 31,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "compare",
+          "custom-range-x"
+        ]
+      }
+    },
+    {
+      "path": "column/payrolls.json",
+      "type": "column-chart",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 13,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 32,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "compare",
+          "custom-range-x"
+        ]
+      }
+    },
+    {
+      "path": "column/unemployment.json",
+      "type": "column-chart",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 57,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 49,
+        "key_settings": [
+          "compare",
+          "custom-range-x",
+          "custom-range-y",
+          "highlighted-series"
+        ]
+      }
+    },
+    {
+      "path": "line/cigarettes.json",
+      "type": "d3-lines",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 121,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 122,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "line/covid.json",
+      "type": "d3-lines",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 1091,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 2,
+        "overlays": 0,
+        "visualize_settings_set": 148,
+        "key_settings": [
+          "base-color",
+          "custom-area-fills",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "line/crypto.json",
+      "type": "d3-lines",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 480,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 74,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "line/land-temps.json",
+      "type": "d3-lines",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 263,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 29,
+        "key_settings": [
+          "base-color",
+          "custom-area-fills",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "multiple_column/jobs.json",
+      "type": "multiple-columns",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 39,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_column/population.json",
+      "type": "multiple-columns",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 18,
+      "exercises": {
+        "text_annotations": 5,
+        "range_annotations": 2,
+        "overlays": 0,
+        "visualize_settings_set": 190,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_column/social-media.json",
+      "type": "multiple-columns",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 76,
+        "key_settings": [
+          "compare",
+          "custom-range-x",
+          "custom-range-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_column/uk-spending.json",
+      "type": "multiple-columns",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 53,
+      "exercises": {
+        "text_annotations": 3,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 126,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "custom-ticks-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_column/y-grid-ticks.json",
+      "type": "multiple-columns",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 2,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "scatter/automation.json",
+      "type": "d3-scatter-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 702,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 155,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "scatter/elements.json",
+      "type": "d3-scatter-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 133,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 108,
+        "key_settings": [
+          "base-color",
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "scatter/german-students.json",
+      "type": "d3-scatter-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 112,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 118,
+        "key_settings": [
+          "base-color",
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "scatter/life-expectancy.json",
+      "type": "d3-scatter-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 383,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 190,
+        "key_settings": [
+          "base-color",
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "scatter/policy-poll.json",
+      "type": "d3-scatter-plot",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 154,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "stacked_bar/candy.json",
+      "type": "d3-bars-stacked",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 57,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "stacked_bar/capitals.json",
+      "type": "d3-bars-stacked",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 18,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 41,
+        "key_settings": [
+          "color-by-column",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "stacked_bar/media-trust.json",
+      "type": "d3-bars-stacked",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 33,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "stacked_bar/sugar.json",
+      "type": "d3-bars-stacked",
+      "source": "not recorded (captured before the manifest existed)",
+      "source_url": null,
+      "version": null,
+      "captured": null,
+      "rows": 30,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 47,
+        "key_settings": [
+          "color-by-column",
+          "replace-flags"
+        ]
+      }
+    }
+  ]
+}

@@ -50,6 +50,27 @@ PROPS_PATTERN = re.compile(
 )
 
 
+# Settings worth noting in the manifest when a sample sets them.
+KEY_SETTINGS = (
+    "base-color",
+    "color-by-column",
+    "compare",
+    "custom-area-fills",
+    "custom-colors",
+    "custom-range-x",
+    "custom-range-y",
+    "custom-ticks-x",
+    "custom-ticks-y",
+    "group-by-column",
+    "highlighted-series",
+    "panels",
+    "replace-flags",
+    "rules",
+    "sort-bars",
+)
+LEGACY_SOURCE = "not recorded (captured before the manifest existed)"
+
+
 class CaptureError(Exception):
     """A capture was refused. The message says why, in plain words."""
 
@@ -260,6 +281,97 @@ def known_type(folder: str, samples_dir: Path = SAMPLES_DIR) -> str | None:
     return None
 
 
+def _is_set(value: object) -> bool:
+    """Say whether a setting holds a real value (not empty, zero or false).
+
+    Args:
+        value: Any setting value.
+
+    Returns:
+        True when the value is something other than empty, zero, false or None.
+
+    Example:
+        >>> _is_set("a"), _is_set(0), _is_set([]), _is_set(False)
+        (True, False, False, False)
+    """
+    return value not in ("", 0, False, None, [], {})
+
+
+def _count_leaves(value: object) -> int:
+    """Count the leaf settings that hold a real value.
+
+    Args:
+        value: Nested dicts and lists of settings.
+
+    Returns:
+        How many leaves are set.
+
+    Example:
+        >>> _count_leaves({"a": 1, "b": {"c": "", "d": [2, 3]}})
+        3
+    """
+    if isinstance(value, dict):
+        return sum(_count_leaves(v) for v in value.values())
+    if isinstance(value, list):
+        return sum(_count_leaves(v) for v in value)
+    return 1 if _is_set(value) else 0
+
+
+def describe(chart: dict[str, Any]) -> dict[str, Any]:
+    """State plain facts about what a sample exercises.
+
+    Args:
+        chart: The chart object (``chart.crdt.data`` of a sample).
+
+    Returns:
+        A dict with the number of text annotations, range annotations and
+        overlays, how many ``visualize`` settings hold a value, and which
+        notable settings are set.
+
+    Example:
+        >>> chart = {
+        ...     "metadata": {
+        ...         "visualize": {"text-annotations": {"a": {}}, "sort-bars": True}
+        ...     }
+        ... }
+        >>> describe(chart)["text_annotations"], describe(chart)["key_settings"]
+        (1, ['sort-bars'])
+    """
+    visualize = chart.get("metadata", {}).get("visualize", {})
+    return {
+        "text_annotations": len(visualize.get("text-annotations") or []),
+        "range_annotations": len(visualize.get("range-annotations") or []),
+        "overlays": len(visualize.get("overlays") or []),
+        "visualize_settings_set": _count_leaves(visualize),
+        "key_settings": [key for key in KEY_SETTINGS if _is_set(visualize.get(key))],
+    }
+
+
+def update_manifest(manifest_path: Path, entry: dict[str, Any]) -> None:
+    """Add a sample's entry to the manifest, replacing any older one.
+
+    Args:
+        manifest_path: Path of ``manifest.json``. Created if missing.
+        entry: The sample's entry; its ``path`` is the key.
+
+    Example:
+        >>> update_manifest(
+        ...     Path("/tmp/none/manifest.json"), {"path": "a/b.json"}
+        ... )  # doctest: +SKIP
+    """
+    if manifest_path.exists():
+        samples = json.loads(manifest_path.read_text(encoding="utf-8"))["samples"]
+    else:
+        samples = []
+    samples = [s for s in samples if s["path"] != entry["path"]] + [entry]
+    samples.sort(key=lambda s: s["path"])
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps({"samples": samples}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+
 def capture(
     chart_id: str,
     folder: str,
@@ -280,7 +392,8 @@ def capture(
         force: Allow replacing an existing sample.
 
     Returns:
-        The manifest entry for the sample.
+        The manifest entry for the sample. Unless ``dry_run`` is set, it is
+        also saved to ``manifest.json`` in ``out_dir``.
 
     Raises:
         CaptureError: If the capture is refused for any reason.
@@ -325,9 +438,12 @@ def capture(
     entry = {
         "path": f"{folder}/{name}.json",
         "type": chart["type"],
-        "source": f"{base}{version}/",
+        "source": "Datawrapper published example",
+        "source_url": f"{base}{version}/",
         "version": int(version),
         "captured": datetime.now(timezone.utc).date().isoformat(),
+        "rows": len(table.splitlines()) - 1,
+        "exercises": describe(chart),
     }
     if not dry_run:
         raw = {
@@ -342,7 +458,7 @@ def capture(
             json.dumps(raw, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
         csv_path.write_bytes(table_bytes)
-    entry["rows"] = len(table.splitlines()) - 1
+        update_manifest(out_dir / "manifest.json", entry)
     return entry
 
 

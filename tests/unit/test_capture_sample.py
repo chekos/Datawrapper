@@ -75,7 +75,7 @@ def test_happy_path_writes_both_files_in_the_sample_shape(web, tmp_path, monkeyp
     assert data["type"] == "d3-bars"
     assert data["publicId"] == "abc12"
     assert entry["version"] == 3
-    assert entry["source"] == "https://datawrapper.dwcdn.net/abc12/3/"
+    assert entry["source_url"] == "https://datawrapper.dwcdn.net/abc12/3/"
     assert entry["path"] == "newclass/demo.json"
     # The repository's own loader can read it.
     monkeypatch.setattr(roundtrip, "SAMPLES_DIR", tmp_path)
@@ -205,3 +205,44 @@ def test_fetch_stops_clearly_when_refused(monkeypatch):
     monkeypatch.setattr(capture_sample.subprocess, "run", lambda *a, **k: Refused())
     with pytest.raises(capture_sample.CaptureError, match="403"):
         capture_sample.fetch("https://example.com/")
+
+
+def test_capture_adds_a_manifest_entry_and_refresh_replaces_it(web, tmp_path):
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    capture_sample.capture("abc12", "newclass", "other", tmp_path)
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path, force=True)
+    manifest = json.loads((tmp_path / "manifest.json").read_text())["samples"]
+    assert [e["path"] for e in manifest] == [
+        "newclass/demo.json",
+        "newclass/other.json",
+    ]
+    entry = manifest[0]
+    assert entry["version"] == 3
+    assert entry["rows"] == 2
+    assert entry["exercises"]["visualize_settings_set"] == 1
+
+
+def test_dry_run_leaves_the_manifest_alone(web, tmp_path):
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path, dry_run=True)
+    assert not (tmp_path / "manifest.json").exists()
+
+
+def test_describe_counts_what_a_sample_exercises():
+    chart = {
+        "metadata": {
+            "visualize": {
+                "text-annotations": {"a": {"x": 1}, "b": {"x": 2}},
+                "range-annotations": [{"x": 1}],
+                "overlays": {},
+                "sort-bars": True,
+                "custom-colors": {},
+                "empty": "",
+            }
+        }
+    }
+    facts = capture_sample.describe(chart)
+    assert facts["text_annotations"] == 2
+    assert facts["range_annotations"] == 1
+    assert facts["overlays"] == 0
+    assert facts["key_settings"] == ["sort-bars"]
+    assert facts["visualize_settings_set"] == 4
