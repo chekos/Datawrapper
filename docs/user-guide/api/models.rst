@@ -95,6 +95,17 @@ instead of by a y position.
    :members:
    :show-inheritance:
 
+Grouped Bar Annotations
+-----------------------
+.. currentmodule:: datawrapper.charts.grouped_bar
+
+A grouped bar chart is a stack of rows, so its text annotations are placed by row
+index and row offset instead of by a y position.
+
+.. autoclass:: GroupedBarTextAnnotation
+   :members:
+   :show-inheritance:
+
 Bar Overlays
 ------------
 .. currentmodule:: datawrapper.charts.bar

@@ -18,7 +18,19 @@ sys.modules["compare_chart_types"] = tool
 spec.loader.exec_module(tool)
 
 DEFAULTS = tool.load_defaults()
-HAVE = tool.registered()
+# The eight types that had a class before grouped bars were added. The comparison
+# tests below use this fixed set, so adding a class later does not break them.
+BASELINE_TYPES = {
+    "d3-lines",
+    "d3-bars",
+    "column-chart",
+    "d3-area",
+    "d3-arrow-plot",
+    "multiple-columns",
+    "d3-scatter-plot",
+    "d3-bars-stacked",
+}
+HAVE = {t: c for t, c in tool.registered().items() if t in BASELINE_TYPES}
 ROWS = {c.chart_type: c for c in tool.uncovered(DEFAULTS, HAVE)}
 
 
@@ -29,6 +41,11 @@ def test_the_snapshot_holds_all_25_types():
 def test_only_types_without_a_class_are_listed():
     assert set(ROWS) == set(DEFAULTS) - set(HAVE)
     assert "d3-bars" not in ROWS
+
+
+def test_the_real_list_leaves_out_every_registered_type():
+    real = {c.chart_type for c in tool.uncovered(DEFAULTS, tool.registered())}
+    assert real == set(DEFAULTS) - set(tool.registered())
 
 
 def test_grouped_bars_are_closest_to_bar_chart():
@@ -74,17 +91,19 @@ def test_an_unknown_type_fails(capsys):
 
 
 def test_detail_lists_the_new_setting(capsys):
-    assert tool.main(["--type", "d3-bars-grouped"]) == 0
+    # The first type still without a class, whichever that is today.
+    row = tool.uncovered(DEFAULTS, tool.registered())[0]
+    assert tool.main(["--type", row.chart_type]) == 0
     out = capsys.readouterr().out
-    assert out.startswith("d3-bars-grouped is closest to BarChart (d3-bars)")
-    (new,) = ROWS["d3-bars-grouped"].new
-    assert f"  {new}" in out
+    assert out.startswith(f"{row.chart_type} is closest to {row.closest_class} (")
+    for new in row.new:
+        assert f"  {new}" in out
 
 
 def test_summary_table_has_one_line_per_type(capsys):
     assert tool.main([]) == 0
     lines = capsys.readouterr().out.splitlines()
-    assert len(lines) == 1 + len(ROWS)
+    assert len(lines) == 1 + len(tool.uncovered(DEFAULTS, tool.registered()))
 
 
 def test_the_examples_in_the_docstrings_pass():

@@ -50,6 +50,13 @@ Column Chart
    :inherited-members:
    :show-inheritance:
 
+Grouped Bar Chart
+-----------------
+.. autoclass:: GroupedBarChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Line Chart
 ----------
 .. autoclass:: LineChart

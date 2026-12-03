@@ -20,6 +20,14 @@ from datawrapper.exceptions import FailedRequestError, InvalidRequestError
 _ChartT = TypeVar("_ChartT", bound="BaseChart")
 
 
+JsonObject = dict[str, Any]
+"""A dictionary of settings as Datawrapper's API sends and receives them.
+
+A new chart class can use this name in its method signatures instead of spelling out
+``dict[str, Any]`` again. The shape is the same; the name says what the dictionary is.
+"""
+
+
 def _deep_merge(base: dict[str, Any], overlay: dict[str, Any]) -> dict[str, Any]:
     """Return a copy of ``base`` with ``overlay`` merged in, recursing into dicts."""
     merged = deepcopy(base)
