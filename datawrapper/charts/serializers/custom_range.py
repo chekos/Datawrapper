@@ -61,6 +61,13 @@ class CustomRange(BaseSerializer):
         empty strings and non-numeric values. Text that Python reads as a
         special float, such as "nan" or "inf", stays text.
 
+        Note:
+            Text that looks like a number is read back as a number, so an axis
+            limit saved as the text ``"2020"`` comes back as the number ``2020``,
+            and saving it again sends the number. Datawrapper draws the same
+            axis either way, but the saved value is not identical. Whether to
+            keep this behavior is left to the maintainer.
+
         Args:
             range_values: List from API response
 
@@ -80,6 +87,8 @@ class CustomRange(BaseSerializer):
             ['', '']
             >>> CustomRange.deserialize(["nan", "inf"])
             ['nan', 'inf']
+            >>> CustomRange.deserialize(["2020", "2024"])
+            [2020, 2024]
         """
         if not range_values or len(range_values) == 0:
             return ["", ""]

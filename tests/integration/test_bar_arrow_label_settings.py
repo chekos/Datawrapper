@@ -93,3 +93,15 @@ def test_bar_null_custom_grid_lines_loads() -> None:
     model["metadata"]["visualize"]["custom-grid-lines"] = None
     init = BarChart.deserialize_model(model)
     assert BarChart.model_validate(init).custom_grid_lines == []
+
+
+def test_bar_overlay_check_is_reachable() -> None:
+    """A bad overlay slipped in after creation is still caught when saving.
+
+    Pydantic checks overlays when they are given to the chart, but not when one
+    is added to the list afterwards, so the check in ``serialize_model`` is live.
+    """
+    chart = BarChart(title="t", data=DATA)
+    chart.overlays.append(5)  # ty: ignore[invalid-argument-type]
+    with pytest.raises(ValueError, match="Overlays must be BarOverlay objects"):
+        chart.serialize_model()

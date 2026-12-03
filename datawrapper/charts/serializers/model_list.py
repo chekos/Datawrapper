@@ -3,7 +3,13 @@ from typing import Any
 
 
 class ModelListSerializer:
-    """Utility class for serializing lists of model objects to API format."""
+    """Utility class for serializing lists of model objects to API format.
+
+    This helper only writes. Unlike the other serializers, it does not extend
+    ``BaseSerializer`` and has no ``deserialize`` method, because reading a list
+    back is done by each model's own ``deserialize_model`` (for example
+    ``TextAnnotation.deserialize_model``), which knows that model's API layout.
+    """
 
     @staticmethod
     def serialize(
