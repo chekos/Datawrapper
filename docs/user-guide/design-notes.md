@@ -149,6 +149,12 @@ one, writes it back, and lists every difference, so a new setting is easy to che
 against what Datawrapper itself saves. See `tests/samples/README.md` and
 `tests/README.md`.
 
+To add a sample, run `scripts/capture_sample.py` on a chart from one of Datawrapper's
+published example pages. It saves the settings and the real data table, removes account
+identifiers, and records where the sample came from in `tests/samples/manifest.json`.
+`scripts/sample_coverage.py` shows how much of what the samples use each chart class
+understands. The steps and rules are in `tests/samples/README.md`.
+
 ## Checks every chart class must pass
 
 Every chart class in `datawrapper/charts/registry.py` is held to the same checks,
