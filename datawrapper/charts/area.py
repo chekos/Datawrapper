@@ -1,8 +1,8 @@
-from typing import Any, Literal
+from typing import Literal
 
 from pydantic import ConfigDict, Field
 
-from .base import BaseChart
+from .base import BaseChart, JsonObject
 from .enums import (
     DateFormat,
     GridDisplay,
@@ -19,6 +19,7 @@ from .models import (
     GridFormatMixin,
 )
 from .models.mixins import StoredConnectorAnnotationsMixin
+from .models.settings import InitData, SettingsReader, drop_none, writable_section
 from .models.text_annotations import StoredConnectorTextAnnotation
 from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import (
@@ -231,17 +232,18 @@ class AreaChart(
     check_area_opacity = range_validator("area_opacity", minimum=0, maximum=1)
     check_custom_ranges = pair_validator("custom_range_x", "custom_range_y")
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
         Returns:
             The serialized data as a dictionary.
         """
         # Call the parent class's serialize_model method
-        model = super().serialize_model()
+        model: JsonObject = super().serialize_model()
+        visualize = writable_section(model, "metadata", "visualize")
 
         # Add chart specific properties
-        visualize_data = {
+        visualize_data: JsonObject = {
             # Horizontal and vertical axis (from mixins)
             **self._serialize_grid_config(),
             **self._serialize_grid_format(),
@@ -281,10 +283,10 @@ class AreaChart(
         }
 
         # Add the visualize data to the model
-        model["metadata"]["visualize"].update(visualize_data)
+        visualize.update(visualize_data)
 
         # Add annotations from mixin
-        model["metadata"]["visualize"].update(
+        visualize.update(
             self._serialize_annotations(
                 text_annotation_class=StoredConnectorTextAnnotation
             )
@@ -294,8 +296,11 @@ class AreaChart(
         return model
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response including area chart specific fields.
+
+        A setting that is missing, ``null`` or the wrong kind of value (a number
+        where text goes) is left out, so the field keeps its default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -306,76 +311,69 @@ class AreaChart(
         # Call parent to get base fields
         init_data = super().deserialize_model(api_response)
 
-        # Extract area-specific sections
-        metadata = api_response.get("metadata", {})
-        visualize = metadata.get("visualize", {})
+        # Read each section once, then each setting with the getter for its kind
+        visualize = (
+            SettingsReader(api_response).section("metadata").section("visualize")
+        )
 
-        # Horizontal and vertical axis (from mixins)
-        init_data.update(cls._deserialize_grid_config(visualize))
-        init_data.update(cls._deserialize_grid_format(visualize))
-        init_data.update(cls._deserialize_custom_range(visualize))
-        init_data.update(cls._deserialize_custom_ticks(visualize))
+        # A color (text) or a palette index (a number)
+        base_color = visualize.get_str("base-color")
+        if base_color is None:
+            base_color = visualize.get_int("base-color")
+        separator_color = visualize.get_str("area-separator-color")
+        if separator_color is None:
+            separator_color = visualize.get_int("area-separator-color")
 
-        # Vertical axis (chart-specific)
-        if "y-grid-labels" in visualize:
-            init_data["y_grid_labels"] = visualize["y-grid-labels"]
-        if "y-grid-label-align" in visualize:
-            init_data["y_grid_label_align"] = visualize["y-grid-label-align"]
-
-        # Customize areas
-        if "base-color" in visualize:
-            init_data["base_color"] = visualize["base-color"]
-
-        # Parse area_opacity (may come as string or float)
-        if "area-opacity" in visualize:
-            area_opacity_val = visualize["area-opacity"]
-            # An opacity of 0 is a real value, so only None or "" mean "not set".
-            init_data["area_opacity"] = (
-                float(area_opacity_val)
-                if area_opacity_val is not None and area_opacity_val != ""
-                else 0.5
+        init_data.update(
+            drop_none(
+                {
+                    # Vertical axis (chart-specific)
+                    "y_grid_labels": visualize.get_str("y-grid-labels"),
+                    "y_grid_label_align": visualize.get_str("y-grid-label-align"),
+                    # Customize areas
+                    "base_color": base_color,
+                    "interpolation": visualize.get_str("interpolation"),
+                    "sort_areas": visualize.get_str("sort-areas"),
+                    "stack_areas": visualize.get_bool("stack-areas"),
+                    "stack_to_100": visualize.get_bool("stack-to-100"),
+                    "area_separator_lines": visualize.get_bool("area-separator-lines"),
+                    "area_separator_color": separator_color,
+                    # Labels
+                    "show_color_key": visualize.get_bool("show-color-key"),
+                    "stack_color_legend": visualize.get_bool("stack-color-legend"),
+                    "reverse_color_legend": visualize.get_bool("reverse-color-legend"),
+                    # Tooltips
+                    "show_tooltips": visualize.get_bool("show-tooltips"),
+                    "tooltip_x_format": visualize.get_str("tooltip-x-format"),
+                    "tooltip_number_format": visualize.get_str("tooltip-number-format"),
+                }
             )
+        )
 
-        if "interpolation" in visualize:
-            init_data["interpolation"] = visualize["interpolation"]
-        if "sort-areas" in visualize:
-            init_data["sort_areas"] = visualize["sort-areas"]
-        if "stack-areas" in visualize:
-            init_data["stack_areas"] = visualize["stack-areas"]
-        if "stack-to-100" in visualize:
-            init_data["stack_to_100"] = visualize["stack-to-100"]
-        if "area-separator-lines" in visualize:
-            init_data["area_separator_lines"] = visualize["area-separator-lines"]
-        if "area-separator-color" in visualize:
-            init_data["area_separator_color"] = visualize["area-separator-color"]
+        # The opacity may come as a number or as text. An opacity of 0 is a real
+        # value, so only null or "" mean "not set" (and give the default, 0.5).
+        if visualize.has("area-opacity"):
+            opacity = visualize.get_number("area-opacity")
+            if opacity is not None:
+                init_data["area_opacity"] = float(opacity)
+            else:
+                text = visualize.get_str("area-opacity")
+                init_data["area_opacity"] = float(text) if text else 0.5
 
         # Parse color-category using utility
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
         init_data["color_category"] = color_data["color_category"]
 
-        # Labels
-        if "show-color-key" in visualize:
-            init_data["show_color_key"] = visualize["show-color-key"]
-        if "stack-color-legend" in visualize:
-            init_data["stack_color_legend"] = visualize["stack-color-legend"]
-        if "reverse-color-legend" in visualize:
-            init_data["reverse_color_legend"] = visualize["reverse-color-legend"]
-
-        # Tooltips
-        if "show-tooltips" in visualize:
-            init_data["show_tooltips"] = visualize["show-tooltips"]
-        if "tooltip-x-format" in visualize:
-            init_data["tooltip_x_format"] = visualize["tooltip-x-format"]
-        if "tooltip-number-format" in visualize:
-            init_data["tooltip_number_format"] = visualize["tooltip-number-format"]
-
-        # Appearance
-        init_data.update(PlotHeight.deserialize(visualize))
-
-        # Annotations (from mixin)
+        # Settings the shared mixins and serializers read
+        shared = visualize.as_dict()
+        init_data.update(cls._deserialize_grid_config(shared))
+        init_data.update(cls._deserialize_grid_format(shared))
+        init_data.update(cls._deserialize_custom_range(shared))
+        init_data.update(cls._deserialize_custom_ticks(shared))
+        init_data.update(PlotHeight.deserialize(shared))
         init_data.update(
             cls._deserialize_annotations(
-                visualize, text_annotation_class=StoredConnectorTextAnnotation
+                shared, text_annotation_class=StoredConnectorTextAnnotation
             )
         )
 
