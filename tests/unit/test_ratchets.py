@@ -30,7 +30,7 @@ MAX_KNOWN_DROPPED = 1
 MAX_KNOWN_INVENTED = 39
 """Accepted differences listed in ``KNOWN_INVENTED`` in test_roundtrip_samples.py."""
 
-MAX_ANY_ANNOTATIONS = 94
+MAX_ANY_ANNOTATIONS = 70
 """``Any`` annotations in ``datawrapper/charts``, counted with the ``ast`` module.
 
 Settings dictionaries are typed ``JsonObject`` (a dictionary of JSON values), not
