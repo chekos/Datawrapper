@@ -164,6 +164,8 @@ class CustomRangeMixin:
     values for axes, along with serialization/deserialization methods.
     """
 
+    # Kept as Any: axis limits may be numbers, numpy numbers or dates, and a
+    # JSON-only type would reject the numpy numbers and dates accepted today.
     custom_range_x: list[Any] | tuple[Any, Any] | None = Field(
         default=None,
         description="Custom range for X-axis as [min, max]. Overrides automatic range calculation.",
@@ -220,6 +222,7 @@ class CustomTicksMixin:
     positions on axes, along with serialization/deserialization methods.
     """
 
+    # Kept as Any for the same reason as the custom ranges above.
     custom_ticks_x: list[Any] | None = Field(
         default=None,
         description="Custom tick mark positions for X-axis. List of values where ticks should appear.",
@@ -282,6 +285,8 @@ class AnnotationsMixin:
     Used by: LineChart, AreaChart, ColumnChart, MultipleColumnChart, BarChart, ScatterPlot
     """
 
+    # dict[Any, Any], not JsonObject: a typed dictionary changes which side of the
+    # union pydantic picks, and the round-trip changes. Kept as it was.
     text_annotations: Sequence[TextAnnotation | dict[Any, Any]] = Field(
         default_factory=list,
         alias="text-annotations",

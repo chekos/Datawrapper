@@ -27,6 +27,8 @@ class BaseSerializer(ABC):
         ...         pass
     """
 
+    # Any, not object: each serializer takes different arguments, and ty rejects
+    # their narrower signatures against ``*args: object``.
     @staticmethod
     @abstractmethod
     def serialize(*args: Any, **kwargs: Any) -> object:

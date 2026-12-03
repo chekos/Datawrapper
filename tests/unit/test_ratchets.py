@@ -30,13 +30,14 @@ MAX_KNOWN_DROPPED = 1
 MAX_KNOWN_INVENTED = 39
 """Accepted differences listed in ``KNOWN_INVENTED`` in test_roundtrip_samples.py."""
 
-MAX_ANY_ANNOTATIONS = 43
+MAX_ANY_ANNOTATIONS = 39
 """``Any`` annotations in ``datawrapper/charts``, counted with the ``ast`` module.
 
 Settings dictionaries are typed ``JsonObject`` (a dictionary of JSON values), not
-``dict[str, Any]``. What is left is mostly model fields, the older chart classes
-that are still being converted, and a few hooks that really take anything. It was
-219 before the shared settings code was typed.
+``dict[str, Any]``. What is left takes values JSON cannot hold (numpy numbers,
+dates), passes keywords straight through, or keeps a looser type so pydantic reads
+the same input the same way. Each one has a comment saying why. It was 219 before
+the shared settings code was typed.
 """
 
 MAX_GRANDFATHERED = {

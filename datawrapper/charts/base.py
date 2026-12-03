@@ -137,13 +137,14 @@ class BaseChart(BaseModel):
     #
 
     #: The data to use for the chart
+    # Rows can hold any cell value (numpy numbers, dates), so they stay Any.
     data: pd.DataFrame | list[dict[str, Any]] = Field(
         default_factory=list[dict[str, Any]],
         description="The data to use for the chart",
     )
 
     #: The metadata options for the data columns in the "Check and Describe" tab
-    transformations: Transform | dict[str, Any] = Field(default_factory=Transform)
+    transformations: Transform | JsonObject = Field(default_factory=Transform)
 
     #
     # Description
@@ -307,7 +308,7 @@ class BaseChart(BaseModel):
     )
 
     #: A dictionary of custom tags to attach to the chart
-    custom: dict[str, Any] = Field(
+    custom: JsonObject = Field(
         default_factory=dict,
         description="A dictionary of custom tags to attach to the chart",
     )
@@ -332,7 +333,7 @@ class BaseChart(BaseModel):
     #: Raw Datawrapper metadata loaded from the API. This is primarily used by the
     #: BaseChart compatibility shim to preserve map, table and newly added
     #: visualization settings that do not yet have typed Python fields.
-    raw_metadata: dict[str, Any] = Field(
+    raw_metadata: JsonObject = Field(
         default_factory=dict,
         alias="metadata",
         description="Raw Datawrapper metadata preserved for compatibility",
@@ -395,7 +396,7 @@ class BaseChart(BaseModel):
         if merged or "axes" in metadata:
             metadata["axes"] = merged
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         # Create a dict with the bare minimum provided by the base chart class
         # This will be supplemented by subclasses tailored to individual chart types
         # Start with root-level metadata required by Datawrapper API
@@ -681,6 +682,7 @@ class BaseChart(BaseModel):
     # CRUD methods for Datawrapper API
     #
 
+    # pydantic accepts any field as a keyword, so the keywords stay Any.
     def __init__(self, **data: Any) -> None:
         """Initialize the BaseChart with private attributes."""
         super().__init__(**data)
@@ -857,7 +859,7 @@ class BaseChart(BaseModel):
         client = self._get_client(access_token)
 
         # Get the serialized chart metadata
-        metadata = self.serialize_model()
+        payload = SettingsReader(self.serialize_model())
 
         # Use the compatibility client method without surfacing its legacy-method
         # deprecation warning to users already using the object-oriented API.
@@ -868,13 +870,13 @@ class BaseChart(BaseModel):
                 category=DeprecationWarning,
             )
             response = client.create_chart(
-                title=metadata["title"],
-                chart_type=metadata["type"],
-                theme=metadata.get("theme") or None,
+                title=payload.get_str("title", ""),
+                chart_type=payload.get_str("type", ""),
+                theme=payload.get_str("theme") or None,
                 data=self.serialize_data(),
                 forkable=self.forkable,
-                language=metadata.get("language"),
-                metadata=metadata["metadata"],
+                language=payload.get_str("language"),
+                metadata=payload.section("metadata").as_dict(),
                 folder_id=folder_id,
             )
 
@@ -912,7 +914,7 @@ class BaseChart(BaseModel):
         client = self._get_client(access_token)
 
         # Get the serialized chart metadata
-        metadata = self.serialize_model()
+        payload = SettingsReader(self.serialize_model())
 
         # Use the compatibility client method without surfacing its legacy-method
         # deprecation warning to users already using the object-oriented API.
@@ -924,13 +926,13 @@ class BaseChart(BaseModel):
             )
             client.update_chart(
                 chart_id=self.chart_id,
-                title=metadata["title"],
-                chart_type=metadata["type"],
-                theme=metadata.get("theme") or None,
+                title=payload.get_str("title", ""),
+                chart_type=payload.get_str("type", ""),
+                theme=payload.get_str("theme") or None,
                 data=self.serialize_data(),
                 forkable=self.forkable,
-                language=metadata.get("language"),
-                metadata=metadata["metadata"],
+                language=payload.get_str("language"),
+                metadata=payload.section("metadata").as_dict(),
             )
 
         # Return self for chaining
@@ -1378,6 +1380,7 @@ class BaseChart(BaseModel):
         sizes: dict[str, tuple[int, int]],
         *,
         format: Literal["png", "svg"] = "png",
+        # Passed straight on to the export call, which takes mixed option types.
         **export_options: Any,
     ) -> dict[str, bytes]:
         """Export the chart at several sizes and return the bytes for each.
@@ -1527,6 +1530,7 @@ class BaseChart(BaseModel):
         # Fetch the full chart data using the class's get method
         return self.__class__.get(chart_id=new_chart_id, access_token=access_token)
 
+    # The legacy client returns list[dict[str, Any]], so this matches it.
     def get_display_urls(self, access_token: str | None = None) -> list[dict[str, Any]]:
         """Get the URLs for the published chart, table or map.
 
