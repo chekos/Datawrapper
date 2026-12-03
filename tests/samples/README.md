@@ -11,7 +11,7 @@ example pages. We chose them because Datawrapper treats them as worth showing to
 everyone. Nothing in them is invented, with one exception: `multiple_column/y-grid-ticks`
 is a small hand-written file made for a y-grid test (its chart ID is `xxxxx`).
 
-## How they were captured
+## How the existing samples were captured
 
 The maintainer copied an example chart into their own Datawrapper account so it
 could be opened in the editor. From the chart's editing page (a URL like
@@ -27,7 +27,7 @@ Things to know about that page:
   token gets a 401 "Session not found" from it, so it only works in a browser where
   you are logged in. Samples cannot be fetched with the API token.
 - It is not part of Datawrapper's documented public API, so its shape can change.
-- We did not record the source URL of each existing sample.
+- We did not record the source URL of each existing sample (the manifest says so).
 
 ## What is in each file
 
@@ -66,15 +66,60 @@ did not invent a file.
 | `scatter` (`ScatterPlot`) | automation, elements, german-students, life-expectancy, policy-poll | Text annotations on automation (4), german-students (2), life-expectancy (6) and policy-poll (4). No range annotations. |
 | `stacked_bar` (`StackedBarChart`) | candy, capitals, media-trust, sugar | No annotations. |
 
+## Adding a sample
+
+Samples come from Datawrapper's published example charts, such as the ones embedded on
+the [Academy](https://www.datawrapper.de/academy) pages. A published chart has a public
+page and a public data table, so you need no login, API token or credits.
+
+1. Find the chart's five-character ID. On an Academy page, the embed code holds it
+   (`datawrapper.dwcdn.net/<id>/`).
+2. Run the capture script from the repository root:
+
+   ```bash
+   uv run python scripts/capture_sample.py CHART_ID FOLDER NAME
+   ```
+
+   `FOLDER` is a sample folder such as `bar`, or a new name for a new chart class (the
+   script warns you). `NAME` is a short name for the file. Add `--dry-run` to check
+   without writing anything, `--out DIR` to write somewhere else, and `--force` to replace
+   a sample that exists. The script runs plain `curl` and does not disguise itself. If a
+   request is refused, or the page no longer looks as expected, it stops and tells you
+   why. Do not work around a refusal.
+3. The script writes `<name>.json` and `<name>.csv`, with the same table in both, and
+   adds or refreshes the sample's entry in `manifest.json`. Check that
+   `git diff` shows only the files you expect.
+4. Run `uv run python scripts/sample_coverage.py --list` to see which settings the class
+   does not model yet, and run the tests.
+
+If a chart is not published, copy it into your own account and use the bookmarklet route
+described above. That route needs a browser where you are logged in, and its output has to
+be cleaned and added to the manifest by hand, so prefer a published example.
+
+## The manifest
+
+`manifest.json` has one entry per sample: the path, chart type, source link, published
+version, capture date, number of data rows, and plain facts about what the sample
+exercises (text annotations, range annotations, overlays, how many `visualize` settings
+hold a value, and notable settings such as custom colors or ranges). The 31 samples
+captured before the manifest say `not recorded` and have no link. A test pins that number
+so it can only go down: when you find where one came from, fill it in and lower the
+number in `tests/unit/test_sample_manifest.py`.
+
 ## Rules for new samples
 
 - Copy samples from Datawrapper's own published examples, and say which one in the
-  pull request.
-- Remove account identifiers before committing.
+  pull request. The source link is recorded in the manifest.
+- Account identifiers must be removed (the script does this and checks it). The chart's
+  own public ID is kept, as in the existing samples.
+- Keep the real data table beside the settings: the same table goes in the `.csv` and in
+  the JSON `data` key.
+- Aim for at least four samples per chart type, including one with annotations and one
+  with non-default key settings (custom colors, ranges, ticks or sorting).
+- A new setting the class does not model will fail the coverage check
+  (`tests/unit/test_sample_coverage_floor.py`). Model it, or explain in the pull request
+  why not.
 
-Today the existing samples are not clean. All 31 still carry an `authorId`, 29 carry
-an `organizationId`, and they also carry workspace, folder and `publicUrl` fields.
-A script that captures a sample and cleans it, plus a list of where each sample came
-from, are planned in
-[issue #665](https://github.com/chekos/Datawrapper/issues/665). The existing
-sample files are left alone until then.
+Today the 31 existing samples are not clean. All 31 still carry an `authorId`, 29 carry
+an `organizationId`, and they also carry workspace, folder and `publicUrl` fields. They
+are left alone for now.
