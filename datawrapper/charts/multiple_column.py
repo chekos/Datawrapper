@@ -31,7 +31,13 @@ from .models import (
     RangeAnnotation,
     TextAnnotation,
 )
-from .models.settings import writable_section
+from .models.settings import (
+    InitData,
+    JsonObject,
+    SettingsReader,
+    drop_none,
+    writable_section,
+)
 from .models.validators import choice_validator, pair_validator, range_validator
 from .overlays import deserialize_overlays, serialize_overlays
 from .serializers import (
@@ -85,17 +91,18 @@ class MultipleColumnPanel(BaseModel):
         description="Whether to show this panel on desktop layouts",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the panel to the value stored under its column key.
 
         Returns:
             The serialized data as a dictionary.
         """
-        return self.model_dump(
+        serialized: JsonObject = self.model_dump(
             by_alias=True,
             exclude={"column"},
             exclude_none=True,
         )
+        return serialized
 
 
 class MultipleColumnTextAnnotation(TextAnnotation):
@@ -122,7 +129,7 @@ class MultipleColumnTextAnnotation(TextAnnotation):
         description="Whether to show this annotation in all plots",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the annotation to API format.
 
         Extends the base TextAnnotation serialization to include:
@@ -145,8 +152,8 @@ class MultipleColumnTextAnnotation(TextAnnotation):
 
     @classmethod
     def deserialize_model(
-        cls, api_data: dict[str, dict[Any, Any]] | list[dict[Any, Any]] | None
-    ) -> list[dict[str, Any]]:
+        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
+    ) -> list[JsonObject]:
         """Parse API response to extract MultipleColumnTextAnnotation data.
 
         Handles the API format where:
@@ -167,24 +174,27 @@ class MultipleColumnTextAnnotation(TextAnnotation):
         base_result = TextAnnotation.deserialize_model(api_data)
 
         # Now enhance with MultipleColumnChart-specific fields
-        result = []
+        result: list[JsonObject] = []
         for i, anno_dict in enumerate(base_result):
             # Extract plot from the original API data
+            original_data: JsonObject = {}
             if isinstance(api_data, dict):
                 # Find the original annotation data by ID (if present)
                 anno_id = anno_dict.get("id")
-                original_data = api_data.get(anno_id, {}) if anno_id else {}
-            else:
+                if isinstance(anno_id, str):
+                    original_data = api_data.get(anno_id, {})
+            elif i < len(api_data):
                 # For list format, use index to find original data
-                original_data = api_data[i] if i < len(api_data) else {}
+                original_data = api_data[i]
+            original = SettingsReader(original_data)
 
             # Extract plot from position object
-            position = original_data.get("position", {})
-            if isinstance(position, dict) and "plot" in position:
-                anno_dict["plot"] = position["plot"]
+            position = original.section("position")
+            if position.has("plot"):
+                anno_dict["plot"] = position.get("plot")
 
             # Extract showInAllPlots (defaults to False for text annotations)
-            anno_dict["show_in_all_plots"] = original_data.get("showInAllPlots", False)
+            anno_dict["show_in_all_plots"] = original.get_bool("showInAllPlots", False)
 
             result.append(anno_dict)
 
@@ -215,7 +225,7 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
         description="Whether to show this annotation in all plots",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the annotation to API format.
 
         Extends the base RangeAnnotation serialization to include:
@@ -238,8 +248,8 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
 
     @classmethod
     def deserialize_model(
-        cls, api_data: dict[str, dict[Any, Any]] | list[dict[Any, Any]] | None
-    ) -> list[dict[str, Any]]:
+        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
+    ) -> list[JsonObject]:
         """Parse API response to extract MultipleColumnRangeAnnotation data.
 
         Handles the API format where:
@@ -255,7 +265,7 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
         if not api_data:
             return []
 
-        result = []
+        result: list[JsonObject] = []
 
         # Handle dict format (UUID keys from API)
         if isinstance(api_data, dict):
@@ -266,18 +276,19 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
 
         for anno_id, anno_data in items_to_process:
             # Extract position data
-            position = anno_data.get("position", {})
-            plot = position.get("plot") if isinstance(position, dict) else None
-            x0 = position.get("x0") if isinstance(position, dict) else None
-            x1 = position.get("x1") if isinstance(position, dict) else None
-            y0 = position.get("y0") if isinstance(position, dict) else None
-            y1 = position.get("y1") if isinstance(position, dict) else None
+            reader = SettingsReader(anno_data)
+            position = reader.section("position")
+            plot = position.get("plot")
+            x0 = position.get("x0")
+            x1 = position.get("x1")
+            y0 = position.get("y0")
+            y1 = position.get("y1")
 
             # Extract showInAllPlots (defaults to True)
-            show_in_all = anno_data.get("showInAllPlots", True)
+            show_in_all = reader.get_bool("showInAllPlots", True)
 
             # Build annotation dict with id
-            anno_dict = {**anno_data, "id": anno_id}
+            anno_dict: JsonObject = {**anno_data, "id": anno_id}
 
             # Add position fields
             if x0 is not None:
@@ -437,8 +448,8 @@ class MultipleColumnChart(
     def convert_panels(
         cls,
         value: (
-            dict[str, dict[str, Any]]
-            | Sequence[MultipleColumnPanel | dict[str, Any]]
+            dict[str, MultipleColumnPanel | JsonObject]
+            | Sequence[MultipleColumnPanel | JsonObject]
             | None
         ),
     ) -> list[MultipleColumnPanel]:
@@ -476,7 +487,7 @@ class MultipleColumnChart(
             if isinstance(item, MultipleColumnPanel):
                 result.append(item)
             elif isinstance(item, dict):
-                result.append(MultipleColumnPanel(**item))
+                result.append(MultipleColumnPanel.model_validate(item))
             else:
                 raise TypeError(
                     "panels list items must be MultipleColumnPanel or dict "
@@ -565,7 +576,7 @@ class MultipleColumnChart(
     )
 
     #: Columns to highlight, in the shape Datawrapper saves them
-    highlights: list[dict[str, Any]] = Field(
+    highlights: list[JsonObject] = Field(
         default_factory=list,
         description='Columns to highlight, each like {"element": {"key": "2020", "column": "A"}, "settings": {"showValue": True}}',
     )
@@ -682,7 +693,7 @@ class MultipleColumnChart(
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
-        cls, v: Sequence[MultipleColumnTextAnnotation | dict[Any, Any]]
+        cls, v: Sequence[MultipleColumnTextAnnotation | JsonObject]
     ) -> list[MultipleColumnTextAnnotation]:
         """Convert dict annotations to MultipleColumnTextAnnotation instances.
 
@@ -699,7 +710,7 @@ class MultipleColumnChart(
         for item in v:
             if isinstance(item, dict):
                 # Convert dict to MultipleColumnTextAnnotation instance
-                result.append(MultipleColumnTextAnnotation(**item))
+                result.append(MultipleColumnTextAnnotation.model_validate(item))
             else:
                 # Already an instance, keep as is
                 result.append(item)
@@ -708,7 +719,7 @@ class MultipleColumnChart(
     @field_validator("range_annotations", mode="before")
     @classmethod
     def convert_range_annotations(
-        cls, v: Sequence[MultipleColumnRangeAnnotation | dict[Any, Any]]
+        cls, v: Sequence[MultipleColumnRangeAnnotation | JsonObject]
     ) -> list[MultipleColumnRangeAnnotation]:
         """Convert dict annotations to MultipleColumnRangeAnnotation instances.
 
@@ -725,7 +736,7 @@ class MultipleColumnChart(
         for item in v:
             if isinstance(item, dict):
                 # Convert dict to MultipleColumnRangeAnnotation instance
-                result.append(MultipleColumnRangeAnnotation(**item))
+                result.append(MultipleColumnRangeAnnotation.model_validate(item))
             else:
                 # Already an instance, keep as is
                 result.append(item)
@@ -775,7 +786,7 @@ class MultipleColumnChart(
     )
 
     #: Colored bars or ranges drawn behind or over the columns
-    overlays: list[BarOverlay | dict[str, Any]] = Field(
+    overlays: list[BarOverlay | JsonObject] = Field(
         default_factory=list,
         description="Colored bars or ranges drawn behind or over the columns",
     )
@@ -822,17 +833,18 @@ class MultipleColumnChart(
         description="Show label for all panels",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
         Returns:
             The serialized data as a dictionary.
         """
         # Call the parent class's serialize_model method
-        model = super().serialize_model()
+        model: JsonObject = super().serialize_model()
+        visualize = writable_section(model, "metadata", "visualize")
 
         # Add chart specific properties to visualize section
-        visualize_data = {
+        visualize_data: JsonObject = {
             # Layout
             "gridLayout": self.grid_layout,
             "gridColumnCount": self.grid_column,
@@ -846,8 +858,8 @@ class MultipleColumnChart(
                 "rounded": self.independent_y_scales_rounded,
             },
             "colorPanelTitles": self.color_panel_titles,
-            "panelSortIndexes": self.panel_sort_indexes,
-            "highlights": self.highlights,
+            "panelSortIndexes": {**self.panel_sort_indexes},
+            "highlights": [*self.highlights],
             "sort": {
                 "enabled": self.sort,
                 "reverse": self.sort_reverse,
@@ -900,7 +912,7 @@ class MultipleColumnChart(
             ),
             "xGridLabelAllColumns": self.x_grid_label_all,
             "reverse-order": self.reverse_order,
-            "overlays": serialize_overlays(self.overlays),
+            "overlays": [*serialize_overlays(self.overlays)],
             "rotate-labels": self.rotate_labels,
             # Annotations
             **self._serialize_annotations(
@@ -909,10 +921,10 @@ class MultipleColumnChart(
             ),
         }
 
-        model["metadata"]["visualize"].update(visualize_data)
+        visualize.update(visualize_data)
 
         # The overlap setting lives inside the value labels block written above
-        model["metadata"]["visualize"]["valueLabels"]["preventOverlap"] = (
+        writable_section(visualize, "valueLabels")["preventOverlap"] = (
             self.value_labels_prevent_overlap
         )
 
@@ -920,8 +932,11 @@ class MultipleColumnChart(
         return model
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response including multiple column chart specific fields.
+
+        A setting that is missing, ``null`` or the wrong kind of value (a number
+        where text goes) is left out, so the field keeps its default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -932,162 +947,214 @@ class MultipleColumnChart(
         # Call parent to get base fields
         init_data = super().deserialize_model(api_response)
 
-        # Extract multiple-column-specific sections
-        metadata = api_response.get("metadata", {})
-        visualize = metadata.get("visualize", {})
-
-        # Layout
-        if "gridLayout" in visualize:
-            init_data["grid_layout"] = visualize["gridLayout"]
-        if "gridColumnCount" in visualize:
-            init_data["grid_column"] = visualize["gridColumnCount"]
-        if "gridColumnCountMobile" in visualize:
-            init_data["grid_column_mobile"] = visualize["gridColumnCountMobile"]
-        if "gridColumnMinWidth" in visualize:
-            init_data["grid_column_width"] = visualize["gridColumnMinWidth"]
-        if "gridRowHeightFixed" in visualize:
-            init_data["grid_row_height"] = visualize["gridRowHeightFixed"]
-
-        if "gridRowHeightMode" in visualize:
-            init_data["grid_row_height_mode"] = visualize["gridRowHeightMode"]
-        if "gridRowHeightRatio" in visualize:
-            init_data["grid_row_height_ratio"] = visualize["gridRowHeightRatio"]
-
-        # Datawrapper's own definition saves an object here; older charts save a
-        # plain true or false.
-        independent = visualize.get("independentYScales")
-        if isinstance(independent, dict):
-            init_data["independent_y_scales"] = independent.get("enabled", False)
-            init_data["independent_y_scales_rounded"] = independent.get("rounded", True)
-        elif isinstance(independent, bool):
-            init_data["independent_y_scales"] = independent
-            # Older charts keep the rounding choice in a separate key.
-            if isinstance(visualize.get("independentYScalesRounded"), bool):
-                init_data["independent_y_scales_rounded"] = visualize[
-                    "independentYScalesRounded"
-                ]
-        if "colorPanelTitles" in visualize:
-            init_data["color_panel_titles"] = visualize["colorPanelTitles"]
-        if isinstance(visualize.get("panelSortIndexes"), dict):
-            init_data["panel_sort_indexes"] = visualize["panelSortIndexes"]
-        if isinstance(visualize.get("highlights"), list):
-            init_data["highlights"] = visualize["highlights"]
-
-        # Parse sort object
-        sort_obj = visualize.get("sort", {})
-        if isinstance(sort_obj, dict):
-            init_data["sort"] = sort_obj.get("enabled", False)
-            init_data["sort_reverse"] = sort_obj.get("reverse", False)
-            init_data["sort_by"] = sort_obj.get("by", "end")
-        else:
-            init_data["sort"] = False
-            init_data["sort_reverse"] = False
-            init_data["sort_by"] = "end"
-
-        # Horizontal and vertical axis (from mixins)
-        init_data.update(cls._deserialize_grid_config(visualize))
-        init_data.update(cls._deserialize_grid_format(visualize))
-        init_data.update(cls._deserialize_custom_range(visualize))
-        init_data.update(cls._deserialize_custom_ticks(visualize))
-
-        # Horizontal axis (chart-specific)
-        if "x-grid-labels" in visualize:
-            init_data["x_grid_labels"] = visualize["x-grid-labels"]
-        if "x-grid" in visualize:
-            init_data["x_grid_all"] = visualize["x-grid"]
-
-        # Parse grid-lines-x
-        grid_lines_x = visualize.get("grid-lines-x", {})
-        if isinstance(grid_lines_x, dict):
-            if grid_lines_x.get("enabled", False):
-                init_data["x_grid"] = grid_lines_x.get("type", "ticks")
-            else:
-                init_data["x_grid"] = "off"
-        else:
-            init_data["x_grid"] = "off"
-
-        # Vertical axis (chart-specific). y_grid is read from "y-grid" by the
-        # grid mixin above. The old "grid-lines" key is ignored by Datawrapper
-        # for this chart type, so it is not read here.
-
-        # Prefer the keys Datawrapper reads. Older responses may only have the
-        # "yAxisLabels" object, so fall back to that when the keys are missing.
-        y_axis_labels = visualize.get("yAxisLabels", {})
-        if not isinstance(y_axis_labels, dict):
-            y_axis_labels = {}
-        if "y-grid-labels" in visualize:
-            init_data["y_grid_labels"] = visualize["y-grid-labels"]
-        elif y_axis_labels:
-            if y_axis_labels.get("enabled", True):
-                init_data["y_grid_labels"] = y_axis_labels.get("placement", "inside")
-            else:
-                init_data["y_grid_labels"] = "off"
-        if "y-grid-label-align" in visualize:
-            init_data["y_grid_label_align"] = visualize["y-grid-label-align"]
-        elif "alignment" in y_axis_labels:
-            init_data["y_grid_label_align"] = y_axis_labels["alignment"]
-
-        # Appearance
-        if "base-color" in visualize:
-            init_data["base_color"] = visualize["base-color"]
-
-        if "bar-padding" in visualize:
-            init_data["bar_padding"] = visualize["bar-padding"]
-
-        # Parse color-category using utility
-        color_data = ColorCategory.deserialize(visualize.get("color-category"))
-        init_data["color_category"] = color_data["color_category"]
-        init_data["category_labels"] = color_data["category_labels"]
-        init_data["category_order"] = color_data["category_order"]
-        init_data["exclude_from_color_key"] = color_data["exclude_from_color_key"]
-        init_data.update(cls._deserialize_color_by_column(visualize))
-
-        # Parse negativeColor
-        if "negativeColor" in visualize:
-            init_data["negative_color"] = NegativeColor.deserialize(
-                visualize["negativeColor"]
-            )
-
-        # Parse panels. The field validator accepts the API's keyed dict shape
-        # and converts values to MultipleColumnPanel objects.
-        init_data["panels"] = visualize.get("panels", {})
-
-        # Tooltips
-        if "show-tooltips" in visualize:
-            init_data["show_tooltips"] = visualize["show-tooltips"]
-        if "syncMultipleTooltips" in visualize:
-            init_data["sync_multiple_tooltips"] = visualize["syncMultipleTooltips"]
-        if "tooltip-number-format" in visualize:
-            init_data["tooltip_number_format"] = visualize["tooltip-number-format"]
-
-        # Labels
-        if "show-color-key" in visualize:
-            init_data["show_color_key"] = visualize["show-color-key"]
-        if "xGridLabelAllColumns" in visualize:
-            init_data["x_grid_label_all"] = visualize["xGridLabelAllColumns"]
-
-        if "reverse-order" in visualize:
-            init_data["reverse_order"] = visualize["reverse-order"]
-        if "overlays" in visualize:
-            init_data["overlays"] = deserialize_overlays(visualize["overlays"])
-        if "rotate-labels" in visualize:
-            init_data["rotate_labels"] = visualize["rotate-labels"]
-
-        # Parse valueLabels using utility
-        init_data.update(
-            ValueLabels.deserialize(visualize, chart_type="multiple-column")
+        # Read the visualize section once, then each area with its own helper
+        visualize = (
+            SettingsReader(api_response).section("metadata").section("visualize")
         )
-        value_labels = visualize.get("valueLabels")
-        if isinstance(value_labels, dict) and "preventOverlap" in value_labels:
-            init_data["value_labels_prevent_overlap"] = value_labels["preventOverlap"]
+        shared = visualize.as_dict()
 
-        # Annotations
+        # Settings the shared mixins and serializers read. The grid mixin comes
+        # first because ``_read_axes`` overrides ``x_grid`` from ``grid-lines-x``.
+        init_data.update(cls._deserialize_grid_config(shared))
+        init_data.update(cls._deserialize_grid_format(shared))
+        init_data.update(cls._deserialize_custom_range(shared))
+        init_data.update(cls._deserialize_custom_ticks(shared))
+        init_data.update(cls._deserialize_color_by_column(shared))
+        init_data.update(ValueLabels.deserialize(shared, chart_type="multiple-column"))
+
+        # Settings this chart reads itself, one area at a time
+        init_data.update(cls._read_layout(visualize))
+        init_data.update(cls._read_axes(visualize))
+        init_data.update(cls._read_colors(visualize))
+        init_data.update(cls._read_tooltips_and_labels(visualize))
         init_data.update(
             cls._deserialize_annotations(
-                visualize,
+                shared,
                 text_annotation_class=MultipleColumnTextAnnotation,
                 range_annotation_class=MultipleColumnRangeAnnotation,
             )
         )
 
+        return init_data
+
+    @classmethod
+    def _read_layout(cls, visualize: SettingsReader) -> InitData:
+        """Read the panel grid, panels, sorting and highlights.
+
+        Args:
+            visualize: The ``metadata.visualize`` settings.
+
+        Returns:
+            The starting values for the layout fields. Settings that are missing
+            or the wrong kind are left out.
+
+        Examples:
+            >>> MultipleColumnChart._read_layout(
+            ...     SettingsReader({"gridColumnCount": 3, "sort": {"enabled": True}})
+            ... )["grid_column"]
+            3
+        """
+        init_data: InitData = drop_none(
+            {
+                "grid_layout": visualize.get_str("gridLayout"),
+                "grid_column": visualize.get_int("gridColumnCount"),
+                "grid_column_mobile": visualize.get_int("gridColumnCountMobile"),
+                "grid_column_width": visualize.get_int("gridColumnMinWidth"),
+                "grid_row_height": visualize.get_int("gridRowHeightFixed"),
+                "grid_row_height_mode": visualize.get_str("gridRowHeightMode"),
+                "grid_row_height_ratio": visualize.get_number("gridRowHeightRatio"),
+                "color_panel_titles": visualize.get_bool("colorPanelTitles"),
+                "panel_sort_indexes": visualize.get_dict("panelSortIndexes"),
+                "highlights": visualize.get_list("highlights"),
+            }
+        )
+
+        # Datawrapper's own definition saves an object here; older charts save a
+        # plain true or false.
+        independent = visualize.get("independentYScales")
+        if isinstance(independent, dict):
+            scales = SettingsReader(independent)
+            init_data["independent_y_scales"] = scales.get_bool("enabled", False)
+            init_data["independent_y_scales_rounded"] = scales.get_bool("rounded", True)
+        elif isinstance(independent, bool):
+            init_data["independent_y_scales"] = independent
+            # Older charts keep the rounding choice in a separate key.
+            rounded = visualize.get_bool("independentYScalesRounded")
+            if rounded is not None:
+                init_data["independent_y_scales_rounded"] = rounded
+
+        # Parse sort object (a missing or odd one means "not sorted")
+        sort = visualize.section("sort")
+        init_data["sort"] = sort.get_bool("enabled", False)
+        init_data["sort_reverse"] = sort.get_bool("reverse", False)
+        init_data["sort_by"] = sort.get_str("by", "end")
+
+        # Parse panels. The field validator accepts the API's keyed dict shape
+        # and converts values to MultipleColumnPanel objects.
+        init_data["panels"] = visualize.get("panels") or {}
+        return init_data
+
+    @classmethod
+    def _read_axes(cls, visualize: SettingsReader) -> InitData:
+        """Read the horizontal and vertical axis settings.
+
+        The y-axis labels are in two places. The ``y-grid-labels`` keys are what
+        Datawrapper reads, and the old ``yAxisLabels`` object is only used when
+        those keys are missing.
+
+        Args:
+            visualize: The ``metadata.visualize`` settings.
+
+        Returns:
+            The starting values for the axis fields. Settings that are missing
+            or the wrong kind are left out.
+
+        Examples:
+            >>> MultipleColumnChart._read_axes(
+            ...     SettingsReader({"yAxisLabels": {"enabled": False}})
+            ... )["y_grid_labels"]
+            'off'
+        """
+        init_data: InitData = drop_none(
+            {
+                "x_grid_labels": visualize.get_str("x-grid-labels"),
+                "x_grid_all": visualize.get_str("x-grid"),
+                "y_grid_labels": visualize.get_str("y-grid-labels"),
+                "y_grid_label_align": visualize.get_str("y-grid-label-align"),
+                "bar_padding": visualize.get_int("bar-padding"),
+            }
+        )
+
+        # Parse grid-lines-x. y_grid is read from "y-grid" by the grid mixin.
+        # The old "grid-lines" key is ignored by Datawrapper for this chart type,
+        # so it is not read here.
+        grid_lines_x = visualize.section("grid-lines-x")
+        if grid_lines_x.get_bool("enabled", False):
+            init_data["x_grid"] = grid_lines_x.get_str("type", "ticks")
+        else:
+            init_data["x_grid"] = "off"
+
+        # Older responses may only have the "yAxisLabels" object.
+        y_axis_labels = visualize.section("yAxisLabels")
+        if "y_grid_labels" not in init_data and y_axis_labels.as_dict():
+            if y_axis_labels.get_bool("enabled", True):
+                init_data["y_grid_labels"] = y_axis_labels.get_str(
+                    "placement", "inside"
+                )
+            else:
+                init_data["y_grid_labels"] = "off"
+        if "y_grid_label_align" not in init_data:
+            alignment = y_axis_labels.get_str("alignment")
+            if alignment is not None:
+                init_data["y_grid_label_align"] = alignment
+        return init_data
+
+    @classmethod
+    def _read_colors(cls, visualize: SettingsReader) -> InitData:
+        """Read the base color, the negative color and the color key.
+
+        Args:
+            visualize: The ``metadata.visualize`` settings.
+
+        Returns:
+            The starting values for the color fields. Settings that are missing
+            or the wrong kind are left out.
+
+        Examples:
+            >>> MultipleColumnChart._read_colors(SettingsReader({"base-color": 2}))[
+            ...     "base_color"
+            ... ]
+            2
+        """
+        # A palette index (a number) or a color (text)
+        base_color = visualize.get_str("base-color")
+        if base_color is None:
+            base_color = visualize.get_int("base-color")
+
+        init_data: InitData = drop_none({"base_color": base_color})
+        if visualize.has("negativeColor"):
+            init_data["negative_color"] = NegativeColor.deserialize(
+                visualize.get("negativeColor")
+            )
+        init_data.update(ColorCategory.deserialize(visualize.get("color-category")))
+        return init_data
+
+    @classmethod
+    def _read_tooltips_and_labels(cls, visualize: SettingsReader) -> InitData:
+        """Read the tooltip, label and overlay settings.
+
+        Args:
+            visualize: The ``metadata.visualize`` settings.
+
+        Returns:
+            The starting values for these fields. Settings that are missing or
+            the wrong kind are left out.
+
+        Examples:
+            >>> MultipleColumnChart._read_tooltips_and_labels(
+            ...     SettingsReader({"show-tooltips": False})
+            ... )["show_tooltips"]
+            False
+        """
+        init_data: InitData = drop_none(
+            {
+                # Tooltips
+                "show_tooltips": visualize.get_bool("show-tooltips"),
+                "sync_multiple_tooltips": visualize.get_bool("syncMultipleTooltips"),
+                "tooltip_number_format": visualize.get_str("tooltip-number-format"),
+                # Labels
+                "show_color_key": visualize.get_bool("show-color-key"),
+                "x_grid_label_all": visualize.get_bool("xGridLabelAllColumns"),
+                "reverse_order": visualize.get_bool("reverse-order"),
+                "rotate_labels": visualize.get_str("rotate-labels"),
+                # The overlap setting lives inside the value labels block
+                "value_labels_prevent_overlap": visualize.section(
+                    "valueLabels"
+                ).get_bool("preventOverlap"),
+            }
+        )
+        if visualize.has("overlays"):
+            init_data["overlays"] = deserialize_overlays(
+                visualize.get_entries("overlays")
+            )
         return init_data

@@ -37,3 +37,4 @@ datawrapper/charts/column.py
 datawrapper/charts/stacked_bar.py
 datawrapper/charts/grouped_bar.py
 datawrapper/charts/models/settings.py
+datawrapper/charts/multiple_column.py
