@@ -666,25 +666,34 @@ class MultipleColumnChart(
         description="The padding between bars as a percentage of the bar width",
     )
 
-    #: How to set the plot height
+    #: How to set the plot height (ignored by Datawrapper on this chart type)
     plot_height_mode: PlotHeightMode | str = Field(
         default="fixed",
         alias="plot-height-mode",
-        description="How to set the plot height",
+        description=(
+            "How to set the plot height. Datawrapper ignores this setting for this "
+            "chart type. Use grid_row_height_mode to set the height of the rows."
+        ),
     )
 
-    #: The fixed height of the plot
+    #: The fixed height of the plot (ignored by Datawrapper on this chart type)
     plot_height_fixed: int = Field(
         default=300,
         alias="plot-height-fixed",
-        description="The fixed height of the plot",
+        description=(
+            "The fixed height of the plot. Datawrapper ignores this setting for this "
+            "chart type. Use grid_row_height to set the height of the rows."
+        ),
     )
 
-    #: The ratio of the plot height
+    #: The ratio of the plot height (ignored by Datawrapper on this chart type)
     plot_height_ratio: float = Field(
         default=0.5,
         alias="plot-height-ratio",
-        description="The ratio of the plot height",
+        description=(
+            "The ratio of the plot height. Datawrapper ignores this setting for this "
+            "chart type. Use grid_row_height_ratio to set the height of the rows."
+        ),
     )
 
     check_plot_height_mode = choice_validator("plot_height_mode", enum=PlotHeightMode)
@@ -783,11 +792,14 @@ class MultipleColumnChart(
     # Labels
     #
 
-    #: Whether or not to color the column labels the same as the column
+    #: Whether or not to color the column labels the same as the column (ignored by Datawrapper on this chart type)
     label_colors: bool = Field(
         default=False,
         alias="label-colors",
-        description="Whether or not to color the column labels the same as the column",
+        description=(
+            "Whether or not to color the column labels the same as the column. "
+            "Datawrapper ignores this setting for this chart type."
+        ),
     )
 
     #: Whether or not to show the color key above the chart
@@ -849,7 +861,11 @@ class MultipleColumnChart(
     label_margin: int = Field(
         default=0,
         alias="label-margin",
-        description="The amount of margin to leave for the right hand side for labels. Zero is automatically calculated.",
+        description=(
+            "The amount of margin to leave for the right hand side for labels. "
+            "Zero is automatically calculated. Datawrapper ignores this setting "
+            "for this chart type."
+        ),
     )
 
     #: Show label for all panels

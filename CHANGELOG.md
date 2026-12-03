@@ -86,6 +86,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Settings that do nothing are now labelled as such. A live render on throwaway
+  charts showed that Datawrapper ignores `plot_height_mode`, `plot_height_fixed`,
+  `plot_height_ratio`, `label_colors` and `label_margin` on a multiple column chart
+  (use `grid_row_height_mode`, `grid_row_height` and `grid_row_height_ratio` for the
+  row height), and `y_grid` on an arrow chart. Their descriptions now say so. The
+  fields and what they write are unchanged, so no existing code breaks. An area
+  chart also writes a color key label setting (`categoryLabels`) that Datawrapper
+  ignores; it is still written because Datawrapper saves it itself. The same render
+  confirmed that `use_mixed_colors` on a line chart, `y_grid_labels` and
+  `y_grid_label_align` on line and area charts, and category labels and order on
+  arrow and multiple column charts do change the picture.
 - A scatter plot with a size column and no `size` chosen is now saved with
   `size="dynamic"` (before: `"fixed"`, which hid the sizes). This is what
   Datawrapper itself does, so the picture now matches a chart left to Datawrapper's

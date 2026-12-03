@@ -75,11 +75,15 @@ class ArrowChart(
         description="Thicken the arrows",
     )
 
-    #: Show the y-axis grid lines
+    #: Show the y-axis grid lines (ignored by Datawrapper on this chart type)
     y_grid: str = Field(
         default="on",
         alias="y-grid",
-        description="Show the y-axis grid lines",
+        description=(
+            "Show the y-axis grid lines. Datawrapper ignores this setting for this "
+            "chart type: an arrow plot draws the same picture whether it is on, off "
+            "or set to ticks."
+        ),
     )
 
     #: Whether to replace country codes with flags (use ReplaceFlagsType enum or raw string)
