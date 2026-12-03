@@ -190,3 +190,39 @@ To add a chart class:
 5. Write the docs page and add the `autoclass` entry to the API reference, then
    run `make docs-check`.
 6. Run `make check`, `make test`, `make doctest` and `make type-regression`.
+
+## Checking defaults against Datawrapper
+
+Datawrapper publishes, for every chart type, the settings a brand new chart starts
+with. A saved copy of those settings (25 chart types) lives in
+`tests/fixtures/datawrapper_default_settings.json`. The offline test
+`tests/unit/test_default_settings_parity.py` compares what each chart class saves
+for a new chart with that copy, setting by setting.
+
+The test is strict in both directions. A difference that is not listed in
+`KNOWN_DIFFERENCES` fails, and so does a listed difference that has gone away.
+Each listed difference has a one-line reason.
+
+To refresh the copy, run this with an API token set. It only reads from
+Datawrapper, creates no chart and uses no credits:
+
+```bash
+uv run --env-file .env python scripts/refresh_default_settings.py
+```
+
+It says so when nothing changed, and otherwise summarizes what was added, removed
+or changed. Review the change to the file and commit it. The tests themselves never
+read the token.
+
+When the parity test fails, decide which side is right:
+
+1. If Datawrapper draws what its definition says, change the library default to
+   match.
+2. If the two only differ in how an empty value is written (for example `""`
+   against `null`), or the definition does not match what Datawrapper draws, make
+   a chart with each value, render both live, and compare the pictures. If they
+   match, add an entry to `KNOWN_DIFFERENCES` with a plain reason.
+
+When you add a chart class, add it to the class lists in that test. Refresh the
+copy if the new type is missing from it, then work through any differences the
+same way.

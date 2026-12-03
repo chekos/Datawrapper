@@ -65,3 +65,20 @@ change is committed.
 One change was not tested for, on purpose. Dropping the `accept: */*` header from
 GET is invisible on the wire, because `requests` adds `Accept: */*` by default, so
 no test about real requests can tell the difference.
+
+## Defaults match Datawrapper's own
+
+`tests/fixtures/datawrapper_default_settings.json` is a saved copy of the settings
+Datawrapper's own chart definitions give a new chart of each type.
+`tests/unit/test_default_settings_parity.py` compares it with what each chart class
+saves, offline and without a token.
+
+- Refresh the copy with `uv run --env-file .env python scripts/refresh_default_settings.py`.
+  It needs an API token, only reads from Datawrapper and uses no credits. It reports
+  "Nothing changed" when the copy is current.
+- A failure names the setting and both values. Either fix the library default, or,
+  after rendering both versions live and seeing the same picture, add an entry with a
+  plain reason to `KNOWN_DIFFERENCES`. If a listed difference stops differing, the
+  test fails until you remove it.
+- A new chart class goes into the class lists in that test (and, if its type is not
+  in the copy, refresh the copy first).
