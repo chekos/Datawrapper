@@ -83,6 +83,11 @@ KNOWN_INVENTED = {
     "metadata.visualize.show-tooltips": "library default that a new chart does not store",
     "metadata.visualize.valueLabels.enabled": "library default that a new chart does not store",
     "metadata.visualize.valueLabels.placement": "library default that a new chart does not store",
+    "metadata.visualize.valueLabels.preventOverlap": "library default that a new chart does not store",
+    "metadata.visualize.rotate-labels": "library default that a new chart does not store",
+    "metadata.visualize.reverse-order": "library default that a new chart does not store",
+    "metadata.visualize.stack-color-legend": "library default that a new chart does not store",
+    "metadata.visualize.reverse-color-legend": "library default that a new chart does not store",
 }
 
 # Settings the library understands but leaves out when they hold defaults.

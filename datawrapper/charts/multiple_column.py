@@ -748,6 +748,20 @@ class MultipleColumnChart(
         description="Whether or not to show the color key above the chart",
     )
 
+    #: Whether or not to reverse the order of the columns in every panel
+    reverse_order: bool = Field(
+        default=False,
+        alias="reverse-order",
+        description="Whether or not to reverse the order of the columns in every panel",
+    )
+
+    #: Whether the labels under the columns are turned to fit ("auto") or kept flat ("off")
+    rotate_labels: Literal["auto", "off"] = Field(
+        default="auto",
+        alias="rotate-labels",
+        description="Whether the labels under the columns are turned to fit (auto) or kept flat (off)",
+    )
+
     #: Whether or not to show value labels
     show_value_labels: ValueLabelDisplay | str = Field(
         default="off",
@@ -767,6 +781,13 @@ class MultipleColumnChart(
         default="outside",
         alias="value-labels-placement",
         description="Where to place the value labels",
+    )
+
+    #: Whether to hide value labels that would run into each other
+    value_labels_prevent_overlap: bool = Field(
+        default=True,
+        alias="valueLabels.preventOverlap",
+        description="Whether to hide value labels that would run into each other",
     )
 
     #: The amount of margin to leave for the right hand side for labels
@@ -858,6 +879,8 @@ class MultipleColumnChart(
                 chart_type="multiple-column",
             ),
             "xGridLabelAllColumns": self.x_grid_label_all,
+            "reverse-order": self.reverse_order,
+            "rotate-labels": self.rotate_labels,
             # Annotations
             **self._serialize_annotations(
                 text_annotation_class=MultipleColumnTextAnnotation,
@@ -866,6 +889,11 @@ class MultipleColumnChart(
         }
 
         model["metadata"]["visualize"].update(visualize_data)
+
+        # The overlap setting lives inside the value labels block written above
+        model["metadata"]["visualize"]["valueLabels"]["preventOverlap"] = (
+            self.value_labels_prevent_overlap
+        )
 
         # Return the serialized data
         return model
@@ -999,10 +1027,18 @@ class MultipleColumnChart(
         if "xGridLabelAllColumns" in visualize:
             init_data["x_grid_label_all"] = visualize["xGridLabelAllColumns"]
 
+        if "reverse-order" in visualize:
+            init_data["reverse_order"] = visualize["reverse-order"]
+        if "rotate-labels" in visualize:
+            init_data["rotate_labels"] = visualize["rotate-labels"]
+
         # Parse valueLabels using utility
         init_data.update(
             ValueLabels.deserialize(visualize, chart_type="multiple-column")
         )
+        value_labels = visualize.get("valueLabels")
+        if isinstance(value_labels, dict) and "preventOverlap" in value_labels:
+            init_data["value_labels_prevent_overlap"] = value_labels["preventOverlap"]
 
         # Annotations
         init_data.update(

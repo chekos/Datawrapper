@@ -1,0 +1,82 @@
+"""Legend, order, label turning and label overlap settings on column, area and multiple column charts."""
+
+import pandas as pd
+import pytest
+from pydantic import ValidationError
+
+from datawrapper.charts import AreaChart, ColumnChart, MultipleColumnChart
+
+DATA = pd.DataFrame({"Name": ["a", "b"], "Start": [1, 2], "End": [3, 4]})
+
+
+def _visualize(chart) -> dict:
+    """Return the saved visualize block of a chart."""
+    return chart.serialize_model()["metadata"]["visualize"]
+
+
+def _read_back(cls, chart):
+    """Read a chart's saved output back into constructor values."""
+    return cls.deserialize_model(
+        {"id": "abc12", "title": "t", "type": "x", **chart.serialize_model()}
+    )
+
+
+# (class, field name, saved key, default, a different value)
+SIMPLE_SETTINGS = [
+    (AreaChart, "stack_color_legend", "stack-color-legend", False, True),
+    (AreaChart, "reverse_color_legend", "reverse-color-legend", False, True),
+    (ColumnChart, "stack_color_legend", "stack-color-legend", False, True),
+    (ColumnChart, "reverse_order", "reverse-order", False, True),
+    (ColumnChart, "rotate_labels", "rotate-labels", "auto", "off"),
+    (MultipleColumnChart, "reverse_order", "reverse-order", False, True),
+    (MultipleColumnChart, "rotate_labels", "rotate-labels", "auto", "off"),
+]
+
+
+@pytest.mark.parametrize(("cls", "field", "key", "default", "value"), SIMPLE_SETTINGS)
+def test_default_is_datawrappers_own(cls, field, key, default, value):
+    """A new chart saves the value Datawrapper itself starts with."""
+    assert _visualize(cls(title="t", data=DATA))[key] == default
+
+
+@pytest.mark.parametrize(("cls", "field", "key", "default", "value"), SIMPLE_SETTINGS)
+def test_setting_is_saved(cls, field, key, default, value):
+    """The setting is saved under the key Datawrapper reads."""
+    chart = cls(title="t", data=DATA, **{field: value})
+    assert _visualize(chart)[key] == value
+
+
+@pytest.mark.parametrize(("cls", "field", "key", "default", "value"), SIMPLE_SETTINGS)
+def test_setting_round_trips(cls, field, key, default, value):
+    """The setting reads back to the value that was saved."""
+    chart = cls(title="t", data=DATA, **{field: value})
+    assert _read_back(cls, chart)[field] == value
+
+
+@pytest.mark.parametrize("cls", [ColumnChart, MultipleColumnChart])
+def test_rotate_labels_rejects_other_values(cls):
+    """Only "auto" and "off" are accepted for turning labels."""
+    with pytest.raises(ValidationError):
+        cls(title="t", data=DATA, rotate_labels="sideways")
+
+
+def test_prevent_overlap_is_saved_inside_value_labels():
+    """The overlap setting joins the value labels block the chart already writes."""
+    chart = MultipleColumnChart(
+        title="t",
+        data=DATA,
+        show_value_labels="always",
+        value_labels_prevent_overlap=False,
+    )
+    block = _visualize(chart)["valueLabels"]
+    assert block["preventOverlap"] is False
+    assert block["show"] == "always"
+    assert block["enabled"] is True
+
+
+def test_prevent_overlap_default_and_round_trip():
+    """Hiding colliding labels is on by default and reads back."""
+    chart = MultipleColumnChart(title="t", data=DATA)
+    assert _visualize(chart)["valueLabels"]["preventOverlap"] is True
+    off = MultipleColumnChart(title="t", data=DATA, value_labels_prevent_overlap=False)
+    assert _read_back(MultipleColumnChart, off)["value_labels_prevent_overlap"] is False

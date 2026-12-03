@@ -94,6 +94,9 @@ These are the settings you are most likely to want. The reference below lists al
 | `value_labels_format` | How to write the values. | empty |
 | `value_labels_placement` | Where to put the value labels. | `"outside"` |
 | `highlighted_series` | Columns to highlight. | none |
+| `reverse_order` | Reverse the order of the columns. | `False` |
+| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`) or keep them flat (`"off"`). | `"auto"` |
+| `stack_color_legend` | Stack the color key entries on top of each other. | `False` |
 | `plot_height_mode` | Whether the plot height is fixed or a ratio. `plot_height_fixed` sets the fixed height. | `"fixed"` |
 | `y_grid_labels` | Where the labels of the y axis go. | `"outside"` |
 

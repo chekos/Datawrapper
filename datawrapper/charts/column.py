@@ -164,6 +164,13 @@ class ColumnChart(
         description="The ratio of the plot height",
     )
 
+    #: Whether or not to reverse the order of the columns
+    reverse_order: bool = Field(
+        default=False,
+        alias="reverse-order",
+        description="Whether or not to reverse the order of the columns",
+    )
+
     #
     # Labels
     #
@@ -175,11 +182,25 @@ class ColumnChart(
         description="Whether or not to show the color key above the chart",
     )
 
+    #: Whether or not to stack the color legend
+    stack_color_legend: bool = Field(
+        default=False,
+        alias="stack-color-legend",
+        description="Whether or not to stack the color legend",
+    )
+
     #: Whether or not to show value labels
     show_value_labels: ValueLabelDisplay | str = Field(
         default="hover",
         alias="show-value-labels",
         description="Whether or not to show value labels",
+    )
+
+    #: Whether the labels under the columns are turned to fit ("auto") or kept flat ("off")
+    rotate_labels: Literal["auto", "off"] = Field(
+        default="auto",
+        alias="rotate-labels",
+        description="Whether the labels under the columns are turned to fit (auto) or kept flat (off)",
     )
 
     #: How to format the value labels (use DateFormat or NumberFormat enum or custom format strings)
@@ -407,6 +428,9 @@ class ColumnChart(
             ),
             # Labels
             "show-color-key": self.show_color_key,
+            "stack-color-legend": self.stack_color_legend,
+            "reverse-order": self.reverse_order,
+            "rotate-labels": self.rotate_labels,
             **ValueLabels.serialize(
                 show=self.show_value_labels,
                 format_str=self.value_labels_format,
@@ -479,6 +503,12 @@ class ColumnChart(
         # Labels
         if "show-color-key" in visualize:
             init_data["show_color_key"] = visualize["show-color-key"]
+        if "stack-color-legend" in visualize:
+            init_data["stack_color_legend"] = visualize["stack-color-legend"]
+        if "reverse-order" in visualize:
+            init_data["reverse_order"] = visualize["reverse-order"]
+        if "rotate-labels" in visualize:
+            init_data["rotate_labels"] = visualize["rotate-labels"]
 
         # Parse valueLabels using utility
         init_data.update(ValueLabels.deserialize(visualize, chart_type="column"))
