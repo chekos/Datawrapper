@@ -960,6 +960,11 @@ class MultipleColumnChart(
             init_data["independent_y_scales_rounded"] = independent.get("rounded", True)
         elif isinstance(independent, bool):
             init_data["independent_y_scales"] = independent
+            # Older charts keep the rounding choice in a separate key.
+            if isinstance(visualize.get("independentYScalesRounded"), bool):
+                init_data["independent_y_scales_rounded"] = visualize[
+                    "independentYScalesRounded"
+                ]
         if "colorPanelTitles" in visualize:
             init_data["color_panel_titles"] = visualize["colorPanelTitles"]
         if isinstance(visualize.get("panelSortIndexes"), dict):

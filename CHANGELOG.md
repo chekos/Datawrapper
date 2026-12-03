@@ -223,6 +223,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Multiple column charts: a chart that saves `independentYScales` as a plain true or
+  false now keeps the rounding choice stored beside it (`independentYScalesRounded`)
+  instead of resetting it to rounded. Charts saved with the object form read as before.
 - Fetching a column chart whose `grid-lines` setting is the text `"show"` (Datawrapper's
   own default) or any other text no longer fails. Datawrapper hides the horizontal grid
   only when the value is `false`; a live render showed `true`, `"show"`, `"hide"`,
