@@ -1,4 +1,4 @@
-from typing import Any, Literal
+from typing import Annotated, Literal
 
 from pydantic import (
     BaseModel,
@@ -8,7 +8,7 @@ from pydantic import (
     model_validator,
 )
 
-from .base import BaseChart
+from .base import BaseChart, JsonObject
 from .enums import (
     DateFormat,
     GridDisplay,
@@ -29,6 +29,13 @@ from .models import (
     CustomTicksMixin,
     GridDisplayMixin,
     GridFormatMixin,
+)
+from .models.settings import (
+    InitData,
+    JsonValue,
+    SettingsReader,
+    drop_none,
+    writable_section,
 )
 from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import (
@@ -129,7 +136,7 @@ class AreaFill(BaseModel):
             self.use_mixed_colors = True
         return self
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary for the Datawrapper API.
 
         Note: The 'id' field is not included in the output as it's used as the dict key.
@@ -138,7 +145,7 @@ class AreaFill(BaseModel):
         Returns:
             The serialized data as a dictionary.
         """
-        result = {
+        result: JsonObject = {
             "from": self.from_column,
             "to": self.to_column,
             "color": self.color,
@@ -154,9 +161,7 @@ class AreaFill(BaseModel):
         return result
 
     @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, dict[str, Any]] | list[dict[str, Any]] | None
-    ) -> list[dict[str, Any]]:
+    def deserialize_model(cls, api_data: JsonValue) -> list[JsonObject]:
         """Deserialize area fills from API response format.
 
         Datawrapper has returned ``custom-area-fills`` in two valid shapes:
@@ -165,8 +170,9 @@ class AreaFill(BaseModel):
         payloads.
 
         Args:
-            api_data: Dictionary mapping UUID keys to area fill data, list of
-                area fill data dictionaries, or None.
+            api_data: The ``custom-area-fills`` setting as saved: a dictionary
+                mapping UUID keys to area fill data, a list of area fill data
+                dictionaries, or None. Anything else raises ``TypeError``.
 
         Returns:
             List of area fill dicts with any available ``id`` field preserved.
@@ -178,7 +184,7 @@ class AreaFill(BaseModel):
             return []
 
         if isinstance(api_data, dict):
-            fills: list[dict[str, Any]] = []
+            fills: list[JsonObject] = []
             for fill_id, fill_data in api_data.items():
                 if not isinstance(fill_data, dict):
                     raise TypeError(
@@ -478,7 +484,7 @@ class Line(BaseModel):
     )
 
     @staticmethod
-    def serialize_model(line: "Line") -> dict[str, Any]:
+    def serialize_model(line: "Line") -> JsonObject:
         """Serialize a Line instance to API format.
 
         Args:
@@ -497,7 +503,7 @@ class Line(BaseModel):
                 line.dash.value if isinstance(line.dash, LineDash) else line.dash
             )
 
-        line_dict = {
+        line_dict: JsonObject = {
             "title": line.title,
             "interpolation": line.interpolation,
             "width": width_value,
@@ -539,9 +545,7 @@ class Line(BaseModel):
         return line_dict
 
     @classmethod
-    def deserialize_model(
-        cls, line_name: str, line_config: dict[str, Any]
-    ) -> dict[str, Any]:
+    def deserialize_model(cls, line_name: str, line_config: JsonObject) -> InitData:
         """Deserialize API line config to Line initialization dict.
 
         Args:
@@ -551,46 +555,43 @@ class Line(BaseModel):
         Returns:
             Dictionary that can be used to initialize a Line instance
         """
+        config = SettingsReader(line_config)
+
         # Parse symbols - only create object if enabled in API
-        symbols_obj = line_config.get("symbols", {})
+        symbols_obj = config.section("symbols")
         symbols = None
-        if symbols_obj.get("enabled", False):
-            symbols = LineSymbol.model_validate(symbols_obj)
+        if symbols_obj.get_bool("enabled", False):
+            symbols = LineSymbol.model_validate(symbols_obj.as_dict())
 
         # Parse value labels - only create object if enabled in API
-        value_labels_obj = line_config.get("valueLabels", {})
+        value_labels_obj = config.section("valueLabels")
         value_labels = None
-        if value_labels_obj.get("enabled", False):
-            value_labels = LineValueLabel.model_validate(value_labels_obj)
+        if value_labels_obj.get_bool("enabled", False):
+            value_labels = LineValueLabel.model_validate(value_labels_obj.as_dict())
 
         # Build the initialization dict, only including values present in API response
-        init_dict = {
+        init_dict: InitData = {
             "column": line_name,
             "symbols": symbols,
             "value_labels": value_labels,
         }
-
-        # Add optional fields only if present in API response
-        if "title" in line_config:
-            init_dict["title"] = line_config["title"]
-        if "interpolation" in line_config:
-            init_dict["interpolation"] = line_config["interpolation"]
-        if "width" in line_config:
-            init_dict["width"] = line_config["width"]
-        if "color" in line_config:
-            init_dict["color"] = line_config["color"]
+        init_dict.update(
+            drop_none(
+                {
+                    "title": config.get_str("title"),
+                    "interpolation": config.get_str("interpolation"),
+                    "width": config.get_str("width"),
+                    "color": config.get_str("color"),
+                    "color_key": config.get_bool("colorKey"),
+                    "direct_label": config.get_bool("directLabel"),
+                    "outline": config.get_bool("bgStroke"),
+                    "connect_missing_points": config.get_bool("connectMissingPoints"),
+                }
+            )
+        )
 
         # Always include dash field (None if not present in API response)
-        init_dict["dash"] = line_config.get("dash")
-
-        if "colorKey" in line_config:
-            init_dict["color_key"] = line_config["colorKey"]
-        if "directLabel" in line_config:
-            init_dict["direct_label"] = line_config["directLabel"]
-        if "bgStroke" in line_config:
-            init_dict["outline"] = line_config["bgStroke"]
-        if "connectMissingPoints" in line_config:
-            init_dict["connect_missing_points"] = line_config["connectMissingPoints"]
+        init_dict["dash"] = config.get_str("dash")
 
         return init_dict
 
@@ -713,13 +714,17 @@ class LineChart(
     )
 
     #: Custom configuration for individual lines
-    lines: list[Line | dict[str, Any]] = Field(
-        default_factory=list,
-        description="Custom configuration for individual lines",
+    lines: list[Annotated[Line | JsonObject, Field(union_mode="left_to_right")]] = (
+        Field(
+            default_factory=list,
+            description="Custom configuration for individual lines",
+        )
     )
 
     #: Custom area fills
-    area_fills: list[AreaFill | dict[str, Any]] = Field(
+    area_fills: list[
+        Annotated[AreaFill | JsonObject, Field(union_mode="left_to_right")]
+    ] = Field(
         default_factory=list,
         alias="area-fills",
         description="Custom area fills",
@@ -869,14 +874,14 @@ class LineChart(
 
         return color_category
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
         Returns:
             The serialized data as a dictionary.
         """
         # Call the parent class's serialize_model method
-        model = super().serialize_model()
+        model: JsonObject = super().serialize_model()
         line_configs = self._validated_lines()
         color_category = self._merged_color_category(line_configs)
 
@@ -886,7 +891,9 @@ class LineChart(
         )
 
         # Add chart specific properties
-        visualize_data = {
+        visualize = writable_section(model, "metadata", "visualize")
+        lines_data: JsonObject = {}
+        visualize_data: JsonObject = {
             # Horizontal axis (from mixins)
             **self._serialize_grid_config(),
             **self._serialize_grid_format(),
@@ -919,28 +926,28 @@ class LineChart(
                 self.plot_height_ratio,
             ),
             # Initialize empty structures
-            "lines": {},
+            "lines": lines_data,
             "custom-area-fills": ModelListSerializer.serialize(
                 self.area_fills, AreaFill
             ),
         }
 
-        model["metadata"]["visualize"].update(visualize_data)
-        model["metadata"]["visualize"].update(self._serialize_annotations())
+        visualize.update(visualize_data)
+        visualize.update(self._serialize_annotations())
 
         # Add line configurations
         for line_config in line_configs:
-            line_name = line_config.column
-            model["metadata"]["visualize"]["lines"][line_name] = Line.serialize_model(
-                line_config
-            )
+            lines_data[line_config.column] = Line.serialize_model(line_config)
 
         # Return the serialized data
         return model
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response including line chart specific fields.
+
+        A setting that is missing, ``null`` or the wrong kind of value (a number
+        where text goes) is left out, so the field keeps its default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -951,38 +958,55 @@ class LineChart(
         # Call parent to get base fields
         init_data = super().deserialize_model(api_response)
 
-        # Extract line-specific sections
-        metadata = api_response.get("metadata", {})
-        visualize = metadata.get("visualize", {})
+        # Read each section once, then each setting with the getter for its kind
+        metadata = SettingsReader(api_response).section("metadata")
+        visualize = metadata.section("visualize")
 
-        # Parse axes columns
-        axes = metadata.get("axes", {})
-        if "x" in axes:
-            init_data["x_column"] = axes["x"]
+        # Datawrapper's own definition saves the margin as an object, e.g.
+        # {"custom": true, "size": 150, "autoMobile": false}. A live check
+        # showed it moves the labels the same way as "label-margin". When the
+        # editor turned custom on, use its size so it is not lost on save.
+        label_margin = visualize.get_int("label-margin")
+        margin = visualize.section("labelMargin")
+        margin_size = margin.get_int("size")
+        if (
+            margin.get("custom") is True
+            and margin_size is not None
+            and not visualize.get("label-margin")
+        ):
+            label_margin = margin_size
 
-        # Horizontal and vertical axis (from mixins)
-        init_data.update(cls._deserialize_grid_config(visualize))
-        init_data.update(cls._deserialize_grid_format(visualize))
-        init_data.update(cls._deserialize_custom_range(visualize))
-        init_data.update(cls._deserialize_custom_ticks(visualize))
+        # A color (text) or a palette index (a number)
+        base_color = visualize.get_str("base-color")
+        if base_color is None:
+            base_color = visualize.get_int("base-color")
 
-        # Vertical axis (chart-specific)
-        if "y-grid-labels" in visualize:
-            init_data["y_grid_labels"] = visualize["y-grid-labels"]
-        if "y-grid-label-align" in visualize:
-            init_data["y_grid_label_align"] = visualize["y-grid-label-align"]
-        if "scale-y" in visualize:
-            init_data["scale_y"] = visualize["scale-y"]
-        if "y-grid-subdivide" in visualize:
-            init_data["y_grid_subdivide"] = visualize["y-grid-subdivide"]
-
-        # Customize lines
-        if "base-color" in visualize:
-            init_data["base_color"] = visualize["base-color"]
-        if "interpolation" in visualize:
-            init_data["interpolation"] = visualize["interpolation"]
-        if "connector-lines" in visualize:
-            init_data["connector_lines"] = visualize["connector-lines"]
+        init_data.update(
+            drop_none(
+                {
+                    "x_column": metadata.section("axes").get_str("x"),
+                    # Vertical axis (chart-specific)
+                    "y_grid_labels": visualize.get_str("y-grid-labels"),
+                    "y_grid_label_align": visualize.get_str("y-grid-label-align"),
+                    "scale_y": visualize.get_str("scale-y"),
+                    "y_grid_subdivide": visualize.get_bool("y-grid-subdivide"),
+                    # Customize lines
+                    "base_color": base_color,
+                    "interpolation": visualize.get_str("interpolation"),
+                    "connector_lines": visualize.get_bool("connector-lines"),
+                    # Labels
+                    "stack_color_legend": visualize.get_bool("stack-color-legend"),
+                    "label_colors": visualize.get_bool("label-colors"),
+                    "label_margin": label_margin,
+                    "value_labels_format": visualize.get_str("value-labels-format"),
+                    "value_label_colors": visualize.get_bool("value-label-colors"),
+                    # Tooltips
+                    "show_tooltips": visualize.get_bool("show-tooltips"),
+                    "tooltip_x_format": visualize.get_str("tooltip-x-format"),
+                    "tooltip_number_format": visualize.get_str("tooltip-number-format"),
+                }
+            )
+        )
 
         # Parse color-category using utility. Preserve the legacy chart-level
         # color_category mapping as the source of truth during deserialization;
@@ -991,14 +1015,11 @@ class LineChart(
         init_data["color_category"] = color_data["color_category"]
 
         # Parse lines configuration
-        lines_obj = visualize.get("lines", {})
-        init_data["lines"] = []
-        if isinstance(lines_obj, dict):
-            for line_name, line_config in lines_obj.items():
-                if isinstance(line_config, dict):
-                    init_data["lines"].append(
-                        Line.deserialize_model(line_name, line_config)
-                    )
+        init_data["lines"] = [
+            Line.deserialize_model(line_name, line_config)
+            for line_name, line_config in visualize.section("lines").as_dict().items()
+            if isinstance(line_config, dict)
+        ]
 
         # Parse area fills using AreaFill.deserialize_model
         area_fills_data = AreaFill.deserialize_model(visualize.get("custom-area-fills"))
@@ -1008,43 +1029,13 @@ class LineChart(
             AreaFill.model_validate(fill_dict) for fill_dict in area_fills_data
         ]
 
-        # Labels
-        if "stack-color-legend" in visualize:
-            init_data["stack_color_legend"] = visualize["stack-color-legend"]
-        if "label-colors" in visualize:
-            init_data["label_colors"] = visualize["label-colors"]
-        if "label-margin" in visualize:
-            init_data["label_margin"] = visualize["label-margin"]
-        # Datawrapper's own definition saves the margin as an object, e.g.
-        # {"custom": true, "size": 150, "autoMobile": false}. A live check
-        # showed it moves the labels the same way as "label-margin". When the
-        # editor turned custom on, use its size so it is not lost on save.
-        margin = visualize.get("labelMargin")
-        if (
-            isinstance(margin, dict)
-            and margin.get("custom") is True
-            and isinstance(margin.get("size"), int)
-            and not isinstance(margin.get("size"), bool)
-            and not visualize.get("label-margin")
-        ):
-            init_data["label_margin"] = margin["size"]
-        if "value-labels-format" in visualize:
-            init_data["value_labels_format"] = visualize["value-labels-format"]
-        if "value-label-colors" in visualize:
-            init_data["value_label_colors"] = visualize["value-label-colors"]
-
-        # Tooltips
-        if "show-tooltips" in visualize:
-            init_data["show_tooltips"] = visualize["show-tooltips"]
-        if "tooltip-x-format" in visualize:
-            init_data["tooltip_x_format"] = visualize["tooltip-x-format"]
-        if "tooltip-number-format" in visualize:
-            init_data["tooltip_number_format"] = visualize["tooltip-number-format"]
-
-        # Appearance
-        init_data.update(PlotHeight.deserialize(visualize))
-
-        # Annotations
-        init_data.update(cls._deserialize_annotations(visualize))
+        # Settings the shared mixins and serializers read
+        shared = visualize.as_dict()
+        init_data.update(cls._deserialize_grid_config(shared))
+        init_data.update(cls._deserialize_grid_format(shared))
+        init_data.update(cls._deserialize_custom_range(shared))
+        init_data.update(cls._deserialize_custom_ticks(shared))
+        init_data.update(PlotHeight.deserialize(shared))
+        init_data.update(cls._deserialize_annotations(shared))
 
         return init_data
