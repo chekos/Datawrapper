@@ -82,6 +82,13 @@ These are the settings you are most likely to want. The reference below lists al
 | `range_extent` | How the axis range is chosen. | `"nice"` |
 | `custom_range` | Set the minimum and maximum of the axis. | none |
 | `sort_ranges` | Sort the arrows. `sort_by` picks how. | `False` |
+| `axis_label_format` | How the axis labels are formatted. | `""` |
+| `custom_grid_lines` | Where to draw grid lines, as a list of numbers. | none |
+| `tick_position` | Put the axis labels at the `"top"` or `"bottom"`. | `"bottom"` |
+| `label_alignment` | Align the labels to the `"left"` or `"right"`. | `"left"` |
+| `show_value_labels` | Show the values at the ends of the arrows. | `True` |
+| `show_group_labels` | Show the group labels when the arrows are grouped. | `True` |
+| `date_label_format` | How dates in the labels are written. | `"YYYY"` |
 | `arrow_key` | Add a label to the first arrow that names the columns. | `False` |
 
 ## Reference

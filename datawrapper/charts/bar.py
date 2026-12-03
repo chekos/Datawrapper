@@ -183,6 +183,13 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         description="The format of the value labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
     )
 
+    #: The date format used for the labels (use DateFormat enum or custom format strings)
+    date_label_format: DateFormat | str = Field(
+        default="YYYY",
+        alias="date-label-format",
+        description="The date format used for the labels. Use DateFormat enum for common formats or provide custom format strings.",
+    )
+
     #: Whether to swap labels and values
     swap_labels: bool = Field(
         default=False,
@@ -401,6 +408,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
                 "show-value-labels": self.show_value_labels,
                 "value-label-alignment": self.value_label_alignment,
                 "value-label-format": self.value_label_format,
+                "date-label-format": self.date_label_format,
                 "swap-labels": self.swap_labels,
                 "replace-flags": ReplaceFlags.serialize(self.replace_flags),
                 "show-color-key": self.show_color_key,
@@ -517,6 +525,8 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
                 visualize["replace-flags"]
             )
 
+        if "date-label-format" in visualize:
+            init_data["date_label_format"] = visualize["date-label-format"]
         if "show-color-key" in visualize:
             init_data["show_color_key"] = visualize["show-color-key"]
         if "stack-color-legend" in visualize:

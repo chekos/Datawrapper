@@ -28,6 +28,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `value_labels_prevent_overlap` on multiple column charts. Each was checked with a
   live render to change the picture. A chart that does not set them looks the same
   as before.
+- Bar charts have `date_label_format`, and arrow charts now have `date_label_format`,
+  `axis_label_format`, `custom_grid_lines`, `tick_position`, `label_alignment`,
+  `show_value_labels` and `show_group_labels`. A chart that does not set them looks
+  the same as before. An arrow chart saved by Datawrapper with no axis format
+  (`null`) now loads.
 - Stacked bar charts now have the axis and label settings bar charts already had:
   `custom_range`, `tick_position`, `axis_label_format`, `force_grid` and
   `custom_grid_lines` for the axis, `label_alignment`, `swap_labels`,
