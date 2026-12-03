@@ -9,6 +9,7 @@ from pydantic import (
     model_validator,
 )
 
+from .bar import BarOverlay
 from .base import BaseChart
 from .enums import (
     DateFormat,
@@ -32,6 +33,7 @@ from .models import (
     TextAnnotation,
 )
 from .models.validators import choice_validator, pair_validator, range_validator
+from .overlays import deserialize_overlays, serialize_overlays
 from .serializers import (
     ColorCategory,
     NegativeColor,
@@ -802,6 +804,12 @@ class MultipleColumnChart(
         description="Whether or not to reverse the order of the columns in every panel",
     )
 
+    #: Colored bars or ranges drawn behind or over the columns
+    overlays: list[BarOverlay | dict[str, Any]] = Field(
+        default_factory=list,
+        description="Colored bars or ranges drawn behind or over the columns",
+    )
+
     #: Whether the labels under the columns are turned to fit ("auto") or kept flat ("off")
     rotate_labels: Literal["auto", "off"] = Field(
         default="auto",
@@ -936,6 +944,7 @@ class MultipleColumnChart(
             ),
             "xGridLabelAllColumns": self.x_grid_label_all,
             "reverse-order": self.reverse_order,
+            "overlays": serialize_overlays(self.overlays),
             "rotate-labels": self.rotate_labels,
             # Annotations
             **self._serialize_annotations(
@@ -1105,6 +1114,8 @@ class MultipleColumnChart(
 
         if "reverse-order" in visualize:
             init_data["reverse_order"] = visualize["reverse-order"]
+        if "overlays" in visualize:
+            init_data["overlays"] = deserialize_overlays(visualize["overlays"])
         if "rotate-labels" in visualize:
             init_data["rotate_labels"] = visualize["rotate-labels"]
 
