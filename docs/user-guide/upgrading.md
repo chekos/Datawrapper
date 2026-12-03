@@ -1,9 +1,111 @@
 # Upgrading
 
-This page lists the changes in the next release that can affect code you already
-have. The [changelog](../changelog.md) has the complete list.
+This page lists the changes in the next release (after 2.1.0) that can affect code you
+already have. The [changelog](../changelog.md) has the complete list.
 
-## Changes that can break your code
+The changes come in three groups: [what you must change](#what-you-must-change) so
+your code keeps working, [what looks different](#what-looks-different) in charts you
+build or save, and [what is new](#new).
+
+## What you must change
+
+### Settings with a fixed list of choices now reject other text
+
+Before, a setting that has a fixed list of choices accepted any text, and Datawrapper
+quietly ignored what it did not know. Now the chart raises `ValueError` as soon as you
+build it. The same goes for numbers outside their range and for ranges that do not have
+exactly two values.
+
+```python
+# Before: accepted, and the grid setting did nothing
+chart = dw.ColumnChart(title="...", data=data, y_grid="sometimes")
+
+# Now: ValueError. Pick one of the real choices
+chart = dw.ColumnChart(title="...", data=data, y_grid="lines")
+```
+
+What is checked:
+
+- **Choices:** `x_grid`, `y_grid`, `y_grid_labels`, `y_grid_label_align`, `x_grid_all`,
+  `value_label_alignment`, `value_labels_placement`, `show_value_labels` (column and
+  multiple column charts), `StackedBarChart.value_label_mode`, and on `ScatterPlot`
+  `x_position`, `y_position`, `x_grid_lines`, `y_grid_lines`, `size`, `fixed_shape` and
+  `regression_method`.
+- **Numbers:** `opacity` and `area_opacity` must be between 0 and 1 (this includes bar
+  overlays and line symbols), `bar_padding` at least 0, and `grid_column` and
+  `grid_column_mobile` at least 1.
+- **Ranges:** `custom_range`, `custom_range_x`, `custom_range_y`, `x_range` and
+  `y_range` must hold exactly two values, or none.
+- **Export logo:** `export_png()`, `export_pdf()` and `export_svg()` accept `"auto"`,
+  `"on"` or `"off"` for `logo`, and nothing else.
+- **Annotation positions:** `x` and `y` on text annotations and `x0`, `x1`, `y0` and
+  `y1` on range annotations take a number or text such as `"2024-01-01"`. A date object
+  or anything else that cannot be sent as JSON is rejected right away.
+
+**What to do:** run your charts once and fix any `ValueError`. The message names the
+setting and the choices it accepts. Settings that take your own text or a column name,
+such as `StackedBarChart.sort_by`, `ScatterPlot.shape` and the format fields, are not
+checked.
+
+### `StackedBarChart.sort_ranges` is gone
+
+The setting was never sent to Datawrapper, so it did nothing. Passing it now gives the
+usual "unrecognized field" warning and is ignored.
+
+```python
+# Before: no effect
+chart = dw.StackedBarChart(title="...", data=data, sort_ranges=True)
+
+# Now: use the settings that do sort a stacked bar chart
+chart = dw.StackedBarChart(title="...", data=data, sort_bars=True, sort_by="Total")
+```
+
+`ArrowChart.sort_ranges` is unchanged.
+
+### `get()` raises the package's own errors
+
+`get()` now raises `FailedRequestError` or `InvalidRequestError` where it used to raise
+a bare `Exception`, and a reply without a chart type is an `InvalidRequestError` instead
+of an `AssertionError`. Both are still ordinary `Exception`s, so `except Exception`
+keeps working.
+
+```python
+# Before
+try:
+    chart = dw.BarChart.get("abc12")
+except Exception as error:
+    ...
+
+# Now: you can catch just the problems you expect
+from datawrapper import FailedRequestError, InvalidRequestError
+
+try:
+    chart = dw.BarChart.get("abc12")
+except (FailedRequestError, InvalidRequestError) as error:
+    ...
+```
+
+If you caught `AssertionError` to detect a reply without a chart type, catch
+`InvalidRequestError` instead.
+
+`publish()` follows the same rule: a failed request raises `FailedRequestError` or
+`InvalidRequestError` instead of a bare `Exception`, and every error carries the
+original problem as its cause. `except Exception` still works.
+
+`Datawrapper.get_workspace_team_members` is refused by Datawrapper when you call it with
+an API token (the answer is a 401 "Session not found": the endpoint only works for a
+logged-in website session). It now raises `InvalidRequestError` with a plain message
+that says so, and `FailedRequestError` has a `status_code`. Nothing you could do with an
+API token worked before, so there is nothing to change except any `except` clause that
+relied on the old error type.
+
+### The install extras `dev`, `test` and `docs` are gone
+
+`pip install "datawrapper[dev]"` (and `[test]`, `[docs]`) no longer adds anything. The
+development tools now live in dependency groups. If you work on the library, run
+`make bootstrap` from a clone, or `uv sync --all-groups`. Using the library is
+unchanged: `pip install datawrapper`. The old `mypy` group is removed, and `ty` 1.0 or
+newer is the type checker.
 
 ### Columns without a header are called `X.1`, `X.2`
 
@@ -57,6 +159,88 @@ Charts you fetch with `get_chart()` keep the settings they have. The settings ar
 `logo` (with `logo_id`), `get_the_data`, `download_image`, `download_pdf`,
 `download_svg` and `embed`.
 
+## What looks different
+
+These changes do not break code, but a chart you build or save can look different from
+before.
+
+### Defaults now match Datawrapper's own
+
+A chart built in code with default settings used to differ from one started in the
+Datawrapper editor. Sixteen defaults now match the editor, so **a chart you build
+without setting them looks different**. To keep the old look, pass the old value:
+
+```python
+# Before: areas side by side, 80 percent opaque
+chart = dw.AreaChart(title="...", data=data)
+
+# Now the same call gives stacked areas at 50 percent opacity.
+# To get the old picture, say so:
+chart = dw.AreaChart(title="...", data=data, stack_areas=False, area_opacity=0.8)
+```
+
+| Chart | Setting | Old default | New default |
+| --- | --- | --- | --- |
+| `MultipleColumnChart` | `bar_padding` | `30` | `60` |
+| `MultipleColumnChart` | `grid_column` (panels across on a desktop) | `2` | `4` |
+| `MultipleColumnChart` | `sync_multiple_tooltips` | `False` | `True` |
+| `AreaChart` | `area_opacity` | `0.8` | `0.5` |
+| `AreaChart` | `show_color_key` | `False` | `True` |
+| `AreaChart` | `stack_areas` | `False` | `True` |
+| `AreaChart` | `area_separator_color` | `"#4682b4"` | `0` (use the area's own color) |
+| `LineChart` | `connector_lines` | `False` | `True` |
+| `LineChart` | `value_label_colors` | `False` | `True` |
+| `ArrowChart` | `sort_by` | `"end"` | `"start"` |
+| `ArrowChart` | `thick_arrows` | `True` | `False` |
+| `ArrowChart` | `range_value_labels` | `""` | `"start"` |
+| `ScatterPlot` | `max_size` | `25` | `10` |
+| `ScatterPlot` | `color_outline` | `"#000000"` | `"#fff"` |
+| `ScatterPlot` | `size_legend_title_enabled` | `False` | `True` |
+| `ScatterPlot` | `size_legend_label_position` | `"below"` | `"right"` |
+
+Settings not in the table are unchanged. Charts you fetch with `get_chart()` keep the
+settings they were saved with.
+
+### Scatter plots
+
+- **Sizes now show.** A scatter plot with a size column and no `size` chosen is saved
+  with `size="dynamic"`. Before it was `"fixed"`, which hid the sizes. Set
+  `size="fixed"` to keep the old result.
+- **The y axis is on the left.** `y_position` now defaults to `"left"` (it was
+  `"bottom"`), which is what Datawrapper uses.
+- **The point shape now takes effect.** `fixed_shape` is saved under the key
+  Datawrapper reads (`fixed-symbol`). Before, it was saved under one Datawrapper
+  ignores, so a shape you set was never drawn. A chart that sets `fixed_shape` will now
+  show it.
+- **Point size matches Datawrapper's.** The new `shape_size_version` setting (default
+  `1`) is always saved, so points are drawn at the size Datawrapper itself draws.
+
+### Multiple column charts: the y-axis labels
+
+`y_grid_labels` and `y_grid_label_align` are now saved under the keys Datawrapper
+reads. Before, Datawrapper ignored them, so turning the labels off or moving them did
+nothing. `y_grid_labels` defaults to `"inside"`, which is what Datawrapper draws, so an
+unchanged chart looks the same, but a chart where you set these now responds:
+
+```python
+# Before: no effect. Now the labels move outside the panels.
+chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
+```
+
+### Column chart grids
+
+`ColumnChart.x_grid` is now saved as `grid-lines-x`, the key Datawrapper reads, so
+`"ticks"` and `"lines"` are drawn. `"on"` and `True` mean `"lines"`; `"off"` and
+`False` turn the grid off.
+
+### Saving and sharing
+
+- **`update()` sends `forkable`.** Before, changing `forkable` on a fetched chart and
+  calling `update()` did nothing. The legacy `create_chart()` and `update_chart()`
+  methods now send `forkable=False` instead of leaving it out.
+- **A different `access_token` is used.** A token passed on a later call to a chart
+  method is now used, instead of the first token being reused.
+
 ## Other changes you may notice
 
 - **Multiple-column charts load as `MultipleColumnChart`.** `get_chart()` used to fall
@@ -79,6 +263,14 @@ Charts you fetch with `get_chart()` keep the settings they have. The settings ar
 
 ## New
 
+- **More settings:** scatter, column, area, multiple column, stacked bar, bar and arrow
+  charts have settings they did not have before, such as overlays and sorting on column
+  charts, panel settings on multiple column charts, and axis, label and total settings
+  on stacked bar charts. A chart that does not set them looks the same as before. The
+  [changelog](../changelog.md) lists each one.
+- **Arrow annotations:** `ArrowChart` has `text_annotations` and `range_annotations`
+  (`ArrowTextAnnotation` and `ArrowRangeAnnotation`), which read and write the shape
+  Datawrapper stores for arrow plots.
 - **Exports:** `theme` renders an export with another theme, `height="auto"` lets
   Datawrapper size the height, `unit` and `mode` are available, `sizes_own_height`
   tells you which charts size themselves, and `export_variants` makes several sizes in
