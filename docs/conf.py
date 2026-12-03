@@ -39,9 +39,40 @@ html_theme = "sphinx_rtd_theme"
 html_title = "datawrapper"
 
 autodoc_member_order = "groupwise"
-# pydantic's own model_json_schema docstring is not valid reStructuredText, and it
-# is repeated on every chart class that inherits it.
-autodoc_default_options = {"exclude-members": "model_json_schema"}
+# The chart classes are pydantic models, so every one inherits dozens of pydantic
+# methods (model_dump, copy, json, ...). Leave them out so the library's own methods
+# and settings are easy to find. model_json_schema is also not valid reStructuredText.
+_PYDANTIC_NAMES = [
+    "construct",
+    "copy",
+    "dict",
+    "from_orm",
+    "json",
+    "model_computed_fields",
+    "model_config",
+    "model_construct",
+    "model_copy",
+    "model_dump",
+    "model_dump_json",
+    "model_extra",
+    "model_fields",
+    "model_fields_set",
+    "model_json_schema",
+    "model_parametrized_name",
+    "model_post_init",
+    "model_rebuild",
+    "model_validate",
+    "model_validate_json",
+    "model_validate_strings",
+    "parse_file",
+    "parse_obj",
+    "parse_raw",
+    "schema",
+    "schema_json",
+    "update_forward_refs",
+    "validate",
+]
+autodoc_default_options = {"exclude-members": ", ".join(_PYDANTIC_NAMES)}
 autosummary_generate = True
 
 # Every chart page has a "Reference" heading, so section labels need the page name.

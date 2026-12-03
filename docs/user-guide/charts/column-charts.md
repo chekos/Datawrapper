@@ -102,6 +102,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `stack_color_legend` | Stack the color key entries on top of each other. | `False` |
 | `plot_height_mode` | Whether the plot height is fixed or a ratio. `plot_height_fixed` sets the fixed height. | `"fixed"` |
 | `y_grid_labels` | Where the labels of the y axis go. | `"outside"` |
+| `category_labels` | Names to show in the color key instead of the column names, as a dictionary of name to label. | none |
+| `category_order` | The order of the categories in the color key, as a list of names. | none |
 
 ## Reference
 
