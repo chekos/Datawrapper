@@ -83,7 +83,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `color_category` | Colors for particular series, as a dictionary of series name to color. | none |
 | `category_labels` | Names to show in the color key instead of the column names, as a dictionary of name to label. | none |
 | `category_order` | The order of the series in the color key, as a list of names. | none |
-| `show_color_key` | Show the color key. | `True` |
+| `show_color_key` | Show the color key. | `False` |
 | `sort_bars` | Sort the clusters. `reverse_order` flips the order. | `False` |
 | `show_value_labels` | Show the value labels. `value_label_visibility` can be `"always"` or `"hover"`. | `True` |
 | `value_label_format` | How the value labels are formatted, such as `"0%"`. | `"0,0.[00]"` |
