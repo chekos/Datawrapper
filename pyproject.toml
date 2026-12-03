@@ -180,6 +180,8 @@ force-single-line = false
 
 [tool.deptry]
 extend_exclude = ["docs"]
+# scripts/ files import the shared helper next to them by name.
+known_first_party = ["live_harness"]
 
 [tool.deptry.per_rule_ignores]
 # Not imported here. It is a dependency of clevercsv, capped below 6 so that
