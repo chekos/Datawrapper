@@ -620,3 +620,28 @@ class TestValidationBeforeRequest:
         with pytest.raises(Exception, match=message):
             getattr(dw_client, method)(**kwargs)
         assert len(dw_api.calls) == 0
+
+
+class TestWorkspaceTeamMembersRefusal:
+    """Datawrapper refuses the team members list for an API token; say so clearly."""
+
+    URL = f"{API}/v3/workspaces/ws/teams/t1/members"
+
+    def test_login_only_refusal_raises_clear_error(self, dw_api, dw_client):
+        """A 401 becomes InvalidRequestError that explains no token scope helps."""
+        from datawrapper.exceptions import InvalidRequestError
+
+        dw_api.get(self.URL, status=401, json={"message": "Session not found"})
+        with pytest.raises(InvalidRequestError) as caught:
+            dw_client.get_workspace_team_members("ws", "t1")
+        assert "API token" in str(caught.value)
+        assert "no token scope will fix it" in str(caught.value)
+
+    def test_other_failures_pass_through(self, dw_api, dw_client):
+        """Any other error status is still a FailedRequestError."""
+        from datawrapper.exceptions import FailedRequestError
+
+        dw_api.get(self.URL, status=500, json={"message": "boom"})
+        with pytest.raises(FailedRequestError) as caught:
+            dw_client.get_workspace_team_members("ws", "t1")
+        assert caught.value.status_code == 500

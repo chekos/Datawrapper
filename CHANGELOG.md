@@ -209,6 +209,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the same could happen for the value and date label formats, label and value label
   alignment, tick position and base color. A `null` now keeps the default, as it
   already does for stacked bar and arrow charts.
+- `Datawrapper.get_workspace_team_members` is refused when called with an API token.
+  Datawrapper answers that request (a 401 "Session not found") only for a person
+  logged in to the website, and no token scope changes that. The method now raises
+  `InvalidRequestError` with a plain explanation, and its docstring says so. Other
+  failures still raise `FailedRequestError`, which now also has a `status_code`.
 - A scatter plot saved by the library now looks the same as one left to
   Datawrapper's defaults (fixes #636). The cause was a missing setting:
   Datawrapper draws the points at a different size when `fixed-size` is saved

@@ -2083,6 +2083,13 @@ class Datawrapper:
     ) -> dict[str, Any]:
         """Get a list of members in a workspace team.
 
+        .. note::
+            Datawrapper only answers this request for a person logged in to the
+            website. A call that uses an API token, with any scope, is refused
+            with a 401 "Session not found" response, so this method raises
+            ``InvalidRequestError`` instead of returning the members. The other
+            workspace and team methods work with an API token.
+
         Args:
             workspace_slug (str): Slug of workspace the team belongs to.
             team_id (str): ID of team to get members for.
@@ -2097,6 +2104,11 @@ class Datawrapper:
 
         Returns:
             dict: A dictionary containing the members in the workspace team.
+
+        Raises:
+            InvalidRequestError: If Datawrapper refuses the request because it
+                was made with an API token instead of a website login.
+            FailedRequestError: If the API responds with any other error status.
         """
         _query: dict[str, Any] = {}
         if search:
@@ -2114,10 +2126,20 @@ class Datawrapper:
         if include_invites:
             _query["includeInvites"] = include_invites
 
-        return self.get(
-            f"{self._WORKSPACES_URL}/{workspace_slug}/teams/{team_id}/members",
-            params=_query,
-        )
+        try:
+            return self.get(
+                f"{self._WORKSPACES_URL}/{workspace_slug}/teams/{team_id}/members",
+                params=_query,
+            )
+        except FailedRequestError as error:
+            if error.status_code == 401:
+                raise InvalidRequestError(
+                    "Datawrapper does not let an API token list the members of a "
+                    "workspace team. It only answers this request for a person "
+                    "logged in to the website, so no token scope will fix it. "
+                    "Use the Members page in your Datawrapper team settings."
+                ) from error
+            raise
 
     def add_workspace_team_members(
         self,
