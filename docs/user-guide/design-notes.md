@@ -232,3 +232,30 @@ When the parity test fails, decide which side is right:
 When you add a chart class, add it to the class lists in that test. Refresh the
 copy if the new type is missing from it, then work through any differences the
 same way.
+
+## Live checks
+
+Some questions can only be answered by Datawrapper itself: "does this setting change the picture?" and "does a chart saved with the library's defaults look like one left to Datawrapper's own?" A few small tools in `scripts/` ask Datawrapper and compare the pictures. They are for maintainers and AI sessions. They need `DATAWRAPPER_ACCESS_TOKEN`, they spend API credits (creating a chart counts), and CI never runs them. No test calls the network.
+
+| Question | Tool |
+| --- | --- |
+| Is there any credit left? | `make live-credits` (or `scripts/live_check_credits.py`) makes and deletes one chart and prints `ok` or the 402 message. |
+| Does a setting change the picture? | `scripts/live_check_settings.py CASES.json` draws a baseline and each named case on one chart, and prints `SAME` or `CHANGES` for each. `scripts/examples/live_cases_example.json` shows the file format. |
+| Do the library's defaults match Datawrapper's own picture? | `scripts/live_check_defaults.py ColumnChart` draws a chart with nothing saved and one with the library's defaults. If they differ, it adds the library's settings one at a time on a second chart and lists the ones that changed the picture. |
+| Did an earlier run leave charts behind? | `make live-strays` lists charts whose title ends "(safe to delete)". Run `make live-strays LIVE_ARGS=--delete` to remove them. |
+
+Run the scripts with `uv run python scripts/<name>.py`, with the token in your environment. Pass `--budget N` to change how many charts a run may create.
+
+The rule for adding a setting: add it only if a real sample uses it (`scripts/sample_coverage.py` shows which) or a live render shows it changes the picture. A setting that renders the same with and without it should not be in the library.
+
+The budget rules, which `scripts/live_harness.py` enforces for every tool:
+
+- Reuse one chart. Change its settings and draw it again rather than making a new chart for each case. Datawrapper merges what you save into what is already there, so a case file's `baseline` must list a starting value for every setting a case changes. The tool saves those values again before each case.
+- A session may create 3 charts by default and never more than 20. Asking for one more fails before any credits are spent.
+- Every chart is titled "... (safe to delete)" and is deleted when the run ends, even after an error or Ctrl-C. Each delete is checked by asking for the chart again and getting a 404. Anything that could not be deleted is named.
+- The first 402 ("Insufficient API credits") stops the run with a plain message. Nothing is retried.
+- The token is read only from the environment and is never printed or put in an error.
+
+If a run is cut off hard (for example the computer loses power), run `make live-strays` afterwards to clean up.
+
+Separately, `make docs-examples` runs the Python examples in the docs that build charts, with the network blocked. It needs no token and spends nothing. It lists how many examples ran, were skipped (with the reason) and failed, and a test runs it so a broken example fails CI.

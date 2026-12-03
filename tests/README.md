@@ -82,3 +82,16 @@ saves, offline and without a token.
   test fails until you remove it.
 - A new chart class goes into the class lists in that test (and, if its type is not
   in the copy, refresh the copy first).
+
+## Live checks (maintainers only)
+
+The scripts named `live_*.py` in `scripts/` ask the real Datawrapper service questions the offline tests cannot, such as whether a setting changes the picture. They need `DATAWRAPPER_ACCESS_TOKEN` and spend API credits, so they never run in CI and no test calls the network. Their own tests (`tests/unit/test_live_harness.py`, `tests/unit/test_live_check_scripts.py`) use a pretend Datawrapper.
+
+- `make live-credits`: one create-and-delete, prints `ok` or the 402 message.
+- `make live-strays`: lists leftover "(safe to delete)" charts; add `LIVE_ARGS=--delete` to remove them.
+- `scripts/live_check_settings.py CASES.json`: `SAME` or `CHANGES` for each case (example: `scripts/examples/live_cases_example.json`).
+- `scripts/live_check_defaults.py ClassName`: library defaults against Datawrapper's own, with the settings that differ.
+
+Evidence rule: add a setting only if a sample uses it or a live render shows it changes the picture. Budget rules: reuse one chart, stop at the first 402, and clean up strays. See "Live checks" in `docs/user-guide/design-notes.md`.
+
+`make docs-examples` (no token, no credits) runs the chart-building Python examples in the docs with the network blocked. `tests/unit/test_check_doc_examples.py` runs it as part of the normal tests.
