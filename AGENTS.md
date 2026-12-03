@@ -10,6 +10,10 @@ reading and writing patterns, annotation mixins, serializer helpers), see
 `docs/user-guide/design-notes.md`. This file covers repository structure and the
 development/CI workflow instead.
 
+To add a chart type (a new chart class, or new settings on an existing one), follow
+`docs/user-guide/new-chart-types.md`. The `new-chart-type` skill in
+`.claude/skills/new-chart-type/SKILL.md` is the short version for AI assistants.
+
 Prefer the object-oriented chart API (`BarChart`, `LineChart`, `get_chart`,
 etc.) for new work. Treat lower-level `Datawrapper` methods as legacy
 compatibility paths unless a task explicitly targets them.
