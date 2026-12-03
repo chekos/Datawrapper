@@ -103,10 +103,11 @@ Files to touch, found by the checks that fail otherwise:
 - `docs/user-guide/api/chart-classes.rst` and `models.rst`, the docs page, `docs/index.md`.
 - A line in `tests/functional/test_chart_factory.py` that `get_chart` returns the class.
 
-The `Any` limit in `tests/unit/test_ratchets.py` only goes down. Use exact types where you
+The `Any` limit in `tests/unit/test_ratchets.py` only goes down, and its pinned number is
+the baseline every chart class now meets: a new class adds none. Use exact types where you
 can. Type settings dictionaries as `JsonObject` (a dictionary of JSON values, from
 `datawrapper.charts.base`), read them with `SettingsReader` in `deserialize_model`, and
-write them through `writable_section`. Do not write `dict[str, Any]`, and do not make an
+write them through `writable_section`. Return `JsonObject` from `serialize_model()` and `InitData` from `deserialize_model()`. Do not write `dict[str, Any]`, and do not make an
 alias of it: a test fails on both. "Typed settings" in `docs/user-guide/design-notes.md`
 has a short example.
 
@@ -202,7 +203,7 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 - [ ] Every setting passes the evidence rule.
 - [ ] Docs page with "The data", "Key settings" and "Reference"; `autoclass` entry.
 - [ ] `tests/type_checking/test_type_rules.py` covers the class; the number of `Any`
-      type hints in `datawrapper/charts` did not go up.
+      type hints in `datawrapper/charts` did not go up (the pinned count is the baseline; see the limit above).
 - [ ] Doctests pass, and the module is in `tests/doctest_modules.txt` if it has `>>>`.
 - [ ] Changelog entry; upgrade note if breaking.
 - [ ] No strays left in the Datawrapper account, and no token in any file or log.

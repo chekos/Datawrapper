@@ -153,8 +153,17 @@ def deserialize_model(cls, api_response: JsonObject) -> InitData:
 - Pydantic models, enums and `DataFrame`s are not JSON values. Settings that are
   read into models (`InitData` holds `object`, so a `Transform` can go in it) are
   fine; before writing, turn them into plain values (an enum's `.value`).
-- An unconverted chart class still declares `dict[str, Any]`. That stays compatible,
-  so each class can move over on its own.
+- Every chart class now uses the reader, `JsonObject` and `writable_section`, and
+  `BaseChart.serialize_model()` returns `JsonObject`. A new class has to do the same.
+- `Any` is left in a few places, each with a comment saying why: axis limits, ticks
+  and labels that accept numpy numbers and dates (a JSON-only type would reject them),
+  `**data` keywords passed through to pydantic, the serializer base class (its
+  subclasses take different arguments), the legacy client's return values, and the
+  annotation unions where a typed dictionary changes how pydantic reads the input.
+  The pinned count in `tests/unit/test_ratchets.py` (39) is the new baseline: a
+  new class should add none, and lowering it is always welcome.
+- `serialize_model()` is a `JsonObject` (not a `TypedDict`): every class adds its own
+  keys to the payload, so a fixed outer shape would add casts and no safety.
 
 ## Annotations
 
