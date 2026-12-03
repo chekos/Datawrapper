@@ -80,6 +80,9 @@ These are the settings you are most likely to want. The reference below lists al
 | `reverse_order` | Reverse the order of the segments. | `False` |
 | `value_label_mode` | Where the labels over the bars go. | `"left"` |
 | `negative_color` | A color for negative values, if you want one. | `None` |
+| `totals_labels` | Show a total for each stack. `totals_labels_position` puts it `"before"` or `"after"` the stack. | `False` |
+| `show_value_labels` | Show the value labels on the stacks. `value_label_visibility` can be `"always"` or `"hover"`. | `True` |
+| `stack_show_absolute` | Show absolute values next to the percentages. Only matters when `stack_percentages` is on. | `False` |
 | `thick_bars` | Draw thicker bars. | `False` |
 | `groups_column` | A column to group the bars by. `group_by_column` switches the grouping on or off. | `None` |
 | `color_category` | Colors for particular segments, as a dictionary of name to color. | none |
