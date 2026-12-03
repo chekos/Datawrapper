@@ -259,7 +259,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     #: How the size is set
     size: ScatterSize | str = Field(
         default="fixed",
-        description="How the size is set",
+        description="How the size is set: 'fixed' or 'dynamic'. If you set size_column and leave this unset, the chart is saved with 'dynamic', as Datawrapper does. Otherwise the default is 'fixed'.",
     )
 
     #: The fixed size, if it's set that way
@@ -281,6 +281,13 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         default=10,
         alias="max-size",
         description="The maximum size of a dynamic setting",
+    )
+
+    #: Which version of the point size scale to use
+    shape_size_version: Literal[0, 1, 2] = Field(
+        default=1,
+        alias="shape-size-version",
+        description="Which version of the point size scale to use. Datawrapper saves 1. Leaving it out of a saved chart makes Datawrapper draw the points at a different size, so the library always saves it.",
     )
 
     #: Whether to reduce the size on mobile phones
@@ -561,6 +568,32 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         description="Whether the tooltip is sticky on click",
     )
 
+    def _saved_size(self) -> str:
+        """Pick the size mode to save.
+
+        Datawrapper draws points sized by the size column when one is set and
+        the size mode was never chosen. To match, a chart with a size column
+        and no explicit ``size`` is saved as "dynamic".
+
+        Returns:
+            The size mode to save, "dynamic" or "fixed" (or the value set).
+
+        Example:
+            >>> import pandas as pd
+            >>> data = pd.DataFrame({"a": [1], "b": [2], "c": [3]})
+            >>> ScatterPlot(title="t", data=data, size_column="c")._saved_size()
+            'dynamic'
+            >>> ScatterPlot(title="t", data=data)._saved_size()
+            'fixed'
+            >>> ScatterPlot(
+            ...     title="t", data=data, size_column="c", size="fixed"
+            ... )._saved_size()
+            'fixed'
+        """
+        if self.size_column and "size" not in self.model_fields_set:
+            return "dynamic"
+        return self.size
+
     def serialize_model(self) -> dict[str, Any]:
         """Serialize the model to a dictionary.
 
@@ -630,7 +663,8 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                     bool(self.color_category)
                 ),
                 # Size
-                "size": self.size,
+                "size": self._saved_size(),
+                "shape-size-version": self.shape_size_version,
                 "fixed-size": self.fixed_size,
                 "max-size": self.max_size,
                 "responsive-symbol-size": self.responsive_symbol_size,
@@ -766,6 +800,8 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         # Size
         if "size" in visualize:
             init_data["size"] = visualize["size"]
+        if "shape-size-version" in visualize:
+            init_data["shape_size_version"] = visualize["shape-size-version"]
         if "fixed-size" in visualize:
             init_data["fixed_size"] = visualize["fixed-size"]
         if "max-size" in visualize:
