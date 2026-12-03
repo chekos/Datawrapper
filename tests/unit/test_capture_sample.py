@@ -1,0 +1,207 @@
+"""Offline tests for scripts/capture_sample.py (no network, no curl)."""
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+import tests.utils.roundtrip as roundtrip
+
+SCRIPT = Path(__file__).parent.parent.parent / "scripts" / "capture_sample.py"
+spec = importlib.util.spec_from_file_location("capture_sample", SCRIPT)
+capture_sample = importlib.util.module_from_spec(spec)
+sys.modules["capture_sample"] = capture_sample
+spec.loader.exec_module(capture_sample)
+
+TABLE = "\tA\tB\nx\t1\t2\ny\t3\t4\n"
+
+
+def make_chart(**extra):
+    chart = {
+        "id": "abc12",
+        "publicId": "abc12",
+        "type": "d3-bars",
+        "title": "Test",
+        "metadata": {"visualize": {"x": 1}, "describe": {"intro": "hi"}},
+        "authorId": 99,
+        "organizationId": "org",
+        "folderId": 5,
+        "workspace": "w",
+        "publicUrl": "https://example.com",
+        "externalData": "",
+        "forkedFrom": None,
+        "readonlyKeys": [],
+    }
+    chart.update(extra)
+    return chart
+
+
+def make_page(chart):
+    inner = json.dumps({"chart": chart})
+    return f"<script>window.__DW_SVELTE_PROPS__ = JSON.parse({json.dumps(inner)});</script>"
+
+
+@pytest.fixture
+def web(monkeypatch, tmp_path):
+    """Fake the web: a dict of url -> bytes (or an Exception to raise)."""
+    pages = {
+        "https://datawrapper.dwcdn.net/abc12/": b'<meta content="0;url=/abc12/3/">',
+        "https://datawrapper.dwcdn.net/abc12/3/": make_page(make_chart()).encode(),
+        "https://datawrapper.dwcdn.net/abc12/3/dataset.csv": TABLE.encode(),
+    }
+
+    def fake_fetch(url):
+        value = pages[url]
+        if isinstance(value, Exception):
+            raise value
+        return value
+
+    monkeypatch.setattr(capture_sample, "fetch", fake_fetch)
+    monkeypatch.setattr(capture_sample, "SAMPLES_DIR", tmp_path / "existing")
+    return pages
+
+
+def test_happy_path_writes_both_files_in_the_sample_shape(web, tmp_path, monkeypatch):
+    entry = capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    raw = json.loads((tmp_path / "newclass" / "demo.json").read_text())
+    assert raw["data"] == TABLE
+    assert (tmp_path / "newclass" / "demo.csv").read_bytes() == TABLE.encode()
+    assert raw["chart"]["clock"] == ""
+    assert raw["chart"]["crdt"]["timestamps"] == {}
+    assert raw["chart"]["crdt"]["pathsToItemArrays"] == []
+    data = raw["chart"]["crdt"]["data"]
+    assert data["type"] == "d3-bars"
+    assert data["publicId"] == "abc12"
+    assert entry["version"] == 3
+    assert entry["source"] == "https://datawrapper.dwcdn.net/abc12/3/"
+    assert entry["path"] == "newclass/demo.json"
+    # The repository's own loader can read it.
+    monkeypatch.setattr(roundtrip, "SAMPLES_DIR", tmp_path)
+    metadata, csv = roundtrip.load_sample("newclass", "demo")
+    assert metadata["type"] == "d3-bars"
+    assert csv == TABLE
+
+
+def test_identifiers_are_removed(web, tmp_path):
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    text = (tmp_path / "newclass" / "demo.json").read_text()
+    for key in capture_sample.IDENTIFIER_KEYS:
+        assert f'"{key}"' not in text
+
+
+def test_scrub_finds_nested_identifiers_and_keeps_public_id():
+    chart = make_chart()
+    chart["metadata"]["deep"] = [{"authorId": 1}]
+    paths = capture_sample.find_identifiers(chart)
+    assert "metadata.deep.0.authorId" in paths
+    clean = {k: v for k, v in chart.items() if k not in capture_sample.IDENTIFIER_KEYS}
+    assert capture_sample.find_identifiers(clean) == ["metadata.deep.0.authorId"]
+    with pytest.raises(capture_sample.CaptureError, match="remain"):
+        capture_sample.scrub(chart)
+    assert capture_sample.scrub(make_chart())["publicId"] == "abc12"
+
+
+def test_dry_run_writes_nothing(web, tmp_path):
+    entry = capture_sample.capture("abc12", "newclass", "demo", tmp_path, dry_run=True)
+    assert entry["version"] == 3
+    assert not (tmp_path / "newclass").exists()
+
+
+def test_refuses_unpublished_chart(web, tmp_path):
+    web["https://datawrapper.dwcdn.net/abc12/"] = b"<html>nothing here</html>"
+    with pytest.raises(capture_sample.CaptureError, match="published"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+
+
+def test_refuses_failed_download(web, tmp_path):
+    web["https://datawrapper.dwcdn.net/abc12/"] = capture_sample.CaptureError("404")
+    with pytest.raises(capture_sample.CaptureError, match="404"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+
+
+def test_refuses_when_props_are_gone(web, tmp_path):
+    web["https://datawrapper.dwcdn.net/abc12/3/"] = b"<html>new format</html>"
+    with pytest.raises(capture_sample.CaptureError, match="format"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+
+
+def test_refuses_missing_keys(web, tmp_path):
+    chart = make_chart()
+    del chart["metadata"]
+    web["https://datawrapper.dwcdn.net/abc12/3/"] = make_page(chart).encode()
+    with pytest.raises(capture_sample.CaptureError, match="metadata"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+
+
+@pytest.mark.parametrize(
+    "table", [b"", b"header only\n", b"<!DOCTYPE html><html>x</html>\nmore"]
+)
+def test_refuses_bad_table(web, tmp_path, table):
+    web["https://datawrapper.dwcdn.net/abc12/3/dataset.csv"] = table
+    with pytest.raises(capture_sample.CaptureError, match="data table"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    assert not (tmp_path / "newclass").exists()
+
+
+def test_refuses_existing_sample_unless_forced(web, tmp_path):
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    with pytest.raises(capture_sample.CaptureError, match="already exists"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path, force=True)
+
+
+def test_refuses_type_that_does_not_match_the_folder(web, tmp_path, monkeypatch):
+    existing = tmp_path / "existing"
+    (existing / "column").mkdir(parents=True)
+    sample = {"chart": {"crdt": {"data": {"type": "column-chart"}}}}
+    (existing / "column" / "one.json").write_text(json.dumps(sample))
+    assert capture_sample.known_type("column", existing) == "column-chart"
+    with pytest.raises(capture_sample.CaptureError, match="column-chart"):
+        capture_sample.capture("abc12", "column", "demo", tmp_path / "out")
+
+
+def test_new_folder_is_allowed_with_a_warning(web, tmp_path, capsys):
+    capture_sample.capture("abc12", "brandnew", "demo", tmp_path)
+    assert "new chart class" in capsys.readouterr().err
+
+
+def test_main_returns_nonzero_with_clear_message(web, tmp_path, capsys):
+    web["https://datawrapper.dwcdn.net/abc12/"] = b"nothing"
+    code = capture_sample.main(["abc12", "newclass", "demo", "--out", str(tmp_path)])
+    assert code == 1
+    assert "Refused:" in capsys.readouterr().err
+
+
+def test_fetch_uses_plain_curl_with_a_fixed_argument_list(monkeypatch):
+    calls = []
+
+    class Done:
+        returncode = 0
+        stdout = b"ok"
+        stderr = b""
+
+    def fake_run(command, **kwargs):
+        calls.append((command, kwargs))
+        return Done()
+
+    monkeypatch.setattr(capture_sample.subprocess, "run", fake_run)
+    assert capture_sample.fetch("https://example.com/") == b"ok"
+    command, kwargs = calls[0]
+    assert command[0] == "curl"
+    assert command[-1] == "https://example.com/"
+    assert "--fail" in command
+    assert not kwargs.get("shell")
+    assert not any(arg in ("-A", "--user-agent", "-H", "--header") for arg in command)
+
+
+def test_fetch_stops_clearly_when_refused(monkeypatch):
+    class Refused:
+        returncode = 22
+        stdout = b""
+        stderr = b"curl: (22) The requested URL returned error: 403"
+
+    monkeypatch.setattr(capture_sample.subprocess, "run", lambda *a, **k: Refused())
+    with pytest.raises(capture_sample.CaptureError, match="403"):
+        capture_sample.fetch("https://example.com/")
