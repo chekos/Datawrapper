@@ -2,6 +2,7 @@ from typing import Any, Literal
 
 from pydantic import ConfigDict, Field
 
+from .bar import BarOverlay
 from .base import BaseChart
 from .enums import (
     DateFormat,
@@ -22,6 +23,7 @@ from .models import (
     GridFormatMixin,
 )
 from .models.validators import choice_validator, pair_validator, range_validator
+from .overlays import deserialize_overlays, serialize_overlays
 from .serializers import (
     ColorCategory,
     NegativeColor,
@@ -162,6 +164,38 @@ class ColumnChart(
         default=0.5,
         alias="plot-height-ratio",
         description="The ratio of the plot height",
+    )
+
+    #: Whether or not to sort the columns by their values
+    sort_values: bool = Field(
+        default=False,
+        alias="sort-values",
+        description="Whether or not to sort the columns by their values",
+    )
+
+    #: Whether or not to compare two columns of values side by side
+    compare: bool = Field(
+        default=False,
+        description="Whether or not to compare two columns of values side by side",
+    )
+
+    #: Whether or not to label the difference when comparing
+    compare_difference_label: bool = Field(
+        default=True,
+        description="Whether or not to label the difference when comparing. Only matters when compare is on.",
+    )
+
+    #: Whether or not to hide the tabs that switch between the views of a comparison
+    disable_tabs: bool = Field(
+        default=True,
+        alias="disable-tabs",
+        description="Whether or not to hide the tabs that switch between the views of a comparison. Only matters when compare is on.",
+    )
+
+    #: Colored bars or ranges drawn behind or over the columns
+    overlays: list[BarOverlay | dict[str, Any]] = Field(
+        default_factory=list,
+        description="Colored bars or ranges drawn behind or over the columns",
     )
 
     #: Whether or not to reverse the order of the columns
@@ -430,6 +464,13 @@ class ColumnChart(
             "show-color-key": self.show_color_key,
             "stack-color-legend": self.stack_color_legend,
             "reverse-order": self.reverse_order,
+            "sort-values": self.sort_values,
+            "compare": {
+                "enabled": self.compare,
+                "differenceLabel": self.compare_difference_label,
+            },
+            "disable-tabs": self.disable_tabs,
+            "overlays": serialize_overlays(self.overlays),
             "rotate-labels": self.rotate_labels,
             **ValueLabels.serialize(
                 show=self.show_value_labels,
@@ -507,6 +548,16 @@ class ColumnChart(
             init_data["stack_color_legend"] = visualize["stack-color-legend"]
         if "reverse-order" in visualize:
             init_data["reverse_order"] = visualize["reverse-order"]
+        if "sort-values" in visualize:
+            init_data["sort_values"] = visualize["sort-values"]
+        compare = visualize.get("compare")
+        if isinstance(compare, dict):
+            init_data["compare"] = compare.get("enabled", False)
+            init_data["compare_difference_label"] = compare.get("differenceLabel", True)
+        if "disable-tabs" in visualize:
+            init_data["disable_tabs"] = visualize["disable-tabs"]
+        if "overlays" in visualize:
+            init_data["overlays"] = deserialize_overlays(visualize["overlays"])
         if "rotate-labels" in visualize:
             init_data["rotate_labels"] = visualize["rotate-labels"]
 

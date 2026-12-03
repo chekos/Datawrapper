@@ -231,6 +231,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `color_panel_titles` | Color the panel titles like the columns. | `False` |
 | `panel_sort_indexes` | The position of each panel, by column name. | none |
 | `highlights` | Columns to highlight. | none |
+| `overlays` | Colored bars or ranges behind or over the columns, as `BarOverlay` objects. | none |
 | `sort` | Sort the panels. `sort_by` picks how, and `sort_reverse` flips the order. | `False` |
 | `show_value_labels` | Show value labels on the columns. | `"off"` |
 | `value_labels_prevent_overlap` | Hide value labels that would run into each other. | `True` |
