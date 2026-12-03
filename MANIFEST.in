@@ -27,5 +27,5 @@ include datawrapper/py.typed
 recursive-include docs *.md *.rst *.py *.png *.txt Makefile
 prune docs/_build
 prune docs/_build_html
-recursive-include scripts *.py
+recursive-include scripts *.py *.json
 recursive-include tests *.py *.csv *.json *.md *.txt

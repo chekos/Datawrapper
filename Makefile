@@ -8,7 +8,7 @@ COVERAGE_FAIL_UNDER ?= 80
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
-.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck build-docs serve-docs hooks clean
+.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck live-credits live-strays build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -111,6 +111,12 @@ build-docs: docs ## Build HTML documentation
 
 serve-docs: ## Serve documentation with live reload
 	$(RUN) sphinx-autobuild -b html docs docs/_build/html
+
+live-credits: ## Check the Datawrapper account still has API credits (needs DATAWRAPPER_ACCESS_TOKEN; uses API credits)
+	$(RUN) python scripts/live_check_credits.py
+
+live-strays: ## List throwaway "(safe to delete)" charts; add LIVE_ARGS=--delete to remove them (needs DATAWRAPPER_ACCESS_TOKEN)
+	$(RUN) python scripts/live_find_strays.py $(LIVE_ARGS)
 
 hooks: ## Run all pre-commit hooks (may modify files)
 	$(RUN) pre-commit run --all-files

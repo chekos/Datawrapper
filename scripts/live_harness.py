@@ -549,3 +549,21 @@ class LiveSession:
         self.created = []
         self.undeleted.extend(remaining)
         return remaining
+
+
+def report_error(error: LiveError) -> int:
+    """Print a live-check error in plain words and pick an exit code.
+
+    Args:
+        error: The error that stopped a script.
+
+    Returns:
+        2 when the account is out of credits, otherwise 1.
+
+    Example:
+        >>> report_error(LiveError("The token is missing."))
+        error: The token is missing.
+        1
+    """
+    print(f"error: {error}")
+    return 2 if isinstance(error, OutOfCreditsError) else 1
