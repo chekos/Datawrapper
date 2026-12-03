@@ -1,0 +1,98 @@
+"""Check the offline tool that compares chart types without a class to the ones we have.
+
+It reads the saved copy of Datawrapper's default settings, so these tests use the
+real file and need no network.
+"""
+
+import doctest
+import importlib.util
+import sys
+from pathlib import Path
+
+import pytest
+
+SCRIPT = Path(__file__).parent.parent.parent / "scripts" / "compare_chart_types.py"
+spec = importlib.util.spec_from_file_location("compare_chart_types", SCRIPT)
+tool = importlib.util.module_from_spec(spec)
+sys.modules["compare_chart_types"] = tool
+spec.loader.exec_module(tool)
+
+DEFAULTS = tool.load_defaults()
+HAVE = tool.registered()
+ROWS = {c.chart_type: c for c in tool.uncovered(DEFAULTS, HAVE)}
+
+
+def test_the_snapshot_holds_all_25_types():
+    assert len(DEFAULTS) == 25
+
+
+def test_only_types_without_a_class_are_listed():
+    assert set(ROWS) == set(DEFAULTS) - set(HAVE)
+    assert "d3-bars" not in ROWS
+
+
+def test_grouped_bars_are_closest_to_bar_chart():
+    row = ROWS["d3-bars-grouped"]
+    assert row.closest_class == "BarChart"
+    assert row.overlap > 0.8
+
+
+def test_dot_plot_is_closest_to_arrow_chart():
+    row = ROWS["d3-dot-plot"]
+    assert row.closest_class == "ArrowChart"
+    assert 0.7 < row.overlap < 0.8
+
+
+def test_pies_share_very_little_with_any_class():
+    assert ROWS["d3-pies"].overlap < 0.2
+
+
+def test_the_list_starts_with_the_closest_type():
+    rows = tool.uncovered(DEFAULTS, HAVE)
+    assert rows[0].chart_type == "d3-bars-grouped"
+    overlaps = [r.overlap for r in rows]
+    assert overlaps == sorted(overlaps, reverse=True)
+
+
+def test_shared_new_and_missing_add_up_to_the_two_sets():
+    row = ROWS["d3-bars-grouped"]
+    mine = DEFAULTS["d3-bars-grouped"]
+    theirs = DEFAULTS[row.closest_type]
+    assert row.shared | row.new == mine
+    assert row.shared | row.missing == theirs
+    assert not row.shared & row.new
+
+
+def test_a_type_that_has_a_class_is_not_compared(capsys):
+    assert tool.main(["--type", "d3-bars"]) == 0
+    assert "already has a class: BarChart" in capsys.readouterr().out
+
+
+def test_an_unknown_type_fails(capsys):
+    assert tool.main(["--type", "nope"]) == 2
+    assert "Unknown chart type: nope" in capsys.readouterr().err
+
+
+def test_detail_lists_the_new_setting(capsys):
+    assert tool.main(["--type", "d3-bars-grouped"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("d3-bars-grouped is closest to BarChart (d3-bars)")
+    (new,) = ROWS["d3-bars-grouped"].new
+    assert f"  {new}" in out
+
+
+def test_summary_table_has_one_line_per_type(capsys):
+    assert tool.main([]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert len(lines) == 1 + len(ROWS)
+
+
+def test_the_examples_in_the_docstrings_pass():
+    result = doctest.testmod(tool)
+    assert result.attempted > 0
+    assert result.failed == 0
+
+
+def test_comparing_with_no_classes_fails():
+    with pytest.raises(ValueError):
+        tool.compare("d3-bars", DEFAULTS, {})
