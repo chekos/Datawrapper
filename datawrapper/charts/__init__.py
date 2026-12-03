@@ -1,5 +1,5 @@
 from .area import AreaChart
-from .arrow import ArrowChart
+from .arrow import ArrowChart, ArrowRangeAnnotation, ArrowTextAnnotation
 from .bar import BarChart, BarOverlay
 from .base import BaseChart
 from .column import ColumnChart
@@ -79,6 +79,8 @@ __all__ = (
     "AreaFill",
     "ArrowChart",
     "ArrowHead",
+    "ArrowRangeAnnotation",
+    "ArrowTextAnnotation",
     "BarChart",
     "BarOverlay",
     "BaseChart",

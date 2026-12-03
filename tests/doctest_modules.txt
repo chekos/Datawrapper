@@ -31,3 +31,4 @@ datawrapper/charts/models/mixins.py
 datawrapper/charts/models/validators.py
 datawrapper/charts/overlays.py
 datawrapper/charts/scatter.py
+datawrapper/charts/arrow.py
