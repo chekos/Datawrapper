@@ -824,7 +824,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no access token is available or API returns invalid response.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
         """
         # Get the client
         client = self._get_client(access_token)
@@ -874,7 +874,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or no access token is available.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
         """
         if not self.chart_id:
             raise ValueError(
@@ -1154,7 +1154,7 @@ class BaseChart(BaseModel):
         Raises:
             ValueError: If no chart_id is set, or ``unit``, ``mode`` or ``logo`` is
                 not an allowed value.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
 
         Example:
             >>> chart = LineChart.get(chart_id="abc123")  # doctest: +SKIP
@@ -1237,7 +1237,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or invalid parameters provided.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
 
         Example:
             >>> chart = BarChart.get(chart_id="abc123")  # doctest: +SKIP
@@ -1317,7 +1317,7 @@ class BaseChart(BaseModel):
         Raises:
             ValueError: If no chart_id is set, or ``unit``, ``mode`` or ``logo`` is
                 not an allowed value.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
 
         Example:
             >>> chart = ColumnChart.get(chart_id="abc123")  # doctest: +SKIP
@@ -1374,7 +1374,7 @@ class BaseChart(BaseModel):
         Raises:
             ValueError: If no chart_id is set, ``format`` is not supported, or
                 ``export_options`` includes ``width`` or ``height``.
-            Exception: If an API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
 
         Example:
             >>> chart = BarChart.get(chart_id="abc123")  # doctest: +SKIP
@@ -1411,7 +1411,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or no access token is available.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
         """
         if not self.chart_id:
             raise ValueError(
@@ -1442,7 +1442,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or no access token is available.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
         """
         if not self.chart_id:
             raise ValueError(
@@ -1477,7 +1477,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or no access token is available.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
         """
         if not self.chart_id:
             raise ValueError(
@@ -1512,7 +1512,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or no access token is available.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
         """
         if not self.chart_id:
             raise ValueError(
@@ -1540,7 +1540,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or no access token is available.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
         """
         if not self.chart_id:
             raise ValueError(
@@ -1565,7 +1565,7 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or no access token is available.
-            Exception: If the API request fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
         """
         if not self.chart_id:
             raise ValueError(

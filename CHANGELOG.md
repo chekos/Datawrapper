@@ -203,6 +203,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The legacy client's `update_my_account()`, `update_my_settings()`, `update_workspace()`,
+  `update_workspace_team()`, `update_user()` and `update_settings()` now raise
+  `InvalidRequestError` instead of a bare `Exception` when the updates are empty or a
+  password change is missing its partner. It is still an `Exception`, so existing
+  `except Exception` code keeps working. The `Raises:` notes on the chart methods
+  (`create()`, `update()`, `export_*()`, `delete()`, `duplicate()`, `fork()` and
+  others) now name `FailedRequestError` instead of `Exception`.
+- `NegativeColor` and `ReplaceFlags` ignore a color or flag style that Datawrapper
+  sends as something other than text.
 - `publish()` now raises the package's own errors instead of a bare `Exception`.
   Datawrapper request errors pass through unchanged, any other failure becomes an
   `InvalidRequestError` that keeps the original as its cause, and an empty answer

@@ -118,3 +118,10 @@ class TestReplaceFlagsRoundTrip:
         # Deserialize back to Python format
         deserialized = ReplaceFlags.deserialize(serialized)
         assert deserialized == "4x3"
+
+
+def test_deserialize_non_text_style_is_off():
+    """A style that is not text is treated as no flags."""
+    from datawrapper.charts.serializers import ReplaceFlags
+
+    assert ReplaceFlags.deserialize({"enabled": True, "style": 5}) == "off"
