@@ -924,7 +924,9 @@ class BaseChart(BaseModel):
 
         Raises:
             ValueError: If no chart_id is set or no access token is available.
-            Exception: If the API request fails or publishing fails.
+            FailedRequestError: If Datawrapper answers the request with an error.
+            InvalidRequestError: If the request cannot be made or Datawrapper
+                returns nothing, which means publishing failed.
         """
         if not self.chart_id:
             raise ValueError(
@@ -942,11 +944,19 @@ class BaseChart(BaseModel):
                 message=r"publish_chart\(\) is deprecated.*",
                 category=DeprecationWarning,
             )
-            result = client.publish_chart(chart_id=self.chart_id)
+            try:
+                result = client.publish_chart(chart_id=self.chart_id)
+            except (FailedRequestError, InvalidRequestError):
+                # The package's own errors already say what went wrong.
+                raise
+            except Exception as e:
+                raise InvalidRequestError(
+                    f"Failed to publish chart {self.chart_id}. Error: {e!s}"
+                ) from e
 
-        # Raise an exception if publishing failed
+        # Raise an error if publishing failed
         if not result:
-            raise Exception(f"Failed to publish chart {self.chart_id}")
+            raise InvalidRequestError(f"Failed to publish chart {self.chart_id}")
 
         # Return self for chaining
         return self

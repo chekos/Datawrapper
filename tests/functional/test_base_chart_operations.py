@@ -6,6 +6,7 @@ import pytest
 
 from datawrapper import Datawrapper
 from datawrapper.charts import ColumnChart
+from datawrapper.exceptions import InvalidRequestError
 
 
 def test_base_chart_delete_success():
@@ -863,7 +864,9 @@ def test_base_chart_publish_failure():
         chart.create()
 
         # Publish the chart should raise exception
-        with pytest.raises(Exception, match="Failed to publish chart test789"):
+        with pytest.raises(
+            InvalidRequestError, match="Failed to publish chart test789"
+        ):
             chart.publish()
 
         # Verify the publish was called
@@ -893,7 +896,9 @@ def test_base_chart_publish_none_response():
         chart.create()
 
         # Publish the chart should raise exception
-        with pytest.raises(Exception, match="Failed to publish chart test999"):
+        with pytest.raises(
+            InvalidRequestError, match="Failed to publish chart test999"
+        ):
             chart.publish()
 
         # Verify the publish was called
@@ -1173,3 +1178,44 @@ if __name__ == "__main__":
 
     test_base_chart_publish_none_response()
     print("✅ test_base_chart_publish_none_response passed")
+
+
+def test_base_chart_publish_wraps_unexpected_errors():
+    """An unexpected error while publishing becomes InvalidRequestError, keeping its cause."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.create_chart.return_value = {
+        "id": "test555",
+        "title": "Test Chart",
+        "type": "d3-bars",
+        "metadata": {"visualize": {}},
+    }
+    mock_client.publish_chart.side_effect = KeyError("boom")
+
+    with patch.object(ColumnChart, "_get_client", return_value=mock_client):
+        chart = ColumnChart(title="Test Chart")
+        chart.create()
+        with pytest.raises(
+            InvalidRequestError, match="Failed to publish chart test555"
+        ) as info:
+            chart.publish()
+        assert isinstance(info.value.__cause__, KeyError)
+
+
+def test_base_chart_publish_passes_through_request_errors():
+    """The package's own request errors are not wrapped a second time."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.create_chart.return_value = {
+        "id": "test556",
+        "title": "Test Chart",
+        "type": "d3-bars",
+        "metadata": {"visualize": {}},
+    }
+    error = InvalidRequestError("nope")
+    mock_client.publish_chart.side_effect = error
+
+    with patch.object(ColumnChart, "_get_client", return_value=mock_client):
+        chart = ColumnChart(title="Test Chart")
+        chart.create()
+        with pytest.raises(InvalidRequestError) as info:
+            chart.publish()
+        assert info.value is error

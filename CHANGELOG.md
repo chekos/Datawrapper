@@ -184,6 +184,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `publish()` now raises the package's own errors instead of a bare `Exception`.
+  Datawrapper request errors pass through unchanged, any other failure becomes an
+  `InvalidRequestError` that keeps the original as its cause, and an empty answer
+  from Datawrapper raises `InvalidRequestError` ("Failed to publish chart ...").
+  Code that catches `Exception` keeps working.
+- The `ModelListSerializer` and `CustomRange` docstrings now say what they do:
+  `ModelListSerializer` only writes (reading is done by each model), and
+  `CustomRange.deserialize` reads an axis limit written as the text `"2020"` back
+  as the number `2020`.
 - A bar chart whose Datawrapper settings hold `null` for a text setting now loads
   (fixes #651). Datawrapper saves `null` for `axis-label-format` on some charts, and
   the same could happen for the value and date label formats, label and value label
