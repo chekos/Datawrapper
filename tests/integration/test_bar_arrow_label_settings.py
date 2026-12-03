@@ -64,3 +64,32 @@ def test_arrow_null_axis_label_format_loads() -> None:
     model["metadata"]["visualize"]["axis-label-format"] = None
     init = ArrowChart.deserialize_model(model)
     assert ArrowChart.model_validate(init).axis_label_format == ""
+
+
+@pytest.mark.parametrize(
+    ("key", "field", "default"),
+    [
+        ("axis-label-format", "axis_label_format", ""),
+        ("value-label-format", "value_label_format", ""),
+        ("date-label-format", "date_label_format", "YYYY"),
+        ("label-alignment", "label_alignment", "left"),
+        ("value-label-alignment", "value_label_alignment", "left"),
+        ("tick-position", "tick_position", "top"),
+        ("base-color", "base_color", 0),
+    ],
+)
+def test_bar_null_text_setting_loads(key: str, field: str, default: Any) -> None:
+    """Datawrapper stores an unset text setting as null, which must still load."""
+    model = BarChart(title="t", data=DATA).serialize_model()
+    model["metadata"]["visualize"][key] = None
+    init = BarChart.deserialize_model(model)
+    assert field not in init
+    assert getattr(BarChart.model_validate(init), field) == default
+
+
+def test_bar_null_custom_grid_lines_loads() -> None:
+    """A null for the custom grid lines reads back as no grid lines."""
+    model = BarChart(title="t", data=DATA).serialize_model()
+    model["metadata"]["visualize"]["custom-grid-lines"] = None
+    init = BarChart.deserialize_model(model)
+    assert BarChart.model_validate(init).custom_grid_lines == []

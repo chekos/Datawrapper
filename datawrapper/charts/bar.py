@@ -503,18 +503,20 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         visualize = metadata.get("visualize", {})
         axes = metadata.get("axes", {})
 
+        # Datawrapper saves "not set" as null for text settings, so a null keeps
+        # the default instead of failing validation.
         # Labels
         if "labels" in axes:
             init_data["label_column"] = axes["labels"]
-        if "label-alignment" in visualize:
+        if visualize.get("label-alignment") is not None:
             init_data["label_alignment"] = visualize["label-alignment"]
         if "block-labels" in visualize:
             init_data["block_labels"] = visualize["block-labels"]
         if "show-value-labels" in visualize:
             init_data["show_value_labels"] = visualize["show-value-labels"]
-        if "value-label-alignment" in visualize:
+        if visualize.get("value-label-alignment") is not None:
             init_data["value_label_alignment"] = visualize["value-label-alignment"]
-        if "value-label-format" in visualize:
+        if visualize.get("value-label-format") is not None:
             init_data["value_label_format"] = visualize["value-label-format"]
         if "swap-labels" in visualize:
             init_data["swap_labels"] = visualize["swap-labels"]
@@ -525,7 +527,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
                 visualize["replace-flags"]
             )
 
-        if "date-label-format" in visualize:
+        if visualize.get("date-label-format") is not None:
             init_data["date_label_format"] = visualize["date-label-format"]
         if "show-color-key" in visualize:
             init_data["show_color_key"] = visualize["show-color-key"]
@@ -551,13 +553,13 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
                     str(grid_lines_str)
                 )
 
-        if "tick-position" in visualize:
+        if visualize.get("tick-position") is not None:
             init_data["tick_position"] = visualize["tick-position"]
-        if "axis-label-format" in visualize:
+        if visualize.get("axis-label-format") is not None:
             init_data["axis_label_format"] = visualize["axis-label-format"]
 
         # Appearance
-        if "base-color" in visualize:
+        if visualize.get("base-color") is not None:
             init_data["base_color"] = visualize["base-color"]
         # Saving writes colors = color_column or label_column, so a "colors" entry
         # that equals the label column means no color column was set.

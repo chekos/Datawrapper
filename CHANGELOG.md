@@ -184,6 +184,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A bar chart whose Datawrapper settings hold `null` for a text setting now loads
+  (fixes #651). Datawrapper saves `null` for `axis-label-format` on some charts, and
+  the same could happen for the value and date label formats, label and value label
+  alignment, tick position and base color. A `null` now keeps the default, as it
+  already does for stacked bar and arrow charts.
 - A scatter plot saved by the library now looks the same as one left to
   Datawrapper's defaults (fixes #636). The cause was a missing setting:
   Datawrapper draws the points at a different size when `fixed-size` is saved
