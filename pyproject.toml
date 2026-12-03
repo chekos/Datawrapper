@@ -279,3 +279,8 @@ output = "coverage.xml"
 timeout = 300
 timeout_method = "thread"
 timeout_func_only = false
+
+[tool.check-manifest]
+ignore = [
+    ".claude/**",
+]
