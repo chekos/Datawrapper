@@ -1,0 +1,331 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "kLGuDbk3GX",
+                "row": 1,
+                "time": 1789987686122,
+                "value": "High-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "High-income"
+              },
+              {
+                "id": "RJsq8epKhF",
+                "row": 1,
+                "time": 1789987686131,
+                "value": "High-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "High-income"
+              },
+              {
+                "id": "G4c5PknMrP",
+                "row": 1,
+                "time": 1789987686133,
+                "value": "High-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "High-income"
+              },
+              {
+                "id": "KFz4rXqIbR",
+                "row": 1,
+                "time": 1789987686136,
+                "value": "High-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "High-income"
+              },
+              {
+                "id": "ySSIomXOHd",
+                "row": 2,
+                "time": 1789987694664,
+                "value": "Upper-middle-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "Upper-middle-income"
+              },
+              {
+                "id": "Q94Frpti8l",
+                "row": 2,
+                "time": 1789987694678,
+                "value": "Upper-middle-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "Upper-middle-income"
+              },
+              {
+                "id": "M2pfY5mDVJ",
+                "row": 3,
+                "time": 1789987699164,
+                "value": "Lower-middle-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "Lower-middle-income"
+              },
+              {
+                "id": "KD8labLbPD",
+                "row": 3,
+                "time": 1789987699173,
+                "value": "Lower-middle-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "Lower-middle-income"
+              },
+              {
+                "id": "DzpLcustH2",
+                "row": 4,
+                "time": 1789987702263,
+                "value": "Low-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "Low-income"
+              },
+              {
+                "id": "QF90EPsSMm",
+                "row": 4,
+                "time": 1789987702275,
+                "value": "Low-income countries",
+                "column": 0,
+                "ignored": false,
+                "previous": "Low-income"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              3,
+              2,
+              4,
+              5,
+              6
+            ],
+            "column-format": {
+              "Pigmeat": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " kg",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Poultry": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " kg",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "All meat": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Other meats": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Sheep & goat": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Beef & buffalo": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " kg",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Our World in Data",
+            "source-url": "https://ourworldindata.org/grapher/per-capita-meat-consumption-by-type-kilograms-per-year?tab=table&tableFilter=incomeGroups",
+            "intro": "Kilograms per year per capita",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "lines": {},
+            "rules": true,
+            "thick": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Poultry",
+            "overlays": [],
+            "color-key": true,
+            "sort-bars": false,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "grid-lines": "show",
+            "sort-values": false,
+            "valueLabels": {
+              "show": "hover",
+              "enabled": true,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": true,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Pigmeat": "#6b3859",
+                "Poultry": "#d68642",
+                "Beef & buffalo": "#aa3337"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {
+                "Pigmeat": "Pork"
+              },
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "series-padding": 60,
+            "show-color-key": true,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "value-label-alignment": "right",
+            "value-label-visibility": "always"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 595,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "chart-height": 469,
+            "force-attribution": true,
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"High-income countries eat about ten times as much meat per person as low-income ones\" aria-label=\"Grouped Bars\" id=\"datawrapper-chart-D5SLh\" src=\"https://datawrapper.dwcdn.net/D5SLh/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"595\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"High-income countries eat about ten times as much meat per person as low-income ones\" aria-label=\"Grouped Bars\" id=\"datawrapper-chart-D5SLh\" src=\"https://datawrapper.dwcdn.net/D5SLh/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"595\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:595px\" id=\"datawrapper-vis-D5SLh\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/D5SLh/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-D5SLh\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/D5SLh/full.png\" alt=\"High-income countries eat about ten times as much meat per person as low-income ones (Grouped Bars)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "High-income countries eat about ten times as much meat per person as low-income ones",
+        "publicId": "D5SLh",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "D5SLh",
+        "type": "d3-bars-grouped",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-09-21T10:44:33.000Z",
+        "lastModifiedAt": "2026-09-21T10:55:07.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Income bracket\tPoultry\tPigmeat\tBeef & buffalo\tSheep & goat\tOther meats\tAll meat\nHigh-income\t37.1\t31.7\t20.9\t1.8\t1.3\t92.8\nUpper-middle-income\t23.2\t25.3\t10.7\t2.8\t0.6\t62.6\nLower-middle-income\t5.6\t0.9\t4.4\t2.0\t0.7\t13.5\nLow-income\t2.6\t1.7\t2.3\t1.8\t0.8\t9.3"
+}

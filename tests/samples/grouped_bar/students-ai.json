@@ -1,0 +1,255 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              2,
+              1
+            ],
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "YouGov",
+            "source-url": "https://yougov.co.uk/society/articles/52855-how-are-uk-students-really-using-ai",
+            "intro": "How U.K. university students said they used generative AI in their schoolwork:",
+            "byline": "Elliot Bentley",
+            "aria-description": "A bar chart showing what percentage of students said they used generative AI in their schoolwork, grouped by the student's gender. Female students are less likely to use AI tools in graded work such as essays, but use it for tasks such as summarising sources at the same rates as male students.",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/Nix5Q",
+              "auto": false
+            },
+            "lines": {},
+            "rules": true,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Male",
+            "overlays": [],
+            "sort-bars": true,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "range-ends": {
+              "shape": "circle",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "start",
+              "enabled": true
+            },
+            "base-color2": 3,
+            "mirror-bars": false,
+            "range-color": "fixed",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "custom",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": true,
+            "show-tooltips": true,
+            "tick-position": "bottom",
+            "totals-labels": false,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Male": "#b8e0eb",
+                "Female": "#c56e53"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "highlight-range": false,
+            "label-alignment": "left",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 263,
+                "dy": 23.5,
+                "id": "gtF46razPX",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"background:#c56e53; padding:1px 4px; color:#ffffff; box-decoration-break: clone;\">Female students</b> are less likely to use AI tools in graded work.",
+                "align": "br",
+                "color": "#494949",
+                "width": 47.57805775099773,
+                "italic": false,
+                "position": {
+                  "x": "10.7802",
+                  "rowIndex": 0,
+                  "rowOffset": -14
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 147,
+                "dy": 34.5,
+                "id": "mfTnTt6HwN",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"background:#c56e53; padding:1px 4px; color:#ffffff; box-decoration-break: clone;\">Female students</b> are less likely to use AI tools in graded work.",
+                "align": "br",
+                "color": "#494949",
+                "width": 59.73157134007846,
+                "italic": false,
+                "position": {
+                  "x": "14.0004",
+                  "rowIndex": 0,
+                  "rowOffset": -11
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#cccccc",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "independent-scales": false,
+            "range-value-labels": "both",
+            "space-between-cols": 10,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0%",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "value-label-alignment": "right",
+            "totals-labels-position": "before",
+            "value-label-visibility": "always"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 320,
+            "embed-height": 490,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "chart-height": 376,
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"How students are using AI\" aria-label=\"Grouped Bars\" id=\"datawrapper-chart-Nix5Q\" src=\"https://datawrapper.dwcdn.net/Nix5Q/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"490\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"How students are using AI\" aria-label=\"Grouped Bars\" id=\"datawrapper-chart-Nix5Q\" src=\"https://datawrapper.dwcdn.net/Nix5Q/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"320\" height=\"490\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:490px\" id=\"datawrapper-vis-Nix5Q\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Nix5Q/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Nix5Q\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Nix5Q/full.png\" alt=\"A bar chart showing what percentage of students said they used generative AI in their schoolwork, grouped by the student's gender. Female students are less likely to use AI tools in graded work such as essays, but use it for tasks such as summarising sources at the same rates as male students.\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": "Note: Among students who say they ever use AI for work or study towards their course."
+          },
+          "custom": {}
+        },
+        "title": "How students are using AI",
+        "publicId": "Nix5Q",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "Nix5Q",
+        "type": "d3-bars-grouped",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-01-08T10:42:26.000Z",
+        "lastModifiedAt": "2026-01-08T15:50:36.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "\tMale\tFemale\nCreated a graded essay or coursework, and submitted without editing\t9\t2\nCreated a graded essay or coursework, but edited it before submitting\t17\t8\nCreated content for non-graded work\t26\t23\nSummarised sources\t68\t69\nIdentified relevant sources for a topic\t56\t54\nPracticed debating arguments with\t23\t15\nAsked it to explain concepts\t82\t80"
+}
