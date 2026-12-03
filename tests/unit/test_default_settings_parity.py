@@ -32,9 +32,6 @@ SNAPSHOT = json.loads(
 # same chart for seven of the eight classes (issue 633).
 EMPTY_TEXT = "Library saves empty text; Datawrapper's definition says {}. Same picture."
 
-# Different value, not yet checked against a live render.
-UNCHECKED = "Not yet checked with a live render of both versions."
-
 # Keyed by class name, then dotted setting name. Each value is the reason.
 KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
     "BarChart": {
@@ -66,9 +63,15 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
             "Definition says 60 but Datawrapper draws the equivalent of 30; "
             "the library follows what is drawn."
         ),
-        # Different kind of value; neither was compared against a live render.
-        "grid-lines": f"Library saves True, definition says 'show'. {UNCHECKED}",
-        "grid-lines-x.type": f"Library saves empty text, definition says 'ticks'. {UNCHECKED}",
+        # Different way of writing the same thing.
+        "grid-lines": (
+            "Library saves True, definition says 'show'; a live render drew "
+            "the same picture for both (and for nothing saved)."
+        ),
+        "grid-lines-x.type": (
+            "Library saves empty text, definition says 'ticks'; with the x grid "
+            "off, a live render drew the same picture for both."
+        ),
     },
     "LineChart": {
         "tooltip-number-format": EMPTY_TEXT.format("null"),

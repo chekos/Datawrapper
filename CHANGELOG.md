@@ -197,6 +197,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Fetching a column chart whose `grid-lines` setting is the text `"show"` (Datawrapper's
+  own default) or any other text no longer fails. Datawrapper hides the horizontal grid
+  only when the value is `false`; a live render showed `true`, `"show"`, `"hide"`,
+  `"off"`, `"on"`, `"none"`, `"ticks"` and an unset value all draw the same grid. They now
+  read as `y_grid=True`. What the library writes is unchanged.
 - The legacy client's `update_my_account()`, `update_my_settings()`, `update_workspace()`,
   `update_workspace_team()`, `update_user()` and `update_settings()` now raise
   `InvalidRequestError` instead of a bare `Exception` when the updates are empty or a
