@@ -41,8 +41,9 @@ chart.update()
 chained. The chart classes call the older client methods inside, and they hide
 those methods' warnings so people using the chart classes never see them.
 
-The eight chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `ColumnChart`,
-`LineChart`, `MultipleColumnChart`, `ScatterPlot` and `StackedBarChart`.
+The nine chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `ColumnChart`,
+`GroupedBarChart`, `LineChart`, `MultipleColumnChart`, `ScatterPlot` and
+`StackedBarChart`.
 
 ## Where things live
 
@@ -95,7 +96,7 @@ Look in that file for the current list.
 
 ## Annotations
 
-All eight chart classes share `AnnotationsMixin`. It provides two fields,
+All nine chart classes share `AnnotationsMixin`. It provides two fields,
 `text_annotations` and `range_annotations`, and two helpers:
 
 - `_serialize_annotations()` returns `text-annotations` and `range-annotations` for

@@ -73,9 +73,9 @@ columns to numbers.
 
 ### Color and grouping settings
 
-For bar, column, scatter, arrow, stacked bar and multiple column charts, Datawrapper
+For bar, grouped bar, column, scatter, arrow, stacked bar and multiple column charts, Datawrapper
 stores whether the colors come from a column of the data (`color-by-column`)
-separately from the map of custom colors. Bar, arrow and stacked bar charts do the
+separately from the map of custom colors. Bar, grouped bar, arrow and stacked bar charts do the
 same for grouping (`group-by-column`). A fetched chart keeps both as they were,
 because turning them on changes how a chart is drawn. They are available as
 `color_by_column` and `group_by_column`, and when you do not set them they follow the

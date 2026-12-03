@@ -8,6 +8,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Grouped bar charts: the new `GroupedBarChart` class for Datawrapper's `d3-bars-grouped`
+  type, so `get_chart()` now returns it for those charts instead of a plain base chart.
+  It reads and writes the five published Datawrapper example charts exactly. It adds
+  `value_label_visibility` (show the value labels always, or only on hover), and text
+  notes (`GroupedBarTextAnnotation`) that are placed by `row_index` and `row_offset`,
+  like Datawrapper does. A chart that does not set a setting saves what Datawrapper
+  saves, and a live render showed it looks the same as a chart with nothing saved.
 - Text and range annotations on arrow charts: `ArrowChart.text_annotations` and
   `range_annotations`, with `ArrowTextAnnotation` and `ArrowRangeAnnotation`. An arrow
   chart has no y axis, so text is placed by `group`, `row_index` and `row_offset`
