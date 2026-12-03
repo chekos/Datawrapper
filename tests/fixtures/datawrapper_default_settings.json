@@ -1,0 +1,1367 @@
+{
+  "note": "Datawrapper's own default settings for each chart type, from GET /v3/visualizations/{id} (defaultMetadata). Refresh with scripts/refresh_default_settings.py. Fetched 2026-12-03.",
+  "types": {
+    "column-chart": {
+      "defaultMetadata": {
+        "absolute-scale": false,
+        "bar-padding": 60,
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "excludeFromKey": [],
+          "map": {}
+        },
+        "compare": {
+          "differenceLabel": true,
+          "enabled": false
+        },
+        "custom-range": [
+          "",
+          ""
+        ],
+        "custom-range-x": [
+          "",
+          ""
+        ],
+        "custom-ticks": "",
+        "custom-ticks-x": "",
+        "disable-tabs": true,
+        "grid-lines": "show",
+        "grid-lines-x": {
+          "enabled": false,
+          "type": "ticks"
+        },
+        "negativeColor": {
+          "enabled": false,
+          "value": null
+        },
+        "overlays": [],
+        "plotHeightFixed": 300,
+        "plotHeightMode": "fixed",
+        "plotHeightRatio": 0.5,
+        "range-annotations": [],
+        "reverse-order": false,
+        "rotate-labels": "auto",
+        "show-color-key": false,
+        "sort-by": "first",
+        "sort-values": false,
+        "stack-color-legend": false,
+        "text-annotations": [],
+        "valueLabels": {
+          "enabled": true,
+          "format": null,
+          "placement": "outside",
+          "preventOverlap": true,
+          "show": "hover"
+        },
+        "x-grid-format": "auto",
+        "xGridAlignment": "baseline",
+        "y-grid-format": "0,0.[00]",
+        "yAxisLabels": {
+          "alignment": "left",
+          "enabled": true,
+          "placement": "outside"
+        }
+      },
+      "id": "column-chart",
+      "namespace": "chart",
+      "title": "Column Chart"
+    },
+    "d3-area": {
+      "defaultMetadata": {
+        "area-opacity": 0.5,
+        "area-separator-color": 0,
+        "area-separator-lines": false,
+        "base-color": 0,
+        "color-category": {
+          "map": {}
+        },
+        "custom-range-x": [
+          "",
+          ""
+        ],
+        "custom-range-y": [
+          "",
+          ""
+        ],
+        "custom-ticks-x": "",
+        "custom-ticks-y": "",
+        "interpolation": "linear",
+        "plotHeightFixed": 300,
+        "plotHeightMode": "fixed",
+        "plotHeightRatio": 0.5,
+        "range-annotations": [],
+        "reverse-color-legend": false,
+        "show-color-key": true,
+        "show-tooltips": true,
+        "sort-areas": "keep",
+        "stack-areas": true,
+        "stack-color-legend": false,
+        "stack-to-100": false,
+        "text-annotations": [],
+        "tooltip-number-format": null,
+        "tooltip-x-format": null,
+        "x-grid": "off",
+        "x-grid-format": "auto",
+        "y-grid": "on",
+        "y-grid-format": "0,0.[00]",
+        "y-grid-label-align": "left",
+        "y-grid-labels": "auto"
+      },
+      "id": "d3-area",
+      "namespace": "chart",
+      "title": "d3-area / title"
+    },
+    "d3-arrow-plot": {
+      "defaultMetadata": {
+        "axis-label-format": null,
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "map": {}
+        },
+        "custom-grid-lines": "",
+        "custom-range": [
+          "",
+          ""
+        ],
+        "date-label-format": "YYYY",
+        "group-by-column": false,
+        "label-alignment": "left",
+        "range-annotations": [],
+        "range-extent": "nice",
+        "range-value-labels": "start",
+        "replace-flags": {
+          "enabled": false,
+          "style": "4x3"
+        },
+        "reverse-order": false,
+        "show-arrow-key": false,
+        "show-color-key": false,
+        "show-group-labels": true,
+        "show-value-labels": true,
+        "sort-range": {
+          "by": "start",
+          "enabled": false
+        },
+        "stack-color-legend": false,
+        "text-annotations": [],
+        "thick-arrows": false,
+        "tick-position": "bottom",
+        "value-label-format": "0,0.[00]",
+        "valueLabelFormatPercentage": "0.[0]%"
+      },
+      "id": "d3-arrow-plot",
+      "namespace": "chart",
+      "title": "Arrow plot"
+    },
+    "d3-bars": {
+      "defaultMetadata": {
+        "axis-label-format": null,
+        "background": false,
+        "base-color": 0,
+        "block-labels": false,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "excludeFromKey": [],
+          "map": {}
+        },
+        "custom-grid-lines": "",
+        "custom-range": [
+          "",
+          ""
+        ],
+        "date-label-format": "YYYY",
+        "force-grid": false,
+        "group-by-column": false,
+        "label-alignment": "left",
+        "range-annotations": [],
+        "replace-flags": {
+          "enabled": false,
+          "style": "4x3"
+        },
+        "reverse-order": false,
+        "rules": false,
+        "show-category-labels": true,
+        "show-color-key": false,
+        "show-group-labels": true,
+        "show-value-labels": true,
+        "sort-bars": false,
+        "stack-color-legend": false,
+        "swap-labels": false,
+        "text-annotations": [],
+        "thick": false,
+        "tick-position": "top",
+        "value-label-alignment": "left",
+        "value-label-format": "0,0.[00]"
+      },
+      "id": "d3-bars",
+      "namespace": "chart",
+      "title": "Bar chart"
+    },
+    "d3-bars-bullet": {
+      "defaultMetadata": {
+        "base-color": 0,
+        "base-color2": 1,
+        "custom-grid-lines": "",
+        "custom-range": [
+          "",
+          ""
+        ],
+        "date-label-format": "YYYY",
+        "group-by-column": false,
+        "label-alignment": "left",
+        "range-annotations": [],
+        "replace-flags": {
+          "enabled": false,
+          "style": "4x3"
+        },
+        "reverse-order": false,
+        "rules": false,
+        "show-color-key": true,
+        "show-group-labels": true,
+        "stack-color-legend": false,
+        "text-annotations": [],
+        "thick": false,
+        "tick-position": "top",
+        "value-label-format": "0,0.[00]"
+      },
+      "id": "d3-bars-bullet",
+      "namespace": "chart",
+      "title": "Bullet bars"
+    },
+    "d3-bars-grouped": {
+      "defaultMetadata": {
+        "axis-label-format": null,
+        "background": false,
+        "base-color": 0,
+        "block-labels": false,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "map": {}
+        },
+        "custom-grid-lines": "",
+        "custom-range": [
+          "",
+          ""
+        ],
+        "date-label-format": "YYYY",
+        "force-grid": false,
+        "group-by-column": false,
+        "label-alignment": "left",
+        "range-annotations": [],
+        "replace-flags": {
+          "enabled": false,
+          "style": "4x3"
+        },
+        "reverse-order": false,
+        "rules": false,
+        "show-color-key": true,
+        "show-group-labels": true,
+        "show-value-labels": true,
+        "stack-color-legend": false,
+        "text-annotations": [],
+        "thick": false,
+        "tick-position": "top",
+        "value-label-alignment": "left",
+        "value-label-format": "0,0.[00]",
+        "value-label-visibility": "always"
+      },
+      "id": "d3-bars-grouped",
+      "namespace": "chart",
+      "title": "grouped bars"
+    },
+    "d3-bars-split": {
+      "defaultMetadata": {
+        "background": true,
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "map": {}
+        },
+        "compact-group-labels": false,
+        "custom-range": [
+          "",
+          ""
+        ],
+        "date-label-format": "YYYY",
+        "group-by-column": false,
+        "independent-scales": false,
+        "label-alignment": "left",
+        "mirror-bars": false,
+        "range-annotations": [],
+        "replace-flags": {
+          "enabled": false,
+          "style": "4x3"
+        },
+        "reverse-order": false,
+        "rules": false,
+        "show-color-key": false,
+        "show-group-labels": true,
+        "show-value-labels": true,
+        "sort-bars": false,
+        "space-between-cols": 10,
+        "stack-color-legend": false,
+        "text-annotations": [],
+        "thick": false,
+        "tick-position": "top",
+        "value-label-alignment": "left",
+        "value-label-format": "0,0.[00]"
+      },
+      "id": "d3-bars-split",
+      "namespace": "chart",
+      "title": "Split bars"
+    },
+    "d3-bars-stacked": {
+      "defaultMetadata": {
+        "axis-label-format": null,
+        "base-color": 0,
+        "block-labels": false,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "map": {}
+        },
+        "custom-grid-lines": "",
+        "custom-range": [
+          "",
+          ""
+        ],
+        "date-label-format": "YYYY",
+        "force-grid": false,
+        "group-by-column": false,
+        "label-alignment": "left",
+        "range-annotations": [],
+        "replace-flags": {
+          "enabled": false,
+          "style": "4x3"
+        },
+        "reverse-order": false,
+        "rules": false,
+        "show-color-key": true,
+        "show-group-labels": true,
+        "show-value-labels": true,
+        "stack-color-legend": false,
+        "stack-percentages": false,
+        "stack-show-absolute": false,
+        "swap-labels": false,
+        "text-annotations": [],
+        "thick": false,
+        "tick-position": "top",
+        "totals-labels": false,
+        "totals-labels-position": "before",
+        "value-label-format": "0,0.[00]",
+        "value-label-mode": "left",
+        "value-label-visibility": "always"
+      },
+      "id": "d3-bars-stacked",
+      "namespace": "chart",
+      "title": "stacked bars"
+    },
+    "d3-donuts": {
+      "defaultMetadata": {
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "map": {}
+        },
+        "color_key": {
+          "enabled": true,
+          "label_values": false,
+          "position": "top",
+          "stack": false
+        },
+        "donut_center_label": {
+          "custom_text": null,
+          "enabled": false,
+          "single_selected_row": null,
+          "total_text": null,
+          "type": "total"
+        },
+        "donut_hole_size": 50,
+        "group": {
+          "num_slices": 5,
+          "text": null
+        },
+        "inside_labels": {
+          "enabled": true
+        },
+        "label_text_slices": true,
+        "label_values_slices": true,
+        "outside_labels": {
+          "color": false,
+          "edge": false,
+          "enabled": false
+        },
+        "pie_size": {
+          "inside_labels": 75,
+          "outside_labels": 50
+        },
+        "show_percent": false,
+        "slice_order": "descending",
+        "value-label-format": "0,0.[00]"
+      },
+      "id": "d3-donuts",
+      "namespace": "chart",
+      "title": "donuts-title"
+    },
+    "d3-dot-plot": {
+      "defaultMetadata": {
+        "axis-label-format": null,
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "map": {}
+        },
+        "custom-grid-lines": "",
+        "custom-range": [
+          "",
+          ""
+        ],
+        "date-label-format": "YYYY",
+        "group-by-column": false,
+        "highlight-range": false,
+        "label-alignment": "left",
+        "range-annotations": [],
+        "range-extent": "nice",
+        "replace-flags": {
+          "enabled": false,
+          "style": "4x3"
+        },
+        "reverse-order": false,
+        "show-color-key": false,
+        "show-group-labels": true,
+        "show-value-labels": true,
+        "stack-color-legend": false,
+        "text-annotations": [],
+        "tick-position": "top",
+        "value-label-format": "0,0.[00]"
+      },
+      "id": "d3-dot-plot",
+      "namespace": "chart",
+      "title": "Dot plot"
+    },
+    "d3-lines": {
+      "defaultMetadata": {
+        "base-color": 0,
+        "color-category": {
+          "map": {}
+        },
+        "connector-lines": true,
+        "custom-area-fills": [],
+        "custom-range-x": [
+          "",
+          ""
+        ],
+        "custom-range-y": [
+          "",
+          ""
+        ],
+        "custom-ticks-x": "",
+        "custom-ticks-y": "",
+        "interpolation": "linear",
+        "label-colors": false,
+        "labelMargin": {
+          "autoMobile": true,
+          "custom": false,
+          "size": 50
+        },
+        "lines": {},
+        "plotHeightFixed": 300,
+        "plotHeightMode": "fixed",
+        "plotHeightRatio": 0.5,
+        "range-annotations": [],
+        "scale-y": "linear",
+        "show-tooltips": true,
+        "text-annotations": [],
+        "tooltip-number-format": null,
+        "tooltip-x-format": null,
+        "value-label-colors": true,
+        "value-labels-format": null,
+        "x-grid": "off",
+        "x-grid-format": "auto",
+        "y-grid": "on",
+        "y-grid-format": "auto",
+        "y-grid-label-align": "left",
+        "y-grid-labels": "auto",
+        "y-grid-subdivide": true
+      },
+      "id": "d3-lines",
+      "namespace": "chart",
+      "title": "d3-lines / title"
+    },
+    "d3-maps-choropleth": {
+      "defaultMetadata": {
+        "avoid-label-overlap": true,
+        "colorscale": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "colors": [],
+          "customStops": [],
+          "interpolation": "equidistant",
+          "map": {},
+          "mode": "continuous",
+          "palette": 0,
+          "rangeCenter": "",
+          "rangeMax": "",
+          "rangeMin": "",
+          "stopCount": 5,
+          "stops": "equidistant"
+        },
+        "hide-empty-regions": false,
+        "labels": {
+          "enabled": false,
+          "max": 1,
+          "places": [],
+          "type": "places"
+        },
+        "legends": {
+          "color": {
+            "customLabels": [],
+            "enabled": true,
+            "hideItems": [],
+            "interactive": false,
+            "labelCenter": "medium",
+            "labelMax": "high",
+            "labelMin": "low",
+            "labels": "ranges",
+            "offsetX": 0,
+            "offsetY": 0,
+            "orientation": "horizontal",
+            "position": "above",
+            "reverse": false,
+            "size": 170,
+            "title": "",
+            "titleEnabled": false
+          },
+          "combined": {
+            "orientation": "horizontal"
+          },
+          "pattern": {
+            "enabled": true,
+            "interactive": false,
+            "offsetX": 0,
+            "offsetY": 0,
+            "orientation": "horizontal",
+            "position": "above",
+            "size": 170,
+            "title": "",
+            "titleEnabled": false,
+            "useColorLegendPosition": true
+          }
+        },
+        "map-align": "center",
+        "map-label-format": "0,0.[00]",
+        "map-padding": 0,
+        "mapView": "full",
+        "mapViewCropPadding": 10,
+        "max-map-height": 650,
+        "min-label-zoom": 1,
+        "miniMap": {
+          "enabled": false,
+          "innerBorders": false,
+          "offsetX": 1,
+          "offsetY": 1,
+          "position": "bottom-left",
+          "size": 120,
+          "type": "region"
+        },
+        "patterns": {
+          "colorType": "auto-contrast",
+          "enabled": false,
+          "map": {},
+          "opacity": 50,
+          "order": []
+        },
+        "text-annotations": [],
+        "tooltip": {
+          "body": "%REGION_VALUE%",
+          "enabled": true,
+          "sticky": true,
+          "title": "%REGION_NAME%"
+        },
+        "zoom-button-pos": "br",
+        "zoomable": false
+      },
+      "id": "d3-maps-choropleth",
+      "namespace": "map",
+      "title": "vis-d3-maps / Choropleth map"
+    },
+    "d3-maps-symbols": {
+      "defaultMetadata": {
+        "arrow-angle-type": "symmetric",
+        "arrow-opposed-angle": 20,
+        "arrow-symmetric-angle": 65,
+        "blend-multiply": false,
+        "clusterTooltip": {
+          "body": "",
+          "enabled": false,
+          "sticky": true,
+          "title": ""
+        },
+        "clustering": {
+          "aggregation": "none",
+          "color": 0,
+          "enabled": false,
+          "gridSize": 15,
+          "iterations": 4,
+          "showCount": true,
+          "size": 24,
+          "tolerance": 0,
+          "type": "noverlap"
+        },
+        "colorscale": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "colors": [],
+          "customStops": [],
+          "interpolation": "equidistant",
+          "map": {},
+          "mode": "continuous",
+          "palette": 0,
+          "rangeCenter": "",
+          "rangeMax": "",
+          "rangeMin": "",
+          "stopCount": 5,
+          "stops": "equidistant"
+        },
+        "fixed-size": 10,
+        "labels": {
+          "enabled": false,
+          "max": 1,
+          "places": [],
+          "type": "places"
+        },
+        "legends": {
+          "color": {
+            "customLabels": [],
+            "enabled": true,
+            "hideItems": [],
+            "interactive": false,
+            "labelCenter": "medium",
+            "labelMax": "high",
+            "labelMin": "low",
+            "labels": "ranges",
+            "offsetX": 0,
+            "offsetY": 0,
+            "orientation": "horizontal",
+            "position": "above",
+            "reverse": false,
+            "size": 170,
+            "title": "",
+            "titleEnabled": false
+          },
+          "size": {
+            "divergingTitle": {
+              "negative": "",
+              "positive": ""
+            },
+            "enabled": true,
+            "labelFormat": "auto",
+            "labelPosition": "right",
+            "offsetX": 0,
+            "offsetY": 0,
+            "position": "above",
+            "showValues": true,
+            "title": null,
+            "titleEnabled": false,
+            "titlePosition": "left",
+            "titleWidth": 200,
+            "type": "stacked",
+            "values": null,
+            "valuesSetting": "auto"
+          }
+        },
+        "map-align": "center",
+        "map-padding": 0,
+        "mapView": "full",
+        "mapViewCropPadding": 10,
+        "max-map-height": 650,
+        "max-size": 40,
+        "min-label-zoom": 1,
+        "miniMap": {
+          "enabled": false,
+          "innerBorders": false,
+          "offsetX": 1,
+          "offsetY": 1,
+          "position": "bottom-left",
+          "size": 120,
+          "type": "region"
+        },
+        "responsive-symbol-size": false,
+        "symbol-color": 0,
+        "symbol-opacity": 0.85,
+        "symbol-shape": "circle",
+        "symbol-stroke": {
+          "color": "#000000",
+          "enabled": true,
+          "mode": "fixed",
+          "opacity": 0.5
+        },
+        "text-annotations": [],
+        "tooltip": {
+          "body": "",
+          "enabled": false,
+          "sticky": true,
+          "title": ""
+        },
+        "zoom-button-pos": "br",
+        "zoomable": false
+      },
+      "id": "d3-maps-symbols",
+      "namespace": "map",
+      "title": "vis-d3-maps / symbol map"
+    },
+    "d3-multiple-donuts": {
+      "defaultMetadata": {
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "map": {}
+        },
+        "color_key": {
+          "enabled": true,
+          "position": "top",
+          "stack": false
+        },
+        "donut_center_label": {
+          "enabled": false,
+          "single_selected_row": null,
+          "total_text": null,
+          "type": "total"
+        },
+        "donut_hole_size": 50,
+        "group": {
+          "num_slices": 5,
+          "text": null
+        },
+        "inside_labels": {
+          "enabled": true
+        },
+        "pie_size": {
+          "inside_labels": 75
+        },
+        "show_percent": false,
+        "slice_order": "descending",
+        "small_multiples": {
+          "group_value_label": {
+            "enabled": false,
+            "single_selected_row": null,
+            "total_text": null,
+            "type": "total"
+          },
+          "min_col_grid_width": 120
+        },
+        "value-label-format": "0,0.[00]"
+      },
+      "id": "d3-multiple-donuts",
+      "namespace": "chart",
+      "title": "multiple-donuts-title"
+    },
+    "d3-multiple-pies": {
+      "defaultMetadata": {
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "map": {}
+        },
+        "color_key": {
+          "enabled": true,
+          "position": "top",
+          "stack": false
+        },
+        "group": {
+          "num_slices": 5,
+          "text": null
+        },
+        "inside_labels": {
+          "enabled": true
+        },
+        "pie_size": {
+          "inside_labels": 75
+        },
+        "show_percent": false,
+        "slice_order": "descending",
+        "small_multiples": {
+          "group_value_label": {
+            "enabled": false,
+            "single_selected_row": null,
+            "total_text": null,
+            "type": "total"
+          },
+          "min_col_grid_width": 120
+        },
+        "value-label-format": "0,0.[00]"
+      },
+      "id": "d3-multiple-pies",
+      "namespace": "chart",
+      "title": "multiple-pies-title"
+    },
+    "d3-pies": {
+      "defaultMetadata": {
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "map": {}
+        },
+        "color_key": {
+          "enabled": true,
+          "label_values": false,
+          "position": "top",
+          "stack": false
+        },
+        "group": {
+          "num_slices": 5,
+          "text": null
+        },
+        "inside_labels": {
+          "enabled": true
+        },
+        "label_text_slices": true,
+        "label_values_slices": true,
+        "outside_labels": {
+          "color": false,
+          "edge": false,
+          "enabled": false
+        },
+        "pie_size": {
+          "inside_labels": 75,
+          "outside_labels": 50
+        },
+        "show_percent": false,
+        "slice_order": "descending",
+        "value-label-format": "0,0.[00]"
+      },
+      "id": "d3-pies",
+      "namespace": "chart",
+      "title": "pies-title"
+    },
+    "d3-range-plot": {
+      "defaultMetadata": {
+        "axis-label-format": null,
+        "base-color": 0,
+        "base-color2": 3,
+        "custom-grid-lines": "",
+        "custom-range": [
+          "",
+          ""
+        ],
+        "date-label-format": "YYYY",
+        "fixed-range-color": "#cccccc",
+        "group-by-column": false,
+        "highlight-range": false,
+        "label-alignment": "left",
+        "legendType": "labelFirstRange",
+        "range-annotations": [],
+        "range-color": "fixed",
+        "range-ends": {
+          "enabled": true,
+          "shape": "circle"
+        },
+        "range-extent": "nice",
+        "range-value-labels": "start",
+        "replace-flags": {
+          "enabled": false,
+          "style": "4x3"
+        },
+        "reverse-order": false,
+        "show-color-key": false,
+        "show-group-labels": true,
+        "show-value-labels": true,
+        "sort-range": {
+          "by": "start",
+          "enabled": false
+        },
+        "text-annotations": [],
+        "tick-position": "bottom",
+        "value-label-format": "0,0.[00]",
+        "valueLabelFormatPercentage": "0.[0]%"
+      },
+      "id": "d3-range-plot",
+      "namespace": "chart",
+      "title": "Range plot"
+    },
+    "d3-scatter-plot": {
+      "defaultMetadata": {
+        "add-labels": [],
+        "auto-labels": true,
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "map": {},
+          "palette": []
+        },
+        "color-outline": "#fff",
+        "custom-line": {
+          "pt-from": [
+            "",
+            ""
+          ],
+          "pt-to": [
+            "",
+            ""
+          ],
+          "unlimited": false
+        },
+        "custom-lines": "",
+        "fixed-size": 5,
+        "fixed-symbol": "symbolCircle",
+        "highlight-labeled": true,
+        "hover-highlight": true,
+        "label-format": "auto",
+        "legend-offset-x": 0,
+        "legend-offset-y": 0,
+        "max-size": 10,
+        "opacity": 1,
+        "outlines": false,
+        "plotHeightFixed": 300,
+        "plotHeightMode": "fixed",
+        "plotHeightRatio": 0.5,
+        "range-annotations": [],
+        "regression": false,
+        "regression-method": "linear",
+        "responsive-symbol-size": false,
+        "shape": "fixed",
+        "shape-size-version": 1,
+        "show-color-key": false,
+        "show-size-legend": false,
+        "size": "fixed",
+        "size-legend-label-format": "auto",
+        "size-legend-label-position": "right",
+        "size-legend-position": "above",
+        "size-legend-title": null,
+        "size-legend-title-enabled": true,
+        "size-legend-title-position": "left",
+        "size-legend-title-width": 200,
+        "size-legend-type": "stacked",
+        "size-legend-values": null,
+        "size-legend-values-setting": "auto",
+        "stack-color-legend": false,
+        "symbol": {},
+        "text-annotations": [],
+        "tooltip": {
+          "body": "",
+          "enabled": true,
+          "sticky": false,
+          "title": ""
+        },
+        "x-axis": {
+          "log": false,
+          "range": [
+            "",
+            ""
+          ],
+          "ticks": []
+        },
+        "x-format": "auto",
+        "x-grid-lines": "on",
+        "x-pos": "bottom",
+        "y-axis": {
+          "log": false,
+          "range": [
+            "",
+            ""
+          ],
+          "ticks": []
+        },
+        "y-format": "auto",
+        "y-grid-lines": "on",
+        "y-pos": "left"
+      },
+      "id": "d3-scatter-plot",
+      "namespace": "chart",
+      "title": "scatter plot"
+    },
+    "election-donut-chart": {
+      "defaultMetadata": {
+        "base-color": 0,
+        "color-category": {
+          "map": {}
+        },
+        "color_key": {
+          "enabled": false,
+          "label_values": false,
+          "stack": false
+        },
+        "group": {
+          "num_slices": 5,
+          "text": null
+        },
+        "label_text_slices": true,
+        "label_values_slices": true,
+        "number-format": "0,0.[00]",
+        "sort-values": true
+      },
+      "id": "election-donut-chart",
+      "namespace": "chart",
+      "title": "election-donut"
+    },
+    "grouped-column-chart": {
+      "defaultMetadata": {
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "excludeFromKey": [],
+          "map": {}
+        },
+        "color-key": true,
+        "custom-range": [
+          "",
+          ""
+        ],
+        "custom-ticks": "",
+        "grid-lines": "show",
+        "grid-lines-x": {
+          "enabled": false,
+          "type": "ticks"
+        },
+        "plotHeightFixed": 300,
+        "plotHeightMode": "fixed",
+        "plotHeightRatio": 0.5,
+        "range-annotations": [],
+        "reverse-order": false,
+        "rotate-labels": "auto",
+        "series-padding": 60,
+        "show-color-key": false,
+        "sort-by": "first",
+        "sort-values": false,
+        "stack-color-legend": false,
+        "text-annotations": [],
+        "valueLabels": {
+          "enabled": true,
+          "format": null,
+          "placement": "outside",
+          "preventOverlap": true,
+          "show": "hover"
+        },
+        "xGridAlignment": "baseline",
+        "y-grid-format": "0,0.[00]",
+        "yAxisLabels": {
+          "alignment": "left",
+          "enabled": true,
+          "placement": "outside"
+        }
+      },
+      "id": "grouped-column-chart",
+      "namespace": "chart",
+      "title": "Grouped Column Chart"
+    },
+    "locator-map": {
+      "defaultMetadata": {},
+      "id": "locator-map",
+      "namespace": "map",
+      "title": "Locator Maps"
+    },
+    "multiple-columns": {
+      "defaultMetadata": {
+        "bar-padding": 60,
+        "base-color": 0,
+        "color-by-column": false,
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "excludeFromKey": [],
+          "map": {}
+        },
+        "colorPanelTitles": false,
+        "custom-range-x": [
+          "",
+          ""
+        ],
+        "custom-range-y": [
+          "",
+          ""
+        ],
+        "custom-ticks-x": "",
+        "custom-ticks-y": "",
+        "gridColumnCount": 4,
+        "gridColumnCountMobile": 2,
+        "gridColumnMinWidth": 200,
+        "gridLayout": "fixedCount",
+        "gridRowHeightFixed": 140,
+        "gridRowHeightMode": "fixed",
+        "gridRowHeightRatio": 1,
+        "highlights": [],
+        "independentYScales": {
+          "enabled": false,
+          "rounded": true
+        },
+        "negativeColor": {
+          "enabled": false,
+          "value": null
+        },
+        "overlays": [],
+        "panelSortIndexes": {},
+        "panels": {},
+        "range-annotations": [],
+        "reverse-order": false,
+        "rotate-labels": "auto",
+        "show-color-key": false,
+        "show-tooltips": true,
+        "sort": {
+          "by": "end",
+          "enabled": false,
+          "reverse": false
+        },
+        "stack-color-legend": false,
+        "syncMultipleTooltips": true,
+        "text-annotations": [],
+        "tooltip-number-format": null,
+        "tooltip-x-format": null,
+        "valueLabels": {
+          "enabled": false,
+          "format": null,
+          "placement": "outside",
+          "preventOverlap": true
+        },
+        "x-grid": "off",
+        "x-grid-format": "auto",
+        "x-grid-labels": "on",
+        "xGridAlignment": "baseline",
+        "xGridLabelAllColumns": false,
+        "y-grid": "on",
+        "y-grid-format": "auto",
+        "y-grid-label-align": "left",
+        "y-grid-labels": "inside",
+        "yGridLabelAllColumns": false
+      },
+      "id": "multiple-columns",
+      "namespace": "chart",
+      "title": "multiple-columns / title"
+    },
+    "multiple-lines": {
+      "defaultMetadata": {
+        "areaFill": {
+          "colorNegative": "#E31A1C",
+          "enabled": false,
+          "opacity": 0.3,
+          "to": "--zero-baseline--",
+          "useLineColor": false,
+          "useMixedColors": false
+        },
+        "base-color": 0,
+        "color-category": {
+          "map": {}
+        },
+        "colorPanelTitles": false,
+        "custom-area-fills": [],
+        "custom-range-x": [
+          "",
+          ""
+        ],
+        "custom-range-y": [
+          "",
+          ""
+        ],
+        "custom-ticks-x": "",
+        "custom-ticks-y": "",
+        "datasetType": "wide",
+        "gridColumnCount": 4,
+        "gridColumnCountMobile": 2,
+        "gridColumnMinWidth": 200,
+        "gridLayout": "fixedCount",
+        "gridRowHeightFixed": 140,
+        "gridRowHeightMode": "fixed",
+        "gridRowHeightRatio": 1,
+        "independentYScales": {
+          "enabled": false,
+          "extendToZero": false,
+          "rounded": true
+        },
+        "interpolation": "linear",
+        "lines": {},
+        "panelSortIndexes": {},
+        "panels": {},
+        "range-annotations": [],
+        "scale-y": "linear",
+        "show-tooltips": true,
+        "sort": {
+          "by": "end",
+          "enabled": false,
+          "reverse": false,
+          "series": null
+        },
+        "stack-color-legend": false,
+        "symbols": {
+          "enabled": false,
+          "on": "both",
+          "onRepeatedLines": true,
+          "opacity": 1,
+          "shape": "circle",
+          "size": 3.5,
+          "style": "fill"
+        },
+        "syncMultipleTooltips": true,
+        "text-annotations": [],
+        "tooltip-number-format": null,
+        "tooltip-x-format": null,
+        "x-grid": "off",
+        "x-grid-format": "auto",
+        "xGridLabelAllColumns": false,
+        "y-grid": "on",
+        "y-grid-format": "auto",
+        "y-grid-label-align": "left",
+        "y-grid-labels": "inside",
+        "yGridLabelAllColumns": false
+      },
+      "id": "multiple-lines",
+      "namespace": "chart",
+      "title": "multiple-lines / title"
+    },
+    "stacked-column-chart": {
+      "defaultMetadata": {
+        "bar-padding": 60,
+        "base-color": 0,
+        "category": "direct",
+        "categoryLabels": {
+          "enabled": true,
+          "position": "direct"
+        },
+        "color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "excludeFromKey": [],
+          "map": {}
+        },
+        "custom-range": [
+          "",
+          ""
+        ],
+        "custom-range-x": [
+          "",
+          ""
+        ],
+        "custom-ticks": "",
+        "custom-ticks-x": "",
+        "grid-lines": "show",
+        "grid-lines-x": {
+          "enabled": false,
+          "type": "ticks"
+        },
+        "label-space": 30,
+        "plotHeightFixed": 300,
+        "plotHeightMode": "fixed",
+        "plotHeightRatio": 0.5,
+        "range-annotations": [],
+        "reverse-color-legend": false,
+        "reverse-order": false,
+        "rotate-labels": "auto",
+        "show-color-key": false,
+        "sort-by": "first",
+        "sort-values": false,
+        "stack-color-legend": false,
+        "text-annotations": [],
+        "totalsLabels": false,
+        "valueLabels": {
+          "enabled": true,
+          "format": null,
+          "placement": "outside",
+          "preventOverlap": true,
+          "show": "hover"
+        },
+        "x-grid-format": "auto",
+        "xGridAlignment": "baseline",
+        "y-grid-format": "0,0.[00]",
+        "yAxisLabels": {
+          "alignment": "left",
+          "enabled": true,
+          "placement": "outside"
+        }
+      },
+      "id": "stacked-column-chart",
+      "namespace": "chart",
+      "title": "Stacked Column Chart"
+    },
+    "tables": {
+      "defaultMetadata": {
+        "columns": {},
+        "compactMode": false,
+        "firstColumnIsSticky": false,
+        "firstRowIsHeader": false,
+        "header": {
+          "borderBottom": "2px",
+          "borderBottomColor": "#333333",
+          "borderTop": "none",
+          "borderTopColor": "#333333",
+          "style": {
+            "bold": true,
+            "fontSize": 1.1,
+            "italic": false
+          }
+        },
+        "heatmap": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "colors": [],
+          "customStops": [],
+          "hideValues": false,
+          "interpolation": "equidistant",
+          "map": {},
+          "mode": "continuous",
+          "palette": 0,
+          "rangeCenter": "",
+          "rangeMax": "",
+          "rangeMin": "",
+          "stopCount": 5,
+          "stops": "equidistant",
+          "valueTooltips": false
+        },
+        "legend": {
+          "customLabels": [],
+          "enabled": false,
+          "hideItems": [],
+          "interactive": false,
+          "labelCenter": "medium",
+          "labelMax": "high",
+          "labelMin": "low",
+          "labels": "ranges",
+          "position": "above",
+          "reverse": false,
+          "size": 170,
+          "title": "",
+          "titleEnabled": false
+        },
+        "markdown": false,
+        "mergeEmptyCells": false,
+        "mobileFallback": false,
+        "noHeader": false,
+        "pagination": {
+          "enabled": true,
+          "position": "top"
+        },
+        "perPage": 20,
+        "rows": {},
+        "searchable": false,
+        "showHeader": true,
+        "showRank": false,
+        "sortDirection": "desc",
+        "sortTable": false,
+        "striped": false
+      },
+      "id": "tables",
+      "namespace": "table",
+      "title": "table"
+    }
+  }
+}
