@@ -6,13 +6,28 @@ from pydantic import ConfigDict, Field
 
 from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelMode
-from .models import CategoryLabelsOrderMixin, ColorByColumnMixin, GroupByColumnMixin
-from .models.validators import choice_validator
-from .serializers import ColorCategory, NegativeColor, ReplaceFlags
+from .models import (
+    AnnotationsMixin,
+    CategoryLabelsOrderMixin,
+    ColorByColumnMixin,
+    GroupByColumnMixin,
+)
+from .models.validators import choice_validator, pair_validator
+from .serializers import (
+    ColorCategory,
+    CustomRange,
+    CustomTicks,
+    NegativeColor,
+    ReplaceFlags,
+)
 
 
 class StackedBarChart(
-    CategoryLabelsOrderMixin, ColorByColumnMixin, GroupByColumnMixin, BaseChart
+    AnnotationsMixin,
+    CategoryLabelsOrderMixin,
+    ColorByColumnMixin,
+    GroupByColumnMixin,
+    BaseChart,
 ):
     """A Pydantic model for the Datawrapper API's stacked bar chart."""
 
@@ -181,6 +196,76 @@ class StackedBarChart(
         description="Whether to show absolute values next to percentages. Only has an effect when stack_percentages is on.",
     )
 
+    #: On which side the labels are aligned
+    label_alignment: Literal["left", "right"] = Field(
+        default="left",
+        alias="label-alignment",
+        description="On which side the labels are aligned",
+    )
+
+    #: Whether to swap labels and values
+    swap_labels: bool = Field(
+        default=False,
+        alias="swap-labels",
+        description="Whether to swap labels and values",
+    )
+
+    #: Whether to show the group labels
+    show_group_labels: bool = Field(
+        default=True,
+        alias="show-group-labels",
+        description="Whether to show the group labels",
+    )
+
+    #: Whether to draw rules between the bars
+    rules: bool = Field(
+        default=False,
+        alias="rules",
+        description="Whether to draw rules between the bars",
+    )
+
+    #: Whether to stack the color key
+    stack_color_legend: bool = Field(
+        default=False,
+        alias="stack-color-legend",
+        description="Whether to stack the color key. Only has an effect when the color key is shown.",
+    )
+
+    #: The custom range for the x axis
+    custom_range: list[Any] | tuple[Any, Any] = Field(
+        default_factory=lambda: ["", ""],
+        alias="custom-range",
+        description="The custom range for the x axis",
+    )
+
+    check_custom_range = pair_validator("custom_range")
+
+    #: Whether or not to show the x grid
+    force_grid: bool = Field(
+        default=False,
+        alias="force-grid",
+        description="Whether or not to show the x grid",
+    )
+
+    #: Set custom grid lines
+    custom_grid_lines: list[Any] = Field(
+        default_factory=list,
+        alias="custom-grid-lines",
+        description="Set custom grid lines. Shown when the x grid is on.",
+    )
+
+    #: The position of the ticks
+    tick_position: Literal["top", "bottom"] = Field(
+        default="top", alias="tick-position", description="The position of the ticks"
+    )
+
+    #: The format of the axis labels (use DateFormat or NumberFormat enum or custom format strings)
+    axis_label_format: DateFormat | NumberFormat | str = Field(
+        default="",
+        alias="axis-label-format",
+        description="The format of the axis labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
+    )
+
     #: Whether to use block labels
     block_labels: bool = Field(
         default=False,
@@ -241,9 +326,22 @@ class StackedBarChart(
                 "show-value-labels": self.show_value_labels,
                 "value-label-visibility": self.value_label_visibility,
                 "stack-show-absolute": self.stack_show_absolute,
+                "label-alignment": self.label_alignment,
+                "swap-labels": self.swap_labels,
+                "show-group-labels": self.show_group_labels,
+                "rules": self.rules,
+                "stack-color-legend": self.stack_color_legend,
+                "custom-range": CustomRange.serialize(self.custom_range),
+                "force-grid": self.force_grid,
+                "custom-grid-lines": ",".join(str(t) for t in self.custom_grid_lines),
+                "tick-position": self.tick_position,
+                "axis-label-format": self.axis_label_format,
                 "negativeColor": NegativeColor.serialize(self.negative_color),
             }
         )
+
+        # Add annotations
+        model["metadata"]["visualize"].update(self._serialize_annotations())
 
         # Add the groups column to the axes, keeping Datawrapper's own entries
         self._merge_axes(
@@ -324,6 +422,31 @@ class StackedBarChart(
             init_data["value_label_visibility"] = visualize["value-label-visibility"]
         if "stack-show-absolute" in visualize:
             init_data["stack_show_absolute"] = visualize["stack-show-absolute"]
+        if "label-alignment" in visualize:
+            init_data["label_alignment"] = visualize["label-alignment"]
+        if "swap-labels" in visualize:
+            init_data["swap_labels"] = visualize["swap-labels"]
+        if "show-group-labels" in visualize:
+            init_data["show_group_labels"] = visualize["show-group-labels"]
+        if "rules" in visualize:
+            init_data["rules"] = visualize["rules"]
+        if "stack-color-legend" in visualize:
+            init_data["stack_color_legend"] = visualize["stack-color-legend"]
+        init_data["custom_range"] = CustomRange.deserialize(
+            visualize.get("custom-range")
+        )
+        if "force-grid" in visualize:
+            init_data["force_grid"] = visualize["force-grid"]
+        # Custom grid lines come as a comma-separated string
+        if visualize.get("custom-grid-lines"):
+            init_data["custom_grid_lines"] = CustomTicks.deserialize(
+                str(visualize["custom-grid-lines"])
+            )
+        if "tick-position" in visualize:
+            init_data["tick_position"] = visualize["tick-position"]
+        # Datawrapper saves "no format" as null
+        if visualize.get("axis-label-format") is not None:
+            init_data["axis_label_format"] = visualize["axis-label-format"]
 
         # Parse negativeColor
         if "negativeColor" in visualize:
@@ -334,5 +457,7 @@ class StackedBarChart(
         # Parse groups column from axes
         if isinstance(axes, dict) and "groups" in axes:
             init_data["groups_column"] = axes["groups"]
+
+        init_data.update(cls._deserialize_annotations(visualize))
 
         return init_data
