@@ -14,6 +14,8 @@ class FailedRequestError(Exception):
         Args:
             response: The HTTP response object that reported the failure.
         """
+        #: The HTTP status code of the failed response.
+        self.status_code = response.status_code
         msg = f"Request failed with status code {response.status_code}. Response content: {response.content}"
         super().__init__(msg)
 
