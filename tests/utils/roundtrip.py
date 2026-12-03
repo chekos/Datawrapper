@@ -70,6 +70,10 @@ def sample_names(chart_dir: str) -> list[str]:
 def load_sample(chart_dir: str, name: str) -> tuple[dict[str, Any], str]:
     """Load the API-style chart metadata and the CSV data for a sample.
 
+    The table comes from the ``.csv`` file beside the sample when there is one,
+    because the ``data`` key in most sample JSON files is only a placeholder
+    (``"0-0"``). Without a ``.csv`` file, the JSON's own ``data`` is used.
+
     Args:
         chart_dir: Folder name under ``tests/samples``.
         name: Sample name without extension.
@@ -82,9 +86,12 @@ def load_sample(chart_dir: str, name: str) -> tuple[dict[str, Any], str]:
         >>> meta["type"]
         'd3-area'
     """
-    with (SAMPLES_DIR / chart_dir / f"{name}.json").open(encoding="utf-8") as f:
+    folder = SAMPLES_DIR / chart_dir
+    with (folder / f"{name}.json").open(encoding="utf-8") as f:
         raw = json.load(f)
-    return raw["chart"]["crdt"]["data"], raw["data"]
+    csv_path = folder / f"{name}.csv"
+    table = csv_path.read_text(encoding="utf-8") if csv_path.exists() else raw["data"]
+    return raw["chart"]["crdt"]["data"], table
 
 
 def build_chart(

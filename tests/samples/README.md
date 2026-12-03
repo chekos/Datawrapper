@@ -42,8 +42,10 @@ Each chart is two files in a folder named for the chart class:
 - `<name>.csv` is the chart's table, so the data is kept apart from the settings.
 
 `tests/utils/roundtrip.py` (`sample_names`, `load_sample`) finds samples by looking
-for `*.json` in a folder, and reads `chart.crdt.data` and `data` from it. Other tests
-read the `.csv` files directly.
+for `*.json` in a folder, and reads `chart.crdt.data` from it. The table comes from
+the `.csv` beside it when there is one, and from the JSON's `data` key otherwise
+(only `bar/european-turnout`, which has just the placeholder). Other tests read the
+`.csv` files directly.
 
 One exception: `bar/european-turnout.json` has no `.csv`. Its tests
 (`tests/integration/test_sample_charts.py`, `test_chart_get_method.py` and the round
