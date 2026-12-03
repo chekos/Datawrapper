@@ -1,9 +1,9 @@
-from typing import Any, Literal
+from typing import Literal
 
 from pydantic import ConfigDict, Field
 
 from .bar import BarOverlay
-from .base import BaseChart
+from .base import BaseChart, JsonObject
 from .enums import (
     DateFormat,
     GridDisplay,
@@ -21,6 +21,13 @@ from .models import (
     CustomTicksMixin,
     GridDisplayMixin,
     GridFormatMixin,
+)
+from .models.settings import (
+    InitData,
+    JsonValue,
+    SettingsReader,
+    drop_none,
+    writable_section,
 )
 from .models.validators import choice_validator, pair_validator, range_validator
 from .overlays import deserialize_overlays, serialize_overlays
@@ -193,7 +200,7 @@ class ColumnChart(
     )
 
     #: Colored bars or ranges drawn behind or over the columns
-    overlays: list[BarOverlay | dict[str, Any]] = Field(
+    overlays: list[BarOverlay | JsonObject] = Field(
         default_factory=list,
         description="Colored bars or ranges drawn behind or over the columns",
     )
@@ -276,7 +283,7 @@ class ColumnChart(
     check_custom_ranges = pair_validator("custom_range_x", "custom_range_y")
 
     @classmethod
-    def _deserialize_grid_config(cls, visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_grid_config(cls, visualize: JsonObject) -> InitData:
         """Override to handle ColumnChart-specific grid fields.
 
         ColumnChart uses different API fields than other charts:
@@ -286,26 +293,44 @@ class ColumnChart(
           hides the grid only when the value is false: true, "show" (its own
           default) and any other text all draw it, so they read as True.
 
+        Args:
+            visualize: The visualize section from API response
+
         Returns:
-            The resulting dictionary.
+            Dictionary with the ``x_grid`` and ``y_grid`` that were found.
+
+        Examples:
+            >>> ColumnChart._deserialize_grid_config(
+            ...     {
+            ...         "grid-lines-x": {"type": "ticks", "enabled": True},
+            ...         "grid-lines": "show",
+            ...     }
+            ... )
+            {'x_grid': 'ticks', 'y_grid': True}
+            >>> ColumnChart._deserialize_grid_config(
+            ...     {"grid-lines-x": {"enabled": False}}
+            ... )
+            {'x_grid': 'off'}
         """
-        result = {}
+        reader = SettingsReader(visualize)
+        result: InitData = {}
 
         # Parse grid-lines-x (dict with type/enabled)
-        if "grid-lines-x" in visualize:
-            grid_lines_x = visualize["grid-lines-x"]
-            if isinstance(grid_lines_x, dict):
-                enabled = grid_lines_x.get("enabled", False)
-                grid_type = grid_lines_x.get("type", "")
-                result["x_grid"] = grid_type if enabled and grid_type else "off"
+        grid_lines_x = reader.get_dict("grid-lines-x")
+        if grid_lines_x is not None:
+            grid_x = SettingsReader(grid_lines_x)
+            grid_type = grid_x.get_str("type", "")
+            result["x_grid"] = (
+                grid_type if grid_x.get("enabled") and grid_type else "off"
+            )
 
         # Parse grid-lines (boolean)
-        if "grid-lines" in visualize:
-            result["y_grid"] = visualize["grid-lines"] is not False
+        if reader.has("grid-lines"):
+            result["y_grid"] = reader.get("grid-lines") is not False
 
         return result
 
-    def _serialize_grid_config(self) -> dict[str, Any]:
+    def _serialize_grid_config(self) -> JsonObject:
         """Override to add ColumnChart-specific grid-lines field.
 
         ColumnChart uses both the standard x-grid and y-grid fields (from mixin)
@@ -350,7 +375,7 @@ class ColumnChart(
 
         return result
 
-    def _serialize_custom_range(self) -> dict[str, Any]:
+    def _serialize_custom_range(self) -> JsonObject:
         """Override to handle ColumnChart-specific field naming.
 
         ColumnChart uses 'custom-range' (not 'custom-range-y') for Y-axis custom range.
@@ -368,13 +393,16 @@ class ColumnChart(
         return result
 
     @classmethod
-    def _deserialize_custom_range(cls, visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_custom_range(cls, visualize: JsonObject) -> InitData:
         """Override to handle ColumnChart-specific field naming.
 
         ColumnChart uses 'custom-range' (not 'custom-range-y') for Y-axis custom range.
 
+        Args:
+            visualize: The visualize section from API response
+
         Returns:
-            The resulting dictionary.
+            The settings found, ready to start the chart.
         """
         # Create a modified visualize dict with renamed field
         modified_visualize = visualize.copy()
@@ -386,7 +414,7 @@ class ColumnChart(
         # Call the parent deserializer with the modified dict
         return super()._deserialize_custom_range(modified_visualize)
 
-    def _serialize_custom_ticks(self) -> dict[str, Any]:
+    def _serialize_custom_ticks(self) -> JsonObject:
         """Override to handle ColumnChart-specific field naming.
 
         ColumnChart uses 'custom-ticks' (not 'custom-ticks-y') for Y-axis custom ticks.
@@ -404,13 +432,16 @@ class ColumnChart(
         return result
 
     @classmethod
-    def _deserialize_custom_ticks(cls, visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_custom_ticks(cls, visualize: JsonObject) -> InitData:
         """Override to handle ColumnChart-specific field naming.
 
         ColumnChart uses 'custom-ticks' (not 'custom-ticks-y') for Y-axis custom ticks.
 
+        Args:
+            visualize: The visualize section from API response
+
         Returns:
-            The resulting dictionary.
+            The settings found, ready to start the chart.
         """
         # Create a modified visualize dict with renamed field
         modified_visualize = visualize.copy()
@@ -422,77 +453,83 @@ class ColumnChart(
         # Call the parent deserializer with the modified dict
         return super()._deserialize_custom_ticks(modified_visualize)
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
         Returns:
             The serialized data as a dictionary.
         """
         # Call the parent class's serialize_model method
-        model = super().serialize_model()
+        model: JsonObject = super().serialize_model()
+        visualize = writable_section(model, "metadata", "visualize")
 
         # Add chart specific properties
-        visualize_data = {
-            # Horizontal and vertical axis (from mixins)
-            **self._serialize_grid_config(),
-            **self._serialize_grid_format(),
-            **self._serialize_custom_range(),
-            **self._serialize_custom_ticks(),
-            # Vertical axis (chart-specific)
-            "yAxisLabels": {
-                "enabled": self.y_grid_labels != "off",
-                "alignment": self.y_grid_label_align,
-                "placement": "" if self.y_grid_labels == "off" else self.y_grid_labels,
-            },
-            # Appearance
-            "base-color": self.base_color,
-            "negativeColor": NegativeColor.serialize(self.negative_color),
-            "bar-padding": self.bar_padding,
-            "color-category": ColorCategory.serialize(
-                self.color_category,
-                self.category_labels,
-                self.category_order,
-                self.exclude_from_color_key,
-            ),
-            "color-by-column": self._serialize_color_by_column(
-                bool(self.color_category)
-            ),
-            **PlotHeight.serialize(
-                self.plot_height_mode,
-                self.plot_height_fixed,
-                self.plot_height_ratio,
-            ),
-            # Labels
-            "show-color-key": self.show_color_key,
-            "stack-color-legend": self.stack_color_legend,
-            "reverse-order": self.reverse_order,
-            "sort-values": self.sort_values,
-            "compare": {
-                "enabled": self.compare,
-                "differenceLabel": self.compare_difference_label,
-            },
-            "disable-tabs": self.disable_tabs,
-            "overlays": serialize_overlays(self.overlays),
-            "rotate-labels": self.rotate_labels,
-            **ValueLabels.serialize(
-                show=self.show_value_labels,
-                format_str=self.value_labels_format,
-                placement=self.value_labels_placement,
-                chart_type="column",
-            ),
-            # Annotations
-            "highlighted-series": self.highlighted_series,
-        }
-
-        model["metadata"]["visualize"].update(visualize_data)
-        model["metadata"]["visualize"].update(self._serialize_annotations())
+        visualize.update(
+            {
+                # Horizontal and vertical axis (from mixins)
+                **self._serialize_grid_config(),
+                **self._serialize_grid_format(),
+                **self._serialize_custom_range(),
+                **self._serialize_custom_ticks(),
+                # Vertical axis (chart-specific)
+                "yAxisLabels": {
+                    "enabled": self.y_grid_labels != "off",
+                    "alignment": self.y_grid_label_align,
+                    "placement": ""
+                    if self.y_grid_labels == "off"
+                    else self.y_grid_labels,
+                },
+                # Appearance
+                "base-color": self.base_color,
+                "negativeColor": NegativeColor.serialize(self.negative_color),
+                "bar-padding": self.bar_padding,
+                "color-category": ColorCategory.serialize(
+                    self.color_category,
+                    self.category_labels,
+                    self.category_order,
+                    self.exclude_from_color_key,
+                ),
+                "color-by-column": self._serialize_color_by_column(
+                    bool(self.color_category)
+                ),
+                **PlotHeight.serialize(
+                    self.plot_height_mode,
+                    self.plot_height_fixed,
+                    self.plot_height_ratio,
+                ),
+                # Labels
+                "show-color-key": self.show_color_key,
+                "stack-color-legend": self.stack_color_legend,
+                "reverse-order": self.reverse_order,
+                "sort-values": self.sort_values,
+                "compare": {
+                    "enabled": self.compare,
+                    "differenceLabel": self.compare_difference_label,
+                },
+                "disable-tabs": self.disable_tabs,
+                "overlays": list[JsonValue](serialize_overlays(self.overlays)),
+                "rotate-labels": self.rotate_labels,
+                **ValueLabels.serialize(
+                    show=self.show_value_labels,
+                    format_str=self.value_labels_format,
+                    placement=self.value_labels_placement,
+                    chart_type="column",
+                ),
+                # Annotations
+                "highlighted-series": list[JsonValue](self.highlighted_series),
+            }
+        )
+        visualize.update(self._serialize_annotations())
 
         # Return the serialized data
         return model
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response including column chart specific fields.
+
+        A setting that is missing, ``null`` or the wrong kind of value (a number
+        where text goes) is left out, so the field keeps its default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -503,72 +540,72 @@ class ColumnChart(
         # Call parent to get base fields
         init_data = super().deserialize_model(api_response)
 
-        # Extract column-specific sections
-        metadata = api_response.get("metadata", {})
-        visualize = metadata.get("visualize", {})
+        # Read each section once, then each setting with the getter for its kind
+        metadata = SettingsReader(api_response).section("metadata")
+        visualize = metadata.section("visualize")
+        y_axis_labels = visualize.get_dict("yAxisLabels")
+        compare = visualize.section("compare")
 
-        # Horizontal and vertical axis (from mixins)
-        init_data.update(cls._deserialize_grid_config(visualize))
-        init_data.update(cls._deserialize_grid_format(visualize))
-        init_data.update(cls._deserialize_custom_range(visualize))
-        init_data.update(cls._deserialize_custom_ticks(visualize))
+        # A palette index (a number) or a color (text)
+        base_color = visualize.get_str("base-color")
+        if base_color is None:
+            base_color = visualize.get_int("base-color")
 
-        # Vertical axis (chart-specific) - Parse yAxisLabels
-        if "yAxisLabels" in visualize:
-            y_axis_labels = visualize["yAxisLabels"]
-            if isinstance(y_axis_labels, dict):
-                enabled = y_axis_labels.get("enabled", True)
-                placement = y_axis_labels.get("placement", "outside")
-                init_data["y_grid_labels"] = placement if enabled else "off"
-                if "alignment" in y_axis_labels:
-                    init_data["y_grid_label_align"] = y_axis_labels["alignment"]
+        # Vertical axis labels: placement when on, "off" when not
+        y_grid_labels = None
+        y_grid_label_align = None
+        if y_axis_labels is not None:
+            labels = SettingsReader(y_axis_labels)
+            placement = labels.get_str("placement", "outside")
+            y_grid_labels = placement if labels.get_bool("enabled", True) else "off"
+            y_grid_label_align = labels.get_str("alignment")
 
-        # Appearance
-        if "base-color" in visualize:
-            init_data["base_color"] = visualize["base-color"]
-
-        # Parse negativeColor
-        if "negativeColor" in visualize:
-            init_data["negative_color"] = NegativeColor.deserialize(
-                visualize["negativeColor"]
+        init_data.update(
+            drop_none(
+                {
+                    "y_grid_labels": y_grid_labels,
+                    "y_grid_label_align": y_grid_label_align,
+                    # Appearance
+                    "base_color": base_color,
+                    "bar_padding": visualize.get_int("bar-padding"),
+                    # Labels
+                    "show_color_key": visualize.get_bool("show-color-key"),
+                    "stack_color_legend": visualize.get_bool("stack-color-legend"),
+                    "reverse_order": visualize.get_bool("reverse-order"),
+                    "sort_values": visualize.get_bool("sort-values"),
+                    "disable_tabs": visualize.get_bool("disable-tabs"),
+                    "rotate_labels": visualize.get_str("rotate-labels"),
+                    # Annotations
+                    "highlighted_series": visualize.get_list("highlighted-series"),
+                }
             )
+        )
 
-        # Parse color-category using utility
+        # Settings that need their own reader
+        if visualize.has("negativeColor"):
+            init_data["negative_color"] = NegativeColor.deserialize(
+                visualize.get("negativeColor")
+            )
+        if visualize.get_dict("compare") is not None:
+            init_data["compare"] = compare.get_bool("enabled", False)
+            init_data["compare_difference_label"] = compare.get_bool(
+                "differenceLabel", True
+            )
+        if visualize.has("overlays"):
+            init_data["overlays"] = deserialize_overlays(
+                visualize.get_entries("overlays")
+            )
         init_data.update(ColorCategory.deserialize(visualize.get("color-category")))
-        init_data.update(cls._deserialize_color_by_column(visualize))
 
-        if "bar-padding" in visualize:
-            init_data["bar_padding"] = visualize["bar-padding"]
-
-        # Plot height
-        init_data.update(PlotHeight.deserialize(visualize))
-
-        # Labels
-        if "show-color-key" in visualize:
-            init_data["show_color_key"] = visualize["show-color-key"]
-        if "stack-color-legend" in visualize:
-            init_data["stack_color_legend"] = visualize["stack-color-legend"]
-        if "reverse-order" in visualize:
-            init_data["reverse_order"] = visualize["reverse-order"]
-        if "sort-values" in visualize:
-            init_data["sort_values"] = visualize["sort-values"]
-        compare = visualize.get("compare")
-        if isinstance(compare, dict):
-            init_data["compare"] = compare.get("enabled", False)
-            init_data["compare_difference_label"] = compare.get("differenceLabel", True)
-        if "disable-tabs" in visualize:
-            init_data["disable_tabs"] = visualize["disable-tabs"]
-        if "overlays" in visualize:
-            init_data["overlays"] = deserialize_overlays(visualize["overlays"])
-        if "rotate-labels" in visualize:
-            init_data["rotate_labels"] = visualize["rotate-labels"]
-
-        # Parse valueLabels using utility
-        init_data.update(ValueLabels.deserialize(visualize, chart_type="column"))
-
-        # Annotations
-        init_data.update(cls._deserialize_annotations(visualize))
-        if "highlighted-series" in visualize:
-            init_data["highlighted_series"] = visualize["highlighted-series"]
+        # Settings the shared mixins and serializers read
+        shared = visualize.as_dict()
+        init_data.update(cls._deserialize_grid_config(shared))
+        init_data.update(cls._deserialize_grid_format(shared))
+        init_data.update(cls._deserialize_custom_range(shared))
+        init_data.update(cls._deserialize_custom_ticks(shared))
+        init_data.update(cls._deserialize_color_by_column(shared))
+        init_data.update(PlotHeight.deserialize(shared))
+        init_data.update(ValueLabels.deserialize(shared, chart_type="column"))
+        init_data.update(cls._deserialize_annotations(shared))
 
         return init_data
