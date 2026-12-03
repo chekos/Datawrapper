@@ -11,6 +11,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `size_legend_type` on scatter plots. It picks whether the circles in the size
   legend are drawn side by side (`"stacked"`, the default) or inside one another
   (`"nested"`). A chart that does not set it saves what Datawrapper itself saves.
+- Panel settings on multiple column charts: `independent_y_scales` (and
+  `independent_y_scales_rounded`), `color_panel_titles`, `panel_sort_indexes`,
+  `highlights`, `grid_row_height_mode` and `grid_row_height_ratio`. Each was checked
+  with a live render to change the picture. A chart that does not set them looks the
+  same as before.
 - Settings that Datawrapper has for column, area and multiple column charts and that
   the library could not set before: `stack_color_legend`, `reverse_order` and
   `rotate_labels` on column charts, `stack_color_legend` and `reverse_color_legend`

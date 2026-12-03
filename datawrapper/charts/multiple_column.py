@@ -522,6 +522,53 @@ class MultipleColumnChart(
         description="Height of rows",
     )
 
+    #: How the height of the rows is set: a fixed height or a ratio of the panel width
+    grid_row_height_mode: Literal["fixed", "ratio"] = Field(
+        default="fixed",
+        alias="gridRowHeightMode",
+        description="How the height of the rows is set: a fixed height (grid_row_height) or a ratio of the panel width (grid_row_height_ratio)",
+    )
+
+    #: The height of rows as a ratio of the panel width, used when the mode is "ratio"
+    grid_row_height_ratio: int | float = Field(
+        default=1,
+        alias="gridRowHeightRatio",
+        description="The height of rows as a ratio of the panel width, used when grid_row_height_mode is ratio",
+    )
+
+    #: Whether each panel gets its own y axis scale
+    independent_y_scales: bool = Field(
+        default=False,
+        alias="independentYScales",
+        description="Whether each panel gets its own y axis scale instead of one shared scale",
+    )
+
+    #: Whether the independent y axis scales are rounded to tidy numbers
+    independent_y_scales_rounded: bool = Field(
+        default=True,
+        description="Whether the independent y axis scales are rounded to tidy numbers. Only matters when independent_y_scales is on.",
+    )
+
+    #: Whether to color the panel titles like the columns
+    color_panel_titles: bool = Field(
+        default=False,
+        alias="colorPanelTitles",
+        description="Whether to color the panel titles like the columns",
+    )
+
+    #: The position of each panel, keyed by column name
+    panel_sort_indexes: dict[str, int] = Field(
+        default_factory=dict,
+        alias="panelSortIndexes",
+        description="The position of each panel, keyed by column name. Lower numbers come first.",
+    )
+
+    #: Columns to highlight, in the shape Datawrapper saves them
+    highlights: list[dict[str, Any]] = Field(
+        default_factory=list,
+        description='Columns to highlight, each like {"element": {"key": "2020", "column": "A"}, "settings": {"showValue": True}}',
+    )
+
     #: Sort of the panels
     sort: bool = Field(
         default=False,
@@ -821,6 +868,15 @@ class MultipleColumnChart(
             "gridColumnCountMobile": self.grid_column_mobile,
             "gridColumnMinWidth": self.grid_column_width,
             "gridRowHeightFixed": self.grid_row_height,
+            "gridRowHeightMode": self.grid_row_height_mode,
+            "gridRowHeightRatio": self.grid_row_height_ratio,
+            "independentYScales": {
+                "enabled": self.independent_y_scales,
+                "rounded": self.independent_y_scales_rounded,
+            },
+            "colorPanelTitles": self.color_panel_titles,
+            "panelSortIndexes": self.panel_sort_indexes,
+            "highlights": self.highlights,
             "sort": {
                 "enabled": self.sort,
                 "reverse": self.sort_reverse,
@@ -926,6 +982,26 @@ class MultipleColumnChart(
             init_data["grid_column_width"] = visualize["gridColumnMinWidth"]
         if "gridRowHeightFixed" in visualize:
             init_data["grid_row_height"] = visualize["gridRowHeightFixed"]
+
+        if "gridRowHeightMode" in visualize:
+            init_data["grid_row_height_mode"] = visualize["gridRowHeightMode"]
+        if "gridRowHeightRatio" in visualize:
+            init_data["grid_row_height_ratio"] = visualize["gridRowHeightRatio"]
+
+        # Datawrapper's own definition saves an object here; older charts save a
+        # plain true or false.
+        independent = visualize.get("independentYScales")
+        if isinstance(independent, dict):
+            init_data["independent_y_scales"] = independent.get("enabled", False)
+            init_data["independent_y_scales_rounded"] = independent.get("rounded", True)
+        elif isinstance(independent, bool):
+            init_data["independent_y_scales"] = independent
+        if "colorPanelTitles" in visualize:
+            init_data["color_panel_titles"] = visualize["colorPanelTitles"]
+        if isinstance(visualize.get("panelSortIndexes"), dict):
+            init_data["panel_sort_indexes"] = visualize["panelSortIndexes"]
+        if isinstance(visualize.get("highlights"), list):
+            init_data["highlights"] = visualize["highlights"]
 
         # Parse sort object
         sort_obj = visualize.get("sort", {})
