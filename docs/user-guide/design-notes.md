@@ -48,7 +48,8 @@ The eight chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `ColumnChart`
 
 - `datawrapper/__main__.py`: the `Datawrapper` client (the older methods).
 - `datawrapper/chart_factory.py`: `get_chart()`, which picks the right chart class
-  for a chart ID.
+  for a chart ID. It reads `datawrapper/charts/registry.py`, the one list of chart
+  classes.
 - `datawrapper/charts/base.py`: `BaseChart`, the shared parent of every chart class.
 - `datawrapper/charts/<type>.py`: one file per chart class.
 - `datawrapper/charts/models/`: Pydantic models for pieces of a chart, such as text
@@ -147,3 +148,45 @@ The files in `tests/samples/` are real chart exports. A round-trip test reads ea
 one, writes it back, and lists every difference, so a new setting is easy to check
 against what Datawrapper itself saves. See `tests/samples/README.md` and
 `tests/README.md`.
+
+## Checks every chart class must pass
+
+Every chart class in `datawrapper/charts/registry.py` is held to the same checks,
+and they start running the moment the class is added there. Most live in
+`tests/unit/test_chart_class_contract.py`, and each failure says what to add. Older
+classes have a few short, explained gaps that may only get smaller. New classes get
+no exceptions.
+
+| Check | What it requires |
+| --- | --- |
+| Registered | The class is in `CHART_CLASSES`, under the type string its `chart_type` field accepts. `get_chart()` reads the same list. |
+| Samples | A folder `tests/samples/<name>/` with at least four real chart exports. Each has a `.json` capture and a `.csv` table beside it. |
+| Real data | Each sample's table is real data, not the placeholder `"0-0"` and not empty. |
+| Round trips | The sample round-trip test and the every-setting round-trip test pick the class up on their own. |
+| Docs page | `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`) with the sections "The data", "Key settings" and "Reference". |
+| API reference | An `autoclass` entry in `docs/user-guide/api/chart-classes.rst`. |
+| Exports | The class is in `__all__` of both `datawrapper` and `datawrapper.charts`. |
+| Type checking | `tests/type_checking/test_type_rules.py` covers the class on its own. |
+| Doctests | If the class's module has `>>>` examples, it is listed in `tests/doctest_modules.txt`. |
+
+`tests/unit/test_ratchets.py` adds limits that may only go down: the accepted
+round-trip differences, the `Any` type hints in `datawrapper/charts`, and the
+size of the gap lists above. When you reduce one, lower the number in that file.
+If you have to raise one, explain why in the pull request.
+
+To add a chart class:
+
+1. Write the class in `datawrapper/charts/<name>.py` and export it from
+   `datawrapper/charts/__init__.py` and `datawrapper/__init__.py` (add it to both
+   `__all__` lists).
+2. Add it to `CHART_CLASSES` in `datawrapper/charts/registry.py`, keyed by the
+   Datawrapper chart type.
+3. Add at least four real samples (a `.json` and a `.csv` each) to
+   `tests/samples/<name>/`, following `tests/samples/README.md`. The folder name
+   is the class name in lower snake case without "Chart" or "Plot".
+4. Run `make test`. The round-trip tests will list every setting the class does
+   not yet read and write back. Fix them, or explain each one in the known-differences
+   lists in `tests/integration/test_roundtrip_samples.py`.
+5. Write the docs page and add the `autoclass` entry to the API reference, then
+   run `make docs-check`.
+6. Run `make check`, `make test`, `make doctest` and `make type-regression`.

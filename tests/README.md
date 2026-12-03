@@ -11,6 +11,12 @@ How the suite is laid out and why. The day-to-day rules are in
 - The folder sets the `unit`, `integration`, `functional` or `type_checking`
   marker. A test file outside those folders, or a test with a marker that
   disagrees with its folder, stops collection (see `tests/conftest.py`).
+- The list of chart classes lives in one place, `datawrapper/charts/registry.py`.
+  `tests/registry.py` builds on it, and tests that loop over every chart read it
+  instead of repeating the list. `tests/unit/test_chart_class_contract.py` fails
+  for a registered class that lacks samples, docs, exports or the like, and
+  `tests/unit/test_ratchets.py` holds limits that may only go down. See "Checks
+  every chart class must pass" in `docs/user-guide/design-notes.md`.
 - Every test starts without `DATAWRAPPER_ACCESS_TOKEN`. Only `api` tests keep it.
 
 ## Practical broken-behavior evidence
