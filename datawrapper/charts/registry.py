@@ -12,6 +12,7 @@ from .arrow import ArrowChart
 from .bar import BarChart
 from .base import BaseChart
 from .column import ColumnChart
+from .grouped_bar import GroupedBarChart
 from .line import LineChart
 from .multiple_column import MultipleColumnChart
 from .scatter import ScatterPlot
@@ -26,6 +27,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "multiple-columns": MultipleColumnChart,
     "d3-scatter-plot": ScatterPlot,
     "d3-bars-stacked": StackedBarChart,
+    "d3-bars-grouped": GroupedBarChart,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

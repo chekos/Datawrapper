@@ -276,6 +276,119 @@
       }
     },
     {
+      "path": "grouped_bar/meat-consumption.json",
+      "type": "d3-bars-grouped",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/D5SLh/1/",
+      "version": 1,
+      "captured": "2026-12-03",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 50,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags",
+          "rules"
+        ]
+      }
+    },
+    {
+      "path": "grouped_bar/motorway-accidents.json",
+      "type": "d3-bars-grouped",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/VJUot/8/",
+      "version": 8,
+      "captured": "2026-12-03",
+      "rows": 2,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 42,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags",
+          "rules"
+        ]
+      }
+    },
+    {
+      "path": "grouped_bar/nuclear-power.json",
+      "type": "d3-bars-grouped",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/wNjD0/2/",
+      "version": 2,
+      "captured": "2026-12-03",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 74,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "grouped_bar/social-security.json",
+      "type": "d3-bars-grouped",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/pcBDj/2/",
+      "version": 2,
+      "captured": "2026-12-03",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 36,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "grouped_bar/students-ai.json",
+      "type": "d3-bars-grouped",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Nix5Q/1/",
+      "version": 1,
+      "captured": "2026-12-03",
+      "rows": 7,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 85,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
       "path": "line/cigarettes.json",
       "type": "d3-lines",
       "source": "not recorded (captured before the manifest existed)",

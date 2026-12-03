@@ -102,6 +102,7 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
 LIBRARY_ONLY_COUNTS = {
     "BarChart": 6,
     "StackedBarChart": 9,
+    "GroupedBarChart": 6,
     "ArrowChart": 4,
     "ColumnChart": 7,
     "LineChart": 6,

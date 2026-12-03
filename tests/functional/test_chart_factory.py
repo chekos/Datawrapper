@@ -14,6 +14,7 @@ from datawrapper.charts import (
     BarChart,
     BaseChart,
     ColumnChart,
+    GroupedBarChart,
     LineChart,
     MultipleColumnChart,
     ScatterPlot,
@@ -275,6 +276,31 @@ def test_get_chart_stacked_bar_chart():
         # Verify result is a StackedBarChart instance
         assert isinstance(result, StackedBarChart)
         assert result.chart_id == "stacked555"
+
+
+def test_get_chart_grouped_bar_chart():
+    """Test get_chart returns GroupedBarChart (not BarChart) for d3-bars-grouped."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "group1",
+        "title": "Meat eaten",
+        "type": "d3-bars-grouped",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(GroupedBarChart, "get") as mock_grouped_get,
+    ):
+        mock_grouped_chart = GroupedBarChart(title="Meat eaten")
+        mock_grouped_chart.chart_id = "group1"
+        mock_grouped_get.return_value = mock_grouped_chart
+
+        result = get_chart(chart_id="group1")
+
+        assert isinstance(result, GroupedBarChart)
+        assert not isinstance(result, BarChart)
+        assert result.chart_id == "group1"
 
 
 def test_get_chart_with_access_token():

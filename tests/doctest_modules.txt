@@ -32,3 +32,4 @@ datawrapper/charts/models/validators.py
 datawrapper/charts/overlays.py
 datawrapper/charts/scatter.py
 datawrapper/charts/arrow.py
+datawrapper/charts/grouped_bar.py

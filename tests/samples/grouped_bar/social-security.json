@@ -1,0 +1,163 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Cato Institute",
+            "source-url": "https://www.cato.org/blog/social-securitys-finances-are-getting-worse-americans-dont-know-how-hard-choices-will-be",
+            "intro": "A survey asked Americans whether they support four proposals to fix Social Security's funding gap. Backing was strong for general tax increases, but dropped to 23% when respondents were shown a specific cost of $1300 per year.",
+            "byline": "Guillermina Sutter Schneider",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/pcBDj",
+              "auto": false
+            },
+            "lines": {},
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 3,
+            "force-grid": false,
+            "swap-labels": false,
+            "block-labels": true,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Total Favor": "#f7b267",
+                "Total Oppose": "#15607a"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0%",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 540,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"When it comes to Social Security, support for tax increases depends on how the question is asked\" aria-label=\"Grouped Bars\" id=\"datawrapper-chart-pcBDj\" src=\"https://datawrapper.dwcdn.net/pcBDj/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"540\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"When it comes to Social Security, support for tax increases depends on how the question is asked\" aria-label=\"Grouped Bars\" id=\"datawrapper-chart-pcBDj\" src=\"https://datawrapper.dwcdn.net/pcBDj/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"540\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:540px\" id=\"datawrapper-vis-pcBDj\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/pcBDj/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-pcBDj\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/pcBDj/full.png\" alt=\"When it comes to Social Security, support for tax increases depends on how the question is asked (Grouped Bars)\" /></noscript></div>"
+            },
+            "chart-height": 346,
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": "The survey used 2025 projections, but the 2026 Social Security Trustee Report now forecasts benefit cuts starting in 2032, not 2033 as the question stated."
+          },
+          "custom": {}
+        },
+        "title": "When it comes to Social Security, support for tax increases depends on how the question is asked",
+        "publicId": "pcBDj",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "pcBDj",
+        "type": "d3-bars-grouped",
+        "lastEditStep": 5,
+        "publishedAt": "2026-06-19T09:25:39.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-06-19T08:42:49.000Z",
+        "lastModifiedAt": "2026-06-19T09:27:14.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Proposal,Total Favor,Total Oppose\nIncreasing Social Security payroll taxes as much as necessary to keep full benefits,63,37\nIncreasing income taxes to keep full benefits,58,42\nRaising Social Security payroll taxes from 12.40% to 16.05%,55,45\nIncrease taxes for benefits by $1300,23,77"
+}

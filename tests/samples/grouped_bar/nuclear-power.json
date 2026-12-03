@@ -1,0 +1,242 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Existing": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " GW",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Under construction": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " GW",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "IEA",
+            "source-url": "https://www.iea.org/reports/global-energy-review-2026/technology-nuclear",
+            "intro": "in 2025, nuclear reactors were in operation in over 30 countries. This chart shows a few of them.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/wNjD0",
+              "auto": false
+            },
+            "lines": {},
+            "rules": true,
+            "thick": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Existing",
+            "category": "direct",
+            "overlays": [],
+            "color-key": true,
+            "sort-bars": true,
+            "background": true,
+            "base-color": 0,
+            "force-grid": false,
+            "grid-lines": "show",
+            "bar-padding": 60,
+            "label-space": 30,
+            "sort-values": true,
+            "valueLabels": {
+              "show": "hover",
+              "format": "0,0.[00]",
+              "enabled": true,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Existing": "#d00058",
+                "Under construction": "#770021"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "series-padding": 60,
+            "show-color-key": true,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "HgaK2mmf4T",
+                "bold": false,
+                "size": 14,
+                "text": "In 2025, work started on ten new reactors, <b>nine of them in China and one in Russia</b>.",
+                "align": "tl",
+                "width": 34.121845947696244,
+                "italic": false,
+                "position": {
+                  "x": "63.8106",
+                  "yAxis": "y",
+                  "rowIndex": 4,
+                  "rowOffset": -26
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "reverse-color-legend": false,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 511,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The U.S. has the most nuclear power today, but won't for long\" aria-label=\"Grouped Bars\" id=\"datawrapper-chart-wNjD0\" src=\"https://datawrapper.dwcdn.net/wNjD0/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"511\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"The U.S. has the most nuclear power today, but won't for long\" aria-label=\"Grouped Bars\" id=\"datawrapper-chart-wNjD0\" src=\"https://datawrapper.dwcdn.net/wNjD0/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"511\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:511px\" id=\"datawrapper-vis-wNjD0\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/wNjD0/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-wNjD0\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/wNjD0/full.png\" alt=\"The U.S. has the most nuclear power today, but won't for long (Grouped Bars)\" /></noscript></div>"
+            },
+            "chart-height": 413,
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "The U.S. has the most nuclear power today, but won't for long",
+        "publicId": "wNjD0",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "wNjD0",
+        "type": "d3-bars-grouped",
+        "lastEditStep": 5,
+        "publishedAt": "2026-09-21T11:43:49.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-09-21T11:31:28.000Z",
+        "lastModifiedAt": "2026-09-21T11:46:40.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "\tExisting\tUnder construction\nUnited States\t102.5\t0\nFrance\t65.7\t0\nJapan\t33.1\t2.8\nIndia\t8.2\t5.2\nChina\t61.1\t43.1\nRussia\t29.8\t5.2"
+}

@@ -33,6 +33,7 @@ from .enums import (
     ValueLabelMode,
     ValueLabelPlacement,
 )
+from .grouped_bar import GroupedBarChart, GroupedBarTextAnnotation
 from .line import AreaFill, Line, LineChart, LineSymbol, LineValueLabel
 from .models import (
     Annotate,
@@ -100,6 +101,8 @@ __all__ = (
     "GridFormatMixin",
     "GridLabelAlign",
     "GridLabelPosition",
+    "GroupedBarChart",
+    "GroupedBarTextAnnotation",
     "Line",
     "LineChart",
     "LineDash",
