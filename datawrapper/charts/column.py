@@ -282,7 +282,9 @@ class ColumnChart(
         ColumnChart uses different API fields than other charts:
         - x_grid: Parsed from 'grid-lines-x' dict (not 'x-grid' string): the
           dict's type ("ticks" or "lines") when enabled, otherwise "off"
-        - y_grid: Parsed from 'grid-lines' boolean (not 'y-grid' string)
+        - y_grid: Parsed from 'grid-lines' (not 'y-grid' string). Datawrapper
+          hides the grid only when the value is false: true, "show" (its own
+          default) and any other text all draw it, so they read as True.
 
         Returns:
             The resulting dictionary.
@@ -299,7 +301,7 @@ class ColumnChart(
 
         # Parse grid-lines (boolean)
         if "grid-lines" in visualize:
-            result["y_grid"] = visualize["grid-lines"]
+            result["y_grid"] = visualize["grid-lines"] is not False
 
         return result
 

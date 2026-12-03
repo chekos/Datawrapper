@@ -56,6 +56,20 @@ class TestColumnChartYGrid:
         """The y grid comes from grid-lines."""
         assert _read(ColumnChart, {"grid-lines": value})["y_grid"] is value
 
+    @pytest.mark.parametrize("value", ["show", "hide", "off", "on", "none", "ticks"])
+    def test_text_grid_lines_read_as_drawn(self, value: str) -> None:
+        """Datawrapper draws the grid for any grid-lines value except false.
+
+        Its own default is the text "show". A live render showed that "show",
+        "hide", "off", "on", "none" and "ticks" all draw the same picture as true,
+        and only false removes the grid. Reading them as True also means a
+        fetched chart can be built, since the text values are not accepted as
+        a ``y_grid`` setting.
+        """
+        init = _read(ColumnChart, {"grid-lines": value})
+        assert init["y_grid"] is True
+        ColumnChart(title="t", data=DATA, y_grid=init["y_grid"])
+
     def test_y_grid_key_is_ignored_when_reading(self) -> None:
         """Datawrapper ignores y-grid for column charts, so reading must too."""
         assert (
