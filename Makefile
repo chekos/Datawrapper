@@ -8,7 +8,7 @@ COVERAGE_FAIL_UNDER ?= 80
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
-.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck live-credits live-strays build-docs serve-docs hooks clean
+.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-strays build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -103,6 +103,9 @@ docs: ## Build HTML documentation
 
 docs-check: ## Build documentation and fail on warnings
 	$(RUN) sphinx-build -M html docs docs/_build -W --keep-going
+
+docs-examples: ## Run the chart-building Python examples in the docs with the network blocked (no token needed)
+	$(RUN) python scripts/check_doc_examples.py
 
 linkcheck: ## Check documentation links and fail on warnings
 	$(RUN) sphinx-build -M linkcheck docs docs/_build -W --keep-going
