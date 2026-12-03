@@ -19,6 +19,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   chart left the block out. The annotation's `connector_line` is now a `StoredConnectorLine` with
   `enabled=False` (it was `None`) for those charts. It has no visible effect on the chart.
   Other chart types are unchanged.
+- Line charts now read the label margin that Datawrapper's editor saves as `labelMargin`
+  (an object with `custom` and `size`). When `custom` is on, its `size` becomes
+  `LineChart.label_margin`, so a margin set in the editor is no longer reset to
+  automatic when you save the chart through the library. A live render showed this key
+  and the older `label-margin` move the labels the same way.
 - Grouped bar charts: the new `GroupedBarChart` class for Datawrapper's `d3-bars-grouped`
   type, so `get_chart()` now returns it for those charts instead of a plain base chart.
   It reads and writes the five published Datawrapper example charts exactly. It adds

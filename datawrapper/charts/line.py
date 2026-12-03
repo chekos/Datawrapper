@@ -1015,6 +1015,19 @@ class LineChart(
             init_data["label_colors"] = visualize["label-colors"]
         if "label-margin" in visualize:
             init_data["label_margin"] = visualize["label-margin"]
+        # Datawrapper's own definition saves the margin as an object, e.g.
+        # {"custom": true, "size": 150, "autoMobile": false}. A live check
+        # showed it moves the labels the same way as "label-margin". When the
+        # editor turned custom on, use its size so it is not lost on save.
+        margin = visualize.get("labelMargin")
+        if (
+            isinstance(margin, dict)
+            and margin.get("custom") is True
+            and isinstance(margin.get("size"), int)
+            and not isinstance(margin.get("size"), bool)
+            and not visualize.get("label-margin")
+        ):
+            init_data["label_margin"] = margin["size"]
         if "value-labels-format" in visualize:
             init_data["value_labels_format"] = visualize["value-labels-format"]
         if "value-label-colors" in visualize:
