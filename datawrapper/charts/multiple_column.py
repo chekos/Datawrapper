@@ -316,6 +316,8 @@ class MultipleColumnXRangeAnnotation(MultipleColumnRangeAnnotation):
     and validates that both x0 and x1 are provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         data.setdefault("type", "x")
         data.setdefault("display", "range")
@@ -337,6 +339,8 @@ class MultipleColumnYRangeAnnotation(MultipleColumnRangeAnnotation):
     and validates that both y0 and y1 are provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         data.setdefault("type", "y")
         data.setdefault("display", "range")
@@ -358,6 +362,8 @@ class MultipleColumnXLineAnnotation(MultipleColumnRangeAnnotation):
     and validates that x0 is provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         data.setdefault("type", "x")
         data.setdefault("display", "line")
@@ -377,6 +383,8 @@ class MultipleColumnYLineAnnotation(MultipleColumnRangeAnnotation):
     and validates that y0 is provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         data.setdefault("type", "y")
         data.setdefault("display", "line")

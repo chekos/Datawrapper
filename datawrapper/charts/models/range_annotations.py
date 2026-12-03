@@ -300,6 +300,8 @@ class XRangeAnnotation(RangeAnnotation):
     Requires both x0 and x1 to be provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         """Initialize with type="x" and display="range" automatically set."""
         data.setdefault("type", "x")
@@ -328,6 +330,8 @@ class YRangeAnnotation(RangeAnnotation):
     Requires both y0 and y1 to be provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         """Initialize with type="y" and display="range" automatically set."""
         data.setdefault("type", "y")
@@ -356,6 +360,8 @@ class XLineAnnotation(RangeAnnotation):
     Requires x0 to be provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         """Initialize with type="x" and display="line" automatically set."""
         data.setdefault("type", "x")
@@ -384,6 +390,8 @@ class YLineAnnotation(RangeAnnotation):
     Requires y0 to be provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         """Initialize with type="y" and display="line" automatically set."""
         data.setdefault("type", "y")
