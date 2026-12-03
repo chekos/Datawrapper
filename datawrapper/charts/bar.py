@@ -1,12 +1,32 @@
-from typing import Any, ClassVar, Literal
+from typing import ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .base import BaseChart
+from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
+from .models.settings import (
+    InitData,
+    JsonValue,
+    SettingsReader,
+    drop_none,
+    writable_section,
+)
 from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
+
+
+def _empty_range() -> list[int | float | str]:
+    """Give the default axis range, two empty ends that let Datawrapper choose.
+
+    Returns:
+        A new list with two empty strings.
+
+    Examples:
+        >>> _empty_range()
+        ['', '']
+    """
+    return ["", ""]
 
 
 class BarOverlay(BaseModel):
@@ -239,8 +259,10 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
     )
 
     #: The custom range for the x axis
-    custom_range: list[Any] | tuple[Any, Any] = Field(
-        default_factory=lambda: ["", ""],
+    custom_range: (
+        list[int | float | str] | tuple[int | float | str, int | float | str]
+    ) = Field(
+        default_factory=_empty_range,
         alias="custom-range",
         description="The custom range for the x axis",
     )
@@ -255,7 +277,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
     )
 
     #: Set custom grid lines
-    custom_grid_lines: list[Any] = Field(
+    custom_grid_lines: list[int | float | str] = Field(
         default_factory=list,
         alias="custom-grid-lines",
         description="Set custom grid lines",
@@ -371,7 +393,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
     #
 
     #: A list of bar overlays
-    overlays: list[BarOverlay | dict[str, Any]] = Field(
+    overlays: list[BarOverlay | JsonObject] = Field(
         default_factory=list,
         description="A list of bar overlays",
     )
@@ -387,7 +409,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         description="A list of the highlighted series",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
         Returns:
@@ -397,10 +419,22 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
             ValueError: If the input is not valid.
         """
         # Call the parent class's serialize_model method
-        model = super().serialize_model()
+        model: JsonObject = super().serialize_model()
+        visualize = writable_section(model, "metadata", "visualize")
+
+        # The overlays, if any, as the dictionaries Datawrapper saves
+        overlays: list[JsonValue] = []
+        for overlay_obj in self.overlays:
+            # If the overlay is a dictionary, validate it and convert it to a BarOverlay object
+            if isinstance(overlay_obj, dict):
+                overlay_obj = BarOverlay.model_validate(overlay_obj)
+            # If the overlay is neither, raise an error
+            if not isinstance(overlay_obj, BarOverlay):
+                raise ValueError("Overlays must be BarOverlay objects or dicts")
+            overlays.append(overlay_obj.model_dump(by_alias=True))
 
         # Add chart specific properties
-        model["metadata"]["visualize"].update(
+        visualize.update(
             {
                 # Labels
                 "label-alignment": self.label_alignment,
@@ -442,33 +476,17 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
                 "show-group-labels": self.show_group_labels,
                 "show-category-labels": self.show_category_labels,
                 # Overlays
-                "overlays": [],
+                "overlays": overlays,
                 # Annotations
-                "highlighted-series": self.highlighted_series,
+                "highlighted-series": list[JsonValue](self.highlighted_series),
             }
         )
 
         # Add annotations
-        model["metadata"]["visualize"].update(self._serialize_annotations())
-
-        # Add the overlays, if any
-        for overlay_obj in self.overlays:
-            # If the overlay is a dictionary, validate it and convert it to a BarOverlay object
-            if isinstance(overlay_obj, dict):
-                overlay_dict = BarOverlay.model_validate(overlay_obj).model_dump(
-                    by_alias=True
-                )
-            # If the overlay is a BarOverlay object, convert it to a dictionary
-            elif isinstance(overlay_obj, BarOverlay):
-                overlay_dict = overlay_obj.model_dump(by_alias=True)
-            # If the overlay is neither, raise an error
-            else:
-                raise ValueError("Overlays must be BarOverlay objects or dicts")
-            # Add the overlay to the list of overlays
-            model["metadata"]["visualize"]["overlays"].append(overlay_dict)
+        visualize.update(self._serialize_annotations())
 
         # Add axes configuration to metadata
-        axes_config = {
+        axes_config: JsonObject = {
             "colors": self.color_column or self.label_column,
             "bars": self.bar_column,
             "labels": self.label_column,
@@ -486,8 +504,11 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         return model
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response including bar chart specific fields.
+
+        A setting that is missing, ``null`` or the wrong kind of value (a number
+        where text goes) is left out, so the field keeps its default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -498,116 +519,91 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         # Call parent to get base fields
         init_data = super().deserialize_model(api_response)
 
-        # Extract bar-specific sections
-        metadata = api_response.get("metadata", {})
-        visualize = metadata.get("visualize", {})
-        axes = metadata.get("axes", {})
+        # Read each section once, then each setting with the getter for its kind
+        metadata = SettingsReader(api_response).section("metadata")
+        visualize = metadata.section("visualize")
+        axes = metadata.section("axes")
 
-        # Datawrapper saves "not set" as null for text settings, so a null keeps
-        # the default instead of failing validation.
-        # Labels
-        if "labels" in axes:
-            init_data["label_column"] = axes["labels"]
-        if visualize.get("label-alignment") is not None:
-            init_data["label_alignment"] = visualize["label-alignment"]
-        if "block-labels" in visualize:
-            init_data["block_labels"] = visualize["block-labels"]
-        if "show-value-labels" in visualize:
-            init_data["show_value_labels"] = visualize["show-value-labels"]
-        if visualize.get("value-label-alignment") is not None:
-            init_data["value_label_alignment"] = visualize["value-label-alignment"]
-        if visualize.get("value-label-format") is not None:
-            init_data["value_label_format"] = visualize["value-label-format"]
-        if "swap-labels" in visualize:
-            init_data["swap_labels"] = visualize["swap-labels"]
+        # A palette index (a number) or a color (text)
+        base_color = visualize.get_str("base-color")
+        if base_color is None:
+            base_color = visualize.get_int("base-color")
 
-        # Replace flags
-        if "replace-flags" in visualize:
-            init_data["replace_flags"] = ReplaceFlags.deserialize(
-                visualize["replace-flags"]
+        # Saving writes colors = color_column or label_column, so a "colors" entry
+        # that equals the label column means no color column was set.
+        label_column = axes.get_str("labels")
+        color_column = axes.get_str("colors")
+        if color_column == label_column:
+            color_column = None
+
+        # Datawrapper may save a lone grid line as a number, so the text of
+        # whatever is there is read.
+        grid_lines = visualize.get("custom-grid-lines")
+
+        init_data.update(
+            drop_none(
+                {
+                    # Labels
+                    "label_column": label_column,
+                    "label_alignment": visualize.get_str("label-alignment"),
+                    "block_labels": visualize.get_bool("block-labels"),
+                    "show_value_labels": visualize.get_bool("show-value-labels"),
+                    "value_label_alignment": visualize.get_str("value-label-alignment"),
+                    "value_label_format": visualize.get_str("value-label-format"),
+                    "swap_labels": visualize.get_bool("swap-labels"),
+                    "date_label_format": visualize.get_str("date-label-format"),
+                    "show_color_key": visualize.get_bool("show-color-key"),
+                    "stack_color_legend": visualize.get_bool("stack-color-legend"),
+                    # Horizontal axis
+                    "bar_column": axes.get_str("bars"),
+                    "force_grid": visualize.get_bool("force-grid"),
+                    "tick_position": visualize.get_str("tick-position"),
+                    "axis_label_format": visualize.get_str("axis-label-format"),
+                    # Appearance
+                    "base_color": base_color,
+                    "color_column": color_column,
+                    "rules": visualize.get_bool("rules"),
+                    "thick_bars": visualize.get_bool("thick"),
+                    "background": visualize.get_bool("background"),
+                    # Sorting and grouping
+                    "sort_bars": visualize.get_bool("sort-bars"),
+                    "reverse_order": visualize.get_bool("reverse-order"),
+                    "groups_column": axes.get_str("groups"),
+                    "show_group_labels": visualize.get_bool("show-group-labels"),
+                    "show_category_labels": visualize.get_bool("show-category-labels"),
+                    # Annotations
+                    "highlighted_series": visualize.get_list("highlighted-series"),
+                }
             )
+        )
 
-        if visualize.get("date-label-format") is not None:
-            init_data["date_label_format"] = visualize["date-label-format"]
-        if "show-color-key" in visualize:
-            init_data["show_color_key"] = visualize["show-color-key"]
-        if "stack-color-legend" in visualize:
-            init_data["stack_color_legend"] = visualize["stack-color-legend"]
-
-        # Horizontal axis
-        if "bars" in axes:
-            init_data["bar_column"] = axes["bars"]
+        # Settings that need their own reader
+        if visualize.has("replace-flags"):
+            init_data["replace_flags"] = ReplaceFlags.deserialize(
+                visualize.get("replace-flags")
+            )
         init_data["custom_range"] = CustomRange.deserialize(
             visualize.get("custom-range")
         )
-        if "force-grid" in visualize:
-            init_data["force_grid"] = visualize["force-grid"]
-
-        # Parse custom grid lines (comes as comma-separated string)
-        if "custom-grid-lines" in visualize:
-            grid_lines_str = visualize["custom-grid-lines"]
-            if grid_lines_str:
-                # Whole numbers stay ints, other numbers become floats, and text
-                # (or a blank entry) is kept as it is instead of raising.
-                init_data["custom_grid_lines"] = CustomTicks.deserialize(
-                    str(grid_lines_str)
-                )
-
-        if visualize.get("tick-position") is not None:
-            init_data["tick_position"] = visualize["tick-position"]
-        if visualize.get("axis-label-format") is not None:
-            init_data["axis_label_format"] = visualize["axis-label-format"]
-
-        # Appearance
-        if visualize.get("base-color") is not None:
-            init_data["base_color"] = visualize["base-color"]
-        # Saving writes colors = color_column or label_column, so a "colors" entry
-        # that equals the label column means no color column was set.
-        if "colors" in axes and axes["colors"] != axes.get("labels"):
-            init_data["color_column"] = axes["colors"]
-
-        # Parse color-category using utility
+        if grid_lines:
+            # Whole numbers stay ints, other numbers become floats, and text
+            # (or a blank entry) is kept as it is instead of raising.
+            init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))
         init_data.update(ColorCategory.deserialize(visualize.get("color-category")))
-        init_data.update(cls._deserialize_color_by_column(visualize))
-        init_data.update(cls._deserialize_group_by_column(visualize))
 
-        if "rules" in visualize:
-            init_data["rules"] = visualize["rules"]
-        if "thick" in visualize:
-            init_data["thick_bars"] = visualize["thick"]
-        if "background" in visualize:
-            init_data["background"] = visualize["background"]
+        # Overlays: a list, or a dictionary keyed by ID
+        overlays = visualize.get("overlays")
+        if isinstance(overlays, dict):
+            overlays = list(overlays.values())
+        if isinstance(overlays, list):
+            init_data["overlays"] = [
+                BarOverlay.model_validate(overlay) for overlay in overlays
+            ]
 
-        # Sorting and grouping
-        if "sort-bars" in visualize:
-            init_data["sort_bars"] = visualize["sort-bars"]
-        if "reverse-order" in visualize:
-            init_data["reverse_order"] = visualize["reverse-order"]
-        if "groups" in axes:
-            init_data["groups_column"] = axes["groups"]
-        if "show-group-labels" in visualize:
-            init_data["show_group_labels"] = visualize["show-group-labels"]
-        if "show-category-labels" in visualize:
-            init_data["show_category_labels"] = visualize["show-category-labels"]
-
-        # Overlays (can be dict with UUID keys or list of BarOverlay objects)
-        if "overlays" in visualize:
-            overlays_data = visualize["overlays"]
-            # Handle both dict (with UUID keys) and list formats
-            if isinstance(overlays_data, dict):
-                init_data["overlays"] = [
-                    BarOverlay.model_validate(overlay)
-                    for overlay in overlays_data.values()
-                ]
-            elif isinstance(overlays_data, list):
-                init_data["overlays"] = [
-                    BarOverlay.model_validate(overlay) for overlay in overlays_data
-                ]
-
-        # Annotations
-        if "highlighted-series" in visualize:
-            init_data["highlighted_series"] = visualize["highlighted-series"]
-
-        init_data.update(cls._deserialize_annotations(visualize))
+        # Settings the shared mixins read
+        shared = visualize.as_dict()
+        init_data.update(cls._deserialize_color_by_column(shared))
+        init_data.update(cls._deserialize_group_by_column(shared))
+        init_data.update(cls._deserialize_annotations(shared))
 
         return init_data
