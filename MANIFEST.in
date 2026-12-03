@@ -1,4 +1,3 @@
-include .clinerules
 include .codespell-ignore-words.txt
 include .editorconfig
 include .env.example
@@ -10,6 +9,7 @@ include .readthedocs.yaml
 include .vscode/extensions.json
 include AGENTS.md
 include CHANGELOG.md
+include CLAUDE.md
 include LICENSE
 include README.md
 include CODE_OF_CONDUCT.md
@@ -28,4 +28,4 @@ recursive-include docs *.md *.rst *.py *.png *.txt Makefile
 prune docs/_build
 prune docs/_build_html
 recursive-include scripts *.py
-recursive-include tests *.py *.csv *.json *.md
+recursive-include tests *.py *.csv *.json *.md *.txt
