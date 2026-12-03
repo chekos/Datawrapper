@@ -1,16 +1,22 @@
 """Stacked bar chart implementation for Datawrapper API."""
 
-from typing import Any, ClassVar, Literal
+from typing import ClassVar, Literal
 
 from pydantic import ConfigDict, Field
 
-from .base import BaseChart
+from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelMode
 from .models import (
     AnnotationsMixin,
     CategoryLabelsOrderMixin,
     ColorByColumnMixin,
     GroupByColumnMixin,
+)
+from .models.settings import (
+    InitData,
+    SettingsReader,
+    drop_none,
+    writable_section,
 )
 from .models.validators import choice_validator, pair_validator
 from .serializers import (
@@ -20,6 +26,19 @@ from .serializers import (
     NegativeColor,
     ReplaceFlags,
 )
+
+
+def _empty_range() -> list[int | float | str]:
+    """Give the default axis range, two empty ends that let Datawrapper choose.
+
+    Returns:
+        A new list with two empty strings.
+
+    Examples:
+        >>> _empty_range()
+        ['', '']
+    """
+    return ["", ""]
 
 
 class StackedBarChart(
@@ -232,8 +251,10 @@ class StackedBarChart(
     )
 
     #: The custom range for the x axis
-    custom_range: list[Any] | tuple[Any, Any] = Field(
-        default_factory=lambda: ["", ""],
+    custom_range: (
+        list[int | float | str] | tuple[int | float | str, int | float | str]
+    ) = Field(
+        default_factory=_empty_range,
         alias="custom-range",
         description="The custom range for the x axis",
     )
@@ -248,7 +269,7 @@ class StackedBarChart(
     )
 
     #: Set custom grid lines
-    custom_grid_lines: list[Any] = Field(
+    custom_grid_lines: list[int | float | str] = Field(
         default_factory=list,
         alias="custom-grid-lines",
         description="Set custom grid lines. Shown when the x grid is on.",
@@ -287,17 +308,18 @@ class StackedBarChart(
         description="The column to use for grouping",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
         Returns:
             The serialized data as a dictionary.
         """
         # Call the parent class's serialize_model method
-        model = super().serialize_model()
+        model: JsonObject = super().serialize_model()
+        visualize = writable_section(model, "metadata", "visualize")
 
         # Add stacked bar specific properties to visualize section
-        model["metadata"]["visualize"].update(
+        visualize.update(
             {
                 "reverse-order": self.reverse_order,
                 "color-category": ColorCategory.serialize(
@@ -341,7 +363,7 @@ class StackedBarChart(
         )
 
         # Add annotations
-        model["metadata"]["visualize"].update(self._serialize_annotations())
+        visualize.update(self._serialize_annotations())
 
         # Add the groups column to the axes, keeping Datawrapper's own entries
         self._merge_axes(
@@ -354,8 +376,11 @@ class StackedBarChart(
         return model
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response including stacked bar specific fields.
+
+        A setting that is missing, ``null`` or the wrong kind of value (a number
+        where text goes) is left out, so the field keeps its default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -366,98 +391,81 @@ class StackedBarChart(
         # Call parent to get base fields
         init_data = super().deserialize_model(api_response)
 
-        # Extract stacked bar specific sections
-        metadata = api_response.get("metadata", {})
-        visualize = metadata.get("visualize", {})
-        axes = metadata.get("axes", {})
+        # Read each section once, then each setting with the getter for its kind
+        metadata = SettingsReader(api_response).section("metadata")
+        visualize = metadata.section("visualize")
+        axes = metadata.section("axes")
 
-        # Parse stacked bar specific fields
-        if "reverse-order" in visualize:
-            init_data["reverse_order"] = visualize["reverse-order"]
+        # A palette index (a number) or a color (text)
+        base_color = visualize.get_str("base-color")
+        if base_color is None:
+            base_color = visualize.get_int("base-color")
 
-        # Parse color-category using utility
+        # Custom grid lines come as a comma-separated string (a lone line may be
+        # saved as a number, so the text of whatever is there is read)
+        grid_lines = visualize.get("custom-grid-lines")
+
+        init_data.update(
+            drop_none(
+                {
+                    "reverse_order": visualize.get_bool("reverse-order"),
+                    "range_value_labels": visualize.get_str("range-value-labels"),
+                    "show_color_key": visualize.get_bool("show-color-key"),
+                    "value_label_format": visualize.get_str("value-label-format"),
+                    "date_label_format": visualize.get_str("date-label-format"),
+                    "thick_bars": visualize.get_bool("thick"),
+                    "value_label_mode": visualize.get_str("value-label-mode"),
+                    "stack_percentages": visualize.get_bool("stack-percentages"),
+                    "sort_bars": visualize.get_bool("sort-bars"),
+                    "sort_by": visualize.get_str("sort-by"),
+                    "base_color": base_color,
+                    "block_labels": visualize.get_bool("block-labels"),
+                    "totals_labels": visualize.get_bool("totals-labels"),
+                    "totals_labels_position": visualize.get_str(
+                        "totals-labels-position"
+                    ),
+                    "show_value_labels": visualize.get_bool("show-value-labels"),
+                    "value_label_visibility": visualize.get_str(
+                        "value-label-visibility"
+                    ),
+                    "stack_show_absolute": visualize.get_bool("stack-show-absolute"),
+                    "label_alignment": visualize.get_str("label-alignment"),
+                    "swap_labels": visualize.get_bool("swap-labels"),
+                    "show_group_labels": visualize.get_bool("show-group-labels"),
+                    "rules": visualize.get_bool("rules"),
+                    "stack_color_legend": visualize.get_bool("stack-color-legend"),
+                    "force_grid": visualize.get_bool("force-grid"),
+                    "tick_position": visualize.get_str("tick-position"),
+                    # Datawrapper saves "no format" as null
+                    "axis_label_format": visualize.get_str("axis-label-format"),
+                    "groups_column": axes.get_str("groups"),
+                }
+            )
+        )
+
+        # Settings that need their own reader
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
         init_data["color_category"] = color_data["color_category"]
         init_data["category_labels"] = color_data["category_labels"]
         init_data["category_order"] = color_data["category_order"]
-        init_data.update(cls._deserialize_color_by_column(visualize))
-        init_data.update(cls._deserialize_group_by_column(visualize))
-
-        if "range-value-labels" in visualize:
-            init_data["range_value_labels"] = visualize["range-value-labels"]
-        if "show-color-key" in visualize:
-            init_data["show_color_key"] = visualize["show-color-key"]
-        if "value-label-format" in visualize:
-            init_data["value_label_format"] = visualize["value-label-format"]
-        if "date-label-format" in visualize:
-            init_data["date_label_format"] = visualize["date-label-format"]
-        if "thick" in visualize:
-            init_data["thick_bars"] = visualize["thick"]
-
-        # Parse replace-flags using utility
-        if "replace-flags" in visualize:
+        if visualize.has("replace-flags"):
             init_data["replace_flags"] = ReplaceFlags.deserialize(
-                visualize["replace-flags"]
+                visualize.get("replace-flags")
             )
-
-        if "value-label-mode" in visualize:
-            init_data["value_label_mode"] = visualize["value-label-mode"]
-        if "stack-percentages" in visualize:
-            init_data["stack_percentages"] = visualize["stack-percentages"]
-        if "sort-bars" in visualize:
-            init_data["sort_bars"] = visualize["sort-bars"]
-        if "sort-by" in visualize:
-            init_data["sort_by"] = visualize["sort-by"]
-        if "base-color" in visualize:
-            init_data["base_color"] = visualize["base-color"]
-        if "block-labels" in visualize:
-            init_data["block_labels"] = visualize["block-labels"]
-        if "totals-labels" in visualize:
-            init_data["totals_labels"] = visualize["totals-labels"]
-        if "totals-labels-position" in visualize:
-            init_data["totals_labels_position"] = visualize["totals-labels-position"]
-        if "show-value-labels" in visualize:
-            init_data["show_value_labels"] = visualize["show-value-labels"]
-        if "value-label-visibility" in visualize:
-            init_data["value_label_visibility"] = visualize["value-label-visibility"]
-        if "stack-show-absolute" in visualize:
-            init_data["stack_show_absolute"] = visualize["stack-show-absolute"]
-        if "label-alignment" in visualize:
-            init_data["label_alignment"] = visualize["label-alignment"]
-        if "swap-labels" in visualize:
-            init_data["swap_labels"] = visualize["swap-labels"]
-        if "show-group-labels" in visualize:
-            init_data["show_group_labels"] = visualize["show-group-labels"]
-        if "rules" in visualize:
-            init_data["rules"] = visualize["rules"]
-        if "stack-color-legend" in visualize:
-            init_data["stack_color_legend"] = visualize["stack-color-legend"]
         init_data["custom_range"] = CustomRange.deserialize(
             visualize.get("custom-range")
         )
-        if "force-grid" in visualize:
-            init_data["force_grid"] = visualize["force-grid"]
-        # Custom grid lines come as a comma-separated string
-        if visualize.get("custom-grid-lines"):
-            init_data["custom_grid_lines"] = CustomTicks.deserialize(
-                str(visualize["custom-grid-lines"])
-            )
-        if "tick-position" in visualize:
-            init_data["tick_position"] = visualize["tick-position"]
-        # Datawrapper saves "no format" as null
-        if visualize.get("axis-label-format") is not None:
-            init_data["axis_label_format"] = visualize["axis-label-format"]
-
-        # Parse negativeColor
-        if "negativeColor" in visualize:
+        if grid_lines:
+            init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))
+        if visualize.has("negativeColor"):
             init_data["negative_color"] = NegativeColor.deserialize(
-                visualize["negativeColor"]
+                visualize.get("negativeColor")
             )
 
-        # Parse groups column from axes
-        if isinstance(axes, dict) and "groups" in axes:
-            init_data["groups_column"] = axes["groups"]
-
-        init_data.update(cls._deserialize_annotations(visualize))
+        # Settings the shared mixins read
+        shared = visualize.as_dict()
+        init_data.update(cls._deserialize_color_by_column(shared))
+        init_data.update(cls._deserialize_group_by_column(shared))
+        init_data.update(cls._deserialize_annotations(shared))
 
         return init_data
