@@ -28,6 +28,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `value_labels_prevent_overlap` on multiple column charts. Each was checked with a
   live render to change the picture. A chart that does not set them looks the same
   as before.
+- Stacked bar charts can now show a total for each stack (`totals_labels`, with
+  `totals_labels_position` to put it before or after the stack), hide the value
+  labels (`show_value_labels`), show them only on hover (`value_label_visibility`),
+  and show absolute values alongside percentages (`stack_show_absolute`). Charts
+  that do not set them save the same values Datawrapper uses by default.
 - `category_labels` and `category_order` on stacked bar, arrow and multiple column
   charts, and `exclude_from_color_key` on multiple column charts. They change the
   names, the order and the entries shown in the color key, as they already do on

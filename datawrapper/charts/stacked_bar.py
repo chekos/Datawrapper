@@ -146,6 +146,41 @@ class StackedBarChart(
         description="The base color (can be hex string or palette index)",
     )
 
+    #: Whether to show a total at the end of each stack
+    totals_labels: bool = Field(
+        default=False,
+        alias="totals-labels",
+        description="Whether to show a total label for each stack",
+    )
+
+    #: Where the total label sits relative to its stack
+    totals_labels_position: Literal["before", "after"] = Field(
+        default="before",
+        alias="totals-labels-position",
+        description="Where the total label sits relative to its stack",
+    )
+
+    #: Whether to show value labels on the stacks
+    show_value_labels: bool = Field(
+        default=True,
+        alias="show-value-labels",
+        description="Whether to show value labels on the stacks",
+    )
+
+    #: When the value labels are visible
+    value_label_visibility: Literal["always", "hover"] = Field(
+        default="always",
+        alias="value-label-visibility",
+        description="When the value labels are visible: always, or only on hover",
+    )
+
+    #: Whether to show absolute values next to percentages
+    stack_show_absolute: bool = Field(
+        default=False,
+        alias="stack-show-absolute",
+        description="Whether to show absolute values next to percentages. Only has an effect when stack_percentages is on.",
+    )
+
     #: Whether to use block labels
     block_labels: bool = Field(
         default=False,
@@ -201,6 +236,11 @@ class StackedBarChart(
                 "sort-by": self.sort_by,
                 "base-color": self.base_color,
                 "block-labels": self.block_labels,
+                "totals-labels": self.totals_labels,
+                "totals-labels-position": self.totals_labels_position,
+                "show-value-labels": self.show_value_labels,
+                "value-label-visibility": self.value_label_visibility,
+                "stack-show-absolute": self.stack_show_absolute,
                 "negativeColor": NegativeColor.serialize(self.negative_color),
             }
         )
@@ -274,6 +314,16 @@ class StackedBarChart(
             init_data["base_color"] = visualize["base-color"]
         if "block-labels" in visualize:
             init_data["block_labels"] = visualize["block-labels"]
+        if "totals-labels" in visualize:
+            init_data["totals_labels"] = visualize["totals-labels"]
+        if "totals-labels-position" in visualize:
+            init_data["totals_labels_position"] = visualize["totals-labels-position"]
+        if "show-value-labels" in visualize:
+            init_data["show_value_labels"] = visualize["show-value-labels"]
+        if "value-label-visibility" in visualize:
+            init_data["value_label_visibility"] = visualize["value-label-visibility"]
+        if "stack-show-absolute" in visualize:
+            init_data["stack_show_absolute"] = visualize["stack-show-absolute"]
 
         # Parse negativeColor
         if "negativeColor" in visualize:
