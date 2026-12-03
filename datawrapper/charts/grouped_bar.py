@@ -262,7 +262,7 @@ class GroupedBarChart(
 
     #: Whether to show the color key
     show_color_key: bool = Field(
-        default=True,
+        default=False,
         alias="show-color-key",
         description="Whether to show the color key",
     )
@@ -306,13 +306,6 @@ class GroupedBarChart(
     #: The position of the ticks
     tick_position: Literal["top", "bottom"] = Field(
         default="top", alias="tick-position", description="The position of the ticks"
-    )
-
-    #: The format of the axis labels (use DateFormat or NumberFormat enum or custom format strings)
-    axis_label_format: DateFormat | NumberFormat | str | None = Field(
-        default=None,
-        alias="axis-label-format",
-        description="The format of the axis labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
     )
 
     #
@@ -479,7 +472,6 @@ class GroupedBarChart(
                 "force-grid": self.force_grid,
                 "custom-grid-lines": ",".join(str(t) for t in self.custom_grid_lines),
                 "tick-position": self.tick_position,
-                "axis-label-format": self.axis_label_format,
                 # Appearance
                 "base-color": self.base_color,
                 "color-category": ColorCategory.serialize(
@@ -597,8 +589,6 @@ class GroupedBarChart(
 
         if visualize.get("tick-position") is not None:
             init_data["tick_position"] = visualize["tick-position"]
-        if visualize.get("axis-label-format") is not None:
-            init_data["axis_label_format"] = visualize["axis-label-format"]
 
         # Appearance
         if visualize.get("base-color") is not None:
