@@ -25,15 +25,15 @@ spec.loader.exec_module(sample_coverage)
 
 # folder: (settings modelled at least, settings not modelled at most)
 PINNED = {
-    "area": (389, 0),
-    "arrow": (189, 1),
-    "bar": (261, 0),
-    "column": (80, 0),
-    "grouped_bar": (152, 0),
-    "line": (200, 6),
-    "multiple_column": (162, 1),
-    "scatter": (273, 2),
-    "stacked_bar": (97, 0),
+    "area": (145, 0),
+    "arrow": (160, 1),  # range-annotations[].isValid: see design-notes.md
+    "bar": (85, 0),
+    "column": (78, 0),
+    "grouped_bar": (142, 0),
+    "line": (89, 0),
+    "multiple_column": (128, 0),
+    "scatter": (144, 0),
+    "stacked_bar": (70, 0),
 }
 
 

@@ -156,6 +156,43 @@ identifiers, and records where the sample came from in `tests/samples/manifest.j
 `scripts/sample_coverage.py` shows how much of what the samples use each chart class
 understands. The steps and rules are in `tests/samples/README.md`.
 
+### What the coverage report folds, and why
+
+A setting is "modelled" when the class writes it back out for at least one sample. Some
+things in the samples look like gaps but are not settings, so the report folds them:
+
+- A setting saved as `null` (or an empty `{}`) says nothing, so it is ignored. Examples:
+  a Line series stored as `lines.Greece: null`, stray `x: null, y: null` beside an
+  annotation's `position`, and the empty top-level `x0`/`x1` on Line range annotations
+  whose real values sit under `position`.
+- Maps named after the chart's own data fold to one `*` entry, because each key is a
+  series, column or panel, not a setting: `lines`, `color-category.map`,
+  `color-category.categoryLabels`, `color-key`, `panels`, `symbol`, `line-dashes`,
+  `line-widths` and `tooltip.legacy.fields`. The list, with a reason for each, is
+  `DYNAMIC_MAPS` in the script. It is an explicit list, not a guess.
+- `independentYScales` saved as a plain true/false (older charts) counts as
+  `independentYScales.enabled`, and `independentYScalesRounded` as
+  `independentYScales.rounded`.
+
+The same folding applies to what the class writes, so both sides are counted alike.
+One real item remains: ArrowChart `range-annotations[].isValid` is on every arrow range
+annotation in the samples but is not in the class. It looks like an editor-only check
+flag, but we could not confirm that against Datawrapper's definition, so it is left
+visible instead of hidden.
+
+### Known unmodelled definition settings
+
+Datawrapper's chart definitions list a few settings that no sample uses. They were
+left out on purpose, so nobody needs to look into them again.
+
+| Class | Setting | Why it is not modelled |
+| --- | --- | --- |
+| MultipleColumnChart | `tooltip-x-format` | No sample uses it. The library adds a setting only when a sample uses it or a live render shows it changes the picture; neither happened. |
+| ArrowChart | `valueLabelFormatPercentage` | No sample uses it, and no live render has shown it changes the picture. |
+| ScatterPlot | `custom-line` | No sample uses it, and no live render has shown it changes the picture. (The library does model the plural `custom-lines`.) |
+
+If a real sample ever uses one of these, model it then.
+
 ## Checks every chart class must pass
 
 Every chart class in `datawrapper/charts/registry.py` is held to the same checks,
