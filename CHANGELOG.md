@@ -104,10 +104,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `y_grid_label_align` on line and area charts, and category labels and order on
   arrow and multiple column charts do change the picture.
 - A scatter plot with a size column and no `size` chosen is now saved with
+- **Breaking (charts look different):** a scatter plot with a size column and no
+  `size` chosen is now saved with
   `size="dynamic"` (before: `"fixed"`, which hid the sizes). This is what
   Datawrapper itself does, so the picture now matches a chart left to Datawrapper's
   defaults. Set `size="fixed"` to keep the old result.
-- **Chart defaults now match Datawrapper's own.** A chart built in code with
+- **Breaking (charts look different):** chart defaults now match Datawrapper's own. A chart built in code with
   default settings now looks the same as one started in the Datawrapper editor. The
   settings below had a different default in this library, so **a chart you build
   without setting them will look different from before**. To keep the old look,
@@ -233,12 +235,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Charts saved the old way still load. The default for `y_grid_labels` is now
   `"inside"`, which is Datawrapper's own default, so a new chart looks the same
   as before.
-
 - Make `ScatterPlot.fixed_shape` take effect. It was saved as `fixed-shape`, a key
   Datawrapper ignores; Datawrapper draws the point shape from `fixed-symbol`. A
   throwaway chart rendered the same picture with `fixed-shape` set as with nothing
   set, and a different picture with `fixed-symbol` set. The field keeps its name.
-- `ScatterPlot.y_position` now defaults to `"left"`, which is what Datawrapper uses
+- Change `ScatterPlot.y_position` to default to `"left"`, which is what Datawrapper uses
   for a scatter plot's y axis (it was `"bottom"`). A chart that does not set it
   now saves `y-pos: "left"`.
 - Keep the `axes` settings Datawrapper stores that the library has no field for
@@ -345,7 +346,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
-- Remove `StackedBarChart.sort_ranges`. It was never saved to or read from
+- **Breaking:** remove `StackedBarChart.sort_ranges`. It was never saved to or read from
   Datawrapper, so setting it did nothing (it was probably copied from the arrow
   chart). A live check found that a stacked bar chart has no range-sorting
   setting: `sort-ranges` and `sort-range` left the picture unchanged, while
@@ -353,7 +354,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   now gives the usual "unrecognized field" warning and is ignored. The arrow
   chart's `sort_ranges` is unchanged.
 - Remove the unused `rich` and `exceptiongroup` runtime dependencies.
-- Remove the `mypy` optional dependency group (superseded by the `ty` entry
-  in the `dev` dependency group).
+- **Breaking:** remove the `dev`, `test`, `docs` and `mypy` install extras
+  (`pip install "datawrapper[dev]"` and the like). They are now PEP 735
+  dependency groups used with `uv sync` or `make bootstrap`, and `mypy` is
+  superseded by `ty`. `pip install datawrapper` is unchanged.
 
 ### Security
