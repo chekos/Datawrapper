@@ -17,7 +17,6 @@ from .enums import (
     GridLabelAlign,
     GridLabelPosition,
     NumberFormat,
-    PlotHeightMode,
     ValueLabelDisplay,
     ValueLabelPlacement,
 )
@@ -37,7 +36,6 @@ from .overlays import deserialize_overlays, serialize_overlays
 from .serializers import (
     ColorCategory,
     NegativeColor,
-    PlotHeight,
     ValueLabels,
 )
 
@@ -666,37 +664,6 @@ class MultipleColumnChart(
         description="The padding between bars as a percentage of the bar width",
     )
 
-    #: How to set the plot height (ignored by Datawrapper on this chart type)
-    plot_height_mode: PlotHeightMode | str = Field(
-        default="fixed",
-        alias="plot-height-mode",
-        description=(
-            "How to set the plot height. Datawrapper ignores this setting for this "
-            "chart type. Use grid_row_height_mode to set the height of the rows."
-        ),
-    )
-
-    #: The fixed height of the plot (ignored by Datawrapper on this chart type)
-    plot_height_fixed: int = Field(
-        default=300,
-        alias="plot-height-fixed",
-        description=(
-            "The fixed height of the plot. Datawrapper ignores this setting for this "
-            "chart type. Use grid_row_height to set the height of the rows."
-        ),
-    )
-
-    #: The ratio of the plot height (ignored by Datawrapper on this chart type)
-    plot_height_ratio: float = Field(
-        default=0.5,
-        alias="plot-height-ratio",
-        description=(
-            "The ratio of the plot height. Datawrapper ignores this setting for this "
-            "chart type. Use grid_row_height_ratio to set the height of the rows."
-        ),
-    )
-
-    check_plot_height_mode = choice_validator("plot_height_mode", enum=PlotHeightMode)
     check_grid = choice_validator("x_grid", "y_grid", enum=GridDisplay, allow_bool=True)
     check_x_grid_all = choice_validator("x_grid_all", enum=GridDisplay)
     check_y_labels = choice_validator("y_grid_labels", enum=GridLabelPosition)
@@ -792,16 +759,6 @@ class MultipleColumnChart(
     # Labels
     #
 
-    #: Whether or not to color the column labels the same as the column (ignored by Datawrapper on this chart type)
-    label_colors: bool = Field(
-        default=False,
-        alias="label-colors",
-        description=(
-            "Whether or not to color the column labels the same as the column. "
-            "Datawrapper ignores this setting for this chart type."
-        ),
-    )
-
     #: Whether or not to show the color key above the chart
     show_color_key: bool = Field(
         default=False,
@@ -855,17 +812,6 @@ class MultipleColumnChart(
         default=True,
         alias="valueLabels.preventOverlap",
         description="Whether to hide value labels that would run into each other",
-    )
-
-    #: The amount of margin to leave for the right hand side for labels
-    label_margin: int = Field(
-        default=0,
-        alias="label-margin",
-        description=(
-            "The amount of margin to leave for the right hand side for labels. "
-            "Zero is automatically calculated. Datawrapper ignores this setting "
-            "for this chart type."
-        ),
     )
 
     #: Show label for all panels
@@ -938,11 +884,6 @@ class MultipleColumnChart(
             "color-by-column": self._serialize_color_by_column(
                 bool(self.color_category)
             ),
-            **PlotHeight.serialize(
-                self.plot_height_mode,
-                self.plot_height_fixed,
-                self.plot_height_ratio,
-            ),
             "panels": {panel.column: panel.serialize_model() for panel in self.panels},
             # Tooltips
             "show-tooltips": self.show_tooltips,
@@ -950,8 +891,6 @@ class MultipleColumnChart(
             "tooltip-number-format": self.tooltip_number_format,
             # Labels
             "show-color-key": self.show_color_key,
-            "label-colors": self.label_colors,
-            "label-margin": self.label_margin,
             **ValueLabels.serialize(
                 self.show_value_labels,
                 self.value_labels_format,
@@ -1103,9 +1042,6 @@ class MultipleColumnChart(
                 visualize["negativeColor"]
             )
 
-        # Plot height
-        init_data.update(PlotHeight.deserialize(visualize))
-
         # Parse panels. The field validator accepts the API's keyed dict shape
         # and converts values to MultipleColumnPanel objects.
         init_data["panels"] = visualize.get("panels", {})
@@ -1119,12 +1055,8 @@ class MultipleColumnChart(
             init_data["tooltip_number_format"] = visualize["tooltip-number-format"]
 
         # Labels
-        if "label-colors" in visualize:
-            init_data["label_colors"] = visualize["label-colors"]
         if "show-color-key" in visualize:
             init_data["show_color_key"] = visualize["show-color-key"]
-        if "label-margin" in visualize:
-            init_data["label_margin"] = visualize["label-margin"]
         if "xGridLabelAllColumns" in visualize:
             init_data["x_grid_label_all"] = visualize["xGridLabelAllColumns"]
 

@@ -92,17 +92,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Settings that do nothing are now labelled as such. A live render on throwaway
-  charts showed that Datawrapper ignores `plot_height_mode`, `plot_height_fixed`,
-  `plot_height_ratio`, `label_colors` and `label_margin` on a multiple column chart
-  (use `grid_row_height_mode`, `grid_row_height` and `grid_row_height_ratio` for the
-  row height), and `y_grid` on an arrow chart. Their descriptions now say so. The
-  fields and what they write are unchanged, so no existing code breaks. An area
-  chart also writes a color key label setting (`categoryLabels`) that Datawrapper
-  ignores; it is still written because Datawrapper saves it itself. The same render
-  confirmed that `use_mixed_colors` on a line chart, `y_grid_labels` and
-  `y_grid_label_align` on line and area charts, and category labels and order on
-  arrow and multiple column charts do change the picture.
+- A live render on throwaway charts confirmed that `use_mixed_colors` on a line
+  chart, `y_grid_labels` and `y_grid_label_align` on line and area charts, and
+  category labels and order on arrow and multiple column charts do change the
+  picture. An area chart also writes a color key label setting (`categoryLabels`)
+  that Datawrapper ignores; it is still written because Datawrapper saves it itself.
 - A scatter plot with a size column and no `size` chosen is now saved with
 - **Breaking (charts look different):** a scatter plot with a size column and no
   `size` chosen is now saved with
@@ -346,6 +340,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- **Breaking:** remove settings that Datawrapper ignores. Live render tests on
+  throwaway charts found that none of them changed the picture. Passing a removed
+  field now gives the usual "unrecognized field" warning and is ignored, and the
+  matching keys are no longer written back to Datawrapper.
+  - `MultipleColumnChart`: `plot_height_mode`, `plot_height_fixed`,
+    `plot_height_ratio`, `label_colors` and `label_margin`. Use
+    `grid_row_height_mode`, `grid_row_height` and `grid_row_height_ratio` to set the
+    height of the rows. Nothing replaces `label_colors` and `label_margin`.
+  - `ArrowChart`: `y_grid`. Datawrapper ignores the grid settings on an arrow plot.
 - **Breaking:** remove `StackedBarChart.sort_ranges`. It was never saved to or read from
   Datawrapper, so setting it did nothing (it was probably copied from the arrow
   chart). A live check found that a stacked bar chart has no range-sorting

@@ -133,14 +133,12 @@ class TestMultipleColumnChartCreation:
             show_value_labels="always",
             value_labels_placement="inside",
             value_labels_format="0,0",
-            label_colors=True,
             show_color_key=True,
         )
 
         assert chart.show_value_labels == "always"
         assert chart.value_labels_placement == "inside"
         assert chart.value_labels_format == "0,0"
-        assert chart.label_colors is True
         assert chart.show_color_key is True
 
 
@@ -715,7 +713,6 @@ class TestMultipleColumnChartParsing:
 
             # Verify label fields
             assert isinstance(chart.show_color_key, bool)
-            assert isinstance(chart.label_colors, bool)
 
 
 class TestMultipleColumnChartRoundTrip:

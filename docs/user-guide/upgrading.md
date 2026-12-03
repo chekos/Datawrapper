@@ -62,6 +62,34 @@ chart = dw.StackedBarChart(title="...", data=data, sort_bars=True, sort_by="Tota
 
 `ArrowChart.sort_ranges` is unchanged.
 
+### Settings Datawrapper ignores are gone
+
+Live render tests found that these settings never changed the picture, so they were
+removed. Passing one now gives the usual "unrecognized field" warning and is ignored.
+Charts you load with `get()` keep working: the matching keys in Datawrapper are simply
+not read or written back.
+
+| Chart | Removed | Use instead |
+| --- | --- | --- |
+| `MultipleColumnChart` | `plot_height_mode` | `grid_row_height_mode` |
+| `MultipleColumnChart` | `plot_height_fixed` | `grid_row_height` |
+| `MultipleColumnChart` | `plot_height_ratio` | `grid_row_height_ratio` |
+| `MultipleColumnChart` | `label_colors` | Nothing. Datawrapper never used it. |
+| `MultipleColumnChart` | `label_margin` | Nothing. Datawrapper never used it. |
+| `ArrowChart` | `y_grid` | Nothing. Datawrapper never used it. |
+
+```python
+# Before: no effect on the picture
+chart = dw.MultipleColumnChart(title="...", data=data, plot_height_fixed=200)
+
+# Now: set the height of the rows
+chart = dw.MultipleColumnChart(
+    title="...", data=data, grid_row_height_mode="fixed", grid_row_height=200
+)
+```
+
+`y_grid` on the other chart types, including `MultipleColumnChart`, is unchanged.
+
 ### `get()` raises the package's own errors
 
 `get()` now raises `FailedRequestError` or `InvalidRequestError` where it used to raise

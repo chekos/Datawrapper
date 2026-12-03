@@ -7,7 +7,6 @@ from datawrapper.charts import (
     AreaChart,
     ColumnChart,
     LineChart,
-    MultipleColumnChart,
     ScatterPlot,
 )
 from datawrapper.charts.enums import PlotHeightMode
@@ -63,22 +62,6 @@ class TestPlotHeightModeEnum:
             plot_height_mode="fixed",
         )
         assert chart.plot_height_mode == "fixed"
-
-    def test_multiple_column_chart_with_enum(self):
-        """Test MultipleColumnChart accepts PlotHeightMode enum values."""
-        chart = MultipleColumnChart(
-            title="Test",
-            plot_height_mode=PlotHeightMode.FIXED,
-        )
-        assert chart.plot_height_mode == "fixed"
-
-    def test_multiple_column_chart_with_string(self):
-        """Test MultipleColumnChart accepts raw string values for backwards compatibility."""
-        chart = MultipleColumnChart(
-            title="Test",
-            plot_height_mode="ratio",
-        )
-        assert chart.plot_height_mode == "ratio"
 
     def test_scatter_plot_with_enum(self):
         """Test ScatterPlot accepts PlotHeightMode enum values."""

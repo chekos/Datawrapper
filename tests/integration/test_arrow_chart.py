@@ -124,7 +124,6 @@ class TestArrowChartCreation:
             start_column="Start",
             end_column="End",
             thick_arrows=True,
-            y_grid="on",
         )
 
         serialized = chart.serialize_model()
@@ -132,7 +131,6 @@ class TestArrowChartCreation:
         assert serialized["type"] == "d3-arrow-plot"
         assert serialized["title"] == "Test Chart"
         assert serialized["metadata"]["visualize"]["thick-arrows"] is True
-        assert serialized["metadata"]["visualize"]["y-grid"] == "on"
         assert serialized["metadata"]["axes"]["start"] == "Start"
         assert serialized["metadata"]["axes"]["end"] == "End"
 
