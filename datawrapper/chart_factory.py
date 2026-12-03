@@ -42,29 +42,8 @@ def get_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
     """
     # Import here to avoid circular imports
     from datawrapper import Datawrapper
-    from datawrapper.charts import (
-        AreaChart,
-        ArrowChart,
-        BarChart,
-        BaseChart,
-        ColumnChart,
-        LineChart,
-        MultipleColumnChart,
-        ScatterPlot,
-        StackedBarChart,
-    )
-
-    # Type mapping from Datawrapper API chart types to Python chart classes
-    chart_type_map = {
-        "d3-lines": LineChart,
-        "d3-bars": BarChart,
-        "column-chart": ColumnChart,
-        "d3-area": AreaChart,
-        "d3-arrow-plot": ArrowChart,
-        "multiple-columns": MultipleColumnChart,
-        "d3-scatter-plot": ScatterPlot,
-        "d3-bars-stacked": StackedBarChart,
-    }
+    from datawrapper.charts import BaseChart
+    from datawrapper.charts.registry import CHART_CLASSES
 
     # Fetch chart metadata to determine type
     # Handle empty strings from environment variable by converting to None
@@ -80,7 +59,7 @@ def get_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
     # Get the appropriate chart class. Unsupported types intentionally fall back to
     # BaseChart so users can still create, fetch, update and publish maps, tables and
     # newly introduced Datawrapper types while dedicated classes are added gradually.
-    chart_class = chart_type_map.get(chart_type)
+    chart_class = CHART_CLASSES.get(chart_type)
     if not chart_class:
         warnings.warn(
             f"Chart type {chart_type!r} does not have a dedicated datawrapper class yet. "

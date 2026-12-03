@@ -9,28 +9,11 @@ plain reason, so any new, unexplained difference fails the test.
 
 import pytest
 
-from datawrapper.charts import (
-    AreaChart,
-    ArrowChart,
-    BarChart,
-    ColumnChart,
-    LineChart,
-    MultipleColumnChart,
-    ScatterPlot,
-    StackedBarChart,
-)
+from datawrapper.charts import ColumnChart
+from tests.registry import SAMPLE_CLASSES
 from tests.utils.roundtrip import assert_round_trip, round_trip, sample_names
 
-CHART_CLASSES = {
-    "area": AreaChart,
-    "arrow": ArrowChart,
-    "bar": BarChart,
-    "column": ColumnChart,
-    "line": LineChart,
-    "multiple_column": MultipleColumnChart,
-    "scatter": ScatterPlot,
-    "stacked_bar": StackedBarChart,
-}
+CHART_CLASSES = SAMPLE_CLASSES
 
 # Differences in settings the original already had. Each is something the
 # library writes differently from how Datawrapper stored it. A live check on

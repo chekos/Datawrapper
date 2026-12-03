@@ -24,16 +24,7 @@ import pandas as pd
 import pytest
 from pydantic import BaseModel
 
-from datawrapper.charts import (
-    AreaChart,
-    ArrowChart,
-    BarChart,
-    ColumnChart,
-    LineChart,
-    MultipleColumnChart,
-    ScatterPlot,
-    StackedBarChart,
-)
+from datawrapper.charts import AreaChart
 from datawrapper.charts.arrow import ArrowRangeAnnotation, ArrowTextAnnotation
 from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
@@ -44,17 +35,9 @@ from datawrapper.charts.multiple_column import (
     MultipleColumnRangeAnnotation,
     MultipleColumnTextAnnotation,
 )
+from tests.registry import CLASSES
 
-CHART_CLASSES: list[type[BaseChart]] = [
-    AreaChart,
-    ArrowChart,
-    BarChart,
-    ColumnChart,
-    LineChart,
-    MultipleColumnChart,
-    ScatterPlot,
-    StackedBarChart,
-]
+CHART_CLASSES: list[type[BaseChart]] = CLASSES
 
 DATA = pd.DataFrame({"a": ["x", "y"], "b": [1, 2], "c": [3, 4]})
 

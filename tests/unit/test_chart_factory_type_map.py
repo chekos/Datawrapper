@@ -3,28 +3,10 @@
 import pytest
 
 from datawrapper import Datawrapper, get_chart
-from datawrapper.charts import (
-    AreaChart,
-    ArrowChart,
-    BarChart,
-    BaseChart,
-    ColumnChart,
-    LineChart,
-    MultipleColumnChart,
-    ScatterPlot,
-    StackedBarChart,
-)
+from datawrapper.charts import BaseChart
+from datawrapper.charts.registry import CHART_CLASSES
 
-TYPE_MAP = {
-    "d3-lines": LineChart,
-    "d3-bars": BarChart,
-    "column-chart": ColumnChart,
-    "d3-area": AreaChart,
-    "d3-arrow-plot": ArrowChart,
-    "multiple-columns": MultipleColumnChart,
-    "d3-scatter-plot": ScatterPlot,
-    "d3-bars-stacked": StackedBarChart,
-}
+TYPE_MAP = CHART_CLASSES
 
 
 @pytest.fixture
