@@ -25,6 +25,14 @@ does that checking for you.
 Use this name in method signatures instead of ``dict[str, Any]``.
 """
 
+InitData = dict[str, object]
+"""The starting values a chart class is built from when it is read from Datawrapper.
+
+Field names (``label_alignment``) map to the value for that field. Most values are
+plain JSON, but some are already model objects (``transformations`` is a
+``Transform``), so the values are typed ``object`` instead of ``JsonValue``.
+"""
+
 
 class SettingsReader:
     """A read-only view of one dictionary of Datawrapper settings.
@@ -39,7 +47,8 @@ class SettingsReader:
     what the reader sees. Do not change what the getters hand back.
 
     Args:
-        data: The dictionary to read. ``None`` is read as an empty dictionary.
+        data: The dictionary to read. ``None``, or anything that is not a
+            dictionary, is read as an empty dictionary.
 
     Examples:
         >>> visualize = SettingsReader(
@@ -55,14 +64,17 @@ class SettingsReader:
         'left'
     """
 
-    def __init__(self, data: JsonObject | None = None) -> None:
+    def __init__(self, data: JsonValue = None) -> None:
         """Wrap a dictionary of settings.
 
         Args:
-            data: The dictionary to read. ``None`` is read as an empty dictionary.
+            data: The dictionary to read. ``None``, or anything that is not a
+                dictionary, is read as an empty dictionary.
 
         Examples:
             >>> SettingsReader(None).as_dict()
+            {}
+            >>> SettingsReader("not a dictionary").as_dict()
             {}
             >>> SettingsReader({"a": 1}).as_dict()
             {'a': 1}
@@ -297,6 +309,74 @@ class SettingsReader:
         value = self._data.get(key)
         return value if isinstance(value, list) else default
 
+    @overload
+    def get_dict(self, key: str, default: None = None) -> JsonObject | None: ...
+
+    @overload
+    def get_dict(self, key: str, default: JsonObject) -> JsonObject: ...
+
+    def get_dict(
+        self, key: str, default: JsonObject | None = None
+    ) -> JsonObject | None:
+        """Read a nested dictionary as a plain dictionary.
+
+        Use :meth:`section` to read inside the dictionary. Use this when the
+        dictionary is a value in its own right, such as a map of colors that is
+        handed on as it is.
+
+        Args:
+            key: The setting's name in Datawrapper's JSON.
+            default: What to return when the value is missing, ``null`` or not a
+                dictionary.
+
+        Returns:
+            The dictionary itself (not a copy), or ``default``.
+
+        Examples:
+            >>> reader = SettingsReader({"map": {"A": "#ff0000"}, "n": 5})
+            >>> reader.get_dict("map")
+            {'A': '#ff0000'}
+            >>> reader.get_dict("n") is None
+            True
+        """
+        value = self._data.get(key)
+        return value if isinstance(value, dict) else default
+
+    def get_entries(self, key: str) -> dict[str, JsonObject] | list[JsonObject] | None:
+        """Read a setting that holds dictionaries, as a list or as a dictionary.
+
+        Datawrapper stores annotations either as a dictionary keyed by an ID or
+        as a plain list. Either way, each entry should be a dictionary.
+
+        Args:
+            key: The setting's name in Datawrapper's JSON.
+
+        Returns:
+            A new list or dictionary holding only the entries that are
+            dictionaries (anything else is left out), or ``None`` when the
+            setting is missing, ``null`` or neither a list nor a dictionary.
+
+        Examples:
+            >>> reader = SettingsReader(
+            ...     {
+            ...         "by_id": {"a1": {"text": "Hi"}, "a2": 5},
+            ...         "plain": [{"x": 1}, "no"],
+            ...     }
+            ... )
+            >>> reader.get_entries("by_id")
+            {'a1': {'text': 'Hi'}}
+            >>> reader.get_entries("plain")
+            [{'x': 1}]
+            >>> reader.get_entries("missing") is None
+            True
+        """
+        value = self._data.get(key)
+        if isinstance(value, dict):
+            return {k: v for k, v in value.items() if isinstance(v, dict)}
+        if isinstance(value, list):
+            return [v for v in value if isinstance(v, dict)]
+        return None
+
     def section(self, key: str) -> SettingsReader:
         """Read a nested dictionary of settings.
 
@@ -318,7 +398,7 @@ class SettingsReader:
             {}
         """
         value = self._data.get(key)
-        return SettingsReader(value if isinstance(value, dict) else None)
+        return SettingsReader(value)
 
     def as_dict(self) -> JsonObject:
         """Give back the wrapped dictionary.
@@ -352,3 +432,38 @@ def drop_none(values: dict[str, object]) -> dict[str, object]:
         {'a': 1, 'c': False, 'd': ''}
     """
     return {key: value for key, value in values.items() if value is not None}
+
+
+def writable_section(data: JsonObject, *path: str) -> JsonObject:
+    """Give the dictionary at the end of a path, making it when it is missing.
+
+    This is the writing side of :meth:`SettingsReader.section`. The dictionary
+    that comes back is the real one inside ``data`` (not a copy), so what you
+    put in it is saved. A key that is missing, or holds something that is not a
+    dictionary, is replaced by a new empty dictionary.
+
+    Args:
+        data: The dictionary to start from, such as a serialized chart.
+        *path: The keys to follow, such as ``"metadata", "visualize"``.
+
+    Returns:
+        The dictionary at the end of the path.
+
+    Examples:
+        >>> chart = {"metadata": {"visualize": {"rules": True}}}
+        >>> writable_section(chart, "metadata", "visualize")["thick"] = False
+        >>> chart
+        {'metadata': {'visualize': {'rules': True, 'thick': False}}}
+        >>> writable_section(chart, "metadata", "axes")
+        {}
+        >>> "axes" in chart["metadata"]
+        True
+    """
+    current = data
+    for key in path:
+        child = current.get(key)
+        if not isinstance(child, dict):
+            child = JsonObject()
+            current[key] = child
+        current = child
+    return current

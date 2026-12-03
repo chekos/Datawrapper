@@ -1,14 +1,18 @@
 from collections.abc import Sequence
-from typing import ClassVar, Literal
+from typing import Any, ClassVar, Literal
 
 from pydantic import ConfigDict, Field, field_validator
 
-from .base import BaseChart, JsonObject
+from .base import BaseChart
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
 from .models.text_annotations import TextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
+
+# Until this class is converted to the typed settings reader, it keeps the loose
+# dictionary type it had before.
+JsonObject = dict[str, Any]
 
 
 def _empty_range() -> list[int | float | str]:

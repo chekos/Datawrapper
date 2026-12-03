@@ -9,6 +9,7 @@ from datawrapper.charts.enums import DateFormat, GridDisplay, NumberFormat
 from datawrapper.charts.serializers import CustomRange, CustomTicks, ModelListSerializer
 
 from .range_annotations import RangeAnnotation
+from .settings import InitData, JsonObject, SettingsReader
 from .text_annotations import StoredConnectorTextAnnotation, TextAnnotation
 
 
@@ -42,7 +43,7 @@ class GridDisplayMixin:
         description="Y-axis grid display setting. Controls horizontal grid lines.",
     )
 
-    def _serialize_grid_config(self) -> dict[str, Any]:
+    def _serialize_grid_config(self) -> JsonObject:
         """Serialize grid configuration to API format.
 
         Handles conversion of boolean values to "on"/"off" strings for backwards compatibility.
@@ -52,7 +53,7 @@ class GridDisplayMixin:
                 - x-grid: X-axis grid display setting
                 - y-grid: Y-axis grid display setting
         """
-        result = {}
+        result: JsonObject = {}
         if self.x_grid is not None:
             # Handle boolean values for backwards compatibility
             if isinstance(self.x_grid, bool):
@@ -72,7 +73,7 @@ class GridDisplayMixin:
         return result
 
     @classmethod
-    def _deserialize_grid_config(cls, visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_grid_config(cls, visualize: JsonObject) -> InitData:
         """Deserialize grid configuration from API format.
 
         Preserves original API values without conversion.
@@ -85,11 +86,12 @@ class GridDisplayMixin:
                 - x_grid: X-axis grid display setting (preserves API type)
                 - y_grid: Y-axis grid display setting (preserves API type)
         """
-        result = {}
-        if "x-grid" in visualize:
-            result["x_grid"] = visualize["x-grid"]
-        if "y-grid" in visualize:
-            result["y_grid"] = visualize["y-grid"]
+        reader = SettingsReader(visualize)
+        result: InitData = {}
+        if reader.has("x-grid"):
+            result["x_grid"] = reader.get("x-grid")
+        if reader.has("y-grid"):
+            result["y_grid"] = reader.get("y-grid")
         return result
 
 
@@ -111,7 +113,7 @@ class GridFormatMixin:
         description="Format string for Y-axis grid labels. Supports number formats.",
     )
 
-    def _serialize_grid_format(self) -> dict[str, Any]:
+    def _serialize_grid_format(self) -> JsonObject:
         """Serialize grid format configuration to API format.
 
         Returns:
@@ -119,7 +121,7 @@ class GridFormatMixin:
                 - x-grid-format: X-axis grid label format
                 - y-grid-format: Y-axis grid label format
         """
-        result = {}
+        result: JsonObject = {}
         if self.x_grid_format is not None:
             result["x-grid-format"] = (
                 self.x_grid_format.value
@@ -135,7 +137,7 @@ class GridFormatMixin:
         return result
 
     @classmethod
-    def _deserialize_grid_format(cls, visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_grid_format(cls, visualize: JsonObject) -> InitData:
         """Deserialize grid format configuration from API format.
 
         Args:
@@ -146,11 +148,12 @@ class GridFormatMixin:
                 - x_grid_format: X-axis grid label format
                 - y_grid_format: Y-axis grid label format
         """
-        result = {}
-        if "x-grid-format" in visualize:
-            result["x_grid_format"] = visualize["x-grid-format"]
-        if "y-grid-format" in visualize:
-            result["y_grid_format"] = visualize["y-grid-format"]
+        reader = SettingsReader(visualize)
+        result: InitData = {}
+        if reader.has("x-grid-format"):
+            result["x_grid_format"] = reader.get("x-grid-format")
+        if reader.has("y-grid-format"):
+            result["y_grid_format"] = reader.get("y-grid-format")
         return result
 
 
@@ -170,7 +173,7 @@ class CustomRangeMixin:
         description="Custom range for Y-axis as [min, max]. Overrides automatic range calculation.",
     )
 
-    def _serialize_custom_range(self) -> dict[str, Any]:
+    def _serialize_custom_range(self) -> JsonObject:
         """Serialize custom range configuration to API format.
 
         Returns:
@@ -178,7 +181,7 @@ class CustomRangeMixin:
                 - custom-range-x: X-axis custom range [min, max]
                 - custom-range-y: Y-axis custom range [min, max]
         """
-        result = {}
+        result: JsonObject = {}
         if self.custom_range_x is not None:
             result["custom-range-x"] = CustomRange.serialize(self.custom_range_x)
         if self.custom_range_y is not None:
@@ -186,7 +189,7 @@ class CustomRangeMixin:
         return result
 
     @classmethod
-    def _deserialize_custom_range(cls, visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_custom_range(cls, visualize: JsonObject) -> InitData:
         """Deserialize custom range configuration from API format.
 
         Args:
@@ -197,14 +200,15 @@ class CustomRangeMixin:
                 - custom_range_x: X-axis custom range [min, max]
                 - custom_range_y: Y-axis custom range [min, max]
         """
-        result = {}
-        if "custom-range-x" in visualize:
+        reader = SettingsReader(visualize)
+        result: InitData = {}
+        if reader.has("custom-range-x"):
             result["custom_range_x"] = CustomRange.deserialize(
-                visualize["custom-range-x"]
+                reader.get("custom-range-x")
             )
-        if "custom-range-y" in visualize:
+        if reader.has("custom-range-y"):
             result["custom_range_y"] = CustomRange.deserialize(
-                visualize["custom-range-y"]
+                reader.get("custom-range-y")
             )
         return result
 
@@ -225,7 +229,7 @@ class CustomTicksMixin:
         description="Custom tick mark positions for Y-axis. List of values where ticks should appear.",
     )
 
-    def _serialize_custom_ticks(self) -> dict[str, Any]:
+    def _serialize_custom_ticks(self) -> JsonObject:
         """Serialize custom ticks configuration to API format.
 
         Returns:
@@ -233,7 +237,7 @@ class CustomTicksMixin:
                 - custom-ticks-x: X-axis custom tick positions
                 - custom-ticks-y: Y-axis custom tick positions
         """
-        result = {}
+        result: JsonObject = {}
         if self.custom_ticks_x is not None:
             result["custom-ticks-x"] = CustomTicks.serialize(self.custom_ticks_x)
         if self.custom_ticks_y is not None:
@@ -241,7 +245,7 @@ class CustomTicksMixin:
         return result
 
     @classmethod
-    def _deserialize_custom_ticks(cls, visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_custom_ticks(cls, visualize: JsonObject) -> InitData:
         """Deserialize custom ticks configuration from API format.
 
         Args:
@@ -252,14 +256,15 @@ class CustomTicksMixin:
                 - custom_ticks_x: X-axis custom tick positions
                 - custom_ticks_y: Y-axis custom tick positions
         """
-        result = {}
-        if "custom-ticks-x" in visualize:
+        reader = SettingsReader(visualize)
+        result: InitData = {}
+        if reader.has("custom-ticks-x"):
             result["custom_ticks_x"] = CustomTicks.deserialize(
-                visualize["custom-ticks-x"]
+                reader.get_str("custom-ticks-x", "")
             )
-        if "custom-ticks-y" in visualize:
+        if reader.has("custom-ticks-y"):
             result["custom_ticks_y"] = CustomTicks.deserialize(
-                visualize["custom-ticks-y"]
+                reader.get_str("custom-ticks-y", "")
             )
         return result
 
@@ -292,7 +297,7 @@ class AnnotationsMixin:
         self,
         text_annotation_class: type[TextAnnotation] = TextAnnotation,
         range_annotation_class: type[RangeAnnotation] = RangeAnnotation,
-    ) -> dict[str, Any]:
+    ) -> JsonObject:
         """Serialize annotations to API format.
 
         Uses ModelListSerializer to serialize annotation lists without generating IDs.
@@ -307,7 +312,7 @@ class AnnotationsMixin:
                 - text-annotations: List of text annotation dicts (always present, may be empty)
                 - range-annotations: List of range annotation dicts (always present, may be empty)
         """
-        result = {}
+        result: JsonObject = {}
 
         # Always include annotation keys, even when empty
         result["text-annotations"] = (
@@ -329,10 +334,10 @@ class AnnotationsMixin:
     @classmethod
     def _deserialize_annotations(
         cls,
-        visualize: dict[str, Any],
+        visualize: JsonObject,
         text_annotation_class: type[TextAnnotation] = TextAnnotation,
         range_annotation_class: type[RangeAnnotation] = RangeAnnotation,
-    ) -> dict[str, Any]:
+    ) -> InitData:
         """Deserialize annotations from API format.
 
         Args:
@@ -345,16 +350,17 @@ class AnnotationsMixin:
                 - text_annotations: List of text annotation dicts with 'id' field
                 - range_annotations: List of range annotation dicts with 'id' field
         """
-        result = {}
+        reader = SettingsReader(visualize)
+        result: InitData = {}
 
-        if "text-annotations" in visualize:
+        if reader.has("text-annotations"):
             result["text_annotations"] = text_annotation_class.deserialize_model(
-                visualize["text-annotations"]
+                reader.get_entries("text-annotations")
             )
 
-        if "range-annotations" in visualize:
+        if reader.has("range-annotations"):
             result["range_annotations"] = range_annotation_class.deserialize_model(
-                visualize["range-annotations"]
+                reader.get_entries("range-annotations")
             )
 
         return result
@@ -431,7 +437,7 @@ class ColorByColumnMixin:
         return has_color_map
 
     @staticmethod
-    def _deserialize_color_by_column(visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_color_by_column(visualize: JsonObject) -> InitData:
         """Read ``color-by-column`` from the API's visualize settings.
 
         Args:
@@ -449,8 +455,8 @@ class ColorByColumnMixin:
             >>> ColorByColumnMixin._deserialize_color_by_column({})
             {}
         """
-        value = visualize.get("color-by-column")
-        return {"color_by_column": value} if isinstance(value, bool) else {}
+        value = SettingsReader(visualize).get_bool("color-by-column")
+        return {} if value is None else {"color_by_column": value}
 
 
 class GroupByColumnMixin:
@@ -496,7 +502,7 @@ class GroupByColumnMixin:
         return has_groups_column
 
     @staticmethod
-    def _deserialize_group_by_column(visualize: dict[str, Any]) -> dict[str, Any]:
+    def _deserialize_group_by_column(visualize: JsonObject) -> InitData:
         """Read ``group-by-column`` from the API's visualize settings.
 
         Args:
@@ -514,8 +520,8 @@ class GroupByColumnMixin:
             >>> GroupByColumnMixin._deserialize_group_by_column({})
             {}
         """
-        value = visualize.get("group-by-column")
-        return {"group_by_column": value} if isinstance(value, bool) else {}
+        value = SettingsReader(visualize).get_bool("group-by-column")
+        return {} if value is None else {"group_by_column": value}
 
 
 class CategoryLabelsOrderMixin:

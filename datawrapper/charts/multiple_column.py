@@ -31,6 +31,7 @@ from .models import (
     RangeAnnotation,
     TextAnnotation,
 )
+from .models.settings import writable_section
 from .models.validators import choice_validator, pair_validator, range_validator
 from .overlays import deserialize_overlays, serialize_overlays
 from .serializers import (
@@ -135,7 +136,7 @@ class MultipleColumnTextAnnotation(TextAnnotation):
 
         # Add plot to position object if specified
         if self.plot is not None:
-            result["position"]["plot"] = self.plot
+            writable_section(result, "position")["plot"] = self.plot
 
         # Always include showInAllPlots at top level
         result["showInAllPlots"] = self.show_in_all_plots
@@ -228,7 +229,7 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
 
         # Add plot to position object if specified
         if self.plot is not None:
-            result["position"]["plot"] = self.plot
+            writable_section(result, "position")["plot"] = self.plot
 
         # Always include showInAllPlots at top level
         result["showInAllPlots"] = self.show_in_all_plots

@@ -12,6 +12,7 @@ from .models import (
     GroupByColumnMixin,
 )
 from .models.range_annotations import RangeAnnotation
+from .models.settings import writable_section
 from .models.text_annotations import TextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
@@ -172,7 +173,7 @@ class ArrowRangeAnnotation(RangeAnnotation):
         """
         result = super().serialize_model()
         if self.group is not None:
-            result["position"]["group"] = self.group
+            writable_section(result, "position")["group"] = self.group
         result["showInAllPlots"] = self.show_in_all_plots
         return result
 

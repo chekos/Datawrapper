@@ -1,4 +1,6 @@
-from typing import Any
+from collections.abc import Sequence
+
+from pydantic import JsonValue
 
 from .base import BaseSerializer
 
@@ -7,7 +9,7 @@ class CustomTicks(BaseSerializer):
     """Utility class for serializing and deserializing custom tick marks."""
 
     @staticmethod
-    def serialize(ticks: list[Any]) -> str:
+    def serialize(ticks: Sequence[JsonValue]) -> str:
         """Convert list of ticks to comma-separated string for API.
 
         Args:
@@ -25,7 +27,7 @@ class CustomTicks(BaseSerializer):
         return ",".join(str(tick) for tick in ticks)
 
     @staticmethod
-    def deserialize(ticks_str: str) -> list[Any]:
+    def deserialize(ticks_str: str) -> list[int | float | str]:
         """Parse comma-separated string to list of ticks from API.
 
         Each tick is read as a number when it is one: a whole number becomes an
@@ -51,7 +53,7 @@ class CustomTicks(BaseSerializer):
         if not ticks_str:
             return []
 
-        result: list[Any] = []
+        result: list[int | float | str] = []
         for x in ticks_str.split(","):
             x = x.strip()
             if not x:

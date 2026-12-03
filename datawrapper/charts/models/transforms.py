@@ -1,5 +1,5 @@
 from collections.abc import Iterator
-from typing import Any, Literal
+from typing import Literal
 
 from pydantic import (
     BaseModel,
@@ -11,6 +11,8 @@ from pydantic import (
 )
 
 from datawrapper.charts.enums import DateFormat, NumberDivisor, NumberFormat
+
+from .settings import JsonObject
 
 
 class ColumnFormat(BaseModel):
@@ -198,7 +200,7 @@ class ColumnFormatList(BaseModel):
         return data
 
     @model_serializer
-    def serialize_to_dict(self) -> dict[str, dict[str, Any]]:
+    def serialize_to_dict(self) -> dict[str, JsonObject]:
         """Serialize to API format (dict with column names as keys).
 
         Converts the internal list format to the dictionary format expected
@@ -210,7 +212,7 @@ class ColumnFormatList(BaseModel):
         if not self.formats:
             return {}
 
-        result: dict[str, dict[str, Any]] = {}
+        result: dict[str, JsonObject] = {}
         for col_format in self.formats:
             # Extract column name as key
             col_name = col_format.column
@@ -219,7 +221,7 @@ class ColumnFormatList(BaseModel):
             col_config = col_format.model_dump(by_alias=True, exclude={"column"})
 
             # Only include non-default values to match API expectations
-            filtered_config = {}
+            filtered_config: JsonObject = {}
             for key, value in col_config.items():
                 # Include if not a default value
                 if (
@@ -338,13 +340,13 @@ class DataChange(BaseModel):
     )
 
     @model_serializer
-    def serialize_change(self) -> dict[str, Any]:
+    def serialize_change(self) -> JsonObject:
         """Serialize only fields that Datawrapper supplied or the user set.
 
         Returns:
             A dictionary holding only the fields that were supplied or set.
         """
-        result: dict[str, Any] = {
+        result: JsonObject = {
             "row": self.row,
             "column": self.column,
             "value": self.value,
@@ -399,13 +401,15 @@ class DataChangeList(BaseModel):
         return data
 
     @model_serializer
-    def serialize_changes(self) -> list[dict[str, Any]] | dict[str, dict[str, Any]]:
+    def serialize_changes(self) -> list[JsonObject] | dict[str, JsonObject]:
         """Serialize to the same changes container shape that was provided.
 
         Returns:
             The changes, in the same shape they were provided in.
         """
-        serialized = [change.model_dump(by_alias=True) for change in self.changes]
+        serialized: list[JsonObject] = [
+            change.model_dump(by_alias=True) for change in self.changes
+        ]
         if self.keys is not None and len(self.keys) == len(serialized):
             return dict(zip(self.keys, serialized, strict=True))
         return serialized

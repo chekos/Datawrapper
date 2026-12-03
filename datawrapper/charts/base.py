@@ -1,16 +1,31 @@
 import os
 import warnings
+from collections.abc import Mapping
 from copy import deepcopy
 from functools import reduce
 from typing import Any, ClassVar, Literal, TypeVar
 
 import pandas as pd
 from IPython.display import IFrame
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    field_validator,
+    model_validator,
+)
 
 from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts.models import Annotate, Describe, Publish, Transform, Visualize
+from datawrapper.charts.models.settings import (
+    InitData,
+    JsonObject,
+    SettingsReader,
+    drop_none,
+    writable_section,
+)
 from datawrapper.exceptions import FailedRequestError, InvalidRequestError
 
 #: Stands for the chart class a method is called on, so ``ColumnChart.get()`` is
@@ -20,20 +35,26 @@ from datawrapper.exceptions import FailedRequestError, InvalidRequestError
 _ChartT = TypeVar("_ChartT", bound="BaseChart")
 
 
-JsonObject = dict[str, Any]
-"""A dictionary of settings as Datawrapper's API sends and receives them.
+def _deep_merge(base: JsonObject, overlay: JsonObject) -> JsonObject:
+    """Return a copy of ``base`` with ``overlay`` merged in, recursing into dicts.
 
-A new chart class can use this name in its method signatures instead of spelling out
-``dict[str, Any]`` again. The shape is the same; the name says what the dictionary is.
-"""
+    Args:
+        base: The settings to start from. It is not changed.
+        overlay: The settings to lay on top. Where both sides hold a dictionary,
+            the two are merged key by key; anywhere else the overlay wins.
 
+    Returns:
+        A new dictionary.
 
-def _deep_merge(base: dict[str, Any], overlay: dict[str, Any]) -> dict[str, Any]:
-    """Return a copy of ``base`` with ``overlay`` merged in, recursing into dicts."""
+    Examples:
+        >>> _deep_merge({"a": {"x": 1, "y": 2}, "b": 1}, {"a": {"y": 3}})
+        {'a': {'x': 1, 'y': 3}, 'b': 1}
+    """
     merged = deepcopy(base)
     for key, value in overlay.items():
-        if isinstance(value, dict) and isinstance(merged.get(key), dict):
-            merged[key] = _deep_merge(merged[key], value)
+        existing = merged.get(key)
+        if isinstance(value, dict) and isinstance(existing, dict):
+            merged[key] = _deep_merge(existing, value)
         else:
             merged[key] = deepcopy(value)
     return merged
@@ -343,7 +364,7 @@ class BaseChart(BaseModel):
 
     @staticmethod
     def _merge_axes(
-        model: dict[str, Any], axes: dict[str, Any], modelled: tuple[str, ...]
+        model: JsonObject, axes: Mapping[str, JsonValue], modelled: tuple[str, ...]
     ) -> None:
         """Add column settings to the chart's ``axes`` without dropping others.
 
@@ -367,21 +388,18 @@ class BaseChart(BaseModel):
             ``axes`` is ``{"groups": "g"}`` and ``modelled`` is ``("groups",)``,
             the result is ``{"labels": "Name", "bars": ["a"], "groups": "g"}``.
         """
-        existing = model["metadata"].get("axes")
-        merged = {
-            key: value
-            for key, value in (existing if isinstance(existing, dict) else {}).items()
-            if key not in modelled
-        }
+        metadata = writable_section(model, "metadata")
+        existing = SettingsReader(metadata).section("axes").as_dict()
+        merged = {key: value for key, value in existing.items() if key not in modelled}
         merged.update(axes)
-        if merged or "axes" in model["metadata"]:
-            model["metadata"]["axes"] = merged
+        if merged or "axes" in metadata:
+            metadata["axes"] = merged
 
     def serialize_model(self) -> dict[str, Any]:
         # Create a dict with the bare minimum provided by the base chart class
         # This will be supplemented by subclasses tailored to individual chart types
         # Start with root-level metadata required by Datawrapper API
-        dw_obj: dict[str, Any] = {
+        dw_obj: JsonObject = {
             "type": self.chart_type,  # Note: API expects "type", not "chart-type"
             "title": self.title,
             "language": self.language,
@@ -431,7 +449,7 @@ class BaseChart(BaseModel):
         # Validate the Publish data. Only the footer blocks and logo settings
         # that were set go out, so a new chart gets its team's and theme's
         # defaults (such as the theme's logo) instead of having them turned off.
-        blocks: dict[str, Any] = {
+        blocks: JsonObject = {
             alias: getattr(self, name)
             for name, alias in (
                 ("get_the_data", "get-the-data"),
@@ -442,7 +460,7 @@ class BaseChart(BaseModel):
             )
             if name in self.model_fields_set
         }
-        logo = {
+        logo: JsonObject = {
             key: getattr(self, name)
             for name, key in (("logo_id", "id"), ("logo", "enabled"))
             if name in self.model_fields_set
@@ -460,7 +478,7 @@ class BaseChart(BaseModel):
         # Create the metadata section in the proper Datawrapper order. Start with
         # raw API metadata when present so BaseChart can round-trip unsupported
         # map/table/new-type settings while still overlaying the common typed fields.
-        metadata = deepcopy(self.raw_metadata) if self.raw_metadata else {}
+        metadata: JsonObject = deepcopy(self.raw_metadata) if self.raw_metadata else {}
         existing_data = metadata.get("data")
         metadata["data"] = (
             {**existing_data, **data_section}
@@ -477,14 +495,13 @@ class BaseChart(BaseModel):
             "publish": publish,
             "annotate": annotate,
         }.items():
-            existing_section = metadata.get(section_name)
             metadata[section_name] = reduce(
                 _deep_merge,
                 [
                     # Publish has no default layer: blocks that were not set are
                     # left to the team's and theme's defaults (see above).
                     {} if section is publish else section.model_dump(by_alias=True),
-                    existing_section if isinstance(existing_section, dict) else {},
+                    SettingsReader(metadata).section(section_name).as_dict(),
                     section.model_dump(by_alias=True, exclude_unset=True),
                 ],
             )
@@ -521,7 +538,7 @@ class BaseChart(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def warn_on_unrecognized_fields(cls, data: dict[str, Any]) -> dict[str, Any]:
+    def warn_on_unrecognized_fields(cls, data: object) -> object:
         """Warn users about unrecognized fields that don't match model fields or aliases.
 
         This validator checks incoming data against the model's defined fields and their
@@ -563,7 +580,7 @@ class BaseChart(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def convert_column_format_dicts(cls, data: dict[str, Any]) -> dict[str, Any]:
+    def convert_column_format_dicts(cls, data: object) -> object:
         """Convert dictionary items in transformation to Transform objects.
 
         Returns:
@@ -595,11 +612,14 @@ class BaseChart(BaseModel):
         return ChartDataReader(keep_text=True).read(csv_data)
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response into model initialization data.
 
         This base implementation handles common fields. Subclasses should override
         to handle chart-specific visualize settings.
+
+        A setting that is missing, ``null`` or not the kind of value its field
+        takes is left out, so Pydantic applies the field's default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -607,56 +627,55 @@ class BaseChart(BaseModel):
         Returns:
             Dictionary that can be used to initialize the model (without data)
         """
-        metadata = api_response.get("metadata", {})
+        response = SettingsReader(api_response)
+        metadata = response.section("metadata")
+        describe = metadata.section("describe")
+        publish = metadata.section("publish")
+        blocks = publish.section("blocks")
+        logo = blocks.section("logo")
+        visualize = metadata.section("visualize")
+        sharing = visualize.section("sharing")
 
-        # Extract common fields
-        describe = metadata.get("describe", {})
-        annotate = metadata.get("annotate", {})
-        publish = metadata.get("publish", {})
-        publish_blocks = publish.get("blocks", {})
-        publish_logo = publish_blocks.get("logo", {})
-        visualize = metadata.get("visualize", {})
-        visualize_sharing = visualize.get("sharing", {})
-
-        # Build base initialization dict without hardcoded defaults
-        # Pydantic will apply model field defaults for any missing values
-        result = {
-            # Chart type and basic info
-            "chart_type": api_response.get("type"),
-            "title": api_response.get("title"),
-            "theme": api_response.get("theme"),
-            "language": api_response.get("language"),
-            "forkable": api_response.get("forkable"),
-            # Data transformations (but not the data itself)
-            "transformations": Transform.model_validate(metadata.get("data", {})),
-            # Description
-            "intro": describe.get("intro"),
-            "notes": annotate.get("notes"),
-            "source_name": describe.get("source-name"),
-            "source_url": describe.get("source-url"),
-            "byline": describe.get("byline"),
-            "aria_description": describe.get("aria-description"),
-            "hide_title": describe.get("hide-title"),
-            # Layout/Publish
-            "auto_dark_mode": publish.get("autoDarkMode"),
-            "dark_mode_invert": visualize.get("dark-mode-invert"),
-            "get_the_data": publish_blocks.get("get-the-data"),
-            "download_image": publish_blocks.get("download-image"),
-            "download_pdf": publish_blocks.get("download-pdf"),
-            "download_svg": publish_blocks.get("download-svg"),
-            "embed": publish_blocks.get("embed"),
-            "force_attribution": publish.get("force-attribution"),
-            "share_buttons": visualize_sharing.get("enabled"),
-            "share_url": visualize_sharing.get("url"),
-            "logo": publish_logo.get("enabled"),
-            "logo_id": publish_logo.get("id"),
-            # Custom and raw metadata compatibility
-            "custom": metadata.get("custom"),
-            "raw_metadata": metadata,
-        }
-
-        # Remove None values to let Pydantic apply model defaults
-        return {k: v for k, v in result.items() if v is not None}
+        # Only what the API sent is copied. Pydantic fills in every other field
+        # from its own default, so no default is repeated here.
+        return drop_none(
+            {
+                # Chart type and basic info
+                "chart_type": response.get_str("type"),
+                "title": response.get_str("title"),
+                "theme": response.get_str("theme"),
+                "language": response.get_str("language"),
+                "forkable": response.get_bool("forkable"),
+                # Data transformations (but not the data itself)
+                "transformations": Transform.model_validate(
+                    metadata.section("data").as_dict()
+                ),
+                # Description
+                "intro": describe.get_str("intro"),
+                "notes": metadata.section("annotate").get_str("notes"),
+                "source_name": describe.get_str("source-name"),
+                "source_url": describe.get_str("source-url"),
+                "byline": describe.get_str("byline"),
+                "aria_description": describe.get_str("aria-description"),
+                "hide_title": describe.get_bool("hide-title"),
+                # Layout/Publish
+                "auto_dark_mode": publish.get_bool("autoDarkMode"),
+                "dark_mode_invert": visualize.get_bool("dark-mode-invert"),
+                "get_the_data": blocks.get_bool("get-the-data"),
+                "download_image": blocks.get_bool("download-image"),
+                "download_pdf": blocks.get_bool("download-pdf"),
+                "download_svg": blocks.get_bool("download-svg"),
+                "embed": blocks.get_bool("embed"),
+                "force_attribution": publish.get_bool("force-attribution"),
+                "share_buttons": sharing.get_bool("enabled"),
+                "share_url": sharing.get_str("url"),
+                "logo": logo.get_bool("enabled"),
+                "logo_id": logo.get_str("id"),
+                # Custom and raw metadata compatibility
+                "custom": metadata.get_dict("custom"),
+                "raw_metadata": metadata.as_dict(),
+            }
+        )
 
     #
     # CRUD methods for Datawrapper API

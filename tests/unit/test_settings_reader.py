@@ -2,8 +2,16 @@
 
 import pytest
 
+from datawrapper.charts import BarChart
 from datawrapper.charts.models import SettingsReader
-from datawrapper.charts.models.settings import drop_none
+from datawrapper.charts.models.settings import drop_none, writable_section
+from datawrapper.charts.serializers import (
+    ColorCategory,
+    CustomRange,
+    NegativeColor,
+    ReplaceFlags,
+    ValueLabels,
+)
 
 DATA = {
     "text": "hello",
@@ -141,3 +149,84 @@ def test_drop_none_keeps_falsy_values() -> None:
         "d": "",
         "e": [],
     }
+
+
+def test_get_dict_reads_a_nested_dictionary_as_it_is(reader: SettingsReader) -> None:
+    """``get_dict`` gives the dictionary itself, or the default."""
+    assert reader.get_dict("nested") is DATA["nested"]
+    assert reader.get_dict("text") is None
+    assert reader.get_dict("nothing", {"a": 1}) == {"a": 1}
+
+
+def test_get_entries_keeps_only_dictionary_entries() -> None:
+    """Annotations come as a list or as a dictionary of dictionaries."""
+    reader = SettingsReader(
+        {
+            "by_id": {"a": {"text": "x"}, "b": 5},
+            "plain": [{"x": 1}, None, "no"],
+            "text": "no",
+        }
+    )
+    assert reader.get_entries("by_id") == {"a": {"text": "x"}}
+    assert reader.get_entries("plain") == [{"x": 1}]
+    assert reader.get_entries("text") is None
+    assert reader.get_entries("missing") is None
+
+
+def test_writable_section_returns_the_live_dictionary() -> None:
+    """What is put in the returned dictionary lands in the original."""
+    chart: dict = {"metadata": {"visualize": {"a": 1}}}
+    writable_section(chart, "metadata", "visualize")["b"] = 2
+    assert chart == {"metadata": {"visualize": {"a": 1, "b": 2}}}
+
+
+def test_writable_section_makes_missing_or_wrong_sections() -> None:
+    """A missing key, a null and a non-dictionary are replaced by a new dictionary."""
+    chart: dict = {"metadata": {"visualize": None, "axes": "x"}}
+    writable_section(chart, "metadata", "visualize")["a"] = 1
+    writable_section(chart, "metadata", "axes")["b"] = 2
+    writable_section(chart, "other")["c"] = 3
+    assert chart == {
+        "metadata": {"visualize": {"a": 1}, "axes": {"b": 2}},
+        "other": {"c": 3},
+    }
+
+
+def test_chart_reads_settings_of_the_wrong_kind_without_failing() -> None:
+    """A number where text goes, or a null section, leaves the default in place."""
+    response = {
+        "type": "d3-bars",
+        "title": 42,
+        "metadata": {
+            "describe": {"intro": 7, "byline": "By me", "hide-title": "yes"},
+            "publish": None,
+            "visualize": {"sharing": {"enabled": "maybe", "url": None}},
+            "custom": "not a dict",
+        },
+    }
+    init_data = BarChart.deserialize_model(response)
+    assert init_data["chart_type"] == "d3-bars"
+    assert init_data["byline"] == "By me"
+    for left_out in ("title", "intro", "hide_title", "share_buttons", "share_url"):
+        assert left_out not in init_data
+    assert "custom" not in init_data
+
+
+def test_serializers_read_the_wrong_kind_as_empty() -> None:
+    """The one-setting readers fall back to their usual empty answer."""
+    assert CustomRange.deserialize("0,100") == ["", ""]
+    assert CustomRange.deserialize([None, "5"]) == [None, 5]
+    assert ColorCategory.deserialize({"map": "red", "categoryOrder": 3}) == {
+        "color_category": {},
+        "category_labels": {},
+        "category_order": [],
+        "exclude_from_color_key": [],
+    }
+    assert NegativeColor.deserialize(["x"]) is None
+    assert ReplaceFlags.deserialize("on") == "off"
+    labels = ValueLabels.deserialize(
+        {"valueLabels": {"show": "hover", "format": None, "placement": 3}},
+        chart_type="column",
+    )
+    assert labels["value_labels_format"] == ""
+    assert labels["value_labels_placement"] == "outside"

@@ -27,7 +27,7 @@ MAX_KNOWN_DROPPED = 1
 MAX_KNOWN_INVENTED = 39
 """Accepted differences listed in ``KNOWN_INVENTED`` in test_roundtrip_samples.py."""
 
-MAX_ANY_ANNOTATIONS = 219
+MAX_ANY_ANNOTATIONS = 138
 """``Any`` annotations in ``datawrapper/charts``, counted with the ``ast`` module."""
 
 MAX_GRANDFATHERED = {

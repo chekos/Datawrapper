@@ -11,6 +11,7 @@ from datawrapper.charts.enums import (
     StrokeWidth,
     TextAlign,
 )
+from datawrapper.charts.models.settings import JsonObject
 
 
 class ConnectorLine(BaseModel):
@@ -342,7 +343,7 @@ class TextAnnotation(BaseModel):
         description="Whether or not to show a mobile fallback",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary for the Datawrapper API.
 
         Note: The 'id' field is not included in the output as it's used as the dict key.
@@ -350,7 +351,7 @@ class TextAnnotation(BaseModel):
         Returns:
             A dictionary in the format the Datawrapper API expects.
         """
-        model = {
+        model: JsonObject = {
             "bg": self.outline,
             "dx": self.dx,
             "dy": self.dy,
@@ -382,8 +383,8 @@ class TextAnnotation(BaseModel):
 
     @classmethod
     def deserialize_model(
-        cls, api_data: dict[str, dict[str, Any]] | list[dict[str, Any]] | None
-    ) -> list[dict[str, Any]]:
+        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
+    ) -> list[JsonObject]:
         """Deserialize annotations from API response format.
 
         Handles both dict format (UUID keys from API) and list format (from serialization).
@@ -397,7 +398,7 @@ class TextAnnotation(BaseModel):
         if not api_data:
             return []
 
-        result = []
+        result: list[JsonObject] = []
 
         # Handle dict format (UUID keys from API)
         if isinstance(api_data, dict):
