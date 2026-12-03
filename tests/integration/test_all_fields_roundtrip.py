@@ -34,6 +34,7 @@ from datawrapper.charts import (
     ScatterPlot,
     StackedBarChart,
 )
+from datawrapper.charts.arrow import ArrowRangeAnnotation, ArrowTextAnnotation
 from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
 from datawrapper.charts.line import AreaFill, Line
@@ -109,8 +110,14 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
         MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
     ],
 }
+CLASS_VALUE_OVERRIDES[("ArrowChart", "text_annotations")] = [
+    ArrowTextAnnotation(text="Note", x="2020", group="g", row_index=1, row_offset=-2)
+]
+CLASS_VALUE_OVERRIDES[("ArrowChart", "range_annotations")] = [
+    ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
+]
 for _class in CHART_CLASSES:
-    if _class.__name__ != "MultipleColumnChart":
+    if _class.__name__ not in ("MultipleColumnChart", "ArrowChart"):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "text_annotations")] = [
             TextAnnotation(text="Note", x="2020", y=5)
         ]

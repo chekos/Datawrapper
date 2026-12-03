@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Text and range annotations on arrow charts: `ArrowChart.text_annotations` and
+  `range_annotations`, with `ArrowTextAnnotation` and `ArrowRangeAnnotation`. An arrow
+  chart has no y axis, so text is placed by `group`, `row_index` and `row_offset`
+  (`y` is only for arrow charts drawn against a y axis), and a range by `group` or
+  `show_in_all_plots`. They read and write the real arrow sample charts exactly, and
+  a live render showed that text and range annotations change the picture.
 - `label_format`, `symbol` and `stack_color_legend` on scatter plots.
   `label_format` formats the point labels when the label column holds numbers or
   dates (default `"auto"`). `symbol` says which shape each category gets when the

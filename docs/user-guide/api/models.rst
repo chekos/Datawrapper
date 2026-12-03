@@ -80,6 +80,21 @@ They add the option to show an annotation on every panel or on chosen panels onl
    :members:
    :show-inheritance:
 
+Arrow Annotations
+-----------------
+.. currentmodule:: datawrapper.charts.arrow
+
+An arrow chart has no y axis, so its annotations are placed by group and row offset
+instead of by a y position.
+
+.. autoclass:: ArrowTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ArrowRangeAnnotation
+   :members:
+   :show-inheritance:
+
 Bar Overlays
 ------------
 .. currentmodule:: datawrapper.charts.bar
