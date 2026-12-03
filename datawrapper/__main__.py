@@ -7,7 +7,7 @@ import logging
 import os
 import warnings
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pandas as pd
 import requests as r
@@ -403,8 +403,7 @@ class Datawrapper:
         Returns:
             str: The HTML of the page that the token redirects to.
         """
-        result: str = self.get(f"{self._LOGIN_URL}/{token}")
-        return result
+        return cast("str", self.get(f"{self._LOGIN_URL}/{token}"))
 
     #
     # API token methods
@@ -490,8 +489,7 @@ class Datawrapper:
         Returns:
             list[str]: A list containing the scopes available to the current user.
         """
-        result: list[str] = self.get(self._LOGIN_SCOPES_URL)
-        return result
+        return cast("list[str]", self.get(self._LOGIN_SCOPES_URL))
 
     #
     # Basemap actions
@@ -1420,7 +1418,7 @@ class Datawrapper:
             dict: A dictionary containing your updated account information.
 
         Raises:
-            Exception: If no updates are submitted, or a password is changed without the matching old or new password.
+            InvalidRequestError: If no updates are submitted, or a password is changed without the matching old or new password.
         """
         _query: dict[str, Any] = {}
         if name:
@@ -1437,11 +1435,11 @@ class Datawrapper:
         if password and not old_password:
             msg = "You must provide your old password to change it."
             logger.error(msg)
-            raise Exception(msg)
+            raise InvalidRequestError(msg)
         if old_password and not password:
             msg = "You must provide a new password to change it."
             logger.error(msg)
-            raise Exception(msg)
+            raise InvalidRequestError(msg)
 
         return self.patch(
             self._ME_URL,
@@ -1461,7 +1459,7 @@ class Datawrapper:
             dict: The user settings dictionary following the change.
 
         Raises:
-            Exception: If no updates are submitted.
+            InvalidRequestError: If no updates are submitted.
         """
         _query: dict[str, Any] = {}
         if active_team:
@@ -1470,7 +1468,7 @@ class Datawrapper:
         if not _query:
             msg = "No updates submitted."
             logger.error(msg)
-            raise Exception(msg)
+            raise InvalidRequestError(msg)
 
         return self.patch(
             f"{self._ME_URL}/settings",
@@ -1788,7 +1786,7 @@ class Datawrapper:
             dict: A dictionary with the workspace's updated metadata.
 
         Raises:
-            Exception: If no parameters are supplied to update the workspace.
+            InvalidRequestError: If no parameters are supplied to update the workspace.
         """
         _query: dict[str, Any] = {}
         if name:
@@ -1805,7 +1803,7 @@ class Datawrapper:
         if not _query:
             msg = "No parameters were supplied to update the workspace."
             logger.error(msg)
-            raise Exception(msg)
+            raise InvalidRequestError(msg)
 
         return self.patch(
             f"{self._WORKSPACES_URL}/{workspace_slug}",
@@ -2018,7 +2016,7 @@ class Datawrapper:
             dict: A dictionary with the team's updated metadata.
 
         Raises:
-            Exception: If no parameters are supplied to update the team.
+            InvalidRequestError: If no parameters are supplied to update the team.
         """
         _query: dict[str, Any] = {}
         if name:
@@ -2035,7 +2033,7 @@ class Datawrapper:
         if not _query:
             msg = "No parameters were supplied to update the team."
             logger.error(msg)
-            raise Exception(msg)
+            raise InvalidRequestError(msg)
 
         return self.patch(
             f"{self._WORKSPACES_URL}/{workspace_slug}/teams/{team_id}",
@@ -2304,7 +2302,7 @@ class Datawrapper:
             dict: A dictionary with the user's updated metadata
 
         Raises:
-            Exception: If no updates are submitted, or the password is changed without the old password.
+            InvalidRequestError: If no updates are submitted, or the password is changed without the old password.
         """
         _query: dict[str, Any] = {}
         if name:
@@ -2325,12 +2323,12 @@ class Datawrapper:
         if not _query:
             msg = "No parameters were supplied to update the user."
             logger.error(msg)
-            raise Exception(msg)
+            raise InvalidRequestError(msg)
 
         if (password and not old_password) or (old_password and not password):
             msg = "You must supply the old password to change the password."
             logger.error(msg)
-            raise Exception(msg)
+            raise InvalidRequestError(msg)
 
         return self.patch(
             f"{self._USERS_URL}/{user_id}",
@@ -2352,7 +2350,7 @@ class Datawrapper:
             dict: The user settings dictionary following the change.
 
         Raises:
-            Exception: If no updates are submitted.
+            InvalidRequestError: If no updates are submitted.
         """
         _query: dict[str, Any] = {}
         if active_team:
@@ -2361,7 +2359,7 @@ class Datawrapper:
         if not _query:
             msg = "No updates submitted."
             logger.error(msg)
-            raise Exception(msg)
+            raise InvalidRequestError(msg)
 
         return self.patch(
             f"{self._USERS_URL}/{user_id}/settings",

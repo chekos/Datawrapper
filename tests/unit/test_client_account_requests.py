@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import pytest
 
+from datawrapper.exceptions import InvalidRequestError
+
 from .conftest import API, sent_json, sent_query
 
 
@@ -617,7 +619,7 @@ class TestValidationBeforeRequest:
     )
     def test_rejected(self, dw_api, dw_client, method, kwargs, message):
         """The call raises with a helpful message and makes no request."""
-        with pytest.raises(Exception, match=message):
+        with pytest.raises(InvalidRequestError, match=message):
             getattr(dw_client, method)(**kwargs)
         assert len(dw_api.calls) == 0
 

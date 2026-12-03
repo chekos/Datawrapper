@@ -105,3 +105,12 @@ class TestNegativeColorRoundTrip:
             serialized = NegativeColor.serialize(color)
             deserialized = NegativeColor.deserialize(serialized)
             assert deserialized == color
+
+
+class TestNegativeColorBadData:
+    """Test NegativeColor.deserialize() with a value that is not text."""
+
+    def test_deserialize_non_text_value(self):
+        """A color that is not text is ignored instead of passed along."""
+        assert NegativeColor.deserialize({"enabled": True, "value": 5}) is None
+        assert NegativeColor.deserialize({"enabled": True, "value": None}) is None
