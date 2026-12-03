@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 from pydantic import ConfigDict, Field
 
-from .base import BaseChart, JsonObject
+from .base import BaseChart
 from .enums import (
     DateFormat,
     NumberFormat,
@@ -575,7 +575,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     )
 
     #: The old-style tooltip Datawrapper keeps beside the current one
-    tooltip_legacy: JsonObject | None = Field(
+    tooltip_legacy: dict[str, object] | None = Field(
         default=None,
         alias="tooltip-legacy",
         description=(

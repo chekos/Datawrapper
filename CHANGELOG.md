@@ -115,6 +115,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Better type hints for editors in the code that reads and writes a chart's settings.
+  Settings dictionaries are now typed as dictionaries of JSON values instead of `Any`,
+  so `GroupedBarChart.serialize_model()` is a `dict[str, JsonValue]` (assign it to
+  `Mapping[str, object]` or `dict[str, Any]`, not `dict[str, object]`). A setting Datawrapper
+  sends as the wrong kind of value (a number where text goes) is now ignored when a chart
+  is read, so the field keeps its default, instead of stopping the load. The saved JSON is
+  unchanged.
+
 - `ScatterPlot.size_legend_values` is now `None` when not set (it was an empty list), and
   is saved as `null`, which is what Datawrapper's own definition says. The picture is the
   same. The real scatter samples do not store the setting at all.

@@ -2,7 +2,7 @@
 
 import pytest
 
-from datawrapper.charts import BarChart
+from datawrapper.charts import BarChart, GroupedBarChart
 from datawrapper.charts.models import SettingsReader
 from datawrapper.charts.models.settings import drop_none, writable_section
 from datawrapper.charts.serializers import (
@@ -230,3 +230,31 @@ def test_serializers_read_the_wrong_kind_as_empty() -> None:
     )
     assert labels["value_labels_format"] == ""
     assert labels["value_labels_placement"] == "outside"
+
+
+def test_grouped_bar_reads_settings_of_the_wrong_kind_without_failing() -> None:
+    """The grouped bar chart ignores a setting of the wrong kind and keeps the default."""
+    response = {
+        "type": "d3-bars-grouped",
+        "title": "t",
+        "metadata": {
+            "visualize": {
+                "label-alignment": 5,
+                "block-labels": "yes",
+                "rules": True,
+                "base-color": 3,
+                "custom-grid-lines": 5,
+                "color-by-column": None,
+            },
+            "axes": {"groups": None},
+        },
+    }
+    init_data = GroupedBarChart.deserialize_model(response)
+    assert "label_alignment" not in init_data
+    assert "block_labels" not in init_data
+    assert "groups_column" not in init_data
+    assert init_data["rules"] is True
+    assert init_data["base_color"] == 3
+    assert init_data["custom_grid_lines"] == [5]
+    chart = GroupedBarChart(**init_data)
+    assert chart.label_alignment == "left"

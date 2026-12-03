@@ -104,8 +104,11 @@ Files to touch, found by the checks that fail otherwise:
 - A line in `tests/functional/test_chart_factory.py` that `get_chart` returns the class.
 
 The `Any` limit in `tests/unit/test_ratchets.py` only goes down. Use exact types where you
-can, and `JsonObject` (from `datawrapper.charts.base`, a name for `dict[str, Any]`) in the
-`serialize_model` and `deserialize_model` signatures.
+can. Type settings dictionaries as `JsonObject` (a dictionary of JSON values, from
+`datawrapper.charts.base`), read them with `SettingsReader` in `deserialize_model`, and
+write them through `writable_section`. Do not write `dict[str, Any]`, and do not make an
+alias of it: a test fails on both. "Typed settings" in `docs/user-guide/design-notes.md`
+has a short example.
 
 ### 3. Build in groups of settings
 
