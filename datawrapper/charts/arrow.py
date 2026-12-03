@@ -283,17 +283,6 @@ class ArrowChart(
         description="Thicken the arrows",
     )
 
-    #: Show the y-axis grid lines (ignored by Datawrapper on this chart type)
-    y_grid: str = Field(
-        default="on",
-        alias="y-grid",
-        description=(
-            "Show the y-axis grid lines. Datawrapper ignores this setting for this "
-            "chart type: an arrow plot draws the same picture whether it is on, off "
-            "or set to ticks."
-        ),
-    )
-
     #: Whether to replace country codes with flags (use ReplaceFlagsType enum or raw string)
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
@@ -504,7 +493,6 @@ class ArrowChart(
         # Add chart specific properties to visualize section
         model["metadata"]["visualize"].update(
             {
-                "y-grid": self.y_grid,
                 "reverse-order": self.reverse_order,
                 "thick-arrows": self.thick_arrows,
                 "base-color": self.base_color,
@@ -583,8 +571,6 @@ class ArrowChart(
         axes = metadata.get("axes", {})
 
         # Customize arrows
-        if "y-grid" in visualize:
-            init_data["y_grid"] = visualize["y-grid"]
         if "reverse-order" in visualize:
             init_data["reverse_order"] = visualize["reverse-order"]
         if "thick-arrows" in visualize:

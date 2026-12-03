@@ -240,7 +240,6 @@ These are the settings you are most likely to want. The reference below lists al
 | `x_grid_labels` | Show the labels of the x axis. | `"on"` |
 | `y_grid_labels` | Where the y axis labels go: `"inside"`, `"outside"` or `"off"`. `y_grid_label_align` puts them on the `"left"` or `"right"`. | `"inside"` |
 | `negative_color` | A color for negative values, if you want one. | `None` |
-| `plot_height_mode` | Whether the plot height is fixed or a ratio. | `"fixed"` |
 | `category_labels` | Names to show in the color key instead of the column names, as a dictionary of name to label. | none |
 | `category_order` | The order of the categories in the color key, as a list of names. | none |
 | `exclude_from_color_key` | Columns to leave out of the color key, as a list of names. | none |

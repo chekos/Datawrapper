@@ -47,7 +47,11 @@ CHOICE_CASES = [
     *[(c, "y_grid", True, "sideways") for c in GRID_CHARTS],
     *[(c, "y_grid_labels", "inside", "middle") for c in LABEL_CHARTS],
     *[(c, "y_grid_label_align", "right", "middle") for c in LABEL_CHARTS],
-    *[(c, "plot_height_mode", "ratio", "tall") for c in LABEL_CHARTS],
+    *[
+        (c, "plot_height_mode", "ratio", "tall")
+        for c in LABEL_CHARTS
+        if c is not MultipleColumnChart
+    ],
     (ScatterPlot, "plot_height_mode", "ratio", "tall"),
     (AreaChart, "interpolation", "step", "wobbly"),
     (LineChart, "interpolation", "monotone-x", "wobbly"),

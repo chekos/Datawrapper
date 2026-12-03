@@ -1,15 +1,12 @@
-"""Settings that a live Datawrapper render showed do nothing must say so.
+"""Settings that Datawrapper ignores are not fields on the chart classes.
 
-Each field below changed no pixel in a live test on its chart type. The
-fields stay (removing one would break existing code), so their descriptions
-tell the reader that Datawrapper ignores them.
+Live Datawrapper renders showed that each setting below changed no pixel, so
+the fields were removed. The area chart's ``categoryLabels`` is kept on purpose.
 """
 
 import pytest
 
 from datawrapper.charts import AreaChart, ArrowChart, MultipleColumnChart
-
-IGNORED = "Datawrapper ignores this setting"
 
 
 @pytest.mark.parametrize(
@@ -23,34 +20,24 @@ IGNORED = "Datawrapper ignores this setting"
         (ArrowChart, "y_grid"),
     ],
 )
-def test_ignored_setting_says_so(chart_class, field):
-    """The description of a setting Datawrapper ignores says that it does."""
-    description = chart_class.model_fields[field].description
-    assert IGNORED in description
+def test_ignored_setting_is_gone(chart_class, field):
+    """A removed setting is no longer a field."""
+    assert field not in chart_class.model_fields
 
 
-@pytest.mark.parametrize(
-    ("field", "replacement"),
-    [
-        ("plot_height_mode", "grid_row_height_mode"),
-        ("plot_height_fixed", "grid_row_height"),
-        ("plot_height_ratio", "grid_row_height_ratio"),
-    ],
-)
-def test_multiple_column_plot_height_points_to_row_height(field, replacement):
-    """The plot height settings point to the row height settings that work."""
-    description = MultipleColumnChart.model_fields[field].description
-    assert f"Use {replacement} " in description
-    assert replacement in MultipleColumnChart.model_fields
+def test_removed_settings_are_not_written():
+    """The removed settings are not saved to Datawrapper."""
+    multiple = MultipleColumnChart(title="t").serialize_model()["metadata"]["visualize"]
+    arrow = ArrowChart(title="t").serialize_model()["metadata"]["visualize"]
+    for key in ("plotHeightMode", "plot-height-mode", "label-colors", "label-margin"):
+        assert key not in multiple
+    assert "y-grid" not in arrow
 
 
-def test_ignored_settings_are_still_written():
-    """Ignored settings are still saved, so existing charts keep their values."""
-    chart = MultipleColumnChart(title="t", label_margin=40, label_colors=True)
-    visualize = chart.serialize_model()["metadata"]["visualize"]
-    assert visualize["label-margin"] == 40
-    assert visualize["label-colors"] is True
-    assert "plotHeightMode" in visualize
+def test_multiple_column_row_height_settings_exist():
+    """The settings that do set the panel height are still there."""
+    for field in ("grid_row_height_mode", "grid_row_height", "grid_row_height_ratio"):
+        assert field in MultipleColumnChart.model_fields
 
 
 def test_area_chart_still_writes_category_labels():
