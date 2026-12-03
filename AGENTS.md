@@ -111,6 +111,11 @@ updating those tests.
   `tests/unit/test_doctest_inventory.py` requires every source module with a
   `>>>` example to be in exactly one of the two lists. For new API-dependent
   examples, use `+SKIP` or a plain indented block without `>>>`.
+- Chart classes are listed once, in `datawrapper/charts/registry.py`. A class added
+  there is automatically held to the checks in
+  `tests/unit/test_chart_class_contract.py` and `tests/unit/test_ratchets.py`; see
+  "Checks every chart class must pass" in `docs/user-guide/design-notes.md`. Do not
+  copy the list of classes into a test; read it from `tests/registry.py`.
 - When fixing a bug, add a regression test that would fail before the fix.
 
 ## Documentation
