@@ -262,6 +262,8 @@ class AreaChart(
             "color-category": ColorCategory.serialize(self.color_category),
             # Labels
             "show-color-key": self.show_color_key,
+            # Datawrapper ignores this setting on an area chart (a live render looked
+            # the same for every value), but it saves it, so we keep writing it.
             "categoryLabels": {"enabled": self.show_color_key, "position": "color-key"},
             "stack-color-legend": self.stack_color_legend,
             "reverse-color-legend": self.reverse_color_legend,
