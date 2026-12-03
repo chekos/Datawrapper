@@ -60,5 +60,6 @@ maxdepth: 1
 caption: Project
 ---
 user-guide/contributing.md
+user-guide/design-notes.md
 changelog.md
 ```

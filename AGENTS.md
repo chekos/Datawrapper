@@ -5,10 +5,10 @@ ships a single importable package, `datawrapper/`, with an object-oriented
 chart API (`datawrapper.charts`) and a lower-level legacy client
 (`datawrapper.Datawrapper`).
 
-See `.clinerules` for the library's internal design conventions (the
-object-oriented chart API, serialization/deserialization patterns, annotation
-mixins, and other code-level guidance). This file covers repository structure
-and the development/CI workflow instead.
+For the library's internal design conventions (the object-oriented chart API,
+reading and writing patterns, annotation mixins, serializer helpers), see
+`docs/user-guide/design-notes.md`. This file covers repository structure and the
+development/CI workflow instead.
 
 Prefer the object-oriented chart API (`BarChart`, `LineChart`, `get_chart`,
 etc.) for new work. Treat lower-level `Datawrapper` methods as legacy
