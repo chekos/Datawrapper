@@ -203,6 +203,13 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         description="The color of the outline stroke",
     )
 
+    #: Whether to stack the color key above the size legend
+    stack_color_legend: bool = Field(
+        default=False,
+        alias="stack-color-legend",
+        description="Whether to stack the color key and the size legend on top of one another instead of side by side",
+    )
+
     #: Whether to show the color key
     show_color_key: bool = Field(
         default=False,
@@ -400,6 +407,12 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         description="Options for the shape",
     )
 
+    #: Which shape each category gets, when the shape comes from a column
+    symbol: dict[str, int] = Field(
+        default_factory=dict,
+        description="Which shape each category gets, when the shape comes from a column. Maps each category to a shape number, such as {'Before': 1, 'After': 2}.",
+    )
+
     #: The columns to get the variable shapes for
     shape_column: str | None = Field(
         default=None,
@@ -509,6 +522,13 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         description="Whether to highlight labeled symbols",
     )
 
+    #: How to format the values shown as point labels
+    label_format: DateFormat | NumberFormat | str = Field(
+        default="auto",
+        alias="label-format",
+        description="How to format the values shown as point labels, when the label column holds numbers or dates. Use DateFormat for dates, NumberFormat for numbers, or a custom format string such as 'YYYY'.",
+    )
+
     #
     # Tooltips
     #
@@ -599,6 +619,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 "outlines": self.outlines,
                 "color-outline": self.color_outline,
                 "show-color-key": self.show_color_key,
+                "stack-color-legend": self.stack_color_legend,
                 "color-category": ColorCategory.serialize(
                     self.color_category,
                     self.category_labels,
@@ -629,6 +650,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 # Shapes
                 "shape": self.shape,
                 "fixed-symbol": self.fixed_shape,
+                "symbol": self.symbol,
                 # Trend line
                 "regression": self.regression,
                 "regression-method": self.regression_method,
@@ -645,6 +667,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 "auto-labels": self.auto_labels,
                 "add-labels": self.add_labels,
                 "highlight-labeled": self.highlight_labeled,
+                "label-format": self.label_format,
                 # Tooltips
                 "tooltip": {
                     "body": self.tooltip_body,
@@ -733,6 +756,8 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
             init_data["color_outline"] = visualize["color-outline"]
         if "show-color-key" in visualize:
             init_data["show_color_key"] = visualize["show-color-key"]
+        if "stack-color-legend" in visualize:
+            init_data["stack_color_legend"] = visualize["stack-color-legend"]
 
         # Parse color-category using utility
         init_data.update(ColorCategory.deserialize(visualize.get("color-category")))
@@ -789,6 +814,9 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
             init_data["shape"] = visualize["shape"]
         if "fixed-symbol" in visualize:
             init_data["fixed_shape"] = visualize["fixed-symbol"]
+        symbol = visualize.get("symbol")
+        # Datawrapper saves an empty map as an empty list
+        init_data["symbol"] = symbol if isinstance(symbol, dict) else {}
 
         # Trend line
         if "regression" in visualize:
@@ -812,6 +840,8 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
             init_data["add_labels"] = visualize["add-labels"]
         if "highlight-labeled" in visualize:
             init_data["highlight_labeled"] = visualize["highlight-labeled"]
+        if "label-format" in visualize:
+            init_data["label_format"] = visualize["label-format"]
 
         # Tooltips
         tooltip = visualize.get("tooltip", {})

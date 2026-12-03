@@ -88,6 +88,7 @@ VALUE_OVERRIDES: dict[str, Any] = {
     "category_order": ["p", "q"],
     "exclude_from_color_key": ["p", "q"],
     "highlighted_series": ["p", "q"],
+    "symbol": {"p": 1},
 }
 
 # Test values that only apply to one chart class, keyed by (class name, field).

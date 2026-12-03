@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `label_format`, `symbol` and `stack_color_legend` on scatter plots.
+  `label_format` formats the point labels when the label column holds numbers or
+  dates (default `"auto"`). `symbol` says which shape each category gets when the
+  shape comes from a column. `stack_color_legend` puts the color key and the size
+  legend on top of one another. Each changed the picture in a live test, and each
+  defaults to what Datawrapper itself saves.
 - `size_legend_type` on scatter plots. It picks whether the circles in the size
   legend are drawn side by side (`"stacked"`, the default) or inside one another
   (`"nested"`). A chart that does not set it saves what Datawrapper itself saves.
