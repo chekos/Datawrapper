@@ -32,7 +32,7 @@ PINNED = {
     "grouped_bar": (152, 0),
     "line": (200, 6),
     "multiple_column": (162, 1),
-    "scatter": (225, 50),
+    "scatter": (273, 2),
     "stacked_bar": (97, 0),
 }
 

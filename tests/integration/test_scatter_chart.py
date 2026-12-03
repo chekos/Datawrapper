@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 import pandas as pd
+import pytest
 
 from datawrapper.charts import ScatterPlot
 
@@ -818,3 +819,38 @@ class TestScatterPlotCompatibility:
         from datawrapper import ScatterPlot as ImportedScatterPlot
 
         assert ImportedScatterPlot is ScatterPlot
+
+
+class TestScatterLegacyTooltip:
+    """The old-style tooltip in ``tooltip.legacy`` is kept as read."""
+
+    LEGACY_SAMPLES = ("automation", "elements", "german-students", "life-expectancy")
+
+    @pytest.mark.parametrize("name", LEGACY_SAMPLES)
+    def test_real_sample_legacy_tooltip_is_written_back_exactly(self, name):
+        """Title, body and every per-column field survive reading and saving."""
+        from tests.utils.roundtrip import build_chart, load_sample
+
+        metadata, csv = load_sample("scatter", name)
+        stored = metadata["metadata"]["visualize"]["tooltip"]["legacy"]
+        chart = build_chart(ScatterPlot, metadata, csv)
+        assert chart.tooltip_legacy == stored
+        written = chart.serialize_model()["metadata"]["visualize"]["tooltip"]
+        assert written["legacy"] == stored
+        assert set(stored) == {"title", "body", "fields"}
+        assert len(stored["fields"]) > 5
+
+    def test_sample_without_legacy_writes_none(self):
+        """A chart with no legacy tooltip does not gain one."""
+        from tests.utils.roundtrip import build_chart, load_sample
+
+        metadata, csv = load_sample("scatter", "policy-poll")
+        chart = build_chart(ScatterPlot, metadata, csv)
+        assert chart.tooltip_legacy is None
+        written = chart.serialize_model()["metadata"]["visualize"]["tooltip"]
+        assert "legacy" not in written
+
+    def test_new_chart_has_no_legacy_tooltip(self):
+        """The default leaves the key out."""
+        written = ScatterPlot(title="t").serialize_model()["metadata"]["visualize"]
+        assert "legacy" not in written["tooltip"]

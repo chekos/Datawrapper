@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `tooltip_legacy` on scatter plots. Four of the five real scatter sample charts carry
+  Datawrapper's old-style tooltip (`tooltip.legacy`: a title, a body and one entry per
+  data column). Reading and saving such a chart used to drop it. It is now kept as a
+  plain dictionary and written back exactly as read. A new chart does not get one, and it
+  is hover-only, so it does not change the picture.
 - Area charts and scatter plots now keep a switched-off connector line on text
   annotations exactly as Datawrapper saves it. Real charts store a full connector line
   block with `enabled` set to false on each annotation; before, reading and saving such a

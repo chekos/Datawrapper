@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 from pydantic import ConfigDict, Field
 
-from .base import BaseChart
+from .base import BaseChart, JsonObject
 from .enums import (
     DateFormat,
     NumberFormat,
@@ -570,6 +570,20 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="Whether the tooltip is sticky on click",
     )
 
+    #: The old-style tooltip Datawrapper keeps beside the current one
+    tooltip_legacy: JsonObject | None = Field(
+        default=None,
+        alias="tooltip-legacy",
+        description=(
+            "The old-style tooltip that Datawrapper keeps in tooltip.legacy on "
+            "charts made before tooltips changed. It holds the old title and body "
+            "text and a fields map with one entry per data column. The library "
+            "does not use it: it is kept only so reading and saving a chart does "
+            "not lose it, and it is written back exactly as read. Leave it as None "
+            "on new charts."
+        ),
+    )
+
     def _saved_size(self) -> str:
         """Pick the size mode to save.
 
@@ -713,6 +727,11 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
                     "sticky": self.tooltip_sticky,
                     "enabled": self.tooltip_enabled,
                     "migrated": True,
+                    **(
+                        {"legacy": self.tooltip_legacy}
+                        if self.tooltip_legacy is not None
+                        else {}
+                    ),
                 },
             }
         )
@@ -894,6 +913,8 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
             init_data["tooltip_title"] = tooltip.get("title", "")
             init_data["tooltip_body"] = tooltip.get("body", "")
             init_data["tooltip_sticky"] = tooltip.get("sticky", False)
+            if isinstance(tooltip.get("legacy"), dict):
+                init_data["tooltip_legacy"] = tooltip["legacy"]
         else:
             init_data["tooltip_enabled"] = True
             init_data["tooltip_title"] = ""
