@@ -28,6 +28,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `value_labels_prevent_overlap` on multiple column charts. Each was checked with a
   live render to change the picture. A chart that does not set them looks the same
   as before.
+- Stacked bar charts now have the axis and label settings bar charts already had:
+  `custom_range`, `tick_position`, `axis_label_format`, `force_grid` and
+  `custom_grid_lines` for the axis, `label_alignment`, `swap_labels`,
+  `show_group_labels` and `rules` for the labels and bars, and `stack_color_legend`
+  for the color key. Text and range annotations (`text_annotations` and
+  `range_annotations`) work the same way as on bar charts. A chart that does not
+  set them looks the same as before. A stacked bar chart saved by Datawrapper with
+  no axis format (`null`) now loads.
 - Stacked bar charts can now show a total for each stack (`totals_labels`, with
   `totals_labels_position` to put it before or after the stack), hide the value
   labels (`show_value_labels`), show them only on hover (`value_label_visibility`),

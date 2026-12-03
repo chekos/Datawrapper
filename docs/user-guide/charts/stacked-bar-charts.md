@@ -83,6 +83,16 @@ These are the settings you are most likely to want. The reference below lists al
 | `totals_labels` | Show a total for each stack. `totals_labels_position` puts it `"before"` or `"after"` the stack. | `False` |
 | `show_value_labels` | Show the value labels on the stacks. `value_label_visibility` can be `"always"` or `"hover"`. | `True` |
 | `stack_show_absolute` | Show absolute values next to the percentages. Only matters when `stack_percentages` is on. | `False` |
+| `custom_range` | Fix the ends of the axis as a pair, such as `[0, 100]`. | `["", ""]` |
+| `force_grid` | Show the grid. `custom_grid_lines` sets where the lines go, as a list of numbers. | `False` |
+| `tick_position` | Put the axis labels at the `"top"` or `"bottom"`. | `"top"` |
+| `axis_label_format` | How the axis labels are formatted. | `""` |
+| `label_alignment` | Align the bar labels to the `"left"` or `"right"`. | `"left"` |
+| `swap_labels` | Swap the labels and the values. | `False` |
+| `show_group_labels` | Show the group labels when the bars are grouped. | `True` |
+| `rules` | Draw rules between the bars. | `False` |
+| `stack_color_legend` | Stack the color key. | `False` |
+| `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. | none |
 | `thick_bars` | Draw thicker bars. | `False` |
 | `groups_column` | A column to group the bars by. `group_by_column` switches the grouping on or off. | `None` |
 | `color_category` | Colors for particular segments, as a dictionary of name to color. | none |
