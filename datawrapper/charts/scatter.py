@@ -13,12 +13,14 @@ from .enums import (
     ScatterShape,
     ScatterSize,
 )
-from .models import AnnotationsMixin, ColorByColumnMixin
+from .models import ColorByColumnMixin
+from .models.mixins import StoredConnectorAnnotationsMixin
+from .models.text_annotations import StoredConnectorTextAnnotation
 from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import ColorCategory, CustomRange, PlotHeight
 
 
-class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
+class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart):
     """A base class for the Datawrapper API's scatter plot chart."""
 
     model_config = ConfigDict(
@@ -695,7 +697,9 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                     self.plot_height_ratio,
                 ),
                 # Annotations
-                **self._serialize_annotations(),
+                **self._serialize_annotations(
+                    text_annotation_class=StoredConnectorTextAnnotation
+                ),
                 "custom-lines": self.custom_lines,
                 # Labeling
                 "auto-labels": self.auto_labels,
@@ -864,7 +868,11 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         init_data.update(PlotHeight.deserialize(visualize))
 
         # Annotations
-        init_data.update(cls._deserialize_annotations(visualize))
+        init_data.update(
+            cls._deserialize_annotations(
+                visualize, text_annotation_class=StoredConnectorTextAnnotation
+            )
+        )
 
         if "custom-lines" in visualize:
             init_data["custom_lines"] = visualize["custom-lines"]

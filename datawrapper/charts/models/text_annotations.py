@@ -1,6 +1,6 @@
 """Text annotation models for Datawrapper charts."""
 
-from typing import Any
+from typing import Any, ClassVar
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -181,6 +181,10 @@ class TextAnnotation(BaseModel):
             ]
         },
     )
+
+    #: Whether a stored, switched-off connector line is kept when reading (it is
+    #: dropped by default, because a new annotation turns the line off by leaving it out)
+    keep_disabled_connector_line: ClassVar[bool] = False
 
     #: The unique ID for this annotation (preserved during deserialization, auto-generated during serialization)
     id: str | None = Field(
@@ -413,8 +417,10 @@ class TextAnnotation(BaseModel):
                     connector = anno_dict["connectorLine"]
                     # If enabled is False or missing, set to None (disabled)
                     # Otherwise keep the connector line object (enabled)
-                    if isinstance(connector, dict) and not connector.get(
-                        "enabled", False
+                    if (
+                        isinstance(connector, dict)
+                        and not connector.get("enabled", False)
+                        and not (cls.keep_disabled_connector_line and connector)
                     ):
                         anno_dict["connectorLine"] = None
 
@@ -438,11 +444,81 @@ class TextAnnotation(BaseModel):
                     connector = anno_dict["connectorLine"]
                     # If enabled is False or missing, set to None (disabled)
                     # Otherwise keep the connector line object (enabled)
-                    if isinstance(connector, dict) and not connector.get(
-                        "enabled", False
+                    if (
+                        isinstance(connector, dict)
+                        and not connector.get("enabled", False)
+                        and not (cls.keep_disabled_connector_line and connector)
                     ):
                         anno_dict["connectorLine"] = None
 
                 result.append(anno_dict)
 
         return result
+
+
+class StoredConnectorLine(ConnectorLine):
+    """A connector line that may be stored as switched off.
+
+    Datawrapper keeps a switched-off connector line as a full block with
+    ``enabled`` set to false. ``ConnectorLine`` refuses that, because a new
+    annotation turns the line off by leaving it out. This version accepts it,
+    so a block read from a chart can be written back exactly as stored.
+
+    Examples:
+        >>> line = StoredConnectorLine(enabled=False)
+        >>> line.model_dump(by_alias=True)["enabled"]
+        False
+    """
+
+    @field_validator("enabled")
+    @classmethod
+    def validate_enabled(cls, v: bool) -> bool:
+        """Accept both true and false.
+
+        Args:
+            v: The stored value of ``enabled``.
+
+        Returns:
+            The value, unchanged.
+        """
+        return v
+
+
+class StoredConnectorTextAnnotation(TextAnnotation):
+    """A text annotation that keeps a switched-off connector line as stored.
+
+    ``AreaChart`` and ``ScatterPlot`` use this class. Their real charts store a
+    switched-off connector line on every annotation. ``TextAnnotation`` turns
+    that into ``connector_line=None`` and leaves it out when writing. This class
+    keeps the stored block as a ``StoredConnectorLine`` with ``enabled=False``
+    and writes it back as it was. An empty ``connectorLine`` block still reads
+    as ``None``.
+
+    Examples:
+        >>> data = {
+        ...     "text": "Note",
+        ...     "position": {"x": 1, "y": 2},
+        ...     "connectorLine": {"enabled": False, "type": "straight"},
+        ... }
+        >>> [a] = StoredConnectorTextAnnotation.deserialize_model([data])
+        >>> note = StoredConnectorTextAnnotation(**a)
+        >>> note.serialize_model()["connectorLine"]["enabled"]
+        False
+    """
+
+    keep_disabled_connector_line: ClassVar[bool] = True
+
+    @field_validator("connector_line", mode="before")
+    @classmethod
+    def parse_connector_line(cls, v: object) -> object:
+        """Turn a stored connector line dict into a ``StoredConnectorLine``.
+
+        Args:
+            v: A ``StoredConnectorLine``, a dict as the API stores it, or None.
+
+        Returns:
+            A ``StoredConnectorLine`` for a non-empty dict, otherwise ``v``.
+        """
+        if isinstance(v, dict) and v:
+            return StoredConnectorLine.model_validate(v)
+        return v

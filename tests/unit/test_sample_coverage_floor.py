@@ -25,14 +25,14 @@ spec.loader.exec_module(sample_coverage)
 
 # folder: (settings modelled at least, settings not modelled at most)
 PINNED = {
-    "area": (380, 9),
+    "area": (389, 0),
     "arrow": (189, 1),
     "bar": (261, 0),
     "column": (80, 0),
     "grouped_bar": (152, 0),
     "line": (200, 6),
     "multiple_column": (162, 1),
-    "scatter": (216, 59),
+    "scatter": (225, 50),
     "stacked_bar": (97, 0),
 }
 

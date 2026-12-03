@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Area charts and scatter plots now keep a switched-off connector line on text
+  annotations exactly as Datawrapper saves it. Real charts store a full connector line
+  block with `enabled` set to false on each annotation; before, reading and saving such a
+  chart left the block out. The annotation's `connector_line` is now a `StoredConnectorLine` with
+  `enabled=False` (it was `None`) for those charts. It has no visible effect on the chart.
+  Other chart types are unchanged.
 - Grouped bar charts: the new `GroupedBarChart` class for Datawrapper's `d3-bars-grouped`
   type, so `get_chart()` now returns it for those charts instead of a plain base chart.
   It reads and writes the five published Datawrapper example charts exactly. It adds

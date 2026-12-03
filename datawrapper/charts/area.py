@@ -13,12 +13,13 @@ from .enums import (
     PlotHeightMode,
 )
 from .models import (
-    AnnotationsMixin,
     CustomRangeMixin,
     CustomTicksMixin,
     GridDisplayMixin,
     GridFormatMixin,
 )
+from .models.mixins import StoredConnectorAnnotationsMixin
+from .models.text_annotations import StoredConnectorTextAnnotation
 from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import (
     ColorCategory,
@@ -31,7 +32,7 @@ class AreaChart(
     GridFormatMixin,
     CustomRangeMixin,
     CustomTicksMixin,
-    AnnotationsMixin,
+    StoredConnectorAnnotationsMixin,
     BaseChart,
 ):
     """A base class for the Datawrapper API's area chart."""
@@ -283,7 +284,11 @@ class AreaChart(
         model["metadata"]["visualize"].update(visualize_data)
 
         # Add annotations from mixin
-        model["metadata"]["visualize"].update(self._serialize_annotations())
+        model["metadata"]["visualize"].update(
+            self._serialize_annotations(
+                text_annotation_class=StoredConnectorTextAnnotation
+            )
+        )
 
         # Return the serialized data
         return model
@@ -368,6 +373,10 @@ class AreaChart(
         init_data.update(PlotHeight.deserialize(visualize))
 
         # Annotations (from mixin)
-        init_data.update(cls._deserialize_annotations(visualize))
+        init_data.update(
+            cls._deserialize_annotations(
+                visualize, text_annotation_class=StoredConnectorTextAnnotation
+            )
+        )
 
         return init_data

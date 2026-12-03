@@ -3,13 +3,13 @@
 from collections.abc import Sequence
 from typing import Any
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from datawrapper.charts.enums import DateFormat, GridDisplay, NumberFormat
 from datawrapper.charts.serializers import CustomRange, CustomTicks, ModelListSerializer
 
 from .range_annotations import RangeAnnotation
-from .text_annotations import TextAnnotation
+from .text_annotations import StoredConnectorTextAnnotation, TextAnnotation
 
 
 class GridDisplayMixin:
@@ -358,6 +358,34 @@ class AnnotationsMixin:
             )
 
         return result
+
+
+class StoredConnectorAnnotationsMixin(AnnotationsMixin):
+    """Annotations that keep a switched-off connector line as stored.
+
+    Works like ``AnnotationsMixin``, but text annotations are
+    ``StoredConnectorTextAnnotation`` objects, so a connector line that
+    Datawrapper stores as switched off is read and written back unchanged.
+
+    Used by: AreaChart, ScatterPlot. Pass ``text_annotation_class=StoredConnectorTextAnnotation``
+    to ``_serialize_annotations()`` and ``_deserialize_annotations()``.
+    """
+
+    @field_validator("text_annotations", mode="before")
+    @classmethod
+    def convert_text_annotations(cls, v: Sequence[object]) -> list[object]:
+        """Turn dict annotations into ``StoredConnectorTextAnnotation`` objects.
+
+        Args:
+            v: Annotation objects or dicts.
+
+        Returns:
+            A list of annotation objects. Objects are kept as they are.
+        """
+        return [
+            StoredConnectorTextAnnotation(**item) if isinstance(item, dict) else item
+            for item in v or []
+        ]
 
 
 class ColorByColumnMixin:
