@@ -158,6 +158,20 @@ class AreaChart(
         description="Whether or not to show the color key above the chart",
     )
 
+    #: Whether or not to stack the color legend
+    stack_color_legend: bool = Field(
+        default=False,
+        alias="stack-color-legend",
+        description="Whether or not to stack the color legend",
+    )
+
+    #: Whether or not to reverse the order of the color legend
+    reverse_color_legend: bool = Field(
+        default=False,
+        alias="reverse-color-legend",
+        description="Whether or not to reverse the order of the color legend",
+    )
+
     #
     # Tooltips
     #
@@ -249,6 +263,8 @@ class AreaChart(
             # Labels
             "show-color-key": self.show_color_key,
             "categoryLabels": {"enabled": self.show_color_key, "position": "color-key"},
+            "stack-color-legend": self.stack_color_legend,
+            "reverse-color-legend": self.reverse_color_legend,
             # Tooltips
             "show-tooltips": self.show_tooltips,
             "tooltip-x-format": self.tooltip_x_format,
@@ -333,6 +349,10 @@ class AreaChart(
         # Labels
         if "show-color-key" in visualize:
             init_data["show_color_key"] = visualize["show-color-key"]
+        if "stack-color-legend" in visualize:
+            init_data["stack_color_legend"] = visualize["stack-color-legend"]
+        if "reverse-color-legend" in visualize:
+            init_data["reverse_color_legend"] = visualize["reverse-color-legend"]
 
         # Tooltips
         if "show-tooltips" in visualize:

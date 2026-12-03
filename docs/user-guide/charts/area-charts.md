@@ -185,6 +185,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `interpolation` | How the edges are drawn between points. | `"linear"` |
 | `sort_areas` | How the areas are ordered. | `"keep"` |
 | `show_color_key` | Show a color key above the chart. | `True` |
+| `stack_color_legend` | Stack the color key entries on top of each other. | `False` |
+| `reverse_color_legend` | Reverse the order of the color key. | `False` |
 | `area_separator_lines` | Draw lines between the areas. | `False` |
 | `plot_height_mode` | Whether the plot height is fixed or a ratio. | `"fixed"` |
 
