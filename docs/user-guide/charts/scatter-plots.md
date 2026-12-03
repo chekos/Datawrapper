@@ -371,6 +371,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `opacity` | How see-through the points are. | `1.0` |
 | `fixed_size` | The size of every point, when they are not sized by a column. `max_size` limits the largest. | `5` |
 | `auto_labels` | Label the points automatically. `add_labels` adds labels for particular values. | `True` |
+| `size_legend_type` | How the size legend circles are drawn: `"stacked"` or `"nested"`. | `"stacked"` |
 | `tooltip_enabled` | Show a tooltip when you hover over a point. | `True` |
 
 ## Reference

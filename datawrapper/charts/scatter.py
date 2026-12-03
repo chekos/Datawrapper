@@ -334,6 +334,13 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         description="The list of values to include in the size legend",
     )
 
+    #: How the circles in the size legend are drawn
+    size_legend_type: Literal["stacked", "nested"] = Field(
+        default="stacked",
+        alias="size-legend-type",
+        description="How the circles in the size legend are drawn: 'stacked' side by side, or 'nested' inside one another",
+    )
+
     #: Where to put the value labels on the size legend
     size_legend_label_position: Literal["below", "right"] = Field(
         default="right",
@@ -610,6 +617,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 "size-legend-position": self.size_legend_position,
                 "legend-offset-x": self.legend_offset_x,
                 "legend-offset-y": self.legend_offset_y,
+                "size-legend-type": self.size_legend_type,
                 "size-legend-values-setting": self.size_legend_values_format,
                 "size-legend-values": self.size_legend_values,
                 "size-legend-label-position": self.size_legend_label_position,
@@ -747,6 +755,8 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
             init_data["legend_offset_x"] = visualize["legend-offset-x"]
         if "legend-offset-y" in visualize:
             init_data["legend_offset_y"] = visualize["legend-offset-y"]
+        if "size-legend-type" in visualize:
+            init_data["size_legend_type"] = visualize["size-legend-type"]
         if "size-legend-values-setting" in visualize:
             init_data["size_legend_values_format"] = visualize[
                 "size-legend-values-setting"

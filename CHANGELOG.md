@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `size_legend_type` on scatter plots. It picks whether the circles in the size
+  legend are drawn side by side (`"stacked"`, the default) or inside one another
+  (`"nested"`). A chart that does not set it saves what Datawrapper itself saves.
 - `category_labels` and `category_order` on stacked bar, arrow and multiple column
   charts, and `exclude_from_color_key` on multiple column charts. They change the
   names, the order and the entries shown in the color key, as they already do on
