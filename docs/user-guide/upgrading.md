@@ -242,6 +242,10 @@ settings they were saved with.
   show it.
 - **Point size matches Datawrapper's.** The new `shape_size_version` setting (default
   `1`) is always saved, so points are drawn at the size Datawrapper itself draws.
+- **`size_legend_values` is `None` until you set it.** It was an empty list. It is saved
+  as `null`, which is what Datawrapper itself saves, and the picture is the same. Code
+  that loops over `chart.size_legend_values` on a chart with none set should check for
+  `None` first.
 
 ### Multiple column charts: the y-axis labels
 

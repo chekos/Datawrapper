@@ -110,6 +110,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `ScatterPlot.size_legend_values` is now `None` when not set (it was an empty list), and
+  is saved as `null`, which is what Datawrapper's own definition says. The picture is the
+  same. The real scatter samples do not store the setting at all.
 - A live render on throwaway charts confirmed that `use_mixed_colors` on a line
   chart, `y_grid_labels` and `y_grid_label_align` on line and area charts, and
   category labels and order on arrow and multiple column charts do change the

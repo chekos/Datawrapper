@@ -854,3 +854,35 @@ class TestScatterLegacyTooltip:
         """The default leaves the key out."""
         written = ScatterPlot(title="t").serialize_model()["metadata"]["visualize"]
         assert "legacy" not in written["tooltip"]
+
+
+class TestScatterSizeLegendValues:
+    """``size_legend_values`` is null until set, like Datawrapper's own default."""
+
+    def test_default_is_none_and_saved_as_null(self):
+        """A new chart saves null, matching the definition."""
+        chart = ScatterPlot(title="t")
+        assert chart.size_legend_values is None
+        written = chart.serialize_model()["metadata"]["visualize"]
+        assert written["size-legend-values"] is None
+
+    def test_custom_values_are_written_and_read_back(self):
+        """A list of values is kept as given."""
+        chart = ScatterPlot(
+            title="t", size_legend_values_format="custom", size_legend_values=[5, 10.5]
+        )
+        written = chart.serialize_model()
+        assert written["metadata"]["visualize"]["size-legend-values"] == [5, 10.5]
+        from tests.utils.roundtrip import build_chart
+
+        again = build_chart(ScatterPlot, written, "a,b\n1,2\n")
+        assert again.size_legend_values == [5, 10.5]
+
+    def test_real_samples_without_the_setting_read_as_none(self):
+        """None of the real scatter samples stores it, so none gains a list."""
+        from tests.utils.roundtrip import build_chart, load_sample, sample_names
+
+        for name in sample_names("scatter"):
+            metadata, csv = load_sample("scatter", name)
+            assert "size-legend-values" not in metadata["metadata"]["visualize"]
+            assert build_chart(ScatterPlot, metadata, csv).size_legend_values is None

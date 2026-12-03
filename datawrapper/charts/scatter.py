@@ -344,10 +344,14 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     )
 
     #: The list of values to include in the size legend
-    size_legend_values: list[int | float] = Field(
-        default_factory=list,
+    size_legend_values: list[int | float] | None = Field(
+        default=None,
         alias="size-legend-values",
-        description="The list of values to include in the size legend",
+        description=(
+            "The list of values to include in the size legend, used when "
+            "size_legend_values_format is 'custom'. Datawrapper's own default is "
+            "null, so it is saved as null when not set."
+        ),
     )
 
     #: How the circles in the size legend are drawn
