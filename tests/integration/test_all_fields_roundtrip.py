@@ -96,6 +96,10 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
     ("ColumnChart", "y_grid"): False,
     # "on" is saved as full "lines", so it would read back as "lines".
     ("ColumnChart", "x_grid"): "ticks",
+    ("MultipleColumnChart", "highlights"): [
+        {"element": {"key": "x", "column": "b"}, "settings": {"showValue": True}}
+    ],
+    ("MultipleColumnChart", "panel_sort_indexes"): {"b": 1, "c": 0},
     ("MultipleColumnChart", "text_annotations"): [
         MultipleColumnTextAnnotation(text="Note", x="2020", y=5)
     ],

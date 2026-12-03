@@ -226,6 +226,11 @@ These are the settings you are most likely to want. The reference below lists al
 | `grid_layout` | Whether the panels use a fixed number of columns or fit the width. | `"fixedCount"` |
 | `grid_column` | How many panels go across on a desktop. | `4` |
 | `grid_row_height` | The height of each row of panels. | `140` |
+| `grid_row_height_mode` | Set the row height as a fixed height (`"fixed"`) or as a ratio of the panel width (`"ratio"`, with `grid_row_height_ratio`). | `"fixed"` |
+| `independent_y_scales` | Give every panel its own y axis scale. `independent_y_scales_rounded` rounds them to tidy numbers. | `False` |
+| `color_panel_titles` | Color the panel titles like the columns. | `False` |
+| `panel_sort_indexes` | The position of each panel, by column name. | none |
+| `highlights` | Columns to highlight. | none |
 | `sort` | Sort the panels. `sort_by` picks how, and `sort_reverse` flips the order. | `False` |
 | `show_value_labels` | Show value labels on the columns. | `"off"` |
 | `value_labels_prevent_overlap` | Hide value labels that would run into each other. | `True` |
