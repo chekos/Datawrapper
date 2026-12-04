@@ -289,15 +289,20 @@ make live-strays
 - By convention (not a test, because it needs the maintainer's Datawrapper account and
   credits), the simple example has a real published chart embedded right under its code
   block, after the sentence "The chart this code makes:". Make it from the very code
-  shown: run the block text from the page with `exec` while `DATAWRAPPER_ACCESS_TOKEN`
-  is set, call `chart.publish()` on the resulting `chart` (the docs code itself stops
-  at `chart.create()`), look at an exported PNG to check the chart is sensible, then
-  paste `chart.get_iframe_code()` onto the page in the same style as the detailed
-  examples. Keep these charts in the account (no "safe to delete" titles, no deleting)
-  and make one per page, reusing it if you have to fix the example. For a new chart
-  type, ask the maintainer to run it or to provide credits.
+  shown: `scripts/make_example_chart.py PAGE` (or `make live-example`) runs the block text
+  from the page while `DATAWRAPPER_ACCESS_TOKEN` is set, calls `chart.publish()` on the
+  resulting `chart` (the docs code itself stops at `chart.create()`), saves a PNG so you
+  can check the chart is sensible, and prints `chart.get_iframe_code()` in the fixed form
+  and in the responsive iframe-plus-script form the pages use. Paste the responsive form
+  onto the page in the same style as the detailed examples. Keep these charts in the
+  account (no "safe to delete" titles, no deleting) and make one per page, reusing it
+  (`--reuse-id`) if you have to fix the example. For a new chart type, ask the maintainer
+  to run it or to provide credits.
 - **Look at the picture and read the page against it.** Render the simple and the detailed
-  example live, export the PNG, look at it, and read every sentence on the page against the
+  example live (`make live-example LIVE_ARGS="<page>"` runs the simple block, publishes it,
+  saves the PNG and prints the id, address and embed code; add `--detailed` for the detailed
+  example as a throwaway chart that is deleted; `--reuse-id ID` updates a chart you already
+  made), look at the PNG, and read every sentence on the page against the
   picture. A page can describe the data backwards and still pass every test: the first
   grouped column page said the rows were the clusters, when rows are the colored bars by
   default and the columns are the clusters (the data step's `transpose` flips it). Only the

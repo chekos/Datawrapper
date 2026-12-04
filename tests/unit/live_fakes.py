@@ -16,6 +16,7 @@ import live_check_settings  # noqa: E402
 import live_find_strays  # noqa: E402
 import live_harness  # noqa: E402
 import live_smoke  # noqa: E402
+import make_example_chart  # noqa: E402
 
 __all__ = [
     "FakeRequests",
@@ -26,6 +27,7 @@ __all__ = [
     "live_find_strays",
     "live_harness",
     "live_smoke",
+    "make_example_chart",
 ]
 
 
@@ -122,11 +124,26 @@ class FakeTransport:
 
     def _chart_json(self, cid, wrap=False):
         """The chart as the service describes it (bytes of JSON)."""
+        metadata = self.charts[cid]
+        if cid in self.published:
+            # Like the real service, give the embed codes of a published chart.
+            metadata = {
+                **metadata,
+                "publish": {
+                    "embed-codes": {
+                        "embed-method-iframe": f'<iframe id="datawrapper-chart-{cid}" '
+                        f'src="https://datawrapper.dwcdn.net/{cid}/1/"></iframe>',
+                        "embed-method-responsive": f'<iframe id="datawrapper-chart-{cid}" '
+                        f'src="https://datawrapper.dwcdn.net/{cid}/1/"></iframe>'
+                        "<script></script>",
+                    }
+                },
+            }
         chart = {
             "id": cid,
             "title": self.titles[cid],
             "type": self.types.get(cid, ""),
-            "metadata": self.charts[cid],
+            "metadata": metadata,
             "language": "en-US",
             "theme": "datawrapper",
             "forkable": True,
@@ -148,7 +165,10 @@ class FakeResponse:
         self.content = reply.content
         self.ok = reply.status < 400
         is_data = reply.content[:1] not in (b"{", b"[", b"")
-        self.headers = {"content-type": "text/csv" if is_data else "application/json"}
+        kind = "text/csv" if is_data else "application/json"
+        if reply.content.startswith(b"\x89PNG"):
+            kind = "image/png"
+        self.headers = {"content-type": kind}
 
     @property
     def text(self):
