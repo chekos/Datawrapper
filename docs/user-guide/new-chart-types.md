@@ -257,8 +257,8 @@ library. With a token in your environment:
 
 ```bash
 make live-credits
-uv run python scripts/live_check_defaults.py BarChart
-uv run python scripts/live_check_settings.py scripts/examples/live_cases_example.json
+uv run python scripts/live_check_defaults.py BarChart --yes
+uv run python scripts/live_check_settings.py scripts/examples/live_cases_example.json --yes
 make live-strays
 ```
 
@@ -274,7 +274,10 @@ make live-strays
   more than 20).
 - Stop at the first 402 ("Insufficient API credits"). Do not retry.
 - Never print or save the token.
-- Run `make live-strays` at the end. Add `LIVE_ARGS=--delete` to remove leftovers.
+- Every live script needs `--yes` on its command line and refuses without it. Add it only to
+  a command you were asked to run live (a token can reach any `uv run` here, so the flag is
+  the guard). Use `--help` to test a command.
+- Run `make live-strays` at the end. Add `LIVE_ARGS="--delete --yes"` to remove leftovers.
 
 ### 7. Docs, exports and notes
 
@@ -292,7 +295,7 @@ make live-strays
 - By convention (not a test, because it needs the maintainer's Datawrapper account and
   credits), the simple example has a real published chart embedded right under its code
   block, after the sentence "The chart this code makes:". Make it from the very code
-  shown: `scripts/make_example_chart.py PAGE` (or `make live-example`) runs the block text
+  shown: `scripts/make_example_chart.py PAGE --yes` (or `make live-example`) runs the block text
   from the page while `DATAWRAPPER_ACCESS_TOKEN` is set, calls `chart.publish()` on the
   resulting `chart` (the docs code itself stops at `chart.create()`), saves a PNG so you
   can check the chart is sensible, and prints `chart.get_iframe_code()` in the fixed form

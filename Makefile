@@ -116,15 +116,15 @@ serve-docs: ## Serve documentation with live reload
 	$(RUN) sphinx-autobuild -b html docs docs/_build/html
 
 live-credits: ## Check the Datawrapper account still has API credits (needs DATAWRAPPER_ACCESS_TOKEN; uses API credits)
-	$(RUN) python scripts/live_check_credits.py
+	$(RUN) python scripts/live_check_credits.py --yes
 
 live-smoke: ## Run one chart through create, update, read back, publish and delete on the real service (needs DATAWRAPPER_ACCESS_TOKEN; uses API credits; not part of check, verify or test)
-	$(RUN) python scripts/live_smoke.py $(LIVE_ARGS)
+	$(RUN) python scripts/live_smoke.py --yes $(LIVE_ARGS)
 
 live-example: ## Run a docs page's example on the real service, publish it, save the PNG and print the embed code: make live-example LIVE_ARGS="range-plots" (add --detailed for a throwaway, --reuse-id ID to update a chart; needs DATAWRAPPER_ACCESS_TOKEN; uses API credits; not part of check, verify or test)
-	$(RUN) python scripts/make_example_chart.py $(LIVE_ARGS)
+	$(RUN) python scripts/make_example_chart.py --yes $(LIVE_ARGS)
 
-live-strays: ## List throwaway "(safe to delete)" charts; add LIVE_ARGS=--delete to remove them (needs DATAWRAPPER_ACCESS_TOKEN)
+live-strays: ## List throwaway "(safe to delete)" charts; add LIVE_ARGS="--delete --yes" to remove them (needs DATAWRAPPER_ACCESS_TOKEN)
 	$(RUN) python scripts/live_find_strays.py $(LIVE_ARGS)
 
 hooks: ## Run all pre-commit hooks (may modify files)

@@ -9,9 +9,9 @@ reading the page's sentences against it is a required step in
 
 Usage::
 
-    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots
-    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --reuse-id hLV2l
-    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --detailed
+    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --yes
+    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --reuse-id hLV2l --yes
+    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --detailed --yes
 
 Without ``--detailed`` it makes ONE real, published chart that stays in the account (by
 convention, one per docs page; it is not titled "(safe to delete)"). With ``--reuse-id``
@@ -23,7 +23,9 @@ This needs a Datawrapper token and uses API credits (one chart; two with ``--det
 It never runs in CI. The rules in ``scripts/live_harness.py`` apply: the token is never
 printed, the first 402 ("Insufficient API credits") stops the run, and a throwaway chart
 is always deleted, even after an error. Arguments are read before anything touches the
-network, so ``--help`` needs no token.
+network, so ``--help`` needs no token. Without ``--yes`` it only says what it would do
+(before running any of the page's code) and exits with status 2; ``--reuse-id`` and
+``--detailed`` need ``--yes`` too.
 """
 
 from __future__ import annotations
@@ -297,6 +299,7 @@ def make_simple(
     code = prepare_code(
         extract_example(text, SIMPLE), reuse_id=reuse_id, throwaway=False
     )
+    live.require_confirmed("run the example")
     if not reuse_id:
         live.reserve_chart()
     namespace: dict[str, object] = {}
@@ -340,6 +343,7 @@ def make_detailed(
         LiveError: If the budget is used up or Datawrapper refuses.
     """
     code = prepare_code(extract_example(text, DETAILED), reuse_id=None, throwaway=True)
+    live.require_confirmed("run the detailed example")
     live.reserve_chart()
     namespace: dict[str, object] = {}
     try:
@@ -403,6 +407,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help='run "A detailed example" as a throwaway chart, save its PNG and delete it',
     )
+    live_harness.add_yes_argument(parser)
     parser.add_argument(
         "--png-dir",
         type=Path,
@@ -427,7 +432,8 @@ def main(
         transport: A replacement for the real web layer (used by tests).
 
     Returns:
-        0 on success, 2 when Datawrapper is out of credits, 1 for any other error.
+        0 on success, 2 without ``--yes`` or when Datawrapper is out of credits, 1 for
+        any other error.
 
     Example:
         >>> import pytest
@@ -437,6 +443,16 @@ def main(
         2
     """
     args = build_parser().parse_args(argv if argv is not None else [])
+    new_charts = (0 if args.reuse_id else 1) + (1 if args.detailed else 0)
+    if args.reuse_id:
+        plan = f"update and publish the existing chart {args.reuse_id}"
+    else:
+        plan = "create and publish 1 chart that stays in the account"
+    if args.detailed:
+        plan += " and create then delete 1 throwaway chart"
+    # Refuse before the page's own code runs: that code calls the library directly.
+    if not live_harness.require_yes(args.yes, plan):
+        return 2
     try:
         text = page_path(args.checkout, args.page).read_text(encoding="utf-8")
         name = args.page.removesuffix(".md")
@@ -447,11 +463,10 @@ def main(
     except ExampleError as error:
         print(f"error: {error}")
         return 1
-    new_charts = (0 if args.reuse_id else 1) + (1 if args.detailed else 0)
     results: list[ExampleResult] = []
     try:
         with live_harness.LiveSession(
-            budget=max(1, new_charts), transport=transport
+            budget=max(1, new_charts), transport=transport, confirmed=args.yes
         ) as live:
             results.append(make_simple(live, text, name, args.png_dir, args.reuse_id))
             if args.detailed:

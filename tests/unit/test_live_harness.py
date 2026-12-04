@@ -18,7 +18,7 @@ def test_budget_default_and_hard_limit():
 def test_adopted_chart_counts_against_the_budget_and_is_deleted():
     fake = FakeTransport()
     fake.charts["abc12"] = {"visualize": {}, "axes": {}}
-    with live_harness.LiveSession(budget=1, transport=fake) as live:
+    with live_harness.LiveSession(budget=1, transport=fake, confirmed=True) as live:
         live.reserve_chart()
         live.adopt_chart("abc12")
         with pytest.raises(live_harness.BudgetExceededError):
@@ -31,7 +31,7 @@ def test_adopted_chart_counts_against_the_budget_and_is_deleted():
 
 def test_budget_is_enforced_before_any_request():
     fake = FakeTransport()
-    with live_harness.LiveSession(budget=2, transport=fake) as live:
+    with live_harness.LiveSession(budget=2, transport=fake, confirmed=True) as live:
         live.create_chart("column-chart", CSV)
         live.create_chart("column-chart", CSV)
         posts = fake.count("POST")
@@ -42,7 +42,7 @@ def test_budget_is_enforced_before_any_request():
 
 def test_titles_end_with_safe_to_delete():
     fake = FakeTransport()
-    with live_harness.LiveSession(transport=fake) as live:
+    with live_harness.LiveSession(transport=fake, confirmed=True) as live:
         live.create_chart("column-chart", CSV, label="my test")
         live.create_chart("column-chart", CSV)
         assert all(t.endswith("(safe to delete)") for t in fake.titles.values())
@@ -51,7 +51,7 @@ def test_titles_end_with_safe_to_delete():
 
 def test_charts_deleted_and_confirmed_on_normal_exit():
     fake = FakeTransport()
-    with live_harness.LiveSession(transport=fake) as live:
+    with live_harness.LiveSession(transport=fake, confirmed=True) as live:
         live.create_chart("column-chart", CSV)
     assert fake.charts == {}
     assert live.undeleted == []
@@ -62,7 +62,7 @@ def test_charts_deleted_and_confirmed_on_normal_exit():
 def test_charts_deleted_on_error_and_interrupt(error):
     fake = FakeTransport()
     with pytest.raises(type(error)):
-        with live_harness.LiveSession(transport=fake) as live:
+        with live_harness.LiveSession(transport=fake, confirmed=True) as live:
             live.create_chart("column-chart", CSV)
             raise error
     assert fake.charts == {}
@@ -71,7 +71,7 @@ def test_charts_deleted_on_error_and_interrupt(error):
 def test_undeleted_charts_are_reported(capsys):
     fake = FakeTransport(delete_fails={"c0001"})
     with pytest.raises(live_harness.LiveError, match="c0001"):
-        with live_harness.LiveSession(transport=fake) as live:
+        with live_harness.LiveSession(transport=fake, confirmed=True) as live:
             live.create_chart("column-chart", CSV)
             live.create_chart("column-chart", CSV)
     assert live.undeleted == ["c0001"]
@@ -81,7 +81,7 @@ def test_undeleted_charts_are_reported(capsys):
 def test_undeleted_report_does_not_hide_the_original_error(capsys):
     fake = FakeTransport(delete_fails={"c0001"})
     with pytest.raises(RuntimeError, match="first"):
-        with live_harness.LiveSession(transport=fake) as live:
+        with live_harness.LiveSession(transport=fake, confirmed=True) as live:
             live.create_chart("column-chart", CSV)
             raise RuntimeError("first")
     assert "c0001" in capsys.readouterr().err
@@ -89,7 +89,7 @@ def test_undeleted_report_does_not_hide_the_original_error(capsys):
 
 def test_402_stops_without_retry():
     fake = FakeTransport(credits_left=0)
-    with live_harness.LiveSession(budget=5, transport=fake) as live:
+    with live_harness.LiveSession(budget=5, transport=fake, confirmed=True) as live:
         with pytest.raises(
             live_harness.OutOfCreditsError, match="Insufficient API credits"
         ):
@@ -102,7 +102,7 @@ def test_402_stops_without_retry():
 
 def test_cleanup_still_runs_after_402():
     fake = FakeTransport(credits_left=1)
-    with live_harness.LiveSession(budget=5, transport=fake) as live:
+    with live_harness.LiveSession(budget=5, transport=fake, confirmed=True) as live:
         live.create_chart("column-chart", CSV)
         with pytest.raises(live_harness.OutOfCreditsError):
             live.create_chart("column-chart", CSV)
@@ -111,7 +111,7 @@ def test_cleanup_still_runs_after_402():
 
 def test_render_hash_changes_with_settings_and_reset_restores():
     fake = FakeTransport()
-    with live_harness.LiveSession(transport=fake) as live:
+    with live_harness.LiveSession(transport=fake, confirmed=True) as live:
         cid = live.create_chart("column-chart", CSV)
         base = live.render_hash(cid)
         live.set_visualize(cid, {"a": 2})
@@ -125,7 +125,7 @@ def test_render_hash_changes_with_settings_and_reset_restores():
 
 
 def test_reset_needs_a_baseline_for_every_key():
-    with live_harness.LiveSession(transport=FakeTransport()) as live:
+    with live_harness.LiveSession(transport=FakeTransport(), confirmed=True) as live:
         cid = live.create_chart("column-chart", CSV)
         with pytest.raises(live_harness.LiveError, match="Missing: b"):
             live.reset_visualize(cid, {"a": 1}, ["a", "b"])

@@ -47,7 +47,7 @@ def rows(output):
 
 class TestSteps:
     def test_every_step_passes(self, fake, capsys):
-        assert live_smoke.main([], transport=fake, fetch=answers_200) == 0
+        assert live_smoke.main(["--yes"], transport=fake, fetch=answers_200) == 0
         out = capsys.readouterr().out
         table = rows(out)
         assert list(table) == STEPS
@@ -55,7 +55,7 @@ class TestSteps:
         assert out.rstrip().endswith("ok")
 
     def test_uses_one_chart_and_cleans_up(self, fake):
-        live_smoke.main([], transport=fake, fetch=answers_200)
+        live_smoke.main(["--yes"], transport=fake, fetch=answers_200)
         assert fake.count("POST") == 2  # one create, one publish
         assert fake.charts == {}
 
@@ -66,21 +66,23 @@ class TestSteps:
             seen.append(url)
             return 200
 
-        live_smoke.main([], transport=fake, fetch=spy)
+        live_smoke.main(["--yes"], transport=fake, fetch=spy)
         assert seen == ["https://datawrapper.dwcdn.net/c0001/1/"]
         assert ("PATCH", "/charts/c0001") in fake.calls
 
     def test_another_chart_class(self, fake, capsys):
         assert (
             live_smoke.main(
-                ["--chart-class", "ColumnChart"], transport=fake, fetch=answers_200
+                ["--chart-class", "ColumnChart", "--yes"],
+                transport=fake,
+                fetch=answers_200,
             )
             == 0
         )
         assert fake.types == {"c0001": "column-chart"}
 
     def test_title_is_marked_safe_to_delete(self, fake):
-        live_smoke.main([], transport=fake, fetch=answers_200)
+        live_smoke.main(["--yes"], transport=fake, fetch=answers_200)
         assert fake.titles["c0001"].endswith("(safe to delete)")
 
 
@@ -97,7 +99,7 @@ class TestFailures:
             return original(method, path, **kwargs)
 
         fake.request = refuse
-        assert live_smoke.main([], transport=fake, fetch=answers_200) == 1
+        assert live_smoke.main(["--yes"], transport=fake, fetch=answers_200) == 1
         out = capsys.readouterr().out
         table = rows(out)
         assert table["create"][0] == "ok"
@@ -109,7 +111,7 @@ class TestFailures:
         assert fake.charts == {}
 
     def test_public_page_that_does_not_answer(self, fake, capsys):
-        assert live_smoke.main([], transport=fake, fetch=lambda url: 404) == 1
+        assert live_smoke.main(["--yes"], transport=fake, fetch=lambda url: 404) == 1
         table = rows(capsys.readouterr().out)
         assert table["publish"][0] == "ok"
         assert table["public page"][0] == "failed"
@@ -126,7 +128,7 @@ class TestFailures:
             return original(method, path, **kwargs)
 
         fake.request = forget
-        assert live_smoke.main([], transport=fake, fetch=answers_200) == 1
+        assert live_smoke.main(["--yes"], transport=fake, fetch=answers_200) == 1
         table = rows(capsys.readouterr().out)
         assert table["update"][0] == "failed" or table["read back"][0] == "failed"
         assert fake.charts == {}
@@ -135,7 +137,7 @@ class TestFailures:
         monkeypatch.setenv("DATAWRAPPER_ACCESS_TOKEN", "test-token")
         transport = FakeTransport(credits_left=0)
         monkeypatch.setattr(client_module, "r", FakeRequests(transport))
-        assert live_smoke.main([], transport=transport, fetch=answers_200) == 2
+        assert live_smoke.main(["--yes"], transport=transport, fetch=answers_200) == 2
         assert "Insufficient API credits (402)" in capsys.readouterr().out
         assert transport.count("POST") == 1  # nothing retried
 
@@ -143,13 +145,13 @@ class TestFailures:
         monkeypatch.setenv("DATAWRAPPER_ACCESS_TOKEN", "test-token")
         transport = FakeTransport(delete_fails={"c0001"})
         monkeypatch.setattr(client_module, "r", FakeRequests(transport))
-        assert live_smoke.main([], transport=transport, fetch=answers_200) == 1
+        assert live_smoke.main(["--yes"], transport=transport, fetch=answers_200) == 1
         table = rows(capsys.readouterr().out)
         assert table["delete"][0] == "failed"
         assert "c0001" in table["delete"][1]
 
     def test_unknown_chart_class_makes_no_chart(self, fake, capsys):
-        assert live_smoke.main(["--chart-class", "Nope"], transport=fake) == 1
+        assert live_smoke.main(["--chart-class", "Nope", "--yes"], transport=fake) == 1
         assert "No chart class named Nope" in capsys.readouterr().out
         assert fake.calls == []
 

@@ -79,6 +79,7 @@ def run(checkout, tmp_path, fake, *extra):
             str(checkout),
             "--png-dir",
             str(tmp_path / "pngs"),
+            "--yes",
             *extra,
         ],
         transport=fake,
@@ -164,7 +165,7 @@ class TestRefusals:
 
     def test_an_unknown_page_makes_no_request(self, checkout, tmp_path, fake, capsys):
         code = make_example_chart.main(
-            ["no-such-page", "--checkout", str(checkout)], transport=fake
+            ["no-such-page", "--checkout", str(checkout), "--yes"], transport=fake
         )
         assert code == 1
         assert "no-such-page" in capsys.readouterr().out

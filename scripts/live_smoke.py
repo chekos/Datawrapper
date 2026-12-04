@@ -399,8 +399,8 @@ def main(
         fetch: How to ask a public web address for its status (used by tests).
 
     Returns:
-        0 if every step worked, 1 if any step failed or on another error, 2 when
-        Datawrapper is out of credits.
+        0 if every step worked, 1 if any step failed or on another error, 2 without
+        ``--yes`` or when Datawrapper is out of credits.
 
     Example:
         >>> import pytest
@@ -415,12 +415,20 @@ def main(
         default="BarChart",
         help="A registered chart class to test (default BarChart).",
     )
+    live_harness.add_yes_argument(parser)
     args = parser.parse_args(argv if argv is not None else [])
+    if not live_harness.require_yes(
+        args.yes,
+        "create, update, publish and delete 1 throwaway chart on Datawrapper",
+    ):
+        return 2
     run: SmokeRun | None = None
     try:
         entry = live_check_defaults.find_entry(args.chart_class)
         csv = live_check_defaults.read_text(live_check_defaults.default_csv(entry))
-        with live_harness.LiveSession(budget=1, transport=transport) as live:
+        with live_harness.LiveSession(
+            budget=1, transport=transport, confirmed=args.yes
+        ) as live:
             run = SmokeRun(live, entry, csv, fetch)
             run.run()
     except live_harness.LiveError as error:

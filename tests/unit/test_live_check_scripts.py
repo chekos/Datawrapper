@@ -37,7 +37,10 @@ class TestSettings:
     def test_prints_same_and_changes_and_summary(self, tmp_path, capsys):
         fake = FakeTransport()
         assert (
-            live_check_settings.main([str(write_cases(tmp_path))], transport=fake) == 0
+            live_check_settings.main(
+                [str(write_cases(tmp_path)), "--yes"], transport=fake
+            )
+            == 0
         )
         out = capsys.readouterr().out
         lines = {line.split("  ")[0]: line for line in out.splitlines()}
@@ -48,7 +51,7 @@ class TestSettings:
 
     def test_reuses_one_chart_and_cleans_up(self, tmp_path):
         fake = FakeTransport()
-        live_check_settings.main([str(write_cases(tmp_path))], transport=fake)
+        live_check_settings.main([str(write_cases(tmp_path)), "--yes"], transport=fake)
         assert fake.count("POST") == 1
         assert fake.charts == {}
 
@@ -60,7 +63,7 @@ class TestSettings:
             cases={"other value": {"k": 2}, "back to start": {"k": 1}},
             baseline={"k": 1},
         )
-        live_check_settings.main([str(path)], transport=FakeTransport())
+        live_check_settings.main([str(path), "--yes"], transport=FakeTransport())
         lines = {
             line.split("  ")[0]: line for line in capsys.readouterr().out.splitlines()
         }
@@ -70,7 +73,7 @@ class TestSettings:
     def test_missing_baseline_key_stops_before_spending(self, tmp_path, capsys):
         fake = FakeTransport()
         path = write_cases(tmp_path, baseline={"k": 1})
-        assert live_check_settings.main([str(path)], transport=fake) == 1
+        assert live_check_settings.main([str(path), "--yes"], transport=fake) == 1
         assert "Missing: n" in capsys.readouterr().out
         assert fake.calls == []
 
@@ -94,7 +97,10 @@ class TestSettings:
     def test_out_of_credits_exit_code(self, tmp_path, capsys):
         fake = FakeTransport(credits_left=0)
         assert (
-            live_check_settings.main([str(write_cases(tmp_path))], transport=fake) == 2
+            live_check_settings.main(
+                [str(write_cases(tmp_path)), "--yes"], transport=fake
+            )
+            == 2
         )
         assert "Insufficient API credits" in capsys.readouterr().out
         assert fake.count("POST") == 1
@@ -103,13 +109,13 @@ class TestSettings:
 class TestCredits:
     def test_ok(self, capsys):
         fake = FakeTransport()
-        assert live_check_credits.main(fake) == 0
+        assert live_check_credits.main(fake, argv=["--yes"]) == 0
         assert capsys.readouterr().out.strip() == "ok"
         assert fake.charts == {}
 
     def test_402_message_and_no_retry(self, capsys):
         fake = FakeTransport(credits_left=0)
-        assert live_check_credits.main(fake) == 2
+        assert live_check_credits.main(fake, argv=["--yes"]) == 2
         assert "Insufficient API credits" in capsys.readouterr().out
         assert fake.count("POST") == 1
 
@@ -149,7 +155,7 @@ class TestStrays:
 
     def test_delete_removes_only_matching_titles(self, capsys):
         fake = self.make()
-        assert live_find_strays.main(["--delete"], transport=fake) == 0
+        assert live_find_strays.main(["--delete", "--yes"], transport=fake) == 0
         assert set(fake.charts) == {"b2", "c3"}
         assert [c for m, c in fake.calls if m == "DELETE"] == ["/charts/a1"]
 
@@ -164,7 +170,7 @@ class TestStrays:
     def test_reports_charts_that_stay(self, capsys):
         fake = self.make()
         fake.delete_fails = {"a1"}
-        assert live_find_strays.main(["--delete"], transport=fake) == 1
+        assert live_find_strays.main(["--delete", "--yes"], transport=fake) == 1
         assert "could not delete: a1" in capsys.readouterr().out
 
 
@@ -189,7 +195,7 @@ class TestDefaults:
     def test_same_uses_one_chart(self, monkeypatch, capsys):
         self.patch_defaults(monkeypatch, {"a": 1, "b": 2})
         fake = FakeTransport(picture=lambda vis, axes: b"same")
-        assert live_check_defaults.main(["ColumnChart"], transport=fake) == 0
+        assert live_check_defaults.main(["ColumnChart", "--yes"], transport=fake) == 0
         assert "SAME" in capsys.readouterr().out
         assert fake.count("POST") == 1
         assert fake.charts == {}
@@ -197,7 +203,7 @@ class TestDefaults:
     def test_different_bisects_on_a_second_chart(self, monkeypatch, capsys):
         self.patch_defaults(monkeypatch, {"a": 1, "b": 2, "c": 3})
         fake = FakeTransport(picture=lambda vis, axes: b"y" if "b" in vis else b"x")
-        assert live_check_defaults.main(["columnchart"], transport=fake) == 0
+        assert live_check_defaults.main(["columnchart", "--yes"], transport=fake) == 0
         out = capsys.readouterr().out
         assert "DIFFERENT" in out
         assert (
@@ -211,21 +217,26 @@ class TestDefaults:
     def test_axes_counts_as_one_setting(self, monkeypatch, capsys):
         self.patch_defaults(monkeypatch, {"a": 1}, {"x": "col"})
         fake = FakeTransport(picture=lambda vis, axes: b"y" if axes else b"x")
-        live_check_defaults.main(["BarChart"], transport=fake)
+        live_check_defaults.main(["BarChart", "--yes"], transport=fake)
         assert "axes (whole section)" in capsys.readouterr().out
 
     def test_budget_of_one_stops_a_different_result(self, monkeypatch, capsys):
         self.patch_defaults(monkeypatch, {"a": 1})
         fake = FakeTransport(picture=lambda vis, axes: b"y" if vis else b"x")
         assert (
-            live_check_defaults.main(["ColumnChart", "--budget", "1"], transport=fake)
+            live_check_defaults.main(
+                ["ColumnChart", "--budget", "1", "--yes"], transport=fake
+            )
             == 1
         )
         assert "budget" in capsys.readouterr().out
         assert fake.charts == {}
 
     def test_unknown_class(self, capsys):
-        assert live_check_defaults.main(["NopeChart"], transport=FakeTransport()) == 1
+        assert (
+            live_check_defaults.main(["NopeChart", "--yes"], transport=FakeTransport())
+            == 1
+        )
         assert "Known classes" in capsys.readouterr().out
 
     def test_every_class_has_sample_data_and_library_defaults(self):

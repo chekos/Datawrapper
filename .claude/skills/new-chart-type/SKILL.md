@@ -18,8 +18,9 @@ The full procedure is `docs/user-guide/new-chart-types.md`. Read it first. This 
 - Never merge a pull request. Maintainers merge.
 - Never print, log or write the token (`DATAWRAPPER_ACCESS_TOKEN`). Do not read `.env` files.
 - Stop at the first 402 ("Insufficient API credits"). Do not retry or work around it.
-- Reuse one chart for live checks. Run `uv run python scripts/live_find_strays.py` at the end (add `--delete` to remove leftovers).
+- Reuse one chart for live checks. Run `uv run python scripts/live_find_strays.py` at the end (add `--delete --yes` to remove leftovers).
 - Evidence rule: add a setting only if a real sample uses it or a live render shows it changes the picture.
+- `--yes` is the guard for spending. Every live script refuses without it (it prints what it would do and sends nothing). Why: a token can reach any `uv run` here because `UV_ENV_FILE` loads the token file, and `env -u DATAWRAPPER_ACCESS_TOKEN` does not stop it; a builder once created a real chart that way while "testing a refusal". Never add `--yes` to a command you were not asked to run live. Test scripts with `--help` or the offline fakes, never with real arguments.
 - Live steps are run by the lead session. A chat approval from the maintainer applies to the lead only, and a subagent's live commands may be denied. Either the lead runs them, or the maintainer adds a permission rule for `scripts/live_*.py` and `scripts/make_example_chart.py`. If a command is denied, stop and ask.
 - Work in a separate worktree and branch off an up-to-date `main`. Small stacked branches, one per group of settings.
 
@@ -48,8 +49,8 @@ The full procedure is `docs/user-guide/new-chart-types.md`. Read it first. This 
 6. Live checks (only with a budget):
    ```bash
    make live-credits
-   uv run python scripts/live_check_defaults.py ClassName
-   uv run python scripts/live_check_settings.py CASES.json
+   uv run python scripts/live_check_defaults.py ClassName --yes
+   uv run python scripts/live_check_settings.py CASES.json --yes
    make live-strays
    ```
    `scripts/examples/live_cases_example.json` shows the case file format (`visualize` settings only; the baseline must hold every key and inner key a case sets). The defaults check uses 1 or 2 charts, a settings file 1, `live-credits` 1; the scripts delete their charts. A setting a sample uses stays even if a live render shows no change; one with neither is dropped.

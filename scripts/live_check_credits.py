@@ -5,10 +5,10 @@ the credits are gone (HTTP 402), prints that message instead and stops.
 
 Usage::
 
-    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/live_check_credits.py
+    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/live_check_credits.py --yes
 
 This needs a Datawrapper token and uses API credits (one chart). It never runs
-in CI.
+in CI. Without ``--yes`` it only says what it would do and exits with status 2.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ def main(
             none; the ``__main__`` block passes the real ones.
 
     Returns:
-        0 for ``ok``, 2 when out of credits, 1 for any other error.
+        0 for ``ok``, 2 without ``--yes`` or when out of credits, 1 for any other error.
 
     Example:
         >>> import pytest
@@ -50,9 +50,16 @@ def main(
     parser = argparse.ArgumentParser(
         description=(__doc__ or "").split("\n\n", maxsplit=1)[0],
     )
-    parser.parse_args(argv if argv is not None else [])
+    live_harness.add_yes_argument(parser)
+    args = parser.parse_args(argv if argv is not None else [])
+    if not live_harness.require_yes(
+        args.yes, "create 1 throwaway chart, then delete it"
+    ):
+        return 2
     try:
-        with live_harness.LiveSession(budget=1, transport=transport) as live:
+        with live_harness.LiveSession(
+            budget=1, transport=transport, confirmed=args.yes
+        ) as live:
             live.create_chart("column-chart", "a,b\n1,2\n", label="credits check")
     except live_harness.LiveError as error:
         return live_harness.report_error(error)
