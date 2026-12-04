@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
+  `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
+  scatter plots return them when they read a switched-off connector line. The old import
+  from `datawrapper.charts.models.text_annotations` still works.
 - `tooltip_legacy` on scatter plots. Four of the five real scatter sample charts carry
   Datawrapper's old-style tooltip (`tooltip.legacy`: a title, a body and one entry per
   data column). Reading and saving such a chart used to drop it. It is now kept as a
