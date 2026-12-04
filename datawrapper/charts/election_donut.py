@@ -110,31 +110,6 @@ class ElectionDonutChart(BaseChart):
     )
 
     #
-    # Color key
-    #
-
-    #: Whether to show a color key (not written unless set)
-    show_color_key: bool | None = Field(
-        default=None,
-        alias="show-color-key",
-        description="Whether to show a color key. Not saved unless set.",
-    )
-
-    #: Whether the color key also shows each party's seats (not written unless set)
-    color_key_label_values: bool | None = Field(
-        default=None,
-        alias="color-key-label-values",
-        description="Whether the color key also shows each party's seats. Not saved unless set.",
-    )
-
-    #: Whether to stack the color key (not written unless set)
-    color_key_stack: bool | None = Field(
-        default=None,
-        alias="color-key-stack",
-        description="Whether to stack the color key. Not saved unless set.",
-    )
-
-    #
     # Appearance
     #
 
@@ -211,21 +186,12 @@ class ElectionDonutChart(BaseChart):
         )
 
         # These are saved only when set: no published example has them, and
-        # Datawrapper writes them under the names label_text_slices,
-        # label_values_slices and color_key.
+        # Datawrapper writes them under the names label_text_slices and
+        # label_values_slices. A live render showed that each changes the picture.
         if self.label_text_slices is not None:
             visualize["label_text_slices"] = self.label_text_slices
         if self.label_values_slices is not None:
             visualize["label_values_slices"] = self.label_values_slices
-        color_key: JsonObject = {}
-        if self.show_color_key is not None:
-            color_key["enabled"] = self.show_color_key
-        if self.color_key_label_values is not None:
-            color_key["label_values"] = self.color_key_label_values
-        if self.color_key_stack is not None:
-            color_key["stack"] = self.color_key_stack
-        if color_key:
-            visualize["color_key"] = color_key
         return model
 
     @classmethod
@@ -254,7 +220,6 @@ class ElectionDonutChart(BaseChart):
             SettingsReader(api_response).section("metadata").section("visualize")
         )
         group = visualize.section("group")
-        color_key = visualize.section("color_key")
 
         # A palette index (a number) or a color (text)
         base_color = visualize.get_str("base-color")
@@ -271,9 +236,6 @@ class ElectionDonutChart(BaseChart):
                     "base_color": base_color,
                     "label_text_slices": visualize.get_bool("label_text_slices"),
                     "label_values_slices": visualize.get_bool("label_values_slices"),
-                    "show_color_key": color_key.get_bool("enabled"),
-                    "color_key_label_values": color_key.get_bool("label_values"),
-                    "color_key_stack": color_key.get_bool("stack"),
                 }
             )
         )

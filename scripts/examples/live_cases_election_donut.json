@@ -3,14 +3,14 @@
   "csv": "Party,Seats\nDemocrats,254\nNot yet called,18\nRepublicans,163\n",
   "baseline": {
     "label_text_slices": true,
-    "label_values_slices": true,
-    "color_key": {"enabled": false, "label_values": false, "stack": false}
+    "label_values_slices": true
   },
   "cases": {
-    "no party names on the slices": {"label_text_slices": false},
-    "no seat numbers on the slices": {"label_values_slices": false},
-    "color key on": {"color_key": {"enabled": true, "label_values": false, "stack": false}},
-    "color key with seats": {"color_key": {"enabled": true, "label_values": true, "stack": false}},
-    "color key stacked": {"color_key": {"enabled": true, "label_values": false, "stack": true}}
+    "no party names on the slices": {
+      "label_text_slices": false
+    },
+    "no seat numbers on the slices": {
+      "label_values_slices": false
+    }
   }
 }
