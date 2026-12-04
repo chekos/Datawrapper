@@ -23,6 +23,10 @@ chart = dw.LineChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Daily bike rentals" aria-label="Line chart" id="datawrapper-chart-ws4qC" src="https://datawrapper.dwcdn.net/ws4qC/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 This example, drawn from <a href="https://www.datawrapper.de/charts/lines">the Datawrapper documentation</a>, demonstrates how to create a line chart with a shaded confidence interval around the line.

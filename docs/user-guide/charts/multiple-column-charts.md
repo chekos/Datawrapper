@@ -24,6 +24,10 @@ chart = dw.MultipleColumnChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Park visitors (thousands)" aria-label="Small multiple column chart" id="datawrapper-chart-QN5q6" src="https://datawrapper.dwcdn.net/QN5q6/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 This example, drawn from [Datawrapper's official documentation](https://www.datawrapper.de/docs/examples-of-datawrapper-multiple-column-charts), demonstrates how to create small multiple column charts showing population growth in major cities from 1950 to 2035.

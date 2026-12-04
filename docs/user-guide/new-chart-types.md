@@ -187,6 +187,16 @@ make live-strays
   end. Put one plain sentence under the heading saying what it shows. Pick a tiny story
   of its own, not the one in the detailed example. The docs checker must run it, not
   skip it.
+- By convention (not a test, because it needs the maintainer's Datawrapper account and
+  credits), the simple example has a real published chart embedded right under its code
+  block, after the sentence "The chart this code makes:". Make it from the very code
+  shown: run the block text from the page with `exec` while `DATAWRAPPER_ACCESS_TOKEN`
+  is set, call `chart.publish()` on the resulting `chart` (the docs code itself stops
+  at `chart.create()`), look at an exported PNG to check the chart is sensible, then
+  paste `chart.get_iframe_code()` onto the page in the same style as the detailed
+  examples. Keep these charts in the account (no "safe to delete" titles, no deleting)
+  and make one per page, reusing it if you have to fix the example. For a new chart
+  type, ask the maintainer to run it or to provide credits.
 - Add the page to the toctree in `docs/index.md`. Name the class where chart classes are
   listed in `README.md`, `design-notes.md` and `chart-operations.md`.
 - Add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`.

@@ -23,6 +23,10 @@ chart = dw.ColumnChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Rainfall by month (mm)" aria-label="Column Chart" id="datawrapper-chart-nfr6n" src="https://datawrapper.dwcdn.net/nfr6n/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 This example, drawn from <a href="https://www.datawrapper.de/charts/column">the Datawrapper documentation</a>, demonstrates how to customize a column chart with annotations and custom colors.

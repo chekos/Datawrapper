@@ -23,6 +23,10 @@ chart = dw.ArrowChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Monthly rent, 2020 and 2024" aria-label="Arrow Plot" id="datawrapper-chart-j4exU" src="https://datawrapper.dwcdn.net/j4exU/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 This example, drawn from <a href="https://www.datawrapper.de/charts/arrow-plot">the Datawrapper documentation</a>, demonstrates how to create an arrow chart with customized sorting and highlighted elements.

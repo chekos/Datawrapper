@@ -14,7 +14,7 @@ chart = dw.AreaChart(
     title="Drinks sold at the corner cafe",
     data=pd.DataFrame(
         {
-            "Month": ["Jan", "Feb", "Mar", "Apr"],
+            "Month": ["2024-01", "2024-02", "2024-03", "2024-04"],
             "Coffee": [320, 350, 410, 380],
             "Tea": [150, 160, 140, 170],
         }
@@ -23,6 +23,10 @@ chart = dw.AreaChart(
 )
 chart.create()
 ```
+
+The chart this code makes:
+
+<iframe title="Drinks sold at the corner cafe" aria-label="Area Chart" id="datawrapper-chart-AZ1Ec" src="https://datawrapper.dwcdn.net/AZ1Ec/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ## A detailed example
 

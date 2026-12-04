@@ -418,6 +418,19 @@ def test_simple_example_must_be_short() -> None:
     assert simple_example_problems(ok) == []
 
 
+def test_simple_example_rules_ignore_a_chart_embed_under_the_code() -> None:
+    """A published-chart iframe (with a web address) after the code block is fine."""
+    embed = (
+        '<iframe src="https://datawrapper.dwcdn.net/abcde/1/"></iframe>'
+        '<script type="text/javascript">var x = 1;</script>'
+    )
+    page = GOOD_PAGE.replace(
+        "x = 1\n```\n", f"x = 1\n```\n\nThe chart this code makes:\n\n{embed}\n", 1
+    )
+    assert embed in page
+    assert simple_example_problems(page) == []
+
+
 def test_simple_example_must_not_download() -> None:
     """A web address or read_csv is reported."""
     for bad in ('url = "https://example.com/a.csv"', "df = pd.read_csv('a.csv')"):

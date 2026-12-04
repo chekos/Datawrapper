@@ -24,6 +24,10 @@ chart = dw.ScatterPlot(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Study time and test scores" aria-label="Scatter Plot" id="datawrapper-chart-DRPtb" src="https://datawrapper.dwcdn.net/DRPtb/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## The data
 
 One row per point. By default the first column of numbers is the x axis and the second the y axis. To use other columns, name them with `x_column` and `y_column`. Other columns can set the size (`size_column`), color (`color_column`), shape (`shape_column`) and label (`label_column`) of each point.

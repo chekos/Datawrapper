@@ -19,9 +19,14 @@ chart = dw.GroupedBarChart(
             "Adopted": [350, 240],
         }
     ),
+    show_color_key=True,
 )
 chart.create()
 ```
+
+The chart this code makes:
+
+<iframe title="Pets at two shelters, 2024" aria-label="Grouped Bars" id="datawrapper-chart-v5Wco" src="https://datawrapper.dwcdn.net/v5Wco/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ## A detailed example
 
