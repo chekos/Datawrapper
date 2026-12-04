@@ -99,7 +99,7 @@ class GroupedColumnTextAnnotation(TextAnnotation):
         """
         if not api_data:
             return []
-        base_result = TextAnnotation.deserialize_model(api_data)
+        base_result = super().deserialize_model(api_data)
         originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
         result = []
         for anno_dict, original in zip(base_result, originals, strict=True):
@@ -178,7 +178,7 @@ class GroupedColumnRangeAnnotation(RangeAnnotation):
         """
         if not api_data:
             return []
-        base_result = RangeAnnotation.deserialize_model(api_data)
+        base_result = super().deserialize_model(api_data)
         originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
         result = []
         for anno_dict, original in zip(base_result, originals, strict=True):

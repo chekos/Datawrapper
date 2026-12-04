@@ -109,8 +109,13 @@ def test_real_line_sample_no_longer_reports_series_names():
     assert coverage.unmodeled == []
 
 
-def test_real_arrow_flag_is_still_reported():
+def test_real_arrow_flag_is_now_modelled():
+    """The arrow sample's range annotation ``isValid`` used to be unmodelled.
+
+    The shared range annotation now has an ``is_valid`` field, so the report no
+    longer lists it.
+    """
     coverage = sample_coverage.coverage_for(
         "arrow", sample_coverage.CHART_CLASSES["arrow"]
     )
-    assert coverage.unmodeled == ["metadata.visualize.range-annotations[].isValid"]
+    assert coverage.unmodeled == []

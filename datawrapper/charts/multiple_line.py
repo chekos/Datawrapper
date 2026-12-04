@@ -111,7 +111,7 @@ class MultipleLineTextAnnotation(MultipleColumnTextAnnotation):
         """
         if not api_data:
             return []
-        base_result = MultipleColumnTextAnnotation.deserialize_model(api_data)
+        base_result = super().deserialize_model(api_data)
         originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
         for anno_dict, original in zip(base_result, originals, strict=True):
             position = SettingsReader(original).section("position")
@@ -211,7 +211,7 @@ class MultipleLineRangeAnnotation(MultipleColumnRangeAnnotation):
         """
         if not api_data:
             return []
-        result = MultipleColumnRangeAnnotation.deserialize_model(api_data)
+        result = super().deserialize_model(api_data)
         originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
         for anno_dict, original in zip(result, originals, strict=True):
             reader = SettingsReader(original)

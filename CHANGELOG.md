@@ -8,6 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The shared `TextAnnotation` and `RangeAnnotation` now carry the settings that real
+  charts store on every annotation, so a chart class no longer needs its own subclass
+  just to keep them: `id` (written into the saved entry when it is set; an id read from
+  the key of a dictionary is still not written), `y_axis` (saved as `yAxis` inside
+  `position`), `is_valid` (`isValid`), and, for range annotations, `show_desktop` and
+  `show_mobile`. A connector line can also hold `use_axis_color` (`useAxisColor`). All of
+  them are written only when they are set, so charts that never set them save exactly
+  what they did before.
+- A subclass of `TextAnnotation` or `RangeAnnotation` can list extra keys in the class
+  setting `position_keys` and they are read out of `position`, and its
+  `keep_disabled_connector_line` setting now works without calling the base class
+  directly.
 - `DotPlot`, a chart class for Datawrapper's dot plot (`d3-dot-plot`), with a docs page.
   It has one dot for each value on a row, an optional shaded range between the dots
   (`highlight_range`), flags, colors, sorting, a color key, and text and range
@@ -192,6 +204,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `deserialize_model` on the annotation classes now uses the class it is called on, so
+  `keep_disabled_connector_line` and `position_keys` of a subclass are honoured. A
+  `MultipleColumnRangeAnnotation` read from a list keeps the `id` the entry carries; only
+  an entry with no `id` still gets a temporary `temp-<n>` one, which is never saved.
+- Setting `id` on a `TextAnnotation` or `RangeAnnotation` you build yourself now writes
+  it into the saved entry. Before, the base classes dropped it.
 - A dictionary given as `transformations` now warns when it holds keys the library does not
   know ("unrecognized transformations key(s)", once per call). Those keys were already
   dropped, but quietly, so a typo such as `colum-format` went unnoticed. Nothing is

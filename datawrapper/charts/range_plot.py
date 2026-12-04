@@ -20,7 +20,7 @@ from .models import (
     GroupByColumnMixin,
 )
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
-from .models.text_annotations import StoredConnectorLine, StoredConnectorTextAnnotation
+from .models.text_annotations import StoredConnectorLine
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
@@ -93,6 +93,9 @@ class RangePlotTextAnnotation(ArrowTextAnnotation):
         {'x': 50, 'rowIndex': 1, 'rowOffset': -2, 'yAxis': 'y'}
     """
 
+    #: Keep a switched-off connector line as Datawrapper stored it
+    keep_disabled_connector_line: ClassVar[bool] = True
+
     #: Which y axis the annotation is measured on
     y_axis: str | None = Field(
         default=None,
@@ -154,8 +157,8 @@ class RangePlotTextAnnotation(ArrowTextAnnotation):
         """
         if not api_data:
             return []
-        # The stored class keeps a switched-off connector line as it was saved
-        result = StoredConnectorTextAnnotation.deserialize_model(api_data)
+        # This class keeps a switched-off connector line as it was saved
+        result = super().deserialize_model(api_data)
         originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
         for anno_dict, original in zip(result, originals, strict=True):
             position = SettingsReader(original).section("position")
@@ -252,7 +255,7 @@ class RangePlotRangeAnnotation(ArrowRangeAnnotation):
         """
         if not api_data:
             return []
-        result = ArrowRangeAnnotation.deserialize_model(api_data)
+        result = super().deserialize_model(api_data)
         originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
         for anno_dict, original in zip(result, originals, strict=True):
             reader = SettingsReader(original)
