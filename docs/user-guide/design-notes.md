@@ -55,6 +55,7 @@ The nine chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `ColumnChart`,
 - `datawrapper/charts/<type>.py`: one file per chart class.
 - `datawrapper/charts/models/`: Pydantic models for pieces of a chart, such as text
   and range annotations, plus the mixins that share settings between chart classes.
+  `settings.py` there holds `JsonObject` and `SettingsReader` (see "Typed settings").
 - `datawrapper/charts/enums/`: named choices (such as `NumberFormat` or `LineDash`)
   so people do not have to type magic strings.
 - `datawrapper/charts/serializers/`: small helpers that turn one kind of setting
@@ -76,12 +77,13 @@ When reading, only copy a setting into the starting values if the API sent it.
 Pydantic then fills in everything else from the field's default:
 
 ```python
-if "label-alignment" in visualize:
-    init_data["label_alignment"] = visualize["label-alignment"]
+init_data.update(drop_none({"label_alignment": visualize.get_str("label-alignment")}))
 ```
 
-This way each default is written down once, on the field, and not repeated in the
-reading code. Do not write `visualize.get("label-alignment", "left")`.
+`drop_none` leaves out anything that was not read. This way each default is written
+down once, on the field, and not repeated in the reading code. Do not write
+`visualize.get_str("label-alignment", "left")`. See "Typed settings" below for
+`visualize` and `get_str`.
 
 ### Shared settings live in mixins
 
@@ -93,6 +95,75 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart): ...
 ```
 
 Look in that file for the current list.
+
+## Typed settings
+
+Datawrapper's settings are nested JSON, and what it sends is not always what we
+expect: a number where text should be, `null` for "not set", a missing section. The
+library types them in three small pieces, all in
+`datawrapper/charts/models/settings.py`:
+
+- `JsonObject` is a dictionary of JSON values (`dict[str, JsonValue]`). Use it in
+  signatures where you would have written `dict[str, Any]`. Do not define an alias
+  of `dict[str, Any]` yourself: a test in `tests/unit/test_ratchets.py` fails if one
+  appears, because it would hide the `Any` from the count.
+- `SettingsReader` wraps one `JsonObject` and gives typed getters. `get_str`,
+  `get_bool`, `get_int`, `get_float`, `get_number`, `get_list` and `get_dict` return
+  the value only when it is that kind, and otherwise return the default (`None`
+  unless you pass one). They never raise, so one odd setting cannot stop a chart
+  from loading. `section("name")` reads a nested dictionary (an empty reader when it
+  is missing or null), `has("name")` says whether a key is there even when it is
+  `null`, and `get("name")` is the raw value for settings that really can be
+  anything. `True` is not a number here, and the text `"5"` is not a number.
+- `writable_section(model, "metadata", "visualize")` is the writing side: it returns
+  the live dictionary to put settings in, making it when missing.
+
+`BaseChart.deserialize_model()` returns `InitData`, the starting values for the
+chart (field name to value), and the mixins and serializers use the same types. A new
+chart class reads its settings like this (`ReplaceFlags` and `CustomRange` are
+serializers that read one setting):
+
+```python
+@classmethod
+def deserialize_model(cls, api_response: JsonObject) -> InitData:
+    init_data = super().deserialize_model(api_response)
+    metadata = SettingsReader(api_response).section("metadata")
+    visualize = metadata.section("visualize")
+    init_data.update(
+        drop_none(
+            {
+                "label_alignment": visualize.get_str("label-alignment"),
+                "block_labels": visualize.get_bool("block-labels"),
+                "groups_column": metadata.section("axes").get_str("groups"),
+            }
+        )
+    )
+    init_data["custom_range"] = CustomRange.deserialize(visualize.get("custom-range"))
+    init_data.update(cls._deserialize_annotations(visualize.as_dict()))
+    return init_data
+```
+
+`serialize_model()` calls `super().serialize_model()` and then writes through
+`writable_section(model, "metadata", "visualize")`. Pitfalls:
+
+- A `dict[str, str]` does not fit where a `JsonObject` is expected, because
+  dictionaries do not accept a narrower value type. Build the dictionary as
+  `JsonObject` from the start (`result: JsonObject = {}`), copy with
+  `JsonObject(other)`, or take a `Mapping[str, JsonValue]` when you only read.
+- Pydantic models, enums and `DataFrame`s are not JSON values. Settings that are
+  read into models (`InitData` holds `object`, so a `Transform` can go in it) are
+  fine; before writing, turn them into plain values (an enum's `.value`).
+- Every chart class now uses the reader, `JsonObject` and `writable_section`, and
+  `BaseChart.serialize_model()` returns `JsonObject`. A new class has to do the same.
+- `Any` is left in a few places, each with a comment saying why: axis limits, ticks
+  and labels that accept numpy numbers and dates (a JSON-only type would reject them),
+  `**data` keywords passed through to pydantic, the serializer base class (its
+  subclasses take different arguments), the legacy client's return values, and the
+  annotation unions where a typed dictionary changes how pydantic reads the input.
+  The pinned count in `tests/unit/test_ratchets.py` (39) is the new baseline: a
+  new class should add none, and lowering it is always welcome.
+- `serialize_model()` is a `JsonObject` (not a `TypedDict`): every class adds its own
+  keys to the payload, so a fixed outer shape would add casts and no safety.
 
 ## Annotations
 
@@ -156,6 +227,43 @@ identifiers, and records where the sample came from in `tests/samples/manifest.j
 `scripts/sample_coverage.py` shows how much of what the samples use each chart class
 understands. The steps and rules are in `tests/samples/README.md`.
 
+### What the coverage report folds, and why
+
+A setting is "modelled" when the class writes it back out for at least one sample. Some
+things in the samples look like gaps but are not settings, so the report folds them:
+
+- A setting saved as `null` (or an empty `{}`) says nothing, so it is ignored. Examples:
+  a Line series stored as `lines.Greece: null`, stray `x: null, y: null` beside an
+  annotation's `position`, and the empty top-level `x0`/`x1` on Line range annotations
+  whose real values sit under `position`.
+- Maps named after the chart's own data fold to one `*` entry, because each key is a
+  series, column or panel, not a setting: `lines`, `color-category.map`,
+  `color-category.categoryLabels`, `color-key`, `panels`, `symbol`, `line-dashes`,
+  `line-widths` and `tooltip.legacy.fields`. The list, with a reason for each, is
+  `DYNAMIC_MAPS` in the script. It is an explicit list, not a guess.
+- `independentYScales` saved as a plain true/false (older charts) counts as
+  `independentYScales.enabled`, and `independentYScalesRounded` as
+  `independentYScales.rounded`.
+
+The same folding applies to what the class writes, so both sides are counted alike.
+One real item remains: ArrowChart `range-annotations[].isValid` is on every arrow range
+annotation in the samples but is not in the class. It looks like an editor-only check
+flag, but we could not confirm that against Datawrapper's definition, so it is left
+visible instead of hidden.
+
+### Known unmodelled definition settings
+
+Datawrapper's chart definitions list a few settings that no sample uses. They were
+left out on purpose, so nobody needs to look into them again.
+
+| Class | Setting | Why it is not modelled |
+| --- | --- | --- |
+| MultipleColumnChart | `tooltip-x-format` | No sample uses it. The library adds a setting only when a sample uses it or a live render shows it changes the picture; neither happened. |
+| ArrowChart | `valueLabelFormatPercentage` | No sample uses it, and no live render has shown it changes the picture. |
+| ScatterPlot | `custom-line` | No sample uses it, and no live render has shown it changes the picture. (The library does model the plural `custom-lines`.) |
+
+If a real sample ever uses one of these, model it then.
+
 ## Checks every chart class must pass
 
 Every chart class in `datawrapper/charts/registry.py` is held to the same checks,
@@ -177,7 +285,8 @@ no exceptions.
 | Doctests | If the class's module has `>>>` examples, it is listed in `tests/doctest_modules.txt`. |
 
 `tests/unit/test_ratchets.py` adds limits that may only go down: the accepted
-round-trip differences, the `Any` type hints in `datawrapper/charts`, and the
+round-trip differences, the `Any` type hints in `datawrapper/charts` (a type alias of `dict[str, Any]` is
+not allowed, so the count cannot be hidden; use `JsonObject`), and the
 size of the gap lists above. When you reduce one, lower the number in that file.
 If you have to raise one, explain why in the pull request.
 

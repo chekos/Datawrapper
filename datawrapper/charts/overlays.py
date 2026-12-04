@@ -5,14 +5,15 @@ They are described with the same :class:`~datawrapper.charts.bar.BarOverlay`
 class as on bar charts.
 """
 
-from typing import Any
+from collections.abc import Sequence
 
 from .bar import BarOverlay
+from .models.settings import JsonObject
 
 
 def serialize_overlays(
-    overlays: list[BarOverlay | dict[str, Any]],
-) -> list[dict[str, Any]]:
+    overlays: Sequence[BarOverlay | JsonObject],
+) -> list[JsonObject]:
     """Turn overlays into the list of dictionaries Datawrapper saves.
 
     Args:
@@ -32,7 +33,7 @@ def serialize_overlays(
         >>> serialize_overlays([{"to": "B", "color": "#ff0000"}])[0]["color"]
         '#ff0000'
     """
-    result = []
+    result: list[JsonObject] = []
     for overlay in overlays:
         if isinstance(overlay, dict):
             overlay = BarOverlay.model_validate(overlay)
@@ -43,7 +44,7 @@ def serialize_overlays(
 
 
 def deserialize_overlays(
-    saved: list[dict[str, Any]] | dict[str, dict[str, Any]] | None,
+    saved: list[JsonObject] | dict[str, JsonObject] | None,
 ) -> list[BarOverlay]:
     """Read overlays from what Datawrapper saved.
 

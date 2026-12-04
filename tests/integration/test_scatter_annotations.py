@@ -152,8 +152,9 @@ def test_scatter_plot_text_annotation_connector_line(policy_poll_json, policy_po
             anno for anno in chart.text_annotations if anno.text == "Crime"
         )
 
-        # Verify connector line is disabled (enabled: false in API)
-        assert crime_anno.connector_line is None
+        # The switched-off block is kept as stored (enabled: false in API)
+        assert crime_anno.connector_line is not None
+        assert crime_anno.connector_line.enabled is False
 
 
 def test_scatter_plot_range_annotations(policy_poll_json, policy_poll_csv):

@@ -98,7 +98,6 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
     "ScatterPlot": {
         "size-legend-label-format": EMPTY_TEXT.format("'auto'"),
         "size-legend-title": EMPTY_TEXT.format("null"),
-        "size-legend-values": "Library saves an empty list; definition says null. Same picture.",
         "x-format": EMPTY_TEXT.format("'auto'"),
         "y-format": EMPTY_TEXT.format("'auto'"),
     },

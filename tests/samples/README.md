@@ -92,6 +92,10 @@ page and a public data table, so you need no login, API token or credits.
    `git diff` shows only the files you expect.
 4. Run `uv run python scripts/sample_coverage.py --list` to see which settings the class
    does not model yet, and run the tests.
+   The report ignores `null` settings, folds maps named after your data (series, column
+   or panel names) to one `*` entry, and counts the two spellings of
+   `independentYScales` as one. See "What the coverage report folds" in
+   `docs/user-guide/design-notes.md`.
 
 If a chart is not published, copy it into your own account and use the bookmarklet route
 described above. That route needs a browser where you are logged in, and its output has to

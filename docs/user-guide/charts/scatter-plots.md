@@ -165,6 +165,8 @@ chart.tooltip_body = (
 )
 ```
 
+Charts made before Datawrapper changed its tooltips also carry the old tooltip in `chart.tooltip_legacy` (a dictionary with `title`, `body` and a `fields` entry for each data column). The library does not use it and does not draw it. It only keeps it, so a chart you read and save again does not lose it. Leave it alone on new charts.
+
 ### Create the chart
 
 Once the settings are the way you want them, send the chart to Datawrapper:

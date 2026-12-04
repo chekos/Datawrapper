@@ -305,6 +305,7 @@ def test_every_chart_class_keeps_its_own_type(tmp_path: Path, name: str) -> None
     """
     result = run_ty(
         tmp_path,
+        "from collections.abc import Mapping\n"
         "import datawrapper as dw\n"
         f"chart: dw.{name} = dw.{name}.get('abc12')\n"
         f"created: dw.{name} = chart.create()\n"
@@ -313,7 +314,7 @@ def test_every_chart_class_keeps_its_own_type(tmp_path: Path, name: str) -> None
         f"copied: dw.{name} = chart.duplicate()\n"
         f"forked: dw.{name} = chart.fork()\n"
         "data: bytes = chart.export_svg(logo='off')\n"
-        "settings: dict[str, object] = chart.serialize_model()\n"
+        "settings: Mapping[str, object] = chart.serialize_model()\n"
         f"parsed: dict[str, object] = dw.{name}.deserialize_model({{'type': 'x'}})\n",
         use_package=True,
     )

@@ -1,5 +1,7 @@
 import math
-from typing import Any
+from collections.abc import Sequence
+
+from pydantic import JsonValue
 
 from .base import BaseSerializer
 
@@ -8,7 +10,7 @@ class CustomRange(BaseSerializer):
     """Utility class for serializing and deserializing custom axis ranges."""
 
     @staticmethod
-    def serialize(range_values: list[Any] | tuple[Any, Any]) -> list[Any]:
+    def serialize(range_values: Sequence[JsonValue] | None) -> list[JsonValue]:
         """Convert range values to API format.
 
         Args:
@@ -43,18 +45,10 @@ class CustomRange(BaseSerializer):
                 f"{list(range_values)}"
             )
 
-        result = []
-        for value in range_values:
-            # Keep empty strings as-is
-            if value == "":
-                result.append("")
-            else:
-                result.append(value)
-
-        return result
+        return list(range_values)
 
     @staticmethod
-    def deserialize(range_values: list[Any] | None) -> list[Any]:
+    def deserialize(range_values: JsonValue) -> list[JsonValue]:
         """Parse range values from API format.
 
         Attempts to convert numeric strings to numbers, while preserving
@@ -90,10 +84,10 @@ class CustomRange(BaseSerializer):
             >>> CustomRange.deserialize(["2020", "2024"])
             [2020, 2024]
         """
-        if not range_values or len(range_values) == 0:
+        if not isinstance(range_values, list) or not range_values:
             return ["", ""]
 
-        result: list[Any] = []
+        result: list[JsonValue] = []
         for value in range_values:
             # Keep empty strings as-is
             if value == "":

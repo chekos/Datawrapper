@@ -8,6 +8,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `tooltip_legacy` on scatter plots. Four of the five real scatter sample charts carry
+  Datawrapper's old-style tooltip (`tooltip.legacy`: a title, a body and one entry per
+  data column). Reading and saving such a chart used to drop it. It is now kept as a
+  plain dictionary and written back exactly as read. A new chart does not get one, and it
+  is hover-only, so it does not change the picture.
+- Area charts and scatter plots now keep a switched-off connector line on text
+  annotations exactly as Datawrapper saves it. Real charts store a full connector line
+  block with `enabled` set to false on each annotation; before, reading and saving such a
+  chart left the block out. The annotation's `connector_line` is now a `StoredConnectorLine` with
+  `enabled=False` (it was `None`) for those charts. It has no visible effect on the chart.
+  Other chart types are unchanged.
+- Line charts now read the label margin that Datawrapper's editor saves as `labelMargin`
+  (an object with `custom` and `size`). When `custom` is on, its `size` becomes
+  `LineChart.label_margin`, so a margin set in the editor is no longer reset to
+  automatic when you save the chart through the library. A live render showed this key
+  and the older `label-margin` move the labels the same way.
 - Grouped bar charts: the new `GroupedBarChart` class for Datawrapper's `d3-bars-grouped`
   type, so `get_chart()` now returns it for those charts instead of a plain base chart.
   It reads and writes the five published Datawrapper example charts exactly. It adds
@@ -99,6 +115,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Better type hints for editors across all chart classes: the `Any` type hints in the
+  chart code dropped from 219 to 39. Settings dictionaries are now typed as dictionaries
+  of JSON values instead of `Any`, so `serialize_model()` on every chart class
+  (including `BaseChart`) is a `dict[str, JsonValue]` (assign it to
+  `Mapping[str, object]` or `dict[str, Any]`, not `dict[str, object]`; the public typing
+  test now accepts `Mapping[str, object]`). A setting Datawrapper
+  sends as the wrong kind of value (a number where text goes) is now ignored when a chart
+  is read, so the field keeps its default, instead of stopping the load. The saved JSON is
+  unchanged.
+
+- `ScatterPlot.size_legend_values` is now `None` when not set (it was an empty list), and
+  is saved as `null`, which is what Datawrapper's own definition says. The picture is the
+  same. The real scatter samples do not store the setting at all.
 - A live render on throwaway charts confirmed that `use_mixed_colors` on a line
   chart, `y_grid_labels` and `y_grid_label_align` on line and area charts, and
   category labels and order on arrow and multiple column charts do change the
@@ -204,6 +233,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Multiple column charts: a chart that saves `independentYScales` as a plain true or
+  false now keeps the rounding choice stored beside it (`independentYScalesRounded`)
+  instead of resetting it to rounded. Charts saved with the object form read as before.
 - Fetching a column chart whose `grid-lines` setting is the text `"show"` (Datawrapper's
   own default) or any other text no longer fails. Datawrapper hides the horizontal grid
   only when the value is `false`; a live render showed `true`, `"show"`, `"hide"`,

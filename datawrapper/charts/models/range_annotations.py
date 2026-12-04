@@ -5,6 +5,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from datawrapper.charts.enums import StrokeType, StrokeWidth
+from datawrapper.charts.models.settings import JsonObject
 
 
 class RangeAnnotation(BaseModel):
@@ -198,7 +199,7 @@ class RangeAnnotation(BaseModel):
                 )
         return v
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary for the Datawrapper API.
 
         Note: The 'id' field is not included in the output as it's used as the dict key.
@@ -208,7 +209,7 @@ class RangeAnnotation(BaseModel):
             A dictionary in the format the Datawrapper API expects.
         """
         # Build position dict with only non-None values
-        position = {}
+        position: JsonObject = {}
         if self.x0 is not None:
             position["x0"] = self.x0
         if self.x1 is not None:
@@ -230,8 +231,8 @@ class RangeAnnotation(BaseModel):
 
     @classmethod
     def deserialize_model(
-        cls, api_data: dict[str, dict[str, Any]] | list[dict[str, Any]] | None
-    ) -> list[dict[str, Any]]:
+        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
+    ) -> list[JsonObject]:
         """Deserialize annotations from API response format.
 
         Handles both dict format (UUID keys from API) and list format (from serialization).
@@ -245,7 +246,7 @@ class RangeAnnotation(BaseModel):
         if not api_data:
             return []
 
-        result = []
+        result: list[JsonObject] = []
 
         # Handle dict format (UUID keys from API)
         if isinstance(api_data, dict):
@@ -299,6 +300,8 @@ class XRangeAnnotation(RangeAnnotation):
     Requires both x0 and x1 to be provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         """Initialize with type="x" and display="range" automatically set."""
         data.setdefault("type", "x")
@@ -327,6 +330,8 @@ class YRangeAnnotation(RangeAnnotation):
     Requires both y0 and y1 to be provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         """Initialize with type="y" and display="range" automatically set."""
         data.setdefault("type", "y")
@@ -355,6 +360,8 @@ class XLineAnnotation(RangeAnnotation):
     Requires x0 to be provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         """Initialize with type="x" and display="line" automatically set."""
         data.setdefault("type", "x")
@@ -383,6 +390,8 @@ class YLineAnnotation(RangeAnnotation):
     Requires y0 to be provided.
     """
 
+    # **data stays Any: ty rejects **object when it is passed on to the parent's
+    # typed fields, and a TypedDict would repeat every field of the parent.
     def __init__(self, **data: Any) -> None:
         """Initialize with type="y" and display="line" automatically set."""
         data.setdefault("type", "y")

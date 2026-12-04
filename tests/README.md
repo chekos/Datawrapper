@@ -15,7 +15,9 @@ How the suite is laid out and why. The day-to-day rules are in
   `tests/registry.py` builds on it, and tests that loop over every chart read it
   instead of repeating the list. `tests/unit/test_chart_class_contract.py` fails
   for a registered class that lacks samples, docs, exports or the like, and
-  `tests/unit/test_ratchets.py` holds limits that may only go down. See "Checks
+  `tests/unit/test_ratchets.py` holds limits that may only go down, including the count of
+  `Any` type hints in `datawrapper/charts` (exact match: lower the pinned number
+  when you remove one). See "Checks
   every chart class must pass" in `docs/user-guide/design-notes.md`.
 - Every test starts without `DATAWRAPPER_ACCESS_TOKEN`. Only `api` tests keep it.
 

@@ -1,4 +1,6 @@
-from typing import Any
+from pydantic import JsonValue
+
+from datawrapper.charts.models.settings import JsonObject
 
 from .base import BaseSerializer
 
@@ -20,7 +22,7 @@ class NegativeColor(BaseSerializer):
     """
 
     @staticmethod
-    def serialize(color: str | None) -> dict[str, Any]:
+    def serialize(color: str | None) -> JsonObject:
         """Convert optional color string to API nested object format.
 
         Args:
@@ -41,7 +43,7 @@ class NegativeColor(BaseSerializer):
         }
 
     @staticmethod
-    def deserialize(api_obj: dict[str, Any] | None) -> str | None:
+    def deserialize(api_obj: JsonValue) -> str | None:
         """Convert API nested object format to optional color string.
 
         Args:

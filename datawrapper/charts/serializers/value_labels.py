@@ -1,4 +1,4 @@
-from typing import Any
+from datawrapper.charts.models.settings import InitData, JsonObject, SettingsReader
 
 from .base import BaseSerializer
 
@@ -22,7 +22,7 @@ class ValueLabels(BaseSerializer):
         alignment: str | None = None,
         always: bool | None = None,
         chart_type: str = "column",
-    ) -> dict[str, Any]:
+    ) -> JsonObject:
         """Convert Python value label config to API format.
 
         Args:
@@ -53,7 +53,7 @@ class ValueLabels(BaseSerializer):
             >>> ValueLabels.serialize(True, "0.0a", alignment="left", chart_type="bar")
             {'show-value-labels': True, 'value-label-format': '0.0a', 'value-label-alignment': 'left'}
         """
-        result: dict[str, Any]
+        result: JsonObject
 
         if chart_type == "bar":
             # BarChart uses flat structure
@@ -102,9 +102,7 @@ class ValueLabels(BaseSerializer):
         }
 
     @staticmethod
-    def deserialize(
-        api_obj: dict[str, Any], chart_type: str = "column"
-    ) -> dict[str, Any]:
+    def deserialize(api_obj: JsonObject, chart_type: str = "column") -> InitData:
         """Convert API value label config to Python format.
 
         Args:
@@ -128,35 +126,35 @@ class ValueLabels(BaseSerializer):
             ... )
             {'show_value_labels': 'always', 'value_labels_format': '0.0a', 'value_labels_placement': 'outside'}
         """
-        result: dict[str, Any] = {}
+        reader = SettingsReader(api_obj)
+        result: InitData = {}
 
         if chart_type == "bar":
             # BarChart flat structure
-            if "show-value-labels" in api_obj:
-                result["show_value_labels"] = api_obj["show-value-labels"]
-            if "value-label-format" in api_obj:
-                result["value_labels_format"] = api_obj["value-label-format"]
-            if "value-label-alignment" in api_obj:
-                result["value_labels_alignment"] = api_obj["value-label-alignment"]
+            for key, field in (
+                ("show-value-labels", "show_value_labels"),
+                ("value-label-format", "value_labels_format"),
+                ("value-label-alignment", "value_labels_alignment"),
+            ):
+                if reader.has(key):
+                    result[field] = reader.get(key)
 
         elif chart_type in ["column", "multiple-column"]:
             # Column charts nested structure
-            value_labels_obj = api_obj.get("valueLabels", {})
+            value_labels = reader.section("valueLabels")
 
             # The "enabled" field is the master on/off switch - if it's false, labels are off
             # regardless of what "show" says
             enabled = (
-                value_labels_obj.get("enabled", True)
-                if isinstance(value_labels_obj, dict)
-                else True
+                value_labels.get("enabled") if value_labels.has("enabled") else True
             )
 
             if not enabled:
                 show = "off"
-            elif isinstance(value_labels_obj, dict) and "show" in value_labels_obj:
+            elif value_labels.has("show"):
                 # The "show" field is the source of truth when enabled is true
                 # It can be "always", "hover", or "" (empty string for off)
-                api_show = value_labels_obj.get("show", "")
+                api_show = value_labels.get("show")
                 if api_show == "always":
                     show = "always"
                 elif api_show == "hover":
@@ -166,9 +164,7 @@ class ValueLabels(BaseSerializer):
                     show = "off"
             else:
                 # Fallback: derive from value-labels-always field
-                always = api_obj.get("value-labels-always", False)
-
-                if always:
+                if reader.get("value-labels-always"):
                     show = "always"
                 else:
                     show = "hover"
@@ -176,20 +172,16 @@ class ValueLabels(BaseSerializer):
             result["show_value_labels"] = show
 
             # Always include format and placement
-            if isinstance(value_labels_obj, dict):
-                result["value_labels_format"] = value_labels_obj.get("format", "")
-                result["value_labels_placement"] = value_labels_obj.get(
-                    "placement", "outside"
-                )
-            else:
-                result["value_labels_format"] = ""
-                result["value_labels_placement"] = "outside"
+            result["value_labels_format"] = value_labels.get_str("format", "")
+            result["value_labels_placement"] = value_labels.get_str(
+                "placement", "outside"
+            )
 
         else:
             # Simple format field (line, arrow, stacked-bar)
-            if "value-label-format" in api_obj:
-                result["value_labels_format"] = api_obj["value-label-format"]
-            elif "value-labels-format" in api_obj:
-                result["value_labels_format"] = api_obj["value-labels-format"]
+            if reader.has("value-label-format"):
+                result["value_labels_format"] = reader.get("value-label-format")
+            elif reader.has("value-labels-format"):
+                result["value_labels_format"] = reader.get("value-labels-format")
 
         return result

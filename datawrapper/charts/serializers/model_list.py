@@ -1,5 +1,22 @@
 from collections.abc import Sequence
-from typing import Any
+from typing import Protocol
+
+from pydantic import JsonValue
+
+from datawrapper.charts.models.settings import JsonObject
+
+
+class _Serializable(Protocol):
+    """A model that can check a dictionary against itself and write itself out."""
+
+    @classmethod
+    def model_validate(cls, obj: object) -> "_Serializable":
+        """Build the model from a dictionary, checking it."""
+        ...
+
+    def serialize_model(self) -> JsonObject:
+        """Write the model in the form the API stores."""
+        ...
 
 
 class ModelListSerializer:
@@ -13,9 +30,9 @@ class ModelListSerializer:
 
     @staticmethod
     def serialize(
-        items: Sequence[Any],
-        model_class: type[Any],
-    ) -> list[dict[str, Any]]:
+        items: Sequence[_Serializable | JsonObject],
+        model_class: type[_Serializable],
+    ) -> list[JsonValue]:
         """Serialize a list of model objects to API format.
 
         This utility handles converting a list of model objects (or dicts) into
@@ -40,7 +57,7 @@ class ModelListSerializer:
             >>> [item["position"] for item in result]
             [{'x': 0, 'y': 0}, {'x': 1, 'y': 1}]
         """
-        result: list[dict[str, Any]] = []
+        result: list[JsonValue] = []
         for item in items:
             # Convert to model object if needed
             if isinstance(item, dict):

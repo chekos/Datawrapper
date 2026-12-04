@@ -1,4 +1,4 @@
-from typing import Any
+from datawrapper.charts.models.settings import InitData, JsonObject, SettingsReader
 
 from .base import BaseSerializer
 
@@ -16,7 +16,7 @@ class PlotHeight(BaseSerializer):
     """
 
     @staticmethod
-    def serialize(mode: str, fixed: int | float, ratio: float) -> dict[str, Any]:
+    def serialize(mode: str, fixed: int | float, ratio: float) -> JsonObject:
         """Convert plot height fields to API format.
 
         Args:
@@ -40,7 +40,7 @@ class PlotHeight(BaseSerializer):
         }
 
     @staticmethod
-    def deserialize(visualize: dict[str, Any]) -> dict[str, Any]:
+    def deserialize(visualize: JsonObject) -> InitData:
         """Extract plot height fields from API response.
 
         Args:
@@ -58,13 +58,15 @@ class PlotHeight(BaseSerializer):
             >>> PlotHeight.deserialize({})
             {}
         """
-        result: dict[str, Any] = {}
+        reader = SettingsReader(visualize)
+        result: InitData = {}
 
-        if "plotHeightMode" in visualize:
-            result["plot_height_mode"] = visualize["plotHeightMode"]
-        if "plotHeightFixed" in visualize:
-            result["plot_height_fixed"] = visualize["plotHeightFixed"]
-        if "plotHeightRatio" in visualize:
-            result["plot_height_ratio"] = visualize["plotHeightRatio"]
+        for key, field in (
+            ("plotHeightMode", "plot_height_mode"),
+            ("plotHeightFixed", "plot_height_fixed"),
+            ("plotHeightRatio", "plot_height_ratio"),
+        ):
+            if reader.has(key):
+                result[field] = reader.get(key)
 
         return result

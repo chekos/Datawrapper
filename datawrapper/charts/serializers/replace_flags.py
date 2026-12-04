@@ -1,4 +1,6 @@
-from typing import Any
+from pydantic import JsonValue
+
+from datawrapper.charts.models.settings import JsonObject
 
 from .base import BaseSerializer
 
@@ -19,7 +21,7 @@ class ReplaceFlags(BaseSerializer):
     """
 
     @staticmethod
-    def serialize(flag_type: str) -> dict[str, Any]:
+    def serialize(flag_type: str) -> JsonObject:
         """Convert simple string format to API nested object format.
 
         Args:
@@ -40,7 +42,7 @@ class ReplaceFlags(BaseSerializer):
         }
 
     @staticmethod
-    def deserialize(api_obj: dict[str, Any] | None) -> str:
+    def deserialize(api_obj: JsonValue) -> str:
         """Convert API nested object format to simple string format.
 
         Args:

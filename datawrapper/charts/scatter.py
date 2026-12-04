@@ -1,4 +1,4 @@
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 from pydantic import ConfigDict, Field
 
@@ -13,12 +13,21 @@ from .enums import (
     ScatterShape,
     ScatterSize,
 )
-from .models import AnnotationsMixin, ColorByColumnMixin
+from .models import ColorByColumnMixin
+from .models.mixins import StoredConnectorAnnotationsMixin
+from .models.settings import (
+    InitData,
+    JsonObject,
+    SettingsReader,
+    drop_none,
+    writable_section,
+)
+from .models.text_annotations import StoredConnectorTextAnnotation
 from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import ColorCategory, CustomRange, PlotHeight
 
 
-class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
+class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart):
     """A base class for the Datawrapper API's scatter plot chart."""
 
     model_config = ConfigDict(
@@ -79,6 +88,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     )
 
     #: The range for the x-axis
+    # Any: limits may be numbers, numpy numbers or dates, which a JSON-only type rejects.
     x_range: tuple[Any, Any] | list[Any] = Field(
         default=("", ""),
         alias="x-range",
@@ -86,6 +96,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     )
 
     #: Custom ticks for the x-axis
+    # Any: ticks may be numbers, numpy numbers or dates, which a JSON-only type rejects.
     x_ticks: list[Any] = Field(
         default_factory=list,
         alias="x-ticks",
@@ -132,6 +143,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     )
 
     #: The range for the y-axis
+    # Any: limits may be numbers, numpy numbers or dates, which a JSON-only type rejects.
     y_range: tuple[Any, Any] | list[Any] = Field(
         default=("", ""),
         alias="y-range",
@@ -139,6 +151,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     )
 
     #: Custom ticks for the y-axis
+    # Any: ticks may be numbers, numpy numbers or dates, which a JSON-only type rejects.
     y_ticks: list[Any] = Field(
         default_factory=list,
         alias="y-ticks",
@@ -342,10 +355,14 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     )
 
     #: The list of values to include in the size legend
-    size_legend_values: list[int | float] = Field(
-        default_factory=list,
+    size_legend_values: list[int | float] | None = Field(
+        default=None,
         alias="size-legend-values",
-        description="The list of values to include in the size legend",
+        description=(
+            "The list of values to include in the size legend, used when "
+            "size_legend_values_format is 'custom'. Datawrapper's own default is "
+            "null, so it is saved as null when not set."
+        ),
     )
 
     #: How the circles in the size legend are drawn
@@ -516,6 +533,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
     )
 
     #: Values to add labels for
+    # Any: labelled values may be numbers, numpy numbers or dates.
     add_labels: list[Any] = Field(
         default_factory=list,
         alias="add-labels",
@@ -568,6 +586,20 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         description="Whether the tooltip is sticky on click",
     )
 
+    #: The old-style tooltip Datawrapper keeps beside the current one
+    tooltip_legacy: dict[str, object] | None = Field(
+        default=None,
+        alias="tooltip-legacy",
+        description=(
+            "The old-style tooltip that Datawrapper keeps in tooltip.legacy on "
+            "charts made before tooltips changed. It holds the old title and body "
+            "text and a fields map with one entry per data column. The library "
+            "does not use it: it is kept only so reading and saving a chart does "
+            "not lose it, and it is written back exactly as read. Leave it as None "
+            "on new charts."
+        ),
+    )
+
     def _saved_size(self) -> str:
         """Pick the size mode to save.
 
@@ -594,17 +626,18 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
             return "dynamic"
         return self.size
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
         Returns:
             The serialized data as a dictionary.
         """
         # Call the parent class's serialize_model method
-        model = super().serialize_model()
+        model: JsonObject = super().serialize_model()
+        visualize = writable_section(model, "metadata", "visualize")
 
         # Set the axes setting
-        axes = {}
+        axes: JsonObject = {}
         if self.x_column:
             axes["x"] = self.x_column
         if self.y_column:
@@ -625,8 +658,20 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
             modelled=("x", "y", "size", "shape", "labels", "color"),
         )
 
+        # The old-style tooltip is written back only when it was read
+        tooltip: JsonObject = {
+            "body": self.tooltip_body,
+            "title": self.tooltip_title,
+            "sticky": self.tooltip_sticky,
+            "enabled": self.tooltip_enabled,
+            "migrated": True,
+        }
+        if self.tooltip_legacy is not None:
+            # Held as plain objects so tuples are accepted; they save as lists.
+            tooltip["legacy"] = cast("JsonObject", self.tooltip_legacy)
+
         # Add chart specific properties to visualize section
-        model["metadata"]["visualize"].update(
+        visualize.update(
             {
                 # Horizontal axis
                 "x-axis": {
@@ -674,7 +719,11 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 "legend-offset-y": self.legend_offset_y,
                 "size-legend-type": self.size_legend_type,
                 "size-legend-values-setting": self.size_legend_values_format,
-                "size-legend-values": self.size_legend_values,
+                "size-legend-values": (
+                    None
+                    if self.size_legend_values is None
+                    else [*self.size_legend_values]
+                ),
                 "size-legend-label-position": self.size_legend_label_position,
                 "size-legend-label-format": self.size_legend_label_format,
                 "size-legend-title-enabled": self.size_legend_title_enabled,
@@ -684,7 +733,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 # Shapes
                 "shape": self.shape,
                 "fixed-symbol": self.fixed_shape,
-                "symbol": self.symbol,
+                "symbol": {**self.symbol},
                 # Trend line
                 "regression": self.regression,
                 "regression-method": self.regression_method,
@@ -695,7 +744,9 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                     self.plot_height_ratio,
                 ),
                 # Annotations
-                **self._serialize_annotations(),
+                **self._serialize_annotations(
+                    text_annotation_class=StoredConnectorTextAnnotation
+                ),
                 "custom-lines": self.custom_lines,
                 # Labeling
                 "auto-labels": self.auto_labels,
@@ -703,13 +754,7 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
                 "highlight-labeled": self.highlight_labeled,
                 "label-format": self.label_format,
                 # Tooltips
-                "tooltip": {
-                    "body": self.tooltip_body,
-                    "title": self.tooltip_title,
-                    "sticky": self.tooltip_sticky,
-                    "enabled": self.tooltip_enabled,
-                    "migrated": True,
-                },
+                "tooltip": tooltip,
             }
         )
 
@@ -717,8 +762,11 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         return model
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response including scatter plot specific fields.
+
+        A setting that is missing, ``null`` or the wrong kind of value (a number
+        where text goes) is left out, so the field keeps its default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -729,167 +777,224 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart):
         # Call parent to get base fields
         init_data = super().deserialize_model(api_response)
 
-        # Extract scatter-specific sections
-        metadata = api_response.get("metadata", {})
-        visualize = metadata.get("visualize", {})
-        axes = metadata.get("axes", {})
+        # Read the sections once, then each area with its own helper
+        metadata = SettingsReader(api_response).section("metadata")
+        visualize = metadata.section("visualize")
+        axes = metadata.section("axes")
 
-        # Parse axes columns
-        init_data["x_column"] = axes.get("x")
-        init_data["y_column"] = axes.get("y")
-        init_data["size_column"] = axes.get("size")
-        init_data["shape_column"] = axes.get("shape")
-        init_data["label_column"] = axes.get("labels")
-        if "color" in axes:
-            init_data["color_column"] = axes["color"]
+        # Axes columns. A column that is not there is read as None, which is the
+        # field's default.
+        init_data.update(
+            {
+                "x_column": axes.get_str("x"),
+                "y_column": axes.get_str("y"),
+                "size_column": axes.get_str("size"),
+                "shape_column": axes.get_str("shape"),
+                "label_column": axes.get_str("labels"),
+            }
+        )
+        color_column = axes.get_str("color")
+        if color_column is not None:
+            init_data["color_column"] = color_column
 
-        # Parse x-axis
-        x_axis = visualize.get("x-axis", {})
-        if isinstance(x_axis, dict):
-            init_data["x_log"] = x_axis.get("log", False)
-            init_data["x_range"] = x_axis.get("range", ["", ""])
-            init_data["x_ticks"] = x_axis.get("ticks", [])
-        else:
-            init_data["x_log"] = False
-            init_data["x_range"] = ["", ""]
-            init_data["x_ticks"] = []
+        init_data.update(cls._read_axis(visualize, "x"))
+        init_data.update(cls._read_axis(visualize, "y"))
+        init_data.update(cls._read_colors(visualize))
+        init_data.update(cls._read_size(visualize))
+        init_data.update(cls._read_shapes_and_labels(visualize))
+        init_data.update(cls._read_tooltip(visualize.section("tooltip")))
 
-        if "x-format" in visualize:
-            init_data["x_format"] = visualize["x-format"]
-        if "x-pos" in visualize:
-            init_data["x_position"] = visualize["x-pos"]
-        if "x-grid-lines" in visualize:
-            init_data["x_grid_lines"] = visualize["x-grid-lines"]
-
-        # Parse y-axis
-        y_axis = visualize.get("y-axis", {})
-        if isinstance(y_axis, dict):
-            init_data["y_log"] = y_axis.get("log", False)
-            init_data["y_range"] = y_axis.get("range", ["", ""])
-            init_data["y_ticks"] = y_axis.get("ticks", [])
-        else:
-            init_data["y_log"] = False
-            init_data["y_range"] = ["", ""]
-            init_data["y_ticks"] = []
-
-        if "y-format" in visualize:
-            init_data["y_format"] = visualize["y-format"]
-        if "y-pos" in visualize:
-            init_data["y_position"] = visualize["y-pos"]
-        if "y-grid-lines" in visualize:
-            init_data["y_grid_lines"] = visualize["y-grid-lines"]
-
-        # Colors
-        if "base-color" in visualize:
-            init_data["base_color"] = visualize["base-color"]
-        if "opacity" in visualize:
-            init_data["opacity"] = visualize["opacity"]
-        if "outlines" in visualize:
-            init_data["outlines"] = visualize["outlines"]
-        if "color-outline" in visualize:
-            init_data["color_outline"] = visualize["color-outline"]
-        if "show-color-key" in visualize:
-            init_data["show_color_key"] = visualize["show-color-key"]
-        if "stack-color-legend" in visualize:
-            init_data["stack_color_legend"] = visualize["stack-color-legend"]
-
-        # Parse color-category using utility
+        # Settings the shared mixins and serializers read
+        shared = visualize.as_dict()
         init_data.update(ColorCategory.deserialize(visualize.get("color-category")))
-        init_data.update(cls._deserialize_color_by_column(visualize))
+        init_data.update(cls._deserialize_color_by_column(shared))
+        init_data.update(PlotHeight.deserialize(shared))
+        init_data.update(
+            cls._deserialize_annotations(
+                shared, text_annotation_class=StoredConnectorTextAnnotation
+            )
+        )
 
-        # Size
-        if "size" in visualize:
-            init_data["size"] = visualize["size"]
-        if "shape-size-version" in visualize:
-            init_data["shape_size_version"] = visualize["shape-size-version"]
-        if "fixed-size" in visualize:
-            init_data["fixed_size"] = visualize["fixed-size"]
-        if "max-size" in visualize:
-            init_data["max_size"] = visualize["max-size"]
-        if "responsive-symbol-size" in visualize:
-            init_data["responsive_symbol_size"] = visualize["responsive-symbol-size"]
-        if "show-size-legend" in visualize:
-            init_data["show_size_legend"] = visualize["show-size-legend"]
-        if "size-legend-position" in visualize:
-            init_data["size_legend_position"] = visualize["size-legend-position"]
-        if "legend-offset-x" in visualize:
-            init_data["legend_offset_x"] = visualize["legend-offset-x"]
-        if "legend-offset-y" in visualize:
-            init_data["legend_offset_y"] = visualize["legend-offset-y"]
-        if "size-legend-type" in visualize:
-            init_data["size_legend_type"] = visualize["size-legend-type"]
-        if "size-legend-values-setting" in visualize:
-            init_data["size_legend_values_format"] = visualize[
-                "size-legend-values-setting"
-            ]
-        if "size-legend-values" in visualize:
-            init_data["size_legend_values"] = visualize["size-legend-values"]
-        if "size-legend-label-position" in visualize:
-            init_data["size_legend_label_position"] = visualize[
-                "size-legend-label-position"
-            ]
-        if "size-legend-label-format" in visualize:
-            init_data["size_legend_label_format"] = visualize[
-                "size-legend-label-format"
-            ]
-        if "size-legend-title-enabled" in visualize:
-            init_data["size_legend_title_enabled"] = visualize[
-                "size-legend-title-enabled"
-            ]
-        if "size-legend-title" in visualize:
-            init_data["size_legend_title"] = visualize["size-legend-title"]
-        if "size-legend-title-position" in visualize:
-            init_data["size_legend_title_position"] = visualize[
-                "size-legend-title-position"
-            ]
-        if "size-legend-title-width" in visualize:
-            init_data["size_legend_title_width"] = visualize["size-legend-title-width"]
+        return init_data
 
-        # Shape
-        if "shape" in visualize:
-            init_data["shape"] = visualize["shape"]
-        if "fixed-symbol" in visualize:
-            init_data["fixed_shape"] = visualize["fixed-symbol"]
-        symbol = visualize.get("symbol")
-        # Datawrapper saves an empty map as an empty list
-        init_data["symbol"] = symbol if isinstance(symbol, dict) else {}
+    @classmethod
+    def _read_axis(cls, visualize: SettingsReader, axis: str) -> InitData:
+        """Read the settings of one axis.
 
-        # Trend line
-        if "regression" in visualize:
-            init_data["regression"] = visualize["regression"]
-        if "regression-method" in visualize:
-            init_data["regression_method"] = visualize["regression-method"]
+        Args:
+            visualize: The ``metadata.visualize`` settings.
+            axis: Which axis to read, ``"x"`` or ``"y"``.
 
-        # Appearance
-        init_data.update(PlotHeight.deserialize(visualize))
+        Returns:
+            The starting values for that axis (``x_log``, ``x_range``,
+            ``x_ticks``, ``x_format``, ``x_position`` and ``x_grid_lines``, or
+            the ``y_`` versions). A missing or odd axis block gives the usual
+            defaults: not logarithmic, no range, no ticks.
 
-        # Annotations
-        init_data.update(cls._deserialize_annotations(visualize))
+        Examples:
+            >>> ScatterPlot._read_axis(
+            ...     SettingsReader({"x-axis": {"log": True}, "x-pos": "top"}), "x"
+            ... )
+            {'x_log': True, 'x_range': ['', ''], 'x_ticks': [], 'x_position': 'top'}
+        """
+        settings = visualize.section(f"{axis}-axis")
+        axis_range = settings.get_list("range")
+        init_data: InitData = {
+            f"{axis}_log": settings.get_bool("log", False),
+            f"{axis}_range": ["", ""] if axis_range is None else axis_range,
+            f"{axis}_ticks": settings.get_list("ticks", []),
+        }
+        init_data.update(
+            drop_none(
+                {
+                    f"{axis}_format": visualize.get_str(f"{axis}-format"),
+                    f"{axis}_position": visualize.get_str(f"{axis}-pos"),
+                    f"{axis}_grid_lines": visualize.get_str(f"{axis}-grid-lines"),
+                }
+            )
+        )
+        return init_data
 
-        if "custom-lines" in visualize:
-            init_data["custom_lines"] = visualize["custom-lines"]
+    @classmethod
+    def _read_colors(cls, visualize: SettingsReader) -> InitData:
+        """Read the color settings.
 
-        # Labeling
-        if "auto-labels" in visualize:
-            init_data["auto_labels"] = visualize["auto-labels"]
-        if "add-labels" in visualize:
-            init_data["add_labels"] = visualize["add-labels"]
-        if "highlight-labeled" in visualize:
-            init_data["highlight_labeled"] = visualize["highlight-labeled"]
-        if "label-format" in visualize:
-            init_data["label_format"] = visualize["label-format"]
+        Args:
+            visualize: The ``metadata.visualize`` settings.
 
-        # Tooltips
-        tooltip = visualize.get("tooltip", {})
-        if isinstance(tooltip, dict):
-            init_data["tooltip_enabled"] = tooltip.get("enabled", True)
-            init_data["tooltip_title"] = tooltip.get("title", "")
-            init_data["tooltip_body"] = tooltip.get("body", "")
-            init_data["tooltip_sticky"] = tooltip.get("sticky", False)
-        else:
-            init_data["tooltip_enabled"] = True
-            init_data["tooltip_title"] = ""
-            init_data["tooltip_body"] = ""
-            init_data["tooltip_sticky"] = False
+        Returns:
+            The starting values for the color fields. Settings that are missing
+            or the wrong kind are left out.
 
+        Examples:
+            >>> ScatterPlot._read_colors(SettingsReader({"base-color": "#ff0000"}))
+            {'base_color': '#ff0000'}
+        """
+        # A palette index (a number) or a color (text)
+        base_color = visualize.get_str("base-color")
+        if base_color is None:
+            base_color = visualize.get_int("base-color")
+        return drop_none(
+            {
+                "base_color": base_color,
+                "opacity": visualize.get_float("opacity"),
+                "outlines": visualize.get_bool("outlines"),
+                "color_outline": visualize.get_str("color-outline"),
+                "show_color_key": visualize.get_bool("show-color-key"),
+                "stack_color_legend": visualize.get_bool("stack-color-legend"),
+            }
+        )
+
+    @classmethod
+    def _read_size(cls, visualize: SettingsReader) -> InitData:
+        """Read the symbol size settings and the size legend.
+
+        Args:
+            visualize: The ``metadata.visualize`` settings.
+
+        Returns:
+            The starting values for the size fields. Settings that are missing
+            or the wrong kind are left out.
+
+        Examples:
+            >>> ScatterPlot._read_size(SettingsReader({"max-size": 12}))
+            {'max_size': 12}
+        """
+        return drop_none(
+            {
+                "size": visualize.get_str("size"),
+                "shape_size_version": visualize.get_int("shape-size-version"),
+                "fixed_size": visualize.get_number("fixed-size"),
+                "max_size": visualize.get_number("max-size"),
+                "responsive_symbol_size": visualize.get_bool("responsive-symbol-size"),
+                "show_size_legend": visualize.get_bool("show-size-legend"),
+                "size_legend_position": visualize.get_str("size-legend-position"),
+                "legend_offset_x": visualize.get_int("legend-offset-x"),
+                "legend_offset_y": visualize.get_int("legend-offset-y"),
+                "size_legend_type": visualize.get_str("size-legend-type"),
+                "size_legend_values_format": visualize.get_str(
+                    "size-legend-values-setting"
+                ),
+                "size_legend_values": visualize.get_list("size-legend-values"),
+                "size_legend_label_position": visualize.get_str(
+                    "size-legend-label-position"
+                ),
+                "size_legend_label_format": visualize.get_str(
+                    "size-legend-label-format"
+                ),
+                "size_legend_title_enabled": visualize.get_bool(
+                    "size-legend-title-enabled"
+                ),
+                "size_legend_title": visualize.get_str("size-legend-title"),
+                "size_legend_title_position": visualize.get_str(
+                    "size-legend-title-position"
+                ),
+                "size_legend_title_width": visualize.get_number(
+                    "size-legend-title-width"
+                ),
+            }
+        )
+
+    @classmethod
+    def _read_shapes_and_labels(cls, visualize: SettingsReader) -> InitData:
+        """Read the shapes, trend line, custom lines and point labels.
+
+        Args:
+            visualize: The ``metadata.visualize`` settings.
+
+        Returns:
+            The starting values for these fields. Settings that are missing or
+            the wrong kind are left out. ``symbol`` is always set: Datawrapper
+            saves an empty map as an empty list, which is read as ``{}``.
+
+        Examples:
+            >>> ScatterPlot._read_shapes_and_labels(SettingsReader({"symbol": []}))
+            {'symbol': {}}
+        """
+        init_data: InitData = drop_none(
+            {
+                # Shapes
+                "shape": visualize.get_str("shape"),
+                "fixed_shape": visualize.get_str("fixed-symbol"),
+                # Trend line
+                "regression": visualize.get_bool("regression"),
+                "regression_method": visualize.get_str("regression-method"),
+                "custom_lines": visualize.get_str("custom-lines"),
+                # Labeling
+                "auto_labels": visualize.get_bool("auto-labels"),
+                "add_labels": visualize.get_list("add-labels"),
+                "highlight_labeled": visualize.get_bool("highlight-labeled"),
+                "label_format": visualize.get_str("label-format"),
+            }
+        )
+        init_data["symbol"] = visualize.get_dict("symbol", {})
+        return init_data
+
+    @classmethod
+    def _read_tooltip(cls, tooltip: SettingsReader) -> InitData:
+        """Read the tooltip settings.
+
+        Args:
+            tooltip: The ``tooltip`` settings inside ``metadata.visualize``.
+
+        Returns:
+            The starting values for the tooltip fields. A missing tooltip gives
+            the usual defaults. ``tooltip_legacy`` is set only when the old-style
+            tooltip is there.
+
+        Examples:
+            >>> ScatterPlot._read_tooltip(SettingsReader({"title": "Hi"}))[
+            ...     "tooltip_title"
+            ... ]
+            'Hi'
+        """
+        init_data: InitData = {
+            "tooltip_enabled": tooltip.get_bool("enabled", True),
+            "tooltip_title": tooltip.get_str("title", ""),
+            "tooltip_body": tooltip.get_str("body", ""),
+            "tooltip_sticky": tooltip.get_bool("sticky", False),
+        }
+        legacy = tooltip.get_dict("legacy")
+        if legacy is not None:
+            init_data["tooltip_legacy"] = legacy
         return init_data

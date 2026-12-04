@@ -1,9 +1,9 @@
 from collections.abc import Sequence
-from typing import Any, ClassVar, Literal
+from typing import ClassVar, Literal
 
 from pydantic import ConfigDict, Field, field_validator
 
-from .base import BaseChart
+from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType
 from .models import (
     AnnotationsMixin,
@@ -12,9 +12,23 @@ from .models import (
     GroupByColumnMixin,
 )
 from .models.range_annotations import RangeAnnotation
+from .models.settings import InitData, SettingsReader, drop_none, writable_section
 from .models.text_annotations import TextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
+
+
+def _empty_range() -> list[int | float | str]:
+    """Give the default axis range, two empty ends that let Datawrapper choose.
+
+    Returns:
+        A new list with two empty strings.
+
+    Examples:
+        >>> _empty_range()
+        ['', '']
+    """
+    return ["", ""]
 
 
 class ArrowTextAnnotation(TextAnnotation):
@@ -64,7 +78,7 @@ class ArrowTextAnnotation(TextAnnotation):
         description="How many rows to move from the row index (negative is up)",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the annotation to the format Datawrapper stores.
 
         Returns:
@@ -78,7 +92,7 @@ class ArrowTextAnnotation(TextAnnotation):
             {'x': 1, 'group': 'A'}
         """
         result = super().serialize_model()
-        position: dict[str, Any] = {"x": self.x}
+        position: JsonObject = {"x": self.x}
         # Only a chart drawn against an x and y axis (a time series of arrows)
         # stores a y; the usual stack of rows does not.
         if self.y is not None:
@@ -94,8 +108,8 @@ class ArrowTextAnnotation(TextAnnotation):
 
     @classmethod
     def deserialize_model(
-        cls, api_data: dict[str, dict[Any, Any]] | list[dict[Any, Any]] | None
-    ) -> list[dict[str, Any]]:
+        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
+    ) -> list[JsonObject]:
         """Read arrow chart text annotations as Datawrapper stores them.
 
         Args:
@@ -122,14 +136,10 @@ class ArrowTextAnnotation(TextAnnotation):
         originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
         result = []
         for anno_dict, original in zip(base_result, originals, strict=True):
-            position = original.get("position", {})
-            if isinstance(position, dict):
-                if "group" in position:
-                    anno_dict["group"] = position["group"]
-                if "rowIndex" in position:
-                    anno_dict["rowIndex"] = position["rowIndex"]
-                if "rowOffset" in position:
-                    anno_dict["rowOffset"] = position["rowOffset"]
+            position = SettingsReader(original).section("position")
+            for key in ("group", "rowIndex", "rowOffset"):
+                if position.has(key):
+                    anno_dict[key] = position.get(key)
             result.append(anno_dict)
         return result
 
@@ -159,7 +169,7 @@ class ArrowRangeAnnotation(RangeAnnotation):
         description="Whether to draw this annotation in every group",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the annotation to the format Datawrapper stores.
 
         Returns:
@@ -172,14 +182,14 @@ class ArrowRangeAnnotation(RangeAnnotation):
         """
         result = super().serialize_model()
         if self.group is not None:
-            result["position"]["group"] = self.group
+            writable_section(result, "position")["group"] = self.group
         result["showInAllPlots"] = self.show_in_all_plots
         return result
 
     @classmethod
     def deserialize_model(
-        cls, api_data: dict[str, dict[Any, Any]] | list[dict[Any, Any]] | None
-    ) -> list[dict[str, Any]]:
+        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
+    ) -> list[JsonObject]:
         """Read arrow chart range annotations as Datawrapper stores them.
 
         Args:
@@ -201,10 +211,11 @@ class ArrowRangeAnnotation(RangeAnnotation):
         originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
         result = []
         for anno_dict, original in zip(base_result, originals, strict=True):
-            position = original.get("position", {})
-            if isinstance(position, dict) and "group" in position:
-                anno_dict["group"] = position["group"]
-            anno_dict["showInAllPlots"] = original.get("showInAllPlots", False)
+            reader = SettingsReader(original)
+            position = reader.section("position")
+            if position.has("group"):
+                anno_dict["group"] = position.get("group")
+            anno_dict["showInAllPlots"] = reader.get_bool("showInAllPlots", False)
             result.append(anno_dict)
         return result
 
@@ -375,7 +386,7 @@ class ArrowChart(
     )
 
     #: Set custom grid lines
-    custom_grid_lines: list[Any] = Field(
+    custom_grid_lines: list[int | float | str] = Field(
         default_factory=list,
         alias="custom-grid-lines",
         description="Set custom grid lines",
@@ -389,8 +400,10 @@ class ArrowChart(
     )
 
     #: The custom range for the x axis
-    custom_range: list[Any] | tuple[Any, Any] = Field(
-        default_factory=lambda: ["", ""],
+    custom_range: (
+        list[int | float | str] | tuple[int | float | str, int | float | str]
+    ) = Field(
+        default_factory=_empty_range,
         alias="custom-range",
         description="The custom range for the x axis",
     )
@@ -400,7 +413,7 @@ class ArrowChart(
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
-        cls, v: Sequence[ArrowTextAnnotation | dict[Any, Any]]
+        cls, v: Sequence[ArrowTextAnnotation | JsonObject]
     ) -> list[ArrowTextAnnotation]:
         """Turn dictionaries into ``ArrowTextAnnotation`` objects.
 
@@ -411,14 +424,14 @@ class ArrowChart(
             The annotations, all as ``ArrowTextAnnotation`` objects.
         """
         return [
-            ArrowTextAnnotation(**item) if isinstance(item, dict) else item
+            ArrowTextAnnotation.model_validate(item) if isinstance(item, dict) else item
             for item in v or []
         ]
 
     @field_validator("range_annotations", mode="before")
     @classmethod
     def convert_range_annotations(
-        cls, v: Sequence[ArrowRangeAnnotation | dict[Any, Any]]
+        cls, v: Sequence[ArrowRangeAnnotation | JsonObject]
     ) -> list[ArrowRangeAnnotation]:
         """Turn dictionaries into ``ArrowRangeAnnotation`` objects.
 
@@ -429,7 +442,9 @@ class ArrowChart(
             The annotations, all as ``ArrowRangeAnnotation`` objects.
         """
         return [
-            ArrowRangeAnnotation(**item) if isinstance(item, dict) else item
+            ArrowRangeAnnotation.model_validate(item)
+            if isinstance(item, dict)
+            else item
             for item in v or []
         ]
 
@@ -481,17 +496,18 @@ class ArrowChart(
         description="Label on the first arrow that shows column names",
     )
 
-    def serialize_model(self) -> dict[str, Any]:
+    def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
         Returns:
             The serialized data as a dictionary.
         """
         # Call the parent class's serialize_model method
-        model = super().serialize_model()
+        model: JsonObject = super().serialize_model()
+        visualize = writable_section(model, "metadata", "visualize")
 
         # Add chart specific properties to visualize section
-        model["metadata"]["visualize"].update(
+        visualize.update(
             {
                 "reverse-order": self.reverse_order,
                 "thick-arrows": self.thick_arrows,
@@ -530,7 +546,7 @@ class ArrowChart(
         )
 
         # Add axes section (separate from visualize) - only include non-None fields
-        axes_dict = {}
+        axes_dict: JsonObject = {}
         if self.start_column is not None:
             axes_dict["start"] = self.start_column
         if self.end_column is not None:
@@ -553,8 +569,11 @@ class ArrowChart(
         return model
 
     @classmethod
-    def deserialize_model(cls, api_response: dict[str, Any]) -> dict[str, Any]:
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
         """Parse Datawrapper API response including arrow chart specific fields.
+
+        A setting that is missing, ``null`` or the wrong kind of value (a number
+        where text goes) is left out, so the field keeps its default.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -565,97 +584,83 @@ class ArrowChart(
         # Call parent to get base fields
         init_data = super().deserialize_model(api_response)
 
-        # Extract arrow-specific sections
-        metadata = api_response.get("metadata", {})
-        visualize = metadata.get("visualize", {})
-        axes = metadata.get("axes", {})
+        # Read each section once, then each setting with the getter for its kind
+        metadata = SettingsReader(api_response).section("metadata")
+        visualize = metadata.section("visualize")
+        axes = metadata.section("axes")
+        sort_range = visualize.section("sort-range")
 
-        # Customize arrows
-        if "reverse-order" in visualize:
-            init_data["reverse_order"] = visualize["reverse-order"]
-        if "thick-arrows" in visualize:
-            init_data["thick_arrows"] = visualize["thick-arrows"]
+        # A palette index (a number) or a color (text)
+        base_color = visualize.get_str("base-color")
+        if base_color is None:
+            base_color = visualize.get_int("base-color")
 
-        # Base color
-        if "base-color" in visualize:
-            init_data["base_color"] = visualize["base-color"]
+        # Datawrapper may save a lone grid line as a number, so the text of
+        # whatever is there is read.
+        grid_lines = visualize.get("custom-grid-lines")
+
+        init_data.update(
+            drop_none(
+                {
+                    # Customize arrows
+                    "reverse_order": visualize.get_bool("reverse-order"),
+                    "thick_arrows": visualize.get_bool("thick-arrows"),
+                    "base_color": base_color,
+                    # Labels & formatting
+                    "range_value_labels": visualize.get_str("range-value-labels"),
+                    "value_label_format": visualize.get_str("value-label-format"),
+                    "date_label_format": visualize.get_str("date-label-format"),
+                    "label_alignment": visualize.get_str("label-alignment"),
+                    "show_value_labels": visualize.get_bool("show-value-labels"),
+                    "show_group_labels": visualize.get_bool("show-group-labels"),
+                    # Axes (Datawrapper saves "no format" as null)
+                    "axis_label_format": visualize.get_str("axis-label-format"),
+                    "tick_position": visualize.get_str("tick-position"),
+                    "range_extent": visualize.get_str("range-extent"),
+                    # Columns
+                    "start_column": axes.get_str("start"),
+                    "end_column": axes.get_str("end"),
+                    "color_column": axes.get_str("colors"),
+                    "label_column": axes.get_str("labels"),
+                    "groups_column": axes.get_str("groups"),
+                    # Features
+                    "arrow_key": visualize.get_bool("show-arrow-key"),
+                }
+            )
+        )
+
+        # Sorting & ordering
+        init_data["sort_by"] = sort_range.get_str("by", "start")
+        init_data["sort_ranges"] = sort_range.get_bool("enabled", False)
 
         # Parse color-category using utility
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
         init_data["color_category"] = color_data["color_category"]
         init_data["category_labels"] = color_data["category_labels"]
         init_data["category_order"] = color_data["category_order"]
-        init_data.update(cls._deserialize_color_by_column(visualize))
-        init_data.update(cls._deserialize_group_by_column(visualize))
+
+        # Settings that need their own reader
+        if visualize.has("replace-flags"):
+            init_data["replace_flags"] = ReplaceFlags.deserialize(
+                visualize.get("replace-flags")
+            )
+        init_data["custom_range"] = CustomRange.deserialize(
+            visualize.get("custom-range")
+        )
+        # Custom grid lines come as a comma-separated string
+        if grid_lines:
+            init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))
+
+        # Settings the shared mixins read
+        shared = visualize.as_dict()
+        init_data.update(cls._deserialize_color_by_column(shared))
+        init_data.update(cls._deserialize_group_by_column(shared))
         init_data.update(
             cls._deserialize_annotations(
-                visualize,
+                shared,
                 text_annotation_class=ArrowTextAnnotation,
                 range_annotation_class=ArrowRangeAnnotation,
             )
         )
-
-        # Labels & formatting
-        if "range-value-labels" in visualize:
-            init_data["range_value_labels"] = visualize["range-value-labels"]
-        if "value-label-format" in visualize:
-            init_data["value_label_format"] = visualize["value-label-format"]
-
-        if "date-label-format" in visualize:
-            init_data["date_label_format"] = visualize["date-label-format"]
-        if "label-alignment" in visualize:
-            init_data["label_alignment"] = visualize["label-alignment"]
-        if "show-value-labels" in visualize:
-            init_data["show_value_labels"] = visualize["show-value-labels"]
-        if "show-group-labels" in visualize:
-            init_data["show_group_labels"] = visualize["show-group-labels"]
-
-        # Sorting & ordering
-        sort_range_obj = visualize.get("sort-range", {})
-        if isinstance(sort_range_obj, dict):
-            init_data["sort_by"] = sort_range_obj.get("by", "start")
-            init_data["sort_ranges"] = sort_range_obj.get("enabled", False)
-        else:
-            init_data["sort_by"] = "start"
-            init_data["sort_ranges"] = False
-
-        # Parse replace-flags using utility
-        if "replace-flags" in visualize:
-            init_data["replace_flags"] = ReplaceFlags.deserialize(
-                visualize["replace-flags"]
-            )
-
-        # Axes
-        init_data["custom_range"] = CustomRange.deserialize(
-            visualize.get("custom-range")
-        )
-        # Datawrapper saves "no format" as null
-        if visualize.get("axis-label-format") is not None:
-            init_data["axis_label_format"] = visualize["axis-label-format"]
-        # Custom grid lines come as a comma-separated string
-        if visualize.get("custom-grid-lines"):
-            init_data["custom_grid_lines"] = CustomTicks.deserialize(
-                str(visualize["custom-grid-lines"])
-            )
-        if "tick-position" in visualize:
-            init_data["tick_position"] = visualize["tick-position"]
-        if "range-extent" in visualize:
-            init_data["range_extent"] = visualize["range-extent"]
-
-        # Parse axes section
-        if "start" in axes:
-            init_data["start_column"] = axes["start"]
-        if "end" in axes:
-            init_data["end_column"] = axes["end"]
-        if "colors" in axes:
-            init_data["color_column"] = axes["colors"]
-        if "labels" in axes:
-            init_data["label_column"] = axes["labels"]
-        if "groups" in axes:
-            init_data["groups_column"] = axes["groups"]
-
-        # Features
-        if "show-arrow-key" in visualize:
-            init_data["arrow_key"] = visualize["show-arrow-key"]
 
         return init_data

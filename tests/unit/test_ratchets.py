@@ -4,6 +4,9 @@ Each test pins a number at today's value. Improving the code is always allowed
 and never required: if a count drops, the test fails with a note asking you to
 lower the pinned number so the gain is kept. If a count rises, the test fails
 and the pull request has to explain why the limit must go up.
+
+The ``Any`` count cannot be dodged with a type alias: a separate test fails if an
+alias such as ``JsonObject = dict[str, Any]`` appears in ``datawrapper/charts``.
 """
 
 from __future__ import annotations
@@ -27,8 +30,15 @@ MAX_KNOWN_DROPPED = 1
 MAX_KNOWN_INVENTED = 39
 """Accepted differences listed in ``KNOWN_INVENTED`` in test_roundtrip_samples.py."""
 
-MAX_ANY_ANNOTATIONS = 219
-"""``Any`` annotations in ``datawrapper/charts``, counted with the ``ast`` module."""
+MAX_ANY_ANNOTATIONS = 39
+"""``Any`` annotations in ``datawrapper/charts``, counted with the ``ast`` module.
+
+Settings dictionaries are typed ``JsonObject`` (a dictionary of JSON values), not
+``dict[str, Any]``. What is left takes values JSON cannot hold (numpy numbers,
+dates), passes keywords straight through, or keeps a looser type so pydantic reads
+the same input the same way. Each one has a comment saying why. It was 219 before
+the shared settings code was typed.
+"""
 
 MAX_GRANDFATHERED = {
     "sample counts": 2,
@@ -104,6 +114,58 @@ def count_any_annotations(source: str) -> int:
     return total
 
 
+def find_any_aliases(source: str) -> list[str]:
+    """Find type aliases that hide ``Any`` inside a subscript.
+
+    ``JsonObject = dict[str, Any]`` would let every use of ``JsonObject`` skip the
+    ``Any`` count above, so such an alias is not allowed. Looks at assignments,
+    with or without ``TypeAlias``, and at ``type X = ...`` statements.
+
+    Args:
+        source: Python source text.
+
+    Returns:
+        The alias names, such as ``["JsonObject"]``.
+
+    Example:
+        >>> find_any_aliases("JsonObject = dict[str, Any]")
+        ['JsonObject']
+        >>> find_any_aliases(
+        ...     "Rows: TypeAlias = typing.List[typing.Dict[str, typing.Any]]"
+        ... )
+        ['Rows']
+        >>> find_any_aliases("JsonObject = dict[str, JsonValue]")
+        []
+        >>> find_any_aliases("x: dict[str, Any] = {}")
+        []
+    """
+    found: list[str] = []
+    for node in ast.walk(ast.parse(source)):
+        name: str | None = None
+        value: ast.expr | None = None
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+            name = target.id if isinstance(target, ast.Name) else None
+            value = node.value
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            annotation = ast.unparse(node.annotation)
+            if annotation.split(".")[-1] == "TypeAlias":
+                name = node.target.id
+                value = node.value
+        elif node.__class__.__name__ == "TypeAlias":  # ``type X = ...``, Python 3.12
+            name = getattr(getattr(node, "name", None), "id", None)
+            value = getattr(node, "value", None)
+        if name is None or not isinstance(value, ast.Subscript):
+            continue
+        if any(
+            (isinstance(part, ast.Name) and part.id == "Any")
+            or (isinstance(part, ast.Attribute) and part.attr == "Any")
+            for part in ast.walk(value)
+        ):
+            found.append(name)
+    return found
+
+
 def test_counter_counts_what_it_says() -> None:
     """The counter finds every annotation form and ignores imports."""
     source = (
@@ -149,6 +211,39 @@ def test_any_annotations_only_go_down() -> None:
         total,
         MAX_ANY_ANNOTATIONS,
         "tests/unit/test_ratchets.py",
+    )
+
+
+def test_finder_sees_aliases_that_hide_any() -> None:
+    """The alias finder flags the forms that would hide ``Any`` from the count."""
+    source = (
+        "from typing import Any, Dict, TypeAlias\n"
+        "A = dict[str, Any]\n"
+        "B = Dict[str, Any]\n"
+        "C: TypeAlias = list[dict[str, Any]]\n"
+        "D = dict[str, JsonValue]\n"
+        "E = Any\n"
+        "F: dict[str, Any] = {}\n"
+    )
+    assert find_any_aliases(source) == ["A", "B", "C"]
+
+
+def test_no_type_alias_hides_any() -> None:
+    """No alias in the chart classes is ``dict[str, Any]`` (or similar).
+
+    The count above only sees the name ``Any`` where it is written. An alias such
+    as ``JsonObject = dict[str, Any]`` would hide every use of itself from the
+    count, so use ``JsonObject`` from ``datawrapper.charts.models.settings``
+    (a dictionary of JSON values) instead.
+    """
+    hidden = {
+        path.relative_to(CHARTS_DIR).as_posix(): aliases
+        for path in sorted(CHARTS_DIR.rglob("*.py"))
+        if (aliases := find_any_aliases(path.read_text(encoding="utf-8")))
+    }
+    assert hidden == {}, (
+        f"These aliases hide Any from the ratchet: {hidden}. Use JsonObject from "
+        "datawrapper.charts.models.settings, or a precise type."
     )
 
 

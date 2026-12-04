@@ -1,4 +1,6 @@
-from typing import Any
+from pydantic import JsonValue
+
+from datawrapper.charts.models.settings import InitData, JsonObject, SettingsReader
 
 from .base import BaseSerializer
 
@@ -12,7 +14,7 @@ class ColorCategory(BaseSerializer):
         category_labels: dict[str, str] | None = None,
         category_order: list[str] | None = None,
         exclude_from_key: list[str] | None = None,
-    ) -> dict[str, Any]:
+    ) -> JsonObject:
         """Convert color category data to API format.
 
         Args:
@@ -35,22 +37,22 @@ class ColorCategory(BaseSerializer):
             ... )
             {'map': {'A': '#ff0000'}, 'excludeFromKey': [], 'categoryLabels': {'A': 'Category A'}, 'categoryOrder': ['A', 'B']}
         """
-        result: dict[str, Any] = {"map": color_map}
+        result: JsonObject = {"map": JsonObject(color_map)}
 
         # Only include excludeFromKey if explicitly provided (not None)
         if exclude_from_key is not None:
-            result["excludeFromKey"] = exclude_from_key
+            result["excludeFromKey"] = list[JsonValue](exclude_from_key)
 
         # Only include category_labels and category_order if they're non-empty
         if category_labels:
-            result["categoryLabels"] = category_labels
+            result["categoryLabels"] = JsonObject(category_labels)
         if category_order:
-            result["categoryOrder"] = category_order
+            result["categoryOrder"] = list[JsonValue](category_order)
 
         return result
 
     @staticmethod
-    def deserialize(color_category_obj: dict[str, Any] | None) -> dict[str, Any]:
+    def deserialize(color_category_obj: JsonValue) -> InitData:
         """Parse color category data from API format.
 
         Args:
@@ -65,17 +67,10 @@ class ColorCategory(BaseSerializer):
             >>> ColorCategory.deserialize(None)
             {'color_category': {}, 'category_labels': {}, 'category_order': [], 'exclude_from_color_key': []}
         """
-        if not isinstance(color_category_obj, dict):
-            return {
-                "color_category": {},
-                "category_labels": {},
-                "category_order": [],
-                "exclude_from_color_key": [],
-            }
-
+        reader = SettingsReader(color_category_obj)
         return {
-            "color_category": color_category_obj.get("map", {}),
-            "category_labels": color_category_obj.get("categoryLabels", {}),
-            "category_order": color_category_obj.get("categoryOrder", []),
-            "exclude_from_color_key": color_category_obj.get("excludeFromKey", []),
+            "color_category": reader.get_dict("map", {}),
+            "category_labels": reader.get_dict("categoryLabels", {}),
+            "category_order": reader.get_list("categoryOrder", []),
+            "exclude_from_color_key": reader.get_list("excludeFromKey", []),
         }
