@@ -21,6 +21,7 @@ from datawrapper.charts import (
     LineChart,
     MultipleColumnChart,
     MultipleLineChart,
+    PieChart,
     RangePlot,
     ScatterPlot,
     SplitBarChart,
@@ -432,6 +433,30 @@ def test_get_chart_bullet_bar_chart():
         assert isinstance(result, BulletBarChart)
         assert not isinstance(result, BarChart)
         assert result.chart_id == "bullet1"
+
+
+def test_get_chart_pie_chart():
+    """Test get_chart returns PieChart for d3-pies."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "pie01",
+        "title": "Land use",
+        "type": "d3-pies",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(PieChart, "get") as mock_pie_get,
+    ):
+        mock_pie_chart = PieChart(title="Land use")
+        mock_pie_chart.chart_id = "pie01"
+        mock_pie_get.return_value = mock_pie_chart
+
+        result = get_chart(chart_id="pie01")
+
+        assert isinstance(result, PieChart)
+        assert result.chart_id == "pie01"
 
 
 def test_get_chart_range_plot():

@@ -164,6 +164,7 @@ LIBRARY_ONLY_COUNTS = {
     "MultipleColumnChart": 7,
     "MultipleLineChart": 4,
     "ScatterPlot": 6,
+    "PieChart": 5,
 }
 
 

@@ -559,6 +559,27 @@
       }
     },
     {
+      "path": "grouped_column/ai-dealmaking.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/fi7vm/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 2,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 84,
+        "key_settings": [
+          "color-by-column",
+          "compare",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
       "path": "grouped_column/continent-population-share.json",
       "type": "grouped-column-chart",
       "source": "Datawrapper published example",
@@ -597,27 +618,6 @@
           "color-by-column",
           "custom-range-x",
           "sort-bars"
-        ]
-      }
-    },
-    {
-      "path": "grouped_column/ai-dealmaking.json",
-      "type": "grouped-column-chart",
-      "source": "Datawrapper published example",
-      "source_url": "https://datawrapper.dwcdn.net/fi7vm/1/",
-      "version": 1,
-      "captured": "2026-12-04",
-      "rows": 2,
-      "exercises": {
-        "text_annotations": 2,
-        "range_annotations": 0,
-        "overlays": 0,
-        "visualize_settings_set": 84,
-        "key_settings": [
-          "color-by-column",
-          "compare",
-          "custom-range-x",
-          "custom-range-y"
         ]
       }
     },
@@ -1022,45 +1022,90 @@
       }
     },
     {
-      "path": "range/long-research-no-cure.json",
-      "type": "d3-range-plot",
+      "path": "pie/browser-share-blog.json",
+      "type": "d3-pies",
       "source": "Datawrapper published example",
-      "source_url": "https://datawrapper.dwcdn.net/1v22s/3/",
-      "version": 3,
+      "source_url": "https://datawrapper.dwcdn.net/ghTtJ/7/",
+      "version": 7,
       "captured": "2026-12-04",
-      "rows": 7,
+      "rows": 6,
       "exercises": {
         "text_annotations": 0,
         "range_annotations": 0,
         "overlays": 0,
-        "visualize_settings_set": 52,
+        "visualize_settings_set": 61,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "pie/browser-share.json",
+      "type": "d3-pies",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/xCtSP/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 62,
         "key_settings": [
           "base-color",
-          "custom-range-x",
-          "custom-range-y",
-          "replace-flags"
+          "color-by-column"
         ]
       }
     },
     {
-      "path": "range/pleistocene-to-holocene.json",
-      "type": "d3-range-plot",
+      "path": "pie/land-use-germany.json",
+      "type": "d3-pies",
       "source": "Datawrapper published example",
-      "source_url": "https://datawrapper.dwcdn.net/7zT0z/2/",
-      "version": 2,
+      "source_url": "https://datawrapper.dwcdn.net/oMYwQ/7/",
+      "version": 7,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 63,
+        "key_settings": [
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "pie/race-relations-poll-blog.json",
+      "type": "d3-pies",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/IBRz9/12/",
+      "version": 12,
       "captured": "2026-12-04",
       "rows": 3,
       "exercises": {
-        "text_annotations": 2,
-        "range_annotations": 3,
+        "text_annotations": 0,
+        "range_annotations": 0,
         "overlays": 0,
-        "visualize_settings_set": 121,
+        "visualize_settings_set": 58,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "pie/race-relations-poll.json",
+      "type": "d3-pies",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/oVHtQ/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 59,
         "key_settings": [
           "base-color",
-          "color-by-column",
-          "custom-range-x",
-          "custom-range-y",
-          "replace-flags"
+          "color-by-column"
         ]
       }
     },
@@ -1087,6 +1132,30 @@
       }
     },
     {
+      "path": "range/berlin-round-trip-prices.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/sYX3Y/4/",
+      "version": 4,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 73,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
       "path": "range/berlin-summer-holidays.json",
       "type": "d3-range-plot",
       "source": "Datawrapper published example",
@@ -1099,46 +1168,6 @@
         "range_annotations": 0,
         "overlays": 0,
         "visualize_settings_set": 46,
-        "key_settings": [
-          "base-color",
-          "custom-range-x",
-          "custom-range-y",
-          "replace-flags"
-        ]
-      }
-    },
-    {
-      "path": "range/pay-gap-highlighted.json",
-      "type": "d3-range-plot",
-      "source": "Datawrapper published example",
-      "source_url": "https://datawrapper.dwcdn.net/X385Y/12/",
-      "version": 12,
-      "captured": "2026-12-04",
-      "rows": 8,
-      "exercises": {
-        "text_annotations": 1,
-        "range_annotations": 1,
-        "overlays": 0,
-        "visualize_settings_set": 61,
-        "key_settings": [
-          "base-color",
-          "replace-flags"
-        ]
-      }
-    },
-    {
-      "path": "range/uk-student-subjects.json",
-      "type": "d3-range-plot",
-      "source": "Datawrapper published example",
-      "source_url": "https://datawrapper.dwcdn.net/ZuJpr/1/",
-      "version": 1,
-      "captured": "2026-12-04",
-      "rows": 22,
-      "exercises": {
-        "text_annotations": 6,
-        "range_annotations": 0,
-        "overlays": 0,
-        "visualize_settings_set": 165,
         "key_settings": [
           "base-color",
           "custom-range-x",
@@ -1171,6 +1200,27 @@
       }
     },
     {
+      "path": "range/long-research-no-cure.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/1v22s/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 7,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 52,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
       "path": "range/pay-gap-custom-axis.json",
       "type": "d3-range-plot",
       "source": "Datawrapper published example",
@@ -1190,26 +1240,64 @@
       }
     },
     {
-      "path": "range/berlin-round-trip-prices.json",
+      "path": "range/pay-gap-highlighted.json",
       "type": "d3-range-plot",
       "source": "Datawrapper published example",
-      "source_url": "https://datawrapper.dwcdn.net/sYX3Y/4/",
-      "version": 4,
+      "source_url": "https://datawrapper.dwcdn.net/X385Y/12/",
+      "version": 12,
       "captured": "2026-12-04",
-      "rows": 12,
+      "rows": 8,
       "exercises": {
-        "text_annotations": 0,
-        "range_annotations": 0,
+        "text_annotations": 1,
+        "range_annotations": 1,
         "overlays": 0,
-        "visualize_settings_set": 73,
+        "visualize_settings_set": 61,
+        "key_settings": [
+          "base-color",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/pleistocene-to-holocene.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/7zT0z/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 3,
+        "overlays": 0,
+        "visualize_settings_set": 121,
         "key_settings": [
           "base-color",
           "color-by-column",
           "custom-range-x",
           "custom-range-y",
-          "group-by-column",
-          "replace-flags",
-          "sort-bars"
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/uk-student-subjects.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ZuJpr/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 22,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 165,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
         ]
       }
     },

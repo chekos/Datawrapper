@@ -92,6 +92,13 @@ Range Plot
    :inherited-members:
    :show-inheritance:
 
+Pie Chart
+---------
+.. autoclass:: PieChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Line Chart
 ----------
 .. autoclass:: LineChart

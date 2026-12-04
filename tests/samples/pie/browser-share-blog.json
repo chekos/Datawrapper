@@ -1,0 +1,218 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "h8x5th2o0h",
+                "row": 6,
+                "time": 1652699390284,
+                "value": "Misc.",
+                "column": 0,
+                "ignored": false,
+                "previous": "misc"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "W3Counter",
+            "source-url": "https://www.w3counter.com/globalstats.php?year=2018&month=11",
+            "intro": "Web browser market share, October 2020. This report was generated on 10/31/2020 based on the past month's traffic to all websites that use W3Counter's free web stats.\n",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "group": {
+              "text": "Other",
+              "num_slices": 7
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "is_donut": false,
+            "labeling": "right",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 100,
+              "outside_labels": 60
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": false,
+              "position": "right",
+              "label_values": false
+            },
+            "base_color": "#f0f0f0",
+            "slice_order": "original",
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "show_percent": true,
+            "inside_labels": {
+              "enabled": false
+            },
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "misc": "#f0f0f0",
+                "Misc.": "#eeeeee",
+                "Chrome": "#338fb1",
+                "Safari": "#bcbcbc",
+                "Firefox": "#e0e0e0",
+                "Internet Explorer & Edge": "#cecece"
+              }
+            },
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": true
+            },
+            "rotation_angle": 0,
+            "donut_hole_size": 50,
+            "line-symbols-on": "both",
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "total_text": "Total",
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 120
+            },
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "total",
+              "enabled": false,
+              "total_text": "Total",
+              "custom_text": "",
+              "single_selected_row": 0
+            },
+            "group_text_locales": {
+              "de-CH": "Andere",
+              "de-DE": "Andere",
+              "en-US": "Other",
+              "es-ES": "Otros",
+              "fr-CH": "Autres",
+              "fr-FR": "Autres",
+              "it-IT": "Altro",
+              "sv-SE": "Övriga"
+            },
+            "line-symbols-shape": "circle",
+            "total_text_locales": {
+              "de-CH": "Gesamt",
+              "de-DE": "Gesamt",
+              "en-US": "Total",
+              "es-ES": "Total",
+              "fi-FI": "Yhteensä",
+              "fr-CH": "Total",
+              "fr-FR": "Total",
+              "it-IT": "Totale",
+              "sv-SE": "Totalt"
+            },
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "label_values_slices": true,
+            "line-symbols-opacity": 1,
+            "area-fill-color-below": "#cccccc",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": {
+            "slices": "Usage share"
+          },
+          "publish": {
+            "embed-width": 596,
+            "embed-height": 516,
+            "blocks": {
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "124",
+              "height": "116",
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 469,
+              "height": 439,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"More than every second web user uses Chrome\" aria-label=\"Pie Chart\" id=\"datawrapper-chart-ghTtJ\" src=\"https://datawrapper.dwcdn.net/ghTtJ/7/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"516\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"More than every second web user uses Chrome\" aria-label=\"Pie Chart\" id=\"datawrapper-chart-ghTtJ\" src=\"https://datawrapper.dwcdn.net/ghTtJ/7/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"596\" height=\"516\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:516px\" id=\"datawrapper-vis-ghTtJ\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/ghTtJ/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-ghTtJ\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/ghTtJ/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 404,
+            "embed-heights": {
+              "100": 627,
+              "200": 505,
+              "300": 462,
+              "400": 462,
+              "500": 435,
+              "700": 435,
+              "800": 435,
+              "900": 435,
+              "1000": 435
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "More than every second web user uses Chrome",
+        "publicId": "ghTtJ",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "ghTtJ",
+        "type": "d3-pies",
+        "lastEditStep": 5,
+        "publishedAt": "2022-05-16T11:10:23.000Z",
+        "publicVersion": 7,
+        "forkable": true,
+        "isFork": false,
+        "createdAt": "2018-12-13T20:59:04.000Z",
+        "lastModifiedAt": "2025-01-30T10:44:34.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Browser\tUsage share\nChrome\t63.8\nSafari\t17.9\nInternet Explorer & Edge\t5.6\nFirefox\t4.6\nOpera\t1.6\nmisc\t6.5\n"
+}

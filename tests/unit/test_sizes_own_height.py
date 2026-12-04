@@ -12,6 +12,7 @@ from datawrapper.charts import (
     GroupedBarChart,
     LineChart,
     MultipleColumnChart,
+    PieChart,
     RangePlot,
     ScatterPlot,
     SplitBarChart,
@@ -41,7 +42,7 @@ def test_self_sizing_charts(chart_class):
 
 @pytest.mark.parametrize(
     "chart_class",
-    [AreaChart, ColumnChart, LineChart, MultipleColumnChart, ScatterPlot],
+    [AreaChart, ColumnChart, LineChart, MultipleColumnChart, PieChart, ScatterPlot],
 )
 def test_fixed_height_charts(chart_class):
     """Charts with a fixed height report False."""

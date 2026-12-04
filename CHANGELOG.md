@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Pie charts: the new `PieChart` class for Datawrapper's `d3-pies` type (one pie cut into a
+  slice for each row). It reads and saves the slice order and colors, the labels inside
+  and outside the pie, the color key, the percentage view and the grouping of small
+  slices. Charts of this type used to come back from `get_chart` as the plain base chart.
+  It was built from five of Datawrapper's own published pie charts. See
+  [PieChart](user-guide/charts/pie-charts.md).
 - `RowTextAnnotation`, a text annotation for charts drawn as a stack of rows (bullet bar and
   grouped bar charts use it as it is). It is placed by `row_index` and `row_offset`
   instead of a `y` position. `ArrowTextAnnotation` and `SplitBarTextAnnotation` build on it.

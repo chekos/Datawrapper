@@ -1,0 +1,208 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": false,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Pew Research Center, Nov. 2016",
+            "source-url": "http://www.people-press.org/2017/12/19/most-americans-say-trumps-election-has-led-to-worse-race-relations-in-the-u-s/",
+            "intro": "% who says Donald Trump's election has led to ___ race relations in the U.S, Nov. 2016",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "group": {
+              "text": "Other",
+              "num_slices": 5
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "labeling": "right",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 93,
+              "outside_labels": 50
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": true,
+              "position": "left",
+              "label_values": false
+            },
+            "base-color": 6,
+            "slice_order": "original",
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "show_percent": true,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Worse": "#c96248",
+                "Better": "#b8b203",
+                "Don't know": "#dad1c6",
+                "Not made a difference": "#e4d7bb"
+              },
+              "categoryLabels": {}
+            },
+            "outside-labels": false,
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "rotation_angle": 0,
+            "color-by-column": true,
+            "donut_hole_size": 50,
+            "line-symbols-on": "both",
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "total_text": "Total",
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 120
+            },
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "group-slice-after": "7",
+            "label_text_slices": true,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "total",
+              "enabled": false,
+              "total_text": "Total",
+              "custom_text": "",
+              "single_selected_row": 0
+            },
+            "group_text_locales": {
+              "de-CH": "Andere",
+              "de-DE": "Andere",
+              "en-US": "Other",
+              "es-ES": "Otros",
+              "fr-CH": "Autres",
+              "fr-FR": "Autres",
+              "it-IT": "Altro",
+              "sv-SE": "Ã–vriga"
+            },
+            "line-symbols-shape": "circle",
+            "total_text_locales": {
+              "de-CH": "Gesamt",
+              "de-DE": "Gesamt",
+              "en-US": "Total",
+              "es-ES": "Total",
+              "fi-FI": "YhteensÃ¤",
+              "fr-CH": "Total",
+              "fr-FR": "Total",
+              "it-IT": "Totale",
+              "sv-SE": "Totalt"
+            },
+            "value-label-format": "0,0.[00]",
+            "label_values_slices": true,
+            "area-fill-color-below": "#cccccc",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": {
+            "slices": "X.2"
+          },
+          "publish": {
+            "embed-width": 486,
+            "embed-height": 458,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 158,
+              "height": 122,
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "text": "#333333",
+            "background": "#ffffff",
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Most Americans say Trump's Election has led to worse race relations in the U.S.\" aria-label=\"Pie Chart\" id=\"datawrapper-chart-oVHtQ\" src=\"https://datawrapper.dwcdn.net/oVHtQ/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"458\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Most Americans say Trump's Election has led to worse race relations in the U.S.\" aria-label=\"Pie Chart\" id=\"datawrapper-chart-oVHtQ\" src=\"https://datawrapper.dwcdn.net/oVHtQ/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"486\" height=\"458\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:458px\" id=\"datawrapper-vis-oVHtQ\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/oVHtQ/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-oVHtQ\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/oVHtQ/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 316,
+            "embed-heights": {
+              "100": 756,
+              "200": 520,
+              "300": 447,
+              "400": 447,
+              "500": 419,
+              "700": 402,
+              "800": 374,
+              "900": 374,
+              "1000": 374
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Most Americans say Trump's Election has led to worse race relations in the U.S.",
+        "publicId": "oVHtQ",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "oVHtQ",
+        "type": "d3-pies",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:42:26.000Z",
+        "lastModifiedAt": "2025-06-12T07:59:13.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Worse, 46\nNot made a difference, 26\nDon't know, 3\nBetter, 25\n"
+}

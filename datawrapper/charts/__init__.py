@@ -93,6 +93,7 @@ from .multiple_line import (
     MultipleLineChart,
     MultipleLineSymbols,
 )
+from .pie import PieChart
 from .range_plot import RangePlot
 from .scatter import ScatterPlot
 from .split_bar import SplitBarChart, SplitBarTextAnnotation
@@ -154,6 +155,7 @@ __all__ = (
     "MultipleLineSymbols",
     "NumberDivisor",
     "NumberFormat",
+    "PieChart",
     "PlotHeightMode",
     "Publish",
     "PublishBlocks",
