@@ -98,6 +98,14 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
         "tooltip-number-format": EMPTY_TEXT.format("null"),
         "tooltip-x-format": EMPTY_TEXT.format("null"),
     },
+    "StackedColumnChart": {
+        # The declared default is not what Datawrapper draws.
+        "bar-padding": (
+            "Definition says 60 but a live render with nothing saved differs from "
+            "one with 60 saved; Datawrapper draws the equivalent of 30, and the "
+            "library follows what is drawn."
+        ),
+    },
     "MultipleColumnChart": {
         "negativeColor.value": EMPTY_TEXT.format("null"),
         "tooltip-number-format": EMPTY_TEXT.format("null"),

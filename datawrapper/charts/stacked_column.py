@@ -210,7 +210,7 @@ class StackedColumnChart(
 
     #: The padding between bars as a percentage of the bar width
     bar_padding: int = Field(
-        default=60,
+        default=30,
         alias="bar-padding",
         description="The padding between bars as a percentage of the bar width",
     )
