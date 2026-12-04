@@ -88,9 +88,10 @@ saves, offline and without a token.
 
 ## Live checks (maintainers only)
 
-The scripts named `live_*.py` in `scripts/` ask the real Datawrapper service questions the offline tests cannot, such as whether a setting changes the picture. They need `DATAWRAPPER_ACCESS_TOKEN` and spend API credits, so they never run in CI and no test calls the network. Their own tests (`tests/unit/test_live_harness.py`, `tests/unit/test_live_check_scripts.py`) use a pretend Datawrapper.
+The scripts named `live_*.py` in `scripts/` ask the real Datawrapper service questions the offline tests cannot, such as whether a setting changes the picture. They need `DATAWRAPPER_ACCESS_TOKEN` and spend API credits, so they never run in CI and no test calls the network. Their own tests (`tests/unit/test_live_harness.py`, `tests/unit/test_live_check_scripts.py`, `tests/unit/test_live_smoke.py`) use a pretend Datawrapper.
 
 - `make live-credits`: one create-and-delete, prints `ok` or the 402 message.
+- `make live-smoke`: one chart through create, `update()`, read back, publish and delete with the library's own classes; a table of steps, non-zero exit on any failure. Run it once with a real token before a release.
 - `make live-strays`: lists leftover "(safe to delete)" charts; add `LIVE_ARGS=--delete` to remove them.
 - `scripts/live_check_settings.py CASES.json`: `SAME` or `CHANGES` for each case (example: `scripts/examples/live_cases_example.json`).
 - `scripts/live_check_defaults.py ClassName`: library defaults against Datawrapper's own, with the settings that differ.

@@ -8,7 +8,7 @@ COVERAGE_FAIL_UNDER ?= 80
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
-.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-strays build-docs serve-docs hooks clean
+.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-strays build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -117,6 +117,9 @@ serve-docs: ## Serve documentation with live reload
 
 live-credits: ## Check the Datawrapper account still has API credits (needs DATAWRAPPER_ACCESS_TOKEN; uses API credits)
 	$(RUN) python scripts/live_check_credits.py
+
+live-smoke: ## Run one chart through create, update, read back, publish and delete on the real service (needs DATAWRAPPER_ACCESS_TOKEN; uses API credits; not part of check, verify or test)
+	$(RUN) python scripts/live_smoke.py $(LIVE_ARGS)
 
 live-strays: ## List throwaway "(safe to delete)" charts; add LIVE_ARGS=--delete to remove them (needs DATAWRAPPER_ACCESS_TOKEN)
 	$(RUN) python scripts/live_find_strays.py $(LIVE_ARGS)

@@ -9,6 +9,9 @@ Git tags through `setuptools-scm`; do not edit a version file.
 - [ ] Run `make verify` (checks, tests, build, docs and doc examples; works offline).
 - [ ] Run `make linkcheck` (documentation links; it needs the network, so it is not
       part of `make verify`).
+- [ ] Run `make live-smoke` once with a real token before releasing (it makes one
+      throwaway chart, updates, publishes and deletes it; it uses API credits, so it is
+      not part of `make verify`).
 - [ ] Review `CHANGELOG.md` and move relevant `Unreleased` entries into a
       dated version section.
 - [ ] Choose a major, minor, or patch version according to Semantic Versioning.
