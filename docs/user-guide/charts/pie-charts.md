@@ -23,6 +23,10 @@ chart = dw.PieChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Seats on the town council" aria-label="Pie Chart" id="datawrapper-chart-WxIa2" src="https://datawrapper.dwcdn.net/WxIa2/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 A pie chart shows one number column as slices of a whole. This example, built from [a pie chart in Datawrapper's own how-to guide](https://www.datawrapper.de/docs/how-to-create-a-pie-chart), shows how land in Germany is used. It gives each kind of land its own color, puts the color key on the right with the number beside each name, and leaves the slice names off the pie itself.
