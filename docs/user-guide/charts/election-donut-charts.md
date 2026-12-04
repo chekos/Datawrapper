@@ -98,7 +98,7 @@ chart = dw.ElectionDonutChart(
 )
 ```
 
-To show a color key that also lists each party's seats, and to leave the party names off the slices:
+To leave the party names off the slices:
 
 ```python
 import pandas as pd
@@ -108,8 +108,6 @@ chart = dw.ElectionDonutChart(
     title="Seats won",
     data=pd.DataFrame({"Party": ["Red", "Blue"], "Seats": [60, 40]}),
     color_category={"Red": "#d62728", "Blue": "#589fe0"},
-    show_color_key=True,
-    color_key_label_values=True,
     label_text_slices=False,
 )
 ```
