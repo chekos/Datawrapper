@@ -99,6 +99,12 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
     },
     "GroupedColumnChart": {
         "valueLabels.format": EMPTY_TEXT.format("null"),
+        # The declared default is not what Datawrapper draws.
+        "series-padding": (
+            "Definition says 60 but a live render with nothing saved matches "
+            "30 saved (and no other value from 0 to 80); the library follows "
+            "what is drawn."
+        ),
     },
     "LineChart": {
         "tooltip-number-format": EMPTY_TEXT.format("null"),

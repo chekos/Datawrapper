@@ -4,14 +4,14 @@ A grouped column chart draws a cluster of columns for each item, so you can comp
 
 ## A simple example
 
-The block below compares how many riders two bus lines carried in two seasons. Each row is one cluster, and each other column becomes a column in it. The detailed example and "Key settings" below show what else you can change.
+The block below compares how many riders three bus lines carried in two seasons. Each row is one bus line, drawn in its own color, and each other column is one cluster, so the three lines sit side by side within each season. The detailed example and "Key settings" below show what else you can change.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
 chart = dw.GroupedColumnChart(
-    title="Daily riders on two bus lines",
+    title="Daily riders on three bus lines",
     data=pd.DataFrame(
         {
             "Line": ["Red", "Blue", "Green"],
@@ -24,9 +24,13 @@ chart = dw.GroupedColumnChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Daily riders on three bus lines" aria-label="Grouped column chart" id="datawrapper-chart-yxIMs" src="https://datawrapper.dwcdn.net/yxIMs/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
-A grouped column chart draws one cluster of columns for each row of the data, one column per data column, side by side. This example, drawn from [Datawrapper's grouped column chart examples](https://www.datawrapper.de/docs/grouped-column-charts-examples), compares the number of nurses and doctors per 1,000 people in four places. It uses custom colors, labels inside the columns, no grid or axis labels, sorted and reversed clusters, and a wider gap between the clusters.
+A grouped column chart draws clusters of columns side by side. This example, drawn from [Datawrapper's grouped column chart examples](https://www.datawrapper.de/docs/grouped-column-charts-examples), compares the number of nurses and doctors per 1,000 people in four places. It uses custom colors, labels inside the columns, no grid or axis labels, sorted and reversed clusters, and a wider gap between the clusters.
 
 <iframe title="Finland has more than five nurses for every doctor" aria-label="Grouped Columns" id="datawrapper-chart-hfDPZ" src="https://datawrapper.dwcdn.net/hfDPZ/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
@@ -53,9 +57,12 @@ chart = dw.GroupedColumnChart(
     source_url="https://www.oecd.org/en/publications/society-at-a-glance-2024_918d8db3-en/full-report/component-33.html",
     # Data from pandas DataFrame
     data=df,
-    # One color for each series (each column after the first)
+    # One color for each column in a cluster
     color_category={"Nurses": "#3488f4", "Doctors": "#002f99"},
-    # Sort the clusters by the last series, largest first
+    # Draw one cluster for each place, with a column each for doctors and nurses
+    # (flips the rows and columns of the data)
+    transformations={"transpose": True},
+    # Sort the clusters by the last column, largest first
     sort_values=True,
     sort_by="last",
     reverse_order=True,
@@ -78,7 +85,7 @@ chart.create()
 
 ## The data
 
-One row per cluster, with one column for each column in the cluster: the first column holds the labels, and every column after it becomes a series, drawn in the same order in each cluster.
+By default, each row is one color in the color key (the first column holds its name), and each other column is one cluster, labelled by its header. To draw one cluster for each row instead, flip the data with `transformations={"transpose": True}`, as the detailed example above does.
 
 ```python
 import pandas as pd
@@ -88,9 +95,10 @@ chart = dw.GroupedColumnChart(
     title="Gold medals at the Olympics",
     data=pd.DataFrame(
         {
-            "Games": ["Los Angeles 1984", "Athens 2004", "Paris 2024"],
-            "USA": [83, 36, 40],
-            "China": [15, 32, 40],
+            "Country": ["USA", "China"],
+            "Los Angeles 1984": [83, 15],
+            "Athens 2004": [36, 32],
+            "Paris 2024": [40, 40],
         }
     ),
 )
@@ -102,12 +110,12 @@ These are the settings you are most likely to want. The reference below lists al
 
 | Setting | What it does | Default |
 |---|---|---|
-| `color_category` | Colors for particular series, as a dictionary of series name to color. | none |
+| `color_category` | Colors for particular bars, as a dictionary of name to color. | none |
 | `category_labels` | Names to show in the color key instead of the column names, as a dictionary of name to label. | none |
-| `category_order` | The order of the series in the color key, as a list of names. | none |
+| `category_order` | The order of the names in the color key, as a list. | none |
 | `color_key` | Show the color key. `show_color_key` and `stack_color_legend` change how it looks. | `True` |
-| `series_padding` | The space between the clusters, as a percentage of the cluster width. | `60` |
-| `sort_values` | Sort the clusters. `sort_by` picks the series to sort by (`"first"` or `"last"`), and `reverse_order` flips the order. | `False` |
+| `series_padding` | The space between the clusters, as a percentage of the cluster width. | `30` |
+| `sort_values` | Sort the clusters. `sort_by` picks the bar to sort by (`"first"` or `"last"`), and `reverse_order` flips the order. | `False` |
 | `show_value_labels` | Show the value labels: `"always"`, `"hover"` or `"off"`. `value_labels_placement` puts them `"outside"` or `"inside"`. | `"hover"` |
 | `value_labels_format` | How the value labels are formatted, such as `"0%"`. | `""` |
 | `rotate_labels` | Turn the labels under the columns to fit (`"auto"`) or keep them flat (`"off"`). | `"auto"` |

@@ -197,7 +197,12 @@ class GroupedColumnChart(
     CustomTicksMixin,
     BaseChart,
 ):
-    """A grouped column chart: one cluster of columns for each row of the data."""
+    """A grouped column chart: clusters of columns side by side.
+
+    By default each row of the data is one color in the color key and each other
+    column is one cluster; set ``transformations={"transpose": True}`` to draw one
+    cluster for each row instead.
+    """
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -310,7 +315,7 @@ class GroupedColumnChart(
 
     #: The space between the groups of columns, as a percentage of the group width
     series_padding: int = Field(
-        default=60,
+        default=30,
         alias="series-padding",
         description="The space between the groups of columns, as a percentage of the group width",
     )
