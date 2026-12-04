@@ -1,0 +1,261 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "TaKAk5diKR",
+                "row": 0,
+                "time": 1620303184930,
+                "value": "Average plus",
+                "column": 2,
+                "ignored": false,
+                "previous": "Average gross when the budget is met"
+              },
+              {
+                "id": "eKhvnTUClw",
+                "row": 0,
+                "time": 1620303214099,
+                "value": "Average returned dollar for each dollar invested",
+                "column": 3,
+                "ignored": false,
+                "previous": "ROI on each dollar spent for movies that meet the budget"
+              },
+              {
+                "id": "KnOh4UdDZP",
+                "row": 0,
+                "time": 1620303228860,
+                "value": "Average returnment",
+                "column": 2,
+                "ignored": false,
+                "previous": "Average plus"
+              },
+              {
+                "id": "FkouP2VhoY",
+                "row": 1,
+                "time": 1620303930499,
+                "value": ">$300m",
+                "column": 0,
+                "ignored": false,
+                "previous": ">300m"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Average loss when the budget is not met": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "The Numbers",
+            "source-url": "https://www.the-numbers.com/movie/budgets",
+            "intro": "Return on investment of all-time movies <b> that grossed their production budget</b>, for different budget categories:",
+            "byline": "Lisa Charlotte Rost, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": true
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Average gross when the budget is met",
+            "category": "direct",
+            "labeling": "right",
+            "overlays": [],
+            "color-key": true,
+            "normalize": false,
+            "sort-bars": false,
+            "background": true,
+            "base-color": 0,
+            "force-grid": false,
+            "grid-lines": "show",
+            "bar-padding": 60,
+            "label-space": 30,
+            "line-dashes": {},
+            "line-widths": {},
+            "mirror-bars": false,
+            "sort-values": false,
+            "swap-labels": false,
+            "valueLabels": {
+              "show": "hover",
+              "enabled": true,
+              "placement": "outside"
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": false,
+            "connect-bars": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "YYYY",
+            "x-tick-format": "auto",
+            "y-grid-format": "0.[0]a",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "color-key"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "average revenue flops": 7,
+                "average revenue moneymaker": "#9fc9d9",
+                "Average gross when the budget is met": "#bfd3dc",
+                "ROI on each dollar spent for movies that meet the budget": "#bfd3dc"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {
+                "Average gross when the budget is met": ""
+              },
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "negative-color": false,
+            "series-padding": 60,
+            "show-color-key": false,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "tooltip-x-format": "ll",
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "independent-scales": true,
+            "line-symbols-shape": "circle",
+            "space-between-cols": 10,
+            "stack-color-legend": false,
+            "value-label-format": "$0.[0]a",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "tooltip-use-custom-formats": false,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {
+            "x": "category"
+          },
+          "publish": {
+            "embed-width": 544,
+            "embed-height": 392,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Return on investment of all-time movies  that grossed their production budget, for different budget categories:\" aria-label=\"Split Bars\" id=\"datawrapper-chart-ZRMXD\" src=\"https://datawrapper.dwcdn.net/ZRMXD/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"392\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Return on investment of all-time movies  that grossed their production budget, for different budget categories:\" aria-label=\"Split Bars\" id=\"datawrapper-chart-ZRMXD\" src=\"https://datawrapper.dwcdn.net/ZRMXD/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"544\" height=\"392\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:392px\" id=\"datawrapper-vis-ZRMXD\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/ZRMXD/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-ZRMXD\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/ZRMXD/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 295
+          },
+          "annotate": {
+            "notes": "Movies released before 2020 are ignored. <b>Budgets are not inflation-adjusted.</b>"
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Return on investment of all-time movies <b> that grossed their production budget</b>, for different budget categories:",
+        "publicId": "ZRMXD",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "ZRMXD",
+        "type": "d3-bars-split",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:41:27.000Z",
+        "lastModifiedAt": "2024-11-14T14:42:49.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "category\tAverage loss when the budget is not met\tAverage gross when the budget is met\tROI on each dollar spent for movies that meet the budget\n>300m\t\t1149411552\t4.4\n>200m\t\t641401404\t4.0\n>150m\t-52689049\t385046250\t3.3\n>100m\t-32241864\t258975897\t3.2\n>80m\t-31515324\t186677527\t3.1\n>60m\t-27782693\t158292606\t3.3\n>40m\t-21199130\t110422661\t3.3\n>20m\t-13763754\t72432942\t3.7\n>15m\t-8534253\t61617615\t4.7\n>10m\t-7251002\t52731103\t5.5\n>5m\t-4679004\t35192265\t6.4"
+}

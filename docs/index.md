@@ -25,6 +25,7 @@ user-guide/charts/bar-charts.md
 user-guide/charts/column-charts.md
 user-guide/charts/dot-plots.md
 user-guide/charts/grouped-bar-charts.md
+user-guide/charts/split-bar-charts.md
 user-guide/charts/line-charts.md
 user-guide/charts/multiple-column-charts.md
 user-guide/charts/scatter-plots.md

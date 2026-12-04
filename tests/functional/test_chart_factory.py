@@ -19,6 +19,7 @@ from datawrapper.charts import (
     LineChart,
     MultipleColumnChart,
     ScatterPlot,
+    SplitBarChart,
     StackedBarChart,
     StackedColumnChart,
 )
@@ -354,6 +355,31 @@ def test_get_chart_stacked_column_chart():
         assert result.chart_id == "stkc1"
 
 
+def test_get_chart_split_bar_chart():
+    """Test get_chart returns SplitBarChart (not BarChart) for d3-bars-split."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "split1",
+        "title": "Population",
+        "type": "d3-bars-split",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(SplitBarChart, "get") as mock_split_get,
+    ):
+        mock_split_chart = SplitBarChart(title="Population")
+        mock_split_chart.chart_id = "split1"
+        mock_split_get.return_value = mock_split_chart
+
+        result = get_chart(chart_id="split1")
+
+        assert isinstance(result, SplitBarChart)
+        assert not isinstance(result, BarChart)
+        assert result.chart_id == "split1"
+
+
 def test_get_chart_with_access_token():
     """Test get_chart passes access_token to both Datawrapper and chart class."""
     # Create a mock Datawrapper client
@@ -514,13 +540,13 @@ def test_get_chart_multiple_column_sample_without_mocked_get():
     assert result.chart_type == "multiple-columns"
 
 
-def test_get_chart_split_bars_falls_back_to_base_chart():
-    """Split bars have no dedicated class yet and must not raise a type mismatch."""
+def test_get_chart_table_falls_back_to_base_chart():
+    """Tables have no dedicated class yet and must not raise a type mismatch."""
     chart_metadata = {
         "id": "split123",
-        "type": "d3-bars-split",
-        "title": "Split bars",
-        "metadata": {"visualize": {"mirror-bars": True}},
+        "type": "tables",
+        "title": "A table",
+        "metadata": {"visualize": {"striped": True}},
     }
     mock_client = _mock_api_client(chart_metadata, "label,a,b\nx,1,2\n")
 
@@ -532,4 +558,4 @@ def test_get_chart_split_bars_falls_back_to_base_chart():
         result = get_chart(chart_id="split123", access_token="test-token")
 
     assert type(result) is BaseChart
-    assert result.chart_type == "d3-bars-split"
+    assert result.chart_type == "tables"

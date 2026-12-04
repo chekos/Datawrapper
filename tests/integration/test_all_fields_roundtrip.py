@@ -37,6 +37,7 @@ from datawrapper.charts.multiple_column import (
     MultipleColumnRangeAnnotation,
     MultipleColumnTextAnnotation,
 )
+from datawrapper.charts.split_bar import SplitBarTextAnnotation
 from tests.registry import CLASSES
 
 CHART_CLASSES: list[type[BaseChart]] = CLASSES
@@ -116,8 +117,16 @@ CLASS_VALUE_OVERRIDES[("GroupedBarChart", "text_annotations")] = [
         text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2
     )
 ]
+CLASS_VALUE_OVERRIDES[("SplitBarChart", "text_annotations")] = [
+    SplitBarTextAnnotation(
+        text="Note", x="2020", column="b", plot="b", row_index=1, row_offset=-2
+    )
+]
 for _class in CHART_CLASSES:
-    if _class.__name__ != "GroupedBarChart" and _class.__name__ not in (
+    if _class.__name__ not in (
+        "GroupedBarChart",
+        "SplitBarChart",
+    ) and _class.__name__ not in (
         "MultipleColumnChart",
         "ArrowChart",
         "DotPlot",

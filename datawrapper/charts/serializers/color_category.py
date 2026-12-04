@@ -1,3 +1,5 @@
+from collections.abc import Mapping
+
 from pydantic import JsonValue
 
 from datawrapper.charts.models.settings import InitData, JsonObject, SettingsReader
@@ -10,7 +12,7 @@ class ColorCategory(BaseSerializer):
 
     @staticmethod
     def serialize(
-        color_map: dict[str, str],
+        color_map: Mapping[str, str | int],
         category_labels: dict[str, str] | None = None,
         category_order: list[str] | None = None,
         exclude_from_key: list[str] | None = None,

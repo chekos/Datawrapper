@@ -145,6 +145,17 @@ each entry.
    :members:
    :show-inheritance:
 
+Split Bar Annotations
+---------------------
+.. currentmodule:: datawrapper.charts.split_bar
+
+A split bar chart draws one panel for each data column, so its text annotations are
+placed by the column they sit in, a row index and a row offset instead of by a y position.
+
+.. autoclass:: SplitBarTextAnnotation
+   :members:
+   :show-inheritance:
+
 Bar Overlays
 ------------
 .. currentmodule:: datawrapper.charts.bar

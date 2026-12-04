@@ -78,6 +78,7 @@ from .multiple_column import (
     MultipleColumnYRangeAnnotation,
 )
 from .scatter import ScatterPlot
+from .split_bar import SplitBarChart, SplitBarTextAnnotation
 from .stacked_bar import StackedBarChart
 from .stacked_column import (
     StackedColumnChart,
@@ -146,6 +147,8 @@ __all__ = (
     "ScatterShape",
     "ScatterSize",
     "Sharing",
+    "SplitBarChart",
+    "SplitBarTextAnnotation",
     "StackedBarChart",
     "StackedColumnChart",
     "StackedColumnRangeAnnotation",

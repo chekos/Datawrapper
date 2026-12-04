@@ -64,6 +64,13 @@ Grouped Bar Chart
    :inherited-members:
    :show-inheritance:
 
+Split Bar Chart
+---------------
+.. autoclass:: SplitBarChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Line Chart
 ----------
 .. autoclass:: LineChart

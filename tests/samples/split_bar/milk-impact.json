@@ -1,0 +1,273 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "1c1c1c1c1c",
+                "row": 1,
+                "time": 1567589264184,
+                "value": "",
+                "column": 0,
+                "ignored": false
+              },
+              {
+                "id": "1d1d1d1d1d",
+                "row": 1,
+                "time": 1567589270769,
+                "value": "Soy milk",
+                "column": 0,
+                "ignored": false
+              },
+              {
+                "id": "1e1e1e1e1e",
+                "row": 0,
+                "time": 1567589290841,
+                "value": "Carbon Emissions (kg CO2eq)",
+                "column": 4,
+                "ignored": false
+              },
+              {
+                "id": "1f1f1f1f1f",
+                "row": 2,
+                "value": "Cow´s Milk",
+                "column": 0,
+                "ignored": false
+              },
+              {
+                "id": "1g1g1g1g1g",
+                "row": 2,
+                "value": "Cow´s milk",
+                "column": 0,
+                "ignored": false
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              2,
+              4,
+              3,
+              5,
+              6
+            ],
+            "column-format": {
+              "X.1": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Land Use (m2)": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "functional_unit": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-prepend": ""
+              },
+              "GHG Emissions (kg CO2eq)": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Eutrophication (g PO43-eq)": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Poore & Nemecek (2018) Science; additional calculations for plant milks, milk chocolate, and pasta",
+            "source-url": "https://science.sciencemag.org/content/360/6392/987/",
+            "intro": "",
+            "byline": "Daniela Haake",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [
+              "Cow´s milk"
+            ],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "rules": true,
+            "thick": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "GHG Emissions (kg CO2eq)",
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": true,
+            "background": true,
+            "base-color": 0,
+            "force-grid": false,
+            "mirror-bars": false,
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Land Use (m2)": "#3e7f4c",
+                "Water Use (L)": "#388089",
+                "GHG Emissions (kg CO2eq)": "#244f5d"
+              },
+              "palette": [],
+              "categoryOrder": [
+                "GHG Emissions (kg CO2eq)",
+                "Land Use (m2)",
+                "Water Use (L)"
+              ],
+              "categoryLabels": {}
+            },
+            "show-color-key": false,
+            "color-by-column": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "independent-scales": true,
+            "line-symbols-shape": "circle",
+            "space-between-cols": "12",
+            "stack-color-legend": false,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 592,
+            "embed-height": 304,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 159,
+              "height": 87,
+              "include": "full",
+              "colorMode": "rgb"
+            },
+            "export-svg": {
+              "width": 600,
+              "height": 327
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Milk has higher environmental impact than vegan substitutes\" aria-label=\"Split Bars\" id=\"datawrapper-chart-bNcFM\" src=\"https://datawrapper.dwcdn.net/bNcFM/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"304\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Milk has higher environmental impact than vegan substitutes\" aria-label=\"Split Bars\" id=\"datawrapper-chart-bNcFM\" src=\"https://datawrapper.dwcdn.net/bNcFM/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"592\" height=\"304\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:304px\" id=\"datawrapper-vis-bNcFM\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/bNcFM/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-bNcFM\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/bNcFM/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 212,
+            "embed-heights": {
+              "100": 452,
+              "200": 377,
+              "300": 327,
+              "400": 327,
+              "500": 327,
+              "700": 302,
+              "800": 302,
+              "900": 302,
+              "1000": 302
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Milk has higher environmental impact than vegan substitutes",
+        "publicId": "bNcFM",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "bNcFM",
+        "type": "d3-bars-split",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:40:48.000Z",
+        "lastModifiedAt": "2025-02-26T11:58:40.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "food\tfunctional_unit\t\tLand Use (m2)\tGHG Emissions (kg CO2eq)\tEutrophication (g PO43-eq)\tWater Use (L)\nSoymilk\t1 liter\t\t0,7\t1,0\t1,1\t28\nMilk\t1 liter\t\t9,0\t3,2\t11\t628\nAlmond milk\t1 liter\t\t0,5\t0,7\t1,5\t371\nOat milk\t1 liter\t\t0,8\t0,9\t1,6\t48\nRice milk\t1 liter\t\t0,3\t1,2\t4,7\t270"
+}

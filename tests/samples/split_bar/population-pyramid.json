@@ -1,0 +1,198 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "3BBUCPh17U",
+                "row": 0,
+                "time": 1776147930886,
+                "value": "Neb",
+                "column": 1,
+                "ignored": false,
+                "previous": "male"
+              },
+              {
+                "id": "yEWdyn90y4",
+                "row": 0,
+                "time": 1776147934074,
+                "value": "Men",
+                "column": 1,
+                "ignored": false,
+                "previous": "Neb"
+              },
+              {
+                "id": "6CZJPr2BCV",
+                "row": 0,
+                "time": 1776147935509,
+                "value": "Women",
+                "column": 2,
+                "ignored": false,
+                "previous": "female"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Destatis",
+            "source-url": "https://service.destatis.de/bevoelkerungspyramide/#!y=2020&v=2",
+            "intro": "Projection from 2025",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": true,
+            "base-color": 0,
+            "force-grid": false,
+            "mirror-bars": true,
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#E31A1C",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "male": "#009a7b",
+                "female": "#815cd0"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "show-color-key": false,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "independent-scales": false,
+            "line-symbols-shape": "circle",
+            "space-between-cols": 8,
+            "stack-color-legend": false,
+            "value-label-format": "0.0a",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 662,
+            "embed-height": 592,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Population projection for Germany, 2025\" aria-label=\"Split Bars\" id=\"datawrapper-chart-1vSJX\" src=\"https://datawrapper.dwcdn.net/1vSJX/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"592\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"Population projection for Germany, 2025\" aria-label=\"Split Bars\" id=\"datawrapper-chart-1vSJX\" src=\"https://datawrapper.dwcdn.net/1vSJX/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"662\" height=\"592\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:592px\" id=\"datawrapper-vis-1vSJX\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/1vSJX/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-1vSJX\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/1vSJX/full.png\" alt=\"Population projection for Germany, 2025 (Split Bars)\" /></noscript></div>"
+            },
+            "chart-height": 496,
+            "embed-heights": {
+              "100": 758,
+              "200": 674,
+              "300": 632,
+              "400": 607,
+              "500": 590,
+              "700": 590,
+              "800": 590,
+              "900": 590,
+              "1000": 590
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Population projection for Germany, 2025",
+        "publicId": "1vSJX",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "1vSJX",
+        "type": "d3-bars-split",
+        "lastEditStep": 5,
+        "publishedAt": "2026-04-15T10:48:45.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2025-05-09T11:28:06.000Z",
+        "lastModifiedAt": "2026-04-15T10:49:19.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "age span,male,female\n95-100,40000,126000\n90-95,238000,513000\n85-90,852000,1400000\n80-85,1142000,1570000\n75-80,1548000,1896000\n70-75,2086000,2408000\n65-70,2644000,2845000\n60-65,3243000,3314000\n55-60,3185000,3190000\n50-55,2504000,2520000\n45-50,2555000,2554000\n40-45,2751000,2698000\n35-40,2934000,2800000\n30-35,2637000,2456000\n25-30,2604000,2357000\n20-25,2226000,2051000\n15-20,2049000,1895000\n10-15,2007000,1902000\n5-10,2063000,1966000\n<5,1830000,1739000"
+}

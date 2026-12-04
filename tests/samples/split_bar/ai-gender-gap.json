@@ -1,0 +1,273 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              2,
+              1
+            ],
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "YouGov",
+            "source-url": "https://yougov.co.uk/society/articles/52855-how-are-uk-students-really-using-ai",
+            "intro": "How often U.K. university students said they use AI programs or features when studying:",
+            "byline": "Elliot Bentley",
+            "aria-description": "A bar chart showing that fewer female students have used AI for their studies than male students, and even those that have used them tend to use them more often. Only 27% of female students use AI at least once a week compared to 43% of male students.",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/cnbJ1",
+              "auto": false
+            },
+            "sort": {
+              "by": "end",
+              "enabled": false,
+              "reverse": false
+            },
+            "lines": {},
+            "rules": false,
+            "thick": true,
+            "panels": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "gridLayout": "fixedCount",
+            "highlights": [],
+            "bar-padding": 60,
+            "mirror-bars": true,
+            "swap-labels": false,
+            "valueLabels": {
+              "enabled": false,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "block-labels": false,
+            "custom-range": [
+              "",
+              "35"
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "tick-position": "top",
+            "totals-labels": false,
+            "x-grid-format": "auto",
+            "x-grid-labels": "on",
+            "y-grid-format": "auto",
+            "y-grid-labels": "inside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Male": "#b8e0eb",
+                "Female": "#c56e53"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "connector-lines": true,
+            "gridColumnCount": 4,
+            "group-by-column": false,
+            "label-alignment": "right",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "colorPanelTitles": false,
+            "panelSortIndexes": {},
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "NMYayhgvy2",
+                "bold": false,
+                "size": 12,
+                "text": "Only <b>27%</b> of <b style=\"background:#c56e53; padding:1px 4px; color:#ffffff; box-decoration-break: clone;\">female students</b> use AI at least once a week...",
+                "align": "tl",
+                "color": "#494949",
+                "width": 48.371181636866226,
+                "italic": false,
+                "position": {
+                  "x": "28.7767",
+                  "column": "Female",
+                  "rowIndex": 0,
+                  "rowOffset": -14
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "HL12XYsuZy",
+                "bold": false,
+                "size": 12,
+                "text": "...compared to <b>43%</b> of <b style=\"background:#b8e0eb; padding:1px 4px; color:#494949; box-decoration-break: clone;\">male students</b>.",
+                "align": "tr",
+                "color": "#494949",
+                "width": 43.89236852234158,
+                "italic": false,
+                "position": {
+                  "x": "31.8220",
+                  "column": "Male",
+                  "rowIndex": 0,
+                  "rowOffset": -14
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "gridRowHeightMode": "fixed",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "gridColumnMinWidth": 200,
+            "gridRowHeightFixed": 140,
+            "gridRowHeightRatio": 1,
+            "independent-scales": false,
+            "independentYScales": false,
+            "space-between-cols": 10,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0%",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": false,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 2,
+            "value-label-alignment": "right",
+            "totals-labels-position": "before",
+            "value-label-visibility": "always",
+            "independentYScalesRounded": true
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 298,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The AI gender imbalance\" aria-label=\"Split Bars\" id=\"datawrapper-chart-cnbJ1\" src=\"https://datawrapper.dwcdn.net/cnbJ1/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"298\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"The AI gender imbalance\" aria-label=\"Split Bars\" id=\"datawrapper-chart-cnbJ1\" src=\"https://datawrapper.dwcdn.net/cnbJ1/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"298\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:298px\" id=\"datawrapper-vis-cnbJ1\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/cnbJ1/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-cnbJ1\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/cnbJ1/full.png\" alt=\"A bar chart showing that fewer female students have used AI for their studies than male students, and even those that have used them tend to use them more often. Only 27% of female students use AI at least once a week compared to 43% of male students.\" /></noscript></div>"
+            },
+            "chart-height": 202
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "The AI gender imbalance",
+        "publicId": "cnbJ1",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "cnbJ1",
+        "type": "d3-bars-split",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-04-27T06:35:08.000Z",
+        "lastModifiedAt": "2026-06-17T13:55:55.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Frequency\tMale\tFemale\nEvery day\t10\t6\nEvery few days\t18\t9\nAbout once a week\t15\t12\nOnce or twice a month\t15\t15\nLess often than once a month\t21\t28\nNever\t18\t26"
+}

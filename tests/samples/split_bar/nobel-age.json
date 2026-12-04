@@ -1,0 +1,273 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              5
+            ],
+            "column-format": {
+              "Medicine": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Chemistry": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Literature": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "nobelprize.org",
+            "source-url": "https://www.nobelprize.org/prizes/",
+            "intro": "Age of Nobel Prize laureates when awarded. Organizations are excluded from Nobel Peace Prize winners.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "lines": {},
+            "rules": false,
+            "thick": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "sort-bars": false,
+            "background": true,
+            "base-color": 0,
+            "force-grid": false,
+            "mirror-bars": false,
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#E31A1C",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Peace": "#ba4129",
+                "Physics": "#6d0000",
+                "Economics": "#aa7342"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "hhyk3_gvK3",
+                "bold": false,
+                "size": 13,
+                "text": "So far, all but one Nobel Prize-winning economist have been <b>older than 50</b>.",
+                "align": "bl",
+                "color": false,
+                "width": 65.87012126653767,
+                "italic": false,
+                "position": {
+                  "x": "9.6299",
+                  "plot": "Economics",
+                  "column": "Economics",
+                  "rowIndex": 3,
+                  "rowOffset": -3
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 26,
+                "dy": -5,
+                "id": "aGlachnkwa",
+                "bold": false,
+                "size": 13,
+                "text": "Activist <b>Malala Yousafzai</b> won the Nobel Peace Prize at the age of 17.",
+                "align": "tl",
+                "color": false,
+                "width": 60.07373577396841,
+                "italic": false,
+                "position": {
+                  "x": "6.0340",
+                  "plot": "Peace",
+                  "column": "Peace",
+                  "rowIndex": 0,
+                  "rowOffset": 0
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "independent-scales": true,
+            "space-between-cols": 11,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 410,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Economists get their Nobel Prizes later, physicists earlier\" aria-label=\"Split Bars\" id=\"datawrapper-chart-v9jvW\" src=\"https://datawrapper.dwcdn.net/v9jvW/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"410\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Economists get their Nobel Prizes later, physicists earlier\" aria-label=\"Split Bars\" id=\"datawrapper-chart-v9jvW\" src=\"https://datawrapper.dwcdn.net/v9jvW/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"410\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:410px\" id=\"datawrapper-vis-v9jvW\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/v9jvW/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-v9jvW\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/v9jvW/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 295
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Economists get their Nobel Prizes later, physicists earlier",
+        "publicId": "v9jvW",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "v9jvW",
+        "type": "d3-bars-split",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:40:17.000Z",
+        "lastModifiedAt": "2025-06-12T08:27:03.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "\tChemistry\tEconomics\tLiterature\tMedicine\tPeace\tPhysics\n10-19\t0\t0\t0\t0\t1\t0\n20-29\t0\t0\t0\t0\t0\t1\n30-39\t7\t0\t0\t12\t6\t23\n40-49\t35\t1\t9\t43\t15\t55\n50-59\t61\t14\t29\t63\t21\t51\n60-69\t49\t43\t39\t63\t33\t45\n70-79\t28\t25\t35\t33\t26\t29\n80-89\t8\t5\t7\t11\t6\t17\n90-99\t1\t1\t0\t0\t0\t3"
+}
