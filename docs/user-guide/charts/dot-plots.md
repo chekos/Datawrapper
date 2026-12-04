@@ -25,6 +25,78 @@ chart = dw.DotPlot(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Median age of men and women" aria-label="Dot Plot" id="datawrapper-chart-Y1xWK" src="https://datawrapper.dwcdn.net/Y1xWK/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
+## A detailed example
+
+This example comes from <a href="https://www.datawrapper.de/academy/examples-of-datawrapper-dot-charts">the Datawrapper Academy</a>. It shows the median age in countries with the oldest populations, with flags in place of country codes, custom colors, a shaded range, a custom axis range and a text annotation. The data is written out here so the code runs as it is.
+
+<iframe title="Half of all people in Japan are almost 50 or older" aria-label="Dot Plot" id="datawrapper-chart-7mArd" src="https://datawrapper.dwcdn.net/7mArd/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px;" height="560" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+df = pd.DataFrame(
+    {
+        "Country": [
+            "Holy See :va:",
+            "Monaco :mc:",
+            "<b>Japan</b> :jp:",
+            "Italy :it:",
+            "Hong Kong :hk:",
+            "Greece :gr:",
+            "South Korea :kr:",
+            "Germany :de:",
+            "Latvia :lv:",
+            "France :fr:",
+        ],
+        "Combined": [57.4, 53.6, 49.8, 48.2, 47.4, 46.8, 45.6, 45.5, 43.6, 42.3],
+        "Female": [60.4, 54.5, 51.1, 49.7, 47.5, 48.6, 47.2, 47.2, 47.4, 43.9],
+        "Male": [54.3, 52.6, 48.4, 46.7, 47.1, 44.9, 44.2, 43.9, 40.0, 40.5],
+    }
+)
+
+chart = dw.DotPlot(
+    title="Half of all people in Japan are almost 50 or older",
+    intro="Median age in the three countries with the oldest population and selected other countries, in years, as projected for 2025.",
+    source_name="UN World Population Prospects 2024",
+    source_url="https://population.un.org/wpp/",
+    data=df,
+    # Shade the range between the lowest and highest dot in each row
+    highlight_range=True,
+    # Replace country codes such as :jp: with round flags
+    replace_flags="1x1",
+    # One color for each column of dots
+    color_category={"Male": "#94c3d1", "Female": "#fec66a", "Combined": "#4b4f54"},
+    show_color_key=True,
+    # Show the value of each dot with one decimal place
+    value_label_format="0.[0]",
+    label_alignment="right",
+    # Start the axis at 35 instead of letting Datawrapper choose
+    range_extent="custom",
+    custom_range=[35, 62],
+    # Place a note next to the ninth row
+    text_annotations=[
+        dw.DotTextAnnotation(
+            text="In <b>Latvia,</b> the age difference of women and men is the greatest of all countries.",
+            x="48.6176",
+            y=8,
+            y_axis="y",
+            row_index=8,
+            row_offset=-3,
+            align="ml",
+            width=34.9,
+            size=13,
+        )
+    ],
+)
+
+chart.create()
+```
+
 ## The data
 
 One row per item. The first column holds the labels, and every column after it is a set of dots. To use other columns for the labels or the groups, name them with `label_column` and `groups_column`.

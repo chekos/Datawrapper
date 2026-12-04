@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `DotPlot`, a chart class for Datawrapper's dot plot (`d3-dot-plot`), with a docs page.
+  It has one dot for each value on a row, an optional shaded range between the dots
+  (`highlight_range`), flags, colors, sorting, a color key, and text and range
+  annotations (`DotTextAnnotation` and `ArrowRangeAnnotation`). `get_chart` now returns
+  a `DotPlot` for these charts instead of a generic chart. It is built from four of
+  Datawrapper's own example charts, which are the new samples in `tests/samples/dot/`.
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import
