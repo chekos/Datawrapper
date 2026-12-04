@@ -1,5 +1,30 @@
 # GroupedBarChart
 
+A grouped bar chart draws a cluster of bars for each item, so you can compare several numbers side by side.
+
+## A simple example
+
+The block below compares how many pets two shelters took in and sent to new homes. Each row is one cluster, and each other column becomes a bar in it. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.GroupedBarChart(
+    title="Pets at two shelters, 2024",
+    data=pd.DataFrame(
+        {
+            "Shelter": ["Harbor", "Valley"],
+            "Taken in": [410, 280],
+            "Adopted": [350, 240],
+        }
+    ),
+)
+chart.create()
+```
+
+## A detailed example
+
 A grouped bar chart draws one cluster of bars for each row of the data, one bar per column, side by side. This example, drawn from [Datawrapper's grouped bar chart examples](https://www.datawrapper.de/academy/grouped-bar-charts-examples), compares how much of each kind of meat people eat in countries with different incomes. It uses custom colors for three kinds of meat, a friendlier name in the color key for "Pigmeat", thick bars and rules between the clusters.
 
 <iframe title="High-income countries eat about ten times as much meat per person as low-income ones" aria-label="Grouped Bars" id="datawrapper-chart-D5SLh" src="https://datawrapper.dwcdn.net/D5SLh/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>

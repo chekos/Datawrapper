@@ -1,5 +1,31 @@
 # MultipleColumnChart
 
+A multiple column chart draws one small column chart for each series, side by side, so each one is easy to read.
+
+## A simple example
+
+The block below shows visitors to three parks over four years, one small chart per park. The first column is the x axis and each other column becomes a panel. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.MultipleColumnChart(
+    title="Park visitors (thousands)",
+    data=pd.DataFrame(
+        {
+            "Year": ["2021", "2022", "2023", "2024"],
+            "Elm Park": [210, 240, 260, 290],
+            "Lake Park": [180, 175, 210, 205],
+            "Hill Park": [90, 120, 115, 140],
+        }
+    ),
+)
+chart.create()
+```
+
+## A detailed example
+
 This example, drawn from [Datawrapper's official documentation](https://www.datawrapper.de/docs/examples-of-datawrapper-multiple-column-charts), demonstrates how to create small multiple column charts showing population growth in major cities from 1950 to 2035.
 
 <iframe title="Population of the world's largest cities, 1950 to 2035" aria-label="Multiple Columns" id="datawrapper-chart-qjyDH" src="https://datawrapper.dwcdn.net/qjyDH/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="460" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>

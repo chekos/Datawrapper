@@ -1,5 +1,30 @@
 # ColumnChart
 
+A column chart compares one number across a set of categories, or over time, with vertical columns.
+
+## A simple example
+
+The block below shows the rain that fell in one town over five months. Each row is one column: a label and a height. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.ColumnChart(
+    title="Rainfall by month (mm)",
+    data=pd.DataFrame(
+        {
+            "Month": ["May", "Jun", "Jul", "Aug", "Sep"],
+            "Rain": [64, 48, 31, 40, 72],
+        }
+    ),
+    show_value_labels="always",
+)
+chart.create()
+```
+
+## A detailed example
+
 This example, drawn from <a href="https://www.datawrapper.de/charts/column">the Datawrapper documentation</a>, demonstrates how to customize a column chart with annotations and custom colors.
 
 <iframe title="U.S. unemployment rate" aria-label="Column Chart" id="datawrapper-chart-smskc" src="https://datawrapper.dwcdn.net/smskc/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>

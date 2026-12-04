@@ -4,6 +4,28 @@ This example, drawn from [Datawrapper's official documentation](https://www.data
 
 <iframe title="Every country has a higher life expectancy now than in 1800" aria-label="Scatter Plot" id="datawrapper-chart-O4zib" src="https://datawrapper.dwcdn.net/O4zib/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="731" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
+## A simple example
+
+The block below plots hours of study against test score for five students, one dot each. The first column of numbers is the x axis and the second is the y axis. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.ScatterPlot(
+    title="Study time and test scores",
+    data=pd.DataFrame(
+        {
+            "Student": ["Ana", "Ben", "Chi", "Dee", "Eli"],
+            "Hours studied": [1, 3, 4, 6, 8],
+            "Test score": [52, 61, 70, 78, 90],
+        }
+    ),
+    label_column="Student",
+)
+chart.create()
+```
+
 ## The data
 
 One row per point. By default the first column of numbers is the x axis and the second the y axis. To use other columns, name them with `x_column` and `y_column`. Other columns can set the size (`size_column`), color (`color_column`), shape (`shape_column`) and label (`label_column`) of each point.

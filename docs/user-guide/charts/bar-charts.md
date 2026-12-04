@@ -1,5 +1,30 @@
 # BarChart
 
+A bar chart compares one number across a set of categories with horizontal bars.
+
+## A simple example
+
+The block below compares visits to four library branches. Each row is one bar: a label and a length. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.BarChart(
+    title="Library visits last year",
+    data=pd.DataFrame(
+        {
+            "Branch": ["Central", "Riverside", "Hilltop", "Eastgate"],
+            "Visits": [52000, 31000, 18000, 24000],
+        }
+    ),
+    sort_bars=True,
+)
+chart.create()
+```
+
+## A detailed example
+
 This example, drawn from <a href="https://academy.datawrapper.de/article/412-examples-of-datawrapper-bar-charts">the Datawrapper documentation</a>, recreates a bar chart showing custom colors and a confidence interval using a bar overlay.
 
 <iframe title="Score of Happiness" aria-label="Bar Chart" id="datawrapper-chart-Fk2y7" src="https://datawrapper.dwcdn.net/Fk2y7/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
