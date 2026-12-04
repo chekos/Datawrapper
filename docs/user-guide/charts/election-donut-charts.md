@@ -27,6 +27,10 @@ chart = dw.ElectionDonutChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Seats on the town council, 2026" aria-label="Election donut chart" id="datawrapper-chart-WSkbf" src="https://datawrapper.dwcdn.net/WSkbf/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 This example is drawn from the "European Parliament MEPs" chart on [Datawrapper's election donut how-to page](https://www.datawrapper.de/academy/how-to-create-an-election-donut). It shows the seats won by each political group in 2024. It keeps the rows in the order of the data (`sort_values=False`), so the groups sit left to right in the order they are listed, and gives every group its own color.
