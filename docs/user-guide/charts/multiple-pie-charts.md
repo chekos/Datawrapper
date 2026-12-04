@@ -24,6 +24,10 @@ chart = dw.MultiplePieChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="How people get to work" aria-label="Small multiple pie chart" id="datawrapper-chart-3SWcd" src="https://datawrapper.dwcdn.net/3SWcd/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 This example is drawn from the multiple pies in [Datawrapper's pie and donut chart examples](https://academy.datawrapper.de/article/188-examples-of-datawrapper-pie-donut-charts). It compares how many people in Germany and in Berlin are married, single, divorced or widowed. The pies show percentages, keep the slices in the order of the data (not largest first), use one custom color for each kind of marital status, and make the pies a little larger than the default.
