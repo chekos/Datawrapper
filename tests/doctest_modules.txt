@@ -46,3 +46,4 @@ datawrapper/charts/multiple_column.py
 datawrapper/charts/dot.py
 datawrapper/charts/multiple_line.py
 datawrapper/charts/pie.py
+datawrapper/charts/donut.py

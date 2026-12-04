@@ -364,6 +364,81 @@
       }
     },
     {
+      "path": "donut/land-use-germany-basic.json",
+      "type": "d3-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/7J3x4/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 65,
+        "key_settings": [
+          "base-color",
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "donut/land-use-germany-howto.json",
+      "type": "d3-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ibefU/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 66,
+        "key_settings": [
+          "base-color",
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "donut/land-use-germany-labels.json",
+      "type": "d3-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/6uVIn/8/",
+      "version": 8,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 64,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "donut/trump-tweeting-locations.json",
+      "type": "d3-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/s2ThD/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 7,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 53,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
       "path": "dot/energy-emissions.json",
       "type": "d3-dot-plot",
       "source": "Datawrapper published example",

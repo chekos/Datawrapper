@@ -9,6 +9,7 @@ from .bar import BarChart, BarOverlay
 from .base import BaseChart
 from .bullet_bar import BulletBarChart
 from .column import ColumnChart
+from .donut import DonutChart
 from .dot import DotPlot
 from .enums import (
     ArrowHead,
@@ -125,6 +126,7 @@ __all__ = (
     "DataChangeList",
     "DateFormat",
     "Describe",
+    "DonutChart",
     "DotPlot",
     "GridDisplay",
     "GridDisplayMixin",

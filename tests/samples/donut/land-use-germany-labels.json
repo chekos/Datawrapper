@@ -1,0 +1,212 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "square km": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km&#178;",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Umweltbundesamt",
+            "source-url": "https://www.umweltbundesamt.de/daten/flaeche-boden-land-oekosysteme/flaeche/struktur-der-flaechennutzung#textpart-1",
+            "intro": "How are the 357,580 km² used that cover the territory of Germany?",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "group": {
+              "text": "Other",
+              "num_slices": 5
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "is_donut": true,
+            "labeling": "right",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 85,
+              "outside_labels": 50
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": true,
+              "position": "right",
+              "label_values": true
+            },
+            "base_color": 6,
+            "slice_order": "descending",
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "show_percent": true,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Water": "#62a0bd",
+                "Forest": "#468340",
+                "Other land": "#989898",
+                "Agriculture": "#97cb7c",
+                "Housing & traffic": "#bf9988"
+              }
+            },
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "rotation_angle": 0,
+            "donut_hole_size": 45,
+            "line-symbols-on": "both",
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "total_text": "Total",
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 120
+            },
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "total",
+              "enabled": true,
+              "total_text": "Total",
+              "custom_text": "",
+              "single_selected_row": 0
+            },
+            "group_text_locales": {
+              "de-CH": "Andere",
+              "de-DE": "Andere",
+              "en-US": "Other",
+              "es-ES": "Otros",
+              "fr-CH": "Autres",
+              "fr-FR": "Autres",
+              "it-IT": "Altro",
+              "sv-SE": "Ã–vriga"
+            },
+            "line-symbols-shape": "circle",
+            "total_text_locales": {
+              "de-CH": "Gesamt",
+              "de-DE": "Gesamt",
+              "en-US": "Total",
+              "es-ES": "Total",
+              "fi-FI": "YhteensÃ¤",
+              "fr-CH": "Total",
+              "fr-FR": "Total",
+              "it-IT": "Totale",
+              "sv-SE": "Totalt"
+            },
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "label_values_slices": true,
+            "line-symbols-opacity": 1,
+            "area-fill-color-below": "#cccccc",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": {
+            "slices": "square km"
+          },
+          "publish": {
+            "embed-width": 504,
+            "embed-height": 386,
+            "blocks": {},
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 147,
+              "height": 115,
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 604,
+              "height": 499,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Land use in Germany\" aria-label=\"Donut Chart\" id=\"datawrapper-chart-6uVIn\" src=\"https://datawrapper.dwcdn.net/6uVIn/8/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"386\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Land use in Germany\" aria-label=\"Donut Chart\" id=\"datawrapper-chart-6uVIn\" src=\"https://datawrapper.dwcdn.net/6uVIn/8/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"504\" height=\"386\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:386px\" id=\"datawrapper-vis-6uVIn\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/6uVIn/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-6uVIn\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/6uVIn/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 287,
+            "embed-heights": {
+              "100": 725,
+              "200": 666,
+              "300": 624,
+              "400": 624,
+              "500": 607,
+              "700": 607,
+              "800": 607,
+              "900": 607,
+              "1000": 607
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Land use in Germany",
+        "publicId": "6uVIn",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "6uVIn",
+        "type": "d3-donuts",
+        "lastEditStep": 5,
+        "publishedAt": "2020-02-10T14:12:36.000Z",
+        "publicVersion": 8,
+        "forkable": true,
+        "isFork": false,
+        "createdAt": "2018-12-13T20:47:18.000Z",
+        "lastModifiedAt": "2025-01-30T10:44:23.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Kind of land\tsquare km\nHousing & traffic\t49254\nOther land\t11300\nAgriculture\t182637\nForest\t106170\nWater\t8219\n"
+}

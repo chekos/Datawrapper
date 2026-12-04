@@ -15,6 +15,7 @@ from datawrapper.charts import (
     BaseChart,
     BulletBarChart,
     ColumnChart,
+    DonutChart,
     DotPlot,
     GroupedBarChart,
     GroupedColumnChart,
@@ -457,6 +458,30 @@ def test_get_chart_pie_chart():
 
         assert isinstance(result, PieChart)
         assert result.chart_id == "pie01"
+
+
+def test_get_chart_donut_chart():
+    """Test get_chart returns DonutChart for d3-donuts."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "donut1",
+        "title": "Land use in Germany",
+        "type": "d3-donuts",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(DonutChart, "get") as mock_donut_get,
+    ):
+        mock_donut_chart = DonutChart(title="Land use in Germany")
+        mock_donut_chart.chart_id = "donut1"
+        mock_donut_get.return_value = mock_donut_chart
+
+        result = get_chart(chart_id="donut1")
+
+        assert isinstance(result, DonutChart)
+        assert result.chart_id == "donut1"
 
 
 def test_get_chart_range_plot():
