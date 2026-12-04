@@ -24,6 +24,62 @@ chart = dw.MultipleDonutChart(
 chart.create()
 ```
 
+## A detailed example
+
+This example comes from [Datawrapper's pie and donut chart examples](https://academy.datawrapper.de/article/188-examples-of-datawrapper-pie-donut-charts). It shows how the wealth of three countries splits between the poorest half, the next 40 percent and the richest tenth of adults. Each country column is one donut, and each row is one slice. It sets a color for every slice, makes the hole a little smaller, puts the smallest slice first (`slice_order="ascending"`), formats the values as percents, and writes the share of the first row under each donut.
+
+<iframe title="Who gets which slice of the pie?" aria-label="Multiple Donuts" id="datawrapper-chart-l1Q6p" src="https://datawrapper.dwcdn.net/l1Q6p/4/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+# Each country's shares of net personal wealth, in percent
+df = pd.DataFrame(
+    {
+        "Group": ["bottom 50%", "next 40%", "top 10%"],
+        "Denmark": [4.05, 45.69, 50.26],
+        "China": [6.32, 25.63, 68.05],
+        "USA": [0.96, 29.50, 69.54],
+    }
+)
+
+chart = dw.MultipleDonutChart(
+    # Chart title
+    title="Who gets which slice of the pie?",
+    # Introductory text
+    intro="How much of the wealth of a country do the poorest 50% own? How much do the top 10% own?",
+    # Data source attribution
+    source_name="World Inequality Database",
+    source_url="https://wid.world/data/",
+    # A note under the chart
+    notes="Data for 2024. Shares of net personal wealth among adults, with wealth split equally within couples.",
+    # Data from pandas DataFrame
+    data=df,
+    # One color for each slice name
+    color_category={
+        "bottom 50%": "#c71e1d",
+        "next 40%": "#f1e2c5",
+        "top 10%": "#15607a",
+    },
+    # A smaller hole, and the smallest slice first
+    donut_hole_size=40,
+    slice_order="ascending",
+    # Make the donuts fill more of their space and the grid cells narrower
+    pie_size=97,
+    min_column_width=115,
+    # Format the values as percents with at most one decimal
+    value_label_format="0.[0]%",
+    # Write the first row's share under each donut
+    group_value_label=True,
+    group_value_label_type="single",
+    group_value_label_row=0,
+)
+
+# Create the chart in Datawrapper
+chart.create()
+```
+
 ## The data
 
 One row for each slice and one number column for each donut. The first column holds the slice names, and the header of each number column becomes the title of its donut.
@@ -58,6 +114,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `color_key` | Show the color key. `color_key_position` puts it at the `"top"` or `"left"`. | `True` |
 | `donut_center_label` | Write the total (or one chosen row) in the hole of each donut. | `False` |
 | `inside_labels` | Write labels inside the slices. | `True` |
+| `pie_size`, `min_column_width` | How much of its space each donut fills (a percent), and the narrowest a donut's cell in the grid can be (pixels). | `75`, `120` |
+| `group_value_label` | Write a value under each donut: the `"total"`, or one chosen row (`group_value_label_type="single"` with `group_value_label_row`). | `False` |
 | `value_label_format` | How the values are formatted, such as `"0%"`. | `"0,0.[00]"` |
 
 ## Reference
