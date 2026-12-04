@@ -28,6 +28,7 @@ PINNED = {
     "area": (145, 0),
     "arrow": (160, 1),  # range-annotations[].isValid: see design-notes.md
     "bar": (85, 0),
+    "bullet_bar": (140, 0),
     "column": (78, 0),
     "dot": (114, 0),
     "grouped_bar": (142, 0),

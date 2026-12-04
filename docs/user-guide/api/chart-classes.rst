@@ -57,6 +57,13 @@ Dot Plot
    :inherited-members:
    :show-inheritance:
 
+Bullet Bar Chart
+----------------
+.. autoclass:: BulletBarChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Grouped Bar Chart
 -----------------
 .. autoclass:: GroupedBarChart

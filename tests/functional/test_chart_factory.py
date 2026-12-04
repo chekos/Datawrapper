@@ -13,6 +13,7 @@ from datawrapper.charts import (
     ArrowChart,
     BarChart,
     BaseChart,
+    BulletBarChart,
     ColumnChart,
     DotPlot,
     GroupedBarChart,
@@ -405,6 +406,31 @@ def test_get_chart_grouped_column_chart():
         assert isinstance(result, GroupedColumnChart)
         assert not isinstance(result, ColumnChart)
         assert result.chart_id == "gcol1"
+
+
+def test_get_chart_bullet_bar_chart():
+    """Test get_chart returns BulletBarChart (not BarChart) for d3-bars-bullet."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "bullet1",
+        "title": "Planned and actual costs",
+        "type": "d3-bars-bullet",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(BulletBarChart, "get") as mock_bullet_get,
+    ):
+        mock_bullet_chart = BulletBarChart(title="Planned and actual costs")
+        mock_bullet_chart.chart_id = "bullet1"
+        mock_bullet_get.return_value = mock_bullet_chart
+
+        result = get_chart(chart_id="bullet1")
+
+        assert isinstance(result, BulletBarChart)
+        assert not isinstance(result, BarChart)
+        assert result.chart_id == "bullet1"
 
 
 def test_get_chart_with_access_token():

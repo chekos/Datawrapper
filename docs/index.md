@@ -22,6 +22,7 @@ caption: Chart types
 user-guide/charts/area-charts.md
 user-guide/charts/arrow-charts.md
 user-guide/charts/bar-charts.md
+user-guide/charts/bullet-bar-charts.md
 user-guide/charts/column-charts.md
 user-guide/charts/dot-plots.md
 user-guide/charts/grouped-bar-charts.md

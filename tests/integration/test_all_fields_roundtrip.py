@@ -28,6 +28,7 @@ from datawrapper.charts import AreaChart
 from datawrapper.charts.arrow import ArrowRangeAnnotation, ArrowTextAnnotation
 from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
+from datawrapper.charts.bullet_bar import BulletBarTextAnnotation
 from datawrapper.charts.dot import DotTextAnnotation
 from datawrapper.charts.grouped_bar import GroupedBarTextAnnotation
 from datawrapper.charts.grouped_column import (
@@ -157,9 +158,15 @@ CLASS_VALUE_OVERRIDES[("GroupedColumnChart", "range_annotations")] = [
         type="x", x0="2019", x1="2020", y_axis="y", pattern={"type": "diagonal-up"}
     )
 ]
+CLASS_VALUE_OVERRIDES[("BulletBarChart", "text_annotations")] = [
+    BulletBarTextAnnotation(
+        text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2
+    )
+]
 for _class in CHART_CLASSES:
     if _class.__name__ not in (
         "GroupedBarChart",
+        "BulletBarChart",
         "SplitBarChart",
     ) and _class.__name__ not in (
         "GroupedColumnChart",

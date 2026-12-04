@@ -141,6 +141,7 @@ LIBRARY_ONLY_COUNTS = {
     "StackedColumnChart": 9,
     "SplitBarChart": 9,
     "GroupedColumnChart": 4,
+    "BulletBarChart": 14,
     "ArrowChart": 4,
     "ColumnChart": 7,
     "LineChart": 6,

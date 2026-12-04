@@ -36,6 +36,7 @@ datawrapper/charts/bar.py
 datawrapper/charts/column.py
 datawrapper/charts/stacked_bar.py
 datawrapper/charts/stacked_column.py
+datawrapper/charts/bullet_bar.py
 datawrapper/charts/grouped_bar.py
 datawrapper/charts/split_bar.py
 datawrapper/charts/grouped_column.py

@@ -213,6 +213,94 @@
       }
     },
     {
+      "path": "bullet_bar/commute-by-travel-mode.json",
+      "type": "d3-bars-bullet",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/rLW9b/6/",
+      "version": 6,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 43,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "bullet_bar/olympics-excitement.json",
+      "type": "d3-bars-bullet",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/vquWw/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 60,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "bullet_bar/project-budget-overruns.json",
+      "type": "d3-bars-bullet",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Dig4F/4/",
+      "version": 4,
+      "captured": "2026-12-04",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 45,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "bullet_bar/web-tracking-reach.json",
+      "type": "d3-bars-bullet",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/jF4eR/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 15,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 77,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
       "path": "column/claims.json",
       "type": "column-chart",
       "source": "not recorded (captured before the manifest existed)",

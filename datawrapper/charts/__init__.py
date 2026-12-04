@@ -2,6 +2,7 @@ from .area import AreaChart
 from .arrow import ArrowChart, ArrowRangeAnnotation, ArrowTextAnnotation
 from .bar import BarChart, BarOverlay
 from .base import BaseChart
+from .bullet_bar import BulletBarChart, BulletBarTextAnnotation
 from .column import ColumnChart
 from .dot import DotPlot, DotTextAnnotation
 from .enums import (
@@ -109,6 +110,8 @@ __all__ = (
     "BarChart",
     "BarOverlay",
     "BaseChart",
+    "BulletBarChart",
+    "BulletBarTextAnnotation",
     "ColumnChart",
     "ColumnFormat",
     "ColumnFormatList",

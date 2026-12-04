@@ -47,6 +47,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `MultipleLineRangeAnnotation`), and the tooltip settings. Charts of this type used to
   come back from `get_chart` as the plain base chart. It is built from eight of Datawrapper's own
   published example charts.
+- Bullet bar charts: the new `BulletBarChart` class for Datawrapper's `d3-bars-bullet`
+  type (a thin bar drawn inside a wider bar, to compare two numbers in the same unit).
+  It adds `base_color2` for the inner bar and `BulletBarTextAnnotation` notes, placed by
+  `row_index` and `row_offset`. It was built from four real published examples. See
+  [BulletBarChart](user-guide/charts/bullet-bar-charts.md).
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import
@@ -56,7 +61,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   example stays below it under "A detailed example". New chart types must have the same
   short example; `tests/unit/test_chart_class_contract.py` checks that it is the first
   section, that it is short, and that the docs example checker runs it.
-- `tooltip_legacy` on scatter plots. Four of the five real scatter sample charts carry
+- `tooltip_legacy` on scatter plots. Four of the four real scatter sample charts carry
   Datawrapper's old-style tooltip (`tooltip.legacy`: a title, a body and one entry per
   data column). Reading and saving such a chart used to drop it. It is now kept as a
   plain dictionary and written back exactly as read. A new chart does not get one, and it

@@ -137,6 +137,17 @@ instead of by a y position.
    :members:
    :show-inheritance:
 
+Bullet Bar Annotations
+----------------------
+.. currentmodule:: datawrapper.charts.bullet_bar
+
+A bullet bar chart is a stack of rows, so its text annotations are placed by row
+index and row offset instead of by a y position.
+
+.. autoclass:: BulletBarTextAnnotation
+   :members:
+   :show-inheritance:
+
 Grouped Bar Annotations
 -----------------------
 .. currentmodule:: datawrapper.charts.grouped_bar

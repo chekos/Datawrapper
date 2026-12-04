@@ -6,6 +6,7 @@ from datawrapper.charts import (
     AreaChart,
     ArrowChart,
     BarChart,
+    BulletBarChart,
     ColumnChart,
     DotPlot,
     GroupedBarChart,
@@ -22,6 +23,7 @@ from datawrapper.charts.base import BaseChart
     "chart_class",
     [
         BarChart,
+        BulletBarChart,
         GroupedBarChart,
         SplitBarChart,
         StackedBarChart,
