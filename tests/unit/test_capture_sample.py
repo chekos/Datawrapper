@@ -246,3 +246,76 @@ def test_describe_counts_what_a_sample_exercises():
     assert facts["overlays"] == 0
     assert facts["key_settings"] == ["sort-bars"]
     assert facts["visualize_settings_set"] == 4
+
+
+def test_dry_run_prints_the_title_type_and_version(web, tmp_path, capsys):
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path, dry_run=True)
+    err = capsys.readouterr().err
+    assert "'Test'" in err
+    assert "type d3-bars" in err
+    assert "version 3" in err
+
+
+def test_tables_are_saved_with_lf_endings_and_a_final_newline(web, tmp_path):
+    web["https://datawrapper.dwcdn.net/abc12/3/dataset.csv"] = b"A,B\r\nx,1\r\ny,2"
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    saved = (tmp_path / "newclass" / "demo.csv").read_bytes()
+    assert saved == b"A,B\nx,1\ny,2\n"
+    raw = json.loads((tmp_path / "newclass" / "demo.json").read_text())
+    assert raw["data"] == "A,B\nx,1\ny,2\n"
+
+
+def test_normalize_table_leaves_a_clean_table_alone():
+    assert capture_sample.normalize_table("a\n1\n") == "a\n1\n"
+    assert capture_sample.normalize_table("a\r1") == "a\n1\n"
+
+
+def test_refuses_an_annotation_with_empty_text(web, tmp_path):
+    chart = make_chart()
+    chart["metadata"]["visualize"]["text-annotations"] = [
+        {"text": "fine"},
+        {"text": ""},
+    ]
+    web["https://datawrapper.dwcdn.net/abc12/3/"] = make_page(chart).encode()
+    with pytest.raises(capture_sample.CaptureError, match="annotation 2 has no text"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    assert not (tmp_path / "newclass").exists()
+
+
+def test_empty_annotation_text_is_saved_with_the_override_flag(web, tmp_path):
+    chart = make_chart()
+    chart["metadata"]["visualize"]["text-annotations"] = {"a": {"text": ""}}
+    web["https://datawrapper.dwcdn.net/abc12/3/"] = make_page(chart).encode()
+    capture_sample.capture("abc12", "newclass", "demo", tmp_path, allow_unloadable=True)
+    assert (tmp_path / "newclass" / "demo.json").exists()
+
+
+def test_refuses_a_table_the_reader_and_the_older_parser_read_differently(
+    web, tmp_path, monkeypatch
+):
+    monkeypatch.setattr(
+        capture_sample, "reader_difference", lambda text: "they disagree"
+    )
+    with pytest.raises(capture_sample.CaptureError, match="read two ways"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+
+
+def test_a_dry_run_also_refuses_a_sample_that_would_not_load(web, tmp_path, capsys):
+    web["https://datawrapper.dwcdn.net/abc12/3/dataset.csv"] = b"\n\n\n"
+    with pytest.raises(capture_sample.CaptureError):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path, dry_run=True)
+    assert "'Test'" in capsys.readouterr().err
+
+
+def test_the_real_reader_check_accepts_a_plain_table():
+    assert capture_sample.reader_difference("a,b\n1,2\n3,4\n") is None
+    assert capture_sample.find_load_problems({}, "a,b\n1,2\n") == []
+
+
+def test_main_accepts_the_override_flag(web, tmp_path):
+    chart = make_chart()
+    chart["metadata"]["visualize"]["text-annotations"] = [{"text": ""}]
+    web["https://datawrapper.dwcdn.net/abc12/3/"] = make_page(chart).encode()
+    args = ["abc12", "newclass", "demo", "--out", str(tmp_path)]
+    assert capture_sample.main(args) == 1
+    assert capture_sample.main([*args, "--allow-unloadable"]) == 0

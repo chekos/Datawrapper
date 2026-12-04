@@ -37,7 +37,7 @@ saves, draws what Datawrapper draws, and cannot skip any check without a test fa
    bullet bars, grouped columns and multiple lines each have an examples page under
    `datawrapper.de/docs/`), the docs how-to page, and the blog. One page can mix types: the
    dot plot page had twelve charts and eight were range plots. So probe every id with
-   `capture_sample.py CHART_ID FOLDER NAME --dry-run`, which prints the chart's type, and keep
+   `capture_sample.py CHART_ID FOLDER NAME --dry-run`, which prints the chart's title, type and version, and keep
    only the ids of your type.
 4. **Ask about credits.** Live checks spend Datawrapper API credits. Ask the maintainer
    how many charts you may create before you start.
@@ -68,7 +68,9 @@ uv run python scripts/capture_sample.py CHART_ID FOLDER NAME --dry-run
 uv run python scripts/capture_sample.py CHART_ID FOLDER NAME
 ```
 
-Name each sample after what the chart shows, in lower case with dashes (`nuclear-power`).
+Name each sample after what the chart shows, in lower case with dashes (`nuclear-power`);
+the dry run prints the chart's title so you can choose the name before you capture. The CSV
+is saved with plain line endings and a final newline.
 `FOLDER` is the class name in lower snake case without "Chart" or "Plot" (a class
 called `GroupedBarChart` uses `grouped_bar`); the script warns that it is a new folder. The script removes
 account identifiers, writes `<name>.json` and `<name>.csv`, and adds the sample to
@@ -81,7 +83,9 @@ Three things to check on every sample before you build on it:
 
 - **Does it load?** Real published charts sometimes fail to load: a text annotation with
   empty text, a blank first CSV header, or a tab-separated header the older reader misreads
-  (`test_reader_matches_previous_parser` fails). Do not add a special case or a new
+  (`test_reader_matches_previous_parser` fails). `capture_sample.py` checks the annotation
+  text and runs that same reader check, and refuses the chart with a plain message
+  (`--allow-unloadable` overrides it; do not). Do not add a special case or a new
   exception for it. Choose another sample, and drop the broken one before you add the
   manifest entry (dropping it later changes the manifest and the coverage numbers).
 - **`transpose`.** Samples differ in `metadata.data.transpose`. An example built from a

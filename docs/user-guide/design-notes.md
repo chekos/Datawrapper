@@ -224,6 +224,9 @@ against what Datawrapper itself saves. See `tests/samples/README.md` and
 To add a sample, run `scripts/capture_sample.py` on a chart from one of Datawrapper's
 published example pages. It saves the settings and the real data table, removes account
 identifiers, and records where the sample came from in `tests/samples/manifest.json`.
+A `--dry-run` prints the chart's title, type and version and writes nothing. The script
+refuses a chart that would not load (empty annotation text, a data table the reader and the
+older parser read differently).
 `scripts/sample_coverage.py` shows how much of what the samples use each chart class
 understands. The steps and rules are in `tests/samples/README.md`.
 
