@@ -5,7 +5,8 @@ already have. The [changelog](../changelog.md) has the complete list.
 
 The changes come in three groups: [what you must change](#what-you-must-change) so
 your code keeps working, [what looks different](#what-looks-different) in charts you
-build or save, and [what is new](#new).
+build or save, and [what is new](#new). If you add chart types to the library, see
+[for people who add chart types](#for-people-who-add-chart-types).
 
 ## What you must change
 
@@ -114,11 +115,17 @@ except (FailedRequestError, InvalidRequestError) as error:
 ```
 
 If you caught `AssertionError` to detect a reply without a chart type, catch
-`InvalidRequestError` instead.
+`InvalidRequestError` instead. (`get_chart()` checks the type itself first and raises
+`ValueError` for a chart with no type, as before.)
 
 `publish()` follows the same rule: a failed request raises `FailedRequestError` or
 `InvalidRequestError` instead of a bare `Exception`, and every error carries the
 original problem as its cause. `except Exception` still works.
+
+The legacy client's `update_my_account()`, `update_my_settings()`, `update_workspace()`,
+`update_workspace_team()`, `update_user()` and `update_settings()` do the same: when the
+updates are empty, or a password change is missing its partner, they raise
+`InvalidRequestError` instead of a bare `Exception`.
 
 `Datawrapper.get_workspace_team_members` is refused by Datawrapper when you call it with
 an API token (the answer is a 401 "Session not found": the endpoint only works for a
@@ -126,6 +133,45 @@ logged-in website session). It now raises `InvalidRequestError` with a plain mes
 that says so, and `FailedRequestError` has a `status_code`. Nothing you could do with an
 API token worked before, so there is nothing to change except any `except` clause that
 relied on the old error type.
+
+### `custom`, `raw_metadata` and `transformations` must hold plain JSON
+
+These three settings are now checked when you build the chart, and again when you set
+them later. They may hold only what JSON can hold: text, numbers, true or false, `None`,
+lists, and dictionaries with text keys. Before, anything was accepted and the problem
+only showed up when the chart was sent.
+
+```python
+import datetime
+
+# Before: accepted, then failed when the chart was sent to Datawrapper
+chart = dw.BarChart(title="...", data=data, custom={"when": datetime.date(2024, 1, 1)})
+
+# Now: pydantic's ValidationError (a ValueError) right away:
+#   custom.when: input was not a valid JSON value
+# Turn the value into text yourself
+chart = dw.BarChart(title="...", data=data, custom={"when": "2024-01-01"})
+```
+
+What you will see: a `datetime`, a `date`, a `set` or a DataFrame inside `custom` or
+`raw_metadata` raises the error above, and so does a dictionary key that is not text.
+A dictionary given as `transformations` is read as a `Transform` object first. Keys it
+knows (`column-format`, for example) are checked, and a wrong value under one raises. Keys
+it does not know are dropped quietly, so a `datetime` stored under an unknown key is
+not an error but is also not kept.
+
+### `serialize_model()` is typed as a JSON dictionary
+
+Every chart class, `BaseChart` included, now has `serialize_model()` typed as a
+dictionary of JSON values. Running code is not affected. If you annotate the result for a
+type checker, use `Mapping[str, object]` or `dict[str, Any]`. `dict[str, object]` is
+rejected, because a dictionary of JSON values cannot be assigned to it.
+
+```python
+from collections.abc import Mapping
+
+settings: Mapping[str, object] = chart.serialize_model()
+```
 
 ### The install extras `dev`, `test` and `docs` are gone
 
@@ -275,8 +321,33 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
 
 ## Other changes you may notice
 
-- **Multiple-column charts load as `MultipleColumnChart`.** `get_chart()` used to fall
-  back to the generic `BaseChart` for them.
+- **Multiple-column and grouped bar charts load as their own classes.** `get_chart()`
+  used to fall back to the generic `BaseChart` (with a warning) for both. It now returns
+  `MultipleColumnChart` for `multiple-columns` and `GroupedBarChart` for
+  `d3-bars-grouped`, so their settings are fields you can read and change.
+- **Switched-off connector lines are kept.** On area charts and scatter plots, a text
+  annotation that Datawrapper saved with a connector line turned off used to read with
+  `connector_line` set to `None`. It is now a `StoredConnectorLine` with `enabled=False`,
+  and is written back as stored. The picture does not change. Code that tests
+  `annotation.connector_line is None` to mean "no visible line" should also check
+  `connector_line.enabled`. (`StoredConnectorLine` is in
+  `datawrapper.charts.models.text_annotations`.)
+- **Line chart label margin is kept.** A line chart whose label margin was set in the
+  Datawrapper editor (saved as `labelMargin`) now reads it into `label_margin`. Before,
+  saving the chart through the library reset it to automatic.
+- **Scatter plots keep the old-style tooltip.** `tooltip_legacy` holds the tooltip block
+  some charts carry and writes it back exactly. A new chart does not get one.
+- **A setting of the wrong kind is ignored when a chart is read.** If Datawrapper sends
+  text where a number goes, or `null` where text goes, the field keeps its default and the
+  chart loads. Before, some of these stopped the load. For example, a bar chart whose
+  `thick` setting is the text `"yes"` loads with `thick_bars=False`, and a scatter plot
+  whose `max-size` is `"huge"` loads with `max_size=10`. The JSON the library saves is
+  unchanged.
+- **Column charts read a text `grid-lines` setting.** Datawrapper's own default is the
+  text `"show"`, and a chart saved with it (or `"hide"`, `"off"`, `"ticks"`) used to fail
+  with a validation error when fetched. It now loads with `y_grid=True`; only a stored
+  `false` turns the grid off.
+- **Area chart opacity of 0 is kept** instead of coming back as `0.8`.
 - **Settings the library does not model are kept** when you save a fetched chart.
   Before, saving could reset the number formatting under "Describe", switch
   `sharing.auto` off, and drop publish settings such as `edit-in-datawrapper`.
@@ -300,6 +371,10 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   charts, panel settings on multiple column charts, and axis, label and total settings
   on stacked bar charts. A chart that does not set them looks the same as before. The
   [changelog](../changelog.md) lists each one.
+- **Grouped bar charts:** the new `GroupedBarChart` class is for Datawrapper's
+  `d3-bars-grouped` type. It adds `value_label_visibility` and
+  `GroupedBarTextAnnotation` notes, placed by `row_index` and `row_offset`. See
+  [GroupedBarChart](charts/grouped-bar-charts.md).
 - **Arrow annotations:** `ArrowChart` has `text_annotations` and `range_annotations`
   (`ArrowTextAnnotation` and `ArrowRangeAnnotation`), which read and write the shape
   Datawrapper stores for arrow plots.
@@ -309,6 +384,23 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   one call. See [Exporting charts](exporting.md).
 - **Data:** `ChartDataReader` reads chart data, and `Datawrapper` takes an optional
   `data_reader`. See [Working with chart data](chart-data.md).
+
+## For people who add chart types
+
+If you work on the library itself, adding a chart type now has a written procedure and
+automatic checks. Start with [Adding a chart type](new-chart-types.md); the
+`new-chart-type` skill in `.claude/skills/new-chart-type/SKILL.md` is the short version
+for AI assistants. In short:
+
+- Chart classes are listed once, in `datawrapper/charts/registry.py`. A class added there
+  is held to the checks in `tests/unit/test_chart_class_contract.py` and
+  `tests/unit/test_ratchets.py` (limits such as the count of `Any` hints, which may only
+  go down), and `get_chart()` reads the same list.
+- A test compares each class's defaults with Datawrapper's own saved defaults.
+- Scripts capture sample charts, report how much of each sample a class understands, and
+  compare a new type with the closest class. Other scripts run live checks against the
+  real Datawrapper service with a budget of API credits; they are never part of the
+  normal test run.
 
 ## New requirements
 
