@@ -24,6 +24,10 @@ chart = dw.MultipleDonutChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Who owns the wealth?" aria-label="Small multiple donut chart" id="datawrapper-chart-bWf47" src="https://datawrapper.dwcdn.net/bWf47/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 This example comes from [Datawrapper's pie and donut chart examples](https://academy.datawrapper.de/article/188-examples-of-datawrapper-pie-donut-charts). It shows how the wealth of three countries splits between the poorest half, the next 40 percent and the richest tenth of adults. Each country column is one donut, and each row is one slice. It sets a color for every slice, makes the hole a little smaller, puts the smallest slice first (`slice_order="ascending"`), formats the values as percents, and writes the share of the first row under each donut.
