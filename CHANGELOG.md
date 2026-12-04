@@ -253,6 +253,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Fetching an area chart whose `area-opacity` is text that is not a number (for example
+  `"high"`) no longer raises `ValueError`. Like every other setting with a wrong-kind value,
+  it is ignored and the default of 0.5 applies. Numbers, numeric text such as `"0.3"`, `0`,
+  `null` and empty text behave as before.
 - Multiple column charts: a chart that saves `independentYScales` as a plain true or
   false now keeps the rounding choice stored beside it (`independentYScalesRounded`)
   instead of resetting it to rounded. Charts saved with the object form read as before.

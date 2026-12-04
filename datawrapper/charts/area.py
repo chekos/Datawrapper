@@ -357,8 +357,13 @@ class AreaChart(
             if opacity is not None:
                 init_data["area_opacity"] = float(opacity)
             else:
+                # Text that is not a number (for example "high") is a wrong-kind
+                # value, so it is ignored and the default applies.
                 text = visualize.get_str("area-opacity")
-                init_data["area_opacity"] = float(text) if text else 0.5
+                try:
+                    init_data["area_opacity"] = float(text) if text else 0.5
+                except ValueError:
+                    init_data["area_opacity"] = 0.5
 
         # Parse color-category using utility
         color_data = ColorCategory.deserialize(visualize.get("color-category"))
