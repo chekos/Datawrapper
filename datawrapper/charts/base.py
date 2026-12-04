@@ -143,8 +143,17 @@ class BaseChart(BaseModel):
         description="The data to use for the chart",
     )
 
-    #: The metadata options for the data columns in the "Check and Describe" tab
-    transformations: Transform | JsonObject = Field(default_factory=Transform)
+    #: The metadata options for the data columns in the "Check and Describe" tab.
+    #: A dictionary is read as a ``Transform``. Keys it does not know are dropped,
+    #: with an "unrecognized transformations key(s)" warning.
+    transformations: Transform | JsonObject = Field(
+        default_factory=Transform,
+        description=(
+            'The metadata options for the data columns in the "Check and Describe" '
+            "tab. A dictionary is read as a Transform; keys it does not know are "
+            "dropped with a warning."
+        ),
+    )
 
     #
     # Description
@@ -591,7 +600,25 @@ class BaseChart(BaseModel):
             return data
 
         if "transformations" in data and isinstance(data["transformations"], dict):
-            data["transformations"] = Transform.model_validate(data["transformations"])
+            transformations = data["transformations"]
+            # Only a dictionary you pass in is checked. Reading a chart from
+            # Datawrapper hands over a ready-made Transform, which skips this.
+            known = {
+                key
+                for name, info in Transform.model_fields.items()
+                for key in (name, info.alias)
+                if key
+            }
+            dropped = sorted(str(key) for key in transformations if key not in known)
+            if dropped:
+                warnings.warn(
+                    f"{cls.__name__} received unrecognized transformations key(s): "
+                    f"{', '.join(dropped)}. These keys will be ignored. Check for "
+                    f"typos or refer to the documentation for valid keys.",
+                    UserWarning,
+                    stacklevel=2,
+                )
+            data["transformations"] = Transform.model_validate(transformations)
 
         return data
 

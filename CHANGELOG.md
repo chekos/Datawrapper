@@ -131,6 +131,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- A dictionary given as `transformations` now warns when it holds keys the library does not
+  know ("unrecognized transformations key(s)", once per call). Those keys were already
+  dropped, but quietly, so a typo such as `colum-format` went unnoticed. Nothing is
+  rejected, and charts read from Datawrapper never warn.
 - Better type hints for editors across all chart classes: the `Any` type hints in the
   chart code dropped from 219 to 39. Settings dictionaries are now typed as dictionaries
   of JSON values instead of `Any`, so `serialize_model()` on every chart class
