@@ -66,6 +66,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `reverse_order` | Reverse the order of the rows. | `False` |
 | `range_extent` | How the axis range is chosen. | `"nice"` |
 | `custom_range` | Set the minimum and maximum of the axis. | none |
+| `axis_label_format` | How the axis labels are formatted. | not set |
 | `custom_grid_lines` | Where to draw grid lines, as a list of numbers. | none |
 | `tick_position` | Put the axis labels at the `"top"` or `"bottom"`. | `"bottom"` |
 | `value_label_format` | How the value labels are formatted. | `"0,0.[00]"` |

@@ -386,6 +386,13 @@ class DotPlot(
             for item in v or []
         ]
 
+    #: The format of the axis labels (not written unless set)
+    axis_label_format: DateFormat | NumberFormat | str | None = Field(
+        default=None,
+        alias="axis-label-format",
+        description="The format of the axis labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings. Not saved unless set.",
+    )
+
     #: The type of range on the x-axis
     range_extent: Literal["nice", "custom", "data"] = Field(
         default="nice",
@@ -466,6 +473,8 @@ class DotPlot(
             visualize["sort-bars"] = self.sort_bars
         if self.sort_by is not None:
             visualize["sort-by"] = self.sort_by
+        if self.axis_label_format is not None:
+            visualize["axis-label-format"] = self.axis_label_format
         if self.value_label_visibility is not None:
             visualize["value-label-visibility"] = self.value_label_visibility
 
@@ -526,6 +535,7 @@ class DotPlot(
                     # Customize dots
                     "reverse_order": visualize.get_bool("reverse-order"),
                     "highlight_range": visualize.get_bool("highlight-range"),
+                    "axis_label_format": visualize.get_str("axis-label-format"),
                     "show_color_key": visualize.get_bool("show-color-key"),
                     "stack_color_legend": visualize.get_bool("stack-color-legend"),
                     "sort_bars": visualize.get_bool("sort-bars"),
