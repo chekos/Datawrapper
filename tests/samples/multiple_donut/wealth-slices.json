@@ -1,0 +1,144 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "World Inequality Database",
+            "source-url": "https://wid.world/data/",
+            "intro": "How much of the wealth of a country do the poorest 50% own? How much do the top 10% own?",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/l1Q6p",
+              "auto": false
+            },
+            "group": {
+              "num_slices": 5
+            },
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 97
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": true,
+              "position": "top"
+            },
+            "base-color": 0,
+            "slice_order": "ascending",
+            "show_percent": false,
+            "inside_labels": {
+              "enabled": true
+            },
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "top 10%": "#15607a",
+                "next 40%": "#f1e2c5",
+                "bottom 50%": "#c71e1d"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "outside_labels": {
+              "enabled": false
+            },
+            "color-by-column": true,
+            "donut_hole_size": 40,
+            "small_multiples": {
+              "group_value_label": {
+                "type": "single",
+                "enabled": true,
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 115
+            },
+            "text-annotations": [],
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "total",
+              "enabled": false,
+              "single_selected_row": 0
+            },
+            "value-label-format": "0.[0]%"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 634,
+            "embed-height": 431,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Who gets which slice of the pie?\" aria-label=\"Small multiple donut chart\" id=\"datawrapper-chart-l1Q6p\" src=\"https://datawrapper.dwcdn.net/l1Q6p/4/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"431\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Who gets which slice of the pie?\" aria-label=\"Small multiple donut chart\" id=\"datawrapper-chart-l1Q6p\" src=\"https://datawrapper.dwcdn.net/l1Q6p/4/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"634\" height=\"431\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:431px\" id=\"datawrapper-vis-l1Q6p\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/l1Q6p/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-l1Q6p\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/l1Q6p/full.png\" alt=\"Who gets which slice of the pie? (Small multiple donut chart)\" /></noscript></div>"
+            },
+            "chart-height": 312,
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": "Data for 2024. Shares of net personal wealth among adults, with wealth split equally within couples."
+          },
+          "custom": {}
+        },
+        "title": "Who gets which slice of the pie?",
+        "publicId": "l1Q6p",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "l1Q6p",
+        "type": "d3-multiple-donuts",
+        "lastEditStep": 5,
+        "publishedAt": "2026-10-21T10:43:24.000Z",
+        "publicVersion": 4,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-10-21T10:32:15.000Z",
+        "lastModifiedAt": "2026-10-21T10:49:57.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Group,Denmark,China,USA\nbottom 50%,4.05,6.32,0.96\nnext 40%,45.69,25.63,29.50\ntop 10%,50.26,68.05,69.54\n"
+}

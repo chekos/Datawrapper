@@ -22,6 +22,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the colors of the slices, the narrowest column of the grid, and the label above each pie.
   It is built from four of Datawrapper's own published example charts and has its own
   page in the user guide.
+- `MultipleDonutChart`, a chart class for Datawrapper's multiple donuts chart
+  (`d3-multiple-donuts`), with a docs page. It draws one donut for each number column,
+  with the hole size, slice order, percent labels, grouping of small slices, a label in
+  each hole, a value label above each donut, and the color key. `get_chart` now returns a
+  `MultipleDonutChart` for these charts instead of a generic chart. It is built from seven
+  of Datawrapper's own example charts, which are the new samples in
+  `tests/samples/multiple_donut/`.
 - `RowTextAnnotation`, a text annotation for charts drawn as a stack of rows (bullet bar and
   grouped bar charts use it as it is). It is placed by `row_index` and `row_offset`
   instead of a `y` position. `ArrowTextAnnotation` and `SplitBarTextAnnotation` build on it.

@@ -89,6 +89,7 @@ from .multiple_column import (
     MultipleColumnYLineAnnotation,
     MultipleColumnYRangeAnnotation,
 )
+from .multiple_donut import MultipleDonutChart
 from .multiple_line import (
     MultipleLineAreaFill,
     MultipleLineChart,
@@ -153,6 +154,7 @@ __all__ = (
     "MultipleColumnXRangeAnnotation",
     "MultipleColumnYLineAnnotation",
     "MultipleColumnYRangeAnnotation",
+    "MultipleDonutChart",
     "MultipleLineAreaFill",
     "MultipleLineChart",
     "MultipleLineSymbols",

@@ -1,0 +1,556 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "IOMLlwUXcZ",
+                "row": 0,
+                "time": 1715325147760,
+                "value": "80% of agricultural land is used for producing meat & dairy",
+                "column": 1,
+                "ignored": false,
+                "previous": "Agriculture"
+              },
+              {
+                "id": "FXUulebb60",
+                "row": 0,
+                "time": 1715325158883,
+                "value": "<b>80%</b> of agricultural land is used for producing meat & dairy",
+                "column": 1,
+                "ignored": false,
+                "previous": "80% of agricultural land is used for producing meat & dairy"
+              },
+              {
+                "id": "XMJ5BmElhU",
+                "row": 0,
+                "time": 1715325201921,
+                "value": "<b style='background:'#ED217C>80%</b> of agricultural land is used for producing meat &amp; dairy",
+                "column": 1,
+                "ignored": false,
+                "previous": "<b>80%</b> of agricultural land is used for producing meat &amp; dairy"
+              },
+              {
+                "id": "spAuZi9WUT",
+                "row": 0,
+                "time": 1715325210677,
+                "value": "<b style=\"background:#ED217C\">80%</b> of agricultural land is used for producing meat &amp; dairy",
+                "column": 1,
+                "ignored": false,
+                "previous": "<b style=\"background:\">80%</b> of agricultural land is used for producing meat &amp; dairy"
+              },
+              {
+                "id": "jVZrrAjx2c",
+                "row": 0,
+                "time": 1715325217705,
+                "value": "<b style=\"color:white;background:#ED217C\">80%</b> of agricultural land is used for producing meat &amp; dairy",
+                "column": 1,
+                "ignored": false,
+                "previous": "<b style=\"background:#ED217C\">80%</b> of agricultural land is used for producing meat &amp; dairy"
+              },
+              {
+                "id": "Ibid0qKR04",
+                "row": 0,
+                "time": 1715325229073,
+                "value": "<b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing meat &amp; dairy",
+                "column": 1,
+                "ignored": false,
+                "previous": "<b style=\"color:white;background:#ED217C\">80%</b> of agricultural land is used for producing meat &amp; dairy"
+              },
+              {
+                "id": "LavNmDMx_2",
+                "row": 0,
+                "time": 1715325277380,
+                "value": "providing only 17% of calories, compared to 87 from veggies",
+                "column": 2,
+                "ignored": false,
+                "previous": "Calories"
+              },
+              {
+                "id": "M695zvbDSa",
+                "row": 0,
+                "time": 1715325290135,
+                "value": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to 87 from veggies",
+                "column": 2,
+                "ignored": false,
+                "previous": "providing only 17% of calories, compared to 87 from veggies"
+              },
+              {
+                "id": "w2nyBJnnP6",
+                "row": 0,
+                "time": 1715325302720,
+                "value": "<b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing <b>meat &amp; dairy</b>",
+                "column": 1,
+                "ignored": false,
+                "previous": "<b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing meat &amp; dairy"
+              },
+              {
+                "id": "b5rhGP6Kkt",
+                "row": 0,
+                "time": 1715325321032,
+                "value": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">87%</b> from veggies",
+                "column": 2,
+                "ignored": false,
+                "previous": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to 87 from veggies"
+              },
+              {
+                "id": "M2IbqBbg4I",
+                "row": 0,
+                "time": 1715325331544,
+                "value": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#FFC852\">87%</b> from veggies",
+                "column": 2,
+                "ignored": false,
+                "previous": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">87%</b> from veggies"
+              },
+              {
+                "id": "f65Lk8l2bB",
+                "row": 0,
+                "time": 1715325357290,
+                "value": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">87%</b> from veggies",
+                "column": 2,
+                "ignored": false,
+                "previous": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#FFC852\">87%</b> from veggies"
+              },
+              {
+                "id": "t_rz3SsreV",
+                "row": 0,
+                "time": 1715325388320,
+                "value": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggies",
+                "column": 2,
+                "ignored": false,
+                "previous": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">87%</b> from veggies"
+              },
+              {
+                "id": "MqUU3Y9Idv",
+                "row": 0,
+                "time": 1715325400146,
+                "value": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggie food",
+                "column": 2,
+                "ignored": false,
+                "previous": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggies"
+              },
+              {
+                "id": "ELe-q-keeb",
+                "row": 0,
+                "time": 1715325425183,
+                "value": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggie food",
+                "column": 3,
+                "ignored": false,
+                "previous": "Protein"
+              },
+              {
+                "id": "Pk7cseDG5d",
+                "row": 0,
+                "time": 1715325442365,
+                "value": "and <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein",
+                "column": 3,
+                "ignored": false,
+                "previous": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggie food"
+              },
+              {
+                "id": "uNrmnzRdOU",
+                "row": 0,
+                "time": 1715325467933,
+                "value": "...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggie food",
+                "column": 2,
+                "ignored": false,
+                "previous": "providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggie food"
+              },
+              {
+                "id": "mmEnG3Xa-I",
+                "row": 0,
+                "time": 1715325472572,
+                "value": "...and <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein",
+                "column": 3,
+                "ignored": false,
+                "previous": "and <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein"
+              },
+              {
+                "id": "v5Fzdd1PkM",
+                "row": 0,
+                "time": 1715325482530,
+                "value": "and just <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein",
+                "column": 3,
+                "ignored": false,
+                "previous": "...and <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein"
+              },
+              {
+                "id": "ws8Xm264NK",
+                "row": 0,
+                "time": 1715325537270,
+                "value": "<span style='line-height:1.3'><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing <b>meat &amp; dairy</b></span>",
+                "column": 1,
+                "ignored": false,
+                "previous": "<b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing <b>meat &amp; dairy</b>"
+              },
+              {
+                "id": "7HSOoDm2ov",
+                "row": 0,
+                "time": 1715325550104,
+                "value": "<span style=\"line-height:1.3\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggie food</span>",
+                "column": 2,
+                "ignored": false,
+                "previous": "...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggie food"
+              },
+              {
+                "id": "eIIlLTAimN",
+                "row": 0,
+                "time": 1715325556383,
+                "value": "<span style=\"line-height:1.3\">and just <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein</span>",
+                "column": 3,
+                "ignored": false,
+                "previous": "and just <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein"
+              },
+              {
+                "id": "1cX-QrrEKj",
+                "row": 0,
+                "time": 1715405700977,
+                "value": "<span style=\"line-height:1.3\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b>meat &amp; dairy</b></span>",
+                "column": 1,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing <b>meat &amp; dairy</b></span>"
+              },
+              {
+                "id": "npXjUqSowq",
+                "row": 0,
+                "time": 1715405728410,
+                "value": "<span style=\"line-height:1.3\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">meat &amp; dairy</b></span>",
+                "column": 1,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b>meat &amp; dairy</span>"
+              },
+              {
+                "id": "vtX3gNZL1I",
+                "row": 0,
+                "time": 1715405740170,
+                "value": "<span style=\"line-height:1.3\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing<br><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">meat &amp; dairy</b></span>",
+                "column": 1,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">meat &amp; dairy</b></span>"
+              },
+              {
+                "id": "kNua9QL6qc",
+                "row": 0,
+                "time": 1715405763840,
+                "value": "<span style=\"line-height:1.3\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">plant-based food</span>",
+                "column": 2,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from veggie food</span>"
+              },
+              {
+                "id": "lNFO0_pHAW",
+                "row": 0,
+                "time": 1715405779915,
+                "value": "<span style=\"line-height:1.3\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#FFC852\">plant-based food</b></span>",
+                "column": 2,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">plant-based food</b></span>"
+              },
+              {
+                "id": "ChGSWZFhw6",
+                "row": 0,
+                "time": 1715405789558,
+                "value": "<span style=\"line-height:1.3\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852\">plant-based food</b></span>",
+                "column": 2,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#FFC852\">plant-based food</b></span>"
+              },
+              {
+                "id": "S-k_TLPbSm",
+                "row": 0,
+                "time": 1715405808820,
+                "value": "<span style=\"line-height:1.4\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852\">plant-based food</b></span>",
+                "column": 2,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852\">plant-based food</b></span>"
+              },
+              {
+                "id": "KWy5ideLhf",
+                "row": 0,
+                "time": 1715405812262,
+                "value": "<span style=\"line-height:1.4\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing<br><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">meat &amp; dairy</b></span>",
+                "column": 1,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing<br><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">meat &amp; dairy</b></span>"
+              },
+              {
+                "id": "vVlpnDM4lY",
+                "row": 0,
+                "time": 1715426744978,
+                "value": "<span style=\"line-height:1.4\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852;white-space:nowrap\">plant-based food</b></span>",
+                "column": 2,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.4\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852\">plant-based food</b></span>"
+              },
+              {
+                "id": "Ay06GjCjNi",
+                "row": 0,
+                "time": 1715426783630,
+                "value": "<span style=\"line-height:1.3\">and just <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein</span>",
+                "column": 4,
+                "ignored": false,
+                "previous": "Emissions"
+              },
+              {
+                "id": "Eg_pisgs9A",
+                "row": 0,
+                "time": 1715426809395,
+                "value": "<span style=\"line-height:1.3\">while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of greenhouse gas emissions</span>",
+                "column": 4,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">and just <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein</span>"
+              },
+              {
+                "id": "6X7AQdchY9",
+                "row": 0,
+                "time": 1715426856336,
+                "value": "<span style=\"line-height:1.3\">...and just <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein</span>",
+                "column": 3,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">and just <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">38%</b> of protein</span>"
+              },
+              {
+                "id": "yjtFeOSP83",
+                "row": 0,
+                "time": 1715426861027,
+                "value": "<span style=\"line-height:1.3\">...while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of greenhouse gas emissions</span>",
+                "column": 4,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of greenhouse gas emissions</span>"
+              },
+              {
+                "id": "i66RzumQmj",
+                "row": 0,
+                "time": 1715426872788,
+                "value": "<span style=\"line-height:1.3\">...while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of greenhouse gas emissions.</span>",
+                "column": 4,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">...while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of greenhouse gas emissions</span>"
+              },
+              {
+                "id": "nHO2_zL2dn",
+                "row": 0,
+                "time": 1715426908732,
+                "value": "<span style=\"line-height:1.4\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852;white-space:nowrap\">plant-based</b> food</span>",
+                "column": 2,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.4\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852;white-space:nowrap\">plant-based food</b></span>"
+              },
+              {
+                "id": "jWGrBl-eUw",
+                "row": 0,
+                "time": 1715440211763,
+                "value": "<span style=\"line-height:1.3\">...while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of emissions.</span>",
+                "column": 4,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">...while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of greenhouse gas emissions.</span>"
+              },
+              {
+                "id": "ZrNR_tu4Js",
+                "row": 0,
+                "time": 1715440357501,
+                "value": "<span style=\"line-height:1.4\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of <b>agricultural land</b> is used for producing<br><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">meat &amp; dairy</b></span>",
+                "column": 1,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.4\"><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">80%</b> of agricultural land is used for producing<br><b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">meat &amp; dairy</b></span>"
+              },
+              {
+                "id": "xrKNajlmmI",
+                "row": 0,
+                "time": 1715440362837,
+                "value": "<span style=\"line-height:1.4\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of <b>calories</b>, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852;white-space:nowrap\">plant-based</b> food</span>",
+                "column": 2,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.4\">...providing only <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">17%</b> of calories, compared to <b style=\"padding: 1px 4px; border-radius: 5px;background:#FFC852\">83%</b> from <b style=\"padding: 1px 4px; border-radius: 5px; background:#FFC852;white-space:nowrap\">plant-based</b> food</span>"
+              },
+              {
+                "id": "OndSWLng3k",
+                "row": 0,
+                "time": 1715440369677,
+                "value": "<span style=\"line-height:1.3\">...while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of <b>emissions</b>.</span>",
+                "column": 4,
+                "ignored": false,
+                "previous": "<span style=\"line-height:1.3\">...while causing <b style=\"padding: 1px 4px; border-radius: 5px; color:white;background:#ED217C\">65%</b> of emissions.</span>"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Protein": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "Elana Levin Schtulberg, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/vMMdu",
+              "auto": false
+            },
+            "group": {
+              "num_slices": 5
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 75,
+              "outside_labels": 50
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": false,
+              "position": "top",
+              "label_values": false
+            },
+            "base-color": 0,
+            "slice_order": "descending",
+            "label-colors": false,
+            "label-margin": 0,
+            "show_percent": false,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Plant-based": "#ffc852",
+                "Meat & Dairy": "#ed217c"
+              },
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "plotHeightMode": "fixed",
+            "rotation_angle": 0,
+            "color-by-column": true,
+            "connector-lines": true,
+            "donut_hole_size": 51,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 126
+            },
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "single",
+              "enabled": false,
+              "custom_text": "",
+              "single_selected_row": 0
+            },
+            "value-label-format": "0%",
+            "y-grid-label-align": "left",
+            "label_values_slices": true
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 234,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"\" aria-label=\"Multiple Donuts\" id=\"datawrapper-chart-gQGpQ\" src=\"https://datawrapper.dwcdn.net/gQGpQ/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"234\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"\" aria-label=\"Multiple Donuts\" id=\"datawrapper-chart-gQGpQ\" src=\"https://datawrapper.dwcdn.net/gQGpQ/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"234\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:234px\" id=\"datawrapper-vis-gQGpQ\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/gQGpQ/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-gQGpQ\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/gQGpQ/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 234
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "date": "",
+            "monet": "",
+            "bfs-id": "",
+            "caption": "",
+            "subhead": "",
+            "copyright": "",
+            "LI-research": false,
+            "redBackground": false,
+            "graphic-number": ""
+          }
+        },
+        "title": "",
+        "publicId": "gQGpQ",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "gQGpQ",
+        "type": "d3-multiple-donuts",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:41:50.000Z",
+        "lastModifiedAt": "2025-06-12T07:58:16.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Source\tAgriculture\tCalories\tProtein\tEmissions\nMeat & Dairy\t80\t17\t38\t65\nPlant-based\t20\t83\t62\t35\n"
+}

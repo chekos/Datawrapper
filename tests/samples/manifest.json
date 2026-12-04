@@ -1907,6 +1907,143 @@
           "custom-range-y"
         ]
       }
+    },
+    {
+      "path": "multiple_donut/hydrogen-atoms.json",
+      "type": "d3-multiple-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/zvskQ/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 42,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 65,
+        "key_settings": [
+          "base-color",
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "multiple_donut/married-germans-berliners.json",
+      "type": "d3-multiple-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/vlBXp/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 50,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "multiple_donut/nonviolent-campaigns.json",
+      "type": "d3-multiple-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/UNzca/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 72,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "multiple_donut/partners-told-i-love-you.json",
+      "type": "d3-multiple-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/jGfKb/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 11,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 85,
+        "key_settings": [
+          "color-by-column",
+          "highlighted-series"
+        ]
+      }
+    },
+    {
+      "path": "multiple_donut/meat-dairy-vs-plant-based.json",
+      "type": "d3-multiple-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/gQGpQ/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 2,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 33,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "multiple_donut/wealth-slices.json",
+      "type": "d3-multiple-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/l1Q6p/4/",
+      "version": 4,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 21,
+        "key_settings": [
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "multiple_donut/website-background-loads.json",
+      "type": "d3-multiple-donuts",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/utp2A/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 44,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
     }
   ]
 }

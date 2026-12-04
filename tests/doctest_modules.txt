@@ -44,6 +44,7 @@ datawrapper/charts/range_plot.py
 datawrapper/charts/models/settings.py
 datawrapper/charts/multiple_column.py
 datawrapper/charts/dot.py
+datawrapper/charts/multiple_donut.py
 datawrapper/charts/multiple_line.py
 datawrapper/charts/pie.py
 datawrapper/charts/donut.py

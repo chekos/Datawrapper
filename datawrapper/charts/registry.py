@@ -19,6 +19,7 @@ from .grouped_bar import GroupedBarChart
 from .grouped_column import GroupedColumnChart
 from .line import LineChart
 from .multiple_column import MultipleColumnChart
+from .multiple_donut import MultipleDonutChart
 from .multiple_line import MultipleLineChart
 from .multiple_pie import MultiplePieChart
 from .pie import PieChart
@@ -48,6 +49,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-pies": PieChart,
     "d3-donuts": DonutChart,
     "d3-multiple-pies": MultiplePieChart,
+    "d3-multiple-donuts": MultipleDonutChart,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

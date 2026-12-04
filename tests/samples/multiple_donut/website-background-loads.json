@@ -1,0 +1,183 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": true,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Ghostery / whotracks.me (Dec 2024)",
+            "source-url": "https://github.com/whotracksme/whotracks.me",
+            "intro": "<span style=\"display: block; margin-bottom: 8px; line-height: 1.3\">Number of unique tracking services observed on eight popular websites,* along with their purposes.</span>",
+            "byline": "Jona Pomerance",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/utp2A",
+              "auto": false
+            },
+            "group": {
+              "num_slices": 10
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 80,
+              "outside_labels": 50
+            },
+            "color_key": {
+              "stack": true,
+              "enabled": false,
+              "position": "top",
+              "label_values": false
+            },
+            "base-color": 0,
+            "slice_order": "original",
+            "label-colors": false,
+            "label-margin": 0,
+            "show_percent": false,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "misc": "#858585",
+                "hosting": "#3aa99f",
+                "utilities": "#ce5d97",
+                "extensions": "#879a39",
+                "advertising": "#d14d41",
+                "social_media": "#8b7ec8",
+                "site_analytics": "#4385be",
+                "audio_video_player": "#d0a215",
+                "customer_interaction": "#da702c"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "plotHeightMode": "fixed",
+            "rotation_angle": 0,
+            "color-by-column": true,
+            "connector-lines": true,
+            "donut_hole_size": 55,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 150
+            },
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "total",
+              "enabled": true,
+              "total_text": "",
+              "custom_text": "",
+              "single_selected_row": 0
+            },
+            "value-label-colors": true,
+            "value-label-format": "0",
+            "y-grid-label-align": "left",
+            "label_values_slices": true,
+            "connectMissingPoints": false
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 754,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"What the most popular websites load in the background\" aria-label=\"Small multiple donut chart\" id=\"datawrapper-chart-utp2A\" src=\"https://datawrapper.dwcdn.net/utp2A/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"754\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"What the most popular websites load in the background\" aria-label=\"Small multiple donut chart\" id=\"datawrapper-chart-utp2A\" src=\"https://datawrapper.dwcdn.net/utp2A/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"754\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:754px\" id=\"datawrapper-vis-utp2A\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/utp2A/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-utp2A\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/utp2A/full.png\" alt=\"What the most popular websites load in the background (Small multiple donut chart)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 336
+          },
+          "annotate": {
+            "notes": "<span style=\"display: block; font-style: normal; font-size: 14px; columns: 2 218px; margin-bottom: 18px;\">\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #d14d41; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #d14d41\">Advertising</strong>\n        <br>\n        <span\n            style=\"max-width: 2800px; display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">Services that perform data collection, behavioral analysis, and user retargeting for advertising purposes.</span>\n    </span>\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #DA702C; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #DA702C\">Customer Interaction</strong>\n        <br>\n        <span\n            style=\"display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">\n            Chat widgets, customer support, and other interaction tools.</span>\n    </span>\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #d0a215; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #d0a215\">Audio/Video Player</strong>\n        <br>\n        <span\n            style=\"max-width: 2800px; display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">\n            Most audio and video players used on websites.</span>\n    </span>\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #879A39; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #879A39\">Extensions</strong>\n        <br>\n        <span\n            style=\"display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">\n            Software that intercepts, redirects, and analyzes browser requests. These include browser hijacking extensions, but also legitimate applications like anti-virus software.</span>\n    </span>\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #3AA99F; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #3AA99F\">Hosting</strong>\n        <br>\n        <span\n            style=\"display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">Services\n            that provide access to websites.</span>\n    </span>\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #4385BE; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #4385BE\">Site Analytics</strong>\n        <br>\n        <span\n            style=\"display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">\n            Data analytics, site usage, and performance trackers.</span>\n    </span>\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #8B7EC8; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #8B7EC8\">Social Media</strong>\n        <br>\n        <span\n            style=\"display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">\n            Features related to social media platforms, for example a script used to embed a content feed on another\n            site.</span>\n    </span>\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #CE5D97; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #CE5D97\">Utilities</strong>\n        <br>\n        <span\n            style=\"display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">\n            Site requests that may be critical to website functionality, such as tag managers and privacy\n            notices.</span>\n    </span>\n\n    <span style=\"display: block; break-inside: avoid;\">\n        <span\n            style=\"display: inline-block; width: 14px; height: 14px; background: #858585; vertical-align: -2px; margin-right: 2px;\"></span>\n        <strong style=\"color: #858585\">Miscellaneous</strong>\n        <br>\n        <span\n            style=\"display: block; opacity: 0.7; margin: 2px 0 8px 20px; font-size: 11px; text-wrap: pretty; line-height: 1.3;\">\n            Different types of unclassified trackers.</span>\n    </span>\n\n</span>\n\n<span style=\"line-height: 1.3\">* These are most-visited sites as recorded by the ad-blocking browser plugin <a href=\"https://www.ghostery.com/\">Ghostery</a> through anonymous statistics from its users, which are not necessarily representative of all internet users.</span>\n\n<span style=\"display: block; margin-top: 20px; margin-bottom: 2px; font-size: 11px; color: rgb(136, 136, 136)\">Data from <a href=\"https://github.com/whotracksme/whotracks.me\">whotracks.me</a> is licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC-BY-4.0</a>. Includes data from <a href=\"https://github.com/ghostery/trackerdb\" target=\"_blank\" rel=\"nofollow noopener\">TrackerDB</a>,  licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\" rel=\"nofollow noopener\">CC-BY-NC-SA-4.0</a>.</span>"
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "What the most popular websites load in the background",
+        "publicId": "utp2A",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "utp2A",
+        "type": "d3-multiple-donuts",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-04-28T16:15:22.000Z",
+        "lastModifiedAt": "2026-04-28T16:15:27.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "company\tadvertising\tcustomer_interaction\taudio_video_player\tconsent\textensions\thosting\tpornvertising\tsite_analytics\tsocial_media\tutilities\tmisc\ngoogle.com\t4\t0\t1\t0\t1\t5\t0\t1\t0\t1\t0\nyoutube.com\t3\t1\t1\t0\t1\t6\t0\t0\t1\t0\t0\nfiverr.com\t1\t1\t0\t0\t0\t2\t0\t3\t0\t1\t0\nreddit.com\t3\t2\t1\t0\t0\t6\t0\t1\t1\t0\t2\namazon.com\t17\t0\t1\t0\t0\t5\t0\t2\t0\t1\t0\nfacebook.com\t1\t0\t0\t0\t0\t4\t0\t0\t1\t0\t1\nx.com\t3\t2\t0\t0\t0\t4\t0\t0\t1\t0\t0\nwikipedia.org\t1\t0\t0\t0\t1\t4\t0\t0\t0\t0\t0\n"
+}

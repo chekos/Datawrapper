@@ -1,0 +1,242 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "ghgEadC8Qk",
+                "row": 0,
+                "value": "in Humans",
+                "column": 1,
+                "ignored": false
+              },
+              {
+                "id": "RfE9-fOFuN",
+                "row": 0,
+                "value": "in the Universe",
+                "column": 2,
+                "ignored": false
+              },
+              {
+                "id": "bVBf0JqGar",
+                "row": 0,
+                "value": "in <b>Humans</b>",
+                "column": 1,
+                "ignored": false
+              },
+              {
+                "id": "EV6C6MUutB",
+                "row": 0,
+                "value": "in the <b>Universe</b>",
+                "column": 2,
+                "ignored": false
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "periodictable.com",
+            "source-url": "http://periodictable.com",
+            "intro": "Share of chemical elements in humans vs in the universe",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "group": {
+              "text": "Other",
+              "num_slices": 5
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "labeling": "right",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 92,
+              "outside_labels": 50
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": true,
+              "position": "left",
+              "label_values": false
+            },
+            "base-color": 6,
+            "slice_order": "descending",
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "show_percent": true,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Carbon": "#008495",
+                "Helium": "#e6b583",
+                "Oxygen": 2,
+                "Hydrogen": "#5ea47b",
+                "Nitrogen": "#c2ca9f"
+              },
+              "categoryLabels": {}
+            },
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "rotation_angle": 0,
+            "color-by-column": true,
+            "donut_hole_size": 46,
+            "line-symbols-on": "both",
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "total_text": "Total",
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 120
+            },
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "single",
+              "enabled": true,
+              "total_text": "Total",
+              "custom_text": "",
+              "single_selected_row": 0
+            },
+            "group_text_locales": {
+              "da-DK": "Øvriga",
+              "de-CH": "Andere",
+              "de-DE": "Andere",
+              "en-US": "Other",
+              "es-ES": "Otros",
+              "fr-CH": "Autres",
+              "fr-FR": "Autres",
+              "it-IT": "Altro",
+              "sv-SE": "Övriga"
+            },
+            "line-symbols-shape": "circle",
+            "total_text_locales": {
+              "da-DK": "I alt",
+              "de-CH": "Gesamt",
+              "de-DE": "Gesamt",
+              "en-US": "Total",
+              "es-ES": "Total",
+              "fi-FI": "Yhteensä",
+              "fr-CH": "Total",
+              "fr-FR": "Total",
+              "it-IT": "Totale",
+              "sv-SE": "Totalt"
+            },
+            "value-label-format": "0.000",
+            "y-grid-label-align": "left",
+            "label_values_slices": true,
+            "line-symbols-opacity": 1,
+            "area-fill-color-below": "#cccccc",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": [],
+          "publish": {
+            "embed-width": 594,
+            "embed-height": 400,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 180,
+              "height": 124,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 600,
+              "height": 398,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Hydrogen makes up more than 90 percent of all atoms and three quarters of the mass of the universe\" aria-label=\"Multiple Donuts\" id=\"datawrapper-chart-zvskQ\" src=\"https://datawrapper.dwcdn.net/zvskQ/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"400\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Hydrogen makes up more than 90 percent of all atoms and three quarters of the mass of the universe\" aria-label=\"Multiple Donuts\" id=\"datawrapper-chart-zvskQ\" src=\"https://datawrapper.dwcdn.net/zvskQ/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"594\" height=\"400\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:400px\" id=\"datawrapper-vis-zvskQ\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/zvskQ/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-zvskQ\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/zvskQ/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 277,
+            "embed-heights": {
+              "100": 804.0078120000001,
+              "200": 581.0078120000001,
+              "300": 531.0078120000001,
+              "400": 489.007812,
+              "500": 489.007812,
+              "700": 464.007812,
+              "800": 464.007812,
+              "900": 464.007812,
+              "1000": 439.007812
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Hydrogen makes up more than 90 percent of all atoms and three quarters of the mass of the universe",
+        "publicId": "zvskQ",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "zvskQ",
+        "type": "d3-multiple-donuts",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:43:38.000Z",
+        "lastModifiedAt": "2025-06-12T07:58:31.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Name\tin Humans in %\tin Universe in %\nHydrogen\t10\t75\nHelium\t0\t23\nLithium\t0.0000003\t0.000006\nBeryllium\t0.000000004\t0.000001\nBoron\t0.00007\t0.000001\nCarbon\t23\t0.5\nNitrogen\t2.6\t0.1\nOxygen\t61\t1\nFluorine\t0.0037\t0.00004\nNeon\t\t0.13\nSodium\t0.14\t0.002\nMagnesium\t0.027\t0.059\nAluminum\t0.00009\t0.005\nSilicon\t0.026\t0.07\nPhosphorus\t1.1\t0.0007\nSulfur\t0.2\t0.05\nChlorine\t0.12\t0.0001\nArgon\t0\t0.02\nPotassium\t0.2\t0.0003\nCalcium\t1.4\t0.007\nScandium\t0\t0.00003\nTitanium\t0\t0.0003\nVanadium\t0.0000003\t0.0001\nChromium\t0.0000003\t0.0015\nManganese\t0.00002\t0.0008\nIron\t0.006\t0.11\nCobalt\t0.0000002\t0.0003\nNickel\t0.00001\t0.006\nCopper\t0.0001\t0.00006\nZinc\t0.0033\t0.00003\nGallium\t0\t0.00001\nGermanium\t0\t0.00002\nArsenic\t0.0000005\t0.000008\nSelenium\t0.0000005\t0.00003\nBromine\t0.00029\t0.000007\nKrypton\t0\t0.00004\nRubidium\t0.00046\t0.00001\nStrontium\t0.00046\t0.00004\nYttrium\t0\t0.000007\nZirconium\t0.0000005\t0.00005\nNiobium\t0\t0.000002\nMolybdenum\t0.00001\t0.000005\n"
+}

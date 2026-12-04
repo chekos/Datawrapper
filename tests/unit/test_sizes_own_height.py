@@ -12,6 +12,7 @@ from datawrapper.charts import (
     GroupedBarChart,
     LineChart,
     MultipleColumnChart,
+    MultipleDonutChart,
     MultiplePieChart,
     PieChart,
     RangePlot,
@@ -50,6 +51,7 @@ def test_self_sizing_charts(chart_class):
         MultipleColumnChart,
         MultiplePieChart,
         PieChart,
+        MultipleDonutChart,
         ScatterPlot,
     ],
 )

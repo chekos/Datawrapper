@@ -1,0 +1,597 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "1c1c1c1c1c",
+                "row": 0,
+                "time": 1592472330191,
+                "value": "",
+                "column": 4,
+                "ignored": false,
+                "previous": "No results"
+              },
+              {
+                "id": "1d1d1d1d1d",
+                "row": 1,
+                "time": 1592472330191,
+                "value": "",
+                "column": 4,
+                "ignored": false,
+                "previous": "1"
+              },
+              {
+                "id": "1e1e1e1e1e",
+                "row": 2,
+                "time": 1592472330191,
+                "value": "",
+                "column": 4,
+                "ignored": false
+              },
+              {
+                "id": "1f1f1f1f1f",
+                "row": 2,
+                "value": "Nonviolent",
+                "column": 0,
+                "ignored": false
+              },
+              {
+                "id": "1g1g1g1g1g",
+                "row": 1,
+                "value": "<b>Violent</b>",
+                "column": 0,
+                "ignored": false
+              },
+              {
+                "id": "1h1h1h1h1h",
+                "row": 2,
+                "value": "<b>Nonviolent</b>",
+                "column": 0,
+                "ignored": false
+              },
+              {
+                "id": "1i1i1i1i1i",
+                "row": 0,
+                "time": 1593035289451,
+                "value": "",
+                "column": 0,
+                "ignored": false,
+                "previous": "%"
+              },
+              {
+                "id": "1j1j1j1j1j",
+                "row": 1,
+                "time": 1593035289452,
+                "value": "Nonviolent",
+                "column": 0,
+                "ignored": false,
+                "previous": "<b>Violent</b>"
+              },
+              {
+                "id": "1k1k1k1k1k",
+                "row": 2,
+                "time": 1593035289452,
+                "value": "Violent",
+                "column": 0,
+                "ignored": false,
+                "previous": "<b>Nonviolent</b>"
+              },
+              {
+                "id": "1l1l1l1l1l",
+                "row": 0,
+                "time": 1593035289452,
+                "value": "failure",
+                "column": 1,
+                "ignored": false,
+                "previous": "Success"
+              },
+              {
+                "id": "17j17j17j1",
+                "row": 1,
+                "time": 1593035289452,
+                "value": "30%",
+                "column": 1,
+                "ignored": false,
+                "previous": "23"
+              },
+              {
+                "id": "17k17k17k1",
+                "row": 2,
+                "time": 1593035289452,
+                "value": "56%",
+                "column": 1,
+                "ignored": false,
+                "previous": "47"
+              },
+              {
+                "id": "17l17l17l1",
+                "row": 0,
+                "time": 1593035289452,
+                "value": "limited",
+                "column": 2,
+                "ignored": false,
+                "previous": "Limited"
+              },
+              {
+                "id": "17m17m17m1",
+                "row": 1,
+                "time": 1593035289452,
+                "value": "14%",
+                "column": 2,
+                "ignored": false,
+                "previous": "11"
+              },
+              {
+                "id": "17n17n17n1",
+                "row": 2,
+                "time": 1593035289452,
+                "value": "11%",
+                "column": 2,
+                "ignored": false,
+                "previous": "14"
+              },
+              {
+                "id": "17o17o17o1",
+                "row": 0,
+                "time": 1593035289452,
+                "value": "ongoing",
+                "column": 3,
+                "ignored": false,
+                "previous": "Failure"
+              },
+              {
+                "id": "17p17p17p1",
+                "row": 1,
+                "time": 1593035289452,
+                "value": "9%",
+                "column": 3,
+                "ignored": false,
+                "previous": "66"
+              },
+              {
+                "id": "17q17q17q1",
+                "row": 2,
+                "time": 1593035289452,
+                "value": "9%",
+                "column": 3,
+                "ignored": false,
+                "previous": "39"
+              },
+              {
+                "id": "17r17r17r1",
+                "row": 0,
+                "time": 1593035289452,
+                "value": "success",
+                "column": 4,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "17s17s17s1",
+                "row": 1,
+                "time": 1593035289453,
+                "value": "47%",
+                "column": 4,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "18e18e18e1",
+                "row": 2,
+                "time": 1593035289453,
+                "value": "23%",
+                "column": 4,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "18f18f18f1",
+                "row": 0,
+                "time": 1593035289453,
+                "value": "Not classified",
+                "column": 5,
+                "ignored": false
+              },
+              {
+                "id": "18g18g18g1",
+                "row": 1,
+                "time": 1593035289453,
+                "value": "",
+                "column": 5,
+                "ignored": false
+              },
+              {
+                "id": "18h18h18h1",
+                "row": 2,
+                "time": 1593035289453,
+                "value": "1%",
+                "column": 5,
+                "ignored": false
+              },
+              {
+                "id": "18i18i18i1",
+                "row": 1,
+                "time": 1593035592702,
+                "value": "failure",
+                "column": 0,
+                "ignored": false,
+                "previous": "Nonviolent"
+              },
+              {
+                "id": "18j18j18j1",
+                "row": 2,
+                "time": 1593035596381,
+                "value": "limited",
+                "column": 0,
+                "ignored": false,
+                "previous": "Violent"
+              },
+              {
+                "id": "18k18k18k1",
+                "row": 5,
+                "time": 1593035600156,
+                "value": "not classified",
+                "column": 0,
+                "ignored": false,
+                "previous": "Not classified"
+              },
+              {
+                "id": "18l18l18l1",
+                "row": 0,
+                "value": "<b>Nonviolent</b>",
+                "column": 1,
+                "ignored": false
+              },
+              {
+                "id": "18m18m18m1",
+                "row": 0,
+                "value": "<b>Violent</b>",
+                "column": 2,
+                "ignored": false
+              },
+              {
+                "id": "18n18n18n1",
+                "row": 0,
+                "value": "<b>Non-violent</b>",
+                "column": 1,
+                "ignored": false
+              },
+              {
+                "id": "1991991991",
+                "row": 1,
+                "time": 1593083606138,
+                "value": "succeeded ",
+                "column": 0,
+                "ignored": false,
+                "previous": "failure"
+              },
+              {
+                "id": "19a19a19a1",
+                "row": 1,
+                "time": 1593083615111,
+                "value": "failed",
+                "column": 0,
+                "ignored": false,
+                "previous": "succeeded "
+              },
+              {
+                "id": "19b19b19b1",
+                "row": 4,
+                "time": 1593083616683,
+                "value": "succeeded ",
+                "column": 0,
+                "ignored": false,
+                "previous": "success"
+              },
+              {
+                "id": "19c19c19c1",
+                "row": 2,
+                "time": 1593084382124,
+                "value": "limited success",
+                "column": 0,
+                "ignored": false,
+                "previous": "limited"
+              },
+              {
+                "id": "19d19d19d1",
+                "row": 1,
+                "time": 1593084754904,
+                "value": "succeded",
+                "column": 0,
+                "ignored": false,
+                "previous": "failed"
+              },
+              {
+                "id": "19e19e19e1",
+                "row": 3,
+                "time": 1593084759028,
+                "value": "failed",
+                "column": 0,
+                "ignored": false,
+                "previous": "failure"
+              },
+              {
+                "id": "19f19f19f1",
+                "row": 2,
+                "time": 1593084982446,
+                "value": "not fully succeeded",
+                "column": 0,
+                "ignored": false,
+                "previous": "limited success"
+              },
+              {
+                "id": "19g19g19g1",
+                "row": 0,
+                "value": "<b>Non-violent protests</b>",
+                "column": 1,
+                "ignored": false
+              },
+              {
+                "id": "19h19h19h1",
+                "row": 0,
+                "value": "<b>Violent protests</b>",
+                "column": 2,
+                "ignored": false
+              },
+              {
+                "id": "19i19i19i1",
+                "row": 1,
+                "value": "succeded campaigns",
+                "column": 0,
+                "ignored": false
+              },
+              {
+                "id": "1a41a41a41",
+                "row": 1,
+                "value": "succeeded campaigns",
+                "column": 0,
+                "ignored": false
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "No results": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "NAVCO Data Project",
+            "source-url": "https://dataverse.harvard.edu/dataverse/navco",
+            "intro": "<b>Non-violent</b>&nbsp;and&nbsp;<b>violent</b>&nbsp;civil resistance campaigns in the world (1900-2019) and their results. <br><br>\n\n\nAccording to the data source,&nbsp;<b>non-violent&nbsp;</b>campaigns&nbsp;are protests where “the majority of participants are&nbsp;unarmed”.&nbsp;<b>Succeeded&nbsp;</b> campaigns&nbsp;“achieved&nbsp;100%&nbsp;of its stated goals within a year of the peak of activities”, and&nbsp;<b>not fully succeeded</b> campaigns “achieved&nbsp;some&nbsp;of its stated goals”.\n",
+            "byline": "Edurne Morillo",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "group": {
+              "text": "Other",
+              "num_slices": 5
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "first",
+            "category": "direct",
+            "labeling": "top",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 81,
+              "outside_labels": 50
+            },
+            "color-key": {
+              "base": {
+                "color": "#18a1cd",
+                "label": "base",
+                "def_lbl": "base"
+              }
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": true,
+              "position": "top",
+              "label_values": false
+            },
+            "normalize": false,
+            "base-color": "#40916c",
+            "fill-below": false,
+            "grid-lines": "show",
+            "bar-padding": 60,
+            "label-space": 30,
+            "line-dashes": {},
+            "line-widths": {},
+            "slice_order": "original",
+            "sort-values": false,
+            "valueLabels": {
+              "show": "hover",
+              "enabled": true,
+              "placement": "outside"
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "fill-between": false,
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "show_percent": true,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "x-grid-format": "YYYY",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "failed": "#c8b9c1",
+                "limited": "#e4e7f1",
+                "ongoing": "#e0e0e0",
+                "succeded": "#40916c",
+                "succeeded ": "#40916c",
+                "not classified": "#f0f0f0",
+                "not fully succeeded": "#74c69d"
+              },
+              "categoryOrder": [
+                "Violent",
+                "Non-violent"
+              ],
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "negative-color": false,
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "rotation_angle": 0,
+            "series-padding": 60,
+            "color-by-column": true,
+            "connector-lines": true,
+            "donut_hole_size": 45,
+            "line-symbols-on": "both",
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "total_text": "Total",
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 120
+            },
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "total",
+              "enabled": true,
+              "total_text": "Total <br> campaigns",
+              "custom_text": "",
+              "single_selected_row": 5
+            },
+            "line-symbols-shape": "circle",
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "label_values_slices": true,
+            "line-symbols-opacity": 1,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "area-fill-color-between": "#cccccc",
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 545,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "text": "#333333",
+            "background": "#ffffff",
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Non-violent campaigns are more often successful than violent ones\" aria-label=\"Multiple Donuts\" id=\"datawrapper-chart-UNzca\" src=\"https://datawrapper.dwcdn.net/UNzca/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"545\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Non-violent campaigns are more often successful than violent ones\" aria-label=\"Multiple Donuts\" id=\"datawrapper-chart-UNzca\" src=\"https://datawrapper.dwcdn.net/UNzca/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"545\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:545px\" id=\"datawrapper-vis-UNzca\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/UNzca/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-UNzca\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/UNzca/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 307,
+            "embed-heights": {
+              "100": 1115,
+              "200": 816,
+              "300": 658,
+              "400": 579,
+              "500": 562,
+              "700": 483,
+              "800": 483,
+              "900": 483,
+              "1000": 483
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Non-violent campaigns are more often successful than violent ones",
+        "publicId": "UNzca",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "UNzca",
+        "type": "d3-multiple-donuts",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:40:17.000Z",
+        "lastModifiedAt": "2025-06-12T07:58:05.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ",Non-violent,Violent \nsuccess,150,70\nlimited,46,32\nfailure,97,169\nongoing,28,28\nNot classified,,2\n"
+}

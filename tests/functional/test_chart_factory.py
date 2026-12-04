@@ -21,6 +21,7 @@ from datawrapper.charts import (
     GroupedColumnChart,
     LineChart,
     MultipleColumnChart,
+    MultipleDonutChart,
     MultipleLineChart,
     MultiplePieChart,
     PieChart,
@@ -730,3 +731,27 @@ def test_get_chart_table_falls_back_to_base_chart():
 
     assert type(result) is BaseChart
     assert result.chart_type == "tables"
+
+
+def test_get_chart_multiple_donut_chart():
+    """Test get_chart returns MultipleDonutChart for d3-multiple-donuts."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "mdon1",
+        "title": "Wealth shares",
+        "type": "d3-multiple-donuts",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(MultipleDonutChart, "get") as mock_donut_get,
+    ):
+        mock_donut_chart = MultipleDonutChart(title="Wealth shares")
+        mock_donut_chart.chart_id = "mdon1"
+        mock_donut_get.return_value = mock_donut_chart
+
+        result = get_chart(chart_id="mdon1")
+
+        assert isinstance(result, MultipleDonutChart)
+        assert result.chart_id == "mdon1"

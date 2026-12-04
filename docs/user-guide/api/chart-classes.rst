@@ -120,6 +120,13 @@ Multiple Column Chart
    :inherited-members:
    :show-inheritance:
 
+Multiple Donut Chart
+--------------------
+.. autoclass:: MultipleDonutChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Multiple Line Chart
 -------------------
 .. autoclass:: MultipleLineChart

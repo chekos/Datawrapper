@@ -167,6 +167,7 @@ LIBRARY_ONLY_COUNTS = {
     "ScatterPlot": 6,
     "PieChart": 5,
     "DonutChart": 4,
+    "MultipleDonutChart": 4,
 }
 
 
