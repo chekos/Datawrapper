@@ -25,6 +25,10 @@ chart = dw.StackedColumnChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Public spending in three areas" aria-label="Stacked column chart" id="datawrapper-chart-s0FSH" src="https://datawrapper.dwcdn.net/s0FSH/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 A stacked column chart draws one column for each column of the data, and one colored layer in it for each row. This example, drawn from [Datawrapper's stacked column chart examples](https://www.datawrapper.de/docs/how-to-create-a-stacked-column-chart), shows how United States government spending grew from 2000 to 2015. It uses custom colors for the layers, narrower gaps between the columns, always-visible value labels and a text note with an arrow.
