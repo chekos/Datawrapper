@@ -23,6 +23,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   layer names written on the chart), and `reverse_color_legend`. Its annotations keep the id
   Datawrapper saves inside each entry (`StackedColumnTextAnnotation` and
   `StackedColumnRangeAnnotation`). It has its own page in the user guide.
+- Split bar charts: the new `SplitBarChart` class for Datawrapper's `d3-bars-split`
+  type, so `get_chart()` now returns it for those charts instead of a plain base chart.
+  It reads and writes eight published Datawrapper example charts exactly. It adds
+  `mirror_bars` (flip the first panel to face the second, as in a population pyramid),
+  `independent_scales`, `space_between_cols` and `compact_group_labels`, and text notes
+  (`SplitBarTextAnnotation`) that are placed by `column`, `row_index` and `row_offset`,
+  like Datawrapper does. Colors in the color key may now also be a palette index. A live
+  render showed the three panel settings that matter change the picture, and that a chart
+  with the library's defaults looks like one with nothing saved.
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import
