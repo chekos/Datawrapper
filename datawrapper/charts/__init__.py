@@ -11,6 +11,7 @@ from .bullet_bar import BulletBarChart
 from .column import ColumnChart
 from .donut import DonutChart
 from .dot import DotPlot
+from .election_donut import ElectionDonutChart
 from .enums import (
     ArrowHead,
     ConnectorLineType,
@@ -130,6 +131,7 @@ __all__ = (
     "Describe",
     "DonutChart",
     "DotPlot",
+    "ElectionDonutChart",
     "GridDisplay",
     "GridDisplayMixin",
     "GridFormatMixin",

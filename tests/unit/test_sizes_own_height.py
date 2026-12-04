@@ -9,6 +9,7 @@ from datawrapper.charts import (
     BulletBarChart,
     ColumnChart,
     DotPlot,
+    ElectionDonutChart,
     GroupedBarChart,
     LineChart,
     MultipleColumnChart,
@@ -34,6 +35,7 @@ from datawrapper.charts.base import BaseChart
         StackedBarChart,
         ArrowChart,
         DotPlot,
+        ElectionDonutChart,
     ],
 )
 def test_self_sizing_charts(chart_class):

@@ -1,0 +1,210 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "nHE3Clo9Ln",
+                "row": 9,
+                "time": 1789042772209,
+                "value": "Non-<br<attached",
+                "column": 0,
+                "ignored": false,
+                "previous": "Non-attached"
+              },
+              {
+                "id": "hGxYYeWjcu",
+                "row": 9,
+                "time": 1789042780677,
+                "value": "Non-<br>attached",
+                "column": 0,
+                "ignored": false,
+                "previous": "Non-"
+              },
+              {
+                "id": "ZWCi93VXGV",
+                "row": 9,
+                "time": 1789042789054,
+                "value": "Non-attached",
+                "column": 0,
+                "ignored": false,
+                "previous": "Non-<br>attached"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "charset-fixed": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "European Parliament, 2026",
+            "source-url": "https://results.elections.europa.eu/en/tools/widget-country/2024-2029/",
+            "intro": "Seats by political group, 2024-2029",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "group": {
+              "text": "",
+              "num_slices": 9
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "overlays": [],
+            "color-key": {
+              "NI": {
+                "color": "#777777",
+                "label": ""
+              },
+              "ECR": {
+                "color": "#589fe0",
+                "label": ""
+              },
+              "ENF": {
+                "color": "#9467bd",
+                "label": ""
+              },
+              "PPE": {
+                "color": "#00518a",
+                "label": ""
+              },
+              "S&D": {
+                "color": "#d62728",
+                "label": ""
+              },
+              "ALDE": {
+                "color": "#ffd500",
+                "label": ""
+              },
+              "EFDD": {
+                "color": "#002e62",
+                "label": ""
+              },
+              "GUE/NGL": {
+                "color": "#a40004",
+                "label": ""
+              },
+              "Verts/ALE": {
+                "color": "#47b641",
+                "label": ""
+              },
+              "base-color": {
+                "color": "#002e62",
+                "label": ""
+              }
+            },
+            "sort-bars": "keep",
+            "background": false,
+            "base-color": "#002e62",
+            "sort-values": false,
+            "swap-labels": false,
+            "block-labels": false,
+            "number-format": "0,0.[00]",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "NI": "#8b8b8b",
+                "ECR": "#1e76b4",
+                "ENF": "#795a96",
+                "EPP": "#22549b",
+                "ESN": "#242f3b",
+                "PPE": "#26507e",
+                "PfE": "#123262",
+                "S&D": "#ea3323",
+                "ALDE": "#e5bf2a",
+                "EFDD": "#38404b",
+                "Renew": "#4397f7",
+                "GUE/NGL": "#972416",
+                "The Left": "#d23b33",
+                "Verts/ALE": "#6ab060",
+                "Greens/EFA": "#72bb66",
+                "Non-attached": "#989898"
+              }
+            },
+            "show-color-key": true,
+            "label-alignment": "left",
+            "text-annotations": [],
+            "custom-area-fills": [],
+            "date-label-format": "YYYY",
+            "hide-value-labels": false,
+            "range-annotations": [],
+            "value-label-format": "0,0.[00]",
+            "value-label-alignment": "left"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 686,
+            "embed-height": 474,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "text": "#000000",
+            "background": "#ffffff",
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"European Parliament MEPs\" aria-label=\"Election donut chart\" id=\"datawrapper-chart-RceFj\" src=\"https://datawrapper.dwcdn.net/RceFj/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"474\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"European Parliament MEPs\" aria-label=\"Election donut chart\" id=\"datawrapper-chart-RceFj\" src=\"https://datawrapper.dwcdn.net/RceFj/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"686\" height=\"474\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:474px\" id=\"datawrapper-vis-RceFj\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/RceFj/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-RceFj\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/RceFj/full.png\" alt=\"European Parliament MEPs (Election donut chart)\" /></noscript></div>"
+            },
+            "chart-height": 378,
+            "embed-heights": {
+              "100": 558,
+              "200": 499,
+              "300": 474,
+              "400": 474,
+              "500": 474,
+              "700": 474,
+              "800": 474,
+              "900": 474,
+              "1000": 474
+            },
+            "chart-source-url": "",
+            "chart-source-name": "Admin"
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "European Parliament MEPs",
+        "publicId": "RceFj",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "RceFj",
+        "type": "election-donut-chart",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-10-21T08:47:54.000Z",
+        "lastModifiedAt": "2026-10-21T08:47:59.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Groups\tSeats\nThe Left\t45\nS&D\t135\nGreens/EFA\t53\nRenew\t78\nEPP\t184\nECR\t84\nPfE\t85\nESN\t27\nNon-attached\t28\n"
+}

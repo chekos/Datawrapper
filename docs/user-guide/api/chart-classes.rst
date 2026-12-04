@@ -71,6 +71,13 @@ Bullet Bar Chart
    :inherited-members:
    :show-inheritance:
 
+Election Donut Chart
+--------------------
+.. autoclass:: ElectionDonutChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Grouped Bar Chart
 -----------------
 .. autoclass:: GroupedBarChart

@@ -17,6 +17,7 @@ from datawrapper.charts import (
     ColumnChart,
     DonutChart,
     DotPlot,
+    ElectionDonutChart,
     GroupedBarChart,
     GroupedColumnChart,
     LineChart,
@@ -484,6 +485,30 @@ def test_get_chart_donut_chart():
 
         assert isinstance(result, DonutChart)
         assert result.chart_id == "donut1"
+
+
+def test_get_chart_election_donut_chart():
+    """Test get_chart returns ElectionDonutChart for election-donut-chart."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "elect1",
+        "title": "Seats won",
+        "type": "election-donut-chart",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(ElectionDonutChart, "get") as mock_get,
+    ):
+        mock_chart = ElectionDonutChart(title="Seats won")
+        mock_chart.chart_id = "elect1"
+        mock_get.return_value = mock_chart
+
+        result = get_chart(chart_id="elect1")
+
+        assert isinstance(result, ElectionDonutChart)
+        assert result.chart_id == "elect1"
 
 
 def test_get_chart_range_plot():

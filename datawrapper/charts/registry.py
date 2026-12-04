@@ -15,6 +15,7 @@ from .bullet_bar import BulletBarChart
 from .column import ColumnChart
 from .donut import DonutChart
 from .dot import DotPlot
+from .election_donut import ElectionDonutChart
 from .grouped_bar import GroupedBarChart
 from .grouped_column import GroupedColumnChart
 from .line import LineChart
@@ -50,6 +51,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-donuts": DonutChart,
     "d3-multiple-pies": MultiplePieChart,
     "d3-multiple-donuts": MultipleDonutChart,
+    "election-donut-chart": ElectionDonutChart,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

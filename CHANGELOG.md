@@ -85,6 +85,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `MultipleColumnRangeAnnotation`), and the tooltip settings. Charts of this type used to
   come back from `get_chart` as the plain base chart. It is built from eight of Datawrapper's own
   published example charts.
+- Election donut charts: the new `ElectionDonutChart` class for Datawrapper's
+  `election-donut-chart` type (a half donut that shows seats won by each party). It reads
+  and saves the slice order, the grouping of small slices, the number format and the party
+  colors. It was built from only two published examples, because Datawrapper publishes
+  only two election donuts on its own help pages. See
+  [ElectionDonutChart](user-guide/charts/election-donut-charts.md).
 - Bullet bar charts: the new `BulletBarChart` class for Datawrapper's `d3-bars-bullet`
   type (a thin bar drawn inside a wider bar, to compare two numbers in the same unit).
   It adds `base_color2` for the inner bar and `RowTextAnnotation` notes, placed by

@@ -521,6 +521,41 @@
       }
     },
     {
+      "path": "election_donut/european-parliament-seats.json",
+      "type": "election-donut-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/RceFj/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 9,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 38,
+        "key_settings": [
+          "base-color",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "election_donut/us-house-majority.json",
+      "type": "election-donut-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/VG4kh/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 8,
+        "key_settings": []
+      }
+    },
+    {
       "path": "grouped_bar/meat-consumption.json",
       "type": "d3-bars-grouped",
       "source": "Datawrapper published example",
