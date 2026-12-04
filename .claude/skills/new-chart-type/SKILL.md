@@ -51,7 +51,7 @@ The full procedure is `docs/user-guide/new-chart-types.md`. Read it first. This 
    make live-strays
    ```
    `scripts/examples/live_cases_example.json` shows the case file format (`visualize` settings only; the baseline must hold every key and inner key a case sets). The defaults check uses 1 or 2 charts, a settings file 1, `live-credits` 1; the scripts delete their charts. A setting a sample uses stays even if a live render shows no change; one with neither is dropped.
-7. Docs: `docs/user-guide/charts/<name>-charts.md` with "The data", "Key settings", "Reference"; add it to `docs/index.md`; add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`; changelog entry under `Unreleased`; an upgrade note in `docs/user-guide/upgrading.md` if the change breaks existing code.
+7. Docs: `docs/user-guide/charts/<name>-charts.md` with "A simple example" first (one Python block, about 15 lines, a few rows of inline data, no download, ends with `chart.create()`; the contract check runs it), then "The data", "Key settings", "Reference"; add it to `docs/index.md`; add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`; changelog entry under `Unreleased`; an upgrade note in `docs/user-guide/upgrading.md` if the change breaks existing code.
 
 ## Pull requests
 
