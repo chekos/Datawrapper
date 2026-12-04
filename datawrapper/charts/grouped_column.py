@@ -36,99 +36,19 @@ from .serializers import (
 )
 
 
-class GroupedColumnTextAnnotation(TextAnnotation):
-    """A text annotation on a grouped column chart.
-
-    Datawrapper saves these annotations as a list, with each ``id`` inside its
-    entry, and says which y axis the position is measured on (``yAxis``).
-
-    Examples:
-        >>> note = GroupedColumnTextAnnotation(
-        ...     text="Big jump", x="1.2", y="85", y_axis="y"
-        ... )
-        >>> note.serialize_model()["position"]
-        {'x': '1.2', 'y': '85', 'yAxis': 'y'}
-    """
-
-    #: Which y axis the annotation is measured on
-    y_axis: str | None = Field(
-        default=None,
-        alias="yAxis",
-        description="Which y axis the annotation is measured on, such as 'y'",
-    )
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``id`` if it has one and
-            ``yAxis`` inside ``position`` if it was set.
-
-        Examples:
-            >>> GroupedColumnTextAnnotation(text="Hi", x=1, y=2).serialize_model()[
-            ...     "position"
-            ... ]
-            {'x': 1, 'y': 2}
-        """
-        result = super().serialize_model()
-        if self.id is not None:
-            result["id"] = self.id
-        if self.y_axis is not None:
-            writable_section(result, "position")["yAxis"] = self.y_axis
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read grouped column text annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``text-annotations`` setting, either a dictionary keyed
-                by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``GroupedColumnTextAnnotation``
-            objects.
-
-        Examples:
-            >>> GroupedColumnTextAnnotation.deserialize_model(
-            ...     [{"text": "Hi", "position": {"x": 1, "y": 2, "yAxis": "y"}}]
-            ... )[0]["yAxis"]
-            'y'
-        """
-        if not api_data:
-            return []
-        base_result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        result = []
-        for anno_dict, original in zip(base_result, originals, strict=True):
-            position = SettingsReader(original).section("position")
-            if position.has("yAxis"):
-                anno_dict["yAxis"] = position.get("yAxis")
-            result.append(anno_dict)
-        return result
-
-
 class GroupedColumnRangeAnnotation(RangeAnnotation):
     """A range or line annotation on a grouped column chart.
 
-    Datawrapper saves these as a list with each ``id`` inside its entry, says
-    which y axis the position is measured on (``yAxis``), and can fill a range
-    with a striped ``pattern``.
+    It is a :class:`~datawrapper.charts.RangeAnnotation` that can also fill a range
+    with a striped ``pattern``, which Datawrapper offers on this chart type.
 
     Examples:
-        >>> note = GroupedColumnRangeAnnotation(x0=1, x1=2, y_axis="y")
-        >>> note.serialize_model()["position"]
-        {'x0': 1, 'x1': 2, 'yAxis': 'y'}
+        >>> note = GroupedColumnRangeAnnotation(
+        ...     x0=1, x1=2, pattern={"type": "diagonal-up", "width": 2, "gap": 4}
+        ... )
+        >>> note.serialize_model()["pattern"]["type"]
+        'diagonal-up'
     """
-
-    #: Which y axis the annotation is measured on
-    y_axis: str | None = Field(
-        default=None,
-        alias="yAxis",
-        description="Which y axis the annotation is measured on, such as 'y'",
-    )
 
     #: The stripes that fill the range (``type``, ``width`` and ``gap``)
     pattern: JsonObject | None = Field(
@@ -140,52 +60,15 @@ class GroupedColumnRangeAnnotation(RangeAnnotation):
         """Serialize the annotation to the format Datawrapper stores.
 
         Returns:
-            The annotation as a dictionary, with its ``id`` if it has one, its
-            ``pattern`` if it has one and ``yAxis`` inside ``position`` if set.
+            The annotation as a dictionary, with its ``pattern`` if it has one.
 
         Examples:
-            >>> GroupedColumnRangeAnnotation(x0=1, x1=2).serialize_model()["position"]
-            {'x0': 1, 'x1': 2}
+            >>> "pattern" in GroupedColumnRangeAnnotation(x0=1, x1=2).serialize_model()
+            False
         """
         result = super().serialize_model()
-        if self.id is not None:
-            result["id"] = self.id
         if self.pattern is not None:
             result["pattern"] = self.pattern
-        if self.y_axis is not None:
-            writable_section(result, "position")["yAxis"] = self.y_axis
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read grouped column range annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``range-annotations`` setting, either a dictionary
-                keyed by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start
-            ``GroupedColumnRangeAnnotation`` objects.
-
-        Examples:
-            >>> GroupedColumnRangeAnnotation.deserialize_model(
-            ...     [{"position": {"x0": 1, "x1": 2, "yAxis": "y"}}]
-            ... )[0]["yAxis"]
-            'y'
-        """
-        if not api_data:
-            return []
-        base_result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        result = []
-        for anno_dict, original in zip(base_result, originals, strict=True):
-            position = SettingsReader(original).section("position")
-            if position.has("yAxis"):
-                anno_dict["yAxis"] = position.get("yAxis")
-            result.append(anno_dict)
         return result
 
 
@@ -420,20 +303,18 @@ class GroupedColumnChart(
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
-        cls, v: Sequence[GroupedColumnTextAnnotation | JsonObject]
-    ) -> list[GroupedColumnTextAnnotation]:
-        """Turn dictionaries into ``GroupedColumnTextAnnotation`` objects.
+        cls, v: Sequence[TextAnnotation | JsonObject]
+    ) -> list[TextAnnotation]:
+        """Turn dictionaries into ``TextAnnotation`` objects.
 
         Args:
-            v: Annotations, each a dictionary or a ``GroupedColumnTextAnnotation``.
+            v: Annotations, each a dictionary or a ``TextAnnotation``.
 
         Returns:
-            The annotations, all as ``GroupedColumnTextAnnotation`` objects.
+            The annotations, all as ``TextAnnotation`` objects.
         """
         return [
-            GroupedColumnTextAnnotation.model_validate(item)
-            if isinstance(item, dict)
-            else item
+            TextAnnotation.model_validate(item) if isinstance(item, dict) else item
             for item in v or []
         ]
 
@@ -684,7 +565,6 @@ class GroupedColumnChart(
 
         visualize.update(
             self._serialize_annotations(
-                text_annotation_class=GroupedColumnTextAnnotation,
                 range_annotation_class=GroupedColumnRangeAnnotation,
             )
         )
@@ -771,7 +651,6 @@ class GroupedColumnChart(
         init_data.update(
             cls._deserialize_annotations(
                 shared,
-                text_annotation_class=GroupedColumnTextAnnotation,
                 range_annotation_class=GroupedColumnRangeAnnotation,
             )
         )

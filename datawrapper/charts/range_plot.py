@@ -4,13 +4,10 @@ from typing import ClassVar, Literal
 from pydantic import (
     ConfigDict,
     Field,
-    JsonValue,
-    SerializerFunctionWrapHandler,
     field_validator,
-    model_serializer,
 )
 
-from .arrow import ArrowRangeAnnotation, ArrowTextAnnotation
+from .arrow import ArrowRangeAnnotation, StoredConnectorArrowTextAnnotation
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType
 from .models import (
@@ -20,7 +17,6 @@ from .models import (
     GroupByColumnMixin,
 )
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
-from .models.text_annotations import StoredConnectorLine
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
@@ -38,236 +34,6 @@ def _empty_range() -> list[int | float | str]:
     return ["", ""]
 
 
-class RangePlotConnectorLine(StoredConnectorLine):
-    """A connector line that can be switched off and can follow the axis color.
-
-    Datawrapper saves a switched-off connector line as a full block and, on a range
-    plot, adds ``useAxisColor``. Both are kept as they were read, and
-    ``use_axis_color`` is written only when it is set.
-
-    Examples:
-        >>> line = RangePlotConnectorLine(enabled=False, use_axis_color=False)
-        >>> line.model_dump(by_alias=True)["useAxisColor"]
-        False
-        >>> "useAxisColor" in RangePlotConnectorLine().model_dump(by_alias=True)
-        False
-    """
-
-    #: Whether the line takes the color of the axis (written only when set)
-    use_axis_color: bool | None = Field(
-        default=None,
-        alias="useAxisColor",
-        description="Whether the line takes the color of the axis. Not saved unless set",
-    )
-
-    @model_serializer(mode="wrap")
-    def drop_unset_axis_color(
-        self, handler: SerializerFunctionWrapHandler
-    ) -> dict[str, JsonValue]:
-        """Leave ``useAxisColor`` out when it was never set.
-
-        Args:
-            handler: Pydantic's own serializer for the model.
-
-        Returns:
-            The connector line as a dictionary.
-        """
-        data: dict[str, JsonValue] = dict(handler(self))
-        if data.get("useAxisColor", ...) is None:
-            data.pop("useAxisColor", None)
-        return data
-
-
-class RangePlotTextAnnotation(ArrowTextAnnotation):
-    """A text annotation on a range plot.
-
-    A range plot places text like an arrow chart does (by group, row index and row
-    offset). Datawrapper also saves the annotation's own ``id`` inside the entry and
-    the ``yAxis`` its position is measured on, so both are kept.
-
-    Examples:
-        >>> note = RangePlotTextAnnotation(
-        ...     text="Gap", x=50, row_index=1, row_offset=-2, y_axis="y"
-        ... )
-        >>> note.serialize_model()["position"]
-        {'x': 50, 'rowIndex': 1, 'rowOffset': -2, 'yAxis': 'y'}
-    """
-
-    #: Keep a switched-off connector line as Datawrapper stored it
-    keep_disabled_connector_line: ClassVar[bool] = True
-
-    #: Which y axis the annotation is measured on
-    y_axis: str | None = Field(
-        default=None,
-        alias="yAxis",
-        description="Which y axis the annotation is measured on, such as 'y'",
-    )
-
-    @field_validator("connector_line", mode="before")
-    @classmethod
-    def parse_connector_line(cls, v: object) -> object:
-        """Turn a stored connector line dict into a ``RangePlotConnectorLine``.
-
-        Args:
-            v: A connector line object, a dict as the API stores it, or None.
-
-        Returns:
-            A ``RangePlotConnectorLine`` for a non-empty dict, otherwise ``v``.
-        """
-        if isinstance(v, dict) and v:
-            return RangePlotConnectorLine.model_validate(v)
-        return v
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``id`` if it has one and
-            ``yAxis`` inside ``position`` if it is set.
-
-        Examples:
-            >>> RangePlotTextAnnotation(text="Hi", x=1, id="a1").serialize_model()["id"]
-            'a1'
-        """
-        result = super().serialize_model()
-        if self.id is not None:
-            result["id"] = self.id
-        if self.y_axis is not None:
-            writable_section(result, "position")["yAxis"] = self.y_axis
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read range plot text annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``text-annotations`` setting, either a dictionary keyed
-                by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``RangePlotTextAnnotation`` objects.
-
-        Examples:
-            >>> RangePlotTextAnnotation.deserialize_model(
-            ...     [{"text": "Hi", "position": {"x": 1, "yAxis": "y"}}]
-            ... )[0]["yAxis"]
-            'y'
-        """
-        if not api_data:
-            return []
-        # This class keeps a switched-off connector line as it was saved
-        result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        for anno_dict, original in zip(result, originals, strict=True):
-            position = SettingsReader(original).section("position")
-            for key in ("group", "rowIndex", "rowOffset", "yAxis"):
-                if position.has(key):
-                    anno_dict[key] = position.get(key)
-        return result
-
-
-class RangePlotRangeAnnotation(ArrowRangeAnnotation):
-    """A range or line annotation on a range plot.
-
-    On top of the arrow chart's group settings, Datawrapper saves the annotation's
-    own ``id`` inside the entry, the ``yAxis`` of its position, whether it shows on
-    desktop and mobile, and whether it is valid. They are written only when set.
-
-    Examples:
-        >>> note = RangePlotRangeAnnotation(x0=1, x1=2, y_axis="y", show_mobile=True)
-        >>> note.serialize_model()["showMobile"]
-        True
-    """
-
-    #: Which y axis the annotation is measured on
-    y_axis: str | None = Field(
-        default=None,
-        alias="yAxis",
-        description="Which y axis the annotation is measured on, such as 'y'",
-    )
-
-    #: Whether to show the annotation on desktop (written only when set)
-    show_desktop: bool | None = Field(
-        default=None,
-        alias="showDesktop",
-        description="Whether to show the annotation on desktop. Not saved unless set",
-    )
-
-    #: Whether to show the annotation on mobile (written only when set)
-    show_mobile: bool | None = Field(
-        default=None,
-        alias="showMobile",
-        description="Whether to show the annotation on mobile. Not saved unless set",
-    )
-
-    #: Whether Datawrapper marked the annotation valid (written only when set)
-    is_valid: bool | None = Field(
-        default=None,
-        alias="isValid",
-        description="Whether Datawrapper marked the annotation valid. Not saved unless set",
-    )
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with the settings above written only
-            when they are set.
-
-        Examples:
-            >>> "isValid" in RangePlotRangeAnnotation(x0=1, x1=2).serialize_model()
-            False
-        """
-        result = super().serialize_model()
-        if self.id is not None:
-            result["id"] = self.id
-        if self.y_axis is not None:
-            writable_section(result, "position")["yAxis"] = self.y_axis
-        if self.show_desktop is not None:
-            result["showDesktop"] = self.show_desktop
-        if self.show_mobile is not None:
-            result["showMobile"] = self.show_mobile
-        if self.is_valid is not None:
-            result["isValid"] = self.is_valid
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read range plot range annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``range-annotations`` setting, either a dictionary
-                keyed by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``RangePlotRangeAnnotation``
-            objects.
-
-        Examples:
-            >>> RangePlotRangeAnnotation.deserialize_model(
-            ...     [{"position": {"x0": 1, "x1": 2, "yAxis": "y"}, "isValid": True}]
-            ... )[0]["isValid"]
-            True
-        """
-        if not api_data:
-            return []
-        result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        for anno_dict, original in zip(result, originals, strict=True):
-            reader = SettingsReader(original)
-            position = reader.section("position")
-            if position.has("yAxis"):
-                anno_dict["yAxis"] = position.get("yAxis")
-            for key in ("showDesktop", "showMobile", "isValid"):
-                if reader.has(key):
-                    anno_dict[key] = reader.get(key)
-        return result
-
-
 class RangePlot(
     AnnotationsMixin,
     CategoryLabelsOrderMixin,
@@ -279,7 +45,7 @@ class RangePlot(
 
     A range plot draws one row for each item, with a dot at the start value, a dot
     at the end value and a bold line between them. Annotations use
-    ``RangePlotTextAnnotation`` and ``RangePlotRangeAnnotation``, which place text and
+    ``StoredConnectorArrowTextAnnotation`` and ``ArrowRangeAnnotation``, which place text and
     ranges by group and row instead of by a y position.
 
     Examples:
@@ -554,18 +320,18 @@ class RangePlot(
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
-        cls, v: Sequence[RangePlotTextAnnotation | JsonObject]
-    ) -> list[RangePlotTextAnnotation]:
-        """Turn dictionaries into ``RangePlotTextAnnotation`` objects.
+        cls, v: Sequence[StoredConnectorArrowTextAnnotation | JsonObject]
+    ) -> list[StoredConnectorArrowTextAnnotation]:
+        """Turn dictionaries into ``StoredConnectorArrowTextAnnotation`` objects.
 
         Args:
-            v: Annotations, each a dictionary or an ``RangePlotTextAnnotation``.
+            v: Annotations, each a dictionary or a ``StoredConnectorArrowTextAnnotation``.
 
         Returns:
-            The annotations, all as ``RangePlotTextAnnotation`` objects.
+            The annotations, all as ``StoredConnectorArrowTextAnnotation`` objects.
         """
         return [
-            RangePlotTextAnnotation.model_validate(item)
+            StoredConnectorArrowTextAnnotation.model_validate(item)
             if isinstance(item, dict)
             else item
             for item in v or []
@@ -574,18 +340,18 @@ class RangePlot(
     @field_validator("range_annotations", mode="before")
     @classmethod
     def convert_range_annotations(
-        cls, v: Sequence[RangePlotRangeAnnotation | JsonObject]
-    ) -> list[RangePlotRangeAnnotation]:
-        """Turn dictionaries into ``RangePlotRangeAnnotation`` objects.
+        cls, v: Sequence[ArrowRangeAnnotation | JsonObject]
+    ) -> list[ArrowRangeAnnotation]:
+        """Turn dictionaries into ``ArrowRangeAnnotation`` objects.
 
         Args:
-            v: Annotations, each a dictionary or an ``RangePlotRangeAnnotation``.
+            v: Annotations, each a dictionary or an ``ArrowRangeAnnotation``.
 
         Returns:
-            The annotations, all as ``RangePlotRangeAnnotation`` objects.
+            The annotations, all as ``ArrowRangeAnnotation`` objects.
         """
         return [
-            RangePlotRangeAnnotation.model_validate(item)
+            ArrowRangeAnnotation.model_validate(item)
             if isinstance(item, dict)
             else item
             for item in v or []
@@ -672,8 +438,8 @@ class RangePlot(
                 ),
                 "replace-flags": self._serialize_replace_flags(),
                 **self._serialize_annotations(
-                    text_annotation_class=RangePlotTextAnnotation,
-                    range_annotation_class=RangePlotRangeAnnotation,
+                    text_annotation_class=StoredConnectorArrowTextAnnotation,
+                    range_annotation_class=ArrowRangeAnnotation,
                 ),
             }
         )
@@ -808,8 +574,8 @@ class RangePlot(
         init_data.update(
             cls._deserialize_annotations(
                 shared,
-                text_annotation_class=RangePlotTextAnnotation,
-                range_annotation_class=RangePlotRangeAnnotation,
+                text_annotation_class=StoredConnectorArrowTextAnnotation,
+                range_annotation_class=ArrowRangeAnnotation,
             )
         )
 

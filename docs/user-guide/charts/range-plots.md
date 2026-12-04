@@ -90,7 +90,7 @@ chart = dw.RangePlot(
     ],
     # A note, placed by the row it sits next to
     text_annotations=[
-        dw.RangePlotTextAnnotation(
+        dw.StoredConnectorArrowTextAnnotation(
             text="Women with a PhD earn less than men with a Master's.",
             x=132106,
             row_index=4,

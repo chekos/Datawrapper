@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `RowTextAnnotation`, a text annotation for charts drawn as a stack of rows (bullet bar and
+  grouped bar charts use it as it is). It is placed by `row_index` and `row_offset`
+  instead of a `y` position. `ArrowTextAnnotation` and `SplitBarTextAnnotation` build on it.
+- `StoredConnectorArrowTextAnnotation`, the arrow text annotation that also keeps a
+  switched-off connector line as Datawrapper stored it. Dot plots and range plots use it.
 - The shared `TextAnnotation` and `RangeAnnotation` now carry the settings that real
   charts store on every annotation, so a chart class no longer needs its own subclass
   just to keep them: `id` (written into the saved entry when it is set; an id read from
@@ -23,7 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `DotPlot`, a chart class for Datawrapper's dot plot (`d3-dot-plot`), with a docs page.
   It has one dot for each value on a row, an optional shaded range between the dots
   (`highlight_range`), flags, colors, sorting, a color key, and text and range
-  annotations (`DotTextAnnotation` and `ArrowRangeAnnotation`). `get_chart` now returns
+  annotations (`StoredConnectorArrowTextAnnotation` and `ArrowRangeAnnotation`). `get_chart` now returns
   a `DotPlot` for these charts instead of a generic chart. It is built from four of
   Datawrapper's own example charts, which are the new samples in `tests/samples/dot/`.
 - Stacked column charts: the new `StackedColumnChart` class for Datawrapper's
@@ -32,9 +37,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   exactly. It adds the settings that make a stacked column chart different from a column
   chart: `totals_labels` (a total above each column), `normalize` (stretch each column to
   100 percent), `show_category_labels`, `category_labels_position` and `label_space` (the
-  layer names written on the chart), and `reverse_color_legend`. Its annotations keep the id
-  Datawrapper saves inside each entry (`StackedColumnTextAnnotation` and
-  `StackedColumnRangeAnnotation`). It has its own page in the user guide.
+  layer names written on the chart), and `reverse_color_legend`. Its annotations are the
+  shared `TextAnnotation` and `RangeAnnotation`, which keep the id Datawrapper saves inside
+  each entry. It has its own page in the user guide.
 - Split bar charts: the new `SplitBarChart` class for Datawrapper's `d3-bars-split`
   type, so `get_chart()` now returns it for those charts instead of a plain base chart.
   It reads and writes eight published Datawrapper example charts exactly. It adds
@@ -47,21 +52,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Grouped column charts: the new `GroupedColumnChart` class for Datawrapper's
   `grouped-column-chart`, which draws a cluster of columns for each row of the data. It
   has the settings of a column chart that this type uses, plus `series_padding` (the space
-  between clusters), `color_key` and `sort_by`, and its own text and range annotation
-  classes (`GroupedColumnTextAnnotation`, `GroupedColumnRangeAnnotation`) that keep the
-  `yAxis`, `id` and stripe `pattern` Datawrapper saves. It is built from five real
+  between clusters), `color_key` and `sort_by`, and its own range annotation
+  class (`GroupedColumnRangeAnnotation`) that adds the stripe `pattern` Datawrapper saves.
+  Its text annotations are the shared `TextAnnotation`, which keeps the `yAxis` and `id`. It is built from five real
   Datawrapper example charts, and `get_chart` returns it for `grouped-column-chart`.
 - `MultipleLineChart` for Datawrapper's multiple lines chart (small multiples: one small
   line chart for each column). It reads and saves the panel grid, panel titles and sorting,
   line colors and interpolation, symbols (`MultipleLineSymbols`), the fill under the lines
   (`MultipleLineAreaFill`), fills between two lines, settings for single lines, text and
-  range annotations that belong to one panel (`MultipleLineTextAnnotation` and
-  `MultipleLineRangeAnnotation`), and the tooltip settings. Charts of this type used to
+  range annotations that belong to one panel (`MultipleColumnTextAnnotation` and
+  `MultipleColumnRangeAnnotation`), and the tooltip settings. Charts of this type used to
   come back from `get_chart` as the plain base chart. It is built from eight of Datawrapper's own
   published example charts.
 - Bullet bar charts: the new `BulletBarChart` class for Datawrapper's `d3-bars-bullet`
   type (a thin bar drawn inside a wider bar, to compare two numbers in the same unit).
-  It adds `base_color2` for the inner bar and `BulletBarTextAnnotation` notes, placed by
+  It adds `base_color2` for the inner bar and `RowTextAnnotation` notes, placed by
   `row_index` and `row_offset`. It was built from four real published examples. See
   [BulletBarChart](user-guide/charts/bullet-bar-charts.md).
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
@@ -97,13 +102,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   that make a range plot: the start and end dot colors (`base_color`, `base_color2`),
   how the line is colored (`range_color`), the line color (`fixed_range_color`), the
   end marks (`show_range_ends`, `range_end_shape`) and the color key. Notes and
-  highlighted ranges (`RangePlotTextAnnotation`, `RangePlotRangeAnnotation`) are
+  highlighted ranges (`StoredConnectorArrowTextAnnotation`, `ArrowRangeAnnotation`) are
   placed by group and row.
 - Grouped bar charts: the new `GroupedBarChart` class for Datawrapper's `d3-bars-grouped`
   type, so `get_chart()` now returns it for those charts instead of a plain base chart.
   It reads and writes the five published Datawrapper example charts exactly. It adds
   `value_label_visibility` (show the value labels always, or only on hover), and text
-  notes (`GroupedBarTextAnnotation`) that are placed by `row_index` and `row_offset`,
+  notes (`RowTextAnnotation`) that are placed by `row_index` and `row_offset`,
   like Datawrapper does. A chart that does not set a setting saves what Datawrapper
   saves, and a live render showed it looks the same as a chart with nothing saved.
 - Text and range annotations on arrow charts: `ArrowChart.text_annotations` and
@@ -515,6 +520,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- Annotation classes that only repeated the shared `id`, `y_axis`, visibility and validity
+  settings are gone, and the charts use the shared classes instead: for charts that are not
+  released yet, `StackedColumnTextAnnotation`, `StackedColumnRangeAnnotation`,
+  `GroupedColumnTextAnnotation`, `MultipleLineTextAnnotation`, `MultipleLineRangeAnnotation`,
+  `BulletBarTextAnnotation`, `GroupedBarTextAnnotation`, `DotTextAnnotation`,
+  `RangePlotTextAnnotation`, `RangePlotRangeAnnotation` and `RangePlotConnectorLine` were
+  never in a release, so nothing that was released is removed. Every class that was in
+  2.1.0 (`TextAnnotation`, `RangeAnnotation`, the x and y range and line annotations and the
+  `MultipleColumn` annotation classes) keeps its name and still works. The classes that
+  stay (`ArrowTextAnnotation`, `ArrowRangeAnnotation`, `SplitBarTextAnnotation`,
+  `GroupedColumnRangeAnnotation`, `StoredConnectorTextAnnotation`) keep only what is
+  really different about them: a position shape, or the stripe `pattern`.
 - **Breaking:** remove settings that Datawrapper ignores. Live render tests on
   throwaway charts found that none of them changed the picture. Passing a removed
   field now gives the usual "unrecognized field" warning and is ignored, and the

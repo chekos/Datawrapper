@@ -106,30 +106,20 @@ The symbols and the fill under the lines of a multiple lines chart.
    :members:
    :show-inheritance:
 
-Multiple Line Annotations
--------------------------
-.. currentmodule:: datawrapper.charts.multiple_line
-
-These annotation classes are the multiple lines versions of the multiple column
-annotations above. They also keep the annotation ID, the y axis and (for ranges) the
-mobile and desktop visibility that Datawrapper saves.
-
-.. autoclass:: MultipleLineTextAnnotation
-   :members:
-   :show-inheritance:
-
-.. autoclass:: MultipleLineRangeAnnotation
-   :members:
-   :show-inheritance:
-
 Arrow Annotations
 -----------------
 .. currentmodule:: datawrapper.charts.arrow
 
 An arrow chart has no y axis, so its annotations are placed by group and row offset
-instead of by a y position.
+instead of by a y position. ``StoredConnectorArrowTextAnnotation`` is the same text
+annotation that also keeps a switched-off connector line as Datawrapper stored it, as
+dot plots and range plots do.
 
 .. autoclass:: ArrowTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: StoredConnectorArrowTextAnnotation
    :members:
    :show-inheritance:
 
@@ -137,52 +127,15 @@ instead of by a y position.
    :members:
    :show-inheritance:
 
-Bullet Bar Annotations
-----------------------
-.. currentmodule:: datawrapper.charts.bullet_bar
+Row Annotations
+---------------
+.. currentmodule:: datawrapper.charts.models.text_annotations
 
-A bullet bar chart is a stack of rows, so its text annotations are placed by row
-index and row offset instead of by a y position.
+Bullet bar, grouped bar, split bar, arrow and dot charts are stacks of rows, so their
+text annotations are placed by row index and row offset instead of by a y position.
+Bullet bar and grouped bar charts use ``RowTextAnnotation`` as it is.
 
-.. autoclass:: BulletBarTextAnnotation
-   :members:
-   :show-inheritance:
-
-Grouped Bar Annotations
------------------------
-.. currentmodule:: datawrapper.charts.grouped_bar
-
-A grouped bar chart is a stack of rows, so its text annotations are placed by row
-index and row offset instead of by a y position.
-
-.. autoclass:: GroupedBarTextAnnotation
-   :members:
-   :show-inheritance:
-
-Dot Plot Annotations
---------------------
-.. currentmodule:: datawrapper.charts.dot
-
-A dot plot is a stack of rows, so its text annotations are placed by row index and
-row offset instead of by a y position. Its range annotations are
-``ArrowRangeAnnotation``.
-
-.. autoclass:: DotTextAnnotation
-   :members:
-   :show-inheritance:
-
-Stacked Column Annotations
---------------------------
-.. currentmodule:: datawrapper.charts.stacked_column
-
-A stacked column chart's annotations keep the ``id`` that Datawrapper saves inside
-each entry.
-
-.. autoclass:: StackedColumnTextAnnotation
-   :members:
-   :show-inheritance:
-
-.. autoclass:: StackedColumnRangeAnnotation
+.. autoclass:: RowTextAnnotation
    :members:
    :show-inheritance:
 
@@ -201,29 +154,10 @@ Grouped Column Annotations
 --------------------------
 .. currentmodule:: datawrapper.charts.grouped_column
 
-A grouped column chart keeps the ``id``, ``yAxis`` and (for ranges) the stripe
-``pattern`` Datawrapper saves with each annotation.
-
-.. autoclass:: GroupedColumnTextAnnotation
-   :members:
-   :show-inheritance:
+A grouped column chart uses ``TextAnnotation`` as it is. Its range annotations can also
+be filled with the stripe ``pattern`` Datawrapper saves.
 
 .. autoclass:: GroupedColumnRangeAnnotation
-   :members:
-   :show-inheritance:
-
-Range Plot Annotations
-----------------------
-.. currentmodule:: datawrapper.charts.range_plot
-
-A range plot places its text and range annotations by group and row, like an arrow
-chart, and also keeps each annotation's ``id`` and ``yAxis``.
-
-.. autoclass:: RangePlotTextAnnotation
-   :members:
-   :show-inheritance:
-
-.. autoclass:: RangePlotRangeAnnotation
    :members:
    :show-inheritance:
 

@@ -80,7 +80,7 @@ chart = dw.DotPlot(
     custom_range=[35, 62],
     # Place a note next to the ninth row
     text_annotations=[
-        dw.DotTextAnnotation(
+        dw.StoredConnectorArrowTextAnnotation(
             text="In <b>Latvia,</b> the age difference of women and men is the greatest of all countries.",
             x="48.6176",
             y=8,

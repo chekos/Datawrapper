@@ -3,7 +3,7 @@ from typing import ClassVar, Literal
 
 from pydantic import ConfigDict, Field, field_validator
 
-from .arrow import ArrowRangeAnnotation, ArrowTextAnnotation
+from .arrow import ArrowRangeAnnotation, StoredConnectorArrowTextAnnotation
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType
 from .models import (
@@ -13,7 +13,6 @@ from .models import (
     GroupByColumnMixin,
 )
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
-from .models.text_annotations import StoredConnectorLine
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
@@ -31,108 +30,6 @@ def _empty_range() -> list[int | float | str]:
     return ["", ""]
 
 
-class DotTextAnnotation(ArrowTextAnnotation):
-    """A text annotation on a dot plot.
-
-    A dot plot is a stack of rows, so Datawrapper places the text with a
-    ``row_index`` (the row the offset counts from) and a ``row_offset`` (how many
-    rows to move from there, negative is up). ``x`` is a position on the value
-    axis. It works like ``ArrowTextAnnotation``, and adds ``y_axis``, which
-    Datawrapper saves in the position of a dot plot annotation, and keeps the
-    annotation's ``id`` because a dot plot saves annotations as a list.
-
-    Examples:
-        >>> note = DotTextAnnotation(
-        ...     text="Big jump", x="51.9", y_axis="y", row_index=2, row_offset=-7
-        ... )
-        >>> note.serialize_model()["position"]
-        {'x': '51.9', 'rowIndex': 2, 'rowOffset': -7, 'yAxis': 'y'}
-    """
-
-    #: Keep a switched-off connector line as Datawrapper stored it
-    keep_disabled_connector_line: ClassVar[bool] = True
-
-    #: Which y axis the annotation is measured on
-    y_axis: str | None = Field(
-        default=None,
-        alias="yAxis",
-        description="Which y axis the annotation is measured on, such as 'y'",
-    )
-
-    @field_validator("connector_line", mode="before")
-    @classmethod
-    def parse_connector_line(cls, v: object) -> object:
-        """Turn a stored connector line dict into a ``StoredConnectorLine``.
-
-        Real dot plots store a switched-off connector line on every annotation.
-        It is kept as stored, so reading and saving a chart does not drop it.
-
-        Args:
-            v: A ``StoredConnectorLine``, a dict as the API stores it, or None.
-
-        Returns:
-            A ``StoredConnectorLine`` for a non-empty dict, otherwise ``v``.
-        """
-        if isinstance(v, dict) and v:
-            return StoredConnectorLine.model_validate(v)
-        return v
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``id`` if it has one. Its
-            ``position`` holds ``x`` plus the ``y``, ``group``, ``rowIndex``,
-            ``rowOffset`` and ``yAxis`` that were set.
-
-        Examples:
-            >>> DotTextAnnotation(text="Hi", x=1, y_axis="y").serialize_model()[
-            ...     "position"
-            ... ]
-            {'x': 1, 'yAxis': 'y'}
-        """
-        result = super().serialize_model()
-        # Datawrapper saves dot plot annotations as a list with each id inside
-        # the entry, so the id is kept (the base class leaves it out because other
-        # charts use it as a dictionary key).
-        if self.id is not None:
-            result["id"] = self.id
-        if self.y_axis is not None:
-            writable_section(result, "position")["yAxis"] = self.y_axis
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read dot plot text annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``text-annotations`` setting, either a dictionary keyed
-                by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``DotTextAnnotation`` objects.
-
-        Examples:
-            >>> DotTextAnnotation.deserialize_model(
-            ...     [{"text": "Hi", "position": {"x": 1, "yAxis": "y"}}]
-            ... )[0]["yAxis"]
-            'y'
-        """
-        if not api_data:
-            return []
-        # Read with this class, so a switched-off connector line is kept
-        result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        for anno_dict, original in zip(result, originals, strict=True):
-            position = SettingsReader(original).section("position")
-            for key in ("group", "rowIndex", "rowOffset", "yAxis"):
-                if position.has(key):
-                    anno_dict[key] = position.get(key)
-        return result
-
-
 class DotPlot(
     AnnotationsMixin,
     CategoryLabelsOrderMixin,
@@ -143,7 +40,7 @@ class DotPlot(
     """A base class for the Datawrapper API's dot plot.
 
     A dot plot draws one row per item with a dot for each value column. Annotations
-    use ``DotTextAnnotation`` and ``ArrowRangeAnnotation``, which place text and
+    use ``StoredConnectorArrowTextAnnotation`` and ``ArrowRangeAnnotation``, which place text and
     ranges by group and row instead of by a y position.
     """
 
@@ -351,18 +248,20 @@ class DotPlot(
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
-        cls, v: Sequence[DotTextAnnotation | JsonObject]
-    ) -> list[DotTextAnnotation]:
-        """Turn dictionaries into ``DotTextAnnotation`` objects.
+        cls, v: Sequence[StoredConnectorArrowTextAnnotation | JsonObject]
+    ) -> list[StoredConnectorArrowTextAnnotation]:
+        """Turn dictionaries into ``StoredConnectorArrowTextAnnotation`` objects.
 
         Args:
-            v: Annotations, each a dictionary or an ``DotTextAnnotation``.
+            v: Annotations, each a dictionary or a ``StoredConnectorArrowTextAnnotation``.
 
         Returns:
-            The annotations, all as ``DotTextAnnotation`` objects.
+            The annotations, all as ``StoredConnectorArrowTextAnnotation`` objects.
         """
         return [
-            DotTextAnnotation.model_validate(item) if isinstance(item, dict) else item
+            StoredConnectorArrowTextAnnotation.model_validate(item)
+            if isinstance(item, dict)
+            else item
             for item in v or []
         ]
 
@@ -462,7 +361,7 @@ class DotPlot(
                 ),
                 "replace-flags": self._serialize_replace_flags(),
                 **self._serialize_annotations(
-                    text_annotation_class=DotTextAnnotation,
+                    text_annotation_class=StoredConnectorArrowTextAnnotation,
                     range_annotation_class=ArrowRangeAnnotation,
                 ),
             }
@@ -587,7 +486,7 @@ class DotPlot(
         init_data.update(
             cls._deserialize_annotations(
                 shared,
-                text_annotation_class=DotTextAnnotation,
+                text_annotation_class=StoredConnectorArrowTextAnnotation,
                 range_annotation_class=ArrowRangeAnnotation,
             )
         )

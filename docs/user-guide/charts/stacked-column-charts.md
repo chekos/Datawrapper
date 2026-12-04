@@ -79,7 +79,7 @@ chart = dw.StackedColumnChart(
     show_value_labels="always",
     # A note on the chart, with an arrow pointing at the 2005 column
     text_annotations=[
-        dw.StackedColumnTextAnnotation(
+        dw.TextAnnotation(
             text="The US spent $1.2 trillion more in 2005 than in 2000.",
             x="2005",
             y=4.5,

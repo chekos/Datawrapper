@@ -654,6 +654,69 @@ class TextAnnotation(BaseModel):
         return result
 
 
+class RowTextAnnotation(TextAnnotation):
+    """A text annotation on a chart drawn as a stack of rows.
+
+    Bar-like charts (bullet bars, grouped bars, split bars, arrow charts) are
+    stacks of rows, not plots with a y axis. So instead of a ``y`` position,
+    Datawrapper places the text with a ``row_index`` (the row the offset counts
+    from) and a ``row_offset`` (how many rows to move from there, negative is
+    up). ``x`` is a position on the value axis. ``y`` is only written when it is
+    set.
+
+    Examples:
+        >>> note = RowTextAnnotation(
+        ...     text="Big jump", x="63.8", row_index=4, row_offset=-26
+        ... )
+        >>> note.serialize_model()["position"]
+        {'x': '63.8', 'rowIndex': 4, 'rowOffset': -26}
+    """
+
+    position_keys: ClassVar[tuple[str, ...]] = ("rowIndex", "rowOffset")
+
+    #: The y position, not used by the usual stack of rows
+    y: int | float | str | None = Field(  # ty: ignore[incompatible-attribute-override]
+        default=None,
+        description=(
+            "The y position. Rows place text by row index and row offset "
+            "instead, so this is usually not set"
+        ),
+    )
+
+    #: The row the offset counts from
+    row_index: int | None = Field(
+        default=None,
+        alias="rowIndex",
+        description="The row, counting from the top, the offset counts from",
+    )
+
+    #: How many rows to move from the row index (negative is up)
+    row_offset: int | float | None = Field(
+        default=None,
+        alias="rowOffset",
+        description="How many rows to move from the row index (negative is up)",
+    )
+
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block: ``x`` plus whatever of the rest is set.
+
+        Returns:
+            The position, without ``yAxis``.
+
+        Examples:
+            >>> RowTextAnnotation(text="Hi", x=1, row_offset=-2)._position()
+            {'x': 1, 'rowOffset': -2}
+        """
+        position: JsonObject = {"x": self.x}
+        if self.y is not None:
+            position["y"] = self.y
+        if self.row_index is not None:
+            position["rowIndex"] = self.row_index
+        if self.row_offset is not None:
+            position["rowOffset"] = self.row_offset
+        return position
+
+
 class StoredConnectorLine(ConnectorLine):
     """A connector line that may be stored as switched off.
 

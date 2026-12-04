@@ -7,7 +7,7 @@ from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
-from .models.text_annotations import TextAnnotation
+from .models.text_annotations import RowTextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
@@ -23,118 +23,6 @@ def _empty_range() -> list[int | float | str]:
         ['', '']
     """
     return ["", ""]
-
-
-class BulletBarTextAnnotation(TextAnnotation):
-    """A text annotation on a bullet bar chart.
-
-    A bullet bar chart is a stack of rows, so Datawrapper places the text with
-    a ``row_index`` (the row the offset counts from) and a ``row_offset`` (how
-    many rows to move from there, negative is up). ``x`` is a position on the
-    value axis. ``y_axis`` and ``y`` are only written when they are set.
-
-    Examples:
-        >>> note = BulletBarTextAnnotation(
-        ...     text="Big jump", x="63.8", row_index=4, row_offset=-26
-        ... )
-        >>> note.serialize_model()["position"]
-        {'x': '63.8', 'rowIndex': 4, 'rowOffset': -26}
-    """
-
-    #: The y position, not used by the usual stack of rows
-    y: int | float | str | None = Field(  # ty: ignore[incompatible-attribute-override]
-        default=None,
-        description=(
-            "The y position. Bullet bars place text by row index and row "
-            "offset instead, so this is usually not set"
-        ),
-    )
-
-    #: Which y axis the annotation is measured on
-    y_axis: str | None = Field(
-        default=None,
-        alias="yAxis",
-        description="Which y axis the annotation is measured on, such as 'y'",
-    )
-
-    #: The row the offset counts from
-    row_index: int | None = Field(
-        default=None,
-        alias="rowIndex",
-        description="The row, counting from the top, the offset counts from",
-    )
-
-    #: How many rows to move from the row index (negative is up)
-    row_offset: int | float | None = Field(
-        default=None,
-        alias="rowOffset",
-        description="How many rows to move from the row index (negative is up)",
-    )
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``id`` if it has one. Its
-            ``position`` holds ``x`` plus the ``y``, ``yAxis``, ``rowIndex`` and
-            ``rowOffset`` that were set.
-
-        Examples:
-            >>> BulletBarTextAnnotation(text="Hi", x=1, y_axis="y").serialize_model()[
-            ...     "position"
-            ... ]
-            {'x': 1, 'yAxis': 'y'}
-        """
-        result = super().serialize_model()
-        # Datawrapper saves bullet bar annotations as a list, with each id inside
-        # the entry, so the id is kept (the base class leaves it out because other
-        # charts use it as a dictionary key).
-        if self.id is not None:
-            result["id"] = self.id
-        position: JsonObject = {"x": self.x}
-        if self.y is not None:
-            position["y"] = self.y
-        if self.y_axis is not None:
-            position["yAxis"] = self.y_axis
-        if self.row_index is not None:
-            position["rowIndex"] = self.row_index
-        if self.row_offset is not None:
-            position["rowOffset"] = self.row_offset
-        result["position"] = position
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read bullet bar text annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``text-annotations`` setting, either a dictionary keyed
-                by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``BulletBarTextAnnotation``
-            objects.
-
-        Examples:
-            >>> BulletBarTextAnnotation.deserialize_model(
-            ...     [{"text": "Hi", "position": {"x": 1, "rowOffset": -2}}]
-            ... )[0]["rowOffset"]
-            -2
-        """
-        if not api_data:
-            return []
-        base_result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        result = []
-        for anno_dict, original in zip(base_result, originals, strict=True):
-            position = SettingsReader(original).section("position")
-            for key in ("yAxis", "rowIndex", "rowOffset"):
-                if position.has(key):
-                    anno_dict[key] = position.get(key)
-            result.append(anno_dict)
-        return result
 
 
 class BulletBarChart(
@@ -433,20 +321,18 @@ class BulletBarChart(
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
-        cls, v: Sequence[BulletBarTextAnnotation | JsonObject]
-    ) -> list[BulletBarTextAnnotation]:
-        """Turn dictionaries into ``BulletBarTextAnnotation`` objects.
+        cls, v: Sequence[RowTextAnnotation | JsonObject]
+    ) -> list[RowTextAnnotation]:
+        """Turn dictionaries into ``RowTextAnnotation`` objects.
 
         Args:
-            v: Annotations, each a dictionary or a ``BulletBarTextAnnotation``.
+            v: Annotations, each a dictionary or a ``RowTextAnnotation``.
 
         Returns:
-            The annotations, all as ``BulletBarTextAnnotation`` objects.
+            The annotations, all as ``RowTextAnnotation`` objects.
         """
         return [
-            BulletBarTextAnnotation.model_validate(item)
-            if isinstance(item, dict)
-            else item
+            RowTextAnnotation.model_validate(item) if isinstance(item, dict) else item
             for item in v or []
         ]
 
@@ -516,7 +402,7 @@ class BulletBarChart(
 
         # Add annotations
         visualize.update(
-            self._serialize_annotations(text_annotation_class=BulletBarTextAnnotation)
+            self._serialize_annotations(text_annotation_class=RowTextAnnotation)
         )
 
         # Add axes configuration to metadata
@@ -620,7 +506,7 @@ class BulletBarChart(
         init_data.update(cls._deserialize_group_by_column(shared))
         init_data.update(
             cls._deserialize_annotations(
-                shared, text_annotation_class=BulletBarTextAnnotation
+                shared, text_annotation_class=RowTextAnnotation
             )
         )
 

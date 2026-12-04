@@ -42,66 +42,6 @@ from .serializers import (
 )
 
 
-class StackedColumnTextAnnotation(TextAnnotation):
-    """A text annotation on a stacked column chart.
-
-    Datawrapper saves a stacked column chart's annotations as a list, with each
-    annotation's ``id`` inside its entry, so this keeps the ``id`` when it is
-    written back (the base class leaves it out, because other charts use it as a
-    dictionary key).
-
-    Examples:
-        >>> StackedColumnTextAnnotation(
-        ...     text="Hi", x=1, y=2, id="abc"
-        ... ).serialize_model()["id"]
-        'abc'
-    """
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``id`` if it has one.
-
-        Examples:
-            >>> "id" in StackedColumnTextAnnotation(
-            ...     text="Hi", x=1, y=2
-            ... ).serialize_model()
-            False
-        """
-        result = super().serialize_model()
-        if self.id is not None:
-            result["id"] = self.id
-        return result
-
-
-class StackedColumnRangeAnnotation(RangeAnnotation):
-    """A range or line annotation on a stacked column chart.
-
-    Like the text annotation, it keeps the ``id`` Datawrapper saved inside the
-    entry when it is written back.
-
-    Examples:
-        >>> StackedColumnRangeAnnotation(x0=1, x1=2, id="abc").serialize_model()["id"]
-        'abc'
-    """
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``id`` if it has one.
-
-        Examples:
-            >>> "id" in StackedColumnRangeAnnotation(x0=1, x1=2).serialize_model()
-            False
-        """
-        result = super().serialize_model()
-        if self.id is not None:
-            result["id"] = self.id
-        return result
-
-
 class StackedColumnChart(
     AnnotationsMixin,
     ColorByColumnMixin,
@@ -358,40 +298,36 @@ class StackedColumnChart(
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
-        cls, v: Sequence[StackedColumnTextAnnotation | JsonObject]
-    ) -> list[StackedColumnTextAnnotation]:
-        """Turn dictionaries into ``StackedColumnTextAnnotation`` objects.
+        cls, v: Sequence[TextAnnotation | JsonObject]
+    ) -> list[TextAnnotation]:
+        """Turn dictionaries into ``TextAnnotation`` objects.
 
         Args:
-            v: Annotations, each a dictionary or a ``StackedColumnTextAnnotation``.
+            v: Annotations, each a dictionary or a ``TextAnnotation``.
 
         Returns:
-            The annotations, all as ``StackedColumnTextAnnotation`` objects.
+            The annotations, all as ``TextAnnotation`` objects.
         """
         return [
-            StackedColumnTextAnnotation.model_validate(item)
-            if isinstance(item, dict)
-            else item
+            TextAnnotation.model_validate(item) if isinstance(item, dict) else item
             for item in v or []
         ]
 
     @field_validator("range_annotations", mode="before")
     @classmethod
     def convert_range_annotations(
-        cls, v: Sequence[StackedColumnRangeAnnotation | JsonObject]
-    ) -> list[StackedColumnRangeAnnotation]:
-        """Turn dictionaries into ``StackedColumnRangeAnnotation`` objects.
+        cls, v: Sequence[RangeAnnotation | JsonObject]
+    ) -> list[RangeAnnotation]:
+        """Turn dictionaries into ``RangeAnnotation`` objects.
 
         Args:
-            v: Annotations, each a dictionary or a ``StackedColumnRangeAnnotation``.
+            v: Annotations, each a dictionary or a ``RangeAnnotation``.
 
         Returns:
-            The annotations, all as ``StackedColumnRangeAnnotation`` objects.
+            The annotations, all as ``RangeAnnotation`` objects.
         """
         return [
-            StackedColumnRangeAnnotation.model_validate(item)
-            if isinstance(item, dict)
-            else item
+            RangeAnnotation.model_validate(item) if isinstance(item, dict) else item
             for item in v or []
         ]
 
@@ -669,12 +605,7 @@ class StackedColumnChart(
                 "highlighted-series": list[JsonValue](self.highlighted_series),
             }
         )
-        visualize.update(
-            self._serialize_annotations(
-                text_annotation_class=StackedColumnTextAnnotation,
-                range_annotation_class=StackedColumnRangeAnnotation,
-            )
-        )
+        visualize.update(self._serialize_annotations())
 
         # Return the serialized data
         return model
@@ -769,8 +700,6 @@ class StackedColumnChart(
         init_data.update(
             cls._deserialize_annotations(
                 shared,
-                text_annotation_class=StackedColumnTextAnnotation,
-                range_annotation_class=StackedColumnRangeAnnotation,
             )
         )
 

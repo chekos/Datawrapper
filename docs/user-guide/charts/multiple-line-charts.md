@@ -79,7 +79,7 @@ chart = dw.MultipleLineChart(
     y_grid_format="0.[0]",
     # Shade the Covid years and add a note on one panel
     range_annotations=[
-        dw.MultipleLineRangeAnnotation(
+        dw.MultipleColumnRangeAnnotation(
             type="x",
             x0="2019/06/29",
             x1="2022/05/22",
@@ -88,7 +88,7 @@ chart = dw.MultipleLineChart(
         ),
     ],
     text_annotations=[
-        dw.MultipleLineTextAnnotation(
+        dw.MultipleColumnTextAnnotation(
             text="Covid-19", x="2020/11/23", y=3.6, plot="Both", align="tc", italic=True
         ),
     ],
@@ -161,16 +161,16 @@ These are the settings you are most likely to want. The reference below lists al
 .. parameter-table:: datawrapper.charts.MultipleLineAreaFill
 ```
 
-### MultipleLineTextAnnotation
+### MultipleColumnTextAnnotation
 
 ```{eval-rst}
-.. parameter-table:: datawrapper.charts.MultipleLineTextAnnotation
+.. parameter-table:: datawrapper.charts.MultipleColumnTextAnnotation
 ```
 
-### MultipleLineRangeAnnotation
+### MultipleColumnRangeAnnotation
 
 ```{eval-rst}
-.. parameter-table:: datawrapper.charts.MultipleLineRangeAnnotation
+.. parameter-table:: datawrapper.charts.MultipleColumnRangeAnnotation
 ```
 
 Panels use `MultipleColumnPanel`, the same class as the

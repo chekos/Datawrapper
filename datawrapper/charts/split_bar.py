@@ -7,7 +7,7 @@ from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
-from .models.text_annotations import TextAnnotation
+from .models.text_annotations import RowTextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
@@ -25,29 +25,26 @@ def _empty_range() -> list[int | float | str]:
     return ["", ""]
 
 
-class SplitBarTextAnnotation(TextAnnotation):
+class SplitBarTextAnnotation(RowTextAnnotation):
     """A text annotation on a split bar chart.
 
-    A split bar chart draws one panel for each data column, so Datawrapper places
-    the text with the ``column`` (and ``plot``) it belongs to, a ``row_index`` (the
-    row the offset counts from) and a ``row_offset`` (how many rows to move from
-    there, negative is up). ``x`` is a position on the value axis.
+    A split bar chart draws one panel for each data column, so on top of the row
+    position of a :class:`~datawrapper.charts.RowTextAnnotation` (``row_index``
+    and ``row_offset``) Datawrapper places the text with the ``column`` and
+    ``plot`` (panel) it belongs to. ``x`` is a position on the value axis.
 
     Examples:
         >>> note = SplitBarTextAnnotation(
         ...     text="Big jump", x="63.8", column="Women", row_index=4, row_offset=-2
         ... )
         >>> note.serialize_model()["position"]
-        {'x': '63.8', 'column': 'Women', 'rowIndex': 4, 'rowOffset': -2}
+        {'x': '63.8', 'rowIndex': 4, 'rowOffset': -2, 'column': 'Women'}
     """
 
-    #: The y position, not used by the usual stack of rows
-    y: int | float | str | None = Field(  # ty: ignore[incompatible-attribute-override]
-        default=None,
-        description=(
-            "The y position. Split bars place text by row index and row "
-            "offset instead, so this is usually not set"
-        ),
+    position_keys: ClassVar[tuple[str, ...]] = (
+        *RowTextAnnotation.position_keys,
+        "plot",
+        "column",
     )
 
     #: The data column (panel) the annotation sits in
@@ -62,86 +59,22 @@ class SplitBarTextAnnotation(TextAnnotation):
         description="The name of the panel the annotation is drawn in",
     )
 
-    #: The row the offset counts from
-    row_index: int | None = Field(
-        default=None,
-        alias="rowIndex",
-        description="The row, counting from the top, the offset counts from",
-    )
-
-    #: How many rows to move from the row index (negative is up)
-    row_offset: int | float | None = Field(
-        default=None,
-        alias="rowOffset",
-        description="How many rows to move from the row index (negative is up)",
-    )
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block: the row position plus ``plot`` and ``column``.
 
         Returns:
-            The annotation as a dictionary, with its ``id`` if it has one. Its
-            ``position`` holds ``x`` plus the ``y``, ``plot``, ``column``,
-            ``rowIndex`` and ``rowOffset`` that were set.
+            The position, without ``yAxis``.
 
         Examples:
-            >>> SplitBarTextAnnotation(text="Hi", x=1, plot="Men").serialize_model()[
-            ...     "position"
-            ... ]
+            >>> SplitBarTextAnnotation(text="Hi", x=1, plot="Men")._position()
             {'x': 1, 'plot': 'Men'}
         """
-        result = super().serialize_model()
-        # Datawrapper saves split bar annotations as a list, with each id inside
-        # the entry, so the id is kept (the base class leaves it out because other
-        # charts use it as a dictionary key).
-        if self.id is not None:
-            result["id"] = self.id
-        position: JsonObject = {"x": self.x}
-        if self.y is not None:
-            position["y"] = self.y
+        position = super()._position()
         if self.plot is not None:
             position["plot"] = self.plot
         if self.column is not None:
             position["column"] = self.column
-        if self.row_index is not None:
-            position["rowIndex"] = self.row_index
-        if self.row_offset is not None:
-            position["rowOffset"] = self.row_offset
-        result["position"] = position
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read split bar text annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``text-annotations`` setting, either a dictionary keyed
-                by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``SplitBarTextAnnotation``
-            objects.
-
-        Examples:
-            >>> SplitBarTextAnnotation.deserialize_model(
-            ...     [{"text": "Hi", "position": {"x": 1, "column": "Men"}}]
-            ... )[0]["column"]
-            'Men'
-        """
-        if not api_data:
-            return []
-        base_result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        result = []
-        for anno_dict, original in zip(base_result, originals, strict=True):
-            position = SettingsReader(original).section("position")
-            for key in ("plot", "column", "rowIndex", "rowOffset"):
-                if position.has(key):
-                    anno_dict[key] = position.get(key)
-            result.append(anno_dict)
-        return result
+        return position
 
 
 class SplitBarChart(

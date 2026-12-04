@@ -25,18 +25,17 @@ import pytest
 from pydantic import BaseModel
 
 from datawrapper.charts import AreaChart
-from datawrapper.charts.arrow import ArrowRangeAnnotation, ArrowTextAnnotation
+from datawrapper.charts.arrow import (
+    ArrowRangeAnnotation,
+    ArrowTextAnnotation,
+    StoredConnectorArrowTextAnnotation,
+)
 from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
-from datawrapper.charts.bullet_bar import BulletBarTextAnnotation
-from datawrapper.charts.dot import DotTextAnnotation
-from datawrapper.charts.grouped_bar import GroupedBarTextAnnotation
-from datawrapper.charts.grouped_column import (
-    GroupedColumnRangeAnnotation,
-    GroupedColumnTextAnnotation,
-)
+from datawrapper.charts.grouped_column import GroupedColumnRangeAnnotation
 from datawrapper.charts.line import AreaFill, Line
 from datawrapper.charts.models import RangeAnnotation, TextAnnotation
+from datawrapper.charts.models.text_annotations import RowTextAnnotation
 from datawrapper.charts.multiple_column import (
     MultipleColumnPanel,
     MultipleColumnRangeAnnotation,
@@ -44,13 +43,7 @@ from datawrapper.charts.multiple_column import (
 )
 from datawrapper.charts.multiple_line import (
     MultipleLineAreaFill,
-    MultipleLineRangeAnnotation,
     MultipleLineSymbols,
-    MultipleLineTextAnnotation,
-)
-from datawrapper.charts.range_plot import (
-    RangePlotRangeAnnotation,
-    RangePlotTextAnnotation,
 )
 from datawrapper.charts.split_bar import SplitBarTextAnnotation
 from tests.registry import CLASSES
@@ -123,12 +116,12 @@ CLASS_VALUE_OVERRIDES[("MultipleLineChart", "symbols")] = MultipleLineSymbols(
 )
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "lines")] = {"b": {"title": "Bee"}}
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "text_annotations")] = [
-    MultipleLineTextAnnotation(text="Note", x="2020", y=5)
+    MultipleColumnTextAnnotation(text="Note", x="2020", y=5)
 ]
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "range_annotations")] = [
     # Like the multiple column chart, a range annotation read from a list
     # without an id gets "temp-<position>"; give it that id up front.
-    MultipleLineRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
+    MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
 ]
 CLASS_VALUE_OVERRIDES[("ArrowChart", "text_annotations")] = [
     ArrowTextAnnotation(text="Note", x="2020", group="g", row_index=1, row_offset=-2)
@@ -137,7 +130,7 @@ CLASS_VALUE_OVERRIDES[("ArrowChart", "range_annotations")] = [
     ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
 ]
 CLASS_VALUE_OVERRIDES[("DotPlot", "text_annotations")] = [
-    DotTextAnnotation(
+    StoredConnectorArrowTextAnnotation(
         text="Note", x="2020", y_axis="y", group="g", row_index=1, row_offset=-2
     )
 ]
@@ -145,9 +138,7 @@ CLASS_VALUE_OVERRIDES[("DotPlot", "range_annotations")] = [
     ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
 ]
 CLASS_VALUE_OVERRIDES[("GroupedBarChart", "text_annotations")] = [
-    GroupedBarTextAnnotation(
-        text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2
-    )
+    RowTextAnnotation(text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2)
 ]
 CLASS_VALUE_OVERRIDES[("SplitBarChart", "text_annotations")] = [
     SplitBarTextAnnotation(
@@ -155,7 +146,7 @@ CLASS_VALUE_OVERRIDES[("SplitBarChart", "text_annotations")] = [
     )
 ]
 CLASS_VALUE_OVERRIDES[("GroupedColumnChart", "text_annotations")] = [
-    GroupedColumnTextAnnotation(text="Note", x="2020", y=5, y_axis="y")
+    TextAnnotation(text="Note", x="2020", y=5, y_axis="y")
 ]
 CLASS_VALUE_OVERRIDES[("GroupedColumnChart", "range_annotations")] = [
     GroupedColumnRangeAnnotation(
@@ -163,17 +154,15 @@ CLASS_VALUE_OVERRIDES[("GroupedColumnChart", "range_annotations")] = [
     )
 ]
 CLASS_VALUE_OVERRIDES[("BulletBarChart", "text_annotations")] = [
-    BulletBarTextAnnotation(
-        text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2
-    )
+    RowTextAnnotation(text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2)
 ]
 CLASS_VALUE_OVERRIDES[("RangePlot", "text_annotations")] = [
-    RangePlotTextAnnotation(
+    StoredConnectorArrowTextAnnotation(
         text="Note", x="2020", y_axis="y", group="g", row_index=1, row_offset=-2
     )
 ]
 CLASS_VALUE_OVERRIDES[("RangePlot", "range_annotations")] = [
-    RangePlotRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
+    ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
 ]
 for _class in CHART_CLASSES:
     if _class.__name__ not in (

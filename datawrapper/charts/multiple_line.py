@@ -48,183 +48,6 @@ from .serializers import (
 )
 
 
-class MultipleLineTextAnnotation(MultipleColumnTextAnnotation):
-    """A text annotation on a multiple lines chart.
-
-    It is a :class:`MultipleColumnTextAnnotation` (it can name the ``plot``, or
-    panel, it belongs to) that also keeps its ``id`` and the ``y_axis`` Datawrapper
-    saves with it, because Datawrapper stores these annotations as a list with
-    each ``id`` inside the entry.
-
-    Examples:
-        >>> note = MultipleLineTextAnnotation(text="Hi", x=1, y=2, plot="Oslo")
-        >>> note.serialize_model()["position"]
-        {'x': 1, 'y': 2, 'plot': 'Oslo'}
-    """
-
-    #: Which y axis the annotation is measured on
-    y_axis: str | None = Field(
-        default=None,
-        alias="yAxis",
-        description="Which y axis the annotation is measured on, such as 'y'",
-    )
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``id`` and the ``yAxis``
-            inside ``position`` when they are set.
-
-        Examples:
-            >>> MultipleLineTextAnnotation(
-            ...     id="a1", text="Hi", x=1, y=2, y_axis="y"
-            ... ).serialize_model()["id"]
-            'a1'
-        """
-        result = super().serialize_model()
-        if self.id is not None:
-            result["id"] = self.id
-        if self.y_axis is not None:
-            writable_section(result, "position")["yAxis"] = self.y_axis
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read multiple lines text annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``text-annotations`` setting, either a dictionary keyed
-                by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``MultipleLineTextAnnotation``
-            objects.
-
-        Examples:
-            >>> MultipleLineTextAnnotation.deserialize_model(
-            ...     [{"text": "Hi", "position": {"x": 1, "y": 2, "yAxis": "y"}}]
-            ... )[0]["yAxis"]
-            'y'
-        """
-        if not api_data:
-            return []
-        base_result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        for anno_dict, original in zip(base_result, originals, strict=True):
-            position = SettingsReader(original).section("position")
-            if position.has("yAxis"):
-                anno_dict["yAxis"] = position.get("yAxis")
-        return base_result
-
-
-class MultipleLineRangeAnnotation(MultipleColumnRangeAnnotation):
-    """A range or line annotation on a multiple lines chart.
-
-    It is a :class:`MultipleColumnRangeAnnotation` (it can name the ``plot``, or
-    panel, it belongs to) that also keeps the ``id``, ``y_axis``, ``show_mobile``,
-    ``show_desktop`` and ``is_valid`` values Datawrapper saves with it. The last
-    four are only written when they are set.
-
-    Examples:
-        >>> note = MultipleLineRangeAnnotation(type="x", x0="2019", x1="2020")
-        >>> note.serialize_model()["position"]
-        {'x0': '2019', 'x1': '2020'}
-    """
-
-    #: Which y axis the annotation is measured on
-    y_axis: str | None = Field(
-        default=None,
-        alias="yAxis",
-        description="Which y axis the annotation is measured on, such as 'y'",
-    )
-
-    #: Whether the annotation shows on mobile layouts
-    show_mobile: bool | None = Field(
-        default=None,
-        alias="showMobile",
-        description="Whether the annotation shows on mobile layouts",
-    )
-
-    #: Whether the annotation shows on desktop layouts
-    show_desktop: bool | None = Field(
-        default=None,
-        alias="showDesktop",
-        description="Whether the annotation shows on desktop layouts",
-    )
-
-    #: Whether Datawrapper's editor found the annotation valid
-    is_valid: bool | None = Field(
-        default=None,
-        alias="isValid",
-        description="Whether Datawrapper's editor found the annotation valid",
-    )
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``id``, ``showMobile``,
-            ``showDesktop`` and ``isValid`` and the ``yAxis`` inside ``position``
-            when they are set.
-
-        Examples:
-            >>> MultipleLineRangeAnnotation(
-            ...     type="x", x0="2019", x1="2020", show_mobile=False
-            ... ).serialize_model()["showMobile"]
-            False
-        """
-        result = super().serialize_model()
-        if self.id is not None:
-            result["id"] = self.id
-        if self.show_mobile is not None:
-            result["showMobile"] = self.show_mobile
-        if self.show_desktop is not None:
-            result["showDesktop"] = self.show_desktop
-        if self.is_valid is not None:
-            result["isValid"] = self.is_valid
-        if self.y_axis is not None:
-            writable_section(result, "position")["yAxis"] = self.y_axis
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read multiple lines range annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``range-annotations`` setting, either a dictionary
-                keyed by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``MultipleLineRangeAnnotation``
-            objects. A list entry keeps the ``id`` it was saved with.
-
-        Examples:
-            >>> MultipleLineRangeAnnotation.deserialize_model(
-            ...     [{"id": "a1", "position": {"x0": "2019", "x1": "2020"}}]
-            ... )[0]["id"]
-            'a1'
-        """
-        if not api_data:
-            return []
-        result = super().deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        for anno_dict, original in zip(result, originals, strict=True):
-            reader = SettingsReader(original)
-            if isinstance(api_data, list):
-                saved_id = reader.get_str("id")
-                if saved_id is not None:
-                    anno_dict["id"] = saved_id
-            position = reader.section("position")
-            if position.has("yAxis"):
-                anno_dict["yAxis"] = position.get("yAxis")
-        return result
-
-
 class MultipleLineAreaFill(BaseModel):
     """The area fill under every line of a :class:`MultipleLineChart`.
 
@@ -395,8 +218,8 @@ class MultipleLineChart(
     The multiple lines chart draws one small line chart (a panel) for each
     data column. Panels and annotations reuse the multiple columns chart's
     :class:`MultipleColumnPanel`, because the two charts save panels the same
-    way. Annotations use :class:`MultipleLineTextAnnotation` and
-    :class:`MultipleLineRangeAnnotation`, which can name the panel (or "plot")
+    way. Annotations use :class:`MultipleColumnTextAnnotation` and
+    :class:`MultipleColumnRangeAnnotation`, which can name the panel (or "plot")
     they belong to.
     """
 
@@ -711,9 +534,9 @@ class MultipleLineChart(
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
-        cls, v: Sequence[MultipleLineTextAnnotation | JsonObject]
-    ) -> list[MultipleLineTextAnnotation]:
-        """Convert dict annotations to MultipleLineTextAnnotation instances.
+        cls, v: Sequence[MultipleColumnTextAnnotation | JsonObject]
+    ) -> list[MultipleColumnTextAnnotation]:
+        """Convert dict annotations to MultipleColumnTextAnnotation instances.
 
         This ensures that when annotations are passed as dicts, they are converted
         to the proper annotation class so that serialize_model() includes the plot field.
@@ -722,7 +545,7 @@ class MultipleLineChart(
             v: The text annotations, as objects or dictionaries.
 
         Returns:
-            The annotations as MultipleLineTextAnnotation objects.
+            The annotations as MultipleColumnTextAnnotation objects.
         """
         if not v:
             return []
@@ -730,7 +553,7 @@ class MultipleLineChart(
         result = []
         for item in v:
             if isinstance(item, dict):
-                result.append(MultipleLineTextAnnotation.model_validate(item))
+                result.append(MultipleColumnTextAnnotation.model_validate(item))
             else:
                 result.append(item)
         return result
@@ -738,9 +561,9 @@ class MultipleLineChart(
     @field_validator("range_annotations", mode="before")
     @classmethod
     def convert_range_annotations(
-        cls, v: Sequence[MultipleLineRangeAnnotation | JsonObject]
-    ) -> list[MultipleLineRangeAnnotation]:
-        """Convert dict annotations to MultipleLineRangeAnnotation instances.
+        cls, v: Sequence[MultipleColumnRangeAnnotation | JsonObject]
+    ) -> list[MultipleColumnRangeAnnotation]:
+        """Convert dict annotations to MultipleColumnRangeAnnotation instances.
 
         This ensures that when annotations are passed as dicts, they are converted
         to the proper annotation class so that serialize_model() includes the plot field.
@@ -749,7 +572,7 @@ class MultipleLineChart(
             v: The range annotations, as objects or dictionaries.
 
         Returns:
-            The annotations as MultipleLineRangeAnnotation objects.
+            The annotations as MultipleColumnRangeAnnotation objects.
         """
         if not v:
             return []
@@ -757,7 +580,7 @@ class MultipleLineChart(
         result = []
         for item in v:
             if isinstance(item, dict):
-                result.append(MultipleLineRangeAnnotation.model_validate(item))
+                result.append(MultipleColumnRangeAnnotation.model_validate(item))
             else:
                 result.append(item)
         return result
@@ -865,8 +688,8 @@ class MultipleLineChart(
             "stack-color-legend": self.stack_color_legend,
             # Annotations
             **self._serialize_annotations(
-                text_annotation_class=MultipleLineTextAnnotation,
-                range_annotation_class=MultipleLineRangeAnnotation,
+                text_annotation_class=MultipleColumnTextAnnotation,
+                range_annotation_class=MultipleColumnRangeAnnotation,
             ),
         }
 
@@ -911,8 +734,8 @@ class MultipleLineChart(
         init_data.update(
             cls._deserialize_annotations(
                 shared,
-                text_annotation_class=MultipleLineTextAnnotation,
-                range_annotation_class=MultipleLineRangeAnnotation,
+                text_annotation_class=MultipleColumnTextAnnotation,
+                range_annotation_class=MultipleColumnRangeAnnotation,
             )
         )
 
