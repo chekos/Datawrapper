@@ -1,4 +1,3 @@
-import re
 from collections.abc import Sequence
 from typing import ClassVar, Literal
 
@@ -37,30 +36,6 @@ def _empty_range() -> list[int | float | str]:
         ['', '']
     """
     return ["", ""]
-
-
-def _read_grid_lines(text: str) -> list[int | float | str]:
-    """Read custom grid lines, keeping a value written like ``150e3`` as text.
-
-    Datawrapper accepts a short form such as ``-20e3`` for -20000 and saves it as
-    typed. Turning it into a number would change what is saved, so those stay text.
-
-    Args:
-        text: The saved grid lines, separated by commas.
-
-    Returns:
-        The grid lines, numbers where they are plain numbers.
-
-    Examples:
-        >>> _read_grid_lines("0, 150e3, 200000")
-        [0, '150e3', 200000]
-    """
-    ticks = CustomTicks.deserialize(text)
-    tokens = [token.strip() for token in text.split(",")]
-    return [
-        token if re.fullmatch(r"-?\d+(\.\d+)?e-?\d+", token, re.IGNORECASE) else tick
-        for token, tick in zip(tokens, ticks, strict=True)
-    ]
 
 
 class RangePlotConnectorLine(StoredConnectorLine):
@@ -821,7 +796,7 @@ class RangePlot(
         )
         # Custom grid lines come as a comma-separated string
         if grid_lines:
-            init_data["custom_grid_lines"] = _read_grid_lines(str(grid_lines))
+            init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))
 
         # Settings the shared mixins read
         shared = visualize.as_dict()

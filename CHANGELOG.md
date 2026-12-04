@@ -318,6 +318,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Grid lines and ticks read from Datawrapper now keep exactly the text Datawrapper
+  saved. A value typed as `150e3` or `-20e3` used to be turned into `150000` and
+  `-20000`, so a chart read and saved again no longer matched the original. This
+  affects `custom_grid_lines` on every chart that has it and `custom_ticks_x` and
+  `custom_ticks_y` on line, area and column charts. An entry is now read as a number
+  only when writing that number gives back the same text, so `150e3` and `1.50` come
+  back as text (`"150e3"`, `"1.50"`), while `20` and `1.5` are still numbers. The field
+  types are unchanged (`list[int | float | str]`), numbers you pass in are written as
+  before, and `RangePlot` no longer needs its own workaround. Spaces after commas are
+  still dropped.
 - `chart.update()` works again. A change earlier in this unreleased cycle made it send
   `forkable`, which Datawrapper refuses on an existing chart (HTTP 400, `"forkable" is
   not allowed`), so every `update()` failed. `update()` leaves `forkable` out, as before;

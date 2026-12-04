@@ -160,3 +160,48 @@ class TestCustomTicksRoundTrip:
         serialized = CustomTicks.serialize(original)
         deserialized = CustomTicks.deserialize(serialized)
         assert deserialized == original
+
+
+class TestCustomTicksKeepText:
+    """Entries Datawrapper wrote as text come back exactly as written."""
+
+    def test_short_form_numbers_stay_text(self):
+        """A value like 150e3 is kept as the text it was written as."""
+        assert CustomTicks.deserialize("0,150e3,-20e3,1e6,0.5e2") == [
+            0,
+            "150e3",
+            "-20e3",
+            "1e6",
+            "0.5e2",
+        ]
+
+    def test_numbers_written_another_way_stay_text(self):
+        """Numbers that would print differently are kept as written."""
+        assert CustomTicks.deserialize("1.50,+5,1_000,-0,inf,nan") == [
+            "1.50",
+            "+5",
+            "1_000",
+            "-0",
+            "inf",
+            "nan",
+        ]
+
+    def test_text_round_trips_exactly(self):
+        """Read then write gives the original text."""
+        text = "0,150e3,1.5,low,,-20e3,2020"
+        assert CustomTicks.serialize(CustomTicks.deserialize(text)) == text
+
+    def test_numbers_still_serialize_as_before(self):
+        """Numbers the user passes are written as they always were."""
+        assert CustomTicks.serialize([0, 50, 100]) == "0,50,100"
+        assert CustomTicks.serialize([1.5, 2]) == "1.5,2"
+        assert CustomTicks.serialize([150000]) == "150000"
+
+    def test_mixed_numbers_and_text(self):
+        """Numbers and text can sit in one list."""
+        assert CustomTicks.serialize([0, "150e3", 1.5]) == "0,150e3,1.5"
+
+    def test_empty_and_blank(self):
+        """Empty text gives no ticks, and a blank entry stays blank."""
+        assert CustomTicks.deserialize("") == []
+        assert CustomTicks.deserialize("1,,2") == [1, "", 2]
