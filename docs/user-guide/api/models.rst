@@ -212,6 +212,21 @@ A grouped column chart keeps the ``id``, ``yAxis`` and (for ranges) the stripe
    :members:
    :show-inheritance:
 
+Range Plot Annotations
+----------------------
+.. currentmodule:: datawrapper.charts.range_plot
+
+A range plot places its text and range annotations by group and row, like an arrow
+chart, and also keeps each annotation's ``id`` and ``yAxis``.
+
+.. autoclass:: RangePlotTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RangePlotRangeAnnotation
+   :members:
+   :show-inheritance:
+
 Bar Overlays
 ------------
 .. currentmodule:: datawrapper.charts.bar

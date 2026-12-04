@@ -48,6 +48,10 @@ from datawrapper.charts.multiple_line import (
     MultipleLineSymbols,
     MultipleLineTextAnnotation,
 )
+from datawrapper.charts.range_plot import (
+    RangePlotRangeAnnotation,
+    RangePlotTextAnnotation,
+)
 from datawrapper.charts.split_bar import SplitBarTextAnnotation
 from tests.registry import CLASSES
 
@@ -163,6 +167,14 @@ CLASS_VALUE_OVERRIDES[("BulletBarChart", "text_annotations")] = [
         text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2
     )
 ]
+CLASS_VALUE_OVERRIDES[("RangePlot", "text_annotations")] = [
+    RangePlotTextAnnotation(
+        text="Note", x="2020", y_axis="y", group="g", row_index=1, row_offset=-2
+    )
+]
+CLASS_VALUE_OVERRIDES[("RangePlot", "range_annotations")] = [
+    RangePlotRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
+]
 for _class in CHART_CLASSES:
     if _class.__name__ not in (
         "GroupedBarChart",
@@ -174,6 +186,7 @@ for _class in CHART_CLASSES:
         "MultipleLineChart",
         "ArrowChart",
         "DotPlot",
+        "RangePlot",
     ):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "text_annotations")] = [
             TextAnnotation(text="Note", x="2020", y=5)
@@ -184,6 +197,7 @@ for _class in CHART_CLASSES:
         "MultipleLineChart",
         "ArrowChart",
         "DotPlot",
+        "RangePlot",
     ):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "range_annotations")] = [
             RangeAnnotation(type="x", x0="2019", x1="2020")

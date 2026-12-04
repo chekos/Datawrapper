@@ -31,6 +31,7 @@ user-guide/charts/grouped-column-charts.md
 user-guide/charts/line-charts.md
 user-guide/charts/multiple-column-charts.md
 user-guide/charts/multiple-line-charts.md
+user-guide/charts/range-plots.md
 user-guide/charts/scatter-plots.md
 user-guide/charts/stacked-bar-charts.md
 user-guide/charts/stacked-column-charts.md

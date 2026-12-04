@@ -85,6 +85,13 @@ Grouped Column Chart
    :inherited-members:
    :show-inheritance:
 
+Range Plot
+----------
+.. autoclass:: RangePlot
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Line Chart
 ----------
 .. autoclass:: LineChart

@@ -157,6 +157,7 @@ LIBRARY_ONLY_COUNTS = {
     "GroupedColumnChart": 4,
     "BulletBarChart": 14,
     "ArrowChart": 4,
+    "RangePlot": 6,
     "ColumnChart": 7,
     "LineChart": 6,
     "AreaChart": 6,

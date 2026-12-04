@@ -90,6 +90,7 @@ from .multiple_line import (
     MultipleLineSymbols,
     MultipleLineTextAnnotation,
 )
+from .range_plot import RangePlot, RangePlotRangeAnnotation, RangePlotTextAnnotation
 from .scatter import ScatterPlot
 from .split_bar import SplitBarChart, SplitBarTextAnnotation
 from .stacked_bar import StackedBarChart
@@ -162,6 +163,9 @@ __all__ = (
     "Publish",
     "PublishBlocks",
     "RangeAnnotation",
+    "RangePlot",
+    "RangePlotRangeAnnotation",
+    "RangePlotTextAnnotation",
     "RegressionMethod",
     "ReplaceFlagsType",
     "ScatterAxisPosition",

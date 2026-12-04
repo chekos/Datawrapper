@@ -1,0 +1,179 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "schulferien.org",
+            "source-url": "https://www.schulferien.org/deutschland/ferien/sommerferien/berlin/",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "labeling": "top",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": "#fa8c00",
+            "fill-below": false,
+            "force-grid": false,
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "circle",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "start",
+              "enabled": false
+            },
+            "base-color2": "#c71e1d",
+            "line-dashes": {},
+            "line-widths": {},
+            "range-color": "gradient",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "06/01/2020",
+              "10/01/2020"
+            ],
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "custom",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": true,
+            "show-tooltips": true,
+            "tick-position": "bottom",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "show-color-key": true,
+            "color-by-column": false,
+            "connector-lines": true,
+            "group-by-column": false,
+            "highlight-range": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "06/01/2020, 07/01/2020, 08/01/2020, 09/01/2020,10/01/2020",
+            "date-label-format": "YYYY",
+            "fixed-range-color": 9,
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "line-symbols-shape": "circle",
+            "range-value-labels": "both",
+            "stack-color-legend": false,
+            "value-label-format": "MMM DD",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "area-fill-color-between": "#cccccc",
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 493,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The summer holidays in Berlin over time from 2004 to 2024\" aria-label=\"Range Plot\" id=\"datawrapper-chart-RksHX\" src=\"https://datawrapper.dwcdn.net/RksHX/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"The summer holidays in Berlin over time from 2004 to 2024\" aria-label=\"Range Plot\" id=\"datawrapper-chart-RksHX\" src=\"https://datawrapper.dwcdn.net/RksHX/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-RksHX\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/RksHX/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-RksHX\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/RksHX/full.png\" alt=\"The summer holidays in Berlin over time from 2004 to 2024 (Range Plot)\" /></noscript></div>"
+            },
+            "chart-height": 425
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "The summer holidays in Berlin over time from 2004 to 2024",
+        "publicId": "RksHX",
+        "language": "en-IE",
+        "theme": "datawrapper",
+        "id": "RksHX",
+        "type": "d3-range-plot",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:11:25.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T09:32:12.000Z",
+        "lastModifiedAt": "2026-06-05T05:24:13.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": " Year\tStart\tEnd\n2004\t6/24/2020\t8/7/2020\n2005\t6/23/2020\t8/6/2020\n2006\t7/5/2020\t8/18/2020\n2007\t7/12/2020\t8/25/2020\n2008\t7/16/2020\t8/29/2020\n2009\t7/15/2020\t8/28/2020\n2010\t7/7/2020\t8/21/2020\n2011\t6/29/2020\t8/12/2020\n2012\t6/20/2020\t8/3/2020\n2013\t6/19/2020\t8/2/2020\n2014\t7/9/2020\t8/22/2020\n2015\t7/16/2020\t8/28/2020\n2016\t7/21/2020\t9/2/2020\n2017\t7/20/2020\t9/1/2020\n2018\t7/5/2020\t8/17/2020\n2019\t6/20/2020\t8/2/2020\n2020\t6/25/2020\t8/7/2020\n2021\t6/24/2020\t8/6/2020\n2022\t7/7/2020\t8/19/2020\n2023\t7/13/2020\t8/25/2020\n2024\t7/18/2020\t8/30/2020"
+}

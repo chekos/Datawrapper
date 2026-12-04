@@ -40,6 +40,7 @@ datawrapper/charts/bullet_bar.py
 datawrapper/charts/grouped_bar.py
 datawrapper/charts/split_bar.py
 datawrapper/charts/grouped_column.py
+datawrapper/charts/range_plot.py
 datawrapper/charts/models/settings.py
 datawrapper/charts/multiple_column.py
 datawrapper/charts/dot.py

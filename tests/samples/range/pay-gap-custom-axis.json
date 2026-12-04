@@ -1,0 +1,187 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Women": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": "$"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "US Census",
+            "source-url": "https://www.census.gov/data/tables/2025/demo/cps/pinc-03.html",
+            "intro": "Average earnings of US-Americans &gt;25 years, in US-Dollars by their highest degree, 2024.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/gnL2p",
+              "auto": false
+            },
+            "overlays": [],
+            "base-color": "#0094aa",
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "circle",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "start",
+              "enabled": false
+            },
+            "base-color2": "#09149b",
+            "range-color": "gradient",
+            "custom-range": [
+              "20000",
+              "180000"
+            ],
+            "range-extent": "custom",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "tick-position": "bottom",
+            "chart-type-set": true,
+            "show-color-key": false,
+            "group-by-column": false,
+            "highlight-range": false,
+            "label-alignment": "left",
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "phd-note",
+                "bold": false,
+                "size": 13,
+                "text": "Women with a PhD earn less than men with a Master's.",
+                "align": "bl",
+                "width": 20.438666446873064,
+                "italic": false,
+                "position": {
+                  "x": "132105.9074",
+                  "y": "Some college, no degree",
+                  "yAxis": "y",
+                  "rowIndex": 4,
+                  "rowOffset": 6
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "useAxisColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "axis-label-format": "0a",
+            "custom-area-fills": [],
+            "custom-grid-lines": "20000,40000,60000,80000,100000,120000,140000,160000,180000",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#cccccc",
+            "range-annotations": [
+              {
+                "id": "phd-band",
+                "type": "x",
+                "color": "#cccccc",
+                "display": "range",
+                "opacity": 30,
+                "position": {
+                  "x0": 128700,
+                  "x1": 144400,
+                  "y0": "Less Than 9th Grade",
+                  "y1": "Doctorate Degree"
+                },
+                "showMobile": true,
+                "strokeType": "solid",
+                "showDesktop": true,
+                "strokeWidth": 1
+              }
+            ],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "range-value-labels": "both",
+            "value-label-format": "0a",
+            "valueLabelFormatPercentage": "0.[0]%"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 273,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The higher the degree, the higher the pay gap – up to a Master's\" aria-label=\"Range Plot\" id=\"datawrapper-chart-gnL2p\" src=\"https://datawrapper.dwcdn.net/gnL2p/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"273\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"The higher the degree, the higher the pay gap – up to a Master's\" aria-label=\"Range Plot\" id=\"datawrapper-chart-gnL2p\" src=\"https://datawrapper.dwcdn.net/gnL2p/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"273\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:273px\" id=\"datawrapper-vis-gnL2p\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/gnL2p/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-gnL2p\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/gnL2p/full.png\" alt=\"The higher the degree, the higher the pay gap – up to a Master's (Range Plot)\" /></noscript></div>"
+            },
+            "chart-height": 175,
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "The higher the degree, the higher the pay gap – up to a Master's",
+        "publicId": "gnL2p",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "gnL2p",
+        "type": "d3-range-plot",
+        "lastEditStep": 5,
+        "publishedAt": "2026-10-21T11:09:00.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-10-21T11:05:07.000Z",
+        "lastModifiedAt": "2026-10-26T11:45:09.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Highest degree,Women,Men\nLess Than 9th Grade,29100,43350\n9th to 12th (no degree),32950,49470\nHigh School,41760,63070\n\"Some college, no degree\",47550,70920\nAssociate Degree,51320,76050\nBachelor's Degree,77940,111800\nMaster's Degree,91090,144400\nDoctorate Degree,128700,163500"
+}

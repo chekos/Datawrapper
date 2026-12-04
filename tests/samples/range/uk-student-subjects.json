@@ -1,0 +1,446 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "YckhcGkiuF",
+                "row": 1,
+                "time": 1767699570243,
+                "value": "Subjects allied to medicine*",
+                "column": 0,
+                "ignored": false,
+                "previous": "Subjects allied to medicine"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Gap": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Male": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": -3,
+                "number-prepend": ""
+              },
+              "Female": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": -3,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Higher Education Statistics Agency",
+            "source-url": "https://www.hesa.ac.uk/data-and-analysis/students/what-study#characteristics",
+            "intro": "Enrolments by subject of study in the United Kingdom, academic year 2023/24",
+            "byline": "Elliot Bentley",
+            "aria-description": "A range chart showing the number of students by gender in each subject area. Female students outnumber male ones in medical-related subjects and male students make up the majority of computing and engineering degrees. Business and management is popular among both male and female students.",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "group": {
+              "num_slices": 5
+            },
+            "lines": {},
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 75,
+              "outside_labels": 50
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": true,
+              "position": "left",
+              "label_values": false
+            },
+            "sort-bars": false,
+            "background": false,
+            "base-color": "#c56e53",
+            "force-grid": false,
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "circle",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "diff",
+              "enabled": false
+            },
+            "base-color2": "#b8e0eb",
+            "range-color": "highest",
+            "slice_order": "descending",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "nice",
+            "show_percent": true,
+            "thick-arrows": false,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "bottom",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "plotHeightMode": "fixed",
+            "rotation_angle": 0,
+            "show-color-key": true,
+            "color-by-column": false,
+            "connector-lines": true,
+            "donut_hole_size": 50,
+            "group-by-column": false,
+            "highlight-range": false,
+            "label-alignment": "right",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 120
+            },
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 87,
+                "dy": 49.5,
+                "id": "63ciy7aOrc",
+                "bold": false,
+                "size": 12,
+                "text": "<b style=\"background:#c56e53; padding:1px 4px; color:#ffffff; box-decoration-break: clone;\">Female students</b> outnumber male ones in <b>medical-related subjects</b>.",
+                "align": "tr",
+                "color": "#494949",
+                "width": 42.652710769482375,
+                "italic": false,
+                "position": {
+                  "x": "251.3888",
+                  "rowIndex": 0,
+                  "rowOffset": 1
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 10
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 53,
+                "dy": 58.5,
+                "id": "PCAlG1UJxO",
+                "bold": false,
+                "size": 12,
+                "text": "<b style=\"background:#c56e53; padding:1px 4px; color:#ffffff; box-decoration-break: clone;\">Female students</b> outnumber male ones in <b>medical-related subjects</b>.",
+                "align": "tr",
+                "color": "#494949",
+                "width": 53.002070393374744,
+                "italic": false,
+                "position": {
+                  "x": "251.4162",
+                  "rowIndex": 0,
+                  "rowOffset": 1
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 10
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 35,
+                "dy": -103.5,
+                "id": "DdQZzUcS9j",
+                "bold": false,
+                "size": 12,
+                "text": "<b>Business and management</b> is popular among both male and female students.",
+                "align": "br",
+                "color": "#494949",
+                "width": 43.69940305830403,
+                "italic": false,
+                "position": {
+                  "x": "300.4223",
+                  "rowIndex": 19,
+                  "rowOffset": -1
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 10
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 28,
+                "dy": -161,
+                "id": "rlIWayLiDN",
+                "bold": false,
+                "size": 12,
+                "text": "<b>Business and management</b> is popular among both male and female students.",
+                "align": "br",
+                "color": "#494949",
+                "width": 65.441331812228,
+                "italic": false,
+                "position": {
+                  "x": "306.0123",
+                  "rowIndex": 19,
+                  "rowOffset": -15
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": -32,
+                "dy": -53.5,
+                "id": "sQJCHQwHe9",
+                "bold": false,
+                "size": 12,
+                "text": "<b style=\"background:#b8e0eb; padding:1px 4px; box-decoration-break: clone;\">Male students</b> make up the majority of <b>computing and engineering degrees</b>.",
+                "align": "bl",
+                "color": "#494949",
+                "width": 38.20426854199035,
+                "italic": false,
+                "position": {
+                  "x": "100.4370",
+                  "rowIndex": 20,
+                  "rowOffset": -2
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 10
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": -14,
+                "dy": -54.5,
+                "id": "p2V2nlL2lf",
+                "bold": false,
+                "size": 12,
+                "text": "<b style=\"background:#b8e0eb; padding:1px 4px; box-decoration-break: clone;\">Male students</b> make up the majority of <b>computing and engineering degrees</b>.",
+                "align": "bl",
+                "color": "#494949",
+                "width": 48.67537076942578,
+                "italic": false,
+                "position": {
+                  "x": "104.5646",
+                  "rowIndex": 20,
+                  "rowOffset": -2
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 6
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#cccccc",
+            "label_text_slices": true,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": false,
+            "donut_center_label": {
+              "type": "total",
+              "enabled": false,
+              "single_selected_row": 0
+            },
+            "range-value-labels": "both",
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0.[0]a",
+            "y-grid-label-align": "left",
+            "label_values_slices": true,
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "valueLabelFormatPercentage": "0.[0]%"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 586,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"What subjects UK students are studying\" aria-label=\"Range Plot\" id=\"datawrapper-chart-ZuJpr\" src=\"https://datawrapper.dwcdn.net/ZuJpr/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"586\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"What subjects UK students are studying\" aria-label=\"Range Plot\" id=\"datawrapper-chart-ZuJpr\" src=\"https://datawrapper.dwcdn.net/ZuJpr/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"586\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:586px\" id=\"datawrapper-vis-ZuJpr\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/ZuJpr/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-ZuJpr\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/ZuJpr/full.png\" alt=\"A range chart showing the number of students by gender in each subject area. Female students outnumber male ones in medical-related subjects and male students make up the majority of computing and engineering degrees. Business and management is popular among both male and female students.\" /></noscript></div>"
+            },
+            "chart-height": 472
+          },
+          "annotate": {
+            "notes": "*Mostly nursing qualifications, but includes subjects such as pharmacology and anatomy."
+          },
+          "custom": {}
+        },
+        "title": "What subjects UK students are studying",
+        "publicId": "ZuJpr",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "ZuJpr",
+        "type": "d3-range-plot",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-04-27T06:38:49.000Z",
+        "lastModifiedAt": "2026-09-28T06:28:50.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Subject area\tFemale\tMale\tGap\nSubjects allied to medicine\t289,575\t75,585\t213,990\nSocial sciences\t185,655\t93,270\t92,385\nPsychology\t114,100\t25,295\t88,805\nEducation and teaching\t92,600\t25,615\t66,985\nDesign, and creative and performing arts\t117,615\t62,660\t54,955\nLaw\t92,500\t51,790\t40,710\nLanguage and area studies\t58,080\t21,305\t36,775\nMedicine and dentistry\t54,585\t30,750\t23,835\nCombined and general studies\t28,845\t16,030\t12,815\nMedia, journalism and communications\t28,665\t18,610\t10,055\nHistorical, philosophical and religious studies\t43,355\t33,505\t9,850\nVeterinary sciences\t10,745\t2,105\t8,640\nAgriculture, food and related studies\t12,475\t6,995\t5,480\nBiological and sport sciences\t58,660\t56,160\t2,500\nGeography, earth and environmental studies (natural sciences)\t17,740\t15,585\t2,155\nGeography, earth and environmental studies (social sciences)\t6,800\t5,400\t1,400\nPhysical sciences\t29,515\t35,280\t-5,765\nMathematical sciences\t16,000\t28,875\t-12,875\nArchitecture, building and planning\t25,450\t40,775\t-15,325\nBusiness and management\t275,305\t319,260\t-43,955\nComputing\t48,415\t142,670\t-94,255\nEngineering and technology\t39,125\t139,360\t-100,235"
+}

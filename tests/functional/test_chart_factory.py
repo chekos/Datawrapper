@@ -21,6 +21,7 @@ from datawrapper.charts import (
     LineChart,
     MultipleColumnChart,
     MultipleLineChart,
+    RangePlot,
     ScatterPlot,
     SplitBarChart,
     StackedBarChart,
@@ -431,6 +432,30 @@ def test_get_chart_bullet_bar_chart():
         assert isinstance(result, BulletBarChart)
         assert not isinstance(result, BarChart)
         assert result.chart_id == "bullet1"
+
+
+def test_get_chart_range_plot():
+    """Test get_chart returns RangePlot for d3-range-plot."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "range1",
+        "title": "Pay gap",
+        "type": "d3-range-plot",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(RangePlot, "get") as mock_range_get,
+    ):
+        mock_range_chart = RangePlot(title="Pay gap")
+        mock_range_chart.chart_id = "range1"
+        mock_range_get.return_value = mock_range_chart
+
+        result = get_chart(chart_id="range1")
+
+        assert isinstance(result, RangePlot)
+        assert result.chart_id == "range1"
 
 
 def test_get_chart_with_access_token():

@@ -1,0 +1,382 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "ZX_wQEdzl8",
+                "row": 7,
+                "time": 1618002621338,
+                "value": "AIDS<sup>1</sup><br><i>HIV</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "AIDS<br><i>HIV</i>"
+              },
+              {
+                "id": "_ZSTPD9N7R",
+                "row": 1,
+                "time": 1618002658745,
+                "value": "Malaria<sup>1</sup><br><i>Plasmodium spp.</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Malaria<br><i>Plasmodium spp.</i>"
+              },
+              {
+                "id": "nrrSd5zwmk",
+                "row": 1,
+                "time": 1618002669433,
+                "value": "Malaria<sup>1)</sup><br><i>Plasmodium spp.</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Malaria<sup>1</sup><br><i>Plasmodium spp.</i>"
+              },
+              {
+                "id": "PKMuV7Lio7",
+                "row": 2,
+                "time": 1618002695549,
+                "value": "Tuberculosis<sup>2)</sup><br><i>Mycobacterium tuberculosis</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Tuberculosis<br><i>Mycobacterium tuberculosis</i>"
+              },
+              {
+                "id": "G1IhMZgtRU",
+                "row": 3,
+                "time": 1618002720817,
+                "value": "Dengue fever<sup>3)</sup><br><i>Dengue virus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Dengue fever<br><i>Dengue virus</i>"
+              },
+              {
+                "id": "-LMTZdQB22",
+                "row": 4,
+                "time": 1618002751230,
+                "value": "Zika Fever<sup>4)</sup><br><i>Zika virus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Zika Fever<br><i>Zika virus</i>"
+              },
+              {
+                "id": "YoRW1aAEil",
+                "row": 5,
+                "time": 1618002812474,
+                "value": "Birth defects, mononucleosis<sup>5)</sup><br><i>Human cytomegalovirus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Birth defects, mononucleosis<br><i>Human cytomegalovirus</i>"
+              },
+              {
+                "id": "zpmCNYi_1x",
+                "row": 6,
+                "time": 1618002837033,
+                "value": "Ebola<br><sup>6)</sup><i>Ebolavirus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Ebola<br><i>Ebolavirus</i>"
+              },
+              {
+                "id": "UA7knjsDiI",
+                "row": 7,
+                "time": 1618002843452,
+                "value": "AIDS<sup>7)</sup><br><i>HIV</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "AIDS<sup>1</sup><br><i>HIV</i>"
+              },
+              {
+                "id": "IklxXgDJbB",
+                "row": 6,
+                "time": 1618002854039,
+                "value": "Ebola<sup>6)</sup><br><i>Ebolavirus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Ebola<br><sup>6)</sup><i>Ebolavirus</i>"
+              },
+              {
+                "id": "64KwTluC73",
+                "row": 1,
+                "time": 1618002873227,
+                "value": "Malaria<sup> 1)</sup><br><i>Plasmodium spp.</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Malaria<sup>1)</sup><br><i>Plasmodium spp.</i>"
+              },
+              {
+                "id": "JL08e2qteP",
+                "row": 2,
+                "time": 1618002878566,
+                "value": "Tuberculosis<sup> 2)</sup><br><i>Mycobacterium tuberculosis</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Tuberculosis<sup>2)</sup><br><i>Mycobacterium tuberculosis</i>"
+              },
+              {
+                "id": "dmIcSn6FIw",
+                "row": 3,
+                "time": 1618002880817,
+                "value": "Dengue fever<sup> 3)</sup><br><i>Dengue virus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Dengue fever<sup>3)</sup><br><i>Dengue virus</i>"
+              },
+              {
+                "id": "KrKS4gxA_V",
+                "row": 4,
+                "time": 1618002883454,
+                "value": "Zika Fever<sup> 4)</sup><br><i>Zika virus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Zika Fever<sup>4)</sup><br><i>Zika virus</i>"
+              },
+              {
+                "id": "OoMhzGPtxw",
+                "row": 5,
+                "time": 1618002886649,
+                "value": "Birth defects, mononucleosis<sup> 5)</sup><br><i>Human cytomegalovirus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Birth defects, mononucleosis<sup>5)</sup><br><i>Human cytomegalovirus</i>"
+              },
+              {
+                "id": "sAZ8vDTRNU",
+                "row": 6,
+                "time": 1618002890121,
+                "value": "Ebola<sup> 6)</sup><br><i>Ebolavirus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Ebola<sup>6)</sup><br><i>Ebolavirus</i>"
+              },
+              {
+                "id": "-s-4lsBrTz",
+                "row": 7,
+                "time": 1618002895356,
+                "value": "AIDS<sup> 7)</sup><br><i>HIV</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "AIDS<sup>7)</sup><br><i>HIV</i>"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Start": {
+                "type": "number",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Current": {
+                "type": "number",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Our World in Data",
+            "source-url": "https://ourworldindata.org/vaccination#vaccine-innovation",
+            "intro": "There is no guarantee for finding the cure: While the infectious agent has been identified for all diseases below, the search for effective vaccines is still ongoing.",
+            "byline": "",
+            "aria-description": "Diagram showing length of search for a number of diseases,  where no fully working vaccine has been found so far. \nResearch for a malaria treatment started in 1880, for tuberculosis in 1992. \nSimilarly the search for a vaccine for dengue fever started in 1907.",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Start",
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 2,
+            "fill-below": false,
+            "force-grid": false,
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "circle",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "start",
+              "enabled": false
+            },
+            "base-color2": "#f0f0f000",
+            "line-dashes": {},
+            "line-widths": {},
+            "range-color": "fixed",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "bottom",
+            "x-tick-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [
+                "Malaria<br><i>Plasmodium spp.</i>",
+                "Tuberculosis<br><i>Mycobacterium tuberculosis</i>",
+                "Dengue fever<br><i>Dengue virus</i>",
+                "Zika Fever<br><i>Zika virus</i>",
+                "Birth defects, mononucleosis<br><i>Human cytomegalovirus</i>",
+                "Ebola<br><i>Ebolavirus</i>",
+                "AIDS<br><i>HIV</i>"
+              ],
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "show-color-key": false,
+            "color-by-column": false,
+            "connector-lines": true,
+            "group-by-column": false,
+            "highlight-range": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "tooltip-x-format": "ll",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "1860,1880,1900,1920,1940,1960,1980,2000,2020",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#bd1117",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "line-symbols-shape": "circle",
+            "range-value-labels": "start",
+            "stack-color-legend": false,
+            "value-label-format": " ",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "area-fill-color-between": "#cccccc",
+            "tooltip-use-custom-formats": false,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {
+            "x": "Diseases",
+            "end": "Current",
+            "start": "Start"
+          },
+          "publish": {
+            "embed-width": 550,
+            "embed-height": 376,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 172,
+              "height": 131,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 681,
+              "height": 485,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Long research, but no cure\" aria-label=\"Range Plot\" id=\"datawrapper-chart-1v22s\" src=\"https://datawrapper.dwcdn.net/1v22s/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Long research, but no cure\" aria-label=\"Range Plot\" id=\"datawrapper-chart-1v22s\" src=\"https://datawrapper.dwcdn.net/1v22s/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-1v22s\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/1v22s/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-1v22s\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/1v22s/full.png\" alt=\"Diagram showing length of search for a number of diseases,  where no fully working vaccine has been found so far. \nResearch for a malaria treatment started in 1880, for tuberculosis in 1992. \nSimilarly the search for a vaccine for dengue fever started in 1907.\" /></noscript></div>"
+            },
+            "chart-height": 262
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Long research, but no cure<br>",
+        "publicId": "1v22s",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "1v22s",
+        "type": "d3-range-plot",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:11:42.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:41:27.000Z",
+        "lastModifiedAt": "2026-06-05T05:23:20.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Diseases \tStart\tCurrent\nMalaria<br><i>Plasmodium spp.\t1880\t2021\nTuberculosis<br><i>Mycobacterium tuberculosis\t1882\t2021\nDengue fever<br><i>Dengue virus\t1907\t2021\nZika Fever<br><i>Zika virus\t1947\t2021\nBirth defects, mononucleosis<br><i>Human cytomegalovirus\t1960\t2021\nEbola<br><i>Ebolavirus\t1976\t2021\nAIDS<br><i>HIV\t1983\t2021"
+}

@@ -79,6 +79,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `LineChart.label_margin`, so a margin set in the editor is no longer reset to
   automatic when you save the chart through the library. A live render showed this key
   and the older `label-margin` move the labels the same way.
+- Range plots: the new `RangePlot` class for Datawrapper's `d3-range-plot` type, so
+  `get_chart()` now returns it for those charts instead of a plain base chart. It reads
+  and writes the ten published Datawrapper example charts exactly. It adds the settings
+  that make a range plot: the start and end dot colors (`base_color`, `base_color2`),
+  how the line is colored (`range_color`), the line color (`fixed_range_color`), the
+  end marks (`show_range_ends`, `range_end_shape`) and the color key. Notes and
+  highlighted ranges (`RangePlotTextAnnotation`, `RangePlotRangeAnnotation`) are
+  placed by group and row.
 - Grouped bar charts: the new `GroupedBarChart` class for Datawrapper's `d3-bars-grouped`
   type, so `get_chart()` now returns it for those charts instead of a plain base chart.
   It reads and writes the five published Datawrapper example charts exactly. It adds

@@ -1,0 +1,282 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "1c1c1c1c1c",
+                "row": 11,
+                "time": 1617999376505,
+                "value": "Birth defects, mononucleosis<br><i><Human cytomegalovirus/i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Birth defects, mononucleosis<br><i></i>"
+              },
+              {
+                "id": "1d1d1d1d1d",
+                "row": 11,
+                "time": 1617999390215,
+                "value": "Birth defects, mononucleosis<br><i>Human cytomegalovirus</i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Birth defects, mononucleosis<br><i></i>"
+              },
+              {
+                "id": "1e1e1e1e1e",
+                "row": 12,
+                "time": 1617999428764,
+                "value": "Hepatitis<br><i>Hepatitis B virus </i>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Hepatitis B<br><i>Human cytomegalovirus</i>"
+              },
+              {
+                "id": "1f1f1f1f1f",
+                "row": 0,
+                "time": 1618388475709,
+                "value": "Cause of disease found",
+                "column": 1,
+                "ignored": false,
+                "previous": "Start"
+              },
+              {
+                "id": "1g1g1g1g1g",
+                "row": 0,
+                "time": 1618388484308,
+                "value": "License for vaccine",
+                "column": 2,
+                "ignored": false,
+                "previous": "License"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Start": {
+                "type": "number",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "License": {
+                "type": "number",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Our World In Data",
+            "source-url": "https://ourworldindata.org/vaccination#vaccine-innovation",
+            "intro": "The timespan between identification of a disease cause and the license of a vaccination against it. License dates are for the US. ",
+            "byline": "Licensed under CC-BY by the author Max Roser",
+            "aria-description": "Diagram showing the time it took between identification of a disease agent to licensing a vaccine in the US. \nThe cause for Typhoid Fever was found in 1884, a vaccine was available in 1989. \nIt usually took several decades of research to find a working vaccine. The time to find and license a vaccine against Covie-19 was remarkably low, it took less than a year. ",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Start",
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 2,
+            "fill-below": false,
+            "force-grid": false,
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "circle",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "start",
+              "enabled": false
+            },
+            "base-color2": 2,
+            "line-dashes": {},
+            "line-widths": {},
+            "mirror-bars": false,
+            "range-color": "gradient",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "1860",
+              "2030"
+            ],
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "custom",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "bottom",
+            "x-tick-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [
+                "Typhoid Fever<br><i>Salmonella Typhi</i>",
+                "Meningitis<br><i>Haemophilus influenzae</i>",
+                "Whooping cough<br><i>Bordetella pertussis</i>",
+                "Polio<br><i>Poliovirus</i>",
+                "Chickenpox<br><i>Varicella zoster virus</i>",
+                "Measles<br><i>Measles virus</i>",
+                "Hepatitis B<br><i>Hepatitis B virus</i>",
+                "Diarrheal disease<br><i>Rotavirus</i>",
+                "Cervical cancer<br><i>Human papillomavirus</i>",
+                "Covid-19<br><i>Sars-CoV-2</i>"
+              ],
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "show-arrow-key": false,
+            "show-color-key": true,
+            "color-by-column": false,
+            "connector-lines": true,
+            "group-by-column": false,
+            "highlight-range": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "tooltip-x-format": "ll",
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#cccccc",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "independent-scales": false,
+            "line-symbols-shape": "circle",
+            "range-value-labels": "both",
+            "space-between-cols": 10,
+            "stack-color-legend": false,
+            "value-label-format": " ",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "area-fill-color-between": "#cccccc",
+            "tooltip-use-custom-formats": false,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {
+            "x": "Disease",
+            "end": "License",
+            "start": "Start",
+            "labels": "Disease"
+          },
+          "publish": {
+            "embed-width": 550,
+            "embed-height": 543,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "159",
+              "height": "149",
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 600,
+              "height": 564,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Vaccine Development: Historical comparison\" aria-label=\"Range Plot\" id=\"datawrapper-chart-zgY4W\" src=\"https://datawrapper.dwcdn.net/zgY4W/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Vaccine Development: Historical comparison\" aria-label=\"Range Plot\" id=\"datawrapper-chart-zgY4W\" src=\"https://datawrapper.dwcdn.net/zgY4W/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-zgY4W\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/zgY4W/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-zgY4W\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/zgY4W/full.png\" alt=\"Diagram showing the time it took between identification of a disease agent to licensing a vaccine in the US. \nThe cause for Typhoid Fever was found in 1884, a vaccine was available in 1989. \nIt usually took several decades of research to find a working vaccine. The time to find and license a vaccine against Covie-19 was remarkably low, it took less than a year.\" /></noscript></div>"
+            },
+            "chart-height": 417
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Vaccine Development: Historical comparison<br>",
+        "publicId": "zgY4W",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "zgY4W",
+        "type": "d3-range-plot",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:09:19.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:41:27.000Z",
+        "lastModifiedAt": "2026-06-05T05:23:02.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Disease \tStart\tLicense\nTyphoid Fever<br><i>Salmonella Typhi\t1884\t1989\nMeningitis<br><i>Haemophilus influenzae\t1889\t1981\nWhooping cough<br><i>Bordetella pertussis\t1906\t1948\nPolio<br><i>Poliovirus\t1908\t1955\nChickenpox<br><i>Varicella zoster virus\t1953\t1995\nMeasles<br><i>Measles virus\t1953\t1963\nHepatitis B<br><i>Hepatitis B virus\t1965\t1981\nDiarrheal disease<br><i>Rotavirus\t1973\t2006\nCervical cancer<br><i>Human papillomavirus\t1981\t2006\nCovid-19<br><i>Sars-CoV-2\t2020\t2020"
+}

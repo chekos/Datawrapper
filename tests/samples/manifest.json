@@ -1022,6 +1022,219 @@
       }
     },
     {
+      "path": "range/long-research-no-cure.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/1v22s/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 7,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 52,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/pleistocene-to-holocene.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/7zT0z/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 3,
+        "overlays": 0,
+        "visualize_settings_set": 121,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/animal-hearing-ranges.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/C8ofU/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 48,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/berlin-summer-holidays.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/RksHX/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 21,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 46,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/pay-gap-highlighted.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/X385Y/12/",
+      "version": 12,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 61,
+        "key_settings": [
+          "base-color",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/uk-student-subjects.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ZuJpr/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 22,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 165,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/daylight-saving-opinions.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/d1crq/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 27,
+      "exercises": {
+        "text_annotations": 3,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 113,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "range/pay-gap-custom-axis.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/gnL2p/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 56,
+        "key_settings": [
+          "base-color",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/berlin-round-trip-prices.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/sYX3Y/4/",
+      "version": 4,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 73,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "range/vaccine-development.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/zgY4W/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 10,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 59,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
       "path": "scatter/automation.json",
       "type": "d3-scatter-plot",
       "source": "not recorded (captured before the manifest existed)",

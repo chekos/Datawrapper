@@ -19,6 +19,7 @@ from .grouped_column import GroupedColumnChart
 from .line import LineChart
 from .multiple_column import MultipleColumnChart
 from .multiple_line import MultipleLineChart
+from .range_plot import RangePlot
 from .scatter import ScatterPlot
 from .split_bar import SplitBarChart
 from .stacked_bar import StackedBarChart
@@ -40,6 +41,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-bars-split": SplitBarChart,
     "grouped-column-chart": GroupedColumnChart,
     "d3-bars-bullet": BulletBarChart,
+    "d3-range-plot": RangePlot,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 
