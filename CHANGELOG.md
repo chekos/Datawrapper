@@ -75,6 +75,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   It adds `base_color2` for the inner bar and `RowTextAnnotation` notes, placed by
   `row_index` and `row_offset`. It was built from four real published examples. See
   [BulletBarChart](user-guide/charts/bullet-bar-charts.md).
+- Donut charts: the new `DonutChart` class for Datawrapper's `d3-donuts` type (one ring cut
+  into a slice for each row). It reads and saves the hole size, the donut size, the slice
+  order, how many slices are drawn before the rest are joined into one, the labels inside
+  and outside the slices, the percent labels, the label in the hole, the color key and the
+  slice colors. It was built from four real published examples, and `get_chart` returns it
+  for `d3-donuts`. See [DonutChart](user-guide/charts/donut-charts.md).
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import
