@@ -262,7 +262,7 @@ class BulletBarChart(
 
     #: Whether to show the color key
     show_color_key: bool = Field(
-        default=True,
+        default=False,
         alias="show-color-key",
         description="Whether to show the color key",
     )

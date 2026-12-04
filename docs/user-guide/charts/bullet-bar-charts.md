@@ -16,7 +16,7 @@ chart = dw.BulletBarChart(
         {
             "Program": ["North", "Central", "South"],
             "Planned": [900, 1200, 700],
-            "Served": [820, 1310, 540],
+            "Served": [820, 1110, 540],
         }
     ),
     thick_bars=True,
@@ -24,9 +24,15 @@ chart = dw.BulletBarChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="School lunches planned and served, 2024" aria-label="Bullet Bars" id="datawrapper-chart-zErNx" src="https://datawrapper.dwcdn.net/zErNx/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 A bullet bar chart draws two bars for each row of the data, one inside the other. This example, drawn from [Datawrapper's bullet bar chart examples](https://www.datawrapper.de/docs/bullet-bar-charts-examples), compares the planned costs of large public building projects in Germany with what they ended up costing. It sorts the bars, uses custom colors for the two bars, draws thicker bars with rules between them, and adds one note placed by row.
+
+<iframe title="How projects overshot their budgets" aria-label="Bullet Bars" id="datawrapper-chart-Dig4F" src="https://datawrapper.dwcdn.net/Dig4F/4/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ```python
 import pandas as pd
