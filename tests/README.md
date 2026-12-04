@@ -14,7 +14,8 @@ How the suite is laid out and why. The day-to-day rules are in
 - The list of chart classes lives in one place, `datawrapper/charts/registry.py`.
   `tests/registry.py` builds on it, and tests that loop over every chart read it
   instead of repeating the list. `tests/unit/test_chart_class_contract.py` fails
-  for a registered class that lacks samples, docs, exports or the like, and
+  for a registered class that lacks samples, docs (including a short, runnable
+  "A simple example" at the top of its page), exports or the like, and
   `tests/unit/test_ratchets.py` holds limits that may only go down, including the count of
   `Any` type hints in `datawrapper/charts` (exact match: lower the pinned number
   when you remove one). See "Checks
