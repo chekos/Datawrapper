@@ -760,6 +760,180 @@
       }
     },
     {
+      "path": "multiple_line/bike-sales.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/1yhSd/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 7,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 236,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/food-prices.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/vx22F/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 60,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 121,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "custom-ticks-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/german-age-groups.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/pjW2Z/5/",
+      "version": 5,
+      "captured": "2026-12-04",
+      "rows": 121,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 228,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "panels",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/german-election-results.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/4GBh0/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 20,
+      "exercises": {
+        "text_annotations": 7,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 212,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "custom-ticks-y",
+          "panels",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/humanities-degrees.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/05TMd/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 32,
+      "exercises": {
+        "text_annotations": 8,
+        "range_annotations": 4,
+        "overlays": 0,
+        "visualize_settings_set": 270,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "panels",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/memory-prices.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/3FUZl/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 597,
+      "exercises": {
+        "text_annotations": 5,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 152,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/tv-season-wait-times.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/MzDlU/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 75,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 9,
+        "overlays": 0,
+        "visualize_settings_set": 207,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/uk-house-prices.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Cyn53/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 287,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 112,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "panels"
+        ]
+      }
+    },
+    {
       "path": "scatter/automation.json",
       "type": "d3-scatter-plot",
       "source": "not recorded (captured before the manifest existed)",

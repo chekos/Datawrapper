@@ -19,6 +19,7 @@ from datawrapper.charts import (
     GroupedColumnChart,
     LineChart,
     MultipleColumnChart,
+    MultipleLineChart,
     ScatterPlot,
     SplitBarChart,
     StackedBarChart,
@@ -564,6 +565,27 @@ def test_get_chart_multiple_column_sample_without_mocked_get():
 
     assert type(result) is MultipleColumnChart
     assert result.chart_type == "multiple-columns"
+
+
+def test_get_chart_multiple_line_sample_without_mocked_get():
+    """A real multiple-lines chart resolves to MultipleLineChart end to end."""
+    samples = Path(__file__).parent.parent / "samples" / "multiple_line"
+    with Path(samples / "bike-sales.json").open() as f:
+        chart_metadata = json.load(f)["chart"]["crdt"]["data"]
+    with Path(samples / "bike-sales.csv").open() as f:
+        csv = f.read()
+    mock_client = _mock_api_client(chart_metadata, csv)
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch("datawrapper.charts.base.Datawrapper", return_value=mock_client),
+        warnings.catch_warnings(),
+    ):
+        warnings.simplefilter("error", UserWarning)
+        result = get_chart(chart_id="test-id", access_token="test-token")
+
+    assert type(result) is MultipleLineChart
+    assert result.chart_type == "multiple-lines"
 
 
 def test_get_chart_table_falls_back_to_base_chart():

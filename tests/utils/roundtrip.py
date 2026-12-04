@@ -165,6 +165,37 @@ def _annotations_as_lists(value: Any) -> Any:
     return value
 
 
+# Two spellings of one setting (as in ``scripts/sample_coverage.py``): older and
+# some newer charts store ``independentYScales`` as a plain true or false with
+# the rounding choice in a second key; Datawrapper's own definition stores an
+# object.
+_SPELLINGS = {
+    "visualize.independentYScales": "visualize.independentYScales.enabled",
+    "visualize.independentYScalesRounded": "visualize.independentYScales.rounded",
+}
+
+
+def _fold_spelling(path: str) -> str:
+    """Give a setting the same path whichever way it was stored.
+
+    Args:
+        path: A dotted path to a leaf setting.
+
+    Returns:
+        The path, with a plain-value spelling replaced by its object form.
+
+    Example:
+        >>> _fold_spelling("metadata.visualize.independentYScales")
+        'metadata.visualize.independentYScales.enabled'
+        >>> _fold_spelling("metadata.visualize.sort.by")
+        'metadata.visualize.sort.by'
+    """
+    for plain, folded in _SPELLINGS.items():
+        if path.endswith("." + plain):
+            return path[: -len(plain)] + folded
+    return path
+
+
 def flatten(value: Any, prefix: str = "") -> dict[str, Any]:
     """Flatten nested data into ``{"a.b.c": leaf}``, ignoring empty containers.
 
@@ -190,7 +221,7 @@ def flatten(value: Any, prefix: str = "") -> dict[str, Any]:
             for i, child in enumerate(node):
                 walk(child, f"{path}[{i}]")
         elif path:
-            out[path] = node
+            out[_fold_spelling(path)] = node
 
     walk(value, prefix)
     return out

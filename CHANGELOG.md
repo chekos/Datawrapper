@@ -39,6 +39,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   classes (`GroupedColumnTextAnnotation`, `GroupedColumnRangeAnnotation`) that keep the
   `yAxis`, `id` and stripe `pattern` Datawrapper saves. It is built from five real
   Datawrapper example charts, and `get_chart` returns it for `grouped-column-chart`.
+- `MultipleLineChart` for Datawrapper's multiple lines chart (small multiples: one small
+  line chart for each column). It reads and saves the panel grid, panel titles and sorting,
+  line colors and interpolation, symbols (`MultipleLineSymbols`), the fill under the lines
+  (`MultipleLineAreaFill`), fills between two lines, settings for single lines, text and
+  range annotations that belong to one panel (`MultipleLineTextAnnotation` and
+  `MultipleLineRangeAnnotation`), and the tooltip settings. Charts of this type used to
+  come back from `get_chart` as the plain base chart. It is built from eight of Datawrapper's own
+  published example charts.
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import

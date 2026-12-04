@@ -146,6 +146,7 @@ LIBRARY_ONLY_COUNTS = {
     "LineChart": 6,
     "AreaChart": 6,
     "MultipleColumnChart": 7,
+    "MultipleLineChart": 4,
     "ScatterPlot": 6,
 }
 

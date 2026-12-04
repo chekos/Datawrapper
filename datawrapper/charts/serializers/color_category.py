@@ -20,7 +20,7 @@ class ColorCategory(BaseSerializer):
         """Convert color category data to API format.
 
         Args:
-            color_map: Mapping of layer names to colors
+            color_map: Mapping of layer names to colors (hex text or a palette number)
             category_labels: Optional mapping of category names to display labels
             category_order: Optional list defining category order in chart and legend
             exclude_from_key: Optional list of columns to exclude from color key

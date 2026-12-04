@@ -92,6 +92,13 @@ Multiple Column Chart
    :inherited-members:
    :show-inheritance:
 
+Multiple Line Chart
+-------------------
+.. autoclass:: MultipleLineChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Scatter Plot
 ------------
 .. autoclass:: ScatterPlot

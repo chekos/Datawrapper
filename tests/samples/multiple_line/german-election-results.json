@@ -1,0 +1,499 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Deutscher Bundestag",
+            "source-url": "https://www.bundestag.de/parlament/wahlen/ergebnisse_seit1949-244692",
+            "intro": "Second (party-list) votes. Not including votes for other parties.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "sort": {
+              "by": "start",
+              "enabled": false,
+              "reverse": false
+            },
+            "lines": {
+              "AfD": {
+                "title": " ",
+                "width": "style1"
+              },
+              "FDP": {
+                "title": " ",
+                "width": "style1"
+              },
+              "SPD": {
+                "title": " ",
+                "width": "style1"
+              },
+              "CDU/CSU": {
+                "title": " ",
+                "width": "style1"
+              },
+              "Sonstige": {
+                "width": "style1"
+              },
+              "Die Linke. PDS": {
+                "title": " ",
+                "width": "style1"
+              },
+              "Bündnis 90/Die Grünen": {
+                "title": " ",
+                "width": "style1"
+              }
+            },
+            "rules": false,
+            "thick": false,
+            "panels": {
+              "AfD": {
+                "title": " "
+              },
+              "FDP": {
+                "title": " "
+              },
+              "SPD": {
+                "title": " "
+              },
+              "CDU/CSU": {
+                "title": " "
+              },
+              "Sonstige": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Die Linke. PDS": {
+                "title": " "
+              },
+              "Bündnis 90/Die Grünen": {
+                "title": " "
+              }
+            },
+            "x-grid": "on",
+            "y-grid": "on",
+            "basemap": "europe-sovereign-states",
+            "scale-y": "linear",
+            "symbols": {
+              "on": "both",
+              "size": 3.5,
+              "shape": "circle",
+              "style": "fill",
+              "enabled": false,
+              "opacity": 1,
+              "onRepeatedLines": true
+            },
+            "areaFill": {
+              "to": "--zero-baseline--",
+              "color": "#aaaaaa",
+              "enabled": true,
+              "opacity": 0.3,
+              "useLineColor": false,
+              "colorNegative": "#E31A1C",
+              "useMixedColors": false
+            },
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "gridLayout": "fixedCount",
+            "line-widths": {},
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "map-type-set": true,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "step",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "YYYY",
+            "y-grid-format": "0.[0]%",
+            "y-grid-labels": "outside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "AfD": 0,
+                "FDP": "#ffb940",
+                "SPD": 7,
+                "CDU/CSU": "#322d2e",
+                "Sonstige": "#858585",
+                "Die Linke. PDS": "#c1008e",
+                "Bündnis 90/Die Grünen": "#6cb674"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "1949,1990,2021",
+            "custom-ticks-y": "0,10,20,30,40,50",
+            "show-color-key": false,
+            "color-by-column": false,
+            "connector-lines": true,
+            "gridColumnCount": 3,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "colorPanelTitles": true,
+            "panelSortIndexes": {},
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "KK7vdY6T13",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"font-size:20px\">AfD</b>\nAlternative for Germany<br> Right-wing populist ",
+                "align": "tl",
+                "color": "#18a1cd",
+                "width": 85.98502742247751,
+                "italic": false,
+                "position": {
+                  "x": "1954/08/06 19:28",
+                  "y": "48.0796",
+                  "plot": "AfD"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "i5U_meX_r6",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"font-size:20px\">Die Linke</b>\nThe Left",
+                "align": "tl",
+                "color": "#cb0077",
+                "width": 79.67914438502672,
+                "italic": false,
+                "position": {
+                  "x": "1954/08/06 04:34",
+                  "y": "47.1913",
+                  "plot": "Die Linke. PDS"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "LNF94T1ux0",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"font-size:20px\">Alliance 90/<br>The Greens</b>\nGreens",
+                "align": "tl",
+                "color": "#389900",
+                "width": 84.5674047240241,
+                "italic": false,
+                "position": {
+                  "x": "1955/01/13 10:34",
+                  "y": "47.6599",
+                  "plot": "Bündnis 90/Die Grünen"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "94i1u_AsGL",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"font-size:20px\">FDP</b>\nFree Democratic Party",
+                "align": "tl",
+                "color": "#fa8c00",
+                "width": 79.67914438502672,
+                "italic": false,
+                "position": {
+                  "x": "1955/06/22 16:34",
+                  "y": "46.8461",
+                  "plot": "FDP"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "GUZSoA-YxD",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"font-size:20px\">CDU/CSU</b>\nCenter-right Christian democratic political alliance ",
+                "align": "bl",
+                "color": "#3f3938",
+                "width": 87.82624495002236,
+                "italic": false,
+                "position": {
+                  "x": "1953/07/01 13:33",
+                  "y": "2.1099",
+                  "plot": "CDU/CSU"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "b-1qa8Rm9A",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"font-size:20px\">SPD</b>\nSocial Democratic Party",
+                "align": "bl",
+                "color": "#c71e1d",
+                "width": 85.38211478052366,
+                "italic": false,
+                "position": {
+                  "x": "1953/11/18 18:48",
+                  "y": "2.2579",
+                  "plot": "SPD"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "v0dK3N4XXh",
+                "bold": false,
+                "size": 12,
+                "text": "German reunification in 1990 ▶",
+                "align": "br",
+                "color": "#727272",
+                "width": 52.792201840100546,
+                "italic": false,
+                "position": {
+                  "x": "1985/10/03 04:01",
+                  "y": "5.5892",
+                  "plot": "Die Linke. PDS"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "axis-label-format": "",
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "gridRowHeightMode": "ratio",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "gridColumnMinWidth": 200,
+            "gridRowHeightFixed": 168,
+            "gridRowHeightRatio": 1.6,
+            "independentYScales": false,
+            "line-symbols-shape": "circle",
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": true,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 2,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "independentYScalesRounded": true,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 781,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Election results in Germany since 1949\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-4GBh0\" src=\"https://datawrapper.dwcdn.net/4GBh0/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Election results in Germany since 1949\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-4GBh0\" src=\"https://datawrapper.dwcdn.net/4GBh0/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-4GBh0\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/4GBh0/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-4GBh0\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/4GBh0/full.png\" alt=\"Election results in Germany since 1949 (Small multiple line chart)\" /></noscript></div>"
+            },
+            "chart-height": 130
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "id": ""
+          }
+        },
+        "title": "Election results in Germany since 1949",
+        "publicId": "4GBh0",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "4GBh0",
+        "type": "multiple-lines",
+        "lastEditStep": 5,
+        "publishedAt": "2024-02-05T08:30:09.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-02-05T08:09:59.000Z",
+        "lastModifiedAt": "2026-06-05T05:14:53.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Jahr\tCDU/CSU\tSPD\tFDP\tBündnis 90/Die Grünen\tDie Linke. PDS\tAfD\tSonstige\n2021\t24.1\t25.7\t11.5\t14.8\t4.9\t10.3\t8.7\n2017\t32.9\t20.5\t10.7\t8.9\t9.2\t12.6\t5\n2013\t41.5\t25.7\t4.8\t8.4\t8.6\t4.7\t6.3\n2009\t33.8\t23\t14.6\t10.7\t11.9\t\t6\n2005\t35.2\t34.2\t9.8\t8.1\t8.7\t\t4\n2002\t38.5\t38.5\t7.4\t8.6\t4\t\t3\n1998\t35.2\t40.9\t6.2\t6.7\t5.1\t\t5.9\n1994\t41.5\t36.4\t6.9\t7.3\t4.4\t\t3.5\n1990\t43.8\t33.5\t11\t5\t2.4\t\t4.3\n1987\t44.3\t37\t9.1\t8.3\t\t\t1.3\n1983\t48.8\t38.2\t7\t5.6\t\t\t0.4\n1980\t44.5\t42.9\t10.6\t1.5\t\t\t0.5\n1976\t48.6\t42.6\t7.9\t\t\t\t0.9\n1972\t44.9\t45.8\t8.4\t\t\t\t0.9\n1969\t46.1\t42.7\t5.8\t\t\t\t5.5\n1965\t47.6\t39.3\t9.5\t\t\t\t3.6\n1961\t45.3\t36.2\t12.8\t\t\t\t5.7\n1957\t50.2\t31.8\t7.7\t\t\t\t10.5\n1953\t45.2\t28.8\t9.5\t\t\t\t16.5\n1949\t31\t29.2\t11.9\t\t\t\t27.9"
+}

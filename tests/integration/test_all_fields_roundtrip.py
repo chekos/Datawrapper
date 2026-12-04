@@ -41,6 +41,12 @@ from datawrapper.charts.multiple_column import (
     MultipleColumnRangeAnnotation,
     MultipleColumnTextAnnotation,
 )
+from datawrapper.charts.multiple_line import (
+    MultipleLineAreaFill,
+    MultipleLineRangeAnnotation,
+    MultipleLineSymbols,
+    MultipleLineTextAnnotation,
+)
 from datawrapper.charts.split_bar import SplitBarTextAnnotation
 from tests.registry import CLASSES
 
@@ -75,6 +81,7 @@ VALUE_OVERRIDES: dict[str, Any] = {
     "overlays": [BarOverlay(to_column="b")],
     "lines": [Line(column="b", title="Bee")],
     "area_fills": [AreaFill(from_column="b", to_column="c")],
+    "custom_area_fills": [AreaFill(from_column="b", to_column="c")],
     "panels": [MultipleColumnPanel(column="b", title="Bee")],
     "category_order": ["p", "q"],
     "exclude_from_color_key": ["p", "q"],
@@ -102,6 +109,22 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
         MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
     ],
 }
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "panel_sort_indexes")] = {"b": 1, "c": 0}
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "area_fill")] = MultipleLineAreaFill(
+    enabled=True, to="c", color="#123456", opacity=0.5
+)
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "symbols")] = MultipleLineSymbols(
+    enabled=True, shape="square", size=5
+)
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "lines")] = {"b": {"title": "Bee"}}
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "text_annotations")] = [
+    MultipleLineTextAnnotation(text="Note", x="2020", y=5)
+]
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "range_annotations")] = [
+    # Like the multiple column chart, a range annotation read from a list
+    # without an id gets "temp-<position>"; give it that id up front.
+    MultipleLineRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
+]
 CLASS_VALUE_OVERRIDES[("ArrowChart", "text_annotations")] = [
     ArrowTextAnnotation(text="Note", x="2020", group="g", row_index=1, row_offset=-2)
 ]
@@ -141,6 +164,7 @@ for _class in CHART_CLASSES:
     ) and _class.__name__ not in (
         "GroupedColumnChart",
         "MultipleColumnChart",
+        "MultipleLineChart",
         "ArrowChart",
         "DotPlot",
     ):
@@ -150,6 +174,7 @@ for _class in CHART_CLASSES:
     if _class.__name__ not in (
         "GroupedColumnChart",
         "MultipleColumnChart",
+        "MultipleLineChart",
         "ArrowChart",
         "DotPlot",
     ):

@@ -82,6 +82,13 @@ from .multiple_column import (
     MultipleColumnYLineAnnotation,
     MultipleColumnYRangeAnnotation,
 )
+from .multiple_line import (
+    MultipleLineAreaFill,
+    MultipleLineChart,
+    MultipleLineRangeAnnotation,
+    MultipleLineSymbols,
+    MultipleLineTextAnnotation,
+)
 from .scatter import ScatterPlot
 from .split_bar import SplitBarChart, SplitBarTextAnnotation
 from .stacked_bar import StackedBarChart
@@ -141,6 +148,11 @@ __all__ = (
     "MultipleColumnXRangeAnnotation",
     "MultipleColumnYLineAnnotation",
     "MultipleColumnYRangeAnnotation",
+    "MultipleLineAreaFill",
+    "MultipleLineChart",
+    "MultipleLineRangeAnnotation",
+    "MultipleLineSymbols",
+    "MultipleLineTextAnnotation",
     "NumberDivisor",
     "NumberFormat",
     "PlotHeightMode",

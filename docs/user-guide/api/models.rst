@@ -92,6 +92,36 @@ They add the option to show an annotation on every panel or on chosen panels onl
    :members:
    :show-inheritance:
 
+Multiple Line Settings
+----------------------
+.. currentmodule:: datawrapper.charts.multiple_line
+
+The symbols and the fill under the lines of a multiple lines chart.
+
+.. autoclass:: MultipleLineSymbols
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MultipleLineAreaFill
+   :members:
+   :show-inheritance:
+
+Multiple Line Annotations
+-------------------------
+.. currentmodule:: datawrapper.charts.multiple_line
+
+These annotation classes are the multiple lines versions of the multiple column
+annotations above. They also keep the annotation ID, the y axis and (for ranges) the
+mobile and desktop visibility that Datawrapper saves.
+
+.. autoclass:: MultipleLineTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MultipleLineRangeAnnotation
+   :members:
+   :show-inheritance:
+
 Arrow Annotations
 -----------------
 .. currentmodule:: datawrapper.charts.arrow
