@@ -28,6 +28,27 @@ noise are folded away so they do not look like gaps:
 "Modelled" keeps one meaning: the class writes that setting back out for at least
 one sample. The same folding is applied to what the class writes, so both sides
 are counted the same way.
+
+There is a second, stricter measure, "by field". Every chart keeps the metadata it
+was read from (``raw_metadata``) and writes it back out, so a setting the class has
+no field for still comes back and counts as "modelled". The "by field" column asks
+the sharper question: would the setting be written if that pass-through were empty?
+For each sample the chart is built, its ``raw_metadata`` is cleared, and the chart is
+written again. A setting counts as modelled by a field when it is still there. The
+fields, and the nested models and annotation classes that sit inside them, are all
+the chart has left to write with, so a setting under a nested model with its own
+fields counts, and one that only survives because an annotation class copies the
+whole entry through unchanged would show as a gap in neither column.
+
+The limits of this measure:
+
+* A setting counts when the class writes that setting for at least one sample, with
+  any value. A field that always writes its default counts as covering a sample that
+  sets it to something else. Whether the VALUE comes back is the round trip tests' job.
+* Settings the chart would write only after the data or a field is set in some way
+  the sample does not do are not found.
+* Only ``metadata.visualize`` and ``metadata.axes`` are counted, as in the first
+  measure.
 """
 
 from __future__ import annotations
@@ -201,17 +222,24 @@ class ClassCoverage:
         chart_class: The chart class that reads those samples.
         used: Every distinct setting found in the samples.
         modeled: The settings (among all the class writes) that the samples use.
+        by_field: The settings the class still writes when the chart's
+            ``raw_metadata`` pass-through is empty.
 
     Example:
-        >>> c = ClassCoverage("x", BaseChart, {"a", "b", "c"}, {"a", "b", "z"})
+        >>> c = ClassCoverage(
+        ...     "x", BaseChart, {"a", "b", "c"}, {"a", "b", "z"}, {"a", "q"}
+        ... )
         >>> c.modeled_count, c.unmodeled
         (2, ['c'])
+        >>> c.field_count, c.not_by_field
+        (1, ['b', 'c'])
     """
 
     folder: str
     chart_class: type[BaseChart]
     used: set[str]
     modeled: set[str]
+    by_field: set[str]
 
     @property
     def modeled_count(self) -> int:
@@ -224,12 +252,29 @@ class ClassCoverage:
         return sorted(self.used - self.modeled)
 
     @property
+    def field_count(self) -> int:
+        """How many used settings some field of the class accounts for."""
+        return len(self.used & self.by_field)
+
+    @property
+    def not_by_field(self) -> list[str]:
+        """The used settings no field accounts for, sorted."""
+        return sorted(self.used - self.by_field)
+
+    @property
+    def field_percent(self) -> float:
+        """Share of used settings that a field accounts for, as a percentage."""
+        return 100 * self.field_count / len(self.used) if self.used else 100.0
+
+    @property
     def percent(self) -> float:
         """Share of used settings that are modelled, as a percentage."""
         return 100 * self.modeled_count / len(self.used) if self.used else 100.0
 
 
-def written_trees(chart_class: type[BaseChart], folder: str) -> list[dict[str, object]]:
+def written_trees(
+    chart_class: type[BaseChart], folder: str, *, keep_raw: bool = True
+) -> list[dict[str, object]]:
     """Write every sample through the chart class and keep what it saves.
 
     Samples that cannot be built are skipped.
@@ -237,6 +282,8 @@ def written_trees(chart_class: type[BaseChart], folder: str) -> list[dict[str, o
     Args:
         chart_class: The chart class.
         folder: Sample folder name under ``tests/samples``.
+        keep_raw: When False, empty the chart's ``raw_metadata`` pass-through
+            before writing, so only what the class's own fields write is left.
 
     Returns:
         One saved chart (as nested dicts) per sample that could be built.
@@ -250,7 +297,10 @@ def written_trees(chart_class: type[BaseChart], folder: str) -> list[dict[str, o
     for name in sample_names(folder):
         metadata, csv = load_sample(folder, name)
         with contextlib.suppress(Exception):
-            trees.append(build_chart(chart_class, metadata, csv).serialize_model())
+            chart = build_chart(chart_class, metadata, csv)
+            if not keep_raw:
+                chart.raw_metadata = {}
+            trees.append(chart.serialize_model())
     return trees
 
 
@@ -276,7 +326,10 @@ def coverage_for(folder: str, chart_class: type[BaseChart]) -> ClassCoverage:
     modeled: set[str] = set()
     for tree in written_trees(chart_class, folder):
         modeled |= folded_paths(tree)
-    return ClassCoverage(folder, chart_class, used, modeled)
+    by_field: set[str] = set()
+    for tree in written_trees(chart_class, folder, keep_raw=False):
+        by_field |= folded_paths(tree)
+    return ClassCoverage(folder, chart_class, used, modeled, by_field)
 
 
 def all_coverage() -> list[ClassCoverage]:
@@ -307,20 +360,29 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
-        "--list", action="store_true", help="also list the unmodelled settings"
+        "--list",
+        action="store_true",
+        help="also list the unmodelled settings and the ones no field accounts for",
     )
     args = parser.parse_args(argv)
-    print(f"{'class':<22}{'used':>6}{'modelled':>10}{'share':>8}{'unmodelled':>12}")
+    print(
+        f"{'class':<22}{'used':>6}{'modelled':>10}{'share':>8}{'unmodelled':>12}"
+        f"{'by field':>10}{'share':>8}{'no field':>10}"
+    )
     results = all_coverage()
     for c in results:
         print(
             f"{c.chart_class.__name__:<22}{len(c.used):>6}{c.modeled_count:>10}"
             f"{c.percent:>7.1f}%{len(c.unmodeled):>12}"
+            f"{c.field_count:>10}{c.field_percent:>7.1f}%{len(c.not_by_field):>10}"
         )
     if args.list:
         for c in results:
             print(f"\n{c.chart_class.__name__}: settings not modelled")
             for path in c.unmodeled:
+                print(f"  {path}")
+            print(f"{c.chart_class.__name__}: settings no field accounts for")
+            for path in c.not_by_field:
                 print(f"  {path}")
     return 0
 

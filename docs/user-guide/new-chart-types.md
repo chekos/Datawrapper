@@ -148,7 +148,7 @@ nearly every branch, so expect to merge by hand when branches stack:
   merge it as JSON, never as text), and a row in the table in `tests/samples/README.md`.
 - **Tests that name classes.**
   - `tests/doctest_modules.txt` (the new module).
-  - `tests/unit/test_sample_coverage_floor.py` (`PINNED`).
+  - `tests/unit/test_sample_coverage_floor.py` (`PINNED` and `PINNED_BY_FIELD`).
   - `tests/unit/test_default_settings_parity.py` (`LIBRARY_ONLY_COUNTS`, and
     `KNOWN_DIFFERENCES` only with live evidence). The count includes every setting a sample
     uses that the definition lacks, and you can only learn it by running the test.
@@ -212,12 +212,15 @@ The coverage report lists the settings your samples use that the class does not 
 The round-trip tests read each sample, write it back, and list every difference. Fix
 each, or explain it in the known-differences lists in
 `tests/integration/test_roundtrip_samples.py`. New classes should need no exceptions.
-Pin the class's numbers in `tests/unit/test_sample_coverage_floor.py`.
+Pin the class's numbers in `tests/unit/test_sample_coverage_floor.py` (both the first
+two, and the "by field" number).
 
-When the coverage report lists settings "not modelled", remember the report counts a setting
-the class has no field for as modelled, because `raw_metadata` writes it back. Check the
-field list by hand until the report has a column for fields (see
-`scripts/sample_coverage.py`).
+The report has two measures. "Modelled" counts a setting the class has no field for as
+covered, because `raw_metadata` writes it back out. "By field" empties that pass-through
+first, so it counts only settings the class itself writes. Judge your class by the "by
+field" column: the `--list` output names the settings no field accounts for. A setting a
+sample uses and no field covers needs a field, or a reason (a stale key from another
+chart type: see the sample checks above).
 
 ### 5. Defaults parity
 

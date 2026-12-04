@@ -1,12 +1,16 @@
 """Pin how much of the real sample charts each chart class understands.
 
-The report is ``scripts/sample_coverage.py``. Two numbers are pinned per class:
+The report is ``scripts/sample_coverage.py``. Three numbers are pinned per class:
 
 * the settings the class models may only go UP;
-* the settings the samples use that the class does not model may only go DOWN.
+* the settings the samples use that the class does not model may only go DOWN;
+* the settings modelled by a field (still written when the chart's ``raw_metadata``
+  pass-through is empty) may only go UP. This is the honest measure: the first one
+  counts a setting the class has no field for, because ``raw_metadata`` writes it back.
 
 When you teach a class a new setting, raise its first number and lower its
-second to match today's report. A new sample that brings a setting the class
+second to match today's report, and raise its "by field" number when the setting has a
+field. A new sample that brings a setting the class
 does not know will fail the second check; either model the setting or say why
 not in the pull request.
 """
@@ -44,8 +48,57 @@ PINNED = {
 }
 
 
+# folder: settings accounted for by a field of the class, at least
+PINNED_BY_FIELD = {
+    "area": 68,
+    "arrow": 70,
+    "bar": 45,
+    "bullet_bar": 60,
+    "column": 40,
+    "dot": 59,
+    "grouped_bar": 62,
+    "grouped_column": 84,
+    "line": 79,
+    "multiple_column": 93,
+    "multiple_line": 126,
+    "range": 84,
+    "scatter": 95,
+    "split_bar": 67,
+    "stacked_bar": 38,
+    "stacked_column": 78,
+}
+
+
 def test_every_chart_class_is_pinned():
     assert set(PINNED) == set(sample_coverage.CHART_CLASSES)
+    assert set(PINNED_BY_FIELD) == set(sample_coverage.CHART_CLASSES)
+
+
+@pytest.mark.parametrize("folder", sorted(PINNED_BY_FIELD))
+def test_settings_modelled_by_a_field_do_not_go_down(folder):
+    coverage = sample_coverage.coverage_for(
+        folder, sample_coverage.CHART_CLASSES[folder]
+    )
+    assert coverage.field_count >= PINNED_BY_FIELD[folder], (
+        f"{folder}: only {coverage.field_count} settings have a field, "
+        f"expected at least {PINNED_BY_FIELD[folder]}"
+    )
+    assert coverage.field_count <= coverage.modeled_count
+
+
+def test_a_setting_only_the_pass_through_writes_is_not_counted_by_field():
+    """The bar chart has no field for ``custom-range-x``, yet the old measure counts it."""
+    coverage = sample_coverage.coverage_for("bar", sample_coverage.CHART_CLASSES["bar"])
+    path = "metadata.visualize.custom-range-x"
+    assert path in coverage.used
+    assert path in coverage.modeled
+    assert path not in coverage.by_field
+    assert path in coverage.not_by_field
+
+
+def test_a_setting_with_a_field_is_counted_by_field():
+    coverage = sample_coverage.coverage_for("bar", sample_coverage.CHART_CLASSES["bar"])
+    assert "metadata.visualize.base-color" in coverage.by_field
 
 
 @pytest.mark.parametrize("folder", sorted(PINNED))

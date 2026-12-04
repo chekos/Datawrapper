@@ -249,6 +249,17 @@ things in the samples look like gaps but are not settings, so the report folds t
   `independentYScales.rounded`.
 
 The same folding applies to what the class writes, so both sides are counted alike.
+
+The report has a second, stricter column, "by field". A chart keeps the metadata it was
+read from (`raw_metadata`) and writes it back out, so a setting the class has no field for
+still comes back and counts as "modelled". For the "by field" column the script builds the
+chart from each sample, empties that pass-through, and writes the chart again; a setting
+counts only if something the class itself writes is still there. Read the "no field"
+column (and `--list`) to see which settings only survive through the pass-through. Its
+floor, which may only go up, is `PINNED_BY_FIELD` in
+`tests/unit/test_sample_coverage_floor.py`. The limits of the measure are in the script's
+docstring.
+
 One real item remains: ArrowChart `range-annotations[].isValid` is on every arrow range
 annotation in the samples but is not in the class. It looks like an editor-only check
 flag, but we could not confirm that against Datawrapper's definition, so it is left
