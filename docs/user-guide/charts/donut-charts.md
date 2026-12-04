@@ -24,6 +24,10 @@ chart = dw.DonutChart(
 chart.create()
 ```
 
+The chart this code makes:
+
+<iframe title="Where the town's electricity comes from" aria-label="Donut Chart" id="datawrapper-chart-YQAj0" src="https://datawrapper.dwcdn.net/YQAj0/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ## A detailed example
 
 A donut chart gives each row of the data one slice. This example is drawn from [Datawrapper's pie and donut chart examples](https://www.datawrapper.de/docs/examples-of-datawrapper-pie-donut-charts). It shows how land is used in Germany: it picks a color for each kind of land, makes the hole a little smaller, shows each share as a percent, moves the color key to the right with the values in it, and prints the total in the hole.
