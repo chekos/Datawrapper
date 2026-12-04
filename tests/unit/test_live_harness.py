@@ -15,6 +15,20 @@ def test_budget_default_and_hard_limit():
     assert live_harness.LiveSession(budget=20, transport=FakeTransport()).budget == 20
 
 
+def test_adopted_chart_counts_against_the_budget_and_is_deleted():
+    fake = FakeTransport()
+    fake.charts["abc12"] = {"visualize": {}, "axes": {}}
+    with live_harness.LiveSession(budget=1, transport=fake) as live:
+        live.reserve_chart()
+        live.adopt_chart("abc12")
+        with pytest.raises(live_harness.BudgetExceededError):
+            live.reserve_chart()
+        with pytest.raises(live_harness.BudgetExceededError):
+            live.create_chart("column-chart", "a\n1\n")
+    assert fake.charts == {}
+    assert fake.calls == [("DELETE", "/charts/abc12"), ("GET", "/charts/abc12")]
+
+
 def test_budget_is_enforced_before_any_request():
     fake = FakeTransport()
     with live_harness.LiveSession(budget=2, transport=fake) as live:

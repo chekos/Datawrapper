@@ -15,14 +15,17 @@ import live_check_defaults  # noqa: E402
 import live_check_settings  # noqa: E402
 import live_find_strays  # noqa: E402
 import live_harness  # noqa: E402
+import live_smoke  # noqa: E402
 
 __all__ = [
+    "FakeRequests",
     "FakeTransport",
     "live_check_credits",
     "live_check_defaults",
     "live_check_settings",
     "live_find_strays",
     "live_harness",
+    "live_smoke",
 ]
 
 
@@ -44,6 +47,9 @@ class FakeTransport:
         self.credits_left = credits_left
         self.delete_fails = set(delete_fails)
         self.next_id = 0
+        self.types: dict[str, str] = {}
+        self.data: dict[str, bytes] = {}
+        self.published: set[str] = set()
         self.extra_rows: list[dict] = []
         self.hidden: set[str] = set()
 
@@ -62,6 +68,9 @@ class FakeTransport:
             cid = f"c{self.next_id:04d}"
             self.charts[cid] = {"visualize": {}, "axes": {}}
             self.titles[cid] = json["title"]
+            self.types[cid] = json.get("type", "")
+            for section, settings in (json.get("metadata") or {}).items():
+                self.charts[cid].setdefault(section, {}).update(settings)
             return live_harness.Reply(201, b'{"id": "%s"}' % cid.encode())
         if method == "GET" and path == "/charts":
             rows = [
@@ -81,13 +90,29 @@ class FakeTransport:
             if method == "GET":
                 if cid not in self.charts and cid in self.hidden:
                     return live_harness.Reply(200, b"{}")
-                return live_harness.Reply(200 if cid in self.charts else 404, b"{}")
+                if cid not in self.charts:
+                    return live_harness.Reply(404, b"{}")
+                return live_harness.Reply(200, self._chart_json(cid))
             if method == "PATCH":
-                for section, settings in json["metadata"].items():
+                # Like the real service, which refuses "forkable" on an existing chart.
+                if "forkable" in json:
+                    return live_harness.Reply(
+                        400,
+                        b'{"message": "Invalid request payload input: \\"forkable\\" is not allowed"}',
+                    )
+                if "title" in json:
+                    self.titles[cid] = json["title"]
+                for section, settings in (json.get("metadata") or {}).items():
                     self.charts[cid].setdefault(section, {}).update(settings)
-                return live_harness.Reply(200, b"{}")
+                return live_harness.Reply(200, self._chart_json(cid))
         if parts[-1] == "data" and method == "PUT":
+            self.data[parts[1]] = body or b""
             return live_harness.Reply(204)
+        if parts[-1] == "data" and method == "GET" and parts[1] in self.data:
+            return live_harness.Reply(200, self.data[parts[1]])
+        if parts[-1] == "publish" and method == "POST":
+            self.published.add(parts[1])
+            return live_harness.Reply(200, self._chart_json(parts[1], wrap=True))
         if parts[-2:] == ["export", "png"]:
             chart = self.charts[parts[1]]
             return live_harness.Reply(
@@ -95,5 +120,84 @@ class FakeTransport:
             )
         return live_harness.Reply(404, b"{}")
 
+    def _chart_json(self, cid, wrap=False):
+        """The chart as the service describes it (bytes of JSON)."""
+        chart = {
+            "id": cid,
+            "title": self.titles[cid],
+            "type": self.types.get(cid, ""),
+            "metadata": self.charts[cid],
+            "language": "en-US",
+            "theme": "datawrapper",
+            "forkable": True,
+            "publicUrl": f"https://datawrapper.dwcdn.net/{cid}/1/"
+            if cid in self.published
+            else None,
+        }
+        return json_module.dumps({"data": chart} if wrap else chart).encode()
+
     def count(self, method):
         return sum(1 for m, _ in self.calls if m == method)
+
+
+class FakeResponse:
+    """What ``requests`` gives back, built from a harness reply."""
+
+    def __init__(self, reply):
+        self.status_code = reply.status
+        self.content = reply.content
+        self.ok = reply.status < 400
+        is_data = reply.content[:1] not in (b"{", b"[", b"")
+        self.headers = {"content-type": "text/csv" if is_data else "application/json"}
+
+    @property
+    def text(self):
+        return self.content.decode("utf-8")
+
+    def json(self):
+        return json_module.loads(self.content or b"{}")
+
+
+class FakeRequests:
+    """Stands in for the ``requests`` module inside ``datawrapper.__main__``.
+
+    The library's own client then talks to a ``FakeTransport``, so a smoke run can
+    use the real chart classes without the network.
+
+    Args:
+        fake: The pretend Datawrapper to answer.
+    """
+
+    API_ROOT = "https://api.datawrapper.de/v3"
+
+    def __init__(self, fake):
+        self.fake = fake
+
+    def _send(self, method, url, params=None, **kwargs):
+        path = url.removeprefix(self.API_ROOT)
+        body = kwargs.get("data")
+        payload = None
+        if kwargs.get("headers", {}).get("content-type") == "application/json":
+            payload = json_module.loads(body) if body else None
+            body = None
+        if payload is None and kwargs.get("json") is not None:
+            payload = kwargs["json"]
+        if isinstance(body, str):
+            body = body.encode("utf-8")
+        reply = self.fake.request(method, path, params=params, json=payload, body=body)
+        return FakeResponse(reply)
+
+    def get(self, url, **kwargs):
+        return self._send("GET", url, **kwargs)
+
+    def post(self, url, **kwargs):
+        return self._send("POST", url, **kwargs)
+
+    def patch(self, url, **kwargs):
+        return self._send("PATCH", url, **kwargs)
+
+    def put(self, url, **kwargs):
+        return self._send("PUT", url, **kwargs)
+
+    def delete(self, url, **kwargs):
+        return self._send("DELETE", url, **kwargs)

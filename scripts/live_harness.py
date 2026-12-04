@@ -415,11 +415,7 @@ class LiveSession:
             BudgetExceededError: If the budget is used up.
             LiveError: If Datawrapper refuses.
         """
-        if len(self.created) >= self.budget:
-            raise BudgetExceededError(
-                f"Chart budget of {self.budget} is used up. Reuse a chart or raise --budget "
-                f"(the hard limit is {MAX_BUDGET})."
-            )
+        self.reserve_chart()
         reply = self._expect(
             self._send(
                 "POST",
@@ -440,6 +436,41 @@ class LiveSession:
             "Uploading data",
         )
         return chart_id
+
+    def reserve_chart(self) -> None:
+        """Check the budget allows one more chart, before something else makes it.
+
+        Use this together with :meth:`adopt_chart` when a chart is made by the
+        library instead of by :meth:`create_chart`.
+
+        Raises:
+            OutOfCreditsError: If an earlier request was answered with 402.
+            BudgetExceededError: If the budget is used up.
+        """
+        if self.out_of_credits:
+            raise OutOfCreditsError(
+                "Stopped earlier: the account is out of API credits."
+            )
+        if len(self.created) >= self.budget:
+            raise BudgetExceededError(
+                f"Chart budget of {self.budget} is used up. Reuse a chart or raise --budget "
+                f"(the hard limit is {MAX_BUDGET})."
+            )
+
+    def adopt_chart(self, chart_id: str) -> None:
+        """Take charge of a chart made elsewhere, so it is deleted at the end.
+
+        Args:
+            chart_id: The id of a throwaway chart the library just created. Its
+                title must end ``"(safe to delete)"``.
+
+        Example:
+            >>> live = LiveSession(budget=1, transport=object())
+            >>> live.adopt_chart("abc12")
+            >>> live.created
+            ['abc12']
+        """
+        self.created.append(chart_id)
 
     def patch_metadata(
         self, chart_id: str, section: str, settings: dict[str, Any]
