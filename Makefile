@@ -34,7 +34,7 @@ all: verify ## Run the complete verification suite
 
 check: diff-check lint format-check type-check dependency-check workflow-check ## Run fast, non-mutating code checks
 
-verify: check test doctest manifest-check build docs-check ## Run all local CI checks
+verify: check test doctest manifest-check build docs-check docs-examples ## Run all local CI checks (not linkcheck, which needs the network)
 
 diff-check: ## Check the diff for whitespace errors
 	git diff --check
@@ -107,7 +107,7 @@ docs-check: ## Build documentation and fail on warnings
 docs-examples: ## Run the chart-building Python examples in the docs with the network blocked (no token needed)
 	$(RUN) python scripts/check_doc_examples.py
 
-linkcheck: ## Check documentation links and fail on warnings
+linkcheck: ## Check documentation links and fail on warnings (needs the network, so it is not part of verify)
 	$(RUN) sphinx-build -M linkcheck docs docs/_build -W --keep-going
 
 build-docs: docs ## Build HTML documentation

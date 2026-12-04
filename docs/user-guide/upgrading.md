@@ -157,8 +157,10 @@ What you will see: a `datetime`, a `date`, a `set` or a DataFrame inside `custom
 `raw_metadata` raises the error above, and so does a dictionary key that is not text.
 A dictionary given as `transformations` is read as a `Transform` object first. Keys it
 knows (`column-format`, for example) are checked, and a wrong value under one raises. Keys
-it does not know are dropped quietly, so a `datetime` stored under an unknown key is
-not an error but is also not kept.
+it does not know are dropped, with one `UserWarning` ("unrecognized transformations
+key(s)") that names them, so a `datetime` stored under an unknown key is not an error but
+is also not kept. Charts read from Datawrapper never give this warning, because
+Datawrapper may send keys the library does not know.
 
 ### `serialize_model()` is typed as a JSON dictionary
 
@@ -330,8 +332,7 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   `connector_line` set to `None`. It is now a `StoredConnectorLine` with `enabled=False`,
   and is written back as stored. The picture does not change. Code that tests
   `annotation.connector_line is None` to mean "no visible line" should also check
-  `connector_line.enabled`. (`StoredConnectorLine` is in
-  `datawrapper.charts.models.text_annotations`.)
+  `connector_line.enabled`. (Import it with `from datawrapper import StoredConnectorLine`.)
 - **Line chart label margin is kept.** A line chart whose label margin was set in the
   Datawrapper editor (saved as `labelMargin`) now reads it into `label_margin`. Before,
   saving the chart through the library reset it to automatic.

@@ -41,6 +41,18 @@ Annotations
    :members:
    :show-inheritance:
 
+Area charts and scatter plots read a connector line that Datawrapper saved switched off
+as a ``StoredConnectorLine`` (with ``enabled=False``) on a ``StoredConnectorTextAnnotation``.
+You can also build them yourself, to write such a block back as it was stored.
+
+.. autoclass:: StoredConnectorLine
+   :members:
+   :show-inheritance:
+
+.. autoclass:: StoredConnectorTextAnnotation
+   :members:
+   :show-inheritance:
+
 Multiple Column Panels
 ----------------------
 .. currentmodule:: datawrapper.charts.multiple_column

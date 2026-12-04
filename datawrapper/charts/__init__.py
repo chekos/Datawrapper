@@ -60,7 +60,12 @@ from .models.range_annotations import (
     YLineAnnotation,
     YRangeAnnotation,
 )
-from .models.text_annotations import ConnectorLine, TextAnnotation
+from .models.text_annotations import (
+    ConnectorLine,
+    StoredConnectorLine,
+    StoredConnectorTextAnnotation,
+    TextAnnotation,
+)
 from .multiple_column import (
     MultipleColumnChart,
     MultipleColumnPanel,
@@ -134,6 +139,8 @@ __all__ = (
     "ScatterSize",
     "Sharing",
     "StackedBarChart",
+    "StoredConnectorLine",
+    "StoredConnectorTextAnnotation",
     "StrokeType",
     "StrokeWidth",
     "SymbolDisplay",

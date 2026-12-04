@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
+  `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
+  scatter plots return them when they read a switched-off connector line. The old import
+  from `datawrapper.charts.models.text_annotations` still works.
 - `tooltip_legacy` on scatter plots. Four of the five real scatter sample charts carry
   Datawrapper's old-style tooltip (`tooltip.legacy`: a title, a body and one entry per
   data column). Reading and saving such a chart used to drop it. It is now kept as a
@@ -131,6 +135,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- A dictionary given as `transformations` now warns when it holds keys the library does not
+  know ("unrecognized transformations key(s)", once per call). Those keys were already
+  dropped, but quietly, so a typo such as `colum-format` went unnoticed. Nothing is
+  rejected, and charts read from Datawrapper never warn.
 - Better type hints for editors across all chart classes: the `Any` type hints in the
   chart code dropped from 219 to 39. Settings dictionaries are now typed as dictionaries
   of JSON values instead of `Any`, so `serialize_model()` on every chart class
@@ -253,6 +261,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Fetching an area chart whose `area-opacity` is text that is not a number (for example
+  `"high"`) no longer raises `ValueError`. Like every other setting with a wrong-kind value,
+  it is ignored and the default of 0.5 applies. Numbers, numeric text such as `"0.3"`, `0`,
+  `null` and empty text behave as before.
 - Multiple column charts: a chart that saves `independentYScales` as a plain true or
   false now keeps the rounding choice stored beside it (`independentYScalesRounded`)
   instead of resetting it to rounded. Charts saved with the object form read as before.

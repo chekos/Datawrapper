@@ -175,3 +175,53 @@ class TestBaseChartUnrecognizedFieldWarnings:
                 chart_id="test123",
             )
             assert chart.chart_id == "test123"
+
+
+class TestTransformationsUnknownKeys:
+    """A transformations dictionary warns about keys that are dropped."""
+
+    def test_unknown_keys_warn_once_and_are_dropped(self):
+        """Unknown keys give one warning that names them, and are not kept."""
+        with pytest.warns(UserWarning, match="unrecognized transformations") as record:
+            chart = BaseChart(
+                chart_type="d3-lines",
+                transformations={"colum-format": [], "when": {"x": 1}},
+            )
+        assert len(record) == 1
+        assert "colum-format, when" in str(record[0].message)
+        assert chart.serialize_model()["metadata"]["data"].get("when") is None
+
+    def test_unknown_key_holding_non_json_still_warns(self):
+        """A value that is not JSON under an unknown key is dropped with a warning."""
+        import datetime
+
+        with pytest.warns(UserWarning, match="unrecognized transformations"):
+            BaseChart(
+                chart_type="d3-lines",
+                transformations={"when": datetime.date(2024, 1, 1)},
+            )
+
+    def test_known_keys_do_not_warn(self):
+        """Both the aliases and the Python names are known keys."""
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            BaseChart(
+                chart_type="d3-lines",
+                transformations={"transpose": True, "upload-method": "copy"},
+            )
+            BaseChart(chart_type="d3-lines", transformations={"upload_method": "copy"})
+
+    def test_reading_a_chart_does_not_warn(self):
+        """Datawrapper sends many other keys in the data section; reading is silent."""
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            chart = BaseChart.deserialize_model(
+                {
+                    "type": "d3-lines",
+                    "title": "t",
+                    "metadata": {
+                        "data": {"transpose": True, "somethingNew": 1, "other": "x"}
+                    },
+                }
+            )
+            BaseChart(**chart)
