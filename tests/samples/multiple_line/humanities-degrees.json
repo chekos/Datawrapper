@@ -1,0 +1,711 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "jnorp8rjp5",
+                "row": 0,
+                "time": 1707117117037,
+                "value": "Classics",
+                "column": 3,
+                "ignored": false,
+                "previous": "Classical Studies"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Folklore": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Archeology": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Philosophy": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Linguistics": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Area Studies": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Study of the Arts": {
+                "type": "auto",
+                "ignore": true
+              },
+              "Comparative Literature": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Communication (excl. Professional)": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Cultural, Ethnic, & Gender Studies": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "General Humanities/Liberal Studies": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Selected Interdisciplinary Studies": {
+                "type": "auto",
+                "ignore": true
+              },
+              "Languages & Lit. Other than English": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Humanities Indicators, 2021 | American Academy of Arts & Sciences",
+            "source-url": "https://www.amacad.org/humanities-indicators/higher-education/humanities-bachelors-degrees-second-major",
+            "intro": "Number of bachelor's degrees in the humanities earned as a second major, in selected majors.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/05TMd",
+              "auto": false
+            },
+            "sort": {
+              "by": "end",
+              "enabled": true,
+              "reverse": false
+            },
+            "lines": {
+              "History": {
+                "width": "style1"
+              },
+              "Religion": {
+                "width": "style1"
+              },
+              "Classical Studies": {
+                "width": "style1"
+              },
+              "English Language & Literature": {
+                "title": "English Language &amp; Literature<br><br>",
+                "width": "style1"
+              }
+            },
+            "rules": false,
+            "thick": false,
+            "panels": {
+              "Folklore": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Linguistics": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Area Studies": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Study of the Arts": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "English Language & Literature": {
+                "title": "English Language &amp; Literature<br><br>"
+              },
+              "Communication (excl. Professional)": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Selected Interdisciplinary Studies": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              }
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "basemap": "europe-sovereign-states",
+            "scale-y": "linear",
+            "symbols": {
+              "on": "both",
+              "size": 3.5,
+              "shape": "circle",
+              "style": "fill",
+              "enabled": false,
+              "opacity": 1,
+              "onRepeatedLines": true
+            },
+            "areaFill": {
+              "to": "--zero-baseline--",
+              "color": "#c4c4c4",
+              "enabled": true,
+              "opacity": 0.3,
+              "useLineColor": false,
+              "colorNegative": "#E31A1C",
+              "useMixedColors": false
+            },
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "gridLayout": "fixedCount",
+            "datasetType": "auto",
+            "line-dashes": {},
+            "line-widths": {},
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "map-type-set": true,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "YYYY",
+            "y-grid-format": "0.[00]a",
+            "y-grid-labels": "outside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "History": "#00807f",
+                "Religion": "#00807f",
+                "Classical Studies": "#00807f",
+                "English Language & Literature": "#00807f"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "show-color-key": false,
+            "color-by-column": false,
+            "connector-lines": true,
+            "gridColumnCount": 2,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "colorPanelTitles": false,
+            "panelSortIndexes": {},
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "uU_MwBANw4",
+                "bold": false,
+                "size": 14,
+                "text": "<b>4,918\n</b>students\nin 2011",
+                "align": "br",
+                "color": "#006b6a",
+                "width": 43.18052805397506,
+                "italic": false,
+                "position": {
+                  "x": "2009/10/03 21:42",
+                  "y": "330.9025",
+                  "plot": "Religion"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "R3mV5l8yjT",
+                "bold": false,
+                "size": 14,
+                "text": "<b>1,579</b>\nstudents\nin 2010",
+                "align": "br",
+                "color": "#006b6a",
+                "width": 43.18052805397506,
+                "italic": false,
+                "position": {
+                  "x": "2008/09/09 13:39",
+                  "y": "96.4944",
+                  "plot": "Classical Studies"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "UGftrnbpjv",
+                "bold": false,
+                "size": 14,
+                "text": "<b>35,235</b>\nstudents\nin 2012",
+                "align": "br",
+                "color": "#006b6a",
+                "width": 43.18052805397506,
+                "italic": false,
+                "position": {
+                  "x": "2010/04/21 02:23",
+                  "y": "1979.2500",
+                  "plot": "History"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "APOhjbyu4_",
+                "bold": false,
+                "size": 14,
+                "text": "Peak: \n<b>54,169</b> students \ngot a degree in 1992",
+                "align": "bl",
+                "color": "#006b6a",
+                "width": 54.775299475875784,
+                "italic": false,
+                "position": {
+                  "x": "1994/08/02 07:19",
+                  "y": "4090.5926",
+                  "plot": "English Language & Literature"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "9zpqrvjq_Y",
+                "bold": false,
+                "size": 11,
+                "text": "⬤",
+                "align": "mc",
+                "color": "#00918f",
+                "width": 9.070151991408434,
+                "italic": false,
+                "position": {
+                  "x": "2010/12/21 12:35",
+                  "y": "4887.6420",
+                  "plot": "Religion"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "M9gqy-X0VN",
+                "bold": false,
+                "size": 11,
+                "text": "⬤",
+                "align": "mc",
+                "color": "#00918f",
+                "width": 9.070151991408434,
+                "italic": false,
+                "position": {
+                  "x": "2011/06/19 01:22",
+                  "y": "35496.0000",
+                  "plot": "History"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "aEVRUZKNZY",
+                "bold": false,
+                "size": 11,
+                "text": "⬤\n",
+                "align": "mc",
+                "color": "#00918f",
+                "width": 9.070151991408434,
+                "italic": false,
+                "position": {
+                  "x": "1992/10/01 14:26",
+                  "y": "55495.7062",
+                  "plot": "English Language & Literature"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "WpxSbPrut6",
+                "bold": false,
+                "size": 11,
+                "text": "⬤",
+                "align": "mc",
+                "color": "#00918f",
+                "width": 9.070151991408434,
+                "italic": false,
+                "position": {
+                  "x": "2009/12/24 08:26",
+                  "y": "1586.7975",
+                  "plot": "Classical Studies"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "axis-label-format": "",
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "gridRowHeightMode": "fixed",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [
+              {
+                "id": "RPVCYc64sF",
+                "type": "x",
+                "color": "#00918f",
+                "display": "line",
+                "isValid": true,
+                "opacity": 100,
+                "position": {
+                  "x0": "1992/09/17 22:17",
+                  "x1": "1993/08/13 12:14",
+                  "y0": "41724.0444",
+                  "y1": "41724.0444",
+                  "plot": "English Language & Literature"
+                },
+                "showMobile": true,
+                "strokeType": "dotted",
+                "showDesktop": true,
+                "strokeWidth": 2,
+                "showInAllPlots": false
+              },
+              {
+                "id": "kB--gepZCf",
+                "type": "x",
+                "color": "#00918f",
+                "display": "line",
+                "isValid": true,
+                "opacity": 100,
+                "position": {
+                  "x0": "2011",
+                  "x1": "2011/05/21 10:53",
+                  "y0": "3679.3926",
+                  "y1": "3679.3926",
+                  "plot": "Religion"
+                },
+                "showMobile": true,
+                "strokeType": "dotted",
+                "showDesktop": true,
+                "strokeWidth": 2,
+                "showInAllPlots": false
+              },
+              {
+                "id": "yeWmyrv-n_",
+                "type": "x",
+                "color": "#00918f",
+                "display": "line",
+                "isValid": true,
+                "opacity": 100,
+                "position": {
+                  "x0": "2011/07/04 14:02",
+                  "x1": "2012/01/10 10:02",
+                  "y0": "20097.0000",
+                  "y1": "20097.0000",
+                  "plot": "History"
+                },
+                "showMobile": true,
+                "strokeType": "dotted",
+                "showDesktop": true,
+                "strokeWidth": 2,
+                "showInAllPlots": false
+              },
+              {
+                "id": "b1W3vEZjuw",
+                "type": "x",
+                "color": "#006c6b",
+                "display": "line",
+                "isValid": true,
+                "opacity": 100,
+                "position": {
+                  "x0": "2010",
+                  "x1": "2012/11/13 12:32",
+                  "y0": "666.6889",
+                  "y1": "666.6889",
+                  "plot": "Classical Studies"
+                },
+                "showMobile": true,
+                "strokeType": "dotted",
+                "showDesktop": true,
+                "strokeWidth": 2,
+                "showInAllPlots": false
+              }
+            ],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "gridColumnMinWidth": 200,
+            "gridRowHeightFixed": 167,
+            "gridRowHeightRatio": 1,
+            "independentYScales": true,
+            "line-symbols-shape": "circle",
+            "stack-color-legend": false,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "lineColorPanelTitles": false,
+            "show-category-labels": true,
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": true,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 2,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "independentYScalesRounded": false,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 461,
+            "embed-height": 566,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Fewer students get a degree in the humanities\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-05TMd\" src=\"https://datawrapper.dwcdn.net/05TMd/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"566\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Fewer students get a degree in the humanities\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-05TMd\" src=\"https://datawrapper.dwcdn.net/05TMd/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"461\" height=\"566\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:566px\" id=\"datawrapper-vis-05TMd\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/05TMd/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-05TMd\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/05TMd/full.png\" alt=\"Fewer students get a degree in the humanities (Small multiple line chart)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 444,
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "id": "",
+            "archive-note": ""
+          }
+        },
+        "title": "Fewer students get a degree in the humanities",
+        "publicId": "05TMd",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "05TMd",
+        "type": "multiple-lines",
+        "lastEditStep": 5,
+        "publishedAt": "2024-02-05T08:30:19.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-02-05T08:09:59.000Z",
+        "lastModifiedAt": "2026-10-26T08:41:55.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "\"Category\",\"Archeology\",\"Area Studies\",\"Classical Studies\",\"Communication (excl. Professional)\",\"Comparative Literature\",\"Cultural, Ethnic, & Gender Studies\",\"English Language & Literature\",\"Folklore\",\"General Humanities/Liberal Studies\",\"History\",\"Languages & Lit. Other than English\",\"Linguistics\",\"Philosophy\",\"Religion\",\"Selected Interdisciplinary Studies\",\"Study of the Arts\"\n1987,67,2770,491,20431,620,524,35603,,23826,17035,10182,477,3534,2621,,2438\n1988,88,2985,524,21551,562,507,38006,,24413,18244,10000,484,3814,2309,,2516\n1989,65,3319,578,22581,701,594,41635,,26496,20136,10748,447,4146,2492,,2802\n1990,87,3755,580,24153,714,669,46286,,27901,22266,11325,531,4589,2460,,3035\n1991,92,3918,635,24666,782,860,51000,,30655,24593,12008,572,4953,2493,,3249\n1992,102,4029,719,27158,709,1193,54169,,32291,27023,12695,576,5178,2499,21,5636\n1993,95,3978,754,27333,851,1391,55223,,33501,27852,13211,553,5234,2690,25,5091\n1994,120,3931,765,26488,780,1508,53032,,33428,27607,13136,611,5085,2630,24,3960\n1995,123,3827,725,24883,744,1687,51040,,33387,26700,12615,564,4801,2697,34,5661\n1996,120,3754,743,25146,772,1887,49821,,34241,26085,12797,619,4878,2698,36,5567\n1997,136,3803,719,25703,710,1909,48525,,34825,25339,12556,577,4863,2986,38,5272\n1998,138,3716,821,26631,698,2219,48822,,35239,25830,13109,680,5143,3233,27,5523\n1999,137,3630,806,27908,746,2391,49717,,37148,24875,13675,724,5129,3421,34,5003\n2000,122,3731,852,31279,832,2485,49912,,38232,25392,13594,727,5174,3378,30,3818\n2001,141,3627,918,32380,868,2536,50367,,40233,25241,13704,757,5182,3565,40,4173\n2002,160,3774,1005,35458,807,2623,52113,,41272,26175,13728,861,5814,3688,30,4352\n2003,190,3829,1126,37855,773,2820,53387,,42077,27888,14351,893,6326,4039,32,5459\n2004,172,4009,1248,39845,819,3257,53610,,43630,29990,14904,1023,6800,4362,36,5569\n2005,175,4237,1265,40988,834,3453,54007,,44685,31555,15533,1020,7168,4413,50,5988\n2006,176,4422,1394,41028,802,3624,54715,,44305,33321,16384,1145,7464,4576,37,6342\n2007,188,4599,1477,41543,880,3712,54686,,45512,34617,16909,1290,7448,4618,41,6818\n2008,214,4784,1497,42300,801,3772,54568,,46241,34548,17526,1442,7603,4680,50,7137\n2009,226,4946,1551,43142,814,3908,54925,,46572,34740,17755,1392,7844,4634,46,7458\n2010,217,5109,1579,46003,709,3642,52627,,46749,35201,18007,1592,7854,4708,66,7667\n2011,232,5126,1526,47827,792,4047,52133,,46717,35122,17911,1714,7912,4918,86,7670\n2012,264,5251,1576,48349,731,4223,53080,5,46961,35235,17743,1950,7847,4799,73,7882\n2013,234,5027,1550,49314,920,4093,51732,9,46790,34310,17388,2007,7931,4867,50,7828\n2014,215,4581,1284,51173,788,4000,49782,17,45281,31222,16375,2086,7433,4579,57,8050\n2015,207,4246,1281,53330,728,3845,45127,17,43599,28137,15560,2111,6853,4244,56,7516\n2016,195,4047,1151,54343,681,4115,42089,13,43669,25698,14656,2127,6253,3920,47,7605\n2017,173,3723,1104,54706,683,4250,40644,16,43841,24161,13940,2089,6237,3503,56,7621\n2018,167,3581,1066,53269,671,4408,39345,10,44262,23470,13306,2075,6262,3370,34,7369"
+}

@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 from pydantic import (
     BaseModel,
@@ -38,6 +38,7 @@ from .models.settings import (
     drop_none,
     writable_section,
 )
+from .models.text_annotations import DictKeyId
 from .models.validators import choice_validator, pair_validator, range_validator
 from .overlays import deserialize_overlays, serialize_overlays
 from .serializers import (
@@ -116,6 +117,8 @@ class MultipleColumnTextAnnotation(TextAnnotation):
     show the annotation in every plot (it defaults to False).
     """
 
+    position_keys: ClassVar[tuple[str, ...]] = ("plot",)
+
     #: Which plot/panel this annotation applies to
     plot: str | None = Field(
         default=None,
@@ -129,25 +132,35 @@ class MultipleColumnTextAnnotation(TextAnnotation):
         description="Whether to show this annotation in all plots",
     )
 
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block, with ``plot`` when it is set.
+
+        Returns:
+            The position, without ``yAxis``.
+
+        Examples:
+            >>> MultipleColumnTextAnnotation(
+            ...     text="Hi", x=1, y=2, plot="Oslo"
+            ... )._position()
+            {'x': 1, 'y': 2, 'plot': 'Oslo'}
+        """
+        position = super()._position()
+        if self.plot is not None:
+            position["plot"] = self.plot
+        return position
+
     def serialize_model(self) -> JsonObject:
         """Serialize the annotation to API format.
 
-        Extends the base TextAnnotation serialization to include:
-        - plot field inside the position object
-        - showInAllPlots field at the top level
+        Extends the base TextAnnotation serialization to include
+        ``showInAllPlots`` at the top level, which is always written. ``plot``
+        is written inside the position object when it is set.
 
         Returns:
             Dictionary in Datawrapper API format
         """
         result = super().serialize_model()
-
-        # Add plot to position object if specified
-        if self.plot is not None:
-            writable_section(result, "position")["plot"] = self.plot
-
-        # Always include showInAllPlots at top level
         result["showInAllPlots"] = self.show_in_all_plots
-
         return result
 
     @classmethod
@@ -156,48 +169,26 @@ class MultipleColumnTextAnnotation(TextAnnotation):
     ) -> list[JsonObject]:
         """Parse API response to extract MultipleColumnTextAnnotation data.
 
-        Handles the API format where:
-        - x, y, and plot are inside the position object
-        - showInAllPlots is at the top level
-        - Connector lines with enabled=False are converted to None
+        Reads like ``TextAnnotation`` (``plot`` is lifted out of ``position``)
+        and adds ``show_in_all_plots``, which is False when the entry does not say.
 
         Args:
             api_data: API response data (dict with UUID keys or list format)
 
         Returns:
             List of dictionaries that can initialize MultipleColumnTextAnnotation instances
+
+        Examples:
+            >>> MultipleColumnTextAnnotation.deserialize_model(
+            ...     [{"text": "Hi", "position": {"x": 1, "y": 2, "plot": "Oslo"}}]
+            ... )[0]["show_in_all_plots"]
+            False
         """
-        if not api_data:
-            return []
-
-        # First, call parent class to handle base fields including connector line logic
-        base_result = TextAnnotation.deserialize_model(api_data)
-
-        # Now enhance with MultipleColumnChart-specific fields
-        result: list[JsonObject] = []
-        for i, anno_dict in enumerate(base_result):
-            # Extract plot from the original API data
-            original_data: JsonObject = {}
-            if isinstance(api_data, dict):
-                # Find the original annotation data by ID (if present)
-                anno_id = anno_dict.get("id")
-                if isinstance(anno_id, str):
-                    original_data = api_data.get(anno_id, {})
-            elif i < len(api_data):
-                # For list format, use index to find original data
-                original_data = api_data[i]
-            original = SettingsReader(original_data)
-
-            # Extract plot from position object
-            position = original.section("position")
-            if position.has("plot"):
-                anno_dict["plot"] = position.get("plot")
-
-            # Extract showInAllPlots (defaults to False for text annotations)
-            anno_dict["show_in_all_plots"] = original.get_bool("showInAllPlots", False)
-
-            result.append(anno_dict)
-
+        result = super().deserialize_model(api_data)
+        for anno_dict in result:
+            anno_dict["show_in_all_plots"] = SettingsReader(anno_dict).get_bool(
+                "showInAllPlots", False
+            )
         return result
 
 
@@ -212,6 +203,8 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
     show the annotation in every plot (it defaults to True).
     """
 
+    position_keys: ClassVar[tuple[str, ...]] = ("plot",)
+
     #: Which plot/panel this annotation applies to
     plot: str | None = Field(
         default=None,
@@ -225,25 +218,33 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
         description="Whether to show this annotation in all plots",
     )
 
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block, with ``plot`` when it is set.
+
+        Returns:
+            The position, without ``yAxis``.
+
+        Examples:
+            >>> MultipleColumnRangeAnnotation(x0=1, x1=2, plot="Oslo")._position()
+            {'x0': 1, 'x1': 2, 'plot': 'Oslo'}
+        """
+        position = super()._position()
+        if self.plot is not None:
+            position["plot"] = self.plot
+        return position
+
     def serialize_model(self) -> JsonObject:
         """Serialize the annotation to API format.
 
-        Extends the base RangeAnnotation serialization to include:
-        - plot field inside the position object
-        - showInAllPlots field at the top level
+        Extends the base RangeAnnotation serialization to include
+        ``showInAllPlots`` at the top level, which is always written. ``plot``
+        is written inside the position object when it is set.
 
         Returns:
             Dictionary in Datawrapper API format
         """
         result = super().serialize_model()
-
-        # Add plot to position object if specified
-        if self.plot is not None:
-            writable_section(result, "position")["plot"] = self.plot
-
-        # Always include showInAllPlots at top level
         result["showInAllPlots"] = self.show_in_all_plots
-
         return result
 
     @classmethod
@@ -252,60 +253,34 @@ class MultipleColumnRangeAnnotation(RangeAnnotation):
     ) -> list[JsonObject]:
         """Parse API response to extract MultipleColumnRangeAnnotation data.
 
-        Handles the API format where:
-        - plot is inside the position object
-        - showInAllPlots is at the top level
+        Reads like ``RangeAnnotation`` (``plot`` is lifted out of ``position``),
+        and gives a list entry that carries no ``id`` a temporary one,
+        ``temp-<position in the list>``. A list entry that has an ``id`` keeps it.
+        A temporary id is never written back.
 
         Args:
             api_data: API response data (dict with UUID keys or list format)
 
         Returns:
             List of dictionaries that can initialize MultipleColumnRangeAnnotation instances
+
+        Examples:
+            >>> read = MultipleColumnRangeAnnotation.deserialize_model(
+            ...     [
+            ...         {"position": {"x0": 1, "x1": 2}},
+            ...         {"id": "r2", "position": {"x0": 3}},
+            ...     ]
+            ... )
+            >>> [a["id"] for a in read]
+            ['temp-0', 'r2']
         """
-        if not api_data:
-            return []
-
-        result: list[JsonObject] = []
-
-        # Handle dict format (UUID keys from API)
-        if isinstance(api_data, dict):
-            items_to_process = list(api_data.items())
-        else:
-            # Handle list format - generate temporary IDs
-            items_to_process = [(f"temp-{i}", anno) for i, anno in enumerate(api_data)]
-
-        for anno_id, anno_data in items_to_process:
-            # Extract position data
-            reader = SettingsReader(anno_data)
-            position = reader.section("position")
-            plot = position.get("plot")
-            x0 = position.get("x0")
-            x1 = position.get("x1")
-            y0 = position.get("y0")
-            y1 = position.get("y1")
-
-            # Extract showInAllPlots (defaults to True)
-            show_in_all = reader.get_bool("showInAllPlots", True)
-
-            # Build annotation dict with id
-            anno_dict: JsonObject = {**anno_data, "id": anno_id}
-
-            # Add position fields
-            if x0 is not None:
-                anno_dict["x0"] = x0
-            if x1 is not None:
-                anno_dict["x1"] = x1
-            if y0 is not None:
-                anno_dict["y0"] = y0
-            if y1 is not None:
-                anno_dict["y1"] = y1
-
-            # Add MultipleColumnChart-specific fields
-            if plot is not None:
-                anno_dict["plot"] = plot
-            anno_dict["show_in_all_plots"] = show_in_all
-
-            result.append(anno_dict)
+        result = super().deserialize_model(api_data)
+        for index, anno_dict in enumerate(result):
+            if anno_dict.get("id") is None:
+                anno_dict["id"] = DictKeyId(f"temp-{index}")
+            anno_dict["show_in_all_plots"] = SettingsReader(anno_dict).get_bool(
+                "showInAllPlots", True
+            )
         return result
 
 

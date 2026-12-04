@@ -1,0 +1,263 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "column-format": {
+              "Organizations": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "NobelPrize.org",
+            "source-url": "https://www.nobelprize.org/prizes/lists/all-prizes-in-economic-sciences/",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/mX3uV",
+              "auto": false
+            },
+            "lines": {},
+            "rules": true,
+            "thick": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Women",
+            "category": "direct",
+            "overlays": [],
+            "color-key": true,
+            "normalize": false,
+            "sort-bars": true,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "grid-lines": "show",
+            "bar-padding": 60,
+            "label-space": 30,
+            "mirror-bars": true,
+            "sort-values": false,
+            "swap-labels": false,
+            "valueLabels": {
+              "show": "hover",
+              "enabled": true,
+              "placement": "outside"
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": true,
+            "connect-bars": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "disable-tabs": true,
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#E31A1C",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "tick-position": "top",
+            "totals-labels": false,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Men": "#bfd1db",
+                "Women": "#242fa1"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "series-padding": 60,
+            "show-color-key": false,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": true,
+            "label-alignment": "left",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 36,
+                "dy": -34,
+                "id": "yNjFX7XWln",
+                "bold": false,
+                "size": 13,
+                "text": "<b>Claudia Goldin</b> won the 2023 Nobel Prize in Economics for advancing the understanding of women's labor market outcomes.",
+                "align": "bl",
+                "color": false,
+                "width": 65.82015452955137,
+                "italic": false,
+                "position": {
+                  "x": "23.8457",
+                  "plot": "Women",
+                  "column": "Women",
+                  "rowIndex": 1,
+                  "rowOffset": 1
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "axis-label-format": "",
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "independent-scales": false,
+            "space-between-cols": 0,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "compact-group-labels": true,
+            "reverse-color-legend": false,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "totals-labels-position": "before",
+            "value-label-visibility": "always"
+          },
+          "axes": {
+            "column": "Men",
+            "groups": "Category"
+          },
+          "publish": {
+            "embed-width": 460,
+            "embed-height": 343,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Nobel Prize winners by gender\" aria-label=\"Split Bars\" id=\"datawrapper-chart-mX3uV\" src=\"https://datawrapper.dwcdn.net/mX3uV/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"343\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Nobel Prize winners by gender\" aria-label=\"Split Bars\" id=\"datawrapper-chart-mX3uV\" src=\"https://datawrapper.dwcdn.net/mX3uV/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"460\" height=\"343\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:343px\" id=\"datawrapper-vis-mX3uV\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/mX3uV/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-mX3uV\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/mX3uV/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 237
+          },
+          "annotate": {
+            "notes": "The Nobel Peace Prize isn't just given to individuals; it has also been awarded to 30 organizations over the years, with the most recent in 2024."
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Nobel Prize winners by gender",
+        "publicId": "mX3uV",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "mX3uV",
+        "type": "d3-bars-split",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:40:17.000Z",
+        "lastModifiedAt": "2025-06-12T08:26:53.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Category\tMen\tOrganizations\tWomen\nChemistry\t189\t\t8\nEconomics\t93\t\t3\nLiterature\t103\t\t18\nMedicine\t216\t\t13\nPeace\t92\t31\t19\nPhysics\t222\t\t5"
+}

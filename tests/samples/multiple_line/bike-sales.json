@@ -1,0 +1,570 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              4,
+              3,
+              1,
+              2
+            ],
+            "column-format": {
+              "Bike sales": {
+                "number-append": " units",
+                "number-prepend": ""
+              },
+              "E-bike sales": {
+                "number-append": " units",
+                "number-prepend": ""
+              },
+              "Bike and E-bike sales": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " units",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Sales value bikes and e-bikes": {
+                "number-append": "",
+                "number-prepend": "€"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "ZIV",
+            "source-url": "https://www.ziv-zweirad.de/wp-content/uploads/2026/03/Market-Data-Bicycle-Industry-2025.pdf",
+            "intro": "Regular bikes and e-bikes sold vs. revenue from their sale, Germany, 2014–2025.",
+            "byline": "Lisa Charlotte Muth",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "computed-columns": [
+              {
+                "name": "Bike and E-bike sales",
+                "formula": "bike_sales+e_bike_sales"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/1yhSd",
+              "auto": false
+            },
+            "sort": {
+              "by": "end",
+              "enabled": false,
+              "reverse": false
+            },
+            "lines": {
+              "Bike sales": {
+                "width": "style1"
+              },
+              "E-bike sales": {
+                "width": "style1"
+              },
+              "Bike and E-bike sales": {
+                "width": "style1"
+              },
+              "Sales value bikes and e-bikes": {
+                "width": "style1",
+                "symbols": {
+                  "on": "every",
+                  "size": 5.5,
+                  "enabled": true
+                },
+                "valueLabels": {
+                  "first": false,
+                  "enabled": true,
+                  "showCircles": false,
+                  "maxInnerLabels": 1
+                }
+              }
+            },
+            "stack": true,
+            "panels": {
+              "Bike sales": {
+                "title": "Regular bikes sold"
+              },
+              "E-bike sales": {
+                "title": "E-bikes sold"
+              },
+              "Bike and E-bike sales": {
+                "title": "Bikes and e-bikes sold, combined"
+              }
+            },
+            "x-grid": "on",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "symbols": {
+              "on": "every",
+              "size": 4,
+              "shape": "circle",
+              "style": "fill",
+              "enabled": true,
+              "opacity": 1,
+              "onRepeatedLines": true
+            },
+            "y2-grid": "on",
+            "areaFill": {
+              "to": "--zero-baseline--",
+              "color": "#e0e0e0",
+              "enabled": true,
+              "opacity": 0.14,
+              "useLineColor": true,
+              "colorNegative": "#E31A1C",
+              "useMixedColors": false
+            },
+            "overlays": [],
+            "axisTitleY": "Sales value in €",
+            "base-color": 0,
+            "gridLayout": "fixedCount",
+            "highlights": [],
+            "sort-areas": "asc",
+            "axisTitleY2": "Units sold",
+            "bar-padding": 27,
+            "legendSplit": "horizontal",
+            "valueLabels": {
+              "enabled": false,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "otherMarkAxis": "y2",
+            "otherMarkType": "column",
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "useBaseColors": true,
+            "x-grid-format": "auto",
+            "x-grid-labels": "on",
+            "y-grid-format": "0.[0]a",
+            "y-grid-labels": "inside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Bike sales": "#f86c4d",
+                "E-bike sales": "#b64f74",
+                "Bike and E-bike sales": "#fa8c00",
+                "Sales value bikes and e-bikes": "#023054"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {
+                "Bike sales": "Bicycles",
+                "E-bike sales": "E-bikes",
+                "Sales value bikes and e-bikes": "Bicycles and e-bikes"
+              },
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "2014, 2017, 2020, 2025",
+            "custom-ticks-y": "",
+            "legendSideKeys": true,
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "xGridAlignment": "baseline",
+            "y2-grid-format": "0.[0]a",
+            "y2-grid-labels": "auto",
+            "color-by-column": false,
+            "connector-lines": true,
+            "custom-range-y2": [
+              "",
+              ""
+            ],
+            "custom-ticks-y2": "",
+            "gridColumnCount": 2,
+            "hover-highlight": false,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "showYAxisTitles": true,
+            "colorPanelTitles": true,
+            "interpolation-y2": "linear",
+            "panelSortIndexes": {},
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "kdvRY6vpAY",
+                "bold": false,
+                "size": 12,
+                "text": "3.8M",
+                "align": "br",
+                "color": "#e77d01",
+                "width": 13.290113452188008,
+                "italic": false,
+                "position": {
+                  "x": "2025/02/18 02:52",
+                  "y": "4242767.0974",
+                  "plot": "Bike and E-bike sales",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "jTbPLvuomy",
+                "bold": false,
+                "size": 12,
+                "text": "3.8M",
+                "align": "bc",
+                "color": "#e77d01",
+                "width": 13.290113452188008,
+                "italic": false,
+                "position": {
+                  "x": "2016/12/18 16:40",
+                  "y": "4242767.0974",
+                  "plot": "Bike and E-bike sales",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "O7cWPMTbtZ",
+                "bold": false,
+                "size": 12,
+                "text": "Covid-19",
+                "align": "tc",
+                "color": "#727272",
+                "width": 20.74554294975689,
+                "italic": true,
+                "position": {
+                  "x": "2020/11/23 06:25",
+                  "y": "3528406.3452",
+                  "plot": "Bike and E-bike sales",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "lxdumdkS05",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; width: 17px; height: 17px; border-radius: 50%; background: #eb9235; color: #fff; font-size: 12px; font-weight: bold\">1</b> The number of <b>total bikes sold</b> hasn't changed much over the years...",
+                "align": "bl",
+                "width": 51.86385737439222,
+                "italic": false,
+                "position": {
+                  "x": "2014/07/12 12:29",
+                  "y": "349500.9980",
+                  "plot": "Bike and E-bike sales",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "iRBbDoH2TH",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; width: 17px; height: 17px; border-radius: 50%; background: #112f51; color: #fff; font-size: 12px; font-weight: bold\">2</b> ...but <b>revenue</b> went up. ",
+                "align": "bl",
+                "width": 32.739059967585085,
+                "italic": false,
+                "position": {
+                  "x": "2020/01/23 12:12",
+                  "y": "461445529.9926",
+                  "plot": "Sales value bikes and e-bikes",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "6tLaZeXpr5",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; width: 17px; height: 17px; border-radius: 50%; background: #e77557; color: #fff; font-size: 12px; font-weight: bold\">3</b>  That's because fewer inexpensive <b>regular bikes</b> have been sold...",
+                "align": "bl",
+                "width": 49.59481361426256,
+                "italic": false,
+                "position": {
+                  "x": "2014/09/14 16:19",
+                  "y": "319161.6766",
+                  "plot": "Bike sales",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "LLp7Tgz4Fo",
+                "bold": false,
+                "size": 13,
+                "text": "<b style=\"display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; width: 17px; height: 17px; border-radius: 50%; background: #a95674; color: #fff; font-size: 12px; font-weight: bold\">4</b> ...but more expensive <b>e-bikes</b>.",
+                "align": "bl",
+                "width": 36.30470016207455,
+                "italic": false,
+                "position": {
+                  "x": "2019/11/20 08:22",
+                  "y": "152705.1161",
+                  "plot": "E-bike sales",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": false,
+            "gridRowHeightMode": "ratio",
+            "range-annotations": [
+              {
+                "id": "sGYEy9c8gn",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "opacity": 10,
+                "position": {
+                  "x0": "2019/06/29 00:45",
+                  "x1": "2022/05/22 15:59",
+                  "y0": "4278485.1350",
+                  "y1": "4278485.1350",
+                  "plot": "Bike and E-bike sales",
+                  "yAxis": "y"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1,
+                "showInAllPlots": true
+              }
+            ],
+            "gridColumnMinWidth": 200,
+            "gridRowHeightFixed": 205,
+            "gridRowHeightRatio": 0.57,
+            "independentYScales": true,
+            "multipleSeriesMode": false,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": true,
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": true,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 1,
+            "tooltipAutoHideNoData": true,
+            "value-label-colors-y2": true,
+            "independentYScalesRounded": true
+          },
+          "axes": {
+            "y": [
+              "Sales value bikes and e-bikes"
+            ],
+            "y2": [
+              "Bike sales",
+              "E-bike sales"
+            ]
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 555,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "dark": false,
+              "unit": "mm",
+              "scale": 1,
+              "width": 169.333,
+              "border": {
+                "width": 0
+              },
+              "height": 121,
+              "include": "plain",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Number of all bikes sold in 2025 matched low 2017 levels, but revenue doubled thanks to pricey e-bikes\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-1yhSd\" src=\"https://datawrapper.dwcdn.net/1yhSd/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"555\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Number of all bikes sold in 2025 matched low 2017 levels, but revenue doubled thanks to pricey e-bikes\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-1yhSd\" src=\"https://datawrapper.dwcdn.net/1yhSd/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"555\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:555px\" id=\"datawrapper-vis-1yhSd\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/1yhSd/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-1yhSd\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/1yhSd/full.png\" alt=\"Number of all bikes sold in 2025 matched low 2017 levels, but revenue doubled thanks to pricey e-bikes (Small multiple line chart)\" /></noscript></div>"
+            },
+            "chart-height": 420
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Number of all bikes sold in 2025 matched low 2017 levels, but revenue doubled thanks to pricey e-bikes",
+        "publicId": "1yhSd",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "1yhSd",
+        "type": "multiple-lines",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-08-13T08:58:51.000Z",
+        "lastModifiedAt": "2026-09-28T06:56:46.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Year\tBike sales\tE-bike sales\tSales value bikes and e-bikes\n2014\t3600000\t500000\t2170000000\n2015\t3800000\t500000\t2430000000\n2016\t3500000\t600000\t2620000000\n2017\t3100000\t700000\t2720000000\n2018\t3200000\t1000000\t3070000000\n2019\t3000000\t1400000\t4000000000\n2020\t3100000\t2000000\t6440000000\n2021\t2700000\t2000000\t6560000000\n2022\t2400000\t2200000\t7360000000\n2023\t1900000\t2100000\t7060000000\n2024\t1800000\t2100000\t6330000000\n2025\t1800000\t2000000\t5850000000"
+}

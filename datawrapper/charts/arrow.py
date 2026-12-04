@@ -13,7 +13,7 @@ from .models import (
 )
 from .models.range_annotations import RangeAnnotation
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
-from .models.text_annotations import TextAnnotation
+from .models.text_annotations import RowTextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
@@ -31,32 +31,27 @@ def _empty_range() -> list[int | float | str]:
     return ["", ""]
 
 
-class ArrowTextAnnotation(TextAnnotation):
+class ArrowTextAnnotation(RowTextAnnotation):
     """A text annotation on an arrow chart.
 
-    An arrow chart is a stack of rows, not a plot with a y axis. So instead of a
-    ``y`` position, Datawrapper places the text with a ``group`` (the group of
-    rows it sits in), a ``row_index`` (the row the offset counts from) and a
-    ``row_offset`` (how many rows to move from there, negative is up). ``x`` is a
-    position on the horizontal axis. ``y`` is only set for an arrow chart drawn
-    against a y axis, such as one whose start and end are years; otherwise it
-    stays ``None`` and is not written.
+    An arrow chart is a stack of rows, so it places text like any
+    :class:`~datawrapper.charts.RowTextAnnotation` (``row_index`` and
+    ``row_offset``). It adds ``group``, the group of rows the text sits in.
+    ``x`` is a position on the horizontal axis. ``y`` is only set for an arrow
+    chart drawn against a y axis, such as one whose start and end are years;
+    otherwise it stays ``None`` and is not written.
 
     Examples:
         >>> note = ArrowTextAnnotation(
         ...     text="Big jump", x=50, group="Europe", row_index=1, row_offset=-2
         ... )
         >>> note.serialize_model()["position"]
-        {'x': 50, 'group': 'Europe', 'rowIndex': 1, 'rowOffset': -2}
+        {'x': 50, 'rowIndex': 1, 'rowOffset': -2, 'group': 'Europe'}
     """
 
-    #: The y position, only used by an arrow chart drawn against a y axis
-    y: int | float | str | None = Field(  # ty: ignore[incompatible-attribute-override]
-        default=None,
-        description=(
-            "The y position. Only used by an arrow chart drawn against a y axis; "
-            "the usual stack of rows places text by group and row offset instead"
-        ),
+    position_keys: ClassVar[tuple[str, ...]] = (
+        *RowTextAnnotation.position_keys,
+        "group",
     )
 
     #: The group of rows the annotation sits in
@@ -64,84 +59,38 @@ class ArrowTextAnnotation(TextAnnotation):
         default=None, description="The group of rows the annotation sits in"
     )
 
-    #: The row the offset counts from
-    row_index: int | None = Field(
-        default=None,
-        alias="rowIndex",
-        description="The row, counting from the top of the group, the offset counts from",
-    )
-
-    #: How many rows to move from the row index (negative is up)
-    row_offset: int | float | None = Field(
-        default=None,
-        alias="rowOffset",
-        description="How many rows to move from the row index (negative is up)",
-    )
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block: the row position plus ``group`` when set.
 
         Returns:
-            The annotation as a dictionary. Its ``position`` holds ``x`` plus the
-            ``y``, ``group``, ``rowIndex`` and ``rowOffset`` that were set.
+            The position, without ``yAxis``.
 
         Examples:
-            >>> ArrowTextAnnotation(text="Hi", x=1, group="A").serialize_model()[
-            ...     "position"
-            ... ]
-            {'x': 1, 'group': 'A'}
+            >>> ArrowTextAnnotation(text="Hi", x=1, group="A", row_index=2)._position()
+            {'x': 1, 'rowIndex': 2, 'group': 'A'}
         """
-        result = super().serialize_model()
-        position: JsonObject = {"x": self.x}
-        # Only a chart drawn against an x and y axis (a time series of arrows)
-        # stores a y; the usual stack of rows does not.
-        if self.y is not None:
-            position["y"] = self.y
+        position = super()._position()
         if self.group is not None:
             position["group"] = self.group
-        if self.row_index is not None:
-            position["rowIndex"] = self.row_index
-        if self.row_offset is not None:
-            position["rowOffset"] = self.row_offset
-        result["position"] = position
-        return result
+        return position
 
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read arrow chart text annotations as Datawrapper stores them.
 
-        Args:
-            api_data: The ``text-annotations`` setting, either a dictionary keyed
-                by annotation ID or a list.
+class StoredConnectorArrowTextAnnotation(ArrowTextAnnotation):
+    """An arrow text annotation that keeps a switched-off connector line as stored.
 
-        Returns:
-            A list of dictionaries that can start ``ArrowTextAnnotation`` objects.
+    Dot plots and range plots store a switched-off connector line on every text
+    annotation. This turns on ``keep_disabled_connector_line``, so reading and
+    saving such a chart does not drop it.
 
-        Examples:
-            >>> ArrowTextAnnotation.deserialize_model(
-            ...     [
-            ...         {
-            ...             "text": "Hi",
-            ...             "position": {"x": 1, "group": "A", "rowOffset": -2},
-            ...         }
-            ...     ]
-            ... )[0]["group"]
-            'A'
-        """
-        if not api_data:
-            return []
-        base_result = TextAnnotation.deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        result = []
-        for anno_dict, original in zip(base_result, originals, strict=True):
-            position = SettingsReader(original).section("position")
-            for key in ("group", "rowIndex", "rowOffset"):
-                if position.has(key):
-                    anno_dict[key] = position.get(key)
-            result.append(anno_dict)
-        return result
+    Examples:
+        >>> note = StoredConnectorArrowTextAnnotation(
+        ...     text="Hi", x=1, connector_line={"enabled": False}
+        ... )
+        >>> note.serialize_model()["connectorLine"]["enabled"]
+        False
+    """
+
+    keep_disabled_connector_line: ClassVar[bool] = True
 
 
 class ArrowRangeAnnotation(RangeAnnotation):
@@ -157,6 +106,8 @@ class ArrowRangeAnnotation(RangeAnnotation):
         {'x0': 10, 'x1': 20, 'group': 'Europe'}
     """
 
+    position_keys: ClassVar[tuple[str, ...]] = ("group",)
+
     #: The group of rows the annotation is drawn in
     group: str | None = Field(
         default=None, description="The group of rows the annotation is drawn in"
@@ -168,6 +119,21 @@ class ArrowRangeAnnotation(RangeAnnotation):
         alias="showInAllPlots",
         description="Whether to draw this annotation in every group",
     )
+
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block: the range plus ``group`` when set.
+
+        Returns:
+            The position, without ``yAxis``.
+
+        Examples:
+            >>> ArrowRangeAnnotation(x0=1, x1=2, group="A")._position()
+            {'x0': 1, 'x1': 2, 'group': 'A'}
+        """
+        position = super()._position()
+        if self.group is not None:
+            position["group"] = self.group
+        return position
 
     def serialize_model(self) -> JsonObject:
         """Serialize the annotation to the format Datawrapper stores.
@@ -181,42 +147,7 @@ class ArrowRangeAnnotation(RangeAnnotation):
             False
         """
         result = super().serialize_model()
-        if self.group is not None:
-            writable_section(result, "position")["group"] = self.group
         result["showInAllPlots"] = self.show_in_all_plots
-        return result
-
-    @classmethod
-    def deserialize_model(
-        cls, api_data: dict[str, JsonObject] | list[JsonObject] | None
-    ) -> list[JsonObject]:
-        """Read arrow chart range annotations as Datawrapper stores them.
-
-        Args:
-            api_data: The ``range-annotations`` setting, either a dictionary
-                keyed by annotation ID or a list.
-
-        Returns:
-            A list of dictionaries that can start ``ArrowRangeAnnotation`` objects.
-
-        Examples:
-            >>> ArrowRangeAnnotation.deserialize_model(
-            ...     [{"position": {"x0": 1, "x1": 2, "group": "A"}}]
-            ... )[0]["group"]
-            'A'
-        """
-        if not api_data:
-            return []
-        base_result = RangeAnnotation.deserialize_model(api_data)
-        originals = list(api_data.values()) if isinstance(api_data, dict) else api_data
-        result = []
-        for anno_dict, original in zip(base_result, originals, strict=True):
-            reader = SettingsReader(original)
-            position = reader.section("position")
-            if position.has("group"):
-                anno_dict["group"] = position.get("group")
-            anno_dict["showInAllPlots"] = reader.get_bool("showInAllPlots", False)
-            result.append(anno_dict)
         return result
 
 

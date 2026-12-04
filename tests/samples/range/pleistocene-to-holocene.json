@@ -1,0 +1,339 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Event": {
+                "type": "text",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Period": {
+                "type": "text",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "End Year BP": {
+                "type": "number",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "-",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Start Year BP": {
+                "type": "number",
+                "number-append": " years",
+                "number-format": "-",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy",
+            "google-spreadsheet": "https://docs.google.com/spreadsheets/d/1ACNVb6kcKxav8Qs5uG0oe2k8RT9E5IAhddfGSimSFGg/edit?usp=sharing",
+            "use-datawrapper-cdn": true,
+            "google-spreadsheet-src": "https://docs.google.com/spreadsheets/d/1ACNVb6kcKxav8Qs5uG0oe2k8RT9E5IAhddfGSimSFGg/export?format=csv&id=1ACNVb6kcKxav8Qs5uG0oe2k8RT9E5IAhddfGSimSFGg"
+          },
+          "describe": {
+            "source-name": "Britannica",
+            "source-url": "https://www.britannica.com/science/Younger-Dryas-climate-interval",
+            "intro": "The three geological periods named after <i>Dryas</i> occurred in the late Pleistocene epoch (20,000–12,000 years ago), with temperatures ~5–10°C cooler than at the start of the Holocene.",
+            "byline": "Eleni Tsagkaropoulou",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/7zT0z",
+              "auto": false
+            },
+            "lines": {},
+            "rules": false,
+            "thick": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": "#416661",
+            "force-grid": true,
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "line",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "start",
+              "enabled": true
+            },
+            "base-color2": "#416661",
+            "range-color": "fixed",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "-25000",
+              "0"
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "custom",
+            "stack-to-100": false,
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#E31A1C",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "bottom",
+            "totals-labels": false,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "variate-colors": false,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "highlight-range": false,
+            "label-alignment": "direct",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "yYwLYo3EFX",
+                "bold": true,
+                "size": 14,
+                "text": "Late Pleistocene",
+                "align": "bl",
+                "color": "#727272",
+                "width": 21.93877551020408,
+                "italic": true,
+                "position": {
+                  "x": "-24654.9931",
+                  "rowIndex": 2,
+                  "rowOffset": 2
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "s3ENDXAMb7",
+                "bold": true,
+                "size": 14,
+                "text": "Holocene",
+                "align": "bl",
+                "color": "#727272",
+                "width": 22.29381443298969,
+                "italic": true,
+                "position": {
+                  "x": "-10634.1660",
+                  "rowIndex": 2,
+                  "rowOffset": 2
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "axis-label-format": "0,0.[00]",
+            "custom-area-fills": [],
+            "custom-grid-lines": "-20e3,-10e3,0",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#00525e",
+            "range-annotations": [
+              {
+                "id": "8hvQ-X4wcQ",
+                "type": "x",
+                "color": "#2e2e2e",
+                "display": "line",
+                "isValid": true,
+                "opacity": 100,
+                "position": {
+                  "x0": "0",
+                  "x1": "0.0277"
+                },
+                "strokeType": "dashed",
+                "strokeWidth": 2,
+                "showInAllPlots": true
+              },
+              {
+                "id": "5UEtXxZbqt",
+                "type": "x",
+                "color": "#ecf3dc",
+                "display": "range",
+                "isValid": true,
+                "opacity": 90,
+                "position": {
+                  "x0": "-11000",
+                  "x1": "-25000"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1,
+                "showInAllPlots": true
+              },
+              {
+                "id": "vA7uknzbPM",
+                "type": "x",
+                "color": "#999897",
+                "display": "range",
+                "isValid": true,
+                "opacity": 20,
+                "position": {
+                  "x0": "-11000",
+                  "x1": "0"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1,
+                "showInAllPlots": true
+              }
+            ],
+            "show-group-labels": true,
+            "show-value-labels": false,
+            "stack-percentages": false,
+            "range-value-labels": "start",
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0a",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "totals-labels-position": "before",
+            "value-label-visibility": "always"
+          },
+          "axes": {
+            "end": "End Year BP",
+            "bars": "Start Year BP",
+            "start": "Start Year BP",
+            "labels": "Event"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 200,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The transition from the Late Pleistocene to the Holocene\" aria-label=\"Range Plot\" id=\"datawrapper-chart-7zT0z\" src=\"https://datawrapper.dwcdn.net/7zT0z/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"The transition from the Late Pleistocene to the Holocene\" aria-label=\"Range Plot\" id=\"datawrapper-chart-7zT0z\" src=\"https://datawrapper.dwcdn.net/7zT0z/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-7zT0z\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/7zT0z/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-7zT0z\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/7zT0z/full.png\" alt=\"The transition from the Late Pleistocene to the Holocene (Range Plot)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 68
+          },
+          "annotate": {
+            "notes": "In years before \"present\" (~1950)."
+          },
+          "custom": {
+            "figure": "",
+            "archive-note": ""
+          }
+        },
+        "title": "The transition from the Late Pleistocene to the Holocene",
+        "publicId": "7zT0z",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "7zT0z",
+        "type": "d3-range-plot",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:11:49.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:41:02.000Z",
+        "lastModifiedAt": "2026-06-05T05:24:26.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Event\tStart Year BP\tEnd Year BP\nOldest Dryas\t-18500\t-14000\nOlder Dryas\t-14000\t-13850\nYounger Dryas\t-12900\t-11650"
+}

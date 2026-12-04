@@ -1,0 +1,546 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "RiKL5Cgm2W",
+                "row": 0,
+                "time": 1670941945274,
+                "value": "Plane",
+                "column": 1,
+                "ignored": false,
+                "previous": "Average best price plane"
+              },
+              {
+                "id": "XhBLv_JFfq",
+                "row": 0,
+                "time": 1670941947095,
+                "value": "Train",
+                "column": 2,
+                "ignored": false,
+                "previous": "Average best price train"
+              },
+              {
+                "id": "4-zHJ-f98i",
+                "row": 1,
+                "time": 1671020709456,
+                "value": "Lyon",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "EQ99NfUMS3",
+                "row": 0,
+                "time": 1671020712811,
+                "value": "To and From (original)",
+                "column": 0,
+                "ignored": false,
+                "previous": "To and From"
+              },
+              {
+                "id": "x1u66ccaYg",
+                "row": 2,
+                "time": 1671020719649,
+                "value": "Prague",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "7a9aIDPLb3",
+                "row": 3,
+                "time": 1671020724086,
+                "value": "Copenhagen",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "kp4v8FPSzS",
+                "row": 4,
+                "time": 1671020725775,
+                "value": "Paris",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "cFI13H8inJ",
+                "row": 5,
+                "time": 1671020727757,
+                "value": "Munich",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "N8F2I5VDb2",
+                "row": 6,
+                "time": 1671020730223,
+                "value": "Vienna",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "xgmlrxY9A4",
+                "row": 7,
+                "time": 1671020732527,
+                "value": "Stockholm",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "YKGNl--qcm",
+                "row": 8,
+                "time": 1671020734742,
+                "value": "Milan",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "fNzVwzO5_E",
+                "row": 9,
+                "time": 1671020737543,
+                "value": "Bordeaux",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "Yqb7EnZRr3",
+                "row": 10,
+                "time": 1671020742429,
+                "value": "Montpellier",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "-dmcl3rTNa",
+                "row": 11,
+                "time": 1671020745274,
+                "value": "Amsterdam",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "Tf4z1N1Wh3",
+                "row": 12,
+                "time": 1671020748151,
+                "value": "Brussels",
+                "column": 3,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "bwHFXoljhX",
+                "row": 0,
+                "time": 1671020764537,
+                "value": "To and From",
+                "column": 0,
+                "ignored": false,
+                "previous": "To and From (original)"
+              },
+              {
+                "id": "atBU4x9DxD",
+                "row": 0,
+                "time": 1671022691913,
+                "value": "&lt;b&gt;Train&lt;/b&gt;",
+                "column": 2,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "E3kljEWqks",
+                "row": 0,
+                "time": 1671022702868,
+                "value": "Train",
+                "column": 2,
+                "ignored": false,
+                "previous": "&lt;b&gt;Train&lt;/b&gt;"
+              },
+              {
+                "id": "u-JAuSSqTz",
+                "row": 0,
+                "time": 1671022715216,
+                "value": "<b>Train</b>",
+                "column": 2,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "7G5sWAF4Dj",
+                "row": 0,
+                "time": 1671022739174,
+                "value": "<b>Plane</b>",
+                "column": 1,
+                "ignored": false,
+                "previous": "Plane"
+              },
+              {
+                "id": "njcQ3Yfmun",
+                "row": 1,
+                "time": 1731927406425,
+                "value": "The plane is more expensive",
+                "column": 4,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "X0pSClGQYI",
+                "row": 2,
+                "time": 1731927411043,
+                "value": "The plane is more expensive",
+                "column": 4,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "GuwCAIWltV",
+                "row": 5,
+                "time": 1731927413334,
+                "value": "The plane is more expensive",
+                "column": 4,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "e0PByCdD4q",
+                "row": 6,
+                "time": 1731927414685,
+                "value": "The plane is more expensive",
+                "column": 4,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "gpxI8jhdt-",
+                "row": 10,
+                "time": 1731927416736,
+                "value": "The plane is more expensive",
+                "column": 4,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "xcn3eR_GjY",
+                "row": 11,
+                "time": 1731927418247,
+                "value": "The plane is more expensive",
+                "column": 4,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "_pKdglE32e",
+                "row": 12,
+                "time": 1731927419551,
+                "value": "The plane is more expensive",
+                "column": 4,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "plVHKl7uGX",
+                "row": 9,
+                "time": 1731927422964,
+                "value": "The plane is cheaper",
+                "column": 4,
+                "ignored": false,
+                "previous": "Plane"
+              },
+              {
+                "id": "LKD868JVMV",
+                "row": 8,
+                "time": 1731927425140,
+                "value": "The plane is cheaper",
+                "column": 4,
+                "ignored": false,
+                "previous": "Plane"
+              },
+              {
+                "id": "TWUd690wnF",
+                "row": 7,
+                "time": 1731927426134,
+                "value": "The plane is cheaper",
+                "column": 4,
+                "ignored": false,
+                "previous": "Plane"
+              },
+              {
+                "id": "dLCaLbbc0i",
+                "row": 4,
+                "time": 1731927426879,
+                "value": "The plane is cheaper",
+                "column": 4,
+                "ignored": false,
+                "previous": "Plane"
+              },
+              {
+                "id": "c4Nh2Ga_TS",
+                "row": 3,
+                "time": 1731927427645,
+                "value": "The plane is cheaper",
+                "column": 4,
+                "ignored": false,
+                "previous": "Plane"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Average best price plane": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "€",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Average best price train": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "€",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "Between January 20th and January 23rd",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false,
+            "computed-columns": [
+              {
+                "name": "Destination",
+                "formula": ""
+              },
+              {
+                "name": "Better by...",
+                "formula": "IF(average_best_price_plane > average_best_price_train, \"Train\", \"Plane\")"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Average best price plane",
+            "category": "direct",
+            "labeling": "right",
+            "overlays": [],
+            "color-key": true,
+            "sort-bars": true,
+            "background": false,
+            "base-color": "#00c28d",
+            "force-grid": false,
+            "grid-lines": "show",
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "circle",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "diff",
+              "enabled": true
+            },
+            "bar-padding": 60,
+            "base-color2": "#5700d0",
+            "label-space": 30,
+            "line-dashes": {},
+            "line-widths": {},
+            "mirror-bars": false,
+            "range-color": "lowest",
+            "sort-values": false,
+            "swap-labels": false,
+            "valueLabels": {
+              "show": "hover",
+              "enabled": true,
+              "placement": "outside"
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": true,
+            "custom-range": [
+              "35",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "custom",
+            "thick-arrows": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": true,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "tick-position": "top",
+            "totals-labels": false,
+            "x-grid-format": "auto",
+            "x-tick-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Average best price plane": "#15607a",
+                "Average best price train": "#4aa982"
+              },
+              "palette": [],
+              "categoryOrder": [
+                "Average best price plane",
+                "Average best price train"
+              ],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "negative-color": false,
+            "series-padding": 60,
+            "show-color-key": true,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": true,
+            "highlight-range": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "tooltip-x-format": "ll",
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#cccccc",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "independent-scales": false,
+            "line-symbols-shape": "circle",
+            "range-value-labels": "diff",
+            "space-between-cols": 10,
+            "stack-color-legend": false,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "totals-labels-position": "before",
+            "value-label-visibility": "always",
+            "tooltip-use-custom-formats": false,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {
+            "end": "Average best price plane",
+            "start": "Average best price train",
+            "groups": "Better by...",
+            "labels": "Destination"
+          },
+          "publish": {
+            "embed-width": 550,
+            "embed-height": 448,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Estimated price of a round trip from Berlin\" aria-label=\"Range Plot\" id=\"datawrapper-chart-sYX3Y\" src=\"https://datawrapper.dwcdn.net/sYX3Y/4/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Estimated price of a round trip from Berlin\" aria-label=\"Range Plot\" id=\"datawrapper-chart-sYX3Y\" src=\"https://datawrapper.dwcdn.net/sYX3Y/4/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-sYX3Y\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/sYX3Y/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-sYX3Y\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/sYX3Y/full.png\" alt=\"Estimated price of a round trip from Berlin (Range Plot)\" /></noscript></div>"
+            },
+            "chart-height": 331
+          },
+          "annotate": {
+            "notes": "Average prices come from Google Flights and Omio"
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Estimated price of a round trip from Berlin",
+        "publicId": "sYX3Y",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "sYX3Y",
+        "type": "d3-range-plot",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:11:23.000Z",
+        "publicVersion": 4,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:43:10.000Z",
+        "lastModifiedAt": "2026-06-05T05:22:46.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "To and From\tAverage best price plane\tAverage best price train\nBerlin - Lyon\t160\t150\nBerlin - Prague\t160\t50\nBerlin - Copenhague\t50\t95\nBerlin - Paris\t140\t210\nBerlin - Munich\t136\t40\nBerlin - Vienne\t170\t80\nBerlin - Stockholm\t80\t140\nBerlin - Milan\t70\t190\nBerlin - Bordeaux\t190\t240\nBerlin - Montpellier\t230\t180\nBerlin - Amsterdam\t130\t80\nBerlin - Brussels\t120\t110"
+}

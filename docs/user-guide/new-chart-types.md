@@ -31,6 +31,14 @@ saves, draws what Datawrapper draws, and cannot skip any check without a test fa
    is invented. Ask the maintainer for example chart ids (five characters, found in the
    page's embed code as `datawrapper.dwcdn.net/<id>/`), and whether scripted fetching and
    reuse of those charts are allowed. You need no token for this.
+
+   Where to look: the Academy "examples" page for your type **and for its sibling types**
+   (dot and range plots share "Examples of Datawrapper dot and range plots"; split bars,
+   bullet bars, grouped columns and multiple lines each have an examples page under
+   `datawrapper.de/docs/`), the docs how-to page, and the blog. One page can mix types: the
+   dot plot page had twelve charts and eight were range plots. So probe every id with
+   `capture_sample.py CHART_ID FOLDER NAME --dry-run`, which prints the chart's title, type and version, and keep
+   only the ids of your type.
 4. **Ask about credits.** Live checks spend Datawrapper API credits. Ask the maintainer
    how many charts you may create before you start.
 5. **Make a tracking issue** that says in plain words what the class will do, and one
@@ -60,7 +68,9 @@ uv run python scripts/capture_sample.py CHART_ID FOLDER NAME --dry-run
 uv run python scripts/capture_sample.py CHART_ID FOLDER NAME
 ```
 
-Name each sample after what the chart shows, in lower case with dashes (`nuclear-power`).
+Name each sample after what the chart shows, in lower case with dashes (`nuclear-power`);
+the dry run prints the chart's title so you can choose the name before you capture. The CSV
+is saved with plain line endings and a final newline.
 `FOLDER` is the class name in lower snake case without "Chart" or "Plot" (a class
 called `GroupedBarChart` uses `grouped_bar`); the script warns that it is a new folder. The script removes
 account identifiers, writes `<name>.json` and `<name>.csv`, and adds the sample to
@@ -68,6 +78,25 @@ account identifiers, writes `<name>.json` and `<name>.csv`, and adds the sample 
 block (annotation counts and key settings), and add a row for the folder to the table in
 `tests/samples/README.md`. Rules and the fallback for unpublished charts are in
 `tests/samples/README.md`.
+
+Three things to check on every sample before you build on it:
+
+- **Does it load?** Real published charts sometimes fail to load: a text annotation with
+  empty text, a blank first CSV header, or a tab-separated header the older reader misreads
+  (`test_reader_matches_previous_parser` fails). `capture_sample.py` checks the annotation
+  text and runs that same reader check, and refuses the chart with a plain message
+  (`--allow-unloadable` overrides it; do not). Do not add a special case or a new
+  exception for it. Choose another sample, and drop the broken one before you add the
+  manifest entry (dropping it later changes the manifest and the coverage numbers).
+- **`transpose`.** Samples differ in `metadata.data.transpose`. An example built from a
+  sample must set it too (`transformations={"transpose": True}`), or it draws the other way
+  round.
+- **Stale keys.** Some old samples carry settings left over from a chart-type conversion
+  (a dot plot that began as a line chart still holds `line-symbols`, `y-grid` and so on).
+  "Model everything the samples use" is wrong for those. Decide by two questions: does the
+  setting change the render (one live check), and does Datawrapper's definition for your
+  type list it? If the answer to both is no, leave the key in `raw_metadata` and do not
+  add a field.
 
 ### 2. Start the class from the closest one
 
@@ -84,24 +113,64 @@ and drop the rest only after `sample_coverage.py` and the round-trip tests agree
 that some samples have and others lack should be `bool | None = None` and written only
 when set; a plain default makes the round trip invent the key.
 
-Check the sample annotations' `position` keys. If they differ from `TextAnnotation`
-(for example `rowIndex` and `rowOffset` with no `y`), write a small subclass like
-`ArrowTextAnnotation`, and keep the entry's `id` if Datawrapper saves annotations as a
-list with ids inside.
+A copied class also pulls in everything it depends on. Do not copy a sibling's annotation
+classes. The shared `TextAnnotation` and `RangeAnnotation` already carry an optional `id`
+(kept as read), `y_axis`, the two visibility flags and `is_valid`, and the connector line's
+`use_axis_color`; use them. Add a small subclass only for a different position shape (see
+below). Copy the closest class's settings, but write
+the value Datawrapper stores, not an older class's habit (copying `ColumnChart`'s grid
+mixin wrote `y-grid` and `grid-lines: True`, which real samples do not have and the round
+trip rejects).
 
-Files to touch, found by the checks that fail otherwise:
+For a format setting such as a tooltip format, a `None` default (written only when set)
+avoids a `KNOWN_DIFFERENCES` entry: the definition says `null`, and a default of `''`
+would differ. The parity test ignores keys the library leaves out, so a setting with a
+non-null definition default that only some samples have can also be `None`.
 
-- `datawrapper/charts/<name>.py`, `datawrapper/charts/__init__.py` and
-  `datawrapper/__init__.py` (both `__all__` lists, and any annotation class), and
-  `CHART_CLASSES` in `datawrapper/charts/registry.py`. From then on the contract checks run.
-- `tests/doctest_modules.txt` (the new module), `tests/unit/test_sample_coverage_floor.py`
-  (`PINNED`), `tests/unit/test_default_settings_parity.py` (`LIBRARY_ONLY_COUNTS`, and
-  `KNOWN_DIFFERENCES` only with live evidence), `tests/unit/test_sizes_own_height.py` and
-  the sentence in `docs/user-guide/exporting.md` if the type sizes its own height, and
-  `tests/integration/test_all_fields_roundtrip.py` if the class has its own annotation
-  class.
-- `docs/user-guide/api/chart-classes.rst` and `models.rst`, the docs page, `docs/index.md`.
-- A line in `tests/functional/test_chart_factory.py` that `get_chart` returns the class.
+Check the sample annotations' `position` keys. If they match `TextAnnotation` (an `x` and
+a `y`), use the shared class as it is. If they differ, add a small subclass that names the
+extra keys in its `position_keys` setting: `RowTextAnnotation` already covers `rowIndex` and
+`rowOffset` with no `y` (the dot and range plots use it), and `ArrowTextAnnotation` adds a
+`group`. If samples carry a switched-off connector line, set `keep_disabled_connector_line`
+on the subclass (`StoredConnectorTextAnnotation` is the one-line example). The shared
+`deserialize_model` already uses `cls`, so a subclass needs no override.
+
+Files to touch. Every one of the seven classes added in the first wave had to edit all
+of these (the ones marked "if" only when they apply). They are the files that conflicted on
+nearly every branch, so expect to merge by hand when branches stack:
+
+- **The class.** `datawrapper/charts/<name>.py`; `datawrapper/charts/__init__.py` and
+  `datawrapper/__init__.py` (both `__all__` lists, and any annotation class); `CHART_CLASSES`
+  and its imports in `datawrapper/charts/registry.py`. From then on the contract checks run.
+  `datawrapper/charts/serializers/color_category.py` only if the samples' `color-category`
+  map holds something it rejects (it accepts palette numbers as well as hex text).
+- **Samples.** `tests/samples/<folder>/` and `tests/samples/manifest.json` (a JSON file:
+  merge it as JSON, never as text), and a row in the table in `tests/samples/README.md`.
+- **Tests that name classes.**
+  - `tests/doctest_modules.txt` (the new module).
+  - `tests/unit/test_sample_coverage_floor.py` (`PINNED` and `PINNED_BY_FIELD`).
+  - `tests/unit/test_default_settings_parity.py` (`LIBRARY_ONLY_COUNTS`, and
+    `KNOWN_DIFFERENCES` only with live evidence). The count includes every setting a sample
+    uses that the definition lacks, and you can only learn it by running the test.
+  - `tests/unit/test_sizes_own_height.py` (see "Does the type size its own height?" below).
+  - `tests/integration/test_all_fields_roundtrip.py`: a value override for each new settings
+    model and annotation class, and the exclusion tuples that name annotation classes
+    (and its imports, which ruff wants sorted).
+  - `tests/functional/test_chart_factory.py`: a test that `get_chart` returns the class. An
+    older test there, and one in `tests/unit/test_chart_factory_type_map.py`, may use your
+    type as the example of a type with no class; point it at a type that is never planned
+    (`tables`).
+  - `tests/utils/roundtrip.py` if the samples store something it does not fold yet
+    (for example `independentYScales` saved as plain `true`).
+- **Docs.** The docs page, `docs/index.md` (toctree), `docs/user-guide/api/chart-classes.rst`,
+  `docs/user-guide/api/models.rst` (every annotation or panel class you add; only
+  `test_api_docs_cover_exports` catches a miss), the sentence in
+  `docs/user-guide/exporting.md` that lists the classes sizing their own height (if yours does),
+  and the "A class for each chart type" line in `README.md`.
+- **`CHANGELOG.md`**, a new entry under `Unreleased`.
+
+The autoclass blocks in `models.rst` and `chart-classes.rst` share a tail, so when two
+branches add blocks at the same place, close the first block by hand.
 
 The `Any` limit in `tests/unit/test_ratchets.py` only goes down, and its pinned number is
 the baseline every chart class now meets: a new class adds none. Use exact types where you
@@ -110,6 +179,22 @@ can. Type settings dictionaries as `JsonObject` (a dictionary of JSON values, fr
 write them through `writable_section`. Return `JsonObject` from `serialize_model()` and `InitData` from `deserialize_model()`. Do not write `dict[str, Any]`, and do not make an
 alias of it: a test fails on both. "Typed settings" in `docs/user-guide/design-notes.md`
 has a short example.
+
+#### Does the type size its own height?
+
+`tests/unit/test_sizes_own_height.py` lists the classes whose charts size their own height.
+The rule is the opposite of what the name suggests: it is the reverse of `supportsFitHeight`
+in Datawrapper's definition. Types **without** `supportsFitHeight` size their own height.
+This holds for all the bar-style types, and the dot, arrow and range plots. To check, ask
+Datawrapper for the type's definition (a read; it spends no credits, and it may need your
+token in the `Authorization` header) and see whether the key is there:
+
+```bash
+curl -s https://api.datawrapper.de/v3/visualizations/d3-dot-plot | jq 'has("supportsFitHeight")'
+```
+
+`false` means the type sizes its own height, and your class goes in the list; `true` means it
+has a fixed height. The saved copy of the defaults does not hold this key.
 
 ### 3. Build in groups of settings
 
@@ -127,7 +212,15 @@ The coverage report lists the settings your samples use that the class does not 
 The round-trip tests read each sample, write it back, and list every difference. Fix
 each, or explain it in the known-differences lists in
 `tests/integration/test_roundtrip_samples.py`. New classes should need no exceptions.
-Pin the class's numbers in `tests/unit/test_sample_coverage_floor.py`.
+Pin the class's numbers in `tests/unit/test_sample_coverage_floor.py` (both the first
+two, and the "by field" number).
+
+The report has two measures. "Modelled" counts a setting the class has no field for as
+covered, because `raw_metadata` writes it back out. "By field" empties that pass-through
+first, so it counts only settings the class itself writes. Judge your class by the "by
+field" column: the `--list` output names the settings no field accounts for. A setting a
+sample uses and no field covers needs a field, or a reason (a stale key from another
+chart type: see the sample checks above).
 
 ### 5. Defaults parity
 
@@ -147,6 +240,15 @@ SAME (a chart saved with the library's defaults draws the same as one with nothi
 saved); if it says DIFFERENT it names the setting to fix. For grouped bars it caught
 `show-color-key`, which the definition says is on but Datawrapper draws off.
 
+**Expect the definition to be wrong for some settings.** Five classes in a row had a value
+in the saved definition that is not what Datawrapper draws when nothing is saved:
+`bar-padding` and `series-padding` draw 30, not 60; `show-color-key` draws off; `background`,
+the color key, `tick-position` and `base-color2` differed too. Run `live_check_defaults.py`
+early, before you write docs. When it says DIFFERENT, find the matching value with one chart
+(change the setting, draw again), set the library default to it, and, if that makes the
+parity test fail, record a known difference with the evidence (the chart ids and what the
+picture did). A class copied from another one often inherits the same wrong value.
+
 ### 6. Live checks and the evidence rule
 
 **A setting is added only if a real sample uses it, or a live render shows it changes
@@ -155,8 +257,8 @@ library. With a token in your environment:
 
 ```bash
 make live-credits
-uv run python scripts/live_check_defaults.py BarChart
-uv run python scripts/live_check_settings.py scripts/examples/live_cases_example.json
+uv run python scripts/live_check_defaults.py BarChart --yes
+uv run python scripts/live_check_settings.py scripts/examples/live_cases_example.json --yes
 make live-strays
 ```
 
@@ -172,7 +274,10 @@ make live-strays
   more than 20).
 - Stop at the first 402 ("Insufficient API credits"). Do not retry.
 - Never print or save the token.
-- Run `make live-strays` at the end. Add `LIVE_ARGS=--delete` to remove leftovers.
+- Every live script needs `--yes` on its command line and refuses without it. Add it only to
+  a command you were asked to run live (a token can reach any `uv run` here, so the flag is
+  the guard). Use `--help` to test a command.
+- Run `make live-strays` at the end. Add `LIVE_ARGS="--delete --yes"` to remove leftovers.
 
 ### 7. Docs, exports and notes
 
@@ -190,18 +295,50 @@ make live-strays
 - By convention (not a test, because it needs the maintainer's Datawrapper account and
   credits), the simple example has a real published chart embedded right under its code
   block, after the sentence "The chart this code makes:". Make it from the very code
-  shown: run the block text from the page with `exec` while `DATAWRAPPER_ACCESS_TOKEN`
-  is set, call `chart.publish()` on the resulting `chart` (the docs code itself stops
-  at `chart.create()`), look at an exported PNG to check the chart is sensible, then
-  paste `chart.get_iframe_code()` onto the page in the same style as the detailed
-  examples. Keep these charts in the account (no "safe to delete" titles, no deleting)
-  and make one per page, reusing it if you have to fix the example. For a new chart
-  type, ask the maintainer to run it or to provide credits.
+  shown: `scripts/make_example_chart.py PAGE --yes` (or `make live-example`) runs the block text
+  from the page while `DATAWRAPPER_ACCESS_TOKEN` is set, calls `chart.publish()` on the
+  resulting `chart` (the docs code itself stops at `chart.create()`), saves a PNG so you
+  can check the chart is sensible, and prints `chart.get_iframe_code()` in the fixed form
+  and in the responsive iframe-plus-script form the pages use. Paste the responsive form
+  onto the page in the same style as the detailed examples. Keep these charts in the
+  account (no "safe to delete" titles, no deleting) and make one per page, reusing it
+  (`--reuse-id`) if you have to fix the example. For a new chart type, ask the maintainer
+  to run it or to provide credits.
+- **Look at the picture and read the page against it.** Render the simple and the detailed
+  example live (`make live-example LIVE_ARGS="<page>"` runs the simple block, publishes it,
+  saves the PNG and prints the id, address and embed code; add `--detailed` for the detailed
+  example as a throwaway chart that is deleted; `--reuse-id ID` updates a chart you already
+  made), look at the PNG, and read every sentence on the page against the
+  picture. A page can describe the data backwards and still pass every test: the first
+  grouped column page said the rows were the clusters, when rows are the colored bars by
+  default and the columns are the clusters (the data step's `transpose` flips it). Only the
+  picture showed it. Check the colors, the order, the legend and which way the data runs.
 - Add the page to the toctree in `docs/index.md`. Name the class where chart classes are
   listed in `README.md`, `design-notes.md` and `chart-operations.md`.
 - Add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`.
 - Add a changelog entry under `Unreleased` in `CHANGELOG.md`.
 - If the change can break existing code, add a note to `docs/user-guide/upgrading.md`.
+
+## Who runs the live steps
+
+A chat approval from the maintainer ("go ahead with live checks") applies to the lead
+session only. A subagent's or builder's live commands may still be denied by the permission
+system, even with credits and a budget. Either the lead session runs the live steps for
+everyone (defaults check, example charts, strays), or the maintainer adds a permission rule
+that allows `scripts/live_*.py` and `scripts/make_example_chart.py` before the builders start.
+If a live command is denied, stop and ask. Do not look for a way around it.
+
+## Shell notes (zsh)
+
+- A loop over a list held in a variable does not split in zsh (`for p in "a b"` runs once).
+  Run loops over lists with `bash -c '...'`.
+- `sd -F` with multi-line text silently changes nothing, and `sd` after `&&` over several
+  files can do nothing without an error. Use a small Python edit for multi-line
+  replacements and check the result with `git diff`.
+- A file pattern that matches nothing is an error in zsh. Use `fd` or `find` when a match
+  is not guaranteed.
+- Do not use `pkill -f` on a test command when other sessions share the machine: it can stop
+  their runs.
 
 ## Definition of done
 
@@ -219,6 +356,8 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 - [ ] Defaults parity passes; every `KNOWN_DIFFERENCES` entry has a plain reason and a
       live check behind it.
 - [ ] Every setting passes the evidence rule.
+- [ ] The simple and detailed examples were drawn live, the picture was viewed, and the
+      page's sentences were read against it.
 - [ ] Docs page with "A simple example" (first section: about 15 lines, a few rows of
       data written inline, runs offline), "The data", "Key settings" and "Reference";
       `autoclass` entry.

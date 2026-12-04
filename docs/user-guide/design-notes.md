@@ -224,6 +224,9 @@ against what Datawrapper itself saves. See `tests/samples/README.md` and
 To add a sample, run `scripts/capture_sample.py` on a chart from one of Datawrapper's
 published example pages. It saves the settings and the real data table, removes account
 identifiers, and records where the sample came from in `tests/samples/manifest.json`.
+A `--dry-run` prints the chart's title, type and version and writes nothing. The script
+refuses a chart that would not load (empty annotation text, a data table the reader and the
+older parser read differently).
 `scripts/sample_coverage.py` shows how much of what the samples use each chart class
 understands. The steps and rules are in `tests/samples/README.md`.
 
@@ -246,6 +249,17 @@ things in the samples look like gaps but are not settings, so the report folds t
   `independentYScales.rounded`.
 
 The same folding applies to what the class writes, so both sides are counted alike.
+
+The report has a second, stricter column, "by field". A chart keeps the metadata it was
+read from (`raw_metadata`) and writes it back out, so a setting the class has no field for
+still comes back and counts as "modelled". For the "by field" column the script builds the
+chart from each sample, empties that pass-through, and writes the chart again; a setting
+counts only if something the class itself writes is still there. Read the "no field"
+column (and `--list`) to see which settings only survive through the pass-through. Its
+floor, which may only go up, is `PINNED_BY_FIELD` in
+`tests/unit/test_sample_coverage_floor.py`. The limits of the measure are in the script's
+docstring.
+
 One real item remains: ArrowChart `range-annotations[].isValid` is on every arrow range
 annotation in the samples but is not in the class. It looks like an editor-only check
 flag, but we could not confirm that against Datawrapper's definition, so it is left
@@ -350,13 +364,18 @@ Some questions can only be answered by Datawrapper itself: "does this setting ch
 
 | Question | Tool |
 | --- | --- |
-| Is there any credit left? | `make live-credits` (or `scripts/live_check_credits.py`) makes and deletes one chart and prints `ok` or the 402 message. |
-| Does a setting change the picture? | `scripts/live_check_settings.py CASES.json` draws a baseline and each named case on one chart, and prints `SAME` or `CHANGES` for each. `scripts/examples/live_cases_example.json` shows the file format. |
-| Do the library's defaults match Datawrapper's own picture? | `scripts/live_check_defaults.py ColumnChart` draws a chart with nothing saved and one with the library's defaults. If they differ, it adds the library's settings one at a time on a second chart and lists the ones that changed the picture. |
-| Does a chart still survive its whole life: create, `update()`, read back, publish, delete? | `make live-smoke` (or `scripts/live_smoke.py`, with `--chart-class NAME` for another class) walks one throwaway chart through those steps with the library's own classes, prints one line per step, and exits non-zero if any step fails. A pretend API accepts anything, so only this can show that Datawrapper refuses a field. Run it once with a real token before a release. |
-| Did an earlier run leave charts behind? | `make live-strays` lists charts whose title ends "(safe to delete)". Run `make live-strays LIVE_ARGS=--delete` to remove them. |
+| Is there any credit left? | `make live-credits` (or `scripts/live_check_credits.py --yes`) makes and deletes one chart and prints `ok` or the 402 message. |
+| Does a setting change the picture? | `scripts/live_check_settings.py CASES.json --yes` draws a baseline and each named case on one chart, and prints `SAME` or `CHANGES` for each. `scripts/examples/live_cases_example.json` shows the file format. |
+| Do the library's defaults match Datawrapper's own picture? | `scripts/live_check_defaults.py ColumnChart --yes` draws a chart with nothing saved and one with the library's defaults. If they differ, it adds the library's settings one at a time on a second chart and lists the ones that changed the picture. |
+| Does a chart still survive its whole life: create, `update()`, read back, publish, delete? | `make live-smoke` (or `scripts/live_smoke.py --yes`, with `--chart-class NAME` for another class) walks one throwaway chart through those steps with the library's own classes, prints one line per step, and exits non-zero if any step fails. A pretend API accepts anything, so only this can show that Datawrapper refuses a field. Run it once with a real token before a release. |
+| What does a docs page's example really look like? | `make live-example LIVE_ARGS="range-plots"` (or `scripts/make_example_chart.py PAGE --yes`) runs the page's "A simple example" for real, publishes the chart, saves a PNG and prints the id, address and embed code. `--detailed` draws the detailed example as a throwaway chart and deletes it; `--reuse-id ID` updates a chart you already made. |
+| Did an earlier run leave charts behind? | `make live-strays` lists charts whose title ends "(safe to delete)". Run `make live-strays LIVE_ARGS="--delete --yes"` to remove them. |
 
-Run the scripts with `uv run python scripts/<name>.py`, with the token in your environment. Pass `--budget N` to change how many charts a run may create.
+Run the scripts with `uv run python scripts/<name>.py ... --yes`, with the token in your environment. Pass `--budget N` to change how many charts a run may create.
+
+**`--yes` is the guard.** Every script that creates, changes, publishes or deletes something refuses to start without `--yes` on its command line. It prints what it would do, sends nothing and exits with status 2. `live_find_strays.py` lists without `--yes`, but `--delete` needs it. `LiveSession` enforces the same rule: built without `confirmed=True` it raises `NotConfirmedError` before any request, so even a script that forgets to check cannot spend. A test fails if a new script that reaches the API is not in its list of scripts that require `--yes`.
+
+Why a flag and not just the token: a token can reach any `uv run` in this repository, because the maintainer's shell sets `UV_ENV_FILE`, which loads the token file on its own. Removing the token variable with `env -u DATAWRAPPER_ACCESS_TOKEN` does not stop it. A builder once ran `make_example_chart.py` that way to test a refusal and it created and published a real chart. An environment variable can leak the same way; a flag typed in the command cannot. The `make live-*` targets are human commands and add `--yes` themselves. Builders and AI sessions must never add `--yes` to a command they were not asked to run live. Test with `--help` or the offline tests (`tests/unit/live_fakes.py`), never with real arguments.
 
 The rule for adding a setting: add it only if a real sample uses it (`scripts/sample_coverage.py` shows which) or a live render shows it changes the picture. A setting that renders the same with and without it should not be in the library.
 

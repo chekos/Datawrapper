@@ -2,7 +2,16 @@
 
 from typing import Any, ClassVar
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer,
+    model_validator,
+)
 
 from datawrapper.charts.enums import (
     ArrowHead,
@@ -12,6 +21,76 @@ from datawrapper.charts.enums import (
     TextAlign,
 )
 from datawrapper.charts.models.settings import JsonObject
+
+
+class DictKeyId(str):
+    """An annotation ID that was read from the key of a dictionary.
+
+    Datawrapper keeps some annotations in a dictionary keyed by ID, and the ID is
+    not saved inside the entry. It behaves like any other text, but a model built
+    from it knows not to write the ID back (see ``flag_key_id``).
+
+    Examples:
+        >>> DictKeyId("abc") == "abc"
+        True
+    """
+
+    __slots__ = ()
+
+
+def flag_key_id(data: object) -> object:
+    """Turn off ``write_id`` when the ID came from a dictionary key.
+
+    Args:
+        data: The values an annotation is being built from.
+
+    Returns:
+        The same values, with ``write_id`` set to False when ``id`` is a
+        ``DictKeyId`` and ``write_id`` was not given. Anything else is returned
+        unchanged.
+
+    Examples:
+        >>> flag_key_id({"id": DictKeyId("abc")})["write_id"]
+        False
+        >>> flag_key_id({"id": "abc"})
+        {'id': 'abc'}
+    """
+    if (
+        isinstance(data, dict)
+        and isinstance(data.get("id"), DictKeyId)
+        and "write_id" not in data
+    ):
+        return {**data, "write_id": False}
+    return data
+
+
+def read_annotation_entries(
+    api_data: dict[str, JsonObject] | list[JsonObject] | None,
+) -> list[JsonObject]:
+    """Copy the entries of a ``text-annotations`` or ``range-annotations`` setting.
+
+    Datawrapper stores annotations either as a dictionary keyed by annotation ID
+    or as a list whose entries hold their own ``id``. A dictionary key becomes
+    the entry's ``id`` as a ``DictKeyId``, so the model knows the key is not saved
+    inside the entry. A list entry keeps whatever ``id`` it carries.
+
+    Args:
+        api_data: The setting as Datawrapper stored it, or None.
+
+    Returns:
+        A new list of copies, so the original is never changed.
+
+    Examples:
+        >>> read_annotation_entries({"abc": {"text": "Hi"}})
+        [{'text': 'Hi', 'id': 'abc'}]
+        >>> read_annotation_entries([{"id": "x1", "text": "Hi"}])
+        [{'id': 'x1', 'text': 'Hi'}]
+    """
+    if not api_data:
+        return []
+    if isinstance(api_data, dict):
+        return [{**entry, "id": DictKeyId(key)} for key, entry in api_data.items()]
+    return [{**entry} for entry in api_data]
 
 
 class ConnectorLine(BaseModel):
@@ -165,6 +244,41 @@ class ConnectorLine(BaseModel):
         description="The padding between the target and the connector line",
     )
 
+    #: Whether the line takes the color of the axis (written only when set)
+    use_axis_color: bool | None = Field(
+        default=None,
+        alias="useAxisColor",
+        description="Whether the line takes the color of the axis. Not saved unless set",
+    )
+
+    @model_serializer(mode="wrap")
+    def drop_unset_axis_color(
+        self, handler: SerializerFunctionWrapHandler
+    ) -> dict[str, JsonValue]:
+        """Leave ``useAxisColor`` out when it was never set.
+
+        Real range plots store it on their connector lines. A line that never
+        had it saves exactly what it always did.
+
+        Args:
+            handler: Pydantic's own serializer for the model.
+
+        Returns:
+            The connector line as a dictionary.
+
+        Examples:
+            >>> "useAxisColor" in ConnectorLine().model_dump(by_alias=True)
+            False
+            >>> ConnectorLine(use_axis_color=False).model_dump(by_alias=True)[
+            ...     "useAxisColor"
+            ... ]
+            False
+        """
+        data: dict[str, JsonValue] = dict(handler(self))
+        if data.get("useAxisColor", ...) is None:
+            data.pop("useAxisColor", None)
+        return data
+
 
 class TextAnnotation(BaseModel):
     """A base class for the Datawrapper API's 'text-annotations' attribute."""
@@ -187,11 +301,42 @@ class TextAnnotation(BaseModel):
     #: dropped by default, because a new annotation turns the line off by leaving it out)
     keep_disabled_connector_line: ClassVar[bool] = False
 
-    #: The unique ID for this annotation (preserved during deserialization, auto-generated during serialization)
+    #: Extra keys, beyond ``x``, ``y`` and ``yAxis``, that a subclass reads out of
+    #: ``position`` (it writes them in its own ``_position``)
+    position_keys: ClassVar[tuple[str, ...]] = ()
+
+    #: The unique ID for this annotation, kept exactly as it was read
     id: str | None = Field(
         default=None,
-        description="The unique ID for this annotation (used as dict key, not included in serialized output)",
+        description=(
+            "The unique ID for this annotation. Written into the saved entry when "
+            "it is set, unless it was read from the key of a dictionary"
+        ),
     )
+
+    #: Whether the id is written into the saved entry
+    write_id: bool = Field(
+        default=True,
+        exclude=True,
+        description=(
+            "Whether the id is saved inside the entry. Reading a dictionary keyed "
+            "by annotation ID turns this off, because Datawrapper keeps that ID in "
+            "the key, not in the entry"
+        ),
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def mark_key_id(cls, data: object) -> object:
+        """Do not write back an ID that was read from a dictionary key.
+
+        Args:
+            data: The values the annotation is built from.
+
+        Returns:
+            The values, with ``write_id`` turned off for a ``DictKeyId``.
+        """
+        return flag_key_id(data)
 
     #: Whether or not to show a text outline
     outline: bool = Field(
@@ -344,14 +489,78 @@ class TextAnnotation(BaseModel):
         description="Whether or not to show a mobile fallback",
     )
 
+    #: Which y axis the position is measured on (written only when set)
+    y_axis: str | None = Field(
+        default=None,
+        alias="yAxis",
+        description="Which y axis the annotation is measured on, such as 'y'. Not saved unless set",
+    )
+
+    #: Whether Datawrapper's editor found the annotation valid (written only when set)
+    is_valid: bool | None = Field(
+        default=None,
+        alias="isValid",
+        description="Whether Datawrapper's editor found the annotation valid. Not saved unless set",
+    )
+
+    @field_validator("connector_line", mode="before")
+    @classmethod
+    def parse_connector_line(cls, v: object) -> object:
+        """Keep a stored, switched-off connector line when the class asks for it.
+
+        Args:
+            v: A connector line object, a dict as the API stores it, or None.
+
+        Returns:
+            A ``StoredConnectorLine`` for a non-empty dict when
+            ``keep_disabled_connector_line`` is true, otherwise ``v`` unchanged.
+
+        Examples:
+            >>> note = StoredConnectorTextAnnotation(
+            ...     text="Hi", x=1, y=2, connector_line={"enabled": False}
+            ... )
+            >>> type(note.connector_line).__name__
+            'StoredConnectorLine'
+        """
+        if cls.keep_disabled_connector_line and isinstance(v, dict) and v:
+            return StoredConnectorLine.model_validate(v)
+        return v
+
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block, before ``yAxis`` is added.
+
+        Subclasses with a different position shape override this.
+
+        Returns:
+            The ``x`` and ``y`` of the annotation.
+
+        Examples:
+            >>> TextAnnotation(text="Hi", x=1, y=2)._position()
+            {'x': 1, 'y': 2}
+        """
+        return {"x": self.x, "y": self.y}
+
     def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary for the Datawrapper API.
 
-        Note: The 'id' field is not included in the output as it's used as the dict key.
+        The ``id`` is written when it is set, unless it was read from the key of
+        a dictionary. ``yAxis`` (inside ``position``) and ``isValid`` are written
+        only when they are set.
 
         Returns:
             A dictionary in the format the Datawrapper API expects.
+
+        Examples:
+            >>> note = TextAnnotation(text="Hi", x=1, y=2, id="a1", y_axis="y")
+            >>> result = note.serialize_model()
+            >>> result["id"], result["position"]
+            ('a1', {'x': 1, 'y': 2, 'yAxis': 'y'})
+            >>> "id" in TextAnnotation(text="Hi", x=1, y=2).serialize_model()
+            False
         """
+        position = self._position()
+        if self.y_axis is not None:
+            position["yAxis"] = self.y_axis
         model: JsonObject = {
             "bg": self.outline,
             "dx": self.dx,
@@ -363,12 +572,16 @@ class TextAnnotation(BaseModel):
             "color": self.color,
             "width": self.width,
             "italic": self.italic,
-            "position": {"x": self.x, "y": self.y},
+            "position": position,
             "underline": self.underline,
             "showMobile": self.show_mobile,
             "showDesktop": self.show_desktop,
             "mobileFallback": self.mobile_fallback,
         }
+        if self.id is not None and self.write_id:
+            model["id"] = self.id
+        if self.is_valid is not None:
+            model["isValid"] = self.is_valid
 
         # Add connector line if configured (None = disabled, omit field entirely)
         if self.connector_line is not None:
@@ -388,74 +601,120 @@ class TextAnnotation(BaseModel):
     ) -> list[JsonObject]:
         """Deserialize annotations from API response format.
 
-        Handles both dict format (UUID keys from API) and list format (from serialization).
+        Handles both dict format (UUID keys from API) and list format (an ``id``
+        inside each entry). A list entry keeps the ``id`` it carries. Besides
+        ``x`` and ``y``, the ``yAxis`` and every key named in ``position_keys``
+        are lifted out of ``position``. A switched-off connector line is dropped,
+        unless the class sets ``keep_disabled_connector_line``.
 
         Args:
             api_data: Dictionary mapping UUID keys to annotation data, list of annotation dicts, or None
 
         Returns:
-            List of annotation dicts with 'id' field preserved and position flattened to x/y
+            List of annotation dicts with 'id' field preserved and position flattened
+
+        Examples:
+            >>> TextAnnotation.deserialize_model(
+            ...     [
+            ...         {
+            ...             "id": "a1",
+            ...             "text": "Hi",
+            ...             "position": {"x": 1, "y": 2, "yAxis": "y"},
+            ...         }
+            ...     ]
+            ... )[0]["id"]
+            'a1'
         """
-        if not api_data:
-            return []
-
         result: list[JsonObject] = []
+        for anno_dict in read_annotation_entries(api_data):
+            # Flatten position object to x/y fields if present
+            if "position" in anno_dict:
+                position = anno_dict.pop("position")
+                if isinstance(position, dict):
+                    anno_dict["x"] = position.get("x")
+                    anno_dict["y"] = position.get("y")
+                    for key in ("yAxis", *cls.position_keys):
+                        if key in position:
+                            anno_dict[key] = position[key]
 
-        # Handle dict format (UUID keys from API)
-        if isinstance(api_data, dict):
-            for anno_id, anno_data in api_data.items():
-                # Create a copy to avoid modifying the original
-                anno_dict = {**anno_data, "id": anno_id}
+            # Handle connector line deserialization (enabled by presence pattern)
+            if "connectorLine" in anno_dict:
+                connector = anno_dict["connectorLine"]
+                # If enabled is False or missing, set to None (disabled)
+                # Otherwise keep the connector line object (enabled)
+                if (
+                    isinstance(connector, dict)
+                    and not connector.get("enabled", False)
+                    and not (cls.keep_disabled_connector_line and connector)
+                ):
+                    anno_dict["connectorLine"] = None
 
-                # Flatten position object to x/y fields if present
-                if "position" in anno_dict:
-                    position = anno_dict.pop("position")
-                    if isinstance(position, dict):
-                        anno_dict["x"] = position.get("x")
-                        anno_dict["y"] = position.get("y")
-
-                # Handle connector line deserialization (enabled by presence pattern)
-                if "connectorLine" in anno_dict:
-                    connector = anno_dict["connectorLine"]
-                    # If enabled is False or missing, set to None (disabled)
-                    # Otherwise keep the connector line object (enabled)
-                    if (
-                        isinstance(connector, dict)
-                        and not connector.get("enabled", False)
-                        and not (cls.keep_disabled_connector_line and connector)
-                    ):
-                        anno_dict["connectorLine"] = None
-
-                result.append(anno_dict)
-
-        # Handle list format (from serialization or other sources)
-        elif isinstance(api_data, list):
-            for anno_data in api_data:
-                # Create a copy to avoid modifying the original
-                anno_dict = {**anno_data}
-
-                # Flatten position object to x/y fields if present
-                if "position" in anno_dict:
-                    position = anno_dict.pop("position")
-                    if isinstance(position, dict):
-                        anno_dict["x"] = position.get("x")
-                        anno_dict["y"] = position.get("y")
-
-                # Handle connector line deserialization (enabled by presence pattern)
-                if "connectorLine" in anno_dict:
-                    connector = anno_dict["connectorLine"]
-                    # If enabled is False or missing, set to None (disabled)
-                    # Otherwise keep the connector line object (enabled)
-                    if (
-                        isinstance(connector, dict)
-                        and not connector.get("enabled", False)
-                        and not (cls.keep_disabled_connector_line and connector)
-                    ):
-                        anno_dict["connectorLine"] = None
-
-                result.append(anno_dict)
+            result.append(anno_dict)
 
         return result
+
+
+class RowTextAnnotation(TextAnnotation):
+    """A text annotation on a chart drawn as a stack of rows.
+
+    Bar-like charts (bullet bars, grouped bars, split bars, arrow charts) are
+    stacks of rows, not plots with a y axis. So instead of a ``y`` position,
+    Datawrapper places the text with a ``row_index`` (the row the offset counts
+    from) and a ``row_offset`` (how many rows to move from there, negative is
+    up). ``x`` is a position on the value axis. ``y`` is only written when it is
+    set.
+
+    Examples:
+        >>> note = RowTextAnnotation(
+        ...     text="Big jump", x="63.8", row_index=4, row_offset=-26
+        ... )
+        >>> note.serialize_model()["position"]
+        {'x': '63.8', 'rowIndex': 4, 'rowOffset': -26}
+    """
+
+    position_keys: ClassVar[tuple[str, ...]] = ("rowIndex", "rowOffset")
+
+    #: The y position, not used by the usual stack of rows
+    y: int | float | str | None = Field(  # ty: ignore[incompatible-attribute-override]
+        default=None,
+        description=(
+            "The y position. Rows place text by row index and row offset "
+            "instead, so this is usually not set"
+        ),
+    )
+
+    #: The row the offset counts from
+    row_index: int | None = Field(
+        default=None,
+        alias="rowIndex",
+        description="The row, counting from the top, the offset counts from",
+    )
+
+    #: How many rows to move from the row index (negative is up)
+    row_offset: int | float | None = Field(
+        default=None,
+        alias="rowOffset",
+        description="How many rows to move from the row index (negative is up)",
+    )
+
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block: ``x`` plus whatever of the rest is set.
+
+        Returns:
+            The position, without ``yAxis``.
+
+        Examples:
+            >>> RowTextAnnotation(text="Hi", x=1, row_offset=-2)._position()
+            {'x': 1, 'rowOffset': -2}
+        """
+        position: JsonObject = {"x": self.x}
+        if self.y is not None:
+            position["y"] = self.y
+        if self.row_index is not None:
+            position["rowIndex"] = self.row_index
+        if self.row_offset is not None:
+            position["rowOffset"] = self.row_offset
+        return position
 
 
 class StoredConnectorLine(ConnectorLine):
@@ -494,7 +753,8 @@ class StoredConnectorTextAnnotation(TextAnnotation):
     that into ``connector_line=None`` and leaves it out when writing. This class
     keeps the stored block as a ``StoredConnectorLine`` with ``enabled=False``
     and writes it back as it was. An empty ``connectorLine`` block still reads
-    as ``None``.
+    as ``None``. The work is done by the base class; this class only turns on
+    ``keep_disabled_connector_line``.
 
     Examples:
         >>> data = {
@@ -509,18 +769,3 @@ class StoredConnectorTextAnnotation(TextAnnotation):
     """
 
     keep_disabled_connector_line: ClassVar[bool] = True
-
-    @field_validator("connector_line", mode="before")
-    @classmethod
-    def parse_connector_line(cls, v: object) -> object:
-        """Turn a stored connector line dict into a ``StoredConnectorLine``.
-
-        Args:
-            v: A ``StoredConnectorLine``, a dict as the API stores it, or None.
-
-        Returns:
-            A ``StoredConnectorLine`` for a non-empty dict, otherwise ``v``.
-        """
-        if isinstance(v, dict) and v:
-            return StoredConnectorLine.model_validate(v)
-        return v

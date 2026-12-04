@@ -1,0 +1,314 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "1c1c1c1c1c",
+                "row": 6,
+                "time": 1627509080702,
+                "value": "Living with children ( < 18 years old)",
+                "column": 0,
+                "ignored": false,
+                "previous": "Living with children "
+              },
+              {
+                "id": "1d1d1d1d1d",
+                "row": 6,
+                "time": 1627509089114,
+                "value": "Living with children ( &lt; 18 years old )",
+                "column": 0,
+                "ignored": false,
+                "previous": "Living with children ( &lt; 18 years old)"
+              },
+              {
+                "id": "1e1e1e1e1e",
+                "row": 3,
+                "time": 1627509485908,
+                "value": "Living with children ( &lt; 18 years old )",
+                "column": 0,
+                "ignored": false,
+                "previous": "Living with children "
+              },
+              {
+                "id": "1f1f1f1f1f",
+                "row": 1,
+                "time": 1627509815101,
+                "value": "Living alone ??‍♀️",
+                "column": 0,
+                "ignored": false,
+                "previous": "Living alone"
+              },
+              {
+                "id": "1g1g1g1g1g",
+                "row": 1,
+                "time": 1627509838889,
+                "value": "Living alone",
+                "column": 0,
+                "ignored": false,
+                "previous": "Living alone ??‍♀️"
+              },
+              {
+                "id": "1h1h1h1h1h",
+                "row": 3,
+                "time": 1627571630310,
+                "value": "Living with children under 18 years old",
+                "column": 0,
+                "ignored": false,
+                "previous": "Living with children ( &lt; 18 years old )"
+              },
+              {
+                "id": "1i1i1i1i1i",
+                "row": 6,
+                "time": 1627571637835,
+                "value": "Living with children under 18 years old",
+                "column": 0,
+                "ignored": false,
+                "previous": "Living with children ( &lt; 18 years old )"
+              },
+              {
+                "id": "1j1j1j1j1j",
+                "row": 0,
+                "time": 1627572549237,
+                "value": "With non⁠–household members",
+                "column": 3,
+                "ignored": false,
+                "previous": "With non household members"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Year": {
+                "type": "text",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Alone": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "h",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "With household members": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "h",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Information not collected": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "h",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "With non household members": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "h",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "American Time Use Survey",
+            "source-url": "https://www.bls.gov/news.release/atus.t12.htm",
+            "intro": "Waking hours spent <b style=\"color:white; background-color:#15607a;\">alone</b>, <b style=\"background-color:#ffca76;\">with household members</b>, or <b style=\"background-color:#f6aac0;\">with non⁠–household members</b>. U.S. averages for May* to December, 2019 and 2020.",
+            "byline": "Aya Tanikawa",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [
+              "2020"
+            ],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Alone",
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "line-dashes": {},
+            "line-widths": {},
+            "mirror-bars": false,
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-tick-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Alone": "#15607a",
+                "With household members": "#ffca76",
+                "Information not collected": "#cecece",
+                "With non household members": "#f6aac0"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "show-color-key": false,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": true,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "tooltip-x-format": "ll",
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "independent-scales": false,
+            "line-symbols-shape": "circle",
+            "space-between-cols": 10,
+            "stack-color-legend": false,
+            "value-label-format": "0.0",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "right",
+            "value-label-visibility": "always",
+            "tooltip-use-custom-formats": false,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {
+            "x": "Household composition",
+            "groups": "Household composition",
+            "labels": "Year"
+          },
+          "publish": {
+            "embed-width": 550,
+            "embed-height": 567,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "251",
+              "height": "137",
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 950,
+              "height": 517,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"People spent more time alone in 2020 than in 2019\" aria-label=\"Split Bars\" id=\"datawrapper-chart-Aax9W\" src=\"https://datawrapper.dwcdn.net/Aax9W/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"567\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"People spent more time alone in 2020 than in 2019\" aria-label=\"Split Bars\" id=\"datawrapper-chart-Aax9W\" src=\"https://datawrapper.dwcdn.net/Aax9W/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"550\" height=\"567\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:567px\" id=\"datawrapper-vis-Aax9W\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Aax9W/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Aax9W\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Aax9W/full.png\" alt=\"People spent more time alone in 2020 than in 2019 (Split Bars)\" /></noscript></div>"
+            },
+            "chart-height": 380
+          },
+          "annotate": {
+            "notes": "* Data for 2020 is only available between May 10th and December 31st due to COVID-19 pandemic.<br> Survey respondents were asked to answer the questions \"Who was in the room with you?\" or \"Who accompanied you?\" during their activities. Answers were not collected for certain activities (grooming, personal activities, and attending high school classes). <br>For an average of 0.7⁠–0.9 hours in each category, information was not collected. "
+          },
+          "custom": {}
+        },
+        "title": "People spent more time alone in 2020 than in 2019",
+        "publicId": "Aax9W",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "Aax9W",
+        "type": "d3-bars-split",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-10-26T08:30:08.000Z",
+        "lastModifiedAt": "2026-10-26T08:30:17.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Household composition\tAlone\tWith household members\tWith non household members\tInformation not collected\tYear\nLiving alone\t9.72\t\t4.62\t0.86\t2019\nLiving with spouse/partner\t5.56\t5.97\t4.01\t0.76\t2019\nLiving with children \t4.67\t6.28\t4.57\t0.73\t2019\nLiving alone\t11.31\t\t2.86\t0.72\t2020\nLiving with spouse/partner\t6.37\t6.2\t2.45\t0.7\t2020\nLiving with children \t5.3\t6.69\t3.08\t0.65\t2020"
+}

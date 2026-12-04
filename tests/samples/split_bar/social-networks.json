@@ -1,0 +1,220 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "charset-fixed": true,
+            "column-format": {
+              "Once a day": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Occasionally": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "I don't use it": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "A few times a day": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "A few times a week": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "eMarketer",
+            "source-url": "http://www.emarketer.com/Article/How-Elusive-Generation-Z-After-All/1011466",
+            "intro": "Social network sites used by US High School graduates, by frequency, 2014",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false,
+            "computed-columns": []
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "rules": true,
+            "thick": true,
+            "x-grid": "off",
+            "sort-by": "I don't use it",
+            "overlays": [],
+            "sort-bars": true,
+            "background": true,
+            "base-color": 8,
+            "force-grid": false,
+            "mirror-bars": false,
+            "swap-labels": false,
+            "block-labels": true,
+            "custom-range": [
+              "",
+              "100"
+            ],
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "negativeColor": {
+              "value": "#E31A1C",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "tick-position": "top",
+            "totals-labels": false,
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Once a day": "#B6382E",
+                "Occasionally": "#dd7c64",
+                "I don't use it": "#E5A186",
+                "A few times a day": "#99161A",
+                "A few times a week": "#CD5947"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "show-color-key": false,
+            "color-by-column": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "value-label-row": false,
+            "text-annotations": [],
+            "value-label-mode": "left",
+            "axis-label-format": "",
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "independent-scales": false,
+            "space-between-cols": "8",
+            "stack-color-legend": false,
+            "value-label-format": "0%",
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "totals-labels-position": "before",
+            "value-label-visibility": "always"
+          },
+          "axes": {
+            "groups": "--"
+          },
+          "publish": {
+            "embed-width": 548,
+            "embed-height": 344,
+            "blocks": {},
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 172,
+              "height": 80,
+              "include": "full",
+              "theUnit": {
+                "step": 1,
+                "label": "mm",
+                "value": "mm",
+                "decimals": 0
+              },
+              "colorMode": "rgb"
+            },
+            "text": "#000000",
+            "background": "#ffffff",
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Pinterest &amp;amp; Tumblr used the least, Facebook the most\" aria-label=\"Split Bars\" id=\"datawrapper-chart-S5J4A\" src=\"https://datawrapper.dwcdn.net/S5J4A/6/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"344\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"Pinterest &amp;amp; Tumblr used the least, Facebook the most\" aria-label=\"Split Bars\" id=\"datawrapper-chart-S5J4A\" src=\"https://datawrapper.dwcdn.net/S5J4A/6/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"548\" height=\"344\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:344px\" id=\"datawrapper-vis-S5J4A\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/S5J4A/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-S5J4A\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/S5J4A/full.png\" alt=\"Pinterest &amp;amp; Tumblr used the least, Facebook the most (Split Bars)\" /></noscript></div>"
+            },
+            "chart-height": 249,
+            "embed-heights": {
+              "100": 538,
+              "200": 429,
+              "300": 387,
+              "400": 387,
+              "500": 370,
+              "700": 345,
+              "800": 345,
+              "900": 345,
+              "1000": 345
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Pinterest &amp; Tumblr used the least, Facebook the most",
+        "publicId": "S5J4A",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "S5J4A",
+        "type": "d3-bars-split",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:26:12.000Z",
+        "publicVersion": 6,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2018-08-03T13:39:35.000Z",
+        "lastModifiedAt": "2025-06-12T08:26:12.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Social Network\tI don't use it\tOccasionally\tA few times a week\tOnce a day\tA few times a day\nTumblr\t66\t12\t6\t4\t11\nPinterest\t56\t18\t10\t6\t10\nGoogle+\t48\t21\t8\t7\t16\nTwitter\t45\t13\t7\t7\t28\nInstagram\t34\t8\t7\t8\t43\nFacebook\t13\t14\t12\t14\t47"
+}

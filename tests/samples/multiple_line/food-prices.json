@@ -1,0 +1,345 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "ONS",
+            "source-url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceindices",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/vx22F",
+              "auto": false
+            },
+            "sort": {
+              "by": "range",
+              "enabled": true,
+              "reverse": false
+            },
+            "lines": {
+              "Fruit": {},
+              "Potatoes": {},
+              "All Items": {
+                "title": "All items",
+                "repeat": {
+                  "dash": "style0",
+                  "color": "#bfbfbf",
+                  "width": "style3",
+                  "enabled": true,
+                  "showInLegend": false
+                }
+              },
+              "Vegetables": {
+                "width": "style1"
+              },
+              "Soft drinks": {},
+              "fresh fruit": {},
+              "Seasonal food": {},
+              "Consumer durables": {},
+              "Food and catering": {},
+              "Travel and leisure": {},
+              "Alcohol and tobacco": {},
+              "Sugar and preserves": {
+                "title": "Sugar"
+              },
+              "Personal expenditure": {},
+              "unprocessed potatoes": {},
+              "Sweets and chocolates": {
+                "title": "Sweets"
+              },
+              "other fresh vegetables": {},
+              "Food excluding seasonal": {},
+              "All items excluding housing": {},
+              "Housing and household expenditure": {
+                "title": "Housing"
+              }
+            },
+            "panels": {
+              "All Items": {
+                "title": "All items",
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "fresh fruit": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Seasonal food": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Consumer durables": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Food and catering": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Travel and leisure": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Sugar and preserves": {
+                "title": "Sugar"
+              },
+              "Personal expenditure": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "unprocessed potatoes": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Sweets and chocolates": {
+                "title": "Sweets"
+              },
+              "other fresh vegetables": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Food excluding seasonal": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "All items excluding housing": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Housing and household expenditure": {
+                "title": "Housing"
+              }
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "symbols": {
+              "on": "both",
+              "size": 3.5,
+              "shape": "circle",
+              "style": "fill",
+              "enabled": false,
+              "opacity": 1,
+              "onRepeatedLines": true
+            },
+            "areaFill": {
+              "to": "--zero-baseline--",
+              "color": "#aebfc8",
+              "enabled": true,
+              "opacity": 0.3,
+              "useLineColor": false,
+              "colorNegative": "#E31A1C",
+              "useMixedColors": false
+            },
+            "labeling": "right",
+            "overlays": [],
+            "base-color": 0,
+            "gridLayout": "fixedCount",
+            "line-widths": {},
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-grid-format": "YYYY|MMM",
+            "y-grid-format": "0.[0]%",
+            "y-grid-labels": "outside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Fruit": "#5e5e5e",
+                "Potatoes": "#5e5e5e",
+                "All Items": "#5e5e5e",
+                "Vegetables": "#d73129",
+                "Soft drinks": "#5e5e5e",
+                "fresh fruit": "#5e5e5e",
+                "Seasonal food": "#5e5e5e",
+                "Consumer durables": "#5e5e5e",
+                "Food and catering": "#5e5e5e",
+                "Travel and leisure": "#5e5e5e",
+                "Alcohol and tobacco": "#5e5e5e",
+                "Sugar and preserves": "#5e5e5e",
+                "Personal expenditure": "#5e5e5e",
+                "unprocessed potatoes": "#5e5e5e",
+                "Sweets and chocolates": "#5e5e5e",
+                "other fresh vegetables": "#5e5e5e",
+                "Food excluding seasonal": "#5e5e5e",
+                "All items excluding housing": "#5e5e5e",
+                "Housing and household expenditure": "#5e5e5e"
+              }
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "-10",
+              ""
+            ],
+            "custom-ticks-x": "2024, 2019",
+            "custom-ticks-y": "0,10,20,30,-10",
+            "connector-lines": true,
+            "gridColumnCount": 4,
+            "line-symbols-on": "both",
+            "colorPanelTitles": true,
+            "panelSortIndexes": {},
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 5,
+                "dy": -20,
+                "id": "srtIKN8UwY",
+                "bold": false,
+                "size": 12,
+                "text": "Increase of all food prices",
+                "align": "br",
+                "color": "#858585",
+                "width": 53.98648305300066,
+                "italic": false,
+                "position": {
+                  "x": "2022/04/18 04:25",
+                  "y": "10.3573",
+                  "plot": "Alcohol and tobacco"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": -120,
+                "dy": -31,
+                "id": "6DKfqQdWPk",
+                "bold": false,
+                "size": 12,
+                "text": "April 23: <b>20%</b>\nmore expensive\nthan in Oct. '21",
+                "align": "tl",
+                "color": "#c71e1d",
+                "width": 61.58564591324718,
+                "italic": false,
+                "position": {
+                  "x": "2023/04/07 16:15",
+                  "y": "21.0051",
+                  "plot": "Vegetables"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "gridRowHeightMode": "fixed",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "gridColumnMinWidth": 250,
+            "gridRowHeightFixed": 140,
+            "gridRowHeightRatio": 2.13,
+            "independentYScales": false,
+            "line-symbols-shape": "circle",
+            "y-grid-label-align": "left",
+            "line-symbols-opacity": 1,
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": false,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 2,
+            "independentYScalesRounded": true,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 445,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Food prices peaked in mid-2023\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-vx22F\" src=\"https://datawrapper.dwcdn.net/vx22F/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Food prices peaked in mid-2023\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-vx22F\" src=\"https://datawrapper.dwcdn.net/vx22F/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-vx22F\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/vx22F/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-vx22F\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/vx22F/full.png\" alt=\"Food prices peaked in mid-2023 (Small multiple line chart)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 366,
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Food prices peaked in mid-2023",
+        "publicId": "vx22F",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "vx22F",
+        "type": "multiple-lines",
+        "lastEditStep": 5,
+        "publishedAt": "2024-02-05T12:06:26.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-02-05T08:40:43.000Z",
+        "lastModifiedAt": "2026-06-05T05:16:54.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Title\tAll Items\tAll items excluding housing\tFood and catering\tAlcohol and tobacco\tHousing and household expenditure\tPersonal expenditure\tTravel and leisure\tConsumer durables\tSeasonal food\tFood excluding seasonal\tSoft drinks\tSugar and preserves\tSweets and chocolates\tPotatoes\tunprocessed potatoes\tVegetables\tother fresh vegetables\tFruit\tfresh fruit\n1/1/2019\t2.5\t2.6\t1.6\t3.4\t2.2\t3.4\t3\t3.1\t3.1\t0.4\t6.8\t3.7\t-0.9\t1.6\t5.3\t4.2\t5.1\t1.2\t1.6\n2/1/2019\t2.5\t2.6\t2.1\t3.8\t2.1\t2.8\t2.8\t2.7\t3\t1.3\t7.3\t0.5\t1.4\t4.1\t5.3\t5.6\t7.2\t-0.3\t-0.5\n3/1/2019\t2.4\t2.6\t1.8\t3.9\t2.1\t2.8\t3\t2.6\t1.4\t1.1\t6.4\t-0.2\t0.6\t4.7\t3.8\t5.3\t5.2\t-2.1\t-1.6\n4/1/2019\t3\t3.5\t1.5\t3.2\t2.9\t2.9\t4.2\t1.9\t0.8\t0.7\t4\t-1.7\t0.6\t5.8\t0.8\t3.8\t4.7\t-0.9\t-0.9\n5/1/2019\t3\t3.3\t1.7\t2.8\t3.3\t3\t3.4\t2.9\t0.9\t1.1\t4.1\t-0.7\t0.6\t2.1\t5\t4.1\t5.4\t-1.8\t-2\n6/1/2019\t2.9\t3.2\t2.1\t2.9\t3\t3.7\t2.9\t3.4\t2.4\t1.4\t3.7\t-0.2\t2.5\t5.7\t7.2\t4.7\t5.8\t1.5\t2.2\n7/1/2019\t2.8\t3\t1.9\t3.1\t2.8\t4.1\t2.7\t4\t2.9\t1\t2.9\t-0.9\t0.7\t5.8\t8.8\t6.1\t6.5\t1\t1.9\n8/1/2019\t2.6\t2.9\t2.3\t2.9\t2.3\t3.5\t3\t2.7\t2.2\t1.8\t4.2\t2.2\t0.5\t3.9\t8.4\t5.9\t6.3\t0.1\t0\n9/1/2019\t2.4\t2.6\t2\t2.8\t2.7\t3.4\t1.9\t3.7\t2.1\t1.4\t4.5\t-1.1\t2\t2.9\t5\t4\t4.2\t0.4\t0.5\n10/1/2019\t2.1\t2.3\t2\t3.1\t1.6\t3.9\t2\t3.5\t-1.1\t2.1\t5.1\t2.6\t1.1\t-1.5\t-3.3\t1.6\t0.5\t-2\t-2\n11/1/2019\t2.2\t2.4\t2.4\t2.2\t1.8\t3.8\t2.4\t3.4\t-0.6\t2.6\t6\t2.9\t2.4\t-0.7\t-3.9\t0.6\t-0.6\t-0.2\t0\n12/1/2019\t2.2\t2.2\t2\t1.7\t2.1\t3.6\t2.1\t3.6\t-0.4\t2\t6.1\t0.3\t2.8\t3.1\t-4\t-0.7\t-1.1\t0.9\t0.2\n1/1/2020\t2.7\t3\t2\t1.9\t2.5\t4.4\t3.2\t3.1\t-0.8\t1.8\t4.1\t3.5\t2.9\t1.6\t-3.3\t0.7\t-0.6\t-0.2\t-0.5\n2/1/2020\t2.5\t2.7\t1.6\t1.5\t2.1\t4.6\t3.1\t2.3\t-0.6\t1\t5.2\t0.4\t2.2\t1.2\t-1.3\t-1.5\t-2.7\t2.1\t2.3\n3/1/2020\t2.6\t2.8\t1.9\t1.9\t2.3\t4.1\t3.4\t2.4\t-0.3\t1.5\t3.1\t0.4\t1.3\t-4.2\t-3.9\t-1.8\t-2.6\t1.9\t1.5\n4/1/2020\t1.5\t1.3\t2.3\t1.9\t1.1\t2.4\t1.4\t2.3\t0.7\t1.4\t2.1\t-0.2\t1.1\t-0.4\t2.9\t1.3\t-0.6\t1.9\t1.7\n5/1/2020\t1\t1\t2.4\t1.8\t0.6\t2.5\t0.5\t1.7\t0.9\t1.8\t2.9\t4.4\t0.5\t3.8\t-1.2\t1.3\t-0.6\t3.9\t3.4\n6/1/2020\t1.1\t1\t1.9\t1.5\t0.6\t3.4\t0.7\t2.9\t-0.3\t1.5\t3.3\t2.8\t-1.2\t-2.7\t-7\t0.5\t-1.7\t1.7\t1.6\n7/1/2020\t1.6\t1.7\t1.7\t2.5\t1\t5.1\t1.4\t4.5\t-1.5\t1.3\t2.3\t2.8\t-1.1\t-2\t-8\t-1.6\t-3\t0.6\t-0.1\n8/1/2020\t0.5\t0.3\t-2.1\t2\t0.9\t3.9\t0.2\t3.1\t-0.6\t0.6\t3\t1.2\t1\t-0.1\t-9.4\t-2.3\t-3.2\t2.1\t1.9\n9/1/2020\t1.1\t1.1\t0.3\t1.9\t0.5\t3.4\t1.7\t2.6\t-2.5\t0.6\t2.6\t1.2\t0.6\t-0.8\t-10.7\t-2.4\t-3.4\t-0.8\t-1.1\n10/1/2020\t1.3\t1.1\t0.8\t1.7\t0.9\t4.3\t1.5\t3.7\t-0.3\t0.8\t3.4\t2.3\t1.6\t2.4\t-6.5\t-1.5\t-1.3\t1.2\t1.6\n11/1/2020\t0.9\t0.5\t-0.2\t1.5\t0.9\t2\t1\t2.3\t-2.1\t-0.3\t0.5\t1.4\t-0.7\t1.5\t-10.4\t-1.7\t-1.5\t-1.4\t-2.2\n12/1/2020\t1.2\t0.8\t-0.3\t2.2\t1\t3\t1.5\t3.3\t-2.8\t-0.9\t-0.1\t-0.8\t-1.5\t-3.4\t-15.5\t-3.6\t-3.9\t-0.8\t-0.9\n1/1/2021\t1.4\t0.9\t0.1\t2\t1.6\t3\t1.1\t4.8\t-2.5\t-0.2\t2.8\t-7\t0\t-2.6\t-14.9\t-3.1\t-3.1\t-1\t-1\n2/1/2021\t1.4\t0.8\t0.2\t1.7\t1.8\t1.1\t1.3\t3.2\t-2.6\t0\t-0.7\t-6.2\t-2.4\t-0.6\t-17.8\t-3.4\t-3\t-0.7\t-0.9\n3/1/2021\t1.5\t0.9\t-0.7\t1.4\t2\t2.3\t1.6\t4.2\t-2.2\t-1.5\t-0.5\t-6.9\t-2\t1.4\t-14.5\t-2.4\t-2.5\t1.1\t1.3\n4/1/2021\t2.9\t2.7\t0.1\t2.1\t3.5\t5.4\t3.2\t6.2\t-1.9\t0.1\t0.9\t-2.5\t0.4\t0.2\t-18.4\t-3.8\t-3.3\t1.3\t1.5\n5/1/2021\t3.3\t3.1\t-0.4\t2\t3.7\t6.9\t4.2\t7.9\t-1.8\t-1\t-0.7\t-6.8\t-0.1\t-3.3\t-17\t-3.5\t-3.2\t1.5\t2.1\n6/1/2021\t3.9\t3.7\t0.3\t2.5\t4.1\t6.7\t5.2\t7.8\t-2\t-0.3\t-1.7\t-6\t1.2\t-0.3\t-13.6\t-3.2\t-3\t0.3\t0.5\n7/1/2021\t3.8\t3.5\t0.2\t1.5\t4.2\t5.7\t5.4\t7.2\t-1.1\t-0.4\t-0.8\t-6.7\t1\t-0.7\t-13.8\t-2.8\t-2.7\t2.1\t2.2\n8/1/2021\t4.8\t5\t4.4\t2.2\t4.1\t5.9\t6.7\t8.1\t-1.8\t0.8\t0.4\t-4.9\t-0.1\t-2\t-13.6\t-2.1\t-2.9\t1.6\t1\n9/1/2021\t4.9\t4.8\t2\t2.6\t4.9\t5.7\t7\t8.9\t0.2\t1.1\t0.4\t-4.4\t0.1\t-0.3\t-11.2\t-0.8\t-1.2\t3.3\t3.7\n10/1/2021\t6\t6.3\t2.3\t2.6\t6.7\t5.5\t8.3\t8.7\t0.9\t1.2\t-0.1\t-1.8\t-1.1\t0.8\t-8.3\t1.1\t0.7\t2.5\t1.7\n11/1/2021\t7.1\t7.7\t3.6\t3.9\t7.1\t7.5\t10\t10.5\t2.7\t2.6\t3.1\t0.8\t1.6\t1.3\t-5.1\t1.6\t1.3\t4.8\t5.4\n12/1/2021\t7.5\t8.4\t4.5\t3.6\t7.3\t7.8\t11\t11.1\t4.5\t4.2\t2.1\t2.2\t1.7\t4.9\t-0.2\t4.9\t3.3\t5.1\t5.7\n1/1/2022\t7.8\t8.5\t5\t3.3\t7.9\t8.2\t10.7\t11.9\t4.3\t4.8\t2.2\t9.5\t0.4\t5.5\t-1.8\t4.4\t2.3\t6.8\t6.9\n2/1/2022\t8.2\t9\t5.4\t3.4\t8.2\t9.9\t10.8\t13.6\t4.5\t5.5\t5.5\t12.4\t2.3\t4.2\t0\t4.5\t2\t6\t5.9\n3/1/2022\t9\t9.9\t6.2\t4.8\t8.8\t10.2\t11.9\t14.7\t4.8\t6.5\t7.8\t12.2\t1.3\t3.9\t-1.9\t4.4\t2.2\t5.9\t5\n4/1/2022\t11.1\t13\t6.9\t4.5\t13.5\t9.6\t11\t13.8\t4.3\t7.2\t6.5\t12.2\t0.7\t5\t-1.2\t4.1\t2.6\t5.5\t4.7\n5/1/2022\t11.7\t13.4\t8.6\t5\t14.1\t8.3\t11.5\t12.4\t5.6\t9.3\t10.1\t10.9\t2.7\t7.6\t0.4\t5.4\t4.3\t5.2\t4.8\n6/1/2022\t11.8\t13.6\t9.5\t4.7\t14.1\t8.3\t11.9\t12.2\t7.4\t10.2\t8.8\t11.1\t1.3\t10.5\t3.8\t7.7\t6\t6.6\t6.6\n7/1/2022\t12.3\t14.4\t11.9\t5\t14.3\t8.6\t12.3\t11.9\t9.3\t13.2\t11.4\t15.1\t3.7\t15.4\t9.6\t9.5\t7.4\t8.2\t8.5\n8/1/2022\t12.3\t13.9\t12.4\t5.1\t14.8\t9.5\t10.5\t12.2\t10.6\t13.3\t9.5\t20.3\t2.8\t14.5\t11.5\t11.1\t9\t8.1\t8.9\n9/1/2022\t12.6\t14.3\t13.6\t5.1\t14.9\t10\t10.6\t11.6\t10.9\t15\t11.2\t18.5\t3.9\t15.2\t14.4\t12.6\t10.4\t7.8\t7.9\n10/1/2022\t14.2\t16.4\t15\t5.1\t18.1\t9.8\t9.4\t11.5\t11.8\t17.1\t13.9\t18.8\t6.3\t16.5\t13.8\t13.1\t10.4\t9.2\t10.1\n11/1/2022\t14\t16.1\t15.2\t5\t17.8\t9.7\t9.4\t11.2\t11.6\t17.3\t15.3\t21.4\t5.8\t17.1\t16.3\t14\t11.1\t8\t8.2\n12/1/2022\t13.4\t15.2\t15.5\t4.6\t17.4\t9.3\t8.1\t10\t10.9\t17.6\t18\t27.8\t7.5\t15.8\t15.1\t13.5\t11.4\t6.2\t6.2\n1/1/2023\t13.4\t15.3\t15.5\t5.7\t17.2\t9.7\t7.6\t10.2\t11.3\t17.4\t15.1\t26.5\t6.6\t17.6\t14.4\t14.5\t12.5\t5.9\t6.4\n2/1/2023\t13.8\t15.8\t16.7\t7.2\t17.1\t11\t7.7\t10.6\t13.2\t18.8\t15\t25\t10.4\t17.2\t15.8\t18.2\t16.6\t7.1\t7.3\n3/1/2023\t13.5\t15.4\t17.5\t6.7\t16.7\t10.5\t7\t10.1\t15.2\t19.7\t13\t25.5\t12.9\t17.9\t18\t19.5\t18.3\t10\t10.9\n4/1/2023\t11.4\t12\t17.3\t8.6\t11.7\t10\t8.1\t10.5\t16.2\t19.4\t15.8\t24.6\t13.2\t18.5\t19.3\t21.4\t20.1\t10.6\t11.3\n5/1/2023\t11.3\t12\t16.6\t8.8\t11.4\t10.4\t8.4\t10.3\t15.5\t18.6\t14.4\t29.4\t12.9\t19\t16.7\t20.6\t18.4\t10.9\t11.1\n6/1/2023\t10.7\t11.2\t15.6\t8.8\t11\t10.6\t7\t9.8\t13.5\t17.7\t16.9\t30.4\t15.1\t19.7\t15\t18.5\t16.7\t9.3\t9.3\n7/1/2023\t9\t8.8\t13.6\t8.9\t8.1\t10.2\t6.7\t9.1\t11.8\t15\t15\t25.2\t13.1\t14.6\t10.9\t16.3\t15\t6.8\t6.6\n8/1/2023\t9.1\t8.8\t12.7\t9.6\t8.2\t10.1\t7.1\t8.4\t9.8\t14.2\t14.9\t18.9\t13.5\t13.9\t11\t14.4\t12.7\t6.7\t6.5\n9/1/2023\t8.9\t8.8\t11.6\t10\t7.5\t10\t8.1\t8.1\t8.9\t12.7\t10.8\t20\t11.9\t15.6\t6.6\t12.6\t10.7\t5.6\t5.3\n10/1/2023\t6.1\t5\t9.6\t10.4\t2.7\t9.8\t7.9\t7.7\t7.8\t10.3\t9.3\t16.6\t11.8\t11\t7.3\t10.5\t9.3\t5.4\t5.1\n11/1/2023\t5.3\t4.1\t9\t9.6\t2.3\t9.2\t6.1\t6.9\t7.5\t9.4\t8.2\t13.1\t11\t11\t5.5\t9.9\t8.5\t6\t5.6\n12/1/2023\t5.2\t4.1\t8\t11.4\t2.2\t9.1\t5.7\t6.9\t7\t8.2\t6.9\t6.2\t10.3\t10.2\t5.8\t10\t9.5\t6.7\t6.3"
+}

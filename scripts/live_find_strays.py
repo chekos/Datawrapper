@@ -8,10 +8,11 @@ touches a chart whose title does not end that way.
 Usage::
 
     DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/live_find_strays.py
-    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/live_find_strays.py --delete
+    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/live_find_strays.py --delete --yes
 
 Only the newest 100 matches are looked at. If 100 are found, run it again after
-deleting. This needs a Datawrapper token. Deleting charts costs no credits.
+deleting. This needs a Datawrapper token. Deleting charts costs no credits, but it
+changes the account, so ``--delete`` needs ``--yes``. Listing needs neither.
 """
 
 from __future__ import annotations
@@ -112,11 +113,17 @@ def main(
         transport: A replacement for the real web layer (used by tests).
 
     Returns:
-        0 on success, 1 if a chart could not be deleted or an error occurred.
+        0 on success, 1 if a chart could not be deleted or an error occurred, 2 for
+        ``--delete`` without ``--yes``.
     """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--delete", action="store_true", help="Delete what is found.")
+    live_harness.add_yes_argument(parser)
     args = parser.parse_args(argv)
+    if args.delete and not live_harness.require_yes(
+        args.yes, "list, then delete, every throwaway chart found"
+    ):
+        return 2
     try:
         transport = transport or live_harness.RequestsTransport.from_environment()
         strays = find_strays(transport)

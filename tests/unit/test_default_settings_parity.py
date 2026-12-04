@@ -58,6 +58,30 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
             "what is drawn."
         ),
     },
+    "DotPlot": {
+        # The declared default is not what Datawrapper draws.
+        "tick-position": (
+            "Definition says 'top' but a live render with nothing saved draws the "
+            "axis at the bottom, and one with 'top' saved draws it at the top; "
+            "the library follows what is drawn."
+        ),
+    },
+    "SplitBarChart": {
+        # The declared default is not what Datawrapper draws.
+        "background": (
+            "Definition says True but a live render with nothing saved draws no "
+            "light background behind the bars, and one with True saved draws it; "
+            "the library follows what is drawn."
+        ),
+    },
+    "BulletBarChart": {
+        # The declared default is not what Datawrapper draws.
+        "show-color-key": (
+            "Definition says True but a live render with nothing saved draws no "
+            "color key (identical to False saved), and one with True saved draws "
+            "it; the library follows what is drawn."
+        ),
+    },
     "ArrowChart": {
         "axis-label-format": EMPTY_TEXT.format("null"),
         "replace-flags.style": EMPTY_TEXT.format("'4x3'"),
@@ -81,6 +105,15 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
             "off, a live render drew the same picture for both."
         ),
     },
+    "GroupedColumnChart": {
+        "valueLabels.format": EMPTY_TEXT.format("null"),
+        # The declared default is not what Datawrapper draws.
+        "series-padding": (
+            "Definition says 60 but a live render with nothing saved matches "
+            "30 saved (and no other value from 0 to 80); the library follows "
+            "what is drawn."
+        ),
+    },
     "LineChart": {
         "tooltip-number-format": EMPTY_TEXT.format("null"),
         "tooltip-x-format": EMPTY_TEXT.format("null"),
@@ -89,6 +122,14 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
     "AreaChart": {
         "tooltip-number-format": EMPTY_TEXT.format("null"),
         "tooltip-x-format": EMPTY_TEXT.format("null"),
+    },
+    "StackedColumnChart": {
+        # The declared default is not what Datawrapper draws.
+        "bar-padding": (
+            "Definition says 60 but a live render with nothing saved differs from "
+            "one with 60 saved; Datawrapper draws the equivalent of 30, and the "
+            "library follows what is drawn."
+        ),
     },
     "MultipleColumnChart": {
         "negativeColor.value": EMPTY_TEXT.format("null"),
@@ -110,11 +151,18 @@ LIBRARY_ONLY_COUNTS = {
     "BarChart": 6,
     "StackedBarChart": 9,
     "GroupedBarChart": 6,
+    "DotPlot": 4,
+    "StackedColumnChart": 9,
+    "SplitBarChart": 9,
+    "GroupedColumnChart": 4,
+    "BulletBarChart": 14,
     "ArrowChart": 4,
+    "RangePlot": 6,
     "ColumnChart": 7,
     "LineChart": 6,
     "AreaChart": 6,
     "MultipleColumnChart": 7,
+    "MultipleLineChart": 4,
     "ScatterPlot": 6,
 }
 

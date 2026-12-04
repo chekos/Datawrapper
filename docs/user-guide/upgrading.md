@@ -376,7 +376,7 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   [changelog](../changelog.md) lists each one.
 - **Grouped bar charts:** the new `GroupedBarChart` class is for Datawrapper's
   `d3-bars-grouped` type. It adds `value_label_visibility` and
-  `GroupedBarTextAnnotation` notes, placed by `row_index` and `row_offset`. See
+  `RowTextAnnotation` notes, placed by `row_index` and `row_offset`. See
   [GroupedBarChart](charts/grouped-bar-charts.md).
 - **Arrow annotations:** `ArrowChart` has `text_annotations` and `range_annotations`
   (`ArrowTextAnnotation` and `ArrowRangeAnnotation`), which read and write the shape

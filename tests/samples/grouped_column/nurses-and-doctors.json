@@ -1,0 +1,409 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": true,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "OECD",
+            "source-url": "https://www.oecd.org/en/publications/society-at-a-glance-2024_918d8db3-en/full-report/component-33.html",
+            "intro": "Practicing doctors and nurses per 1 000 population, 2021 (or nearest year)<br><br>",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "last",
+            "overlays": [],
+            "color-key": false,
+            "base-color": 0,
+            "grid-lines": false,
+            "sort-values": true,
+            "valueLabels": {
+              "show": "always",
+              "format": "0.[0]",
+              "enabled": true,
+              "placement": "inside",
+              "preventOverlap": true
+            },
+            "yAxisLabels": {
+              "enabled": false,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "reverse-order": true,
+            "rotate-labels": "off",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Nurses": "#3488f4",
+                "Doctors": "#002f99"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "series-padding": 43,
+            "show-color-key": false,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "connector-lines": true,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "R1VXcHG0TC",
+                "bold": false,
+                "size": 14,
+                "text": "doctors",
+                "align": "tc",
+                "color": "#ffffff",
+                "width": 9.53125,
+                "italic": false,
+                "position": {
+                  "x": "0.8031",
+                  "y": "2.2050",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "GY8aha5l1K",
+                "bold": false,
+                "size": 14,
+                "text": "nurses",
+                "align": "tc",
+                "color": "#ffffff",
+                "width": 9.53125,
+                "italic": false,
+                "position": {
+                  "x": "1.1969",
+                  "y": "17.5140",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "2CWqsroGdH",
+                "bold": false,
+                "size": 14,
+                "text": "<b>2.49</b>\nnurses \nfor every \ndoctor",
+                "align": "bl",
+                "width": 9.0625,
+                "italic": false,
+                "position": {
+                  "x": "3.6125",
+                  "y": "4.2210",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "X0HSVzxHGx",
+                "bold": false,
+                "size": 14,
+                "text": "<b>3.52</b>\nnurses \nfor every \ndoctor",
+                "align": "bl",
+                "width": 9.0625,
+                "italic": false,
+                "position": {
+                  "x": "2.6125",
+                  "y": "5.6070",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "T9x2hc74Wn",
+                "bold": false,
+                "size": 14,
+                "text": "<b>4.18</b>\nnurses \nfor every \ndoctor",
+                "align": "bl",
+                "width": 9.0625,
+                "italic": false,
+                "position": {
+                  "x": "1.6000",
+                  "y": "4.6620",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "ExSEpNqtbt",
+                "bold": false,
+                "size": 14,
+                "text": "<b>5.25</b>\nnurses \nfor every \ndoctor",
+                "align": "bl",
+                "width": 9.0625,
+                "italic": false,
+                "position": {
+                  "x": "0.6000",
+                  "y": "4.0950",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "n5od980VRJ",
+                "bold": false,
+                "size": 14,
+                "text": "For \ncomparison",
+                "align": "tl",
+                "color": "#728898",
+                "width": 15.312500000000002,
+                "italic": false,
+                "position": {
+                  "x": "3.6250",
+                  "y": "17.9550",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [
+              {
+                "id": "ScktxRn6j5",
+                "type": "x",
+                "color": "#b8d8d9",
+                "display": "range",
+                "opacity": 36,
+                "pattern": {
+                  "gap": 3,
+                  "type": "diagonal-down",
+                  "width": 3
+                },
+                "position": {
+                  "x0": "3.5375",
+                  "x1": "4.4688",
+                  "y0": "3.3390",
+                  "y1": "3.5280",
+                  "yAxis": "y"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 440,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "chart-height": 325,
+            "force-attribution": true,
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Finland has more than five nurses for every doctor\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-hfDPZ\" src=\"https://datawrapper.dwcdn.net/hfDPZ/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"440\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Finland has more than five nurses for every doctor\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-hfDPZ\" src=\"https://datawrapper.dwcdn.net/hfDPZ/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"440\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:440px\" id=\"datawrapper-vis-hfDPZ\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/hfDPZ/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-hfDPZ\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/hfDPZ/full.png\" alt=\"Finland has more than five nurses for every doctor (Grouped column chart)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Finland has more than five <b style=\"background:#4C86EC; color:#fff; padding:1px 4px\">nurses</b> for every <b style=\"background:#102E93; color:#fff; padding:1px 4px\">doctor</b>",
+        "publicId": "hfDPZ",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "hfDPZ",
+        "type": "grouped-column-chart",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-09-21T11:02:58.000Z",
+        "lastModifiedAt": "2026-09-21T11:17:04.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "\tDoctors\tNurses\nNorway\t5.2\t18.3\nSwitzerland\t4.4\t18.4\nOECD\t3.7\t9.2\nFinland\t3.6\t18.9"
+}

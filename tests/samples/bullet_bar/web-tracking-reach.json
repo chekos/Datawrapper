@@ -1,0 +1,415 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "XAXKaIiXR0",
+                "row": 10,
+                "time": 1737498577593,
+                "value": "The Rubicon Project",
+                "column": 5,
+                "ignored": false,
+                "previous": "The Rubicon Project, Limited"
+              },
+              {
+                "id": "LdMFfNKamS",
+                "row": 10,
+                "time": 1737498577662,
+                "value": "The Rubicon Project",
+                "column": 5,
+                "ignored": false,
+                "previous": "The Rubicon Project, Limited"
+              },
+              {
+                "id": "ABalUwzviY",
+                "row": 10,
+                "time": 1737498981980,
+                "value": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project",
+                "column": 6,
+                "ignored": false,
+                "previous": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project, Limited"
+              },
+              {
+                "id": "2Y_ospnHgo",
+                "row": 10,
+                "time": 1737498982048,
+                "value": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project",
+                "column": 6,
+                "ignored": false,
+                "previous": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project, Limited"
+              },
+              {
+                "id": "dRqLhb2orW",
+                "row": 10,
+                "time": 1737498984924,
+                "value": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project",
+                "column": 6,
+                "ignored": false,
+                "previous": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project, Limited"
+              },
+              {
+                "id": "R5-KIcATUV",
+                "row": 10,
+                "time": 1737498984962,
+                "value": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project",
+                "column": 6,
+                "ignored": false,
+                "previous": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project, Limited"
+              },
+              {
+                "id": "rhSNUMUPgR",
+                "row": 11,
+                "time": 1737498985671,
+                "value": "<span class=\"flag-icon flag-icon-us\"></span> PubMatic, Inc.",
+                "column": 6,
+                "ignored": false,
+                "previous": "false"
+              },
+              {
+                "id": "oQ32G4KZzk",
+                "row": 10,
+                "time": 1737498987939,
+                "value": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project",
+                "column": 6,
+                "ignored": false,
+                "previous": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project, Limited"
+              },
+              {
+                "id": "K-gYQq2iqq",
+                "row": 10,
+                "time": 1737498987998,
+                "value": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project",
+                "column": 6,
+                "ignored": false,
+                "previous": "<span class=\"flag-icon flag-icon-us\"></span> The Rubicon Project, Limited"
+              },
+              {
+                "id": "KqmDv6TnMF",
+                "row": 0,
+                "time": 1737499075422,
+                "value": "Percentage of total web traffic reached",
+                "column": 8,
+                "ignored": false,
+                "previous": "reach"
+              },
+              {
+                "id": "eejMJOnl3m",
+                "row": 0,
+                "time": 1737499119713,
+                "value": "Percentage of top 10,000 websites reached",
+                "column": 11,
+                "ignored": false,
+                "previous": "site_reach_top10k_percent"
+              },
+              {
+                "id": "MiNLuee_7c",
+                "row": 0,
+                "time": 1737499704333,
+                "value": "Total web traffic reached",
+                "column": 8,
+                "ignored": false,
+                "previous": "Percentage of total web traffic reached"
+              },
+              {
+                "id": "3A07ugJmat",
+                "row": 0,
+                "time": 1737499707508,
+                "value": "Top 10,000 websites reached",
+                "column": 11,
+                "ignored": false,
+                "previous": "Percentage of top 10,000 websites reached"
+              },
+              {
+                "id": "iduEB2Fz6P",
+                "row": 0,
+                "time": 1737499724115,
+                "value": "Percentage of top 10,000 websites reached",
+                "column": 11,
+                "ignored": false,
+                "previous": "Top 10,000 websites reached"
+              },
+              {
+                "id": "gTZbUnpJOn",
+                "row": 0,
+                "time": 1737499728188,
+                "value": "Percentage of total web traffic reached",
+                "column": 8,
+                "ignored": false,
+                "previous": "Total web traffic reached"
+              },
+              {
+                "id": "SIF83vZfdo",
+                "row": 0,
+                "time": 1737500175028,
+                "value": "Percentage of top 10K websites reached",
+                "column": 11,
+                "ignored": false,
+                "previous": "Percentage of top 10,000 websites reached"
+              },
+              {
+                "id": "ZGNF2uRL_P",
+                "row": 0,
+                "time": 1737555610800,
+                "value": "Percentage of top 10,000 websites reached",
+                "column": 11,
+                "ignored": false,
+                "previous": "Percentage of top 10K websites reached"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "reach": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "%",
+                "number-format": "auto",
+                "number-divisor": -2,
+                "number-prepend": ""
+              },
+              "site_reach_top10k": {
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "site_reach_top10k_percent": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "%",
+                "number-format": "auto",
+                "number-divisor": -2,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Ghostery / whotracks.me (Dec 2024)",
+            "source-url": "https://github.com/whotracksme/whotracks.me",
+            "intro": "This is how much of the web’s traffic and how many of the top 10,000 websites companies can reach through all tracking services they operate.",
+            "byline": "Jona Pomerance",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/jF4eR",
+              "auto": false
+            },
+            "lines": {},
+            "rules": false,
+            "thick": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "reach",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": "#f0cadb",
+            "force-grid": true,
+            "base-color2": "#cc4e88",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              "1"
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#E31A1C",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "color-by-column": false,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 37.5,
+                "dy": 41,
+                "id": "ChwQ8RyNEW",
+                "bold": false,
+                "size": 14,
+                "text": "&nbsp;          ",
+                "align": "tc",
+                "color": false,
+                "width": 32.01912772383335,
+                "italic": false,
+                "position": {
+                  "x": "0.7108",
+                  "rowIndex": 0,
+                  "rowOffset": 12
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": true,
+                "dx": -92,
+                "dy": 48,
+                "id": "E-9D_YmezU",
+                "bold": false,
+                "size": 14,
+                "text": "Google reaches <b>71.5%</b> of all traffic and <b>9,938</b> of the top 10,000 websites",
+                "align": "tc",
+                "color": false,
+                "width": 33.25431104471792,
+                "italic": false,
+                "position": {
+                  "x": "0.9935",
+                  "rowIndex": 0,
+                  "rowOffset": 5
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "y-grid-subdivide": true,
+            "axis-label-format": "0a",
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "0,0.[00]",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0%",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "value-label-alignment": "right",
+            "value-label-visibility": "always"
+          },
+          "axes": {
+            "bars": "reach",
+            "bars2": "site_reach_top10k_percent",
+            "labels": "company_name"
+          },
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 640,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Google dominates the web tracking industry\" aria-label=\"Bullet Bars\" id=\"datawrapper-chart-jF4eR\" src=\"https://datawrapper.dwcdn.net/jF4eR/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"640\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Google dominates the web tracking industry\" aria-label=\"Bullet Bars\" id=\"datawrapper-chart-jF4eR\" src=\"https://datawrapper.dwcdn.net/jF4eR/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"640\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:640px\" id=\"datawrapper-vis-jF4eR\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/jF4eR/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-jF4eR\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/jF4eR/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 509,
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": "<span style=\"display: block; margin-bottom: 2px; font-size: 11px; color: rgb(136, 136, 136)\">Data from <a href=\"https://github.com/whotracksme/whotracks.me\">whotracks.me</a> is licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC-BY-4.0</a>.</span>"
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Google dominates the web tracking industry",
+        "publicId": "jF4eR",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "jF4eR",
+        "type": "d3-bars-bullet",
+        "lastEditStep": 5,
+        "publishedAt": "2025-01-22T15:20:51.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2025-01-21T22:27:09.000Z",
+        "lastModifiedAt": "2025-01-23T13:21:17.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Column;month;country;company;company_country;company_name;company_name_country;company_description;reach;site_reach;site_reach_top10k;site_reach_top10k_percent;site_avg_frequency;cookies;bad_qs;tracked;https;requests;requests_tracking;content_length;requests_failed;has_blocking;script;iframe;beacon;image;stylesheet;font;xhr;plugin;media;referer_leaked;referer_leaked_header;referer_leaked_url;cookie_samesite_none;t_active;hosts;trackers;companies;reach_rank;site_reach_rank\r\n0;2024-12;global;google;US;Google;:us: Google;Google LLC is an American multinational technology company that specializes in Internet-related services and products, which include online advertising technologies, search engine, cloud computing, software, and hardware.;0.7145378512535628;;9938;0,9938;0.7892215620748272;0.0922082266827811;0.0223790899523522;0.1104978181208218;0.9960033351027006;51.10725001286966;0.7884412160746714;264984.19415518653;12.63481847760077;0.0;0.9106818870916068;0.1977978971803753;0.0580052491847219;0.3446524684311471;0.3732602818625286;0.3528524378519722;0.3175597102462617;0.00021232243098804192;0.0115790771990144;0.1059626327201562;0.0361448460344115;0.0457963686148482;0.0529935183749154;95513.20330636507;3.00595244921922;2.9801037034454425;1.0;1;1\r\n1;2024-12;global;amazon_associates;US;Amazon;:us: Amazon;Amazon.com is an online retailer and marketplace for consumer products. It is known for its e-reader the Amazon Kindle, as well as its e-commerce and cloud computing technology platforms. Amazon is a data-solution provider and offers products and services such as self-publishing, online advertising and a co-branded credit card.;0.1885956071454117;;5478;0,5478;0.2863551254912726;0.0232263796414813;0.0178607782182323;0.0371798714060294;0.9976027926170822;96.4213647745881;1.4484935367811282;2468709.670487116;4.176982604183091;0.0;0.6621940616848815;0.2626188234111046;0.0507810115943144;0.4413654977584822;0.2329148483949342;0.1643927479357055;0.5192752311972598;4.540144336117177e-05;0.0538116976067716;0.0633181881385159;0.0250058070891802;0.0276727601271786;0.019190704063783;83214.41799273663;2.1503840717533995;1.6445061894693978;1.0;2;2\r\n40;2024-12;global;AO Kaspersky Lab;RU;Kaspersky Lab;:ru: Kaspersky Lab;Kaspersky Lab is the world’s largest privately held vendor of endpoint protection solutions. The company is ranked among the world’s top four vendors of security solutions for endpoint users.;0.0128481083700931;;4966;0,4966;0.0254702684812835;0.0019982766737315;0.0012699656250488;0.0032644153171658;0.9888176964003548;16.37872739466882;0.0203191310856468;405669.1030571524;2.8840325251522674;0.0;0.986998194439186;0.0012306935041953;0.3065826407293899;0.000939205071224456;0.4356759791252731;2.583212589785431e-05;0.6832722588071034;0.0;9.111860986897464e-08;0.0612797708986568;0.0557157496649227;0.0042989760136182;0.000845990733328495;81681.31696638084;1.0;1.0;1.0;41;3\r\n3;2024-12;global;facebook;US;Meta;:us: Meta;Meta Platforms, Inc., doing business as Meta, is an American multinational technology conglomerate based in Menlo Park, California. The company owns and operates Facebook, Instagram, WhatsApp, and other products and services, including Meta AI. The company rebranded from Facebook, Inc. in 2021.;0.1025823665774177;;4964;0,4964;0.2598341557371016;0.0131947417073832;0.0347765498506222;0.0447201869048797;0.9910760870865848;104.65278925388584;0.4086907491477985;1787644.3283543345;3.6623297682056544;0.0;0.898471547601741;0.2562314508235257;0.0565914487206934;0.3593217120905043;0.2055688740701057;0.0140684339286905;0.2534601995715168;8.524995615247821e-06;0.0153861334852144;0.2233439064772146;0.0493368429306134;0.1388905067423443;0.003534512255015;87132.69283324103;1.4648332718276391;1.199742838428788;1.0;4;4\r\n4;2024-12;global;microsoft;US;Microsoft;:us: Microsoft;Microsoft is an American multinational corporation that develops, manufactures, licenses, supports, and sells a range of software products and services.;0.07887164424168;;4964;0,4964;0.1786583077995797;0.1062933860869915;0.0806475215868038;0.1641649542151896;0.9973644990299424;31.897922744555792;1.8444152781961063;224111.53467532413;8.96682667408348;0.0;0.7018195386958224;0.2411116688168419;0.1211714901780361;0.394580970530279;0.0883986614943715;0.0333302251826936;0.4329567008788852;5.7153457679545575e-05;0.0073082729707917;0.2028794121267035;0.0198530598778244;0.0919710531726499;0.0997896921969032;75596.3000568551;1.7520180566037276;1.5319989229233857;1.0;5;4\r\n2;2024-12;global;cloudflare;US;Cloudflare;:us: Cloudflare;Cloudflare is a web performance and security company that provides online services to protect and accelerate websites online.;0.1095317494768937;;4717;0,4717;0.4075330495547311;0.0003590287152590138;4.015037863923328e-05;0.000398719499520106;0.99903537552973;4.18221497694843;0.0024978152833867;17085.92109630809;1.5732166523676705;0.0;0.9203651896313392;0.0495974800290611;0.001652129562883;0.057217875465881;0.1769820139824321;0.0763519437579609;0.0662844433988494;0.00013522762958700373;1.1382977040006242e-06;0.0290959367619084;0.0290641659644892;4.815052729129401e-06;4.6862594208363726e-05;66618.05680864943;1.093590495199208;1.0935903669403118;1.0;3;6\r\n7;2024-12;global;jsdelivr;UK;JSDelivr;:uk: JSDelivr;JSDelivr is a public content delivery network for open-source software projects, including packages hosted on GitHub, npm, and WordPress.org.;0.0503135053597212;;3498;0,3498;0.2354620174829267;3.5018553318178947e-06;0.0167254078660931;0.0167283280178814;0.9986689110495705;2.9930296558516187;0.0205806248324402;96302.1250417605;0.5804088226464542;0.0;0.6816535216402327;2.0243283313498795e-06;9.551572184127878e-06;0.0510679983985934;0.2030665991456217;0.0441400837066745;0.2270255138431715;2.1662639959617675e-05;5.387738219816834e-05;0.049382174993272;0.0492956407741422;8.551042089322767e-06;1.314650008290439e-06;85057.81285698856;1.0;1.0;1.0;8;7\r\n16;2024-12;global;criteo;FR;Criteo;:fr: Criteo;Criteo is an advertising company that provides online display advertisements. The company was founded and is headquartered in Paris, France.;0.0265814938122209;;2950;0,295;0.1080197283302132;0.0600363394829378;0.0172320215273703;0.075283983275232;0.9990125126144506;7.171837845423772;0.2792468239066857;6055.405293600064;2.4902807595119736;0.0;0.6742388933764002;0.3321945397054247;0.1143262568211952;0.2332912358011665;0.0053602179708346;0.0076742059279499;0.532283557367208;0.0;0.001414078060412;0.2161521648849151;0.0223044691627153;0.0496927487931229;0.0580622455515557;76796.96840291406;1.4357828098535927;1.167224227196926;1.0;17;8\r\n5;2024-12;global;adobe;US;Adobe;:us: Adobe;Adobe provides digital media and digital marketing solutions.;0.0540189655431754;;2946;0,2946;0.2932892520824252;0.0393835996255893;0.014867026959457;0.0530436558868837;0.999346598499542;9.953777730513442;0.278350881319417;99400.61771293134;5.3399458083864095;0.0;0.4652137629789985;0.0563469207304317;0.0179477415116834;0.1783253180517056;0.2111436624112547;0.1657920242279659;0.4746156188152369;1.3349983392165547e-05;0.001511733914806;0.0878899949232137;0.0450464090175496;0.0403183585276524;0.0353972642438173;81542.91974461352;1.4655499398335103;1.402430709062154;1.0;6;9\r\n21;2024-12;global;rubicon_project;US;The Rubicon Project;:us: The Rubicon Project;The Rubicon Project is a publisher network focused on promoting publisher content to premium advertisers. REVV for Publishers is a yield management optimization platform engineered to accelerate revenue for premium web publishers.;0.0201928091618498;;2542;0,2542;0.1083937083935176;0.1028661651090063;0.226921983291789;0.2944828338497706;0.9990302325734426;9.30546007121619;2.674713730331548;6526.588389297587;4.020027085887727;0.0;0.4948912122066742;0.4235908116000232;0.0037516380805005;0.267761036481767;1.4783923822093044e-06;0.0;0.5669913071397569;0.0;0.0;0.1871790855830044;0.0256317293848545;0.1775307200515895;0.1020879509542457;89794.210764488;1.0000000869642578;1.0000000869642578;1.0;22;10\r\n24;2024-12;global;pubmatic;US;PubMatic;:us: PubMatic;PubMatic provides ad optimization solutions to online publishers. It provides  online publishers with a single interface to integrate with multiple ad networks and exchanges selecting the most lucrative ads available on a real-time auction basis.;0.0183702208360257;;2533;0,2533;0.0934524744308036;0.0964489256582401;0.0268092900346276;0.1166536124685314;0.9995941785913084;5.398219713482311;0.4291912858137154;4462.289928328995;2.277355194072713;0.0;0.3225777064672975;0.5364047709124447;0.0003938723643873488;0.2993371339366464;5.7992695023458844e-06;1.5932059072378806e-07;0.5619341430494337;0.0;1.822627557880135e-05;0.0438886485449266;0.0284097609608025;0.0084357703658794;0.0212593572567645;89787.89687853682;1.0;1.0;1.0;25;11\r\n9;2024-12;global;twitter;US;X Corp.;:us: X Corp.;X (formerly Twitter) is a service for friends, family, and coworkers to communicate and stay connected through the exchange of quick, frequent messages. People post Tweets, which may contain photos, videos, links, and text. These messages are posted to your profile, sent to your followers, and are searchable on X search.;0.0398628952987439;;2523;0,2523;0.1969185573104594;0.0378095992746287;0.1217345526973861;0.1517664815187192;0.9873438738374706;152.64342748183452;0.685188999245149;2757085.284892903;46.04597761725572;0.0;0.8645577777923313;0.3965941601848341;0.0011581793085884;0.5544288328601576;0.000984789412479321;0.1721453889550342;0.6138236093192018;1.621125044922344e-05;0.0654966382653586;0.4335021408101578;0.0581063932032335;0.23229059653202;0.0309941340823714;109743.99684490006;1.3311487107048614;1.5877400597648892;1.0;10;12\r\n38;2024-12;global;index_exchange;CA;Index Exchange;:ca: Index Exchange;Casale Media is an online advertising network that specializes in site representation through banner, hover, and pop up ads. Their software handles ad delivery, demographic targeting, campaign management, real-time reporting and optimization.;0.0140254573888954;;2254;0,2254;0.0731216740417605;0.1567391263610946;0.0017341680477784;0.1581632876640979;0.999704391791432;6.656332941567944;1.0326118080767774;624.8410588157667;2.580888952270272;0.0;0.2355697348444868;0.5850592274396536;0.0007081993069588043;0.3700595752999413;6.468907571372188e-06;0.0;0.6616972518703386;0.0;4.590837631296392e-07;0.183472283381222;0.0304885456723029;0.0662120234955731;0.156435004235465;90219.62684620012;1.5600548546668098;1.0;1.0;39;13\r\n46;2024-12;global;the_trade_desk;US;The Trade Desk;:us: The Trade Desk;The Trade Desk is a buying platform for digital media. Its flagship product, The DESK, enables marketers to buy display media similarly to the way SEMs buy search. The platform provides stand alone tracking and reporting, which empowers marketers with a holistic view of the purchase funnel. The Trade Desk also enables data rights management, protecting data for marketers so they can monetize and reuse data safely without risk.;0.0109480383180501;;2161;0,2161;0.0763714087050166;0.1261609066640746;0.0801019516422087;0.1904456077637744;0.999701658155102;4.7512454034370375;1.0369523642709015;369836.5217642248;1.5813145936159017;0.0;0.2747843344012153;0.1457713759392221;0.0033475772851073;0.5066071758057382;0.00045301979423288105;0.0005318290916127072;0.4475320152077349;3.742639631335026e-07;0.0059307471586548;0.1593298899979399;0.0199309996264311;0.0916147923447193;0.1251130210335812;101308.48556974495;1.0002570124101118;1.0;1.0;47;14\r\n18;2024-12;global;sentry;US;Sentry;:us: Sentry;Functional Software, Inc., doing business as Sentry, operates as a software company. The Company develops first error tracking and performance monitoring platform that helps developers diagnose, fix, and optimize the performance of their code. Sentry serves customers in the United States.;0.0234635526555167;;2085;0,2085;0.1494134660011996;3.841875010633761e-06;8.449630299361396e-05;8.833817800424771e-05;0.9998178352511192;7.52009869427641;0.0002827520218865133;148.34399480259174;7.023094782998176;0.0;0.0209184855408539;0.00021005576356841727;0.1204203041198321;1.1550572272230076e-05;4.9894480657581314e-08;4.9894480657581314e-08;0.942406127401465;0.0;0.0;0.0024565048606953;0.0024023693491818;1.1226258147955796e-06;2.4947240328790657e-08;160675.5647209998;1.0024657103923766;1.0;1.0;19;15"
+}

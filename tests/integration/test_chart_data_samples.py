@@ -16,6 +16,7 @@ import pytest
 
 from datawrapper import BaseChart
 from datawrapper.chart_data import ChartDataReader
+from tests.utils.reader_check import reader_difference
 
 SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 SAMPLE_CSVS = sorted(SAMPLES_DIR.glob("*/*.csv"))
@@ -26,24 +27,7 @@ SAMPLE_CSVS = sorted(SAMPLES_DIR.glob("*/*.csv"))
 )
 def test_reader_matches_previous_parser(path):
     text = path.read_text(encoding="utf-8")
-    previous = pd.read_csv(StringIO(text), sep=None, engine="python")
-    df = ChartDataReader().read(text)
-    # Only blank headers are named differently ("Unnamed: 0" becomes "X.1").
-    previous.columns = ChartDataReader.name_blank_columns(
-        [
-            "" if re.fullmatch(r"Unnamed: \d+", str(name)) else str(name)
-            for name in previous.columns
-        ]
-    )
-    assert list(df.columns) == list(previous.columns)
-    assert df.dtypes.tolist() == previous.dtypes.tolist()
-    # The python engine marks blank text cells None and the C engine NaN;
-    # both are missing values, so compare the gaps and then the values.
-    pd.testing.assert_frame_equal(df.isna(), previous.isna())
-    pd.testing.assert_frame_equal(
-        df.astype(object).where(df.notna(), None),
-        previous.astype(object).where(previous.notna(), None),
-    )
+    assert reader_difference(text) is None
 
 
 def test_blank_header_matches_the_chart_settings():

@@ -25,17 +25,27 @@ import pytest
 from pydantic import BaseModel
 
 from datawrapper.charts import AreaChart
-from datawrapper.charts.arrow import ArrowRangeAnnotation, ArrowTextAnnotation
+from datawrapper.charts.arrow import (
+    ArrowRangeAnnotation,
+    ArrowTextAnnotation,
+    StoredConnectorArrowTextAnnotation,
+)
 from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
-from datawrapper.charts.grouped_bar import GroupedBarTextAnnotation
+from datawrapper.charts.grouped_column import GroupedColumnRangeAnnotation
 from datawrapper.charts.line import AreaFill, Line
 from datawrapper.charts.models import RangeAnnotation, TextAnnotation
+from datawrapper.charts.models.text_annotations import RowTextAnnotation
 from datawrapper.charts.multiple_column import (
     MultipleColumnPanel,
     MultipleColumnRangeAnnotation,
     MultipleColumnTextAnnotation,
 )
+from datawrapper.charts.multiple_line import (
+    MultipleLineAreaFill,
+    MultipleLineSymbols,
+)
+from datawrapper.charts.split_bar import SplitBarTextAnnotation
 from tests.registry import CLASSES
 
 CHART_CLASSES: list[type[BaseChart]] = CLASSES
@@ -69,6 +79,7 @@ VALUE_OVERRIDES: dict[str, Any] = {
     "overlays": [BarOverlay(to_column="b")],
     "lines": [Line(column="b", title="Bee")],
     "area_fills": [AreaFill(from_column="b", to_column="c")],
+    "custom_area_fills": [AreaFill(from_column="b", to_column="c")],
     "panels": [MultipleColumnPanel(column="b", title="Bee")],
     "category_order": ["p", "q"],
     "exclude_from_color_key": ["p", "q"],
@@ -82,6 +93,8 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
     ("ColumnChart", "y_grid"): False,
     # "on" is saved as full "lines", so it would read back as "lines".
     ("ColumnChart", "x_grid"): "ticks",
+    ("StackedColumnChart", "y_grid"): False,
+    ("StackedColumnChart", "x_grid"): "ticks",
     ("MultipleColumnChart", "highlights"): [
         {"element": {"key": "x", "column": "b"}, "settings": {"showValue": True}}
     ],
@@ -94,26 +107,87 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
         MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
     ],
 }
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "panel_sort_indexes")] = {"b": 1, "c": 0}
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "area_fill")] = MultipleLineAreaFill(
+    enabled=True, to="c", color="#123456", opacity=0.5
+)
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "symbols")] = MultipleLineSymbols(
+    enabled=True, shape="square", size=5
+)
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "lines")] = {"b": {"title": "Bee"}}
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "text_annotations")] = [
+    MultipleColumnTextAnnotation(text="Note", x="2020", y=5)
+]
+CLASS_VALUE_OVERRIDES[("MultipleLineChart", "range_annotations")] = [
+    # Like the multiple column chart, a range annotation read from a list
+    # without an id gets "temp-<position>"; give it that id up front.
+    MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
+]
 CLASS_VALUE_OVERRIDES[("ArrowChart", "text_annotations")] = [
     ArrowTextAnnotation(text="Note", x="2020", group="g", row_index=1, row_offset=-2)
 ]
 CLASS_VALUE_OVERRIDES[("ArrowChart", "range_annotations")] = [
     ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
 ]
-CLASS_VALUE_OVERRIDES[("GroupedBarChart", "text_annotations")] = [
-    GroupedBarTextAnnotation(
-        text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2
+CLASS_VALUE_OVERRIDES[("DotPlot", "text_annotations")] = [
+    StoredConnectorArrowTextAnnotation(
+        text="Note", x="2020", y_axis="y", group="g", row_index=1, row_offset=-2
     )
 ]
+CLASS_VALUE_OVERRIDES[("DotPlot", "range_annotations")] = [
+    ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
+]
+CLASS_VALUE_OVERRIDES[("GroupedBarChart", "text_annotations")] = [
+    RowTextAnnotation(text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2)
+]
+CLASS_VALUE_OVERRIDES[("SplitBarChart", "text_annotations")] = [
+    SplitBarTextAnnotation(
+        text="Note", x="2020", column="b", plot="b", row_index=1, row_offset=-2
+    )
+]
+CLASS_VALUE_OVERRIDES[("GroupedColumnChart", "text_annotations")] = [
+    TextAnnotation(text="Note", x="2020", y=5, y_axis="y")
+]
+CLASS_VALUE_OVERRIDES[("GroupedColumnChart", "range_annotations")] = [
+    GroupedColumnRangeAnnotation(
+        type="x", x0="2019", x1="2020", y_axis="y", pattern={"type": "diagonal-up"}
+    )
+]
+CLASS_VALUE_OVERRIDES[("BulletBarChart", "text_annotations")] = [
+    RowTextAnnotation(text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2)
+]
+CLASS_VALUE_OVERRIDES[("RangePlot", "text_annotations")] = [
+    StoredConnectorArrowTextAnnotation(
+        text="Note", x="2020", y_axis="y", group="g", row_index=1, row_offset=-2
+    )
+]
+CLASS_VALUE_OVERRIDES[("RangePlot", "range_annotations")] = [
+    ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
+]
 for _class in CHART_CLASSES:
-    if _class.__name__ != "GroupedBarChart" and _class.__name__ not in (
+    if _class.__name__ not in (
+        "GroupedBarChart",
+        "BulletBarChart",
+        "SplitBarChart",
+    ) and _class.__name__ not in (
+        "GroupedColumnChart",
         "MultipleColumnChart",
+        "MultipleLineChart",
         "ArrowChart",
+        "DotPlot",
+        "RangePlot",
     ):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "text_annotations")] = [
             TextAnnotation(text="Note", x="2020", y=5)
         ]
-    if _class.__name__ not in ("MultipleColumnChart", "ArrowChart"):
+    if _class.__name__ not in (
+        "GroupedColumnChart",
+        "MultipleColumnChart",
+        "MultipleLineChart",
+        "ArrowChart",
+        "DotPlot",
+        "RangePlot",
+    ):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "range_annotations")] = [
             RangeAnnotation(type="x", x0="2019", x1="2020")
         ]

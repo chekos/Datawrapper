@@ -35,10 +35,3 @@ def test_unknown_type_falls_back_to_base_chart_with_warning(served_type):
     served_type["type"] = "d3-maps-choropleth"
     with pytest.warns(UserWarning, match="d3-maps-choropleth"):
         assert get_chart("abc12", access_token="t") is BaseChart
-
-
-def test_split_bars_have_no_class_and_fall_back_with_warning(served_type):
-    """Split bars (d3-bars-split) are not multiple columns, so they use BaseChart."""
-    served_type["type"] = "d3-bars-split"
-    with pytest.warns(UserWarning, match="d3-bars-split"):
-        assert get_chart("abc12", access_token="t") is BaseChart

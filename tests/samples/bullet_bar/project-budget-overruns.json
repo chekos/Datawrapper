@@ -1,0 +1,206 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "charset-fixed": true,
+            "column-format": {
+              "Actual costs": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "b",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Planned costs": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "b",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "SPIEGEL",
+            "source-url": "http://www.spiegel.de/wirtschaft/grafik-wie-die-kosten-bei-grossprojekten-explodieren-a-877965.html#",
+            "intro": "Comparison of the original budget vs. actual costs, billions of Euros",
+            "byline": "Florian Stalph",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "rules": true,
+            "thick": true,
+            "x-grid": "off",
+            "sort-by": "Planned costs",
+            "overlays": [],
+            "sort-bars": true,
+            "background": false,
+            "base-color": "#a1c4d7",
+            "force-grid": false,
+            "base-color2": 1,
+            "inner-color": 0,
+            "outer-color": "#87caff",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": true,
+            "tick-position": "top",
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {
+                "bars": "Planned costs",
+                "bars2": "Actual costs"
+              },
+              "excludeFromKey": []
+            },
+            "show-color-key": true,
+            "color-by-column": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 27,
+                "dy": 36,
+                "id": "gn37GDvKEE",
+                "bold": false,
+                "size": 12,
+                "text": "Time Magazine placed Hamburg's Elbphilharmonie on its \"World's 100 Greatest Places of 2018\" list",
+                "align": "bl",
+                "color": false,
+                "width": 61.26160620273762,
+                "italic": false,
+                "position": {
+                  "x": "0.7290",
+                  "rowIndex": 0,
+                  "rowOffset": -1
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-color-legend": false,
+            "value-label-format": "0",
+            "compact-group-labels": false,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": "548",
+            "embed-height": 369,
+            "blocks": {},
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 159,
+              "height": 101,
+              "include": "full",
+              "theUnit": {
+                "step": 1,
+                "label": "mm",
+                "value": "mm",
+                "decimals": 0
+              },
+              "colorMode": "rgb"
+            },
+            "text": "#000000",
+            "background": "#ffffff",
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"How projects overshot their budgets\" aria-label=\"Bullet Bars\" id=\"datawrapper-chart-Dig4F\" src=\"https://datawrapper.dwcdn.net/Dig4F/4/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"369\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"How projects overshot their budgets\" aria-label=\"Bullet Bars\" id=\"datawrapper-chart-Dig4F\" src=\"https://datawrapper.dwcdn.net/Dig4F/4/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"548\" height=\"369\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:369px\" id=\"datawrapper-vis-Dig4F\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Dig4F/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Dig4F\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Dig4F/full.png\" alt=\"How projects overshot their budgets (Bullet Bars)\" /></noscript></div>"
+            },
+            "chart-height": 274,
+            "embed-heights": {
+              "100": 591,
+              "200": 507,
+              "300": 465,
+              "400": 440,
+              "500": 423,
+              "700": 423,
+              "800": 423,
+              "900": 423,
+              "1000": 423
+            },
+            "chart-source-url": "",
+            "chart-source-name": "Admin"
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "How projects overshot their budgets",
+        "publicId": "Dig4F",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "Dig4F",
+        "type": "d3-bars-bullet",
+        "lastEditStep": 5,
+        "publishedAt": "2025-01-08T15:29:10.000Z",
+        "publicVersion": 4,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2018-08-03T14:41:23.000Z",
+        "lastModifiedAt": "2025-01-08T15:29:10.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Project\tPlanned costs\tActual costs\n<b>Elbphilharmonie</b><br>This building saw costs rising 15-fold, <br>from 70 to 600 Million Euro.\t0.07\t0.6\n<b>Electronic Health Insurance Card</b><br>Originally costs for the introduction <br>where planned for 1,6 Billion Euro, experts estimate the current budget at at least 5 Billion Euro.\t1.6\t5\n<b>Flughafen Berlin</b><br>A series of problems lead to a <br>rise from 2 to 4,3 Billion Euro.\t2\t4.3\n<b>Suttgart 21</b><br>Costs for Stuttgarts new railway station <br>rose from 2 to 6,8 billion Euro.\t2\t6.8\n"
+}

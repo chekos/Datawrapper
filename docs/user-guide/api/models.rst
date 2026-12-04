@@ -92,14 +92,34 @@ They add the option to show an annotation on every panel or on chosen panels onl
    :members:
    :show-inheritance:
 
+Multiple Line Settings
+----------------------
+.. currentmodule:: datawrapper.charts.multiple_line
+
+The symbols and the fill under the lines of a multiple lines chart.
+
+.. autoclass:: MultipleLineSymbols
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MultipleLineAreaFill
+   :members:
+   :show-inheritance:
+
 Arrow Annotations
 -----------------
 .. currentmodule:: datawrapper.charts.arrow
 
 An arrow chart has no y axis, so its annotations are placed by group and row offset
-instead of by a y position.
+instead of by a y position. ``StoredConnectorArrowTextAnnotation`` is the same text
+annotation that also keeps a switched-off connector line as Datawrapper stored it, as
+dot plots and range plots do.
 
 .. autoclass:: ArrowTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: StoredConnectorArrowTextAnnotation
    :members:
    :show-inheritance:
 
@@ -107,14 +127,37 @@ instead of by a y position.
    :members:
    :show-inheritance:
 
-Grouped Bar Annotations
------------------------
-.. currentmodule:: datawrapper.charts.grouped_bar
+Row Annotations
+---------------
+.. currentmodule:: datawrapper.charts.models.text_annotations
 
-A grouped bar chart is a stack of rows, so its text annotations are placed by row
-index and row offset instead of by a y position.
+Bullet bar, grouped bar, split bar, arrow and dot charts are stacks of rows, so their
+text annotations are placed by row index and row offset instead of by a y position.
+Bullet bar and grouped bar charts use ``RowTextAnnotation`` as it is.
 
-.. autoclass:: GroupedBarTextAnnotation
+.. autoclass:: RowTextAnnotation
+   :members:
+   :show-inheritance:
+
+Split Bar Annotations
+---------------------
+.. currentmodule:: datawrapper.charts.split_bar
+
+A split bar chart draws one panel for each data column, so its text annotations are
+placed by the column they sit in, a row index and a row offset instead of by a y position.
+
+.. autoclass:: SplitBarTextAnnotation
+   :members:
+   :show-inheritance:
+
+Grouped Column Annotations
+--------------------------
+.. currentmodule:: datawrapper.charts.grouped_column
+
+A grouped column chart uses ``TextAnnotation`` as it is. Its range annotations can also
+be filled with the stripe ``pattern`` Datawrapper saves.
+
+.. autoclass:: GroupedColumnRangeAnnotation
    :members:
    :show-inheritance:
 

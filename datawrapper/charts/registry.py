@@ -11,12 +11,19 @@ from .area import AreaChart
 from .arrow import ArrowChart
 from .bar import BarChart
 from .base import BaseChart
+from .bullet_bar import BulletBarChart
 from .column import ColumnChart
+from .dot import DotPlot
 from .grouped_bar import GroupedBarChart
+from .grouped_column import GroupedColumnChart
 from .line import LineChart
 from .multiple_column import MultipleColumnChart
+from .multiple_line import MultipleLineChart
+from .range_plot import RangePlot
 from .scatter import ScatterPlot
+from .split_bar import SplitBarChart
 from .stacked_bar import StackedBarChart
+from .stacked_column import StackedColumnChart
 
 CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-lines": LineChart,
@@ -25,9 +32,16 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-area": AreaChart,
     "d3-arrow-plot": ArrowChart,
     "multiple-columns": MultipleColumnChart,
+    "multiple-lines": MultipleLineChart,
     "d3-scatter-plot": ScatterPlot,
     "d3-bars-stacked": StackedBarChart,
     "d3-bars-grouped": GroupedBarChart,
+    "d3-dot-plot": DotPlot,
+    "stacked-column-chart": StackedColumnChart,
+    "d3-bars-split": SplitBarChart,
+    "grouped-column-chart": GroupedColumnChart,
+    "d3-bars-bullet": BulletBarChart,
+    "d3-range-plot": RangePlot,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

@@ -1,0 +1,305 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "1c1c1c1c1c",
+                "row": 1,
+                "time": 1709734078557,
+                "value": "<b>Hearing</b>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Hearing"
+              },
+              {
+                "id": "1d1d1d1d1d",
+                "row": 1,
+                "time": 1709734078590,
+                "value": "<b>Hearing</b>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Hearing"
+              },
+              {
+                "id": "1e1e1e1e1e",
+                "row": 7,
+                "time": 1709734092923,
+                "value": "<b>Voicing</b>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Voicing"
+              },
+              {
+                "id": "1f1f1f1f1f",
+                "row": 7,
+                "time": 1709734092954,
+                "value": "<b>Voicing</b>",
+                "column": 0,
+                "ignored": false,
+                "previous": "Voicing"
+              },
+              {
+                "id": "6ZGmaZUKuK",
+                "row": 7,
+                "time": 1709835061540,
+                "value": "Vocalizing",
+                "column": 0,
+                "ignored": false,
+                "previous": "<b>Voicing</b>"
+              },
+              {
+                "id": "VfaSoOpCWQ",
+                "row": 8,
+                "time": 1709835063249,
+                "value": "Vocalizing",
+                "column": 0,
+                "ignored": false,
+                "previous": "Voicing"
+              },
+              {
+                "id": "6ITd6B9hgK",
+                "row": 9,
+                "time": 1709835063253,
+                "value": "Vocalizing",
+                "column": 0,
+                "ignored": false,
+                "previous": "Voicing"
+              },
+              {
+                "id": "JSzLJcFFKW",
+                "row": 10,
+                "time": 1709835063257,
+                "value": "Vocalizing",
+                "column": 0,
+                "ignored": false,
+                "previous": "Voicing"
+              },
+              {
+                "id": "A57cTMub2A",
+                "row": 11,
+                "time": 1709835063260,
+                "value": "Vocalizing",
+                "column": 0,
+                "ignored": false,
+                "previous": "Voicing"
+              },
+              {
+                "id": "u7LyerCBE_",
+                "row": 12,
+                "time": 1709835063262,
+                "value": "Vocalizing",
+                "column": 0,
+                "ignored": false,
+                "previous": "Voicing"
+              },
+              {
+                "id": "onPFAJ2_bf",
+                "row": 1,
+                "time": 1709836333266,
+                "value": "Hearing",
+                "column": 0,
+                "ignored": false,
+                "previous": "<b>Hearing</b>"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Maximum": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " Hz",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Minimum": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " Hz",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "Full range of frequencies that different animals can hear and produce.",
+            "byline": "Livnah, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/1rjUt",
+              "auto": true
+            },
+            "lines": {},
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": "#15607a",
+            "force-grid": false,
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "circle",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "start",
+              "enabled": false
+            },
+            "base-color2": "#15607a",
+            "line-dashes": {},
+            "line-widths": {},
+            "range-color": "fixed",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "0",
+              "20000"
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "data",
+            "stack-to-100": false,
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "bottom",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "color-by-column": false,
+            "connector-lines": true,
+            "group-by-column": true,
+            "highlight-range": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.6,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "0, 150e3",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#eb5057",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "line-symbols-shape": "circle",
+            "range-value-labels": "both",
+            "stack-color-legend": false,
+            "value-label-format": "0a",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {
+            "end": "Maximum",
+            "start": "Min",
+            "labels": "Species"
+          },
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 469,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Can we hear the same sounds animals do?\" aria-label=\"Range Plot\" id=\"datawrapper-chart-C8ofU\" src=\"https://datawrapper.dwcdn.net/C8ofU/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Can we hear the same sounds animals do?\" aria-label=\"Range Plot\" id=\"datawrapper-chart-C8ofU\" src=\"https://datawrapper.dwcdn.net/C8ofU/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-C8ofU\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/C8ofU/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-C8ofU\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/C8ofU/full.png\" alt=\"Can we hear the same sounds animals do? (Range Plot)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 374
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Can we hear the same sounds animals do?",
+        "publicId": "C8ofU",
+        "language": "en-US",
+        "theme": "datawrapper-high-contrast",
+        "id": "C8ofU",
+        "type": "d3-range-plot",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:09:48.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:39:56.000Z",
+        "lastModifiedAt": "2026-06-05T05:23:35.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Species\tMinimum\tMaximum\tAnimal\nHearing\t20\t20000\tHuman\nHearing\t15\t50000\tDog\nHearing\t5\t12000\tElephant\nHearing\t150\t150000\tDolphin\nVoicing\t85\t1100\tHuman\nVoicing\t450\t1080\tDog\nVoicing\t20\t12000\tElephant\nVoicing\t7000\t120000\tDolphin"
+}

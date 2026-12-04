@@ -1,0 +1,276 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              2,
+              4,
+              3,
+              5
+            ],
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Statista",
+            "source-url": "https://www.statista.com/chart/32838/countries-with-the-most-gold-medals-at-summer-olympics/",
+            "intro": "Selected countries and their gold medal count at three selected Olympics",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/jM3ep",
+              "auto": false
+            },
+            "lines": {},
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "last",
+            "overlays": [],
+            "color-key": true,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "grid-lines": "show",
+            "sort-values": false,
+            "valueLabels": {
+              "show": "always",
+              "format": "0,0.[00]",
+              "enabled": true,
+              "placement": "inside",
+              "preventOverlap": true
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "off",
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Paris 2024": "#15607a",
+                "Athens 2004": "#bd9f97",
+                "Los Angeles 1984": "#e4c1af"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "series-padding": 40,
+            "show-color-key": true,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "Bdjn9hGqH9",
+                "bold": false,
+                "size": 14,
+                "text": "Italy and Germany tied as well, sharing ninth place.",
+                "align": "bl",
+                "width": 36.66648627775974,
+                "italic": false,
+                "position": {
+                  "x": "3.6142",
+                  "y": "19.0900",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": true,
+                "dx": 13,
+                "dy": 0,
+                "id": "d7JqdRm4Fa",
+                "bold": false,
+                "size": 14,
+                "text": "At the <b>1984 Los \nAngeles Olympics</b>, \nthe USA won more \nthan five times as \nmany gold medals \nas China.",
+                "align": "tl",
+                "width": 46.22652088387775,
+                "italic": false,
+                "position": {
+                  "x": "0.8779",
+                  "y": "79.9567",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "range-annotations": [
+              {
+                "id": "ktgxV0TTd5",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "opacity": 12,
+                "pattern": {
+                  "gap": 3,
+                  "type": "diagonal-up",
+                  "width": 3
+                },
+                "position": {
+                  "x0": "2.4063",
+                  "x1": "0.5973",
+                  "y0": "34.0300",
+                  "y1": "35.4133",
+                  "yAxis": "y"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 494,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "chart-height": 368,
+            "force-attribution": true,
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The USA and China tied for the most gold medals at the 2024 Olympics\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-jM3ep\" src=\"https://datawrapper.dwcdn.net/jM3ep/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"494\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"The USA and China tied for the most gold medals at the 2024 Olympics\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-jM3ep\" src=\"https://datawrapper.dwcdn.net/jM3ep/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"494\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:494px\" id=\"datawrapper-vis-jM3ep\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/jM3ep/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-jM3ep\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/jM3ep/full.png\" alt=\"The USA and China tied for the most gold medals at the 2024 Olympics (Grouped column chart)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "The USA and China tied for the most gold medals at the 2024 Olympics",
+        "publicId": "jM3ep",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "jM3ep",
+        "type": "grouped-column-chart",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-09-21T10:02:58.000Z",
+        "lastModifiedAt": "2026-09-21T10:34:25.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Country,🇺🇸 USA,🇨🇳 China,🇮🇹 Italy,🇯🇵 Japan,🇩🇪 Germany\nLos Angeles 1984,83,15,14,10,17\nAthens 2004,36,32,10,16,13\nParis 2024,40,40,12,20,12"
+}

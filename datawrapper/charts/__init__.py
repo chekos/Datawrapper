@@ -1,8 +1,15 @@
 from .area import AreaChart
-from .arrow import ArrowChart, ArrowRangeAnnotation, ArrowTextAnnotation
+from .arrow import (
+    ArrowChart,
+    ArrowRangeAnnotation,
+    ArrowTextAnnotation,
+    StoredConnectorArrowTextAnnotation,
+)
 from .bar import BarChart, BarOverlay
 from .base import BaseChart
+from .bullet_bar import BulletBarChart
 from .column import ColumnChart
+from .dot import DotPlot
 from .enums import (
     ArrowHead,
     ConnectorLineType,
@@ -33,7 +40,11 @@ from .enums import (
     ValueLabelMode,
     ValueLabelPlacement,
 )
-from .grouped_bar import GroupedBarChart, GroupedBarTextAnnotation
+from .grouped_bar import GroupedBarChart
+from .grouped_column import (
+    GroupedColumnChart,
+    GroupedColumnRangeAnnotation,
+)
 from .line import AreaFill, Line, LineChart, LineSymbol, LineValueLabel
 from .models import (
     Annotate,
@@ -62,6 +73,7 @@ from .models.range_annotations import (
 )
 from .models.text_annotations import (
     ConnectorLine,
+    RowTextAnnotation,
     StoredConnectorLine,
     StoredConnectorTextAnnotation,
     TextAnnotation,
@@ -76,8 +88,18 @@ from .multiple_column import (
     MultipleColumnYLineAnnotation,
     MultipleColumnYRangeAnnotation,
 )
+from .multiple_line import (
+    MultipleLineAreaFill,
+    MultipleLineChart,
+    MultipleLineSymbols,
+)
+from .range_plot import RangePlot
 from .scatter import ScatterPlot
+from .split_bar import SplitBarChart, SplitBarTextAnnotation
 from .stacked_bar import StackedBarChart
+from .stacked_column import (
+    StackedColumnChart,
+)
 
 __all__ = (
     "Annotate",
@@ -90,6 +112,7 @@ __all__ = (
     "BarChart",
     "BarOverlay",
     "BaseChart",
+    "BulletBarChart",
     "ColumnChart",
     "ColumnFormat",
     "ColumnFormatList",
@@ -101,13 +124,15 @@ __all__ = (
     "DataChangeList",
     "DateFormat",
     "Describe",
+    "DotPlot",
     "GridDisplay",
     "GridDisplayMixin",
     "GridFormatMixin",
     "GridLabelAlign",
     "GridLabelPosition",
     "GroupedBarChart",
-    "GroupedBarTextAnnotation",
+    "GroupedColumnChart",
+    "GroupedColumnRangeAnnotation",
     "Line",
     "LineChart",
     "LineDash",
@@ -124,21 +149,30 @@ __all__ = (
     "MultipleColumnXRangeAnnotation",
     "MultipleColumnYLineAnnotation",
     "MultipleColumnYRangeAnnotation",
+    "MultipleLineAreaFill",
+    "MultipleLineChart",
+    "MultipleLineSymbols",
     "NumberDivisor",
     "NumberFormat",
     "PlotHeightMode",
     "Publish",
     "PublishBlocks",
     "RangeAnnotation",
+    "RangePlot",
     "RegressionMethod",
     "ReplaceFlagsType",
+    "RowTextAnnotation",
     "ScatterAxisPosition",
     "ScatterGridLines",
     "ScatterPlot",
     "ScatterShape",
     "ScatterSize",
     "Sharing",
+    "SplitBarChart",
+    "SplitBarTextAnnotation",
     "StackedBarChart",
+    "StackedColumnChart",
+    "StoredConnectorArrowTextAnnotation",
     "StoredConnectorLine",
     "StoredConnectorTextAnnotation",
     "StrokeType",

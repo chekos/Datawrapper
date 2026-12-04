@@ -213,6 +213,94 @@
       }
     },
     {
+      "path": "bullet_bar/commute-by-travel-mode.json",
+      "type": "d3-bars-bullet",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/rLW9b/6/",
+      "version": 6,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 43,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "bullet_bar/olympics-excitement.json",
+      "type": "d3-bars-bullet",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/vquWw/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 60,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "bullet_bar/project-budget-overruns.json",
+      "type": "d3-bars-bullet",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Dig4F/4/",
+      "version": 4,
+      "captured": "2026-12-04",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 45,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "bullet_bar/web-tracking-reach.json",
+      "type": "d3-bars-bullet",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/jF4eR/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 15,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 77,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
       "path": "column/claims.json",
       "type": "column-chart",
       "source": "not recorded (captured before the manifest existed)",
@@ -272,6 +360,88 @@
           "custom-range-x",
           "custom-range-y",
           "highlighted-series"
+        ]
+      }
+    },
+    {
+      "path": "dot/energy-emissions.json",
+      "type": "d3-dot-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/gZ30Y/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 47,
+        "key_settings": [
+          "color-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "dot/germany-oldest.json",
+      "type": "d3-dot-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/0Y37z/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 13,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 39,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "dot/japan-age.json",
+      "type": "d3-dot-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/7mArd/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 15,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 61,
+        "key_settings": [
+          "color-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "dot/loneliness.json",
+      "type": "d3-dot-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/4UP9X/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 14,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 53,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags"
         ]
       }
     },
@@ -385,6 +555,110 @@
           "replace-flags",
           "rules",
           "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/continent-population-share.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Qs9Fl/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 2,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 134,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/fifa-revenue.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Vciwa/7/",
+      "version": 7,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 74,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/ai-dealmaking.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/fi7vm/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 2,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 84,
+        "key_settings": [
+          "color-by-column",
+          "compare",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/nurses-and-doctors.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/hfDPZ/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 7,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 165,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/olympic-gold-medals.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/jM3ep/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 98,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
         ]
       }
     },
@@ -574,6 +848,393 @@
       }
     },
     {
+      "path": "multiple_line/bike-sales.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/1yhSd/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 7,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 236,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/food-prices.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/vx22F/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 60,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 121,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "custom-ticks-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/german-age-groups.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/pjW2Z/5/",
+      "version": 5,
+      "captured": "2026-12-04",
+      "rows": 121,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 228,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "panels",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/german-election-results.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/4GBh0/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 20,
+      "exercises": {
+        "text_annotations": 7,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 212,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "custom-ticks-y",
+          "panels",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/humanities-degrees.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/05TMd/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 32,
+      "exercises": {
+        "text_annotations": 8,
+        "range_annotations": 4,
+        "overlays": 0,
+        "visualize_settings_set": 270,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "panels",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/memory-prices.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/3FUZl/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 597,
+      "exercises": {
+        "text_annotations": 5,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 152,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/tv-season-wait-times.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/MzDlU/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 75,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 9,
+        "overlays": 0,
+        "visualize_settings_set": 207,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/uk-house-prices.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Cyn53/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 287,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 112,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "range/long-research-no-cure.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/1v22s/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 7,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 52,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/pleistocene-to-holocene.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/7zT0z/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 3,
+        "overlays": 0,
+        "visualize_settings_set": 121,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/animal-hearing-ranges.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/C8ofU/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 48,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/berlin-summer-holidays.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/RksHX/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 21,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 46,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/pay-gap-highlighted.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/X385Y/12/",
+      "version": 12,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 61,
+        "key_settings": [
+          "base-color",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/uk-student-subjects.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ZuJpr/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 22,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 165,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/daylight-saving-opinions.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/d1crq/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 27,
+      "exercises": {
+        "text_annotations": 3,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 113,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "range/pay-gap-custom-axis.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/gnL2p/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 56,
+        "key_settings": [
+          "base-color",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "range/berlin-round-trip-prices.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/sYX3Y/4/",
+      "version": 4,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 73,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "range/vaccine-development.json",
+      "type": "d3-range-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/zgY4W/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 10,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 59,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
       "path": "scatter/automation.json",
       "type": "d3-scatter-plot",
       "source": "not recorded (captured before the manifest existed)",
@@ -671,6 +1332,179 @@
       }
     },
     {
+      "path": "split_bar/ai-gender-gap.json",
+      "type": "d3-bars-split",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/cnbJ1/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 91,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "split_bar/milk-impact.json",
+      "type": "d3-bars-split",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/bNcFM/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 46,
+        "key_settings": [
+          "color-by-column",
+          "highlighted-series",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "split_bar/movie-return.json",
+      "type": "d3-bars-split",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ZRMXD/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 11,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 59,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "split_bar/nobel-age.json",
+      "type": "d3-bars-split",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/v9jvW/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 9,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 76,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "split_bar/nobel-gender.json",
+      "type": "d3-bars-split",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/mX3uV/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 83,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "split_bar/population-pyramid.json",
+      "type": "d3-bars-split",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/1vSJX/3/",
+      "version": 3,
+      "captured": "2026-12-04",
+      "rows": 20,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 39,
+        "key_settings": [
+          "color-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "split_bar/social-networks.json",
+      "type": "d3-bars-split",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/S5J4A/6/",
+      "version": 6,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 32,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "replace-flags",
+          "rules",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "split_bar/time-alone.json",
+      "type": "d3-bars-split",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Aax9W/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 44,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "highlighted-series",
+          "replace-flags"
+        ]
+      }
+    },
+    {
       "path": "stacked_bar/candy.json",
       "type": "d3-bars-stacked",
       "source": "not recorded (captured before the manifest existed)",
@@ -750,6 +1584,87 @@
         "key_settings": [
           "color-by-column",
           "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "stacked_column/chart-types.json",
+      "type": "stacked-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/UjGL0/8/",
+      "version": 8,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 78,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x"
+        ]
+      }
+    },
+    {
+      "path": "stacked_column/government-spending-annotated.json",
+      "type": "stacked-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/6WoXe/7/",
+      "version": 7,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 89,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "stacked_column/government-spending.json",
+      "type": "stacked-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ltX1J/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 58,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "stacked_column/press-freedom.json",
+      "type": "stacked-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/wopGK/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 48,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
         ]
       }
     }

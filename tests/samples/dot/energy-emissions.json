@@ -1,0 +1,226 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": true,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "CSP": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Minimum": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "g",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Biopower": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Ocean Energy": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "2011 IPCC aggregated results of available literature",
+            "source-url": "http://www.ipcc-wg3.de/report/IPCC_SRREN_Annex_II.pdf",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Minimum",
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Maximum": "#dadada",
+                "Minimum": "#dadada",
+                "25th percentile": "#d8b88a",
+                "50th percentile": "#ae000b",
+                "75th percentile": "#d8b88a"
+              },
+              "palette": [],
+              "categoryOrder": [
+                "25th percentile",
+                "50th percentile",
+                "75th percentile",
+                "Maximum",
+                "Minimum"
+              ],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "show-color-key": true,
+            "color-by-column": true,
+            "group-by-column": false,
+            "highlight-range": true,
+            "label-alignment": "right",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "line-symbols-shape": "circle",
+            "stack-color-legend": false,
+            "value-label-format": "0.[00]a",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "hover",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 444,
+            "embed-height": 307,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 159,
+              "height": 77,
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 600,
+              "height": 289,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"How many grams of CO2 do different energy sources emit to produce one kWh?\" aria-label=\"Dot Plot\" id=\"datawrapper-chart-gZ30Y\" src=\"https://datawrapper.dwcdn.net/gZ30Y/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"307\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"How many grams of CO2 do different energy sources emit to produce one kWh?\" aria-label=\"Dot Plot\" id=\"datawrapper-chart-gZ30Y\" src=\"https://datawrapper.dwcdn.net/gZ30Y/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"444\" height=\"307\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:307px\" id=\"datawrapper-vis-gZ30Y\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/gZ30Y/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-gZ30Y\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/gZ30Y/full.png\" alt=\"How many grams of CO2 do different energy sources emit to produce one kWh? (Dot Plot)\" /></noscript></div>"
+            },
+            "chart-height": 209,
+            "embed-heights": {
+              "100": 549,
+              "200": 399,
+              "300": 349,
+              "400": 349,
+              "500": 324,
+              "700": 324,
+              "800": 299,
+              "900": 299,
+              "1000": 299
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "How many grams of CO<i style=\"font-style:normal;font-size:80%;vertical-align:sub;\">2</i> do different energy sources emit to produce one kWh?&nbsp;",
+        "publicId": "gZ30Y",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "gZ30Y",
+        "type": "d3-dot-plot",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:43:13.000Z",
+        "lastModifiedAt": "2026-11-10T09:06:59.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "values\tHydro\tWind\tNuclear\tGeothermal\tSolar\tGas\tOil\tCoal\nMinimum\t0\t2\t1\t6\t5\t290\t510\t675\n25th percentile\t3\t8\t8\t20\t29\t422\t722\t877\n50th percentile\t4\t12\t16\t45\t46\t469\t840\t1001\n75th percentile\t7\t20\t45\t57\t80\t548\t907\t1130\nMaximum\t43\t81\t220\t79\t217\t930\t1170\t1689"
+}

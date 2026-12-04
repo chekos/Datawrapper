@@ -1,0 +1,6 @@
+values	Hydro	Wind	Nuclear	Geothermal	Solar	Gas	Oil	Coal
+Minimum	0	2	1	6	5	290	510	675
+25th percentile	3	8	8	20	29	422	722	877
+50th percentile	4	12	16	45	46	469	840	1001
+75th percentile	7	20	45	57	80	548	907	1130
+Maximum	43	81	220	79	217	930	1170	1689

@@ -13,12 +13,19 @@ from datawrapper.charts import (
     ArrowChart,
     BarChart,
     BaseChart,
+    BulletBarChart,
     ColumnChart,
+    DotPlot,
     GroupedBarChart,
+    GroupedColumnChart,
     LineChart,
     MultipleColumnChart,
+    MultipleLineChart,
+    RangePlot,
     ScatterPlot,
+    SplitBarChart,
     StackedBarChart,
+    StackedColumnChart,
 )
 from datawrapper.charts.registry import CHART_CLASSES
 
@@ -303,6 +310,154 @@ def test_get_chart_grouped_bar_chart():
         assert result.chart_id == "group1"
 
 
+def test_get_chart_dot_plot():
+    """Test get_chart returns DotPlot for d3-dot-plot."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "dots1",
+        "title": "Median age",
+        "type": "d3-dot-plot",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(DotPlot, "get") as mock_dot_get,
+    ):
+        mock_dot_chart = DotPlot(title="Median age")
+        mock_dot_chart.chart_id = "dots1"
+        mock_dot_get.return_value = mock_dot_chart
+
+        result = get_chart(chart_id="dots1")
+
+        assert isinstance(result, DotPlot)
+        assert result.chart_id == "dots1"
+
+
+def test_get_chart_stacked_column_chart():
+    """Test get_chart returns StackedColumnChart (not ColumnChart) for stacked-column-chart."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "stkc1",
+        "title": "Spending",
+        "type": "stacked-column-chart",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(StackedColumnChart, "get") as mock_stacked_get,
+    ):
+        mock_stacked_chart = StackedColumnChart(title="Spending")
+        mock_stacked_chart.chart_id = "stkc1"
+        mock_stacked_get.return_value = mock_stacked_chart
+
+        result = get_chart(chart_id="stkc1")
+
+        assert isinstance(result, StackedColumnChart)
+        assert not isinstance(result, ColumnChart)
+        assert result.chart_id == "stkc1"
+
+
+def test_get_chart_split_bar_chart():
+    """Test get_chart returns SplitBarChart (not BarChart) for d3-bars-split."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "split1",
+        "title": "Population",
+        "type": "d3-bars-split",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(SplitBarChart, "get") as mock_split_get,
+    ):
+        mock_split_chart = SplitBarChart(title="Population")
+        mock_split_chart.chart_id = "split1"
+        mock_split_get.return_value = mock_split_chart
+
+        result = get_chart(chart_id="split1")
+
+        assert isinstance(result, SplitBarChart)
+        assert not isinstance(result, BarChart)
+        assert result.chart_id == "split1"
+
+
+def test_get_chart_grouped_column_chart():
+    """Test get_chart returns GroupedColumnChart (not ColumnChart) for grouped-column-chart."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "gcol1",
+        "title": "Gold medals",
+        "type": "grouped-column-chart",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(GroupedColumnChart, "get") as mock_grouped_get,
+    ):
+        mock_grouped_chart = GroupedColumnChart(title="Gold medals")
+        mock_grouped_chart.chart_id = "gcol1"
+        mock_grouped_get.return_value = mock_grouped_chart
+
+        result = get_chart(chart_id="gcol1")
+
+        assert isinstance(result, GroupedColumnChart)
+        assert not isinstance(result, ColumnChart)
+        assert result.chart_id == "gcol1"
+
+
+def test_get_chart_bullet_bar_chart():
+    """Test get_chart returns BulletBarChart (not BarChart) for d3-bars-bullet."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "bullet1",
+        "title": "Planned and actual costs",
+        "type": "d3-bars-bullet",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(BulletBarChart, "get") as mock_bullet_get,
+    ):
+        mock_bullet_chart = BulletBarChart(title="Planned and actual costs")
+        mock_bullet_chart.chart_id = "bullet1"
+        mock_bullet_get.return_value = mock_bullet_chart
+
+        result = get_chart(chart_id="bullet1")
+
+        assert isinstance(result, BulletBarChart)
+        assert not isinstance(result, BarChart)
+        assert result.chart_id == "bullet1"
+
+
+def test_get_chart_range_plot():
+    """Test get_chart returns RangePlot for d3-range-plot."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "range1",
+        "title": "Pay gap",
+        "type": "d3-range-plot",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(RangePlot, "get") as mock_range_get,
+    ):
+        mock_range_chart = RangePlot(title="Pay gap")
+        mock_range_chart.chart_id = "range1"
+        mock_range_get.return_value = mock_range_chart
+
+        result = get_chart(chart_id="range1")
+
+        assert isinstance(result, RangePlot)
+        assert result.chart_id == "range1"
+
+
 def test_get_chart_with_access_token():
     """Test get_chart passes access_token to both Datawrapper and chart class."""
     # Create a mock Datawrapper client
@@ -463,13 +618,34 @@ def test_get_chart_multiple_column_sample_without_mocked_get():
     assert result.chart_type == "multiple-columns"
 
 
-def test_get_chart_split_bars_falls_back_to_base_chart():
-    """Split bars have no dedicated class yet and must not raise a type mismatch."""
+def test_get_chart_multiple_line_sample_without_mocked_get():
+    """A real multiple-lines chart resolves to MultipleLineChart end to end."""
+    samples = Path(__file__).parent.parent / "samples" / "multiple_line"
+    with Path(samples / "bike-sales.json").open() as f:
+        chart_metadata = json.load(f)["chart"]["crdt"]["data"]
+    with Path(samples / "bike-sales.csv").open() as f:
+        csv = f.read()
+    mock_client = _mock_api_client(chart_metadata, csv)
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch("datawrapper.charts.base.Datawrapper", return_value=mock_client),
+        warnings.catch_warnings(),
+    ):
+        warnings.simplefilter("error", UserWarning)
+        result = get_chart(chart_id="test-id", access_token="test-token")
+
+    assert type(result) is MultipleLineChart
+    assert result.chart_type == "multiple-lines"
+
+
+def test_get_chart_table_falls_back_to_base_chart():
+    """Tables have no dedicated class yet and must not raise a type mismatch."""
     chart_metadata = {
         "id": "split123",
-        "type": "d3-bars-split",
-        "title": "Split bars",
-        "metadata": {"visualize": {"mirror-bars": True}},
+        "type": "tables",
+        "title": "A table",
+        "metadata": {"visualize": {"striped": True}},
     }
     mock_client = _mock_api_client(chart_metadata, "label,a,b\nx,1,2\n")
 
@@ -481,4 +657,4 @@ def test_get_chart_split_bars_falls_back_to_base_chart():
         result = get_chart(chart_id="split123", access_token="test-token")
 
     assert type(result) is BaseChart
-    assert result.chart_type == "d3-bars-split"
+    assert result.chart_type == "tables"

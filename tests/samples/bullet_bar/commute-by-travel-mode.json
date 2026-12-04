@@ -1,0 +1,278 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "n162xeq355",
+                "row": 0,
+                "time": 1617879348584,
+                "value": "Before the pandemic (2019-2020)",
+                "column": 1,
+                "ignored": false,
+                "previous": "2019-2020"
+              },
+              {
+                "id": "1uatequf6e",
+                "row": 0,
+                "time": 1617879364532,
+                "value": "During the pandemic (2020-2021)",
+                "column": 2,
+                "ignored": false,
+                "previous": "2020-2021"
+              },
+              {
+                "id": "aj6nfyo3ye",
+                "row": 0,
+                "time": 1617879389457,
+                "value": "<b>Before the pandemic</b> (2019-2020)",
+                "column": 1,
+                "ignored": false,
+                "previous": "Before the pandemic (2019-2020)"
+              },
+              {
+                "id": "24yjy8tyqn",
+                "row": 1,
+                "time": 1617879473940,
+                "value": "Public transport",
+                "column": 0,
+                "ignored": false,
+                "previous": "Train"
+              },
+              {
+                "id": "4weaxbf4ng",
+                "row": 0,
+                "time": 1617879917190,
+                "value": "<b>Before&nbsp;the&nbsp;pandemic</b> (2019-2020)",
+                "column": 1,
+                "ignored": false,
+                "previous": "<b>Before the pandemic</b> (2019-2020)"
+              },
+              {
+                "id": "2kgae1li1c",
+                "row": 0,
+                "time": 1617879939528,
+                "value": "<b>Before&nbsp;the&nbsp;pandemic</b> (2019—2020)",
+                "column": 1,
+                "ignored": false,
+                "previous": "<b>Before&nbsp;the&nbsp;pandemic</b> (2019-2020)"
+              },
+              {
+                "id": "km07qk6e35",
+                "row": 0,
+                "time": 1617879964935,
+                "value": "<b>During&nbsp;the&nbsp;pandemic</b> (2020—2021)",
+                "column": 2,
+                "ignored": false,
+                "previous": "During the pandemic (2020-2021)"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "2019-2020": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "2020-2021": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "Simon Jockers",
+            "aria-description": "This bar chart shows that before the pandemic, I primarily traveled by public transport. During the pandemic, I reduced travel by public transport by about 80%. During the pandemic, I also walked and biked slightly more than before.",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "2020-2021",
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": true,
+            "background": false,
+            "base-color": "#d4cdcf",
+            "fill-below": false,
+            "force-grid": false,
+            "base-color2": 1,
+            "line-dashes": {},
+            "line-widths": {},
+            "mirror-bars": false,
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "bottom",
+            "x-tick-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "palette": [],
+              "categoryOrder": [
+                "2019-2020",
+                "2020-2021"
+              ],
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "show-color-key": true,
+            "color-by-column": false,
+            "connector-lines": true,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "tooltip-x-format": "ll",
+            "value-label-mode": "left",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-percentages": false,
+            "independent-scales": false,
+            "line-symbols-shape": "circle",
+            "space-between-cols": 10,
+            "stack-color-legend": false,
+            "value-label-format": "0,0",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "area-fill-color-between": "#cccccc",
+            "tooltip-use-custom-formats": false,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {
+            "x": "Travel by",
+            "bars": "2019-2020",
+            "bars2": "2020-2021"
+          },
+          "publish": {
+            "embed-width": 550,
+            "embed-height": 192,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "159",
+              "height": "50",
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 600,
+              "height": 188,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Less commuting by train, more walking and cycling \" aria-label=\"Bullet Bars\" id=\"datawrapper-chart-rLW9b\" src=\"https://datawrapper.dwcdn.net/rLW9b/6/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"192\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Less commuting by train, more walking and cycling \" aria-label=\"Bullet Bars\" id=\"datawrapper-chart-rLW9b\" src=\"https://datawrapper.dwcdn.net/rLW9b/6/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"550\" height=\"192\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:192px\" id=\"datawrapper-vis-rLW9b\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/rLW9b/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-rLW9b\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/rLW9b/full.png\" alt=\"This bar chart shows that before the pandemic, I primarily traveled by public transport. During the pandemic, I reduced travel by public transport by about 80%. During the pandemic, I also walked and biked slightly more than before.\" /></noscript></div>"
+            },
+            "chart-height": 120.26666259765624,
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Less commuting by train, more walking and cycling&nbsp;",
+        "publicId": "rLW9b",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "rLW9b",
+        "type": "d3-bars-bullet",
+        "lastEditStep": 5,
+        "publishedAt": "2024-07-04T12:09:47.000Z",
+        "publicVersion": 6,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2021-04-08T10:10:39.000Z",
+        "lastModifiedAt": "2025-01-30T09:03:04.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Travel by,2019-2020,2020-2021\nTrain,20900,2700\nBike & walk,3600,4200\nCars,500,300"
+}

@@ -1,11 +1,15 @@
 """Range and line annotation models for Datawrapper charts."""
 
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from datawrapper.charts.enums import StrokeType, StrokeWidth
 from datawrapper.charts.models.settings import JsonObject
+from datawrapper.charts.models.text_annotations import (
+    flag_key_id,
+    read_annotation_entries,
+)
 
 
 class RangeAnnotation(BaseModel):
@@ -27,11 +31,42 @@ class RangeAnnotation(BaseModel):
         },
     )
 
-    #: The unique ID for this annotation (preserved during deserialization, auto-generated during serialization)
+    #: Extra keys, beyond the four positions and ``yAxis``, that a subclass reads
+    #: out of ``position`` (it writes them in its own ``_position``)
+    position_keys: ClassVar[tuple[str, ...]] = ()
+
+    #: The unique ID for this annotation, kept exactly as it was read
     id: str | None = Field(
         default=None,
-        description="The unique ID for this annotation (used as dict key, not included in serialized output)",
+        description=(
+            "The unique ID for this annotation. Written into the saved entry when "
+            "it is set, unless it was read from the key of a dictionary"
+        ),
     )
+
+    #: Whether the id is written into the saved entry
+    write_id: bool = Field(
+        default=True,
+        exclude=True,
+        description=(
+            "Whether the id is saved inside the entry. Reading a dictionary keyed "
+            "by annotation ID turns this off, because Datawrapper keeps that ID in "
+            "the key, not in the entry"
+        ),
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def mark_key_id(cls, data: object) -> object:
+        """Do not write back an ID that was read from a dictionary key.
+
+        Args:
+            data: The values the annotation is built from.
+
+        Returns:
+            The values, with ``write_id`` turned off for a ``DictKeyId``.
+        """
+        return flag_key_id(data)
 
     #: The axis of the annotation
     type: Literal["x", "y"] = Field(
@@ -199,16 +234,46 @@ class RangeAnnotation(BaseModel):
                 )
         return v
 
-    def serialize_model(self) -> JsonObject:
-        """Serialize the model to a dictionary for the Datawrapper API.
+    #: Which y axis the position is measured on (written only when set)
+    y_axis: str | None = Field(
+        default=None,
+        alias="yAxis",
+        description="Which y axis the annotation is measured on, such as 'y'. Not saved unless set",
+    )
 
-        Note: The 'id' field is not included in the output as it's used as the dict key.
-        Only includes position values that are not None.
+    #: Whether to show the annotation on desktop (written only when set)
+    show_desktop: bool | None = Field(
+        default=None,
+        alias="showDesktop",
+        description="Whether to show the annotation on desktop. Not saved unless set",
+    )
+
+    #: Whether to show the annotation on mobile (written only when set)
+    show_mobile: bool | None = Field(
+        default=None,
+        alias="showMobile",
+        description="Whether to show the annotation on mobile. Not saved unless set",
+    )
+
+    #: Whether Datawrapper's editor found the annotation valid (written only when set)
+    is_valid: bool | None = Field(
+        default=None,
+        alias="isValid",
+        description="Whether Datawrapper's editor found the annotation valid. Not saved unless set",
+    )
+
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block, before ``yAxis`` is added.
+
+        Subclasses with extra position keys (such as a group) extend this.
 
         Returns:
-            A dictionary in the format the Datawrapper API expects.
+            The positions that are not None.
+
+        Examples:
+            >>> RangeAnnotation(x0=1, x1=2)._position()
+            {'x0': 1, 'x1': 2}
         """
-        # Build position dict with only non-None values
         position: JsonObject = {}
         if self.x0 is not None:
             position["x0"] = self.x0
@@ -218,8 +283,32 @@ class RangeAnnotation(BaseModel):
             position["y0"] = self.y0
         if self.y1 is not None:
             position["y1"] = self.y1
+        return position
 
-        return {
+    def serialize_model(self) -> JsonObject:
+        """Serialize the model to a dictionary for the Datawrapper API.
+
+        Only includes position values that are not None. The ``id`` is written
+        when it is set, unless it was read from the key of a dictionary.
+        ``yAxis`` (inside ``position``), ``showDesktop``, ``showMobile`` and
+        ``isValid`` are written only when they are set.
+
+        Returns:
+            A dictionary in the format the Datawrapper API expects.
+
+        Examples:
+            >>> note = RangeAnnotation(x0=1, x1=2, id="r1", show_mobile=False)
+            >>> result = note.serialize_model()
+            >>> result["id"], result["showMobile"]
+            ('r1', False)
+            >>> "showMobile" in RangeAnnotation(x0=1, x1=2).serialize_model()
+            False
+        """
+        position = self._position()
+        if self.y_axis is not None:
+            position["yAxis"] = self.y_axis
+
+        result: JsonObject = {
             "type": self.type,
             "color": self.color,
             "display": self.display,
@@ -228,6 +317,15 @@ class RangeAnnotation(BaseModel):
             "strokeType": self.stroke_type,
             "strokeWidth": self.stroke_width,
         }
+        if self.id is not None and self.write_id:
+            result["id"] = self.id
+        if self.show_desktop is not None:
+            result["showDesktop"] = self.show_desktop
+        if self.show_mobile is not None:
+            result["showMobile"] = self.show_mobile
+        if self.is_valid is not None:
+            result["isValid"] = self.is_valid
+        return result
 
     @classmethod
     def deserialize_model(
@@ -235,61 +333,33 @@ class RangeAnnotation(BaseModel):
     ) -> list[JsonObject]:
         """Deserialize annotations from API response format.
 
-        Handles both dict format (UUID keys from API) and list format (from serialization).
+        Handles both dict format (UUID keys from API) and list format (an ``id``
+        inside each entry). A list entry keeps the ``id`` it carries. Besides
+        ``x0``, ``x1``, ``y0`` and ``y1``, the ``yAxis`` and every key named in
+        ``position_keys`` are lifted out of ``position``.
 
         Args:
             api_data: Dictionary mapping UUID keys to annotation data, list of annotation dicts, or None
 
         Returns:
             List of annotation dicts with 'id' field preserved and position flattened to x0/x1/y0/y1
+
+        Examples:
+            >>> RangeAnnotation.deserialize_model(
+            ...     [{"id": "r1", "position": {"x0": 1, "x1": 2, "yAxis": "y"}}]
+            ... )[0]["yAxis"]
+            'y'
         """
-        if not api_data:
-            return []
-
         result: list[JsonObject] = []
-
-        # Handle dict format (UUID keys from API)
-        if isinstance(api_data, dict):
-            for anno_id, anno_data in api_data.items():
-                # Create a copy to avoid modifying the original
-                anno_dict = {**anno_data, "id": anno_id}
-
-                # Flatten position object to x0/x1/y0/y1 fields if present
-                if "position" in anno_dict:
-                    position = anno_dict.pop("position")
-                    if isinstance(position, dict):
-                        if "x0" in position:
-                            anno_dict["x0"] = position["x0"]
-                        if "x1" in position:
-                            anno_dict["x1"] = position["x1"]
-                        if "y0" in position:
-                            anno_dict["y0"] = position["y0"]
-                        if "y1" in position:
-                            anno_dict["y1"] = position["y1"]
-
-                result.append(anno_dict)
-
-        # Handle list format (from serialization or other sources)
-        elif isinstance(api_data, list):
-            for anno_data in api_data:
-                # Create a copy to avoid modifying the original
-                anno_dict = {**anno_data}
-
-                # Flatten position object to x0/x1/y0/y1 fields if present
-                if "position" in anno_dict:
-                    position = anno_dict.pop("position")
-                    if isinstance(position, dict):
-                        if "x0" in position:
-                            anno_dict["x0"] = position["x0"]
-                        if "x1" in position:
-                            anno_dict["x1"] = position["x1"]
-                        if "y0" in position:
-                            anno_dict["y0"] = position["y0"]
-                        if "y1" in position:
-                            anno_dict["y1"] = position["y1"]
-
-                result.append(anno_dict)
-
+        for anno_dict in read_annotation_entries(api_data):
+            # Flatten position object to x0/x1/y0/y1 fields if present
+            if "position" in anno_dict:
+                position = anno_dict.pop("position")
+                if isinstance(position, dict):
+                    for key in ("x0", "x1", "y0", "y1", "yAxis", *cls.position_keys):
+                        if key in position:
+                            anno_dict[key] = position[key]
+            result.append(anno_dict)
         return result
 
 

@@ -1,3 +1,4 @@
+import math
 from collections.abc import Sequence
 
 from pydantic import JsonValue
@@ -30,9 +31,12 @@ class CustomTicks(BaseSerializer):
     def deserialize(ticks_str: str) -> list[int | float | str]:
         """Parse comma-separated string to list of ticks from API.
 
-        Each tick is read as a number when it is one: a whole number becomes an
-        ``int`` and any other number a ``float``. Text stays a string, and a
-        blank entry stays an empty string.
+        An entry becomes a number only when writing that number back gives the
+        very same text. So ``"20"`` becomes the int 20 and ``"1.5"`` the float
+        1.5, but ``"150e3"``, ``"1.50"`` and ``"1_000"`` stay text, exactly as
+        Datawrapper saved them. This keeps a chart read from Datawrapper and
+        saved again the same as the original. Spaces around an entry are
+        dropped, and a blank entry stays an empty string.
 
         Args:
             ticks_str: Comma-separated string of tick values
@@ -47,27 +51,38 @@ class CustomTicks(BaseSerializer):
             [2020, 2021, 2022]
             >>> CustomTicks.deserialize("0.5, 1.5, low, ")
             [0.5, 1.5, 'low', '']
+            >>> CustomTicks.deserialize("0, 150e3, 1.50")
+            [0, '150e3', '1.50']
             >>> CustomTicks.deserialize("")
             []
         """
         if not ticks_str:
             return []
+        return [CustomTicks._read_one(x.strip()) for x in ticks_str.split(",")]
 
-        result: list[int | float | str] = []
-        for x in ticks_str.split(","):
-            x = x.strip()
-            if not x:
-                result.append(x)
-                continue
+    @staticmethod
+    def _read_one(text: str) -> int | float | str:
+        """Read one entry as a number only if it is written the plain way.
+
+        Args:
+            text: One entry with no spaces around it.
+
+        Returns:
+            An int or float when writing it back gives ``text``, else ``text``.
+
+        Example:
+            >>> CustomTicks._read_one("42")
+            42
+            >>> CustomTicks._read_one("-0.25")
+            -0.25
+            >>> CustomTicks._read_one("1e6")
+            '1e6'
+        """
+        for kind in (int, float):
             try:
-                # Try to read it as a number
-                num = float(x)
-                # If it's a whole number, convert to int
-                if num.is_integer():
-                    result.append(int(num))
-                else:
-                    result.append(num)
+                number = kind(text)
             except ValueError:
-                # Keep as string if conversion fails
-                result.append(x)
-        return result
+                continue
+            if math.isfinite(number) and str(number) == text:
+                return number
+        return text

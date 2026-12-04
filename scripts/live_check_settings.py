@@ -207,7 +207,8 @@ def main(
         transport: A replacement for the real web layer (used by tests).
 
     Returns:
-        The exit code: 0 on success, 1 on an error, 2 when out of credits.
+        The exit code: 0 on success, 1 on an error, 2 without ``--yes`` or when
+        out of credits.
     """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("cases", type=Path, help="The JSON case file.")
@@ -217,10 +218,19 @@ def main(
         default=1,
         help="How many charts this run may create (default 1, the most it needs).",
     )
+    live_harness.add_yes_argument(parser)
     args = parser.parse_args(argv)
+    if not live_harness.require_yes(
+        args.yes,
+        f"create up to {args.budget} throwaway chart(s), change their settings, "
+        "draw them, then delete them",
+    ):
+        return 2
     try:
         spec = load_case_file(args.cases)
-        with live_harness.LiveSession(budget=args.budget, transport=transport) as live:
+        with live_harness.LiveSession(
+            budget=args.budget, transport=transport, confirmed=args.yes
+        ) as live:
             results = run_cases(live, spec)
     except live_harness.LiveError as error:
         return live_harness.report_error(error)

@@ -1,0 +1,533 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Destatis",
+            "source-url": "https://service.destatis.de/bevoelkerungspyramide/#!y=2012&v=2",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/DibDQ",
+              "auto": false
+            },
+            "sort": {
+              "by": "start",
+              "enabled": false,
+              "reverse": false
+            },
+            "lines": {
+              "Share of >60-year-olds": {
+                "width": "style2",
+                "repeat": {
+                  "color": "#2e2e2e",
+                  "enabled": true
+                }
+              },
+              "Share of &lt;30-year-olds": {
+                "width": "style2",
+                "repeat": {
+                  "color": "#2e2e2e",
+                  "enabled": true
+                }
+              },
+              "Share of >60-year-old men": {
+                "dash": "style1",
+                "repeat": {
+                  "dash": "style2",
+                  "color": "#699ec6",
+                  "enabled": true
+                }
+              },
+              "Share of >60-year-old women": {
+                "repeat": {
+                  "dash": "style3",
+                  "color": 8,
+                  "enabled": true
+                }
+              },
+              "Share of &lt;30-year-old men": {
+                "dash": "style1",
+                "repeat": {
+                  "dash": "style2",
+                  "color": "#699ec6",
+                  "enabled": true
+                }
+              },
+              "Share of &lt;30-year-old women": {
+                "repeat": {
+                  "dash": "style3",
+                  "color": 8,
+                  "enabled": true
+                }
+              }
+            },
+            "rules": false,
+            "thick": false,
+            "panels": {
+              "Males older than 60": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Females older than 60": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Males younger than 30": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Females younger than 30": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Share of >60-year-old men": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Share of >60-year-old women": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Share of &lt;30-year-old men": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Share of >60-year-old women1": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Share of &lt;30-year-old women": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              },
+              "Share of &lt;30-year-old women1": {
+                "showOnMobile": false,
+                "showOnDesktop": false
+              }
+            },
+            "x-grid": "ticks",
+            "y-grid": "on",
+            "basemap": "europe-sovereign-states",
+            "scale-y": "linear",
+            "symbols": {
+              "on": "both",
+              "size": 3.5,
+              "shape": "circle",
+              "style": "fill",
+              "enabled": false,
+              "opacity": 1,
+              "onRepeatedLines": true
+            },
+            "areaFill": {
+              "to": "--zero-baseline--",
+              "color": 0,
+              "enabled": false,
+              "opacity": 0.12,
+              "useLineColor": false,
+              "colorNegative": "#E31A1C",
+              "useMixedColors": false
+            },
+            "labeling": "right",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 0,
+            "force-grid": false,
+            "gridLayout": "fixedCount",
+            "line-widths": {},
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "map-type-set": true,
+            "range-extent": "nice",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "auto",
+            "y-grid-format": "0.[0]%",
+            "y-grid-labels": "inside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Males older than 60": 8,
+                "Females older than 60": 8,
+                "Males younger than 30": 2,
+                "Share of >60-year-olds": "#2e312d",
+                "Females younger than 30": 2,
+                "Share of &lt;30-year-olds": "#2c3230",
+                "Share of >60-year-old women": 8,
+                "Share of &lt;30-year-old women": 8,
+                "Total population older than 60": 8,
+                "Total population younger than 30": 2
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "1940",
+              "2070"
+            ],
+            "custom-range-y": [
+              "10",
+              ""
+            ],
+            "custom-ticks-x": "1950,2000,2050",
+            "custom-ticks-y": "",
+            "show-color-key": false,
+            "color-by-column": false,
+            "connector-lines": true,
+            "gridColumnCount": 2,
+            "group-by-column": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "colorPanelTitles": true,
+            "panelSortIndexes": {
+              "Share of >60-year-olds": 2,
+              "Share of &lt;30-year-olds": 4,
+              "Share of >60-year-old men": 5,
+              "Share of >60-year-old women": 1,
+              "Share of &lt;30-year-old men": 3,
+              "Share of >60-year-old women1": 3,
+              "Share of &lt;30-year-old women": 0,
+              "Share of &lt;30-year-old women1": 2
+            },
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "lQKUirQWRS",
+                "bold": false,
+                "size": 11,
+                "text": "Projection",
+                "align": "bl",
+                "width": 26.895565092989987,
+                "italic": true,
+                "position": {
+                  "x": "2027/01/15 04:38",
+                  "y": "11.2554",
+                  "plot": "Share of >60-year-olds"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": -125,
+                "id": "2EpOAjwygh",
+                "bold": false,
+                "size": 12,
+                "text": "Since 2011, there are more &gt;60-year-old than &lt;30-year-old women.",
+                "align": "tl",
+                "color": "#d06a00",
+                "width": 33.864108814730514,
+                "italic": false,
+                "position": {
+                  "x": "2010/07/02 18:04",
+                  "y": "29.0529",
+                  "plot": "Share of >60-year-olds"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": true,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 8,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 27,
+                "dy": -18.5,
+                "id": "ytnXlcFF2g",
+                "bold": false,
+                "size": 10,
+                "text": "Men younger than 30 years",
+                "align": "tl",
+                "color": "#18a1cd",
+                "width": 24.058495374530576,
+                "italic": false,
+                "position": {
+                  "x": "1978/05/08 01:47",
+                  "y": "45.2739",
+                  "plot": "Share of &lt;30-year-olds"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": -2,
+                "dy": 25.5,
+                "id": "gyhryEyWsn",
+                "bold": false,
+                "size": 10,
+                "text": "Men older than 60 years",
+                "align": "tl",
+                "color": "#18a1cd",
+                "width": 23.71307223117997,
+                "italic": false,
+                "position": {
+                  "x": "2002/11/29 19:40",
+                  "y": "21.5231",
+                  "plot": "Share of &lt;30-year-olds"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 1,
+                "dy": -17.5,
+                "id": "jo9AI5eUML",
+                "bold": false,
+                "size": 10,
+                "text": "Women older than 60 years",
+                "align": "br",
+                "color": "#d06a00",
+                "width": 27.732984859443707,
+                "italic": false,
+                "position": {
+                  "x": "1992/08/17 20:46",
+                  "y": "24.5246",
+                  "plot": "Share of >60-year-olds"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": -20,
+                "dy": 18.5,
+                "id": "y1JFBVb7G8",
+                "bold": false,
+                "size": 10,
+                "text": "Women younger than 30 years",
+                "align": "tl",
+                "color": "#d06a00",
+                "width": 26.26096656995965,
+                "italic": false,
+                "position": {
+                  "x": "1956/04/03 10:12",
+                  "y": "40.0148",
+                  "plot": "Share of >60-year-olds"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              }
+            ],
+            "tooltip-x-format": "YYYY",
+            "y-grid-subdivide": true,
+            "axis-label-format": "",
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "gridRowHeightMode": "ratio",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [
+              {
+                "id": "PKjifsB-E0",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "isValid": true,
+                "opacity": 10,
+                "position": {
+                  "x0": "2022",
+                  "x1": "2070",
+                  "y0": "16.2948",
+                  "y1": "16.6782",
+                  "plot": "Share of >60-year-olds"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1,
+                "showInAllPlots": true
+              }
+            ],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "gridColumnMinWidth": 200,
+            "gridRowHeightFixed": 227,
+            "gridRowHeightRatio": 0.83,
+            "independentYScales": false,
+            "line-symbols-shape": "circle",
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": true,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 1,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "independentYScalesRounded": true,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 620,
+            "embed-height": 389,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Since 2022, more Germans have been over 60 than under 30. For women, that's been true since 2011.\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-pjW2Z\" src=\"https://datawrapper.dwcdn.net/pjW2Z/5/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"389\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Since 2022, more Germans have been over 60 than under 30. For women, that's been true since 2011.\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-pjW2Z\" src=\"https://datawrapper.dwcdn.net/pjW2Z/5/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"620\" height=\"389\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:389px\" id=\"datawrapper-vis-pjW2Z\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/pjW2Z/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-pjW2Z\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/pjW2Z/full.png\" alt=\"Since 2022, more Germans have been over 60 than under 30. For women, that's been true since 2011. (Small multiple line chart)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 589,
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Since 2022, more Germans have been over 60 than under 30. For women, that's been true since 2011.",
+        "publicId": "pjW2Z",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "pjW2Z",
+        "type": "multiple-lines",
+        "lastEditStep": 5,
+        "publishedAt": "2025-02-03T13:09:52.000Z",
+        "publicVersion": 5,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-02-05T08:09:57.000Z",
+        "lastModifiedAt": "2026-06-17T14:31:07.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "year\tShare of <30-year-old women\tShare of >60-year-old women\tShare of <30-year-old men\tShare of >60-year-old men\tShare of <30-year-olds\tShare of >60-year-olds\n1950\t41.99925102\t15.19366574\t47.45948314\t13.81640698\t44.51590575\t14.55887867\n1951\t41.50637188\t15.60912017\t47.43462327\t13.98223492\t44.2415992\t14.85849395\n1952\t41.13206548\t15.97181756\t47.52383597\t14.06399457\t44.08448898\t15.0905748\n1953\t40.86894624\t16.33492394\t47.72789949\t14.12287421\t44.04103959\t15.31190658\n1954\t40.63098769\t16.72484842\t47.92973269\t14.21177617\t44.01014871\t15.56135034\n1955\t40.36220143\t17.11702294\t47.98996494\t14.28787329\t43.899089\t15.8051857\n1956\t40.17302399\t17.54882684\t48.0776853\t14.42726912\t43.82752594\t16.1056608\n1957\t40.00521037\t18.00182363\t47.90268963\t14.66606225\t43.66142008\t16.45750262\n1958\t39.94615862\t18.41996273\t47.89664361\t14.85972634\t43.63260263\t16.76916883\n1959\t39.95933809\t18.80999562\t47.97542006\t15.04779434\t43.68167845\t17.06298333\n1960\t40.01126068\t19.1789937\t48.07031961\t15.205588\t43.76529454\t17.32812009\n1961\t39.90235468\t19.7274068\t47.96459146\t15.6018869\t43.66074822\t17.80420264\n1962\t40.16813511\t20.11562445\t48.21695617\t15.78281376\t43.93073686\t18.09015501\n1963\t40.47607116\t20.43848659\t48.49726776\t15.93237705\t44.23153799\t18.32875836\n1964\t40.55591596\t20.85433405\t48.38791428\t16.10959367\t44.23542485\t18.62523316\n1965\t40.56603774\t21.16575051\t48.2712581\t16.241551\t44.19482034\t18.84669295\n1966\t40.54260134\t21.53187721\t48.13024746\t16.35826337\t44.11688177\t19.09476478\n1967\t40.42657514\t21.95391027\t47.91160892\t16.59126021\t43.94844103\t19.43067058\n1968\t40.32104608\t22.26586324\t47.66137856\t16.58369803\t43.78151152\t19.58711042\n1969\t40.13288714\t22.56171492\t47.29693238\t16.47494059\t43.52242238\t19.68187045\n1970\t39.65429217\t22.91104466\t46.54682297\t16.59582532\t42.91533239\t19.92314589\n1971\t39.47139123\t23.13631523\t46.18421053\t16.50644468\t42.65364835\t19.99338052\n1972\t39.45341735\t23.449458\t46.06149733\t16.51336898\t42.58890397\t20.15833344\n1973\t39.36559969\t23.73698419\t45.87514974\t16.43551178\t42.45885672\t20.26741553\n1974\t39.21289482\t24.04989986\t45.62087663\t16.46411496\t42.25425319\t20.44953221\n1975\t39.28657975\t24.08035671\t45.67058254\t16.27463104\t42.31313324\t20.37978717\n1976\t39.28536704\t23.83811376\t45.65809706\t15.88119453\t42.30587273\t20.06674424\n1977\t39.18007644\t23.52898216\t45.4987309\t15.44796673\t42.17587792\t19.69760981\n1978\t39.05869163\t23.22072731\t45.3367526\t14.97368066\t42.03758021\t19.30757112\n1979\t38.87819028\t23.22355752\t45.12743225\t14.75092176\t41.8482988\t19.19672551\n1980\t38.71258433\t23.52224847\t44.97027157\t14.70084097\t41.69292192\t19.32089238\n1981\t38.52263314\t23.80012669\t44.69121267\t14.73027935\t41.46241934\t19.47767094\n1982\t38.24649641\t24.04902583\t44.31482971\t14.76535264\t41.13843165\t19.62478274\n1983\t37.94243723\t24.22535211\t43.90985128\t14.73791787\t40.78684238\t19.70310737\n1984\t37.59376307\t24.4558668\t43.4841287\t14.74843446\t40.40201264\t19.82781917\n1985\t37.32416919\t24.63478925\t43.10186684\t14.81061832\t40.08189439\t19.94566127\n1986\t37.1042842\t24.70005666\t42.74113313\t14.87805534\t39.7994343\t20.00385703\n1987\t36.72216056\t24.784807\t41.95154598\t15.13585865\t39.22978177\t20.15789474\n1988\t36.54601709\t24.7790001\t41.6317103\t15.35867891\t38.98966705\t20.25258324\n1989\t36.36075409\t24.71038704\t41.29362372\t15.5156127\t38.73699645\t20.28111688\n1990\t36.10404092\t24.66002473\t40.88311688\t15.7038961\t38.41109425\t20.33653906\n1991\t35.72100881\t24.5782551\t40.34346919\t15.84489817\t37.95749558\t20.35279169\n1992\t35.33533293\t24.45830834\t39.82697201\t15.92875318\t37.51528249\t20.31861686\n1993\t34.80153037\t24.3591583\t39.131535\t16.06862695\t36.90525953\t20.3312105\n1994\t34.20298849\t24.53334606\t38.31504603\t16.50145037\t36.2023081\t20.62816566\n1995\t33.64608387\t24.75650704\t37.56685499\t16.95166353\t35.55452345\t20.95749102\n1996\t33.10744941\t25.00653875\t36.83894381\t17.44212239\t34.92537677\t21.32127006\n1997\t32.5567574\t25.32033757\t36.14972995\t18.00360072\t34.30785917\t21.75439024\n1998\t32.02483763\t25.74167916\t35.46645335\t18.64563544\t33.70308519\t22.28140961\n1999\t31.59983838\t26.20207734\t34.8781522\t19.34598788\t33.19945475\t22.85672557\n2000\t31.26380543\t26.68930955\t34.38752895\t20.06374978\t32.7887187\t23.4548991\n2001\t30.99627494\t27.27121741\t34.01629166\t20.73461481\t32.47181877\t24.07751204\n2002\t30.81811714\t27.41759545\t33.74572321\t21.09138692\t32.24934549\t24.32488122\n2003\t30.71265895\t27.60723097\t33.56964033\t21.48080212\t32.10982484\t24.61118856\n2004\t30.59519005\t27.80560765\t33.36473388\t21.84982275\t31.95003638\t24.89206888\n2005\t30.46423732\t27.71161663\t33.1762722\t21.90506894\t31.79153569\t24.86983117\n2006\t30.27177667\t27.76123669\t32.91381194\t22.09810347\t31.5655123\t24.98814835\n2007\t30.07945787\t27.92001718\t32.67004521\t22.39032146\t31.34866059\t25.21086134\n2008\t29.85974822\t28.14369824\t32.44589445\t22.7330461\t31.12711296\t25.49215842\n2009\t29.59690779\t28.47814083\t32.17779774\t23.18308875\t30.86232425\t25.88196424\n2010\t29.27592767\t28.86416721\t31.83295824\t23.64591148\t30.53030582\t26.30429716\n2011\t29.10603922\t29.17660227\t31.89395871\t24.04282437\t30.46758291\t26.66940544\n2012\t28.96400778\t29.40904669\t31.71648424\t24.33654164\t30.31044635\t26.92771159\n2013\t28.85222033\t29.61659791\t31.60755366\t24.58983239\t30.20169128\t27.15465475\n2014\t28.8187225\t29.82931193\t31.60035145\t24.81235095\t30.18338116\t27.36800621\n2015\t28.95924344\t29.89534828\t32.04077603\t24.75687417\t30.4784852\t27.3620035\n2016\t28.95158398\t30.09444112\t32.06870285\t25.03132909\t30.48883934\t27.59748915\n2017\t28.88745858\t30.31061527\t31.91900891\t25.34766428\t30.38300339\t27.86225889\n2018\t28.77321475\t30.55667848\t31.72065321\t25.6596773\t30.22765599\t28.14020718\n2019\t28.64772485\t30.89795628\t31.54149812\t26.07095862\t30.07563096\t28.51611817\n2020\t28.44358993\t31.30147879\t31.28427621\t26.52643381\t29.84511039\t28.94559623\n2021\t28.45861987\t31.65994783\t31.29033044\t26.92916454\t29.8557132\t29.32590074\n2022\t28.5757803\t31.8258506\t31.43554782\t27.2410792\t29.98334127\t29.56925274\n2023\t28.49711795\t32.30470031\t31.33176949\t27.75265411\t29.89206107\t30.06462055\n2024\t28.4606373\t32.78584817\t31.25377972\t28.27596217\t29.83491829\t30.56689558\n2025\t28.44154931\t33.24038709\t31.18042784\t28.76052657\t29.78893108\t31.03653528\n2026\t28.3809122\t33.69427647\t31.07447221\t29.244141\t29.70584733\t31.50529951\n2027\t28.30878904\t34.10092862\t30.92746039\t29.68697001\t29.59674921\t31.92997927\n2028\t28.26030837\t34.47935979\t30.82407722\t30.07469564\t29.5211402\t32.31319697\n2029\t28.21904292\t34.7969084\t30.72646045\t30.41081921\t29.45207933\t32.64002483\n2030\t28.16954415\t35.02610905\t30.65402383\t30.6491612\t29.3912295\t32.8738463\n2031\t28.14840989\t35.22261484\t30.61075395\t30.82505357\t29.35914936\t33.06032521\n2032\t28.137905\t35.31632725\t30.59770676\t30.90753842\t29.34734367\t33.14860796\n2033\t28.13231504\t35.33445251\t30.59208918\t30.90255708\t29.34169882\t33.15544658\n2034\t28.12329708\t35.35906366\t30.58869644\t30.88267718\t29.33538891\t33.15828777\n2035\t28.11387055\t35.35068142\t30.58092713\t30.8706541\t29.32670256\t33.14825097\n2036\t28.11525924\t35.39629286\t30.57045824\t30.87808239\t29.32217128\t33.17525798\n2037\t28.09310312\t35.46456167\t30.54397434\t30.91895892\t29.29777972\t33.2302618\n2038\t28.06262699\t35.54440062\t30.51962506\t30.9672792\t29.27019011\t33.29484125\n2039\t28.05146883\t35.64719413\t30.49990081\t31.03798849\t29.25470985\t33.38207697\n2040\t28.02786452\t35.81551766\t30.46894425\t31.16017704\t29.22734826\t33.52800313\n2041\t28.03333173\t35.96406724\t30.47999003\t31.29285625\t29.23542455\t33.66900658\n2042\t28.01323384\t36.14190152\t30.45587537\t31.43364425\t29.21324848\t33.828841\n2043\t27.99021626\t36.27006999\t30.42311454\t31.54423014\t29.18535311\t33.94854862\n2044\t27.94860585\t36.40338094\t30.37484277\t31.66540881\t29.14040681\t34.07602383\n2045\t27.89485224\t36.53616586\t30.31343058\t31.78973401\t29.0828406\t34.20475252\n2046\t27.80927709\t36.70511755\t30.22378614\t31.95281252\t28.99527481\t34.37080328\n2047\t27.73010347\t36.8729466\t30.1384127\t32.15238095\t28.91306246\t34.55420965\n2048\t27.67281673\t37.0602706\t30.06267835\t32.37107623\t28.84677964\t34.75681494\n2049\t27.62706425\t37.21705216\t30.0084358\t32.57751988\t28.79693583\t34.9378375\n2050\t27.60107015\t37.39347998\t29.95896384\t32.79558861\t28.75954535\t35.13445399\n2051\t27.5489148\t37.45120951\t29.90401688\t32.91474743\t28.70618583\t35.22204239\n2052\t27.5658141\t37.47972551\t29.91402236\t32.99166043\t28.71989442\t35.27396391\n2053\t27.57921102\t37.4902943\t29.9207295\t33.06046319\t28.73024565\t35.312695\n2054\t27.5833459\t37.46417258\t29.91630712\t33.12366793\t28.73044678\t35.32997649\n2055\t27.59325627\t37.44384433\t29.91368295\t33.17599812\t28.73449704\t35.34481653\n2056\t27.60001013\t37.44521294\t29.90346127\t33.26269524\t28.73323551\t35.38754601\n2057\t27.61049794\t37.47011851\t29.88557031\t33.37882526\t28.73010953\t35.45670593\n2058\t27.6094448\t37.47287811\t29.87836984\t33.47462089\t28.72639614\t35.50460737\n2059\t27.60626169\t37.44715739\t29.85819536\t33.5472286\t28.71521456\t35.526658\n2060\t27.60792986\t37.4276825\t29.83659525\t33.61052994\t28.70580561\t35.54729289\n2061\t27.61894932\t37.37485809\t29.82232491\t33.61485141\t28.70473374\t35.52199348\n2062\t27.62129136\t37.31424429\t29.80292943\t33.60852197\t28.69670237\t35.48755514\n2063\t27.62337662\t37.23896104\t29.79092681\t33.56919708\t28.69218312\t35.4294216\n2064\t27.6375101\t37.1896089\t29.7898541\t33.56980324\t28.69913117\t35.40417778\n2065\t27.64622863\t37.13083477\t29.77107431\t33.54982421\t28.69456987\t35.36406128\n2066\t27.64947967\t37.07305565\t29.76754197\t33.5315325\t28.694717\t35.32535815\n2067\t27.64984227\t37.05047319\t29.77047765\t33.54910052\t28.69656669\t35.32223065\n2068\t27.65475061\t37.04260255\t29.75530621\t33.57577396\t28.69175221\t35.33109975\n2069\t27.6582245\t37.01951039\t29.74819071\t33.57547502\t28.69015913\t35.31899517\n2070\t27.66628668\t37.01386496\t29.7491916\t33.60506508\t28.69488205\t35.33050643"
+}

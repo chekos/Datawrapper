@@ -1,3 +1,5 @@
+from collections.abc import Mapping
+
 from pydantic import JsonValue
 
 from datawrapper.charts.models.settings import InitData, JsonObject, SettingsReader
@@ -10,7 +12,7 @@ class ColorCategory(BaseSerializer):
 
     @staticmethod
     def serialize(
-        color_map: dict[str, str],
+        color_map: Mapping[str, str | int],
         category_labels: dict[str, str] | None = None,
         category_order: list[str] | None = None,
         exclude_from_key: list[str] | None = None,
@@ -18,7 +20,7 @@ class ColorCategory(BaseSerializer):
         """Convert color category data to API format.
 
         Args:
-            color_map: Mapping of layer names to colors
+            color_map: Mapping of layer names to colors (hex text or a palette number)
             category_labels: Optional mapping of category names to display labels
             category_order: Optional list defining category order in chart and legend
             exclude_from_key: Optional list of columns to exclude from color key

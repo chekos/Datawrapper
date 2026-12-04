@@ -1,0 +1,361 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "charset-fixed": true,
+            "column-format": {
+              "1950": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "%",
+                "number-format": "n0",
+                "number-prepend": ""
+              },
+              "2017": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "%",
+                "number-format": "n0",
+                "number-prepend": ""
+              },
+              "2030": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "%",
+                "number-format": "n0",
+                "number-prepend": ""
+              },
+              "2050": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "%",
+                "number-format": "n0",
+                "number-prepend": ""
+              },
+              "2100": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "%",
+                "number-format": "n0",
+                "number-prepend": ""
+              },
+              "Asia": {
+                "ignore": true,
+                "number-format": "n0",
+                "number-divisor": 0
+              },
+              "Oceania": {
+                "ignore": true,
+                "number-format": "n2",
+                "number-divisor": 0
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "UN World Population Prospects, 2017",
+            "source-url": "https://esa.un.org/unpd/wpp/Publications/Files/WPP2017_KeyFindings.pdf",
+            "intro": "<strong>Share of the world population in Asia and Africa</strong>, in 1950, 2017, 2030, 2050 and 2100, according to the UN World Population Prospect from 2017. ",
+            "byline": "Lisa Charlotte Muth, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "computed-columns": []
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/Qs9Fl",
+              "auto": false
+            },
+            "rules": false,
+            "thick": false,
+            "margin": "0",
+            "x-grid": "off",
+            "y-grid": "ticks",
+            "padding": "5",
+            "scale-y": "linear",
+            "sort-by": "first",
+            "category": "direct",
+            "labeling": "top",
+            "overlays": [],
+            "color-key": {
+              "Asia": {
+                "id": "Asia",
+                "col": "#70b5f6",
+                "color": "#70b5f6",
+                "label": "Asia"
+              },
+              "bars": {
+                "id": "bars",
+                "color": "#18a1cd",
+                "label": "bars",
+                "def_lbl": "X.1"
+              },
+              "Africa": {
+                "id": "Africa",
+                "col": "#d62728",
+                "color": "#d62728",
+                "label": "Africa"
+              },
+              "Europe": {
+                "id": "Europe",
+                "col": "#ffd500",
+                "color": "#ffd500",
+                "label": "Europe"
+              },
+              "Europe ": {
+                "id": "Europe ",
+                "col": "#fdd62e",
+                "color": "#fdd62e",
+                "label": "Europe "
+              },
+              "Oceania": {
+                "id": "Oceania",
+                "col": "#e0e0e0",
+                "color": "#e0e0e0",
+                "label": "Oceania"
+              },
+              "Oceania ": {
+                "id": "Oceania ",
+                "col": "#dfd8c9",
+                "color": "#dfd8c9",
+                "label": "undefined, Latin America and the Caribbean",
+                "def_lbl": "undefined, Latin America and the Caribbean"
+              },
+              "Asia and Oceania": {
+                "id": "Asia and Oceania",
+                "col": "#ffbf57",
+                "color": "#ffbf57",
+                "label": "Asia and Oceania"
+              },
+              "Northern America": {
+                "id": "Northern America",
+                "col": "#c9c2b3",
+                "color": "#c9c2b3",
+                "label": "undefined, Northern America ",
+                "def_lbl": "undefined, Northern America "
+              },
+              "Northern America ": {
+                "col": "#c9c2b3",
+                "hide": true,
+                "color": "#c9c2b3",
+                "label": "Northern America "
+              },
+              "Latin America and the Caribbean": {
+                "col": "#dfd8c9",
+                "hide": true,
+                "color": "#dfd8c9",
+                "label": "Latin America and the Caribbean"
+              },
+              "Latin America and the Caribbean ": {
+                "id": "Latin America and the Caribbean ",
+                "col": "#dfd7c9",
+                "color": "#dfd7c9",
+                "label": "Latin America and the Caribbean "
+              }
+            },
+            "normalize": true,
+            "sort-bars": "keep",
+            "background": false,
+            "base-color": 2,
+            "grid-lines": "show",
+            "sort-areas": "keep",
+            "bar-padding": 60,
+            "grid-labels": "outside",
+            "label-space": 30,
+            "sort-arrows": "keep",
+            "sort-values": false,
+            "stack-areas": true,
+            "swap-labels": false,
+            "valueLabels": {
+              "show": "always",
+              "format": "0,0.[00]",
+              "enabled": true,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "area-opacity": "0.95",
+            "block-labels": false,
+            "connect-bars": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "fill-between": false,
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "value-labels": "show",
+            "interpolation": "monotone-x",
+            "margin-mobile": 10,
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "off",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0%",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "color-key"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Asia": "#ffca76",
+                "Africa": "#30738e",
+                "Europe": "#ffd500",
+                "Europe ": "#fdd62e",
+                "Oceania": "#e0e0e0",
+                "Oceania ": "#dfd8c9",
+                "Asia and Oceania": "#ffbf57",
+                "Northern America": "#c9c2b3",
+                "Northern America ": "#c9c2b3",
+                "rest of the world": "#dadada",
+                "Latin America and the Caribbean": "#dfd8c9",
+                "Latin America and the Caribbean ": "#dfd7c9"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "outside-labels": true,
+            "padding-mobile": 35,
+            "plotHeightMode": "fixed",
+            "series-padding": 20,
+            "show-arrow-key": true,
+            "show-color-key": true,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "direct-labeling": false,
+            "highlight-range": false,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "plotHeightFixed": 246,
+            "plotHeightRatio": 0.5,
+            "range-end-color": 3,
+            "same-as-desktop": true,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "group-slice-after": "5",
+            "hide-value-labels": false,
+            "range-annotations": [],
+            "range-start-color": 0,
+            "label-space-mobile": 30,
+            "line-symbols-shape": "circle",
+            "range-value-labels": "none",
+            "stack-color-legend": false,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "grid-label-position": "left",
+            "area-separator-color": "background",
+            "area-separator-lines": false,
+            "compact-group-labels": false,
+            "reverse-color-legend": false,
+            "area-fill-color-below": "#cccccc",
+            "ignore-missing-values": false,
+            "value-label-alignment": "left",
+            "value-labels-position": "inside",
+            "direct-labeling-mobile": "always",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 492,
+            "embed-height": 455,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "text": "#000000",
+            "background": "#ffffff",
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Asia loses population share, Africa gains\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-Qs9Fl\" src=\"https://datawrapper.dwcdn.net/Qs9Fl/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"455\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Asia loses population share, Africa gains\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-Qs9Fl\" src=\"https://datawrapper.dwcdn.net/Qs9Fl/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"492\" height=\"455\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:455px\" id=\"datawrapper-vis-Qs9Fl\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Qs9Fl/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Qs9Fl\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Qs9Fl/full.png\" alt=\"Asia loses population share, Africa gains (Grouped column chart)\" /></noscript></div>"
+            },
+            "chart-height": 329,
+            "embed-heights": {
+              "100": 765,
+              "200": 585,
+              "300": 542,
+              "400": 525,
+              "500": 482,
+              "700": 482,
+              "800": 482,
+              "900": 465,
+              "1000": 465
+            },
+            "onetime-access-token": "Al9CdcBk53SBtqz2lwJAKhejaw8nWEA1"
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "<b style=\"background:#FFC13E; color:#000; padding:1px 4px\">Asia</b> loses population share, <b style=\"background:#30738e; color:#fff; padding:1px 4px\">Africa</b> gains",
+        "publicId": "Qs9Fl",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "Qs9Fl",
+        "type": "grouped-column-chart",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-09-21T11:11:07.000Z",
+        "lastModifiedAt": "2026-09-21T11:11:18.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "continent\t1950\t2017\t2030\t2050\t2100\nAfrica\t9.015974602\t16.63873386\t19.92162736\t25.86576997\t39.94493028\nAsia\t55.35919592\t59.65922772\t57.84669495\t53.7967945\t42.74255818"
+}

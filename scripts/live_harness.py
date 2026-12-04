@@ -16,12 +16,16 @@ The rules the toolkit follows:
 * Every chart the session made is deleted when the session ends, even after an
   error or Ctrl-C. The delete is confirmed by asking for the chart again and
   getting a 404. Any chart that could not be deleted is named.
+* Nothing is created, changed, published or deleted unless the command line said
+  ``--yes``. A token can reach any ``uv run`` here (``UV_ENV_FILE`` loads it), so
+  having a token is not permission to spend. A session built without
+  ``confirmed=True`` refuses with :class:`NotConfirmedError` before any request.
 * The first HTTP 402 ("Insufficient API credits") stops the session with a plain
   message. Nothing is retried, anywhere.
 
 Example::
 
-    with LiveSession(budget=1) as live:
+    with LiveSession(budget=1, confirmed=True) as live:
         chart_id = live.create_chart("column-chart", "Year,A")
         before = live.render_hash(chart_id)
         live.set_visualize(chart_id, {"base-color": 3})
@@ -37,6 +41,7 @@ does that for you.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import os
 import sys
@@ -62,6 +67,10 @@ class LiveError(Exception):
 
 class OutOfCreditsError(LiveError):
     """Datawrapper answered 402: the account has no API credits left."""
+
+
+class NotConfirmedError(LiveError):
+    """The command line did not say ``--yes``, so nothing may be spent or changed."""
 
 
 class BudgetExceededError(LiveError):
@@ -269,6 +278,54 @@ def short_hash(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()[:12]
 
 
+def add_yes_argument(parser: argparse.ArgumentParser) -> None:
+    """Add the ``--yes`` option that every spending script needs.
+
+    Args:
+        parser: The script's argument parser.
+
+    Example:
+        >>> parser = argparse.ArgumentParser()
+        >>> add_yes_argument(parser)
+        >>> parser.parse_args(["--yes"]).yes
+        True
+        >>> parser.parse_args([]).yes
+        False
+    """
+    parser.add_argument(
+        "--yes",
+        action="store_true",
+        help="Really do it. Without this the script only says what it would do "
+        "and exits with status 2. It spends or changes things on Datawrapper.",
+    )
+
+
+def require_yes(confirmed: bool, plan: str) -> bool:
+    """Say what a script would do and stop, unless ``--yes`` was given.
+
+    Call this right after reading the arguments, before any session or request.
+
+    Args:
+        confirmed: True if the command line had ``--yes``.
+        plan: A plain phrase, such as ``"create and publish 1 chart"``.
+
+    Returns:
+        True if the script may go on. False if it printed a refusal; the script
+        should then return 2.
+
+    Example:
+        >>> require_yes(False, "create 1 chart")
+        would create 1 chart; add --yes to run it. Nothing was sent to Datawrapper.
+        False
+        >>> require_yes(True, "create 1 chart")
+        True
+    """
+    if confirmed:
+        return True
+    print(f"would {plan}; add --yes to run it. Nothing was sent to Datawrapper.")
+    return False
+
+
 class LiveSession:
     """A budgeted, self-cleaning session with the real Datawrapper service.
 
@@ -277,6 +334,9 @@ class LiveSession:
     Args:
         budget: How many charts this session may create (1 to 20, default 3).
         transport: How to talk to Datawrapper. Defaults to the real one.
+        confirmed: True only when the command line said ``--yes``. Without it,
+            every action that creates, changes, publishes or deletes raises
+            :class:`NotConfirmedError` before a request is made. Reading is allowed.
 
     Raises:
         LiveError: If the budget is out of range, or no token is set.
@@ -284,16 +344,23 @@ class LiveSession:
     Example:
         >>> LiveSession(budget=3, transport=object()).budget
         3
+        >>> LiveSession(transport=object()).confirmed
+        False
     """
 
     def __init__(
-        self, budget: int = DEFAULT_BUDGET, transport: Transport | None = None
+        self,
+        budget: int = DEFAULT_BUDGET,
+        transport: Transport | None = None,
+        *,
+        confirmed: bool = False,
     ) -> None:
         """Set up the session. No request is made yet.
 
         Args:
             budget: How many charts this session may create.
             transport: How to talk to Datawrapper. Defaults to the real one.
+            confirmed: True only when the command line said ``--yes``.
 
         Raises:
             LiveError: If the budget is out of range, or no token is set.
@@ -303,6 +370,7 @@ class LiveSession:
                 f"The chart budget must be between 1 and {MAX_BUDGET}, not {budget}."
             )
         self.budget = budget
+        self.confirmed = confirmed
         self.transport: Transport = transport or RequestsTransport.from_environment()
         self.created: list[str] = []
         self.undeleted: list[str] = []
@@ -352,6 +420,29 @@ class LiveSession:
             print(message, file=sys.stderr)
             if exc_type is None:
                 raise LiveError(message)
+
+    def require_confirmed(self, action: str) -> None:
+        """Stop unless the command line said ``--yes``. Makes no request.
+
+        Args:
+            action: A plain phrase for what was about to happen, such as
+                ``"create a chart"``.
+
+        Raises:
+            NotConfirmedError: If the session was not confirmed.
+
+        Example:
+            >>> try:
+            ...     LiveSession(transport=object()).require_confirmed("create a chart")
+            ... except NotConfirmedError as error:
+            ...     print(str(error)[:34])
+            Refusing to create a chart: this w
+        """
+        if not self.confirmed:
+            raise NotConfirmedError(
+                f"Refusing to {action}: this would change or spend something on "
+                "Datawrapper. Add --yes to the command to allow it. Nothing was sent."
+            )
 
     def _send(self, method: str, path: str, **kwargs: Any) -> Reply:
         """Send a request, stopping for good on a 402.
@@ -413,6 +504,7 @@ class LiveSession:
 
         Raises:
             BudgetExceededError: If the budget is used up.
+            NotConfirmedError: If the session was not confirmed.
             LiveError: If Datawrapper refuses.
         """
         self.reserve_chart()
@@ -444,9 +536,11 @@ class LiveSession:
         library instead of by :meth:`create_chart`.
 
         Raises:
+            NotConfirmedError: If the session was not confirmed.
             OutOfCreditsError: If an earlier request was answered with 402.
             BudgetExceededError: If the budget is used up.
         """
+        self.require_confirmed("create a chart")
         if self.out_of_credits:
             raise OutOfCreditsError(
                 "Stopped earlier: the account is out of API credits."
@@ -464,12 +558,16 @@ class LiveSession:
             chart_id: The id of a throwaway chart the library just created. Its
                 title must end ``"(safe to delete)"``.
 
+        Raises:
+            NotConfirmedError: If the session was not confirmed.
+
         Example:
-            >>> live = LiveSession(budget=1, transport=object())
+            >>> live = LiveSession(budget=1, transport=object(), confirmed=True)
             >>> live.adopt_chart("abc12")
             >>> live.created
             ['abc12']
         """
+        self.require_confirmed("take charge of a chart")
         self.created.append(chart_id)
 
     def patch_metadata(
@@ -486,8 +584,10 @@ class LiveSession:
             settings: The settings to save.
 
         Raises:
+            NotConfirmedError: If the session was not confirmed.
             LiveError: If Datawrapper refuses.
         """
+        self.require_confirmed("change a chart's settings")
         self._expect(
             self._send(
                 "PATCH", f"/charts/{chart_id}", json={"metadata": {section: settings}}
@@ -565,7 +665,14 @@ class LiveSession:
 
         Returns:
             The ids that could not be deleted (also kept in ``self.undeleted``).
+
+        Raises:
+            NotConfirmedError: If there is something to delete but the session
+                was not confirmed. (A session that never made a chart has nothing
+                to delete and makes no request.)
         """
+        if self.created:
+            self.require_confirmed("delete charts")
         remaining = []
         for chart_id in self.created:
             try:

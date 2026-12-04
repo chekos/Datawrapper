@@ -1,0 +1,191 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "UN World Population Prospects 2024",
+            "source-url": "https://population.un.org/wpp/",
+            "intro": "Median age in the three countries with the oldest population and selected other countries, in years, as projected for 2025.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "overlays": [],
+            "base-color": 0,
+            "custom-range": [
+              "35",
+              "62"
+            ],
+            "range-extent": "nice",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "1x1",
+              "enabled": true
+            },
+            "reverse-order": false,
+            "tick-position": "top",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Male": "#94c3d1",
+                "Female": "#fec66a",
+                "Combined": "#4b4f54"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "show-color-key": true,
+            "color-by-column": true,
+            "group-by-column": false,
+            "highlight-range": true,
+            "label-alignment": "right",
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "U1LI5MHXUQ",
+                "bold": false,
+                "size": 13,
+                "text": "In <b>Japan,</b> half of all women are >51 years old.",
+                "align": "tl",
+                "width": 31.05110896817743,
+                "italic": false,
+                "position": {
+                  "x": "51.8854",
+                  "y": 8,
+                  "yAxis": "y",
+                  "rowIndex": 2,
+                  "rowOffset": -7
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "latvia",
+                "bold": false,
+                "size": 13,
+                "text": "In <b>Latvia,</b> the age difference of women and men is the greatest of all countries.",
+                "align": "ml",
+                "width": 34.908389585342334,
+                "italic": false,
+                "position": {
+                  "x": "48.6176",
+                  "y": 8,
+                  "yAxis": "y",
+                  "rowIndex": 9,
+                  "rowOffset": -3
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "custom-area-fills": [],
+            "custom-grid-lines": "35,40,45,50,55,60",
+            "date-label-format": "YYYY",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "stack-color-legend": false,
+            "value-label-format": "0.[0]"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 459,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Half of all people in Japan are almost 50 or older\" aria-label=\"Dot Plot\" id=\"datawrapper-chart-7mArd\" src=\"https://datawrapper.dwcdn.net/7mArd/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"459\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Half of all people in Japan are almost 50 or older\" aria-label=\"Dot Plot\" id=\"datawrapper-chart-7mArd\" src=\"https://datawrapper.dwcdn.net/7mArd/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"459\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:459px\" id=\"datawrapper-vis-7mArd\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/7mArd/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-7mArd\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/7mArd/full.png\" alt=\"Half of all people in Japan are almost 50 or older (Dot Plot)\" /></noscript></div>"
+            },
+            "chart-height": 129,
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Half of all people in Japan are almost 50 or older",
+        "publicId": "7mArd",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "7mArd",
+        "type": "d3-dot-plot",
+        "lastEditStep": 5,
+        "publishedAt": "2026-10-22T09:01:00.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-10-22T08:51:31.000Z",
+        "lastModifiedAt": "2026-10-26T10:20:58.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Country,Combined,Female,Male\nHoly See :va:,57.4,60.4,54.3\nMonaco :mc:,53.6,54.5,52.6\n<b>Japan</b> :jp:,49.8,51.1,48.4\nItaly :it:,48.2,49.7,46.7\nHong Kong :hk:,47.4,47.5,47.1\nGreece :gr:,46.8,48.6,44.9\nSouth Korea :kr:,45.6,47.2,44.2\nGermany :de:,45.5,47.2,43.9\nLatvia :lv:,43.6,47.4,40.0\nFrance :fr:,42.3,43.9,40.5\nRussia :ru:,40.3,43.0,37.7\nChina :cn:,40.1,41.7,38.7\nUnited Kingdom :gb:,40.1,41.4,38.8\nNorway :no:,39.8,40.5,39.3\nUnited States :us:,38.5,39.5,37.6"
+}

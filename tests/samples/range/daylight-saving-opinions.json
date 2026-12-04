@@ -1,0 +1,347 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "sK6ZNuzTWo",
+                "row": 0,
+                "time": 1761500045281,
+                "value": "<b>summertime</b>",
+                "column": 2,
+                "ignored": false,
+                "previous": "Permanent summertime"
+              },
+              {
+                "id": "6NNFTjUyx1",
+                "row": 0,
+                "time": 1761500049001,
+                "value": "<b>wintertime</b>",
+                "column": 3,
+                "ignored": false,
+                "previous": "Permanent wintertime"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "No opinion / don't know": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "EU, 2019 Survey",
+            "source-url": "https://op.europa.eu/en/publication-detail/-/publication/3cada343-b33d-11e9-9d01-01aa75ed71a1",
+            "intro": "% of <span style='margin:0px 3px;display:inline-flex;box-shadow: 0px 0px 4px 1px #16487b1a;border-radius: 5px;'><span style='\n    padding: 2px 5px;\n   font-weight:bold;\n    border: 1px solid #0e39498c;\n    background: #072d5f;\n    color: white;\n    border-radius: 5px 0px 0px 5px;\n'>Citizen</span><a target='_self' href='https://datawrapper.dwcdn.net/248j7/' style='\n    cursor:pointer;\n    padding: 2px 5px;\n    border: 1px solid #00000017;\n    background: #f4f4f4;\n    color: #7d7d7d;\n    border-radius: 0px 5px 5px 0px;\n'>Business & Stakeholder</a></span></span> respondents who would prefer to keep permanent...",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "computed-columns": [
+              {
+                "name": "Label",
+                "formula": "CONCAT(country,\" \", flag)"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "lines": {},
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Permanent summertime",
+            "category": "direct",
+            "overlays": [],
+            "color-key": true,
+            "normalize": true,
+            "sort-bars": true,
+            "background": false,
+            "base-color": "#fec12c",
+            "force-grid": false,
+            "grid-lines": "show",
+            "legendType": "labelFirstRange",
+            "range-ends": {
+              "shape": "line",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "diff",
+              "enabled": false
+            },
+            "bar-padding": 60,
+            "base-color2": "#072d5f",
+            "label-space": 30,
+            "range-color": "gradient",
+            "sort-values": false,
+            "swap-labels": false,
+            "valueLabels": {
+              "show": "hover",
+              "enabled": true,
+              "placement": "outside"
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": false,
+            "connect-bars": false,
+            "custom-range": [
+              "",
+              "90"
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "range-extent": "custom",
+            "thick-arrows": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "replace-flags": {
+              "style": "circle",
+              "enabled": true
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": false,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Permanent summertime": "#ffe59c",
+                "Permanent wintertime": "#15607a",
+                "No opinion / don't know": "#c4c4c4"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "series-padding": 60,
+            "show-color-key": true,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": false,
+            "highlight-range": true,
+            "label-alignment": "right",
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 5,
+                "dy": 5,
+                "id": "Nm5QyD9LB8",
+                "bold": false,
+                "size": 14,
+                "text": "In many countries, the choice between <span style='display:inline-block;background:#072d5f; color:white;border-radius:4px;padding:0px 5px; '>winter</span> and <span style='display:inline-block;background:#fec12c;border-radius:4px;padding:0px 5px; '>summer</span> time is a fairly close call",
+                "align": "tr",
+                "width": 27.719696517115715,
+                "italic": false,
+                "position": {
+                  "x": "90",
+                  "rowIndex": 0,
+                  "rowOffset": -5
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": -2,
+                "dy": 2,
+                "id": "9mDJuIka2M",
+                "bold": false,
+                "size": 14,
+                "text": "In many countries, the choice between <span style='display:inline-block;background:#072d5f; color:white;border-radius:4px;padding:0px 5px; '>winter</span> and <span style='display:inline-block;background:#fec12c;border-radius:4px;padding:0px 5px; '>summer</span> time is a fairly close call",
+                "align": "tr",
+                "width": 29.037758830694276,
+                "italic": false,
+                "position": {
+                  "x": "90",
+                  "rowIndex": 0,
+                  "rowOffset": -2
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "yY1kChrldA",
+                "bold": false,
+                "size": 14,
+                "text": "<span style='display:block; width: 100%; height: 219px;background:lightgrey;opacity:0.2'></span>",
+                "align": "tl",
+                "width": 100,
+                "italic": false,
+                "position": {
+                  "x": "9.7258",
+                  "rowIndex": 0,
+                  "rowOffset": -9
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#cccccc",
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "range-value-labels": "both",
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "value-label-format": "0%",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "reverse-color-legend": false,
+            "show-category-labels": true,
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "valueLabelFormatPercentage": "0.[0]%"
+          },
+          "axes": {
+            "labels": "Country"
+          },
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 709,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Opinions divided on what ending daylight saving¹ should mean\" aria-label=\"Range Plot\" id=\"datawrapper-chart-d1crq\" src=\"https://datawrapper.dwcdn.net/d1crq/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"709\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Opinions divided on what ending daylight saving¹ should mean\" aria-label=\"Range Plot\" id=\"datawrapper-chart-d1crq\" src=\"https://datawrapper.dwcdn.net/d1crq/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"709\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:709px\" id=\"datawrapper-vis-d1crq\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/d1crq/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-d1crq\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/d1crq/full.png\" alt=\"Opinions divided on what ending daylight saving¹ should mean (Range Plot)\" /></noscript></div>"
+            },
+            "chart-height": 535
+          },
+          "annotate": {
+            "notes": "Excludes 'don't know / no opinion' responses\n<br><br>\n¹ despite what people think, it is indeed called \"daylight saving time\", and not \"daylight savings time\""
+          },
+          "custom": {
+            "custom-field-2": false,
+            "custom-field-3": false
+          }
+        },
+        "title": "Opinions divided on what ending daylight saving¹ should mean",
+        "publicId": "d1crq",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "d1crq",
+        "type": "d3-range-plot",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-04-27T11:27:06.000Z",
+        "lastModifiedAt": "2026-09-28T06:28:48.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Country\tFlag\tPermanent summertime\tPermanent wintertime\nFinland\t:fi:\t32\t48\nDenmark\t:dk:\t36\t46\nCzechia\t:cz:\t38\t45\nNetherlands\t:nl:\t40\t45\nBulgaria\t:bg:\t46\t43\nRomania\t:ro:\t48\t40\nBelgium\t:be:\t48\t38\nFrance\t:fr:\t51\t39\nSlovenia\t:si:\t54\t37\nGermany\t:de:\t55\t38\nCroatia\t:hr:\t54\t35\nItaly\t:it:\t55\t35\nSpain\t:es:\t58\t35\nSlovakia\t:sk:\t56\t34\nUK\t:gb:\t54\t31\nLuxembourg\t:lu:\t60\t31\nSweden\t:se:\t59\t30\nEstonia\t:ee:\t61\t27\nAustria\t:at:\t65\t29\nHungary\t:hu:\t64\t28\nLatvia\t:lv:\t65\t25\nLithuania\t:lt:\t65\t23\nGreece\t:gr:\t66\t23\nIreland\t:ie:\t69\t19\nPoland\t:pl:\t72\t17\nCyprus\t:cy:\t73\t16\nPortugal\t:pt:\t79\t14"
+}

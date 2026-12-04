@@ -9,6 +9,14 @@ uses. No login, API token or credits are involved.
 Usage::
 
     uv run python scripts/capture_sample.py CHART_ID FOLDER NAME [--dry-run] [--out DIR] [--force]
+        [--allow-unloadable]
+
+The script prints the chart's title, type and published version, so you can pick a
+good sample name from a ``--dry-run``. Data tables are saved with plain line
+endings and a final newline. A published chart that this library could not load (a
+text annotation with no text, or a data table that the chart data reader and the older
+parser read differently) is refused unless you pass ``--allow-unloadable``; choose
+another sample instead.
 
 The script is honest about who is asking: it runs plain ``curl`` and does not
 change how curl introduces itself. If the site refuses a request, the script
@@ -29,7 +37,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-SAMPLES_DIR = Path(__file__).resolve().parent.parent / "tests" / "samples"
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tests.utils.reader_check import reader_difference  # noqa: E402
+
+SAMPLES_DIR = ROOT / "tests" / "samples"
 PUBLIC_HOST = "https://datawrapper.dwcdn.net"
 
 # Account details that must not be saved in a sample.
@@ -259,6 +273,62 @@ def check_table(table: str) -> None:
         raise CaptureError("The data table is empty.")
 
 
+def normalize_table(table: str) -> str:
+    r"""Give a data table plain line endings and a final newline.
+
+    Datawrapper serves its tables with Windows line endings and no final newline,
+    which the repository's pre-commit checks would rewrite.
+
+    Args:
+        table: The text of ``dataset.csv``.
+
+    Returns:
+        The same table with every line ending as ``\n`` and one at the end.
+
+    Example:
+        >>> normalize_table("a,b\r\n1,2")
+        'a,b\n1,2\n'
+        >>> normalize_table("a,b\n1,2\n")
+        'a,b\n1,2\n'
+    """
+    text = table.replace("\r\n", "\n").replace("\r", "\n")
+    return text if text.endswith("\n") else text + "\n"
+
+
+def find_load_problems(chart: dict[str, Any], table: str) -> list[str]:
+    r"""List the reasons a published chart would not load as a sample.
+
+    Real published charts sometimes cannot be read back: a text annotation with
+    empty text, or a data table that the chart data reader and the older parser read
+    differently (for example a tab-separated header the older parser misreads). The
+    table check is the one ``test_reader_matches_previous_parser`` runs.
+
+    Args:
+        chart: The chart object (``chart.crdt.data`` of a sample).
+        table: The text of the data table.
+
+    Returns:
+        A plain sentence for each problem. Empty when the sample looks loadable.
+
+    Example:
+        >>> chart = {"metadata": {"visualize": {"text-annotations": [{"text": " "}]}}}
+        >>> find_load_problems(chart, "a,b\n1,2\n")
+        ['text annotation 1 has no text']
+        >>> find_load_problems({}, "a,b\n1,2\n")
+        []
+    """
+    problems: list[str] = []
+    notes = chart.get("metadata", {}).get("visualize", {}).get("text-annotations")
+    entries = list(notes.values()) if isinstance(notes, dict) else list(notes or [])
+    for number, note in enumerate(entries, start=1):
+        if isinstance(note, dict) and not str(note.get("text") or "").strip():
+            problems.append(f"text annotation {number} has no text")
+    difference = reader_difference(table)
+    if difference:
+        problems.append(f"the data table is read two ways: {difference}")
+    return problems
+
+
 def known_type(folder: str, samples_dir: Path = SAMPLES_DIR) -> str | None:
     """Look up the chart type a sample folder holds, from its existing samples.
 
@@ -380,6 +450,7 @@ def capture(
     *,
     dry_run: bool = False,
     force: bool = False,
+    allow_unloadable: bool = False,
 ) -> dict[str, Any]:
     """Capture one published chart as a sample.
 
@@ -390,13 +461,15 @@ def capture(
         out_dir: Folder that holds the sample folders.
         dry_run: Do every check but write nothing.
         force: Allow replacing an existing sample.
+        allow_unloadable: Save the sample even if it would not load.
 
     Returns:
         The manifest entry for the sample. Unless ``dry_run`` is set, it is
         also saved to ``manifest.json`` in ``out_dir``.
 
     Raises:
-        CaptureError: If the capture is refused for any reason.
+        CaptureError: If the capture is refused for any reason, including a
+            chart that would not load (unless ``allow_unloadable`` is set).
 
     Example:
         >>> capture("wNjD0", "bar", "demo", dry_run=True)  # doctest: +SKIP
@@ -428,12 +501,21 @@ def capture(
         )
 
     chart = scrub(chart)
-    table_bytes = fetch(f"{base}{version}/dataset.csv")
+    print(
+        f"Chart {chart_id}: {chart['title']!r}, type {chart['type']}, version {version}",
+        file=sys.stderr,
+    )
     try:
-        table = table_bytes.decode("utf-8")
+        table = normalize_table(fetch(f"{base}{version}/dataset.csv").decode("utf-8"))
     except UnicodeDecodeError as error:
         raise CaptureError("The data table is not valid UTF-8 text.") from error
     check_table(table)
+    problems = find_load_problems(chart, table)
+    if problems and not allow_unloadable:
+        raise CaptureError(
+            f"Chart {chart_id} would not load as a sample ({'; '.join(problems)}). "
+            "Choose another sample, or pass --allow-unloadable to save it anyway."
+        )
 
     entry = {
         "path": f"{folder}/{name}.json",
@@ -457,7 +539,7 @@ def capture(
         json_path.write_text(
             json.dumps(raw, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
-        csv_path.write_bytes(table_bytes)
+        csv_path.write_bytes(table.encode("utf-8"))
         update_manifest(out_dir / "manifest.json", entry)
     return entry
 
@@ -483,6 +565,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--force", action="store_true", help="replace an existing sample"
     )
+    parser.add_argument(
+        "--allow-unloadable",
+        action="store_true",
+        help="save the sample even if it would not load (empty annotation text, "
+        "a data table read two ways)",
+    )
     args = parser.parse_args(argv)
     try:
         entry = capture(
@@ -492,6 +580,7 @@ def main(argv: list[str] | None = None) -> int:
             args.out,
             dry_run=args.dry_run,
             force=args.force,
+            allow_unloadable=args.allow_unloadable,
         )
     except CaptureError as error:
         print(f"Refused: {error}", file=sys.stderr)

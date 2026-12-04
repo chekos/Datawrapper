@@ -50,9 +50,44 @@ Column Chart
    :inherited-members:
    :show-inheritance:
 
+Dot Plot
+--------
+.. autoclass:: DotPlot
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+Bullet Bar Chart
+----------------
+.. autoclass:: BulletBarChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Grouped Bar Chart
 -----------------
 .. autoclass:: GroupedBarChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+Split Bar Chart
+---------------
+.. autoclass:: SplitBarChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+Grouped Column Chart
+--------------------
+.. autoclass:: GroupedColumnChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+Range Plot
+----------
+.. autoclass:: RangePlot
    :members:
    :inherited-members:
    :show-inheritance:
@@ -71,6 +106,13 @@ Multiple Column Chart
    :inherited-members:
    :show-inheritance:
 
+Multiple Line Chart
+-------------------
+.. autoclass:: MultipleLineChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Scatter Plot
 ------------
 .. autoclass:: ScatterPlot
@@ -81,6 +123,13 @@ Scatter Plot
 Stacked Bar Chart
 -----------------
 .. autoclass:: StackedBarChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+Stacked Column Chart
+--------------------
+.. autoclass:: StackedColumnChart
    :members:
    :inherited-members:
    :show-inheritance:
