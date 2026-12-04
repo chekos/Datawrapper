@@ -109,6 +109,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `sort_values` | Put the biggest slice first. Switch it off to keep the order of the data. | `True` |
 | `group_after` | How many slices to show before the rest are grouped into one slice. | `5` |
 | `group_label` | The label of the slice that holds the grouped rest. | none |
+| `show_color_key` | Show a color key. `color_key_label_values` adds each party's seats to it, and `color_key_stack` stacks it. | not saved |
+| `label_text_slices`, `label_values_slices` | Write the party name or the number of seats on each slice. | not saved |
 | `number_format` | How the numbers are formatted, such as `"0,0.[00]"`. | `"0,0.[00]"` |
 
 ## Reference
