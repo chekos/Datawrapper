@@ -365,7 +365,7 @@ class SplitBarChart(
 
     #: Fill the background of the bar's full potential with a light color
     background: bool = Field(
-        default=True,
+        default=False,
         alias="background",
         description="Fill the background of the bar's full potential with a light color",
     )

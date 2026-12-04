@@ -66,6 +66,14 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
             "the library follows what is drawn."
         ),
     },
+    "SplitBarChart": {
+        # The declared default is not what Datawrapper draws.
+        "background": (
+            "Definition says True but a live render with nothing saved draws no "
+            "light background behind the bars, and one with True saved draws it; "
+            "the library follows what is drawn."
+        ),
+    },
     "ArrowChart": {
         "axis-label-format": EMPTY_TEXT.format("null"),
         "replace-flags.style": EMPTY_TEXT.format("'4x3'"),

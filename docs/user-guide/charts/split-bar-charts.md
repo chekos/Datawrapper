@@ -134,7 +134,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `value_label_alignment` | Align the value labels to the `"left"` or `"right"`. | `"left"` |
 | `thick_bars` | Draw thicker bars. | `False` |
 | `rules` | Draw rules between the rows. | `False` |
-| `background` | Fill the space each bar could reach with a light color. | `True` |
+| `background` | Fill the space each bar could reach with a light color. | `False` |
 | `block_labels` | Put each row label on its own line above its bars. | `False` |
 | `label_alignment` | Align the row labels to the `"left"` or `"right"`. | `"left"` |
 | `custom_range` | Fix the ends of the axis as a pair, such as `[0, 100]`. | `["", ""]` |
