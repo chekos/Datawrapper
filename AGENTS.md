@@ -45,7 +45,8 @@ Use these commands while making changes:
 
 ```sh
 make check   # Fast, non-mutating lint, format, and type checks
-make verify  # Full local CI suite: checks, tests, build, and docs
+make verify  # Full local CI suite: checks, tests, build, docs and doc examples
+make linkcheck  # Check documentation links; needs the network, so not part of verify
 make test-serial  # Debug tests without parallel workers
 make test-parallel  # Use for the full, independent test suite
 make doctest  # Run docstring examples for modules in tests/doctest_modules.txt
