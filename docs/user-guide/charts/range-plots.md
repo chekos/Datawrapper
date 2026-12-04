@@ -4,7 +4,7 @@ A range plot draws one row for each item, with a dot at the start value, a dot a
 
 ## A simple example
 
-The block below shows the lowest and highest January temperatures in three cities. Each row is one city, drawn from its low to its high. The detailed example and "Key settings" below show what else you can change.
+The block below shows the lowest and highest January temperatures in three cities. Each row is one city, drawn from its low to its high, with the line fading from blue at the low to orange at the high. The detailed example and "Key settings" below show what else you can change.
 
 ```python
 import pandas as pd
@@ -21,10 +21,16 @@ chart = dw.RangePlot(
     ),
     start_column="Low",
     end_column="High",
+    base_color="#2a7fb8",
+    base_color2="#e8743b",
     range_color="gradient",
 )
 chart.create()
 ```
+
+The chart this code makes:
+
+<iframe title="January temperatures" aria-label="Range Plot" id="datawrapper-chart-hLV2l" src="https://datawrapper.dwcdn.net/hLV2l/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ## A detailed example
 
