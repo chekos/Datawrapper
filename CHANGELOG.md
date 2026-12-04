@@ -14,10 +14,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   plain dictionary and written back exactly as read. A new chart does not get one, and it
   is hover-only, so it does not change the picture.
 - Area charts and scatter plots now keep a switched-off connector line on text
-  annotations exactly as Datawrapper saves it. Real charts store a full connector line
+  annotations exactly as Datawrapper saves it (`StoredConnectorLine` is in
+  `datawrapper.charts.models.text_annotations`). Real charts store a full connector line
   block with `enabled` set to false on each annotation; before, reading and saving such a
   chart left the block out. The annotation's `connector_line` is now a `StoredConnectorLine` with
-  `enabled=False` (it was `None`) for those charts. It has no visible effect on the chart.
+  `enabled=False` (it was `None`) for those charts, so code that tests
+  `connector_line is None` should also check `enabled`. It has no visible effect on the chart.
   Other chart types are unchanged.
 - Line charts now read the label margin that Datawrapper's editor saves as `labelMargin`
   (an object with `custom` and `size`). When `custom` is on, its `size` becomes
@@ -106,6 +108,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   The quickstart ends with next steps, the README feature list matches what the
   library does, and the "Chart Operations" page under "Advanced usage" is now
   called "Legacy chart methods".
+- Guardrails and tooling for people who add or change chart classes (contributor-facing,
+  nothing changes for users): one list of chart classes
+  (`datawrapper/charts/registry.py`) that `get_chart()` and the tests both read; checks
+  every class must pass (`test_chart_class_contract.py`) and limits that may only go down
+  (`test_ratchets.py`, including the count of `Any` hints); a test and a saved snapshot
+  that compare each class's defaults with Datawrapper's own; scripts to capture sample
+  charts, record where each came from, and report how much of each sample a class
+  understands; an offline checker for the Python examples in the docs and a tool that
+  compares a Datawrapper chart type with the classes we have; a safe toolkit and command
+  line scripts for live checks against the real service (they spend API credits and are
+  not part of the normal test run); `make type-regression` for the type checker rules;
+  random test order and tests that run without a token; the new "Adding a chart type"
+  guide and `new-chart-type` skill, and the design guidance moved from `.clinerules`
+  into `docs/user-guide/design-notes.md`. Dependency version bumps are not listed.
 - Adopt the `palewire/python-open-source-template` development and agentic
   tooling: `AGENTS.md`, an expanded `Makefile`, PEP 735 `dependency-groups`,
   `ty` type checking, `deptry`, `zizmor`, `check-manifest`, and expanded
@@ -124,8 +140,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   sends as the wrong kind of value (a number where text goes) is now ignored when a chart
   is read, so the field keeps its default, instead of stopping the load. The saved JSON is
   unchanged.
-
-- `ScatterPlot.size_legend_values` is now `None` when not set (it was an empty list), and
+- **Breaking (code):** `custom`, `raw_metadata` and a dictionary given as `transformations`
+  are now checked as JSON values when a chart is built and when the field is set. A value
+  JSON cannot hold (a `datetime`, a `date`, a `set`, a DataFrame, or a dictionary key that
+  is not text) raises pydantic's `ValidationError` (a `ValueError`) right away, where
+  before it was accepted and failed later. A dictionary given as `transformations` is read
+  as a `Transform`: keys it knows are checked, unknown keys are dropped.
+- **Breaking (code):** `ScatterPlot.size_legend_values` is now `None` when not set (it was an empty list), and
   is saved as `null`, which is what Datawrapper's own definition says. The picture is the
   same. The real scatter samples do not store the setting at all.
 - A live render on throwaway charts confirmed that `use_mixed_colors` on a line
@@ -133,7 +154,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   category labels and order on arrow and multiple column charts do change the
   picture. An area chart also writes a color key label setting (`categoryLabels`)
   that Datawrapper ignores; it is still written because Datawrapper saves it itself.
-- A scatter plot with a size column and no `size` chosen is now saved with
 - **Breaking (charts look different):** a scatter plot with a size column and no
   `size` chosen is now saved with
   `size="dynamic"` (before: `"fixed"`, which hid the sizes). This is what
@@ -237,7 +257,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   false now keeps the rounding choice stored beside it (`independentYScalesRounded`)
   instead of resetting it to rounded. Charts saved with the object form read as before.
 - Fetching a column chart whose `grid-lines` setting is the text `"show"` (Datawrapper's
-  own default) or any other text no longer fails. Datawrapper hides the horizontal grid
+  own default) or any other text no longer fails (it used to raise a validation error). Datawrapper hides the horizontal grid
   only when the value is `false`; a live render showed `true`, `"show"`, `"hide"`,
   `"off"`, `"on"`, `"none"`, `"ticks"` and an unset value all draw the same grid. They now
   read as `y_grid=True`. What the library writes is unchanged.
@@ -282,11 +302,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Charts saved the old way still load. The default for `y_grid_labels` is now
   `"inside"`, which is Datawrapper's own default, so a new chart looks the same
   as before.
-- Make `ScatterPlot.fixed_shape` take effect. It was saved as `fixed-shape`, a key
+- **Breaking (charts look different):** make `ScatterPlot.fixed_shape` take effect. It was saved as `fixed-shape`, a key
   Datawrapper ignores; Datawrapper draws the point shape from `fixed-symbol`. A
   throwaway chart rendered the same picture with `fixed-shape` set as with nothing
   set, and a different picture with `fixed-symbol` set. The field keeps its name.
-- Change `ScatterPlot.y_position` to default to `"left"`, which is what Datawrapper uses
+- **Breaking (charts look different):** change `ScatterPlot.y_position` to default to `"left"`, which is what Datawrapper uses
   for a scatter plot's y axis (it was `"bottom"`). A chart that does not set it
   now saves `y-pos: "left"`.
 - Keep the `axes` settings Datawrapper stores that the library has no field for
@@ -302,7 +322,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Read `BarChart.custom_grid_lines` the way custom ticks are read. `"10, abc"`
   raised an error, and whole numbers came back as floats (`[10.0, 20.0]`). Whole
   numbers stay ints, other numbers become floats, and text is kept.
-- Draw and keep a column chart's `x_grid`. The class saved it as `x-grid`, which
+- **Breaking (charts look different):** draw and keep a column chart's `x_grid`. The class saved it as `x-grid`, which
   Datawrapper ignores for column charts (checked on the live API), so the grid
   was never drawn and the value was lost when the chart was read back. It is now
   saved as `grid-lines-x`, the setting Datawrapper reads: `"ticks"` and
