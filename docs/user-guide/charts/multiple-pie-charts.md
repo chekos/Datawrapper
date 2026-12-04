@@ -24,6 +24,58 @@ chart = dw.MultiplePieChart(
 chart.create()
 ```
 
+## A detailed example
+
+This example is drawn from the multiple pies in [Datawrapper's pie and donut chart examples](https://academy.datawrapper.de/article/188-examples-of-datawrapper-pie-donut-charts). It compares how many people in Germany and in Berlin are married, single, divorced or widowed. The pies show percentages, keep the slices in the order of the data (not largest first), use one custom color for each kind of marital status, and make the pies a little larger than the default.
+
+<iframe title="44% of Germans are married, but only 30% of Berliners" aria-label="Small multiple pie chart" id="datawrapper-chart-JOo9F" src="https://datawrapper.dwcdn.net/JOo9F/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="419" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+# People by marital status
+df = pd.DataFrame(
+    {
+        "Marital status": [
+            "Married & civil union",
+            "Single",
+            "Divorced",
+            "Widowed",
+        ],
+        "Germany": [36202000, 35704000, 5692000, 5141000],
+        "Berlin": [1117105, 2072744, 318316, 192412],
+    }
+)
+
+chart = dw.MultiplePieChart(
+    # Chart title
+    title="44% of Germans are married, but only 30% of Berliners",
+    # Data source attribution
+    source_name="Amt für Statistik Berlin-Brandenburg & Destatis, 2024",
+    source_url="https://www.statistik-berlin-brandenburg.de/datenportal/mats-bevoelkerungsstand",
+    # Data from pandas DataFrame
+    data=df,
+    # Show each slice as a percent, in the order of the data
+    show_percent=True,
+    slice_order="original",
+    # A color for each slice, and color the slices by name
+    color_by_column=True,
+    color_category={
+        "Married & civil union": "#4339ca",
+        "Single": "#849baf",
+        "Divorced": "#adc0d0",
+        "Widowed": "#c2d0dc",
+    },
+    # Larger pies, and put the color key above them
+    pie_size=92,
+    color_key_position="top",
+)
+
+# Create the chart in Datawrapper
+chart.create()
+```
+
 ## The data
 
 The first column holds the slice names. Every number column after it draws one pie, and the column name is the label above that pie. If you want more than about five slices in each pie, a stacked bar chart is usually easier to read.
