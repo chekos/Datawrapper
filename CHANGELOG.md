@@ -14,6 +14,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   annotations (`DotTextAnnotation` and `ArrowRangeAnnotation`). `get_chart` now returns
   a `DotPlot` for these charts instead of a generic chart. It is built from four of
   Datawrapper's own example charts, which are the new samples in `tests/samples/dot/`.
+- Stacked column charts: the new `StackedColumnChart` class for Datawrapper's
+  `stacked-column-chart` type, so `get_chart()` now returns it for those charts instead of a
+  plain base chart. It reads and writes the four published Datawrapper example charts
+  exactly. It adds the settings that make a stacked column chart different from a column
+  chart: `totals_labels` (a total above each column), `normalize` (stretch each column to
+  100 percent), `show_category_labels`, `category_labels_position` and `label_space` (the
+  layer names written on the chart), and `reverse_color_legend`. Its annotations keep the id
+  Datawrapper saves inside each entry (`StackedColumnTextAnnotation` and
+  `StackedColumnRangeAnnotation`). It has its own page in the user guide.
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import

@@ -79,6 +79,11 @@ from .multiple_column import (
 )
 from .scatter import ScatterPlot
 from .stacked_bar import StackedBarChart
+from .stacked_column import (
+    StackedColumnChart,
+    StackedColumnRangeAnnotation,
+    StackedColumnTextAnnotation,
+)
 
 __all__ = (
     "Annotate",
@@ -142,6 +147,9 @@ __all__ = (
     "ScatterSize",
     "Sharing",
     "StackedBarChart",
+    "StackedColumnChart",
+    "StackedColumnRangeAnnotation",
+    "StackedColumnTextAnnotation",
     "StoredConnectorLine",
     "StoredConnectorTextAnnotation",
     "StrokeType",

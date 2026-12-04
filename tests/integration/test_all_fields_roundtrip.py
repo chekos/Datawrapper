@@ -83,6 +83,8 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
     ("ColumnChart", "y_grid"): False,
     # "on" is saved as full "lines", so it would read back as "lines".
     ("ColumnChart", "x_grid"): "ticks",
+    ("StackedColumnChart", "y_grid"): False,
+    ("StackedColumnChart", "x_grid"): "ticks",
     ("MultipleColumnChart", "highlights"): [
         {"element": {"key": "x", "column": "b"}, "settings": {"showValue": True}}
     ],

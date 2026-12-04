@@ -1,0 +1,221 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Datawrapper's internal analytics",
+            "source-url": "",
+            "intro": "Usage of Datawrapper chart types of all published charts, 2012-2017",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "margin": "0",
+            "x-grid": "off",
+            "y-grid": "on",
+            "padding": "15",
+            "scale-y": "linear",
+            "sort-by": "first",
+            "category": "direct",
+            "labeling": "right",
+            "overlays": [],
+            "color-key": true,
+            "normalize": true,
+            "base-color": 0,
+            "grid-lines": false,
+            "sort-areas": "keep",
+            "bar-padding": 6,
+            "label-space": "27",
+            "sort-values": false,
+            "stack-areas": true,
+            "valueLabels": {
+              "show": "hover",
+              "enabled": true,
+              "placement": "outside"
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "area-opacity": 0.5,
+            "connect-bars": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "fill-between": false,
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "totalsLabels": false,
+            "value-labels": "auto",
+            "interpolation": "step",
+            "margin-mobile": 10,
+            "negativeColor": {
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "x-grid-format": "YYYY",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "bars": "#009076",
+                "maps": "#ff8900",
+                "lines": "#c8e3d9",
+                "tables": "#ff483a",
+                "all maps": "#fa8c00",
+                "all tables": "#c71e1d",
+                "bar charts": "#009076",
+                "split bars": "#00dca6",
+                "bullet bars": "#56f8b4",
+                "line charts": "#c5ded7",
+                "column-chart": "#15607a",
+                "stacked bars": "#09bb9f",
+                "column charts": "#15607a",
+                "d3-bars-split": "#00dca6",
+                "d3-bars-bullet": "#5ef0be",
+                "d3-bars-stacked": "#09bb9f",
+                "grouped columns": "#1d81a2",
+                "stacked columns": "#18a1cd",
+                "donut/pie/election": "#b8cfd6",
+                "pie/donut/election": "#c5d8e3",
+                "grouped-column-chart": "#1d81a2",
+                "stacked-column-chart": "#18a1cd",
+                "new types: arrow, dot, range, scatter": "#c71e1d",
+                "new charts (arrow, dot, range, scatter)": "#ae000b",
+                "new types: arrow, dot, range, scatter, area": "#c71e1d"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "negative-color": false,
+            "padding-mobile": 35,
+            "plotHeightMode": "fixed",
+            "series-padding": 60,
+            "show-color-key": false,
+            "use-line-color": false,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "direct-labeling": "always",
+            "line-symbols-on": "both",
+            "plotHeightFixed": 757,
+            "plotHeightRatio": 0.5,
+            "same-as-desktop": true,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [],
+            "label-space-mobile": 30,
+            "line-symbols-shape": "circle",
+            "stack-color-legend": false,
+            "area-separator-color": "background",
+            "area-separator-lines": false,
+            "reverse-color-legend": false,
+            "area-fill-color-below": "#cccccc",
+            "direct-labeling-mobile": "always",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 595,
+            "embed-height": 863,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "text": "#333333",
+            "background": "#ffffff",
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Chart types: The rise of maps &amp;amp; tables\" aria-label=\"Stacked column chart\" id=\"datawrapper-chart-UjGL0\" src=\"https://datawrapper.dwcdn.net/UjGL0/8/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"863\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"Chart types: The rise of maps &amp;amp; tables\" aria-label=\"Stacked column chart\" id=\"datawrapper-chart-UjGL0\" src=\"https://datawrapper.dwcdn.net/UjGL0/8/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"595\" height=\"863\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:863px\" id=\"datawrapper-vis-UjGL0\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/UjGL0/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-UjGL0\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/UjGL0/full.png\" alt=\"Chart types: The rise of maps &amp;amp; tables (Stacked column chart)\" /></noscript></div>"
+            },
+            "chart-height": 757,
+            "embed-heights": {
+              "100": 1128,
+              "200": 1021,
+              "300": 976,
+              "400": 948,
+              "500": 931,
+              "700": 931,
+              "800": 931,
+              "900": 931,
+              "1000": 931
+            },
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Chart types: The rise of maps &amp; tables",
+        "publicId": "UjGL0",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "UjGL0",
+        "type": "stacked-column-chart",
+        "lastEditStep": 5,
+        "publishedAt": "2025-01-30T09:21:29.000Z",
+        "publicVersion": 8,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2017-12-18T09:27:06.000Z",
+        "lastModifiedAt": "2025-01-30T09:24:28.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "type\t2012\t2013\t2014\t2015\t2016\t2017\ncolumn charts\t35.5\t20.2\t18.2\t19.3\t15.6\t16\ngrouped columns\t0.1\t11.7\t8.7\t9.2\t6.3\t5.3\nstacked columns\t0.1\t3.7\t3.2\t3.4\t1.8\t1.7\npie/donut/election\t13.8\t10.1\t8.8\t7.4\t6.8\t5.9\nmaps\t0\t0.2\t4.2\t2.4\t5.7\t8.1\nnew types: arrow, dot, range, scatter, area\t0\t0.0\t0.0\t0.0\t0.8\t2.6\ntables\t0.8\t3.6\t10.7\t14.8\t15.4\t16.1\nline charts\t24.7\t24.5\t19.5\t18.8\t19.5\t18.2\nbullet bars\t0\t0.0\t0.0\t0.0\t0.9\t1.1\nsplit bars\t0\t0.0\t0.0\t0.0\t6.1\t5.8\nstacked bars\t0\t0.0\t0.0\t0.0\t2.9\t3.5\nbar charts\t25\t26.0\t26.7\t24.7\t18.2\t15.7"
+}

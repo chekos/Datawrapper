@@ -35,6 +35,7 @@ PINNED = {
     "multiple_column": (128, 0),
     "scatter": (144, 0),
     "stacked_bar": (70, 0),
+    "stacked_column": (140, 0),
 }
 
 

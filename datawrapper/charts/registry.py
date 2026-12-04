@@ -18,6 +18,7 @@ from .line import LineChart
 from .multiple_column import MultipleColumnChart
 from .scatter import ScatterPlot
 from .stacked_bar import StackedBarChart
+from .stacked_column import StackedColumnChart
 
 CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-lines": LineChart,
@@ -30,6 +31,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-bars-stacked": StackedBarChart,
     "d3-bars-grouped": GroupedBarChart,
     "d3-dot-plot": DotPlot,
+    "stacked-column-chart": StackedColumnChart,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

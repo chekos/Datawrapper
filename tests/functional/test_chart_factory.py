@@ -20,6 +20,7 @@ from datawrapper.charts import (
     MultipleColumnChart,
     ScatterPlot,
     StackedBarChart,
+    StackedColumnChart,
 )
 from datawrapper.charts.registry import CHART_CLASSES
 
@@ -326,6 +327,31 @@ def test_get_chart_dot_plot():
 
         assert isinstance(result, DotPlot)
         assert result.chart_id == "dots1"
+
+
+def test_get_chart_stacked_column_chart():
+    """Test get_chart returns StackedColumnChart (not ColumnChart) for stacked-column-chart."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "stkc1",
+        "title": "Spending",
+        "type": "stacked-column-chart",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(StackedColumnChart, "get") as mock_stacked_get,
+    ):
+        mock_stacked_chart = StackedColumnChart(title="Spending")
+        mock_stacked_chart.chart_id = "stkc1"
+        mock_stacked_get.return_value = mock_stacked_chart
+
+        result = get_chart(chart_id="stkc1")
+
+        assert isinstance(result, StackedColumnChart)
+        assert not isinstance(result, ColumnChart)
+        assert result.chart_id == "stkc1"
 
 
 def test_get_chart_with_access_token():

@@ -67,6 +67,7 @@ did not invent a file.
 | `multiple_column` (`MultipleColumnChart`) | jobs, population, social-media, uk-spending, y-grid-ticks | population has text (5) and range (2) annotations; uk-spending has 3 text annotations and custom ticks. y-grid-ticks is the hand-written one. |
 | `scatter` (`ScatterPlot`) | automation, elements, german-students, life-expectancy, policy-poll | Text annotations on automation (4), german-students (2), life-expectancy (6) and policy-poll (4). No range annotations. |
 | `stacked_bar` (`StackedBarChart`) | candy, capitals, media-trust, sugar | No annotations. |
+| `stacked_column` (`StackedColumnChart`) | chart-types, government-spending, government-spending-annotated, press-freedom | Text (1) and range (1) annotations on government-spending-annotated. press-freedom has 100 percent stacking (`normalize`), chart-types and government-spending use custom label space and padding. Captured with `capture_sample.py` from Datawrapper's stacked column examples (the how-to guide, the Academy article and the chart type blog posts); the manifest holds each source link. |
 
 ## Adding a sample
 

@@ -91,3 +91,10 @@ Stacked Bar Chart
    :members:
    :inherited-members:
    :show-inheritance:
+
+Stacked Column Chart
+--------------------
+.. autoclass:: StackedColumnChart
+   :members:
+   :inherited-members:
+   :show-inheritance:

@@ -834,6 +834,87 @@
           "replace-flags"
         ]
       }
+    },
+    {
+      "path": "stacked_column/chart-types.json",
+      "type": "stacked-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/UjGL0/8/",
+      "version": 8,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 78,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x"
+        ]
+      }
+    },
+    {
+      "path": "stacked_column/government-spending-annotated.json",
+      "type": "stacked-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/6WoXe/7/",
+      "version": 7,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 89,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "stacked_column/government-spending.json",
+      "type": "stacked-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ltX1J/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 58,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "stacked_column/press-freedom.json",
+      "type": "stacked-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/wopGK/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 48,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
     }
   ]
 }

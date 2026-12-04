@@ -1,0 +1,250 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "charset-fixed": true,
+            "column-format": {},
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "In trillion US-Dollars, from 2000 to 2015.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": false,
+            "margin": "7",
+            "x-grid": "off",
+            "padding": "49",
+            "sort-by": "first",
+            "category": "direct",
+            "overlays": [],
+            "color-key": {
+              "base-color": {
+                "color": "#69bb9c",
+                "label": ""
+              }
+            },
+            "normalize": false,
+            "sort-bars": "keep",
+            "background": false,
+            "base-color": "#00533e",
+            "grid-lines": true,
+            "bar-padding": 37,
+            "grid-labels": "outside",
+            "label-space": 25,
+            "sort-values": false,
+            "swap-labels": false,
+            "valueLabels": {
+              "show": "always",
+              "enabled": true,
+              "placement": "outside"
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": false,
+            "connect-bars": true,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "totalsLabels": false,
+            "value-labels": "show",
+            "margin-mobile": "10",
+            "negativeColor": {
+              "value": "#E31A1C",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "x-grid-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "National Defense   ": "#95c99b",
+                "All Other Spending   ": "#cccccc",
+                "Government Welfare   ": "#a7c565",
+                "Government Pensions   ": "#59a4a7",
+                "Government Education   ": "#7eb69f",
+                "Government Health Care   ": "#3c7993",
+                "National DefenseÂ Â Â ": "#8db897",
+                "All Other SpendingÂ Â Â ": "#cccccc",
+                "Government WelfareÂ Â Â ": "#b7be84",
+                "Government PensionsÂ Â Â ": "#6ab5b7",
+                "Government EducationÂ Â Â ": "#96ceb7",
+                "Government Health CareÂ Â Â ": "#619db8"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "negative-color": false,
+            "outside-labels": true,
+            "padding-mobile": "11",
+            "plotHeightMode": "fixed",
+            "series-padding": 30,
+            "show-color-key": true,
+            "use-line-color": false,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "direct-labeling": "always",
+            "label-alignment": "left",
+            "plotHeightFixed": 443,
+            "plotHeightRatio": 0.5,
+            "same-as-desktop": false,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": -134,
+                "dy": -81,
+                "id": "9oYx5FUZbf",
+                "bold": false,
+                "size": 14,
+                "text": "The US spend $1.2 trillion more in 2005 than in 2000. ",
+                "align": "tl",
+                "color": false,
+                "width": 40.02196003006613,
+                "italic": false,
+                "position": {
+                  "x": "2005/01/26 12:16",
+                  "y": "4.5363"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "custom-area-fills": [],
+            "date-label-format": "YYYY",
+            "group-slice-after": "5",
+            "hide-value-labels": false,
+            "range-annotations": [
+              {
+                "id": "G2QmR6awV9",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "opacity": 10,
+                "position": {
+                  "x0": "1998/06/04 19:21",
+                  "x1": "2007/07/08 08:05",
+                  "y0": "3.3950",
+                  "y1": "3.3661"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "label-space-mobile": 30,
+            "stack-color-legend": false,
+            "value-label-format": "0,0.[00]",
+            "grid-label-position": "left",
+            "reverse-color-legend": false,
+            "direct-labeling-mobile": false
+          },
+          "axes": [],
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 528,
+            "blocks": {},
+            "export-pdf": {},
+            "text": "#000000",
+            "background": "#ffffff",
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"15 years of US government spending\" aria-label=\"Stacked column chart\" id=\"datawrapper-chart-6WoXe\" src=\"https://datawrapper.dwcdn.net/6WoXe/7/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"528\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"15 years of US government spending\" aria-label=\"Stacked column chart\" id=\"datawrapper-chart-6WoXe\" src=\"https://datawrapper.dwcdn.net/6WoXe/7/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"528\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:528px\" id=\"datawrapper-vis-6WoXe\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/6WoXe/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-6WoXe\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/6WoXe/full.png\" alt=\"15 years of US government spending (Stacked column chart)\" /></noscript></div>"
+            },
+            "chart-height": 466,
+            "embed-heights": {
+              "100": 639,
+              "200": 639,
+              "300": 639,
+              "400": 639,
+              "500": 639,
+              "700": 639,
+              "800": 639,
+              "900": 639,
+              "1000": 639
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "15 years of US government spending",
+        "publicId": "6WoXe",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "6WoXe",
+        "type": "stacked-column-chart",
+        "lastEditStep": 5,
+        "publishedAt": "2025-01-08T16:03:20.000Z",
+        "publicVersion": 7,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2016-12-22T10:07:58.000Z",
+        "lastModifiedAt": "2025-01-30T09:13:49.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Spending\t2000\t2005\t2010\t2015\nGovernment Health Care   \t0.5\t0.8\t1.1\t1.4\nGovernment Pensions   \t0.5\t0.7\t1.0\t1.2\nGovernment Education   \t0.6\t0.8\t0.9\t1.0\nNational Defense   \t0.4\t0.6\t0.8\t0.8\nGovernment Welfare   \t0.2\t0.3\t0.7\t0.5\nAll Other Spending   \t1.0\t1.2\t1.4\t1.5"
+}

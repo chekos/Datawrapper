@@ -1,0 +1,179 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {},
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Reporters Without Borders",
+            "source-url": "https://rsf.org/en/rsf-world-press-freedom-index-2025-economic-fragility-leading-threat-press-freedom?year=2025&data_type=general",
+            "intro": "Percentage of countries in each category, based on their overall Press Freedom Index score",
+            "byline": "Veronika Halamková",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/wopGK",
+              "auto": false
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "first",
+            "category": "direct",
+            "overlays": [],
+            "color-key": true,
+            "normalize": true,
+            "base-color": 0,
+            "grid-lines": "show",
+            "bar-padding": 60,
+            "label-space": 15,
+            "sort-values": false,
+            "valueLabels": {
+              "show": "hover",
+              "enabled": true,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "connect-bars": true,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": true,
+            "label-margin": 0,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "reverse-order": true,
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Good": "#2b685b",
+                "Difficult": "#d43908",
+                "Problematic": "#eb7839",
+                "Satisfactory": "#ffd451",
+                "Very serious": "#a10001"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "ratio",
+            "series-padding": 60,
+            "show-color-key": false,
+            "variate-colors": false,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "connector-lines": true,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [],
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "reverse-color-legend": false
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 411,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Very serious situation of press freedom doubles in 10 years\" aria-label=\"Stacked column chart\" id=\"datawrapper-chart-wopGK\" src=\"https://datawrapper.dwcdn.net/wopGK/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"411\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Very serious situation of press freedom doubles in 10 years\" aria-label=\"Stacked column chart\" id=\"datawrapper-chart-wopGK\" src=\"https://datawrapper.dwcdn.net/wopGK/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"411\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:411px\" id=\"datawrapper-vis-wopGK\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/wopGK/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-wopGK\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/wopGK/full.png\" alt=\"Very serious situation of press freedom doubles in 10 years (Stacked column chart)\" /></noscript></div>"
+            },
+            "chart-height": 281
+          },
+          "annotate": {
+            "notes": "Categories assigned by score: Good = 85-100 points, satisfactory = 70-85 points, problematic = 55-70 points, difficult = 40-55 points, very serious = 0-40 points."
+          },
+          "custom": {
+            "archive-note": "DESKTOP"
+          }
+        },
+        "title": "<b style=\"background:#c71e1d; color:white; padding:1px 6px\">Very serious</b>&nbsp;situation of press freedom doubles in 10 years",
+        "publicId": "wopGK",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "wopGK",
+        "type": "stacked-column-chart",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-04-20T13:13:28.000Z",
+        "lastModifiedAt": "2026-07-27T08:28:52.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Situation\t2013\t2014\t2015\t2016\t2017\t2018\t2019\t2020\t2021\t2022\t2023\t2024\t2025\nGood\t14.44\t13.89\t11.67\t8.89\t8.89\t9.44\t8.33\t7.78\t6.67\t4.44\t4.44\t4.44\t3.89\nSatisfactory\t15\t15.56\t17.22\t20.56\t18.33\t16.67\t15.56\t18.33\t20\t22.22\t24.44\t20.56\t19.44\nProblematic\t38.33\t34.44\t34.44\t33.33\t32.78\t35\t36.67\t35\t32.78\t34.44\t30.56\t27.78\t26.67\nDifficult\t21.11\t25.56\t25.56\t27.22\t28.33\t26.67\t28.89\t26.11\t28.89\t23.33\t23.33\t27.22\t26.67\nVery serious\t11.11\t10.56\t11.11\t10\t11.67\t12.22\t10.56\t12.78\t11.67\t15.56\t17.22\t20\t23.33"
+}

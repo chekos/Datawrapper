@@ -119,6 +119,7 @@ LIBRARY_ONLY_COUNTS = {
     "StackedBarChart": 9,
     "GroupedBarChart": 6,
     "DotPlot": 4,
+    "StackedColumnChart": 9,
     "ArrowChart": 4,
     "ColumnChart": 7,
     "LineChart": 6,

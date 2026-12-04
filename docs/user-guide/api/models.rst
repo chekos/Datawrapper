@@ -130,6 +130,21 @@ row offset instead of by a y position. Its range annotations are
    :members:
    :show-inheritance:
 
+Stacked Column Annotations
+--------------------------
+.. currentmodule:: datawrapper.charts.stacked_column
+
+A stacked column chart's annotations keep the ``id`` that Datawrapper saves inside
+each entry.
+
+.. autoclass:: StackedColumnTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: StackedColumnRangeAnnotation
+   :members:
+   :show-inheritance:
+
 Bar Overlays
 ------------
 .. currentmodule:: datawrapper.charts.bar
