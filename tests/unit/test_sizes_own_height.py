@@ -7,6 +7,7 @@ from datawrapper.charts import (
     ArrowChart,
     BarChart,
     ColumnChart,
+    DotPlot,
     GroupedBarChart,
     LineChart,
     MultipleColumnChart,
@@ -17,7 +18,7 @@ from datawrapper.charts.base import BaseChart
 
 
 @pytest.mark.parametrize(
-    "chart_class", [BarChart, GroupedBarChart, StackedBarChart, ArrowChart]
+    "chart_class", [BarChart, GroupedBarChart, StackedBarChart, ArrowChart, DotPlot]
 )
 def test_self_sizing_charts(chart_class):
     """Charts that size their own height report True, on class and instance."""

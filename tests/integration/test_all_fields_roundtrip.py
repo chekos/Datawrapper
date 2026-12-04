@@ -28,6 +28,7 @@ from datawrapper.charts import AreaChart
 from datawrapper.charts.arrow import ArrowRangeAnnotation, ArrowTextAnnotation
 from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
+from datawrapper.charts.dot import DotTextAnnotation
 from datawrapper.charts.grouped_bar import GroupedBarTextAnnotation
 from datawrapper.charts.line import AreaFill, Line
 from datawrapper.charts.models import RangeAnnotation, TextAnnotation
@@ -100,6 +101,14 @@ CLASS_VALUE_OVERRIDES[("ArrowChart", "text_annotations")] = [
 CLASS_VALUE_OVERRIDES[("ArrowChart", "range_annotations")] = [
     ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
 ]
+CLASS_VALUE_OVERRIDES[("DotPlot", "text_annotations")] = [
+    DotTextAnnotation(
+        text="Note", x="2020", y_axis="y", group="g", row_index=1, row_offset=-2
+    )
+]
+CLASS_VALUE_OVERRIDES[("DotPlot", "range_annotations")] = [
+    ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
+]
 CLASS_VALUE_OVERRIDES[("GroupedBarChart", "text_annotations")] = [
     GroupedBarTextAnnotation(
         text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2
@@ -109,11 +118,12 @@ for _class in CHART_CLASSES:
     if _class.__name__ != "GroupedBarChart" and _class.__name__ not in (
         "MultipleColumnChart",
         "ArrowChart",
+        "DotPlot",
     ):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "text_annotations")] = [
             TextAnnotation(text="Note", x="2020", y=5)
         ]
-    if _class.__name__ not in ("MultipleColumnChart", "ArrowChart"):
+    if _class.__name__ not in ("MultipleColumnChart", "ArrowChart", "DotPlot"):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "range_annotations")] = [
             RangeAnnotation(type="x", x0="2019", x1="2020")
         ]

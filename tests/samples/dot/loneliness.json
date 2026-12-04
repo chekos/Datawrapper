@@ -1,0 +1,213 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Erhebungsjahr": {
+                "type": "text",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "German Socio-Economic Panel (SOEP) / DIW Berlin",
+            "source-url": "https://www.diw.de/documents/publikationen/73/diw_01.c.791307.de/diw_sp1087.pdf",
+            "intro": "Loneliness-index based on three question, by age group. 21,682 people in Germany were surveyed in 2017, and 3,471 Germans in April 2020. 0 = not lonely at all, 12 = highest possible loneliness. ",
+            "byline": "Daniela Haake",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "sort-by": "Average",
+            "labeling": "top",
+            "overlays": [],
+            "sort-bars": false,
+            "background": false,
+            "base-color": 5,
+            "fill-below": false,
+            "force-grid": false,
+            "range-ends": {
+              "shape": "line",
+              "enabled": true
+            },
+            "sort-range": {
+              "by": "start",
+              "enabled": false
+            },
+            "base-color2": 3,
+            "line-dashes": {},
+            "line-widths": {},
+            "range-color": "fixed",
+            "swap-labels": false,
+            "block-labels": false,
+            "custom-range": [
+              "2",
+              "8"
+            ],
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "range-extent": "custom",
+            "thick-arrows": false,
+            "interpolation": "linear",
+            "replace-flags": {
+              "style": "4x3",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "show-tooltips": true,
+            "tick-position": "top",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Average": "#00846c",
+                "Lower Limit": "#cecece",
+                "Upper Limit": "#cecece"
+              },
+              "palette": [],
+              "categoryOrder": [
+                "Average",
+                "Lower Limit",
+                "Upper Limit"
+              ],
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "show-color-key": false,
+            "color-by-column": true,
+            "connector-lines": true,
+            "group-by-column": true,
+            "highlight-range": true,
+            "label-alignment": "left",
+            "line-symbols-on": "both",
+            "value-label-row": false,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "custom-grid-lines": "",
+            "date-label-format": "YYYY",
+            "fixed-range-color": "#cccccc",
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "show-group-labels": true,
+            "show-value-labels": true,
+            "line-symbols-shape": "circle",
+            "range-value-labels": "start",
+            "stack-color-legend": false,
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "compact-group-labels": false,
+            "line-symbols-opacity": 1,
+            "show-category-labels": true,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "value-label-alignment": "left",
+            "value-label-visibility": "always",
+            "area-fill-color-between": "#cccccc",
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {
+            "groups": "Erhebungsjahr",
+            "labels": "Alter"
+          },
+          "publish": {
+            "embed-width": 500,
+            "embed-height": 506,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "165",
+              "height": "130",
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 625,
+              "height": 493,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Loneliness by age\" aria-label=\"Dot Plot\" id=\"datawrapper-chart-4UP9X\" src=\"https://datawrapper.dwcdn.net/4UP9X/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"506\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Loneliness by age\" aria-label=\"Dot Plot\" id=\"datawrapper-chart-4UP9X\" src=\"https://datawrapper.dwcdn.net/4UP9X/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"500\" height=\"506\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:506px\" id=\"datawrapper-vis-4UP9X\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/4UP9X/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-4UP9X\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/4UP9X/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 361
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Loneliness by age",
+        "publicId": "4UP9X",
+        "language": "en-IE",
+        "theme": "datawrapper-blog",
+        "id": "4UP9X",
+        "type": "d3-dot-plot",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:41:55.000Z",
+        "lastModifiedAt": "2025-06-12T08:09:05.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": " Alter\tErhebungsjahr\tAverage\tUpper Limit\tLower Limit\n0-30\t2017\t3.144496612\t3.313525125\t2.975468098\n0-30\tApril 2020\t5.888031278\t6.633038898\t5.143023658\n30-40\t2017\t3.114215498\t3.286544597\t2.941886399\n30-40\tApril 2020\t5.66614398\t6.174062638\t5.158225323\n40-50\t2017\t2.958778578\t3.111770917\t2.805786239\n40-50\tApril 2020\t5.400619067\t5.911941786\t4.889296348\n50-60\t2017\t3.003695828\t3.156368826\t2.851022831\n50-60\tApril 2020\t5.254568331\t5.701118671\t4.808017992\n60-70\t2017\t2.884144432\t3.039124346\t2.729164518\n60-70\tApril 2020\t5.258933303\t5.890489807\t4.627376799\n70-80\t2017\t2.763669291\t2.964119866\t2.563218716\n70-80\tApril 2020\t4.981416679\t5.584021429\t4.378811928\n80-110\t2017\t2.845362932\t3.18183346\t2.508892404\n80-110\tApril 2020\t4.60056372\t5.374025547\t3.827101892"
+}

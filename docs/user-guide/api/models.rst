@@ -118,6 +118,18 @@ index and row offset instead of by a y position.
    :members:
    :show-inheritance:
 
+Dot Plot Annotations
+--------------------
+.. currentmodule:: datawrapper.charts.dot
+
+A dot plot is a stack of rows, so its text annotations are placed by row index and
+row offset instead of by a y position. Its range annotations are
+``ArrowRangeAnnotation``.
+
+.. autoclass:: DotTextAnnotation
+   :members:
+   :show-inheritance:
+
 Bar Overlays
 ------------
 .. currentmodule:: datawrapper.charts.bar

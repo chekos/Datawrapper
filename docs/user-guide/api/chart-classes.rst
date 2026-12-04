@@ -50,6 +50,13 @@ Column Chart
    :inherited-members:
    :show-inheritance:
 
+Dot Plot
+--------
+.. autoclass:: DotPlot
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Grouped Bar Chart
 -----------------
 .. autoclass:: GroupedBarChart

@@ -276,6 +276,88 @@
       }
     },
     {
+      "path": "dot/energy-emissions.json",
+      "type": "d3-dot-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/gZ30Y/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 47,
+        "key_settings": [
+          "color-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "dot/germany-oldest.json",
+      "type": "d3-dot-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/0Y37z/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 13,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 39,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "replace-flags",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "dot/japan-age.json",
+      "type": "d3-dot-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/7mArd/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 15,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 61,
+        "key_settings": [
+          "color-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
+      "path": "dot/loneliness.json",
+      "type": "d3-dot-plot",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/4UP9X/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 14,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 53,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "group-by-column",
+          "replace-flags"
+        ]
+      }
+    },
+    {
       "path": "grouped_bar/meat-consumption.json",
       "type": "d3-bars-grouped",
       "source": "Datawrapper published example",

@@ -14,6 +14,7 @@ from datawrapper.charts import (
     BarChart,
     BaseChart,
     ColumnChart,
+    DotPlot,
     GroupedBarChart,
     LineChart,
     MultipleColumnChart,
@@ -301,6 +302,30 @@ def test_get_chart_grouped_bar_chart():
         assert isinstance(result, GroupedBarChart)
         assert not isinstance(result, BarChart)
         assert result.chart_id == "group1"
+
+
+def test_get_chart_dot_plot():
+    """Test get_chart returns DotPlot for d3-dot-plot."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "dots1",
+        "title": "Median age",
+        "type": "d3-dot-plot",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(DotPlot, "get") as mock_dot_get,
+    ):
+        mock_dot_chart = DotPlot(title="Median age")
+        mock_dot_chart.chart_id = "dots1"
+        mock_dot_get.return_value = mock_dot_chart
+
+        result = get_chart(chart_id="dots1")
+
+        assert isinstance(result, DotPlot)
+        assert result.chart_id == "dots1"
 
 
 def test_get_chart_with_access_token():

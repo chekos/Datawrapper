@@ -50,8 +50,8 @@ height = "auto" if chart.sizes_own_height else 846
 png = chart.export_png(width=930, height=height)
 ```
 
-It is `True` for `BarChart`, `GroupedBarChart`, `StackedBarChart` and `ArrowChart`, and
-`False` for the other chart classes. Datawrapper's split bar, dot plot and range plot
+It is `True` for `BarChart`, `GroupedBarChart`, `StackedBarChart`, `ArrowChart` and
+`DotPlot`, and `False` for the other chart classes. Datawrapper's split bar and range plot
 charts also size their own height but do not have a chart class yet, so their
 `sizes_own_height` does not say so.
 

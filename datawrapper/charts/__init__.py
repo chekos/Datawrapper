@@ -3,6 +3,7 @@ from .arrow import ArrowChart, ArrowRangeAnnotation, ArrowTextAnnotation
 from .bar import BarChart, BarOverlay
 from .base import BaseChart
 from .column import ColumnChart
+from .dot import DotPlot, DotTextAnnotation
 from .enums import (
     ArrowHead,
     ConnectorLineType,
@@ -101,6 +102,8 @@ __all__ = (
     "DataChangeList",
     "DateFormat",
     "Describe",
+    "DotPlot",
+    "DotTextAnnotation",
     "GridDisplay",
     "GridDisplayMixin",
     "GridFormatMixin",
