@@ -1,5 +1,34 @@
 # LineChart
 
+A line chart shows how one or more numbers change over time.
+
+## A simple example
+
+The block below follows daily bike rentals at two stations over a week. The first column holds the dates and each other column becomes a line. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.LineChart(
+    title="Daily bike rentals",
+    data=pd.DataFrame(
+        {
+            "Date": pd.date_range("2024-06-03", periods=5).strftime("%Y-%m-%d"),
+            "Station A": [120, 135, 128, 160, 190],
+            "Station B": [80, 95, 90, 110, 150],
+        }
+    ),
+)
+chart.create()
+```
+
+The chart this code makes:
+
+<iframe title="Daily bike rentals" aria-label="Line chart" id="datawrapper-chart-ws4qC" src="https://datawrapper.dwcdn.net/ws4qC/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
+## A detailed example
+
 This example, drawn from <a href="https://www.datawrapper.de/charts/lines">the Datawrapper documentation</a>, demonstrates how to create a line chart with a shaded confidence interval around the line.
 
 <iframe title="Global land temperature in July, 1753-2015" aria-label="Line chart" id="datawrapper-chart-9Qlvu" src="https://datawrapper.dwcdn.net/9Qlvu/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>

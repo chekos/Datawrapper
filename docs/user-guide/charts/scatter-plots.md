@@ -1,8 +1,32 @@
 # ScatterPlot
 
-This example, drawn from [Datawrapper's official documentation](https://www.datawrapper.de/charts), shows life expectancy against income for countries in 1800 and 2015. The sections below build it up in steps: the data, the key settings, then short worked examples that you can run one at a time. The last example puts them together.
+A scatter plot puts one dot for each row of data, positioned by two numbers, so you can see how two measures relate.
 
-<iframe title="Every country has a higher life expectancy now than in 1800" aria-label="Scatter Plot" id="datawrapper-chart-O4zib" src="https://datawrapper.dwcdn.net/O4zib/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="731" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+## A simple example
+
+The block below plots hours of study against test score for five students, one dot each. The first column of numbers is the x axis and the second is the y axis. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.ScatterPlot(
+    title="Study time and test scores",
+    data=pd.DataFrame(
+        {
+            "Student": ["Ana", "Ben", "Chi", "Dee", "Eli"],
+            "Hours studied": [1, 3, 4, 6, 8],
+            "Test score": [52, 61, 70, 78, 90],
+        }
+    ),
+    label_column="Student",
+)
+chart.create()
+```
+
+The chart this code makes:
+
+<iframe title="Study time and test scores" aria-label="Scatter Plot" id="datawrapper-chart-DRPtb" src="https://datawrapper.dwcdn.net/DRPtb/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ## The data
 
@@ -60,6 +84,10 @@ These are the settings you are most likely to want. The reference below lists al
 | `shape_size_version` | Which version of Datawrapper's point size scale to use. Leave it at Datawrapper's own value. | `1` |
 
 ## Worked examples
+
+This example, drawn from [Datawrapper's official documentation](https://www.datawrapper.de/charts), shows life expectancy against income for countries in 1800 and 2015. The sections below build it up in steps: the data, the key settings, then short worked examples that you can run one at a time. The last example puts them together.
+
+<iframe title="Every country has a higher life expectancy now than in 1800" aria-label="Scatter Plot" id="datawrapper-chart-O4zib" src="https://datawrapper.dwcdn.net/O4zib/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="731" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 Each example starts from the same data. Load it once:
 

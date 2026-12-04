@@ -176,9 +176,27 @@ make live-strays
 
 ### 7. Docs, exports and notes
 
-- `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`) with exactly the sections
-  "The data", "Key settings" and "Reference". Copy a neighbor. Examples run with
-  `make docs-examples`.
+- `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`). It starts with the title
+  and a one-sentence description, then "A simple example" as the first `##` section,
+  then your detailed example (under "A detailed example"), "The data", "Key settings"
+  and "Reference". Copy a neighbor. Examples run with `make docs-examples`.
+- The simple example is one `python` block of about 15 lines (the check fails above 20)
+  with `import pandas as pd` and `import datawrapper as dw`, a few rows of data written
+  inline as a DataFrame (no download, no `read_csv`, no files), the chart built with a
+  title, the data and at most one or two telling settings, and `chart.create()` at the
+  end. Put one plain sentence under the heading saying what it shows. Pick a tiny story
+  of its own, not the one in the detailed example. The docs checker must run it, not
+  skip it.
+- By convention (not a test, because it needs the maintainer's Datawrapper account and
+  credits), the simple example has a real published chart embedded right under its code
+  block, after the sentence "The chart this code makes:". Make it from the very code
+  shown: run the block text from the page with `exec` while `DATAWRAPPER_ACCESS_TOKEN`
+  is set, call `chart.publish()` on the resulting `chart` (the docs code itself stops
+  at `chart.create()`), look at an exported PNG to check the chart is sensible, then
+  paste `chart.get_iframe_code()` onto the page in the same style as the detailed
+  examples. Keep these charts in the account (no "safe to delete" titles, no deleting)
+  and make one per page, reusing it if you have to fix the example. For a new chart
+  type, ask the maintainer to run it or to provide credits.
 - Add the page to the toctree in `docs/index.md`. Name the class where chart classes are
   listed in `README.md`, `design-notes.md` and `chart-operations.md`.
 - Add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`.
@@ -201,7 +219,9 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 - [ ] Defaults parity passes; every `KNOWN_DIFFERENCES` entry has a plain reason and a
       live check behind it.
 - [ ] Every setting passes the evidence rule.
-- [ ] Docs page with "The data", "Key settings" and "Reference"; `autoclass` entry.
+- [ ] Docs page with "A simple example" (first section: about 15 lines, a few rows of
+      data written inline, runs offline), "The data", "Key settings" and "Reference";
+      `autoclass` entry.
 - [ ] `tests/type_checking/test_type_rules.py` covers the class; the number of `Any`
       type hints in `datawrapper/charts` did not go up (the pinned count is the baseline; see the limit above).
 - [ ] Doctests pass, and the module is in `tests/doctest_modules.txt` if it has `>>>`.

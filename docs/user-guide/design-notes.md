@@ -278,7 +278,8 @@ no exceptions.
 | Samples | A folder `tests/samples/<name>/` with at least four real chart exports. Each has a `.json` capture and a `.csv` table beside it. |
 | Real data | Each sample's table is real data, not the placeholder `"0-0"` and not empty. |
 | Round trips | The sample round-trip test and the every-setting round-trip test pick the class up on their own. |
-| Docs page | `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`) with the sections "The data", "Key settings" and "Reference". |
+| Docs page | `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`) with the sections "A simple example", "The data", "Key settings" and "Reference". |
+| Simple example | "A simple example" is the first `##` section of the page: one Python block of about 15 lines (never more than 20), a few rows of data written inline (no `http`, no `read_csv`), and `chart.create()` at the end. `scripts/check_doc_examples.py` must run it, not skip it. |
 | API reference | An `autoclass` entry in `docs/user-guide/api/chart-classes.rst`. |
 | Exports | The class is in `__all__` of both `datawrapper` and `datawrapper.charts`. |
 | Type checking | `tests/type_checking/test_type_rules.py` covers the class on its own. |
@@ -303,7 +304,7 @@ To add a chart class:
 4. Run `make test`. The round-trip tests will list every setting the class does
    not yet read and write back. Fix them, or explain each one in the known-differences
    lists in `tests/integration/test_roundtrip_samples.py`.
-5. Write the docs page and add the `autoclass` entry to the API reference, then
+5. Write the docs page (starting with "A simple example") and add the `autoclass` entry to the API reference, then
    run `make docs-check`.
 6. Run `make check`, `make test`, `make doctest` and `make type-regression`.
 

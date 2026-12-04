@@ -1,5 +1,37 @@
 # StackedBarChart
 
+A stacked bar chart splits each bar into segments, to show how a total is made up.
+
+## A simple example
+
+The block below shows how students in three grades pick their school lunch. Each row is one bar and each other column becomes a segment. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.StackedBarChart(
+    title="School lunch choices",
+    data=pd.DataFrame(
+        {
+            "Grade": ["Grade 6", "Grade 7", "Grade 8"],
+            "Hot lunch": [55, 48, 40],
+            "Packed lunch": [35, 40, 47],
+            "Skipped": [10, 12, 13],
+        }
+    ),
+    stack_percentages=True,
+    show_color_key=True,
+)
+chart.create()
+```
+
+The chart this code makes:
+
+<iframe title="School lunch choices" aria-label="Stacked Bars" id="datawrapper-chart-t79iu" src="https://datawrapper.dwcdn.net/t79iu/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
+## A detailed example
+
 This example, drawn from [Datawrapper's official documentation](https://www.datawrapper.de/charts), demonstrates how to create a diverging stacked bar chart showing trust levels in media reporting across different topics. The chart displays percentages with a [custom color scheme](https://colorbrewer2.org/#type=diverging&scheme=PRGn&n=5) to differentiate between trust levels, sorted by low trust values. It also includes value formatting.
 
 <iframe title="Trust in Media Reporting" aria-label="Stacked Bars" id="datawrapper-chart-VVR4V" src="https://datawrapper.dwcdn.net/VVR4V/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="339" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>

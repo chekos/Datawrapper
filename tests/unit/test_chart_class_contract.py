@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import inspect
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -32,11 +33,23 @@ from tests.unit.test_doctest_inventory import (
 )
 from tests.utils.roundtrip import load_sample, sample_names
 
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import check_doc_examples as cde
+
 MIN_SAMPLES = 4
 """How many real sample charts a new class needs."""
 
-REQUIRED_DOCS_HEADINGS = ("The data", "Key settings", "Reference")
+SIMPLE_EXAMPLE = "A simple example"
+"""The heading of the short example that opens every chart docs page."""
+
+REQUIRED_DOCS_HEADINGS = (SIMPLE_EXAMPLE, "The data", "Key settings", "Reference")
 """Section headings every chart docs page has."""
+
+SIMPLE_EXAMPLE_MAX_LINES = 20
+"""The most code lines (blank lines not counted) the simple example may have.
+
+The docs ask for about 15; 20 is the point where the check fails.
+"""
 
 GRANDFATHERED_SAMPLE_COUNTS: dict[str, tuple[int, str]] = {
     "BarChart": (
@@ -76,6 +89,61 @@ ALL_GRANDFATHERED = {
 """Every table above, so the ratchet tests can count and check them."""
 
 ENTRY_IDS = [e.name for e in ENTRIES]
+
+HEADING = re.compile(r"^## (.+?)\s*$", re.MULTILINE)
+CODE_BLOCK = re.compile(r"^```python\s*$\n(.*?)^```\s*$", re.MULTILINE | re.DOTALL)
+
+
+def simple_example_problems(text: str) -> list[str]:
+    """List what is wrong with the "A simple example" section of a docs page.
+
+    Args:
+        text: The Markdown text of a chart docs page.
+
+    Returns:
+        Plain sentences saying what to fix. Empty if the section is fine. If the
+        heading is missing, the list is empty, because the required headings
+        check reports that on its own.
+
+    Example:
+        >>> page = "# T\\n\\n## A simple example\\n\\n```python\\nx = 1\\n```\\n"
+        >>> simple_example_problems(page)
+        []
+    """
+    headings = HEADING.findall(text)
+    if SIMPLE_EXAMPLE not in headings:
+        return []
+    problems = []
+    if headings[0] != SIMPLE_EXAMPLE:
+        problems.append(
+            f"'## {SIMPLE_EXAMPLE}' must be the first '##' heading on the page, "
+            f"but '## {headings[0]}' comes first. Move the section up, right after "
+            "the title and a one-sentence description."
+        )
+    start = text.index(f"## {SIMPLE_EXAMPLE}")
+    following = HEADING.search(text, start + 3)
+    section = text[start : following.start() if following else len(text)]
+    blocks = CODE_BLOCK.findall(section)
+    if len(blocks) != 1:
+        problems.append(
+            f"The '{SIMPLE_EXAMPLE}' section has {len(blocks)} Python code blocks "
+            "but needs exactly one."
+        )
+        return problems
+    code = blocks[0]
+    lines = [line for line in code.splitlines() if line.strip()]
+    if len(lines) > SIMPLE_EXAMPLE_MAX_LINES:
+        problems.append(
+            f"The simple example has {len(lines)} lines of code; keep it to about "
+            f"15 and never more than {SIMPLE_EXAMPLE_MAX_LINES}. Move extra "
+            "settings to the detailed example."
+        )
+    if "http" in code or "read_csv" in code:
+        problems.append(
+            "The simple example must not download or read a file (no 'http' and no "
+            "'read_csv'). Write a few rows of data inline as a pandas DataFrame."
+        )
+    return problems
 
 
 def _all_samples() -> list[tuple[ChartEntry, str]]:
@@ -203,6 +271,30 @@ def test_class_has_a_docs_page(entry: ChartEntry) -> None:
 
 
 @pytest.mark.parametrize("entry", ENTRIES, ids=ENTRY_IDS)
+def test_docs_page_opens_with_a_short_simple_example(entry: ChartEntry) -> None:
+    """The simple example is first, short, written inline and has no download."""
+    page: Path = entry.docs_page
+    problems = simple_example_problems(page.read_text())
+    assert not problems, f"docs/user-guide/charts/{page.name}: " + " ".join(problems)
+
+
+@pytest.mark.parametrize("entry", ENTRIES, ids=ENTRY_IDS)
+def test_simple_example_is_run_by_the_docs_checker(entry: ChartEntry) -> None:
+    """scripts/check_doc_examples.py runs the simple example; it is not skipped."""
+    page: Path = entry.docs_page
+    text = page.read_text()
+    assert f"## {SIMPLE_EXAMPLE}" in text, f"{page.name} has no '## {SIMPLE_EXAMPLE}'."
+    line = text.count("\n", 0, text.index(f"## {SIMPLE_EXAMPLE}")) + 1
+    outcomes = cde.check_file(page)
+    ours = next(o for o in outcomes if o.block.line > line)
+    assert ours.status in ("ran", "network"), (
+        f"The simple example in docs/user-guide/charts/{page.name} was "
+        f"{ours.status} by scripts/check_doc_examples.py ({ours.detail}). It must run "
+        "offline as written: build the chart from inline data and end with chart.create()."
+    )
+
+
+@pytest.mark.parametrize("entry", ENTRIES, ids=ENTRY_IDS)
 def test_class_is_in_the_api_reference(entry: ChartEntry) -> None:
     """Each class has an ``autoclass`` entry in docs/user-guide/api/."""
     assert entry.name in documented_names(), (
@@ -279,3 +371,81 @@ def test_grandfather_tables_only_name_real_things() -> None:
         assert set(table) <= samples, (
             f"Remove entries for samples that are gone: {set(table) - samples}"
         )
+
+
+GOOD_PAGE = """# Thing
+
+One sentence.
+
+## A simple example
+
+Shows a thing.
+
+```python
+import pandas as pd
+x = 1
+```
+
+## A detailed example
+
+```python
+y = 2
+```
+
+## The data
+"""
+
+
+def test_simple_example_rules_pass_a_good_page() -> None:
+    """A page that follows the rules has no problems."""
+    assert simple_example_problems(GOOD_PAGE) == []
+
+
+def test_simple_example_must_be_the_first_section() -> None:
+    """The heading in second place is reported."""
+    page = GOOD_PAGE.replace("## A simple example", "## Intro\n\n## A simple example")
+    [problem] = simple_example_problems(page)
+    assert "first '##' heading" in problem
+
+
+def test_simple_example_must_be_short() -> None:
+    """More than 20 lines of code is reported; blank lines do not count."""
+    code = "\n\n".join(f"x{i} = {i}" for i in range(20))
+    page = GOOD_PAGE.replace("x = 1", code)
+    [problem] = simple_example_problems(page)
+    assert "21 lines" in problem
+    ok = GOOD_PAGE.replace("x = 1", "\n\n".join(f"x{i} = {i}" for i in range(19)))
+    assert simple_example_problems(ok) == []
+
+
+def test_simple_example_rules_ignore_a_chart_embed_under_the_code() -> None:
+    """A published-chart iframe (with a web address) after the code block is fine."""
+    embed = (
+        '<iframe src="https://datawrapper.dwcdn.net/abcde/1/"></iframe>'
+        '<script type="text/javascript">var x = 1;</script>'
+    )
+    page = GOOD_PAGE.replace(
+        "x = 1\n```\n", f"x = 1\n```\n\nThe chart this code makes:\n\n{embed}\n", 1
+    )
+    assert embed in page
+    assert simple_example_problems(page) == []
+
+
+def test_simple_example_must_not_download() -> None:
+    """A web address or read_csv is reported."""
+    for bad in ('url = "https://example.com/a.csv"', "df = pd.read_csv('a.csv')"):
+        [problem] = simple_example_problems(GOOD_PAGE.replace("x = 1", bad))
+        assert "must not download" in problem
+
+
+def test_simple_example_needs_exactly_one_code_block() -> None:
+    """Two blocks, or none, in the section is reported."""
+    two = GOOD_PAGE.replace("Shows a thing.", "Shows a thing.\n\n```python\nz = 3\n```")
+    assert "2 Python code blocks" in simple_example_problems(two)[0]
+    none = GOOD_PAGE.replace("```python\nimport pandas as pd\nx = 1\n```", "")
+    assert "0 Python code blocks" in simple_example_problems(none)[0]
+
+
+def test_no_simple_example_heading_is_left_to_the_headings_check() -> None:
+    """A missing heading is not reported twice."""
+    assert simple_example_problems("# T\n\n## The data\n") == []

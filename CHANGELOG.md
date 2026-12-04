@@ -12,6 +12,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import
   from `datawrapper.charts.models.text_annotations` still works.
+- Every chart page in the user guide now starts with a short, simple example: about 15
+  lines, a few rows of data written in the code, and nothing to download. The long
+  example stays below it under "A detailed example". New chart types must have the same
+  short example; `tests/unit/test_chart_class_contract.py` checks that it is the first
+  section, that it is short, and that the docs example checker runs it.
 - `tooltip_legacy` on scatter plots. Four of the five real scatter sample charts carry
   Datawrapper's old-style tooltip (`tooltip.legacy`: a title, a body and one entry per
   data column). Reading and saving such a chart used to drop it. It is now kept as a

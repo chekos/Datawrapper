@@ -1,5 +1,35 @@
 # AreaChart
 
+An area chart fills the space under each line, so you can see how a total builds up over time.
+
+## A simple example
+
+The block below stacks the coffee and tea sold at a cafe over four months. The first column is the x axis and each other column becomes an area. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.AreaChart(
+    title="Drinks sold at the corner cafe",
+    data=pd.DataFrame(
+        {
+            "Month": ["2024-01", "2024-02", "2024-03", "2024-04"],
+            "Coffee": [320, 350, 410, 380],
+            "Tea": [150, 160, 140, 170],
+        }
+    ),
+    stack_areas=True,
+)
+chart.create()
+```
+
+The chart this code makes:
+
+<iframe title="Drinks sold at the corner cafe" aria-label="Area Chart" id="datawrapper-chart-AZ1Ec" src="https://datawrapper.dwcdn.net/AZ1Ec/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
+## A detailed example
+
 This example, drawn from [Datawrapper's official documentation](https://www.datawrapper.de/charts), demonstrates how to create a stacked area chart. The chart includes text and range annotations to highlight significant events. It also customizes the color scheme for different regions and formats the axes and value labels for better readability.
 
 <iframe title="Migration to the US by world region, 1820-2009" aria-label="Area Chart" id="datawrapper-chart-sBGlG" src="https://datawrapper.dwcdn.net/sBGlG/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
