@@ -1097,6 +1097,83 @@
       }
     },
     {
+      "path": "multiple_pie/married-germans-berliners.json",
+      "type": "d3-multiple-pies",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/JOo9F/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 51,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "multiple_pie/monthly-expenses-new-york-vienna.json",
+      "type": "d3-multiple-pies",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ZGU4O/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 50,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "multiple_pie/pies-googled-by-state.json",
+      "type": "d3-multiple-pies",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Kl1eL/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 61,
+        "key_settings": [
+          "color-by-column"
+        ]
+      }
+    },
+    {
+      "path": "multiple_pie/women-mps-europe.json",
+      "type": "d3-multiple-pies",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/8Uwrq/2/",
+      "version": 2,
+      "captured": "2026-12-04",
+      "rows": 2,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 60,
+        "key_settings": [
+          "color-by-column"
+        ]
+      }
+    },
+    {
       "path": "pie/browser-share-blog.json",
       "type": "d3-pies",
       "source": "Datawrapper published example",

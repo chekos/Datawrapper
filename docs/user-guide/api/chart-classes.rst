@@ -127,6 +127,13 @@ Multiple Line Chart
    :inherited-members:
    :show-inheritance:
 
+Multiple Pie Chart
+------------------
+.. autoclass:: MultiplePieChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Scatter Plot
 ------------
 .. autoclass:: ScatterPlot

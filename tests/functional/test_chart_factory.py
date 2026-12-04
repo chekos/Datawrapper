@@ -22,6 +22,7 @@ from datawrapper.charts import (
     LineChart,
     MultipleColumnChart,
     MultipleLineChart,
+    MultiplePieChart,
     PieChart,
     RangePlot,
     ScatterPlot,
@@ -687,6 +688,27 @@ def test_get_chart_multiple_line_sample_without_mocked_get():
 
     assert type(result) is MultipleLineChart
     assert result.chart_type == "multiple-lines"
+
+
+def test_get_chart_multiple_pie_sample_without_mocked_get():
+    """A real multiple-pies chart resolves to MultiplePieChart end to end."""
+    samples = Path(__file__).parent.parent / "samples" / "multiple_pie"
+    with Path(samples / "women-mps-europe.json").open() as f:
+        chart_metadata = json.load(f)["chart"]["crdt"]["data"]
+    with Path(samples / "women-mps-europe.csv").open() as f:
+        csv = f.read()
+    mock_client = _mock_api_client(chart_metadata, csv)
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch("datawrapper.charts.base.Datawrapper", return_value=mock_client),
+        warnings.catch_warnings(),
+    ):
+        warnings.simplefilter("error", UserWarning)
+        result = get_chart(chart_id="test-id", access_token="test-token")
+
+    assert type(result) is MultiplePieChart
+    assert result.chart_type == "d3-multiple-pies"
 
 
 def test_get_chart_table_falls_back_to_base_chart():

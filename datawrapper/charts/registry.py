@@ -20,6 +20,7 @@ from .grouped_column import GroupedColumnChart
 from .line import LineChart
 from .multiple_column import MultipleColumnChart
 from .multiple_line import MultipleLineChart
+from .multiple_pie import MultiplePieChart
 from .pie import PieChart
 from .range_plot import RangePlot
 from .scatter import ScatterPlot
@@ -46,6 +47,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-range-plot": RangePlot,
     "d3-pies": PieChart,
     "d3-donuts": DonutChart,
+    "d3-multiple-pies": MultiplePieChart,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

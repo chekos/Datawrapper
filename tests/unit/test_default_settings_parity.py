@@ -163,6 +163,7 @@ LIBRARY_ONLY_COUNTS = {
     "AreaChart": 6,
     "MultipleColumnChart": 7,
     "MultipleLineChart": 4,
+    "MultiplePieChart": 5,
     "ScatterPlot": 6,
     "PieChart": 5,
     "DonutChart": 4,

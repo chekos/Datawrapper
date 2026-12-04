@@ -94,6 +94,7 @@ from .multiple_line import (
     MultipleLineChart,
     MultipleLineSymbols,
 )
+from .multiple_pie import MultiplePieChart
 from .pie import PieChart
 from .range_plot import RangePlot
 from .scatter import ScatterPlot
@@ -155,6 +156,7 @@ __all__ = (
     "MultipleLineAreaFill",
     "MultipleLineChart",
     "MultipleLineSymbols",
+    "MultiplePieChart",
     "NumberDivisor",
     "NumberFormat",
     "PieChart",
