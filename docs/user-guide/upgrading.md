@@ -315,9 +315,11 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
 
 ### Saving and sharing
 
-- **`update()` sends `forkable`.** Before, changing `forkable` on a fetched chart and
-  calling `update()` did nothing. The legacy `create_chart()` and `update_chart()`
-  methods now send `forkable=False` instead of leaving it out.
+- **`forkable` is set when a chart is created, not changed later.** Datawrapper does not
+  allow changing `forkable` on an existing chart, so `update()` leaves it out and
+  `create()` sets it. The legacy `create_chart()` and `update_chart()` methods now send
+  `forkable=False` instead of leaving it out; Datawrapper answers an `update_chart()` that
+  asks for `forkable` with an error.
 - **A different `access_token` is used.** A token passed on a later call to a chart
   method is now used, instead of the first token being reused.
 

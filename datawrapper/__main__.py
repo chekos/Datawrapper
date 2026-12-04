@@ -731,7 +731,10 @@ class Datawrapper:
             external_data_url (str, optional): URL to external data to be added to the chart, table or map,
             folder_id (int, optional): New folder's ID
             organization_id (str, optional): New organization's ID
-            forkable (bool, optional): Whether the chart should be forkable or not, by default None
+            forkable (bool, optional): Datawrapper does not allow changing this on an existing
+                chart. If you pass it, the request is sent and Datawrapper answers HTTP 400
+                (``"forkable" is not allowed``), which raises ``FailedRequestError``. Set it
+                with ``create_chart()`` instead.
             language (str, optional): New language
             metadata (dict, optional): A Python dictionary of properties to add.
 
