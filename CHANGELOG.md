@@ -266,6 +266,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `chart.update()` works again. A change earlier in this unreleased cycle made it send
+  `forkable`, which Datawrapper refuses on an existing chart (HTTP 400, `"forkable" is
+  not allowed`), so every `update()` failed. `update()` leaves `forkable` out, as before;
+  `create()` still sets it. This was never in a release.
 - Fetching an area chart whose `area-opacity` is text that is not a number (for example
   `"high"`) no longer raises `ValueError`. Like every other setting with a wrong-kind value,
   it is ignored and the default of 0.5 applies. Numbers, numeric text such as `"0.3"`, `0`,
@@ -360,9 +364,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   own working example instead of inheriting one that failed validation.
 - Axis ranges read from Datawrapper keep the text "nan" and "inf" as text
   instead of turning it into a float.
-- `chart.update()` now sends `forkable`, so changing it reaches Datawrapper.
-  The legacy `create_chart()` and `update_chart()` now send `forkable=False`
-  instead of dropping it. A different `access_token` passed on a later call to a
+- The legacy `create_chart()` and `update_chart()` now send `forkable=False`
+  instead of dropping it. Datawrapper only accepts `forkable` when a chart is
+  created, so `update_chart(forkable=...)` is answered with an error; its docstring
+  now says so. A different `access_token` passed on a later call to a
   chart method is now used, instead of the first token being reused.
 - Let the four "recently edited" and "recently published" methods
   (`get_my_recently_edited_charts`, `get_my_recently_published_charts`,

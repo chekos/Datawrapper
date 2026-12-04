@@ -326,7 +326,8 @@ class BaseChart(BaseModel):
     # Chart Settings
     #
 
-    #: Whether to allow other users to fork this visualization
+    #: Whether to allow other users to fork this visualization. Datawrapper only accepts
+    #: this when a chart is created; ``update()`` does not send it.
     forkable: bool = Field(
         default=True,
         description="Whether to allow other users to fork this visualization",
@@ -921,6 +922,11 @@ class BaseChart(BaseModel):
     def update(self: _ChartT, access_token: str | None = None) -> _ChartT:
         """Update an existing chart via the Datawrapper API.
 
+        This sends the title, type, theme, data, language and metadata. It does
+        not send ``forkable``: Datawrapper refuses it on an existing chart
+        (HTTP 400, ``"forkable" is not allowed``), so it can only be set by
+        :meth:`create`.
+
         Args:
             access_token: Optional Datawrapper API access token.
                          If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
@@ -957,7 +963,6 @@ class BaseChart(BaseModel):
                 chart_type=payload.get_str("type", ""),
                 theme=payload.get_str("theme") or None,
                 data=self.serialize_data(),
-                forkable=self.forkable,
                 language=payload.get_str("language"),
                 metadata=payload.section("metadata").as_dict(),
             )

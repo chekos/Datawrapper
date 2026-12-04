@@ -168,8 +168,8 @@ class TestBaseChartAPIIntegration:
             }
 
     @pytest.mark.parametrize("forkable", [True, False])
-    def test_update_sends_forkable(self, forkable):
-        """update() sends the chart's forkable setting, including False."""
+    def test_update_leaves_forkable_out(self, forkable):
+        """update() never sends forkable: Datawrapper answers 400 if it does."""
         chart = BaseChart(
             **{"chart-type": "d3-bars", "title": "T", "forkable": forkable}
         )
@@ -179,7 +179,25 @@ class TestBaseChartAPIIntegration:
         with patch.object(chart, "_get_client", return_value=mock_client):
             chart.update()
 
-        assert mock_client.update_chart.call_args[1]["forkable"] is forkable
+        sent = mock_client.update_chart.call_args[1]
+        assert "forkable" not in sent
+        assert sent["chart_id"] == "existing-chart-id"
+        assert sent["title"] == "T"
+        assert sent["chart_type"] == "d3-bars"
+
+    @pytest.mark.parametrize("forkable", [True, False])
+    def test_create_still_sends_forkable(self, forkable):
+        """create() sets forkable, which Datawrapper accepts on a new chart."""
+        chart = BaseChart(
+            **{"chart-type": "d3-bars", "title": "T", "forkable": forkable}
+        )
+        mock_client = Mock()
+        mock_client.create_chart.return_value = {"id": "new-id"}
+
+        with patch.object(chart, "_get_client", return_value=mock_client):
+            chart.create()
+
+        assert mock_client.create_chart.call_args[1]["forkable"] is forkable
 
     def test_update_chart_no_chart_id(self):
         """Test update raises error when no chart_id is set."""
