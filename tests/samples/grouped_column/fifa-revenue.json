@@ -1,0 +1,250 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": true,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "charset-fixed": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "FIFA",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rules": false,
+            "thick": false,
+            "x-grid": "off",
+            "sort-by": "first",
+            "category": "direct",
+            "overlays": [],
+            "color-key": {
+              "base-color": {
+                "id": "base-color",
+                "color": "#1f77b4",
+                "label": ""
+              }
+            },
+            "sort-bars": "keep",
+            "background": false,
+            "base-color": 8,
+            "grid-lines": "show",
+            "bar-padding": 60,
+            "grid-labels": "outside",
+            "label-space": 30,
+            "sort-values": false,
+            "swap-labels": false,
+            "valueLabels": {
+              "show": "hover",
+              "format": "0,0.[00]",
+              "enabled": true,
+              "placement": "outside"
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "block-labels": false,
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "totalsLabels": false,
+            "value-labels": "auto",
+            "negativeColor": {
+              "value": "#E31A1C",
+              "enabled": false
+            },
+            "reverse-order": false,
+            "rotate-labels": "auto",
+            "x-grid-format": "auto",
+            "y-grid-format": "0,0.[00]",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Revenue in mm. €": 2,
+                "Net Profit in mm. €": "#75c7eb"
+              },
+              "palette": [],
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "negative-color": false,
+            "plotHeightMode": "fixed",
+            "series-padding": 30,
+            "show-color-key": true,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "label-alignment": "left",
+            "plotHeightFixed": 341,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": -51,
+                "dy": -209,
+                "id": "arJFItAZbZ",
+                "bold": false,
+                "size": 13,
+                "text": "Net profit in 2007 was €200m lower than in 2006.",
+                "align": "tl",
+                "color": false,
+                "width": 21.202496988281677,
+                "italic": false,
+                "position": {
+                  "x": "5.1891",
+                  "y": "135.2258"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "custom-area-fills": [],
+            "date-label-format": "YYYY",
+            "hide-value-labels": false,
+            "range-annotations": [
+              {
+                "id": "9UaT_SX2zc",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "opacity": 10,
+                "position": {
+                  "x0": "4.5583",
+                  "x1": "5.4414",
+                  "y0": "221.2786",
+                  "y1": "165.9589"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "stack-color-legend": false,
+            "value-label-format": "0,0.[00]",
+            "grid-label-position": "left",
+            "reverse-color-legend": false,
+            "value-label-alignment": "left",
+            "value-labels-position": "outside"
+          },
+          "axes": [],
+          "publish": {
+            "embed-width": 606,
+            "embed-height": 487,
+            "blocks": {
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 160,
+              "height": 109,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "text": "#000000",
+            "background": "#ffffff",
+            "export-svg": {
+              "width": 606,
+              "height": 411,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"FIFA's revenues: Where does the money go?\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-Vciwa\" src=\"https://datawrapper.dwcdn.net/Vciwa/7/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"487\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"FIFA's revenues: Where does the money go?\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-Vciwa\" src=\"https://datawrapper.dwcdn.net/Vciwa/7/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"606\" height=\"487\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:487px\" id=\"datawrapper-vis-Vciwa\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Vciwa/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Vciwa\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Vciwa/full.png\" alt=\"FIFA's revenues: Where does the money go? (Grouped column chart)\" /></noscript></div>"
+            },
+            "chart-height": 419,
+            "embed-heights": {
+              "100": 411,
+              "200": 411,
+              "300": 411,
+              "400": 411,
+              "500": 411,
+              "700": 411,
+              "800": 411,
+              "900": 411,
+              "1000": 411
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "FIFA's revenues: Where does the money go?",
+        "publicId": "Vciwa",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "Vciwa",
+        "type": "grouped-column-chart",
+        "lastEditStep": 5,
+        "publishedAt": "2025-01-08T16:03:22.000Z",
+        "publicVersion": 7,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2017-02-22T16:23:31.000Z",
+        "lastModifiedAt": "2025-01-08T16:03:22.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Year,Revenue in mm. €,Net Profit in mm. €\n2003,575,114\n2004,647,138\n2005,663,162\n2006,749,249\n2007,882,49\n2008,957,184\n2009,1059,196\n2010,1291,202\n2011,1070,36\n2012,1166,89\n2013,1386,72\n2014,2096,141"
+}

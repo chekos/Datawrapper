@@ -32,6 +32,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   like Datawrapper does. Colors in the color key may now also be a palette index. A live
   render showed the three panel settings that matter change the picture, and that a chart
   with the library's defaults looks like one with nothing saved.
+- Grouped column charts: the new `GroupedColumnChart` class for Datawrapper's
+  `grouped-column-chart`, which draws a cluster of columns for each row of the data. It
+  has the settings of a column chart that this type uses, plus `series_padding` (the space
+  between clusters), `color_key` and `sort_by`, and its own text and range annotation
+  classes (`GroupedColumnTextAnnotation`, `GroupedColumnRangeAnnotation`) that keep the
+  `yAxis`, `id` and stripe `pattern` Datawrapper saves. It is built from five real
+  Datawrapper example charts, and `get_chart` returns it for `grouped-column-chart`.
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import

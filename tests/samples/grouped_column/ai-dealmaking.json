@@ -1,0 +1,285 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Total": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Minority stake": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": "$"
+              },
+              "Public offering": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": "$"
+              },
+              "Merger/acquisition": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": "$"
+              },
+              "Private investment": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": "$"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "Global external corporate deals involving AI companies, adjusted for inflation.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "compare": {
+              "enabled": false,
+              "differenceLabel": true
+            },
+            "scale-y": "linear",
+            "sort-by": "last",
+            "category": "direct",
+            "overlays": [],
+            "color-key": true,
+            "base-color": 0,
+            "grid-lines": "show",
+            "bar-padding": 60,
+            "label-space": 30,
+            "sort-values": true,
+            "valueLabels": {
+              "show": "always",
+              "format": "0.[0]a",
+              "enabled": true,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "yAxisLabels": {
+              "enabled": true,
+              "alignment": "left",
+              "placement": "outside"
+            },
+            "custom-range": [
+              "",
+              ""
+            ],
+            "custom-ticks": "",
+            "disable-tabs": true,
+            "grid-lines-x": {
+              "type": "ticks",
+              "enabled": false
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "negativeColor": {
+              "value": "#F76454",
+              "enabled": false
+            },
+            "reverse-order": true,
+            "rotate-labels": "off",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "absolute-scale": false,
+            "categoryLabels": {
+              "enabled": true,
+              "position": "direct"
+            },
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "2020": "#a2dfee",
+                "2025": "#0073b8"
+              },
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "series-padding": 35,
+            "show-color-key": false,
+            "xGridAlignment": "baseline",
+            "color-by-column": true,
+            "connector-lines": true,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "8ShbLZIB15",
+                "bold": false,
+                "size": 13,
+                "text": "Highest in 2020; lowest in 2025.",
+                "align": "tc",
+                "color": "#00344c",
+                "width": 8.421761875865213,
+                "italic": false,
+                "position": {
+                  "x": "3.7946",
+                  "y": "85093138396.6400",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 1,
+                "dy": 275,
+                "id": "eLAzFNEZHs",
+                "bold": false,
+                "size": 13,
+                "text": "Nearly quad-rupled \nin five years",
+                "align": "bc",
+                "color": "#f7f9ff",
+                "width": 9.937679013520953,
+                "italic": false,
+                "position": {
+                  "x": "1.2041",
+                  "y": "274618764825.5200",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [],
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "reverse-color-legend": false
+          },
+          "axes": {
+            "column": "Merger/acquisition"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 550,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "chart-height": 387,
+            "force-attribution": true,
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Private investment and acquisitions now dominate AI dealmaking\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-fi7vm\" src=\"https://datawrapper.dwcdn.net/fi7vm/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"550\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Private investment and acquisitions now dominate AI dealmaking\" aria-label=\"Grouped column chart\" id=\"datawrapper-chart-fi7vm\" src=\"https://datawrapper.dwcdn.net/fi7vm/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"550\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:550px\" id=\"datawrapper-vis-fi7vm\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/fi7vm/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-fi7vm\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/fi7vm/full.png\" alt=\"Private investment and acquisitions now dominate AI dealmaking (Grouped column chart)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": "Doesn't include internal corporate R&D, capital expenditure (CapEx), or public-sector funding. Publicly traded companies, including large tech firms, are excluded."
+          },
+          "custom": {}
+        },
+        "title": "Private investment and acquisitions now dominate AI dealmaking",
+        "publicId": "fi7vm",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "fi7vm",
+        "type": "grouped-column-chart",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-09-21T11:48:50.000Z",
+        "lastModifiedAt": "2026-09-21T12:12:56.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Year,Merger/acquisition,Minority stake,Private investment,Public offering,Total\n2020,41701223871,92333187696,77256671006,21002422549,232293505123\n2025,180487878156,4991107416,290090244534,14022234603,489591464709"
+}

@@ -31,6 +31,7 @@ PINNED = {
     "column": (78, 0),
     "dot": (114, 0),
     "grouped_bar": (142, 0),
+    "grouped_column": (172, 0),
     "line": (89, 0),
     "multiple_column": (128, 0),
     "scatter": (144, 0),

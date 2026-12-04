@@ -156,6 +156,21 @@ placed by the column they sit in, a row index and a row offset instead of by a y
    :members:
    :show-inheritance:
 
+Grouped Column Annotations
+--------------------------
+.. currentmodule:: datawrapper.charts.grouped_column
+
+A grouped column chart keeps the ``id``, ``yAxis`` and (for ranges) the stripe
+``pattern`` Datawrapper saves with each annotation.
+
+.. autoclass:: GroupedColumnTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GroupedColumnRangeAnnotation
+   :members:
+   :show-inheritance:
+
 Bar Overlays
 ------------
 .. currentmodule:: datawrapper.charts.bar

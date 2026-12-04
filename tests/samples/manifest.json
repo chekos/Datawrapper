@@ -471,6 +471,110 @@
       }
     },
     {
+      "path": "grouped_column/continent-population-share.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Qs9Fl/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 2,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 134,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/fifa-revenue.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Vciwa/7/",
+      "version": 7,
+      "captured": "2026-12-04",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 74,
+        "key_settings": [
+          "base-color",
+          "color-by-column",
+          "custom-range-x",
+          "sort-bars"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/ai-dealmaking.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/fi7vm/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 2,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 84,
+        "key_settings": [
+          "color-by-column",
+          "compare",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/nurses-and-doctors.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/hfDPZ/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 7,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 165,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "grouped_column/olympic-gold-medals.json",
+      "type": "grouped-column-chart",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/jM3ep/1/",
+      "version": 1,
+      "captured": "2026-12-04",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 98,
+        "key_settings": [
+          "color-by-column",
+          "custom-range-x",
+          "custom-range-y",
+          "replace-flags"
+        ]
+      }
+    },
+    {
       "path": "line/cigarettes.json",
       "type": "d3-lines",
       "source": "not recorded (captured before the manifest existed)",

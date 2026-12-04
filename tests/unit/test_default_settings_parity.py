@@ -97,6 +97,9 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
             "off, a live render drew the same picture for both."
         ),
     },
+    "GroupedColumnChart": {
+        "valueLabels.format": EMPTY_TEXT.format("null"),
+    },
     "LineChart": {
         "tooltip-number-format": EMPTY_TEXT.format("null"),
         "tooltip-x-format": EMPTY_TEXT.format("null"),
@@ -137,6 +140,7 @@ LIBRARY_ONLY_COUNTS = {
     "DotPlot": 4,
     "StackedColumnChart": 9,
     "SplitBarChart": 9,
+    "GroupedColumnChart": 4,
     "ArrowChart": 4,
     "ColumnChart": 7,
     "LineChart": 6,

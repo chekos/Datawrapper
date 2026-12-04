@@ -16,6 +16,7 @@ from datawrapper.charts import (
     ColumnChart,
     DotPlot,
     GroupedBarChart,
+    GroupedColumnChart,
     LineChart,
     MultipleColumnChart,
     ScatterPlot,
@@ -378,6 +379,31 @@ def test_get_chart_split_bar_chart():
         assert isinstance(result, SplitBarChart)
         assert not isinstance(result, BarChart)
         assert result.chart_id == "split1"
+
+
+def test_get_chart_grouped_column_chart():
+    """Test get_chart returns GroupedColumnChart (not ColumnChart) for grouped-column-chart."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "gcol1",
+        "title": "Gold medals",
+        "type": "grouped-column-chart",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(GroupedColumnChart, "get") as mock_grouped_get,
+    ):
+        mock_grouped_chart = GroupedColumnChart(title="Gold medals")
+        mock_grouped_chart.chart_id = "gcol1"
+        mock_grouped_get.return_value = mock_grouped_chart
+
+        result = get_chart(chart_id="gcol1")
+
+        assert isinstance(result, GroupedColumnChart)
+        assert not isinstance(result, ColumnChart)
+        assert result.chart_id == "gcol1"
 
 
 def test_get_chart_with_access_token():
