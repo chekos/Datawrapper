@@ -1,0 +1,9 @@
+company	advertising	customer_interaction	audio_video_player	consent	extensions	hosting	pornvertising	site_analytics	social_media	utilities	misc
+google.com	4	0	1	0	1	5	0	1	0	1	0
+youtube.com	3	1	1	0	1	6	0	0	1	0	0
+fiverr.com	1	1	0	0	0	2	0	3	0	1	0
+reddit.com	3	2	1	0	0	6	0	1	1	0	2
+amazon.com	17	0	1	0	0	5	0	2	0	1	0
+facebook.com	1	0	0	0	0	4	0	0	1	0	1
+x.com	3	2	0	0	0	4	0	0	1	0	0
+wikipedia.org	1	0	0	0	1	4	0	0	0	0	0

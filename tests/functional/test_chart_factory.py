@@ -15,12 +15,17 @@ from datawrapper.charts import (
     BaseChart,
     BulletBarChart,
     ColumnChart,
+    DonutChart,
     DotPlot,
+    ElectionDonutChart,
     GroupedBarChart,
     GroupedColumnChart,
     LineChart,
     MultipleColumnChart,
+    MultipleDonutChart,
     MultipleLineChart,
+    MultiplePieChart,
+    PieChart,
     RangePlot,
     ScatterPlot,
     SplitBarChart,
@@ -434,6 +439,78 @@ def test_get_chart_bullet_bar_chart():
         assert result.chart_id == "bullet1"
 
 
+def test_get_chart_pie_chart():
+    """Test get_chart returns PieChart for d3-pies."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "pie01",
+        "title": "Land use",
+        "type": "d3-pies",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(PieChart, "get") as mock_pie_get,
+    ):
+        mock_pie_chart = PieChart(title="Land use")
+        mock_pie_chart.chart_id = "pie01"
+        mock_pie_get.return_value = mock_pie_chart
+
+        result = get_chart(chart_id="pie01")
+
+        assert isinstance(result, PieChart)
+        assert result.chart_id == "pie01"
+
+
+def test_get_chart_donut_chart():
+    """Test get_chart returns DonutChart for d3-donuts."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "donut1",
+        "title": "Land use in Germany",
+        "type": "d3-donuts",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(DonutChart, "get") as mock_donut_get,
+    ):
+        mock_donut_chart = DonutChart(title="Land use in Germany")
+        mock_donut_chart.chart_id = "donut1"
+        mock_donut_get.return_value = mock_donut_chart
+
+        result = get_chart(chart_id="donut1")
+
+        assert isinstance(result, DonutChart)
+        assert result.chart_id == "donut1"
+
+
+def test_get_chart_election_donut_chart():
+    """Test get_chart returns ElectionDonutChart for election-donut-chart."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "elect1",
+        "title": "Seats won",
+        "type": "election-donut-chart",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(ElectionDonutChart, "get") as mock_get,
+    ):
+        mock_chart = ElectionDonutChart(title="Seats won")
+        mock_chart.chart_id = "elect1"
+        mock_get.return_value = mock_chart
+
+        result = get_chart(chart_id="elect1")
+
+        assert isinstance(result, ElectionDonutChart)
+        assert result.chart_id == "elect1"
+
+
 def test_get_chart_range_plot():
     """Test get_chart returns RangePlot for d3-range-plot."""
     mock_client = MagicMock(spec=Datawrapper)
@@ -639,6 +716,27 @@ def test_get_chart_multiple_line_sample_without_mocked_get():
     assert result.chart_type == "multiple-lines"
 
 
+def test_get_chart_multiple_pie_sample_without_mocked_get():
+    """A real multiple-pies chart resolves to MultiplePieChart end to end."""
+    samples = Path(__file__).parent.parent / "samples" / "multiple_pie"
+    with Path(samples / "women-mps-europe.json").open() as f:
+        chart_metadata = json.load(f)["chart"]["crdt"]["data"]
+    with Path(samples / "women-mps-europe.csv").open() as f:
+        csv = f.read()
+    mock_client = _mock_api_client(chart_metadata, csv)
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch("datawrapper.charts.base.Datawrapper", return_value=mock_client),
+        warnings.catch_warnings(),
+    ):
+        warnings.simplefilter("error", UserWarning)
+        result = get_chart(chart_id="test-id", access_token="test-token")
+
+    assert type(result) is MultiplePieChart
+    assert result.chart_type == "d3-multiple-pies"
+
+
 def test_get_chart_table_falls_back_to_base_chart():
     """Tables have no dedicated class yet and must not raise a type mismatch."""
     chart_metadata = {
@@ -658,3 +756,27 @@ def test_get_chart_table_falls_back_to_base_chart():
 
     assert type(result) is BaseChart
     assert result.chart_type == "tables"
+
+
+def test_get_chart_multiple_donut_chart():
+    """Test get_chart returns MultipleDonutChart for d3-multiple-donuts."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "mdon1",
+        "title": "Wealth shares",
+        "type": "d3-multiple-donuts",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(MultipleDonutChart, "get") as mock_donut_get,
+    ):
+        mock_donut_chart = MultipleDonutChart(title="Wealth shares")
+        mock_donut_chart.chart_id = "mdon1"
+        mock_donut_get.return_value = mock_donut_chart
+
+        result = get_chart(chart_id="mdon1")
+
+        assert isinstance(result, MultipleDonutChart)
+        assert result.chart_id == "mdon1"

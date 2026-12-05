@@ -50,7 +50,7 @@ height = "auto" if chart.sizes_own_height else 846
 png = chart.export_png(width=930, height=height)
 ```
 
-It is `True` for `BarChart`, `BulletBarChart`, `GroupedBarChart`, `RangePlot`, `SplitBarChart`,
+It is `True` for `BarChart`, `BulletBarChart`, `ElectionDonutChart`, `GroupedBarChart`, `RangePlot`, `SplitBarChart`,
 `StackedBarChart`, `ArrowChart` and `DotPlot`, and `False` for the other chart classes.
 
 **Sharper images.** `zoom` multiplies the resolution without changing the layout.

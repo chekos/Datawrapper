@@ -9,7 +9,9 @@ from .bar import BarChart, BarOverlay
 from .base import BaseChart
 from .bullet_bar import BulletBarChart
 from .column import ColumnChart
+from .donut import DonutChart
 from .dot import DotPlot
+from .election_donut import ElectionDonutChart
 from .enums import (
     ArrowHead,
     ConnectorLineType,
@@ -88,11 +90,14 @@ from .multiple_column import (
     MultipleColumnYLineAnnotation,
     MultipleColumnYRangeAnnotation,
 )
+from .multiple_donut import MultipleDonutChart
 from .multiple_line import (
     MultipleLineAreaFill,
     MultipleLineChart,
     MultipleLineSymbols,
 )
+from .multiple_pie import MultiplePieChart
+from .pie import PieChart
 from .range_plot import RangePlot
 from .scatter import ScatterPlot
 from .split_bar import SplitBarChart, SplitBarTextAnnotation
@@ -124,7 +129,9 @@ __all__ = (
     "DataChangeList",
     "DateFormat",
     "Describe",
+    "DonutChart",
     "DotPlot",
+    "ElectionDonutChart",
     "GridDisplay",
     "GridDisplayMixin",
     "GridFormatMixin",
@@ -149,11 +156,14 @@ __all__ = (
     "MultipleColumnXRangeAnnotation",
     "MultipleColumnYLineAnnotation",
     "MultipleColumnYRangeAnnotation",
+    "MultipleDonutChart",
     "MultipleLineAreaFill",
     "MultipleLineChart",
     "MultipleLineSymbols",
+    "MultiplePieChart",
     "NumberDivisor",
     "NumberFormat",
+    "PieChart",
     "PlotHeightMode",
     "Publish",
     "PublishBlocks",

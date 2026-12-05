@@ -9,9 +9,13 @@ from datawrapper.charts import (
     BulletBarChart,
     ColumnChart,
     DotPlot,
+    ElectionDonutChart,
     GroupedBarChart,
     LineChart,
     MultipleColumnChart,
+    MultipleDonutChart,
+    MultiplePieChart,
+    PieChart,
     RangePlot,
     ScatterPlot,
     SplitBarChart,
@@ -31,6 +35,7 @@ from datawrapper.charts.base import BaseChart
         StackedBarChart,
         ArrowChart,
         DotPlot,
+        ElectionDonutChart,
     ],
 )
 def test_self_sizing_charts(chart_class):
@@ -41,7 +46,16 @@ def test_self_sizing_charts(chart_class):
 
 @pytest.mark.parametrize(
     "chart_class",
-    [AreaChart, ColumnChart, LineChart, MultipleColumnChart, ScatterPlot],
+    [
+        AreaChart,
+        ColumnChart,
+        LineChart,
+        MultipleColumnChart,
+        MultiplePieChart,
+        PieChart,
+        MultipleDonutChart,
+        ScatterPlot,
+    ],
 )
 def test_fixed_height_charts(chart_class):
     """Charts with a fixed height report False."""

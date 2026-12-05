@@ -1,0 +1,253 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Spain": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "France": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Iceland": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Romania": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Lithuania": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "n1",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Inter Parliamentary Union",
+            "source-url": "http://archive.ipu.org/wmn-e/classif.htm",
+            "intro": "Comparing highest and lowest percentage of women in the lower house of parliament across select European countries",
+            "byline": "Ivan Lokhov",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "group": {
+              "text": "Other",
+              "num_slices": 5
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "is_donut": false,
+            "labeling": "right",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 85,
+              "outside_labels": 50
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": true,
+              "position": "left",
+              "label_values": false
+            },
+            "base-color": 0,
+            "slice_order": "ascending",
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "show_percent": true,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Male": "#6decaf",
+                "Female": "#5e239d"
+              },
+              "categoryLabels": {}
+            },
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "rotation_angle": 0,
+            "color-by-column": true,
+            "donut_hole_size": 50,
+            "line-symbols-on": "both",
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "total_text": "Total",
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 120
+            },
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "total",
+              "enabled": false,
+              "total_text": "Total",
+              "custom_text": "",
+              "single_selected_row": 0
+            },
+            "group_text_locales": {
+              "da-DK": "Ã˜vriga",
+              "de-CH": "Andere",
+              "de-DE": "Andere",
+              "en-US": "Other",
+              "es-ES": "Otros",
+              "fr-CH": "Autres",
+              "fr-FR": "Autres",
+              "it-IT": "Altro",
+              "sv-SE": "Ã–vriga"
+            },
+            "line-symbols-shape": "circle",
+            "total_text_locales": {
+              "da-DK": "I alt",
+              "de-CH": "Gesamt",
+              "de-DE": "Gesamt",
+              "en-US": "Total",
+              "es-ES": "Total",
+              "fi-FI": "YhteensÃ¤",
+              "fr-CH": "Total",
+              "fr-FR": "Total",
+              "it-IT": "Totale",
+              "sv-SE": "Totalt"
+            },
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "label_values_slices": true,
+            "line-symbols-opacity": 1,
+            "area-fill-color-below": "#cccccc",
+            "area-fill-color-between": "#cccccc"
+          },
+          "axes": [],
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 436,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 159,
+              "height": 115,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 600,
+              "height": 436,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Highest share of women MPs in Europe is in Scandinavia\" aria-label=\"Small multiple pie chart\" id=\"datawrapper-chart-8Uwrq\" src=\"https://datawrapper.dwcdn.net/8Uwrq/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Highest share of women MPs in Europe is in Scandinavia\" aria-label=\"Small multiple pie chart\" id=\"datawrapper-chart-8Uwrq\" src=\"https://datawrapper.dwcdn.net/8Uwrq/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-8Uwrq\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/8Uwrq/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-8Uwrq\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/8Uwrq/full.png\" alt=\"Highest share of women MPs in Europe is in Scandinavia (Small multiple pie chart)\" /></noscript></div>"
+            },
+            "chart-height": 305,
+            "embed-heights": {
+              "100": 734,
+              "200": 560,
+              "300": 476,
+              "400": 459,
+              "500": 459,
+              "700": 434,
+              "800": 417,
+              "900": 417,
+              "1000": 417
+            }
+          },
+          "annotate": {
+            "notes": "Situation as of 1.11.2018"
+          },
+          "custom": {}
+        },
+        "title": "Highest share of women MPs in Europe is in Scandinavia",
+        "publicId": "8Uwrq",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "8Uwrq",
+        "type": "d3-multiple-pies",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T07:59:18.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:42:32.000Z",
+        "lastModifiedAt": "2026-06-05T05:35:27.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Gender,Sweden,Finland,Norway,France,Spain,Iceland,Lithuania,Romania,Slovakia,Greece,Croatia,Hungary\nFemale,46.1,42.0,41.4,39.6,39.1,38.1,21.3,20.7,20.0,18.7,18.5,12.6\nMale,53.9,58.0,58.6,60.4,60.9,61.9,78.7,79.3,80.0,81.3,81.5,87.4\n"
+}

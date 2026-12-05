@@ -1,0 +1,199 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "daten.berlin.de und Destatis",
+            "source-url": "https://daten.berlin.de/datensaetze/einwohnerregister-berlin",
+            "intro": "",
+            "byline": "Lisa Charlotte Rost",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "group": {
+              "text": "Andere",
+              "num_slices": 5
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "labeling": "right",
+            "overlays": [],
+            "pie_size": {
+              "inside_labels": 92,
+              "outside_labels": 50
+            },
+            "color_key": {
+              "stack": false,
+              "enabled": true,
+              "position": "top",
+              "label_values": false
+            },
+            "base-color": 0,
+            "fill-below": false,
+            "line-dashes": {},
+            "line-widths": {},
+            "slice_order": "original",
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "show_percent": true,
+            "inside_labels": {
+              "enabled": true
+            },
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-tick-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Ledig": "#859baf",
+                "Single": "#849bb0",
+                "Widowed": "#c2d0dc",
+                "Divorced": "#adc0d0",
+                "Verwitwet": "#c2d0db",
+                "Geschieden": "#aec0cf",
+                "Married & civil union": "#bf004e",
+                "Verheiratet & Lebenspartnerschaften": "#bd094f"
+              },
+              "categoryLabels": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "outside_labels": {
+              "edge": false,
+              "color": false,
+              "enabled": false
+            },
+            "rotation_angle": 0,
+            "color-by-column": true,
+            "connector-lines": true,
+            "donut_hole_size": 47,
+            "line-symbols-on": "both",
+            "small_multiples": {
+              "group_value_label": {
+                "type": "total",
+                "enabled": false,
+                "total_text": "Gesamt",
+                "single_selected_row": 0
+              },
+              "min_col_grid_width": 146
+            },
+            "text-annotations": [],
+            "tooltip-x-format": "ll",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "label_text_slices": true,
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "donut_center_label": {
+              "type": "total",
+              "enabled": false,
+              "total_text": "Gesamt",
+              "custom_text": "",
+              "single_selected_row": 0
+            },
+            "line-symbols-shape": "circle",
+            "value-label-format": "0,0.[00]",
+            "y-grid-label-align": "left",
+            "label_values_slices": true,
+            "line-symbols-opacity": 1,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "area-fill-color-between": "#cccccc",
+            "tooltip-use-custom-formats": false,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": [],
+          "publish": {
+            "embed-width": 593,
+            "embed-height": 421,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "147",
+              "height": "121",
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 555,
+              "height": 458,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"43% of Germans are married, but only 34% of Berliners\" aria-label=\"Multiple Donuts\" id=\"datawrapper-chart-vlBXp\" src=\"https://datawrapper.dwcdn.net/vlBXp/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"421\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"43% of Germans are married, but only 34% of Berliners\" aria-label=\"Multiple Donuts\" id=\"datawrapper-chart-vlBXp\" src=\"https://datawrapper.dwcdn.net/vlBXp/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"593\" height=\"421\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:421px\" id=\"datawrapper-vis-vlBXp\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/vlBXp/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-vlBXp\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/vlBXp/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 339
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "43% of Germans are married, but only 34% of Berliners",
+        "publicId": "vlBXp",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "vlBXp",
+        "type": "d3-multiple-donuts",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:42:32.000Z",
+        "lastModifiedAt": "2025-06-12T07:58:21.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Marital status\tGermany\tBerlin\nMarried & civil union\t35473315\t1283769\nSingle\t35791445\t1954190\nDivorced\t6280558\t332889\nWidowed\t5621393\t198647\n"
+}

@@ -41,7 +41,7 @@ the shared settings code was typed.
 """
 
 MAX_GRANDFATHERED = {
-    "sample counts": 2,
+    "sample counts": 3,
     "missing CSV files": 1,
     "placeholder tables": 1,
     "docs sections": 0,

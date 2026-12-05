@@ -56,6 +56,12 @@ GRANDFATHERED_SAMPLE_COUNTS: dict[str, tuple[int, str]] = {
         2,
         "Only two bar samples were captured; add more and delete this entry.",
     ),
+    "ElectionDonutChart": (
+        2,
+        "Datawrapper publishes only two election donuts on its own help pages "
+        "(approved by the maintainer); add more if it ever publishes them and "
+        "delete this entry.",
+    ),
     "ColumnChart": (
         3,
         "Only three column samples were captured; add one more and delete this entry.",

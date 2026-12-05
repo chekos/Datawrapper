@@ -1,0 +1,101 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Associated Press race calls, via Yahoo News",
+            "source-url": "https://www.yahoo.com/news/politics/live/midterms-2026-results-and-latest-updates-house-could-vote-to-impeach-hegseth-this-week-mississippi-and-alaska-senate-races-still-too-close-to-call-134833800.html",
+            "intro": "Seats won in the 2026 elections to the US House of Representatives. A party needs 218 of the 435 seats for a majority.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/VG4kh",
+              "auto": false
+            },
+            "group": {
+              "text": "",
+              "num_slices": 5
+            },
+            "overlays": [],
+            "base-color": 0,
+            "sort-values": false,
+            "number-format": "0,0.[00]",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Democrats": "#5da1be",
+                "Republicans": "#e0615e",
+                "Not yet called": "#d4d4d4"
+              }
+            },
+            "text-annotations": [],
+            "custom-area-fills": [],
+            "range-annotations": []
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 557,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Democrats have won a majority in the US House\" aria-label=\"Election donut chart\" id=\"datawrapper-chart-VG4kh\" src=\"https://datawrapper.dwcdn.net/VG4kh/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"557\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Democrats have won a majority in the US House\" aria-label=\"Election donut chart\" id=\"datawrapper-chart-VG4kh\" src=\"https://datawrapper.dwcdn.net/VG4kh/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"557\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:557px\" id=\"datawrapper-vis-VG4kh\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/VG4kh/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-VG4kh\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/VG4kh/full.png\" alt=\"Democrats have won a majority in the US House (Election donut chart)\" /></noscript></div>"
+            },
+            "chart-height": 420,
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": "As of midday Eastern time on November 9, 2026.&nbsp;"
+          },
+          "custom": {}
+        },
+        "title": "Democrats have won a majority in the US House",
+        "publicId": "VG4kh",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "VG4kh",
+        "type": "election-donut-chart",
+        "lastEditStep": 5,
+        "publishedAt": "2026-11-10T15:27:21.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-11-10T15:23:59.000Z",
+        "lastModifiedAt": "2026-11-10T15:27:39.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Party,Seats\nDemocrats,254\nNot yet called,18\nRepublicans,163\n"
+}

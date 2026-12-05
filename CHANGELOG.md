@@ -8,6 +8,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Pie charts: the new `PieChart` class for Datawrapper's `d3-pies` type (one pie cut into a
+  slice for each row). It reads and saves the slice order and colors, the labels inside
+  and outside the pie, the color key, the percentage view and the grouping of small
+  slices. Charts of this type used to come back from `get_chart` as the plain base chart.
+  It was built from five of Datawrapper's own published pie charts. See
+  [PieChart](user-guide/charts/pie-charts.md).
+- Multiple pie charts: the new `MultiplePieChart` class for Datawrapper's `d3-multiple-pies`
+  type (one small pie for each number column of the data, side by side), so `get_chart()`
+  now returns it for those charts instead of a plain base chart. It reads and saves the
+  slice order, percent labels, how many slices to keep before joining the rest into one
+  group, inside and outside labels, pie size, the color key (shown, where it sits, stacked),
+  the colors of the slices, the narrowest column of the grid, and the label above each pie.
+  It is built from four of Datawrapper's own published example charts and has its own
+  page in the user guide.
+- `MultipleDonutChart`, a chart class for Datawrapper's multiple donuts chart
+  (`d3-multiple-donuts`), with a docs page. It draws one donut for each number column,
+  with the hole size, slice order, percent labels, grouping of small slices, a label in
+  each hole, a value label above each donut, and the color key. `get_chart` now returns a
+  `MultipleDonutChart` for these charts instead of a generic chart. It is built from seven
+  of Datawrapper's own example charts, which are the new samples in
+  `tests/samples/multiple_donut/`.
 - `RowTextAnnotation`, a text annotation for charts drawn as a stack of rows (bullet bar and
   grouped bar charts use it as it is). It is placed by `row_index` and `row_offset`
   instead of a `y` position. `ArrowTextAnnotation` and `SplitBarTextAnnotation` build on it.
@@ -64,11 +85,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `MultipleColumnRangeAnnotation`), and the tooltip settings. Charts of this type used to
   come back from `get_chart` as the plain base chart. It is built from eight of Datawrapper's own
   published example charts.
+- Election donut charts: the new `ElectionDonutChart` class for Datawrapper's
+  `election-donut-chart` type (a half donut that shows seats won by each party). It reads
+  and saves the slice order, the grouping of small slices, the number format and the party
+  colors. It was built from only two published examples, because Datawrapper publishes
+  only two election donuts on its own help pages. See
+  [ElectionDonutChart](user-guide/charts/election-donut-charts.md).
 - Bullet bar charts: the new `BulletBarChart` class for Datawrapper's `d3-bars-bullet`
   type (a thin bar drawn inside a wider bar, to compare two numbers in the same unit).
   It adds `base_color2` for the inner bar and `RowTextAnnotation` notes, placed by
   `row_index` and `row_offset`. It was built from four real published examples. See
   [BulletBarChart](user-guide/charts/bullet-bar-charts.md).
+- Donut charts: the new `DonutChart` class for Datawrapper's `d3-donuts` type (one ring cut
+  into a slice for each row). It reads and saves the hole size, the donut size, the slice
+  order, how many slices are drawn before the rest are joined into one, the labels inside
+  and outside the slices, the percent labels, the label in the hole, the color key and the
+  slice colors. It was built from four real published examples, and `get_chart` returns it
+  for `d3-donuts`. See [DonutChart](user-guide/charts/donut-charts.md).
 - `StoredConnectorLine` and `StoredConnectorTextAnnotation` can now be imported from
   `datawrapper` and `datawrapper.charts`, and are in the API reference. Area charts and
   scatter plots return them when they read a switched-off connector line. The old import

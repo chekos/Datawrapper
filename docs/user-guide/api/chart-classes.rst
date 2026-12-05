@@ -57,9 +57,23 @@ Dot Plot
    :inherited-members:
    :show-inheritance:
 
+Donut Chart
+-----------
+.. autoclass:: DonutChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Bullet Bar Chart
 ----------------
 .. autoclass:: BulletBarChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+Election Donut Chart
+--------------------
+.. autoclass:: ElectionDonutChart
    :members:
    :inherited-members:
    :show-inheritance:
@@ -92,6 +106,13 @@ Range Plot
    :inherited-members:
    :show-inheritance:
 
+Pie Chart
+---------
+.. autoclass:: PieChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Line Chart
 ----------
 .. autoclass:: LineChart
@@ -106,9 +127,23 @@ Multiple Column Chart
    :inherited-members:
    :show-inheritance:
 
+Multiple Donut Chart
+--------------------
+.. autoclass:: MultipleDonutChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Multiple Line Chart
 -------------------
 .. autoclass:: MultipleLineChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
+Multiple Pie Chart
+------------------
+.. autoclass:: MultiplePieChart
    :members:
    :inherited-members:
    :show-inheritance:
