@@ -60,8 +60,33 @@ other docs.
 
 ### 1. Capture samples
 
-Capture at least four published examples per type. One must have annotations and one
-must use non-default key settings (custom colors, ranges, ticks or sorting).
+Capture at least four published examples per type. One must have annotations (unless the
+type has none, see below) and one must use non-default key settings (custom colors, ranges,
+ticks or sorting).
+
+**Finding the examples.** Start with the Academy examples page of the type, but expect to
+look wider:
+
+- One examples page often mixes several types (the pie and donut page holds 18 charts of
+  five types, and only two are pies). Probe every id with `--dry-run`, which prints the
+  type, and keep only yours.
+- The "how to create a ..." Academy page and Datawrapper's blog posts hold more charts of
+  the type. A newer version of a chart you already have is a fair second sample when its
+  saved settings differ (the newer pie saves `base_color`, the older `base-color`).
+- Datawrapper's own 404 pages come back with content and carry the demo ids `363df` and
+  `abcde`. Ignore those ids, and do not take a download for proof the page exists.
+- Gallery pages (`/charts/<type>`) load their examples with JavaScript, so a plain download
+  holds no ids. Ask the maintainer to open the page in a browser and send the ids.
+- **A rare type may have fewer than four published examples** (the election donut has two).
+  Stop and ask the maintainer. If they approve fewer, state it openly in the class docstring,
+  the docs page, the changelog and the pull request, add the class to
+  `GRANDFATHERED_SAMPLE_COUNTS` in `tests/unit/test_chart_class_contract.py` with the
+  reason, and raise `MAX_GRANDFATHERED` for "sample counts" in `tests/unit/test_ratchets.py`
+  by one. These are the only places the four-sample rule lives.
+- **A type with no annotation controls is exempt from the annotation sample** (pies, donuts,
+  multiple pies and multiple donuts have none, and the empty annotation lists in their
+  samples are left over from other chart types). Say so in the pull request. Check
+  Datawrapper's chart script (below) before you decide a type has none.
 
 ```bash
 uv run python scripts/capture_sample.py CHART_ID FOLDER NAME --dry-run
@@ -74,7 +99,13 @@ is saved with plain line endings and a final newline.
 `FOLDER` is the class name in lower snake case without "Chart" or "Plot" (a class
 called `GroupedBarChart` uses `grouped_bar`); the script warns that it is a new folder. The script removes
 account identifiers, writes `<name>.json` and `<name>.csv`, and adds the sample to
-`tests/samples/manifest.json` with its source link. Check the manifest entry's `exercises`
+`tests/samples/manifest.json` with its source link. The saved JSON is a document of the
+form `chart.crdt.data.metadata` (not `metadata` at the top), which matters when you write a
+quick script to inspect a sample. The script also re-sorts the whole manifest, which moves
+other classes' entries and makes the restack conflict: after it runs, restore the manifest
+from `main` and insert only your entries by hand (or, with the script's output, keep the
+diff to your own lines). A CSV with a trailing space in a header is trimmed by the
+`trailing-whitespace` hook, so run the hooks and `git add` again before you commit. Check the manifest entry's `exercises`
 block (annotation counts and key settings), and add a row for the folder to the table in
 `tests/samples/README.md`. Rules and the fallback for unpublished charts are in
 `tests/samples/README.md`.
@@ -96,7 +127,13 @@ Three things to check on every sample before you build on it:
   "Model everything the samples use" is wrong for those. Decide by two questions: does the
   setting change the render (one live check), and does Datawrapper's definition for your
   type list it? If the answer to both is no, leave the key in `raw_metadata` and do not
-  add a field.
+  add a field. Two quick ways to answer: read the type's own chart script
+  (`datawrapper.dwcdn.net/lib/vis/<type>.*.js`, linked from any embed page) and search it
+  for the key, and read the type's `<type>-migrate.js` under
+  `app.datawrapper.de/lib/plugins/visualizations/static/`, which lists renamed (legacy)
+  keys. Round-chart samples are full of stale keys (line chart and donut leftovers), so
+  expect a low "by field" share for them (about 30 percent for pies and donuts). That is
+  normal, not a gap.
 
 ### 2. Start the class from the closest one
 
@@ -111,7 +148,11 @@ saved definition is incomplete, and real samples can use settings it omits (grou
 use `sort-bars`, `swap-labels` and `show-category-labels`). Keep what the samples use,
 and drop the rest only after `sample_coverage.py` and the round-trip tests agree. A setting
 that some samples have and others lack should be `bool | None = None` and written only
-when set; a plain default makes the round trip invent the key.
+when set; a plain default makes the round trip invent the key. Shared mixins can do this
+too: `ColorByColumnMixin` writes `color-by-column` always (on when a color map exists), so
+samples that have a color map and no flag failed the round trip with an invented key.
+Write the flag only when it is set. Likewise a color map can hold palette numbers
+(`"Oxygen": 2`), so its type is `dict[str, str | int]`, not `dict[str, str]`.
 
 A copied class also pulls in everything it depends on. Do not copy a sibling's annotation
 classes. The shared `TextAnnotation` and `RangeAnnotation` already carry an optional `id`
@@ -186,8 +227,7 @@ has a short example.
 The rule is the opposite of what the name suggests: it is the reverse of `supportsFitHeight`
 in Datawrapper's definition. Types **without** `supportsFitHeight` size their own height.
 This holds for all the bar-style types, and the dot, arrow and range plots. To check, ask
-Datawrapper for the type's definition (a read; it spends no credits, and it may need your
-token in the `Authorization` header) and see whether the key is there:
+Datawrapper for the type's definition (a read; it spends no credits and needs no token) and see whether the key is there:
 
 ```bash
 curl -s https://api.datawrapper.de/v3/visualizations/d3-dot-plot | jq 'has("supportsFitHeight")'
@@ -267,6 +307,10 @@ make live-strays
   makes 1 per case file; `make live-credits` also makes 1. The scripts delete their charts.
 - A case file can change only `visualize` settings (not `axes`), and its baseline must hold
   every key a case sets, including each inner key of an object such as `color-category`.
+  A baseline that leaves out keys the class always writes can make Datawrapper fail to
+  draw the chart (a 500 error from the draw call, with no hint which key). Start the
+  baseline from what the class itself writes (`chart.serialize_model()["metadata"]["visualize"]`,
+  with the names Datawrapper uses) and only then remove or change keys.
 - A setting that a real sample uses is kept even if a live render shows no change on your
   data (note it in the pull request); a setting with no sample and no visible change is
   dropped (grouped bars: `axis-label-format`).
@@ -328,6 +372,13 @@ everyone (defaults check, example charts, strays), or the maintainer adds a perm
 that allows `scripts/live_*.py` and `scripts/make_example_chart.py` before the builders start.
 If a live command is denied, stop and ask. Do not look for a way around it.
 
+In wave 2 every builder's live commands were denied, so the lead ran them all. Make that
+cheap: have each builder finish everything offline and end its report with a ready list for
+the lead, one entry per step, with the exact command, the folder to run it in, what it
+should print (`SAME`) and how many charts it uses. The lead runs them one at a time
+(never in parallel, since they share one account), looks at every exported PNG, and pastes
+the evidence into the pull request descriptions.
+
 ## Shell notes (zsh)
 
 - A loop over a list held in a variable does not split in zsh (`for p in "a b"` runs once).
@@ -349,7 +400,9 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 - [ ] Exported from both `datawrapper` and `datawrapper.charts` (`__all__`).
 - [ ] At least four samples in `tests/samples/<name>/`, each with `.json` and `.csv`,
       real data (not `"0-0"`), listed in `manifest.json` with a source link.
-- [ ] One sample has annotations; one has non-default key settings.
+- [ ] One sample has annotations (unless the type has none; say so in the pull request) and
+      one has non-default key settings. Fewer than four samples needs the maintainer's
+      written approval and an entry in `GRANDFATHERED_SAMPLE_COUNTS`.
 - [ ] Sample round trips and the every-setting round trip pass with no new exceptions.
 - [ ] Sample coverage numbers pinned; no setting a sample uses is left unmodelled
       without a reason in the pull request.
@@ -383,38 +436,20 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 
 ## Which types are left
 
-From `uv run python scripts/compare_chart_types.py` (16 types, closest class first).
-"Overlap" is the share of default settings in common with the closest class; "new" is how
-many settings the type has that the class lacks.
+From `uv run python scripts/compare_chart_types.py`. Wave 1 (stacked and grouped columns,
+split bars, dot, range and multiple lines, bullet bars, #764) and wave 2 (pies, donuts,
+multiple pies, multiple donuts and the election donut, #788) are done. Their lessons are
+folded into this page. What is left:
 
 | Datawrapper type | Closest class | Overlap | New |
 | --- | --- | --- | --- |
-| `d3-dot-plot` | `ArrowChart` | 77% | 1 |
-| `stacked-column-chart` | `ColumnChart` | 69% | 5 |
-| `d3-bars-split` | `BarChart` | 69% | 4 |
-| `grouped-column-chart` | `ColumnChart` | 67% | 2 |
-| `multiple-lines` | `MultipleColumnChart` | 65% | 7 |
-| `d3-range-plot` | `ArrowChart` | 65% | 6 |
-| `d3-bars-bullet` | `BarChart` | 59% | 1 |
-| `d3-multiple-pies` | `ArrowChart` | 12% | 7 |
-| `d3-multiple-donuts` | `ArrowChart` | 12% | 9 |
-| `d3-pies` | `ArrowChart` | 12% | 9 |
-| `d3-donuts` | `ArrowChart` | 11% | 11 |
-| `election-donut-chart` | `ColumnChart` | 8% | 5 |
 | `d3-maps-symbols` | `ScatterPlot` | 7% | 22 |
 | `d3-maps-choropleth` | `ScatterPlot` | 3% | 16 |
 | `locator-map` | `ColumnChart` | 0% | 0 |
 | `tables` | `ColumnChart` | 0% | 20 |
 
-Recommended order:
-
-1. **Done (the pilot): `d3-bars-grouped`** as `GroupedBarChart`. Its lessons are folded
-   into this page.
-2. **Next: `d3-dot-plot`**, close to `ArrowChart` with one new setting.
-3. Then the types above 59 percent: stacked and grouped columns, split bars, bullet bars,
-   range plot and multiple lines. Each is a variation on a class we have.
-4. Pies, donuts and the election donut share about a tenth of their settings with
-   anything we have. They are real new work; plan them as their own projects.
-5. Maps (`d3-maps-choropleth`, `d3-maps-symbols`, `locator-map`) and `tables` are
-   separate efforts with their own pull requests. `locator-map` has no default settings
-   in the saved copy, so the comparison says nothing about it.
+Maps (`d3-maps-choropleth`, `d3-maps-symbols`, `locator-map`) and `tables` are separate
+efforts. Talk through the design first, and open each as its own stack of pull requests.
+`locator-map` has no default settings in the saved copy, so the comparison says nothing
+about it. Pull requests from outside contributors already exist for some of this
+(#500 and #528); read them before you start.
