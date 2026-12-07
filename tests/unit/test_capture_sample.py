@@ -319,3 +319,49 @@ def test_main_accepts_the_override_flag(web, tmp_path):
     args = ["abc12", "newclass", "demo", "--out", str(tmp_path)]
     assert capture_sample.main(args) == 1
     assert capture_sample.main([*args, "--allow-unloadable"]) == 0
+
+
+def test_normalize_table_trims_spaces_at_the_end_of_a_line():
+    table = "Group,Violent \r\nA,1 \r\nB,2\t"
+    assert capture_sample.normalize_table(table) == "Group,Violent\nA,1\nB,2\n"
+
+
+def _manifest_paths(path):
+    return [e["path"] for e in json.loads(path.read_text())["samples"]]
+
+
+def test_update_manifest_leaves_other_entries_where_they_are(tmp_path):
+    path = tmp_path / "manifest.json"
+    # A manifest that is not in sorted order must stay exactly as it is.
+    path.write_text(
+        json.dumps({"samples": [{"path": "b/x.json"}, {"path": "a/y.json"}]}) + "\n"
+    )
+    capture_sample.update_manifest(path, {"path": "c/z.json"})
+    assert _manifest_paths(path) == ["b/x.json", "a/y.json", "c/z.json"]
+
+
+def test_update_manifest_puts_a_new_entry_before_the_first_later_path(tmp_path):
+    path = tmp_path / "manifest.json"
+    path.write_text(
+        json.dumps({"samples": [{"path": "a/1.json"}, {"path": "c/1.json"}]}) + "\n"
+    )
+    capture_sample.update_manifest(path, {"path": "b/1.json"})
+    assert _manifest_paths(path) == ["a/1.json", "b/1.json", "c/1.json"]
+
+
+def test_update_manifest_replaces_an_entry_in_place(tmp_path):
+    path = tmp_path / "manifest.json"
+    path.write_text(
+        json.dumps({"samples": [{"path": "b/1.json", "rows": 1}, {"path": "a/1.json"}]})
+        + "\n"
+    )
+    capture_sample.update_manifest(path, {"path": "b/1.json", "rows": 9})
+    entries = json.loads(path.read_text())["samples"]
+    assert [e["path"] for e in entries] == ["b/1.json", "a/1.json"]
+    assert entries[0]["rows"] == 9
+
+
+def test_the_committed_manifest_is_in_sorted_order():
+    manifest = Path(__file__).parents[1] / "samples" / "manifest.json"
+    paths = _manifest_paths(manifest)
+    assert paths == sorted(paths)

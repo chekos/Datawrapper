@@ -283,15 +283,19 @@ def normalize_table(table: str) -> str:
         table: The text of ``dataset.csv``.
 
     Returns:
-        The same table with every line ending as ``\n`` and one at the end.
+        The same table with every line ending as ``\n``, no spaces or tabs at the
+        end of a line, and one newline at the end.
 
     Example:
         >>> normalize_table("a,b\r\n1,2")
         'a,b\n1,2\n'
         >>> normalize_table("a,b\n1,2\n")
         'a,b\n1,2\n'
+        >>> normalize_table("a,Violent \n1,2")
+        'a,Violent\n1,2\n'
     """
     text = table.replace("\r\n", "\n").replace("\r", "\n")
+    text = "\n".join(line.rstrip(" \t") for line in text.split("\n"))
     return text if text.endswith("\n") else text + "\n"
 
 
@@ -418,7 +422,12 @@ def describe(chart: dict[str, Any]) -> dict[str, Any]:
 
 
 def update_manifest(manifest_path: Path, entry: dict[str, Any]) -> None:
-    """Add a sample's entry to the manifest, replacing any older one.
+    """Add a sample's entry to the manifest, leaving every other entry where it is.
+
+    An entry with the same ``path`` is replaced in place. A new entry goes before
+    the first entry whose path sorts after it (the end, if none does). The rest of
+    the manifest is never re-ordered, so capturing one sample changes only that
+    sample's lines and stacked branches do not conflict.
 
     Args:
         manifest_path: Path of ``manifest.json``. Created if missing.
@@ -433,8 +442,16 @@ def update_manifest(manifest_path: Path, entry: dict[str, Any]) -> None:
         samples = json.loads(manifest_path.read_text(encoding="utf-8"))["samples"]
     else:
         samples = []
-    samples = [s for s in samples if s["path"] != entry["path"]] + [entry]
-    samples.sort(key=lambda s: s["path"])
+    for index, sample in enumerate(samples):
+        if sample["path"] == entry["path"]:
+            samples[index] = entry
+            break
+    else:
+        position = next(
+            (i for i, sample in enumerate(samples) if sample["path"] > entry["path"]),
+            len(samples),
+        )
+        samples.insert(position, entry)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(
         json.dumps({"samples": samples}, indent=2, ensure_ascii=False) + "\n",

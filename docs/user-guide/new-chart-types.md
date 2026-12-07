@@ -101,11 +101,9 @@ called `GroupedBarChart` uses `grouped_bar`); the script warns that it is a new 
 account identifiers, writes `<name>.json` and `<name>.csv`, and adds the sample to
 `tests/samples/manifest.json` with its source link. The saved JSON is a document of the
 form `chart.crdt.data.metadata` (not `metadata` at the top), which matters when you write a
-quick script to inspect a sample. The script also re-sorts the whole manifest, which moves
-other classes' entries and makes the restack conflict: after it runs, restore the manifest
-from `main` and insert only your entries by hand (or, with the script's output, keep the
-diff to your own lines). A CSV with a trailing space in a header is trimmed by the
-`trailing-whitespace` hook, so run the hooks and `git add` again before you commit. Check the manifest entry's `exercises`
+quick script to inspect a sample. The script adds your entry to the manifest without moving any other entry (a new entry
+goes at its sorted place), and trims spaces at the end of CSV lines, so the diff holds only
+your samples. Check `git diff` shows just your files and lines. Check the manifest entry's `exercises`
 block (annotation counts and key settings), and add a row for the folder to the table in
 `tests/samples/README.md`. Rules and the fallback for unpublished charts are in
 `tests/samples/README.md`.
