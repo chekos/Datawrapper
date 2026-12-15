@@ -16,9 +16,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   settings (`lines`), colors, axis titles, ranges, ticks and grids for both axes, value
   labels, plot height and tooltips. Text notes (`DualAxisTextAnnotation`) can name the axis
   they sit on and take its color. **Not yet confirmed against Datawrapper:** the type is
-  missing from the saved copy of Datawrapper's definitions (reading it needs an API token),
-  so the default values come from the samples, and whether the chart sizes its own height
-  (`sizes_own_height`, set to `False` for now) has not been checked. See
+  missing from the saved copy of Datawrapper's definitions (the API does not serve it), so
+  whether the chart sizes its own height (`sizes_own_height`, set to `False` for now) has
+  not been checked. The default values were checked live: a chart with nothing saved and
+  one with the library defaults draw the same. See
   [DualAxisChart](user-guide/charts/dual-axis-charts.md).
 - Pie charts: the new `PieChart` class for Datawrapper's `d3-pies` type (one pie cut into a
   slice for each row). It reads and saves the slice order and colors, the labels inside

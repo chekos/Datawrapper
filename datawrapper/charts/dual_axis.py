@@ -1,7 +1,14 @@
 from collections.abc import Sequence
 from typing import ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    field_validator,
+    model_validator,
+)
 
 from .base import BaseChart
 from .enums import (
@@ -144,9 +151,10 @@ class DualAxisChart(
 
     The settings come from nine published example charts
     (``tests/samples/dual_axis/``), not from Datawrapper's saved definition,
-    which does not list this type. The default values are therefore the ones the
-    samples agree on most, and have not been checked against Datawrapper's own
-    defaults. Settings that only some samples use are ``None`` and are written
+    which does not list this type. The default values are the ones the
+    samples agree on most, corrected where a live check
+    (``scripts/live_check_defaults.py DualAxisChart``) showed Datawrapper draws
+    something else when nothing is saved. Settings that only some samples use are ``None`` and are written
     only when set.
     """
 
@@ -285,7 +293,7 @@ class DualAxisChart(
 
     #: Whether to show the color key
     show_color_key: bool = Field(
-        default=True,
+        default=False,
         alias="show-color-key",
         description="Whether to show the color key",
     )
@@ -359,7 +367,7 @@ class DualAxisChart(
 
     #: Whether the ticks of the two axes are lined up
     dual_y_ticks_aligned: bool = Field(
-        default=True,
+        default=False,
         alias="dualYTicksAligned",
         description="Whether the ticks of the two vertical axes are lined up",
     )
@@ -385,7 +393,7 @@ class DualAxisChart(
 
     #: The grid of the right axis
     y2_grid: GridDisplay | str | bool | None = Field(
-        default="on",
+        default="ticks",
         description="Grid display setting of the right axis",
     )
 
@@ -520,6 +528,32 @@ class DualAxisChart(
             else item
             for item in v or []
         ]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _default_y_grid(cls, data: object) -> object:
+        """Give ``y_grid`` the value Datawrapper draws when nothing is saved.
+
+        The shared grid setting defaults to ``"on"``, but a live check
+        (``scripts/live_check_defaults.py DualAxisChart``) showed Datawrapper draws
+        ``"ticks"`` for dual-axis charts with no ``y-grid`` saved. A model field
+        cannot be redefined over a mixin's, so the default is filled in here.
+
+        Args:
+            data: The values the chart is being built from.
+
+        Returns:
+            The same values, with ``y_grid`` set to ``"ticks"`` when it was not given.
+
+        Example:
+            >>> DualAxisChart(title="t").y_grid
+            'ticks'
+            >>> DualAxisChart(title="t", y_grid="off").y_grid
+            'off'
+        """
+        if isinstance(data, dict) and "y_grid" not in data and "y-grid" not in data:
+            return {**data, "y_grid": "ticks"}
+        return data
 
     check_interpolation = choice_validator(
         "interpolation", "interpolation_y2", enum=LineInterpolation, extra=("natural",)
