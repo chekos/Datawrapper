@@ -1,0 +1,257 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "value": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": "$"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/hTweq",
+              "auto": false
+            },
+            "sort": {
+              "by": "ascending",
+              "enabled": true
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "subtotals": false,
+            "base-color": 0,
+            "colorTotal": "#c4c4c4",
+            "dataFormat": "differences",
+            "bar-padding": 41,
+            "valueLabels": {
+              "enabled": true,
+              "showOnColumns": "totals",
+              "preventOverlap": true
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "colorNegative": "#fa8c00",
+            "colorPositive": "#376c98",
+            "interpolation": "linear",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "0.[0]a",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "endValueColumn": {
+              "label": "ARR 2025",
+              "enabled": true
+            },
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "tooltipsTotals": {
+              "enabled": true,
+              "showOnColumns": "all"
+            },
+            "connectingLines": "regular",
+            "connector-lines": true,
+            "plotHeightFixed": 320,
+            "plotHeightRatio": 0.5,
+            "startValueColumn": {
+              "type": "total",
+              "enabled": true
+            },
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": -13,
+                "dy": 0,
+                "id": "LmQkZ4HxBL",
+                "bold": false,
+                "size": 14,
+                "text": "We got 48 new \ncustomers, \n14 more than\nlast year",
+                "align": "tr",
+                "width": 37.09090909090909,
+                "italic": false,
+                "position": {
+                  "x": "5.6059",
+                  "y": "2523331.4067",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": true,
+                "dx": -10,
+                "dy": -91,
+                "id": "v9I5kVNONW",
+                "bold": false,
+                "size": 14,
+                "text": "$54k less \nthan last year",
+                "align": "tl",
+                "width": 30.909090909090907,
+                "italic": false,
+                "position": {
+                  "x": "2.1108",
+                  "y": "1806289.8333",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [],
+            "zoomToDifferences": {
+              "enabled": true,
+              "totalStyle": "column"
+            },
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "tooltipsDifferences": {
+              "enabled": true
+            },
+            "valueLabelsDifferences": {
+              "type": "absolute",
+              "enabled": true,
+              "placement": "outside",
+              "useColumnColor": true,
+              "formatPercentage": "0.[0]%"
+            },
+            "waterfall-color-category": {
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            }
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 504,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {
+              "dark": false,
+              "unit": "mm",
+              "scale": 1,
+              "width": 169.333,
+              "border": {
+                "width": 0
+              },
+              "height": 141.287,
+              "include": "plain",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "transparent": true,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Growth was driven almost entirely by new customers (+$520K) and upsell (+$274K)\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-hTweq\" src=\"https://datawrapper.dwcdn.net/hTweq/5/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"504\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Growth was driven almost entirely by new customers (+$520K) and upsell (+$274K)\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-hTweq\" src=\"https://datawrapper.dwcdn.net/hTweq/5/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"504\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:504px\" id=\"datawrapper-vis-hTweq\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/hTweq/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-hTweq\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/hTweq/full.png\" alt=\"Growth was driven almost entirely by new customers (+$520K) and upsell (+$274K) (Waterfall chart)\" /></noscript></div>"
+            },
+            "chart-height": 0
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Growth was driven almost entirely by new customers (+$520K) and upsell (+$274K)",
+        "publicId": "hTweq",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "hTweq",
+        "type": "waterfall",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-23T18:13:29.000Z",
+        "publicVersion": 5,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-22T13:03:15.000Z",
+        "lastModifiedAt": "2026-07-23T18:13:29.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "cateory\tvalue\nARR 2024\t1893647\nNew Customers\t520309\nUpsell\t273990\nWin-backs\t73090\nDownsell\t-38102\nCancellations\t-193820\n"
+}

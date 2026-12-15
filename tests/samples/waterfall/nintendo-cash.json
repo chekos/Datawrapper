@@ -1,0 +1,296 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Nintendo annual cash on hand": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": "$"
+              },
+              "Nintendo Annual Cash on Hand, Millions of USD": {
+                "type": "number",
+                "number-append": "",
+                "number-divisor": -6,
+                "number-prepend": "$"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Macrotrends",
+            "source-url": "https://www.macrotrends.net/stocks/charts/NTDOY/nintendo/cash-on-hand",
+            "intro": "Nintendo annual cash on hand between 2016 and 2025",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "sort": {
+              "by": "descending",
+              "enabled": false
+            },
+            "lines": {},
+            "x-grid": "ticks",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "subtotals": false,
+            "base-color": 0,
+            "colorTotal": "#c4c4c4",
+            "dataFormat": "runningTotals",
+            "bar-padding": 11,
+            "valueLabels": {
+              "enabled": true,
+              "showOnColumns": "totals",
+              "preventOverlap": true
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "colorNegative": "#e6735d",
+            "colorPositive": "#30b8e2",
+            "interpolation": "linear",
+            "rotate-labels": "off",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "0.[0]a",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "endValueColumn": {
+              "label": "2026",
+              "enabled": true
+            },
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "tooltipsTotals": {
+              "enabled": true,
+              "showOnColumns": "all"
+            },
+            "connectingLines": "invisible",
+            "connector-lines": true,
+            "plotHeightFixed": 361,
+            "plotHeightRatio": 0.5,
+            "startValueColumn": {
+              "type": "total",
+              "enabled": true
+            },
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": -18,
+                "dy": 10,
+                "id": "j0X7tFIXXT",
+                "bold": false,
+                "size": 14,
+                "text": "Nintendo started 2026 with $13.6B in cash, <b>up 81% from 2016</b>.",
+                "align": "br",
+                "width": 25.520833333333332,
+                "italic": false,
+                "position": {
+                  "x": "10.5408",
+                  "y": "1128076530.6122",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": -5,
+                "dy": 16,
+                "id": "bjE0WmUtBA",
+                "bold": false,
+                "size": 14,
+                "text": "The <b>Nintendo Switch</b> was released in March 2017",
+                "align": "tl",
+                "width": 26.02564102564103,
+                "italic": false,
+                "position": {
+                  "x": "1.9673",
+                  "y": "7621894736.8421",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "dashed",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": -19,
+                "dy": -34,
+                "id": "i0DPmuWQO2",
+                "bold": false,
+                "size": 14,
+                "text": "<b>2021 sales</b> were driven by COVID-19 lockdowns, <i>Animal Crossing</i>’s success, and peak Nintendo Switch sales",
+                "align": "tr",
+                "width": 33.5548172757475,
+                "italic": false,
+                "position": {
+                  "x": "5.5395",
+                  "y": "15434336842.1053",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "dashed",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [
+              {
+                "id": "KohFIVVMWU",
+                "type": "x",
+                "color": "#94c3de",
+                "display": "range",
+                "opacity": 10,
+                "position": {
+                  "x0": "6.4934",
+                  "x1": "0.5000",
+                  "y0": "11296736842.1053",
+                  "y1": "7848736842.1053",
+                  "yAxis": "y"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "zoomToDifferences": {
+              "enabled": true,
+              "totalStyle": "column"
+            },
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "tooltipsDifferences": {
+              "enabled": true
+            },
+            "valueLabelsDifferences": {
+              "type": "absolute",
+              "enabled": false,
+              "placement": "outside",
+              "useColumnColor": true,
+              "formatPercentage": "0.[0]%"
+            },
+            "waterfall-color-category": {
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            }
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 400,
+            "embed-height": 555,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Nintendo's cash reserve peaked in 2021 and has shrunk since\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-JarIs\" src=\"https://datawrapper.dwcdn.net/JarIs/6/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"555\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Nintendo's cash reserve peaked in 2021 and has shrunk since\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-JarIs\" src=\"https://datawrapper.dwcdn.net/JarIs/6/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"400\" height=\"555\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:555px\" id=\"datawrapper-vis-JarIs\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/JarIs/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-JarIs\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/JarIs/full.png\" alt=\"Nintendo's cash reserve peaked in 2021 and has shrunk since (Waterfall chart)\" /></noscript></div>"
+            },
+            "chart-height": 432
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Nintendo's cash reserve peaked in 2021 and has shrunk since",
+        "publicId": "JarIs",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "JarIs",
+        "type": "waterfall",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-23T18:13:26.000Z",
+        "publicVersion": 6,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-22T11:33:13.000Z",
+        "lastModifiedAt": "2026-07-23T18:13:36.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Date\tNintendo annual cash on hand\n2016\t7548000000\n2017\t8325000000\n2018\t8892000000\n2019\t9747000000\n2020\t11194000000\n2021\t16378000000\n2022\t15227000000\n2023\t13907000000\n2024\t15544000000\n2025\t13584000000\n"
+}

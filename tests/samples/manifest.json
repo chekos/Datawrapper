@@ -2079,6 +2079,120 @@
           "custom-range-y"
         ]
       }
+    },
+    {
+      "path": "waterfall/fiction-inventory.json",
+      "type": "waterfall",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/gcVl8/4/",
+      "version": 4,
+      "captured": "2026-12-15",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 125,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "waterfall/german-electricity.json",
+      "type": "waterfall",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/L6KND/3/",
+      "version": 3,
+      "captured": "2026-12-15",
+      "rows": 8,
+      "exercises": {
+        "text_annotations": 3,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 109,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "waterfall/german-population.json",
+      "type": "waterfall",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Nxpou/5/",
+      "version": 5,
+      "captured": "2026-12-15",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 2,
+        "overlays": 0,
+        "visualize_settings_set": 138,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "waterfall/hiring-departures.json",
+      "type": "waterfall",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/uYvOf/2/",
+      "version": 2,
+      "captured": "2026-12-15",
+      "rows": 9,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 113,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "waterfall/nintendo-cash.json",
+      "type": "waterfall",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/JarIs/6/",
+      "version": 6,
+      "captured": "2026-12-15",
+      "rows": 10,
+      "exercises": {
+        "text_annotations": 3,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 104,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "waterfall/revenue-growth.json",
+      "type": "waterfall",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/hTweq/5/",
+      "version": 5,
+      "captured": "2026-12-15",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 83,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
     }
   ]
 }
