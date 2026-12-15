@@ -1,0 +1,234 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Total value of deals": {
+                "number-divisor": -12
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Institute for Mergers, Acquisitions & Alliances",
+            "source-url": "https://www.imaa-institute.org/mergers-and-acquisitions-statistics/",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "note": "Data as of Nov. 2025"
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "lines": {
+              "Total value of deals": {
+                "width": "style2",
+                "symbols": {
+                  "size": 5.5,
+                  "enabled": true
+                },
+                "valueLabels": {
+                  "last": false,
+                  "first": false,
+                  "enabled": true,
+                  "showCircles": false,
+                  "maxInnerLabels": 2
+                },
+                "interpolation": "monotone-x"
+              }
+            },
+            "stack": true,
+            "x-grid": "on",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "y2-grid": "on",
+            "overlays": [],
+            "axisTitleY": "",
+            "base-color": "#8ec6ce",
+            "sort-areas": "keep",
+            "axisTitleY2": "",
+            "bar-padding": 0,
+            "legendSplit": "horizontal",
+            "valueLabels": {
+              "enabled": false,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "interpolation": "step",
+            "otherMarkAxis": "y",
+            "otherMarkType": "area",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "useBaseColors": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Number of deals": "#82c7d9",
+                "Total value of deals": "#2c5daa"
+              },
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "1985,1999,2007,2015,2021,2025",
+            "custom-ticks-y": "",
+            "legendSideKeys": true,
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "y2-grid-format": "$0.[0]a",
+            "y2-grid-labels": "auto",
+            "connector-lines": true,
+            "custom-range-y2": [
+              "",
+              "5e12"
+            ],
+            "custom-ticks-y2": "",
+            "hover-highlight": true,
+            "plotHeightFixed": 405,
+            "plotHeightRatio": 0.5,
+            "showYAxisTitles": false,
+            "interpolation-y2": "cardinal",
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": -8,
+                "dy": 0,
+                "id": "YaCAcaDy5z",
+                "bold": false,
+                "size": 14,
+                "text": "▸\nBoth deal \nvalue and \nnumber hit \na record in \n<b>2021</b>",
+                "align": "br",
+                "width": 39.23259323129985,
+                "italic": false,
+                "position": {
+                  "x": "2020/10/01 08:52",
+                  "y": "568800000000.0004",
+                  "yAxis": "y2"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": true,
+            "range-annotations": [
+              {
+                "id": "eQlVUIA9JS",
+                "type": "x",
+                "color": "#385ca4",
+                "display": "line",
+                "opacity": 64,
+                "position": {
+                  "x0": "2021",
+                  "x1": "2020/12/23 13:09",
+                  "y0": "3617999999999.9995",
+                  "y1": "3617999999999.9995",
+                  "yAxis": "y2"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 2
+              }
+            ],
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "value-labels-format": "0.[0]a",
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": true,
+            "tooltipAutoHideNoData": true,
+            "value-label-colors-y2": true
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 660,
+            "embed-height": 560,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"There are more global M&amp;amp;A deals than ever, but the money moves in cycles\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-Pfp1Z\" src=\"https://datawrapper.dwcdn.net/Pfp1Z/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"560\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"There are more global M&amp;amp;A deals than ever, but the money moves in cycles\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-Pfp1Z\" src=\"https://datawrapper.dwcdn.net/Pfp1Z/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"660\" height=\"560\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:560px\" id=\"datawrapper-vis-Pfp1Z\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Pfp1Z/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Pfp1Z\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Pfp1Z/full.png\" alt=\"There are more global M&amp;amp;A deals than ever, but the money moves in cycles (Dual axis chart)\" /></noscript></div>"
+            },
+            "chart-height": 462
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "There are more global M&amp;A deals than ever, but the money moves in cycles",
+        "publicId": "Pfp1Z",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "Pfp1Z",
+        "type": "dual-axis",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-23T09:42:34.000Z",
+        "lastModifiedAt": "2026-07-23T09:42:35.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Year\tNumber of deals\tTotal value of deals\n1985\t2676\t0.35\n1986\t4228\t0.44\n1987\t5279\t0.51\n1988\t7440\t0.78\n1989\t10135\t0.76\n1990\t10814\t0.54\n1991\t14722\t0.40\n1992\t14102\t0.40\n1993\t14772\t0.52\n1994\t16816\t0.62\n1995\t20278\t1.04\n1996\t24310\t1.22\n1997\t26227\t1.82\n1998\t30218\t2.68\n1999\t33132\t4.12\n2000\t39783\t3.62\n2001\t31047\t1.87\n2002\t27201\t1.24\n2003\t29573\t1.41\n2004\t32953\t2.15\n2005\t36025\t2.79\n2006\t41407\t4.02\n2007\t47455\t4.92\n2008\t45173\t3.08\n2009\t40710\t2.19\n2010\t44844\t2.75\n2011\t43976\t2.67\n2012\t41480\t2.53\n2013\t39568\t2.54\n2014\t43847\t3.96\n2015\t48052\t4.78\n2016\t49991\t3.65\n2017\t53302\t3.78\n2018\t56382\t3.94\n2019\t53594\t3.89\n2020\t47307\t3.27\n2021\t58308\t5.24\n2022\t50763\t3.38\n2023\t39603\t2.50\n2024\t36067\t2.63\n2025\t36054\t3.55\n"
+}

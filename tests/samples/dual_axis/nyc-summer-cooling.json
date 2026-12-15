@@ -1,0 +1,424 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              7,
+              5,
+              6
+            ],
+            "column-format": {
+              "X.1": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Wind": {
+                "ignore": true,
+                "number-append": "TWh",
+                "number-prepend": ""
+              },
+              "Nuclear": {
+                "ignore": true,
+                "number-append": "TWh",
+                "number-prepend": ""
+              },
+              "Commercial": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Hydropower": {
+                "ignore": true,
+                "number-append": "TWh",
+                "number-prepend": ""
+              },
+              "Industrial": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "All Sectors": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Residential": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Fossil/other": {
+                "number-append": " TWh",
+                "number-prepend": ""
+              },
+              "All low-carbon": {
+                "number-append": " TWh",
+                "number-prepend": ""
+              },
+              "Transportation": {
+                "ignore": true,
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Other low-carbon": {
+                "ignore": true,
+                "number-append": "TWh",
+                "number-prepend": ""
+              },
+              "Other low-carbon 2": {
+                "ignore": true,
+                "number-append": "TWh",
+                "number-prepend": ""
+              },
+              "Temperature in °F": {
+                "number-append": "°F",
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Low Carbon Power, NOAA",
+            "source-url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series/30/tavg/1/0/2023-2025",
+            "intro": "Electricity consumption in New York, US, in terawatt-hour (TWh), vs. average temperature in New York in Fahrenheit, per month.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "computed-columns": [
+              {
+                "name": "Other low-carbon 2",
+                "formula": "other_low_carbon+wind+hydropower"
+              },
+              {
+                "name": "All low-carbon",
+                "formula": "nuclear+other_low_carbon_2"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "sort": {
+              "by": "end",
+              "enabled": false,
+              "reverse": false
+            },
+            "lines": {
+              "Temperature in °F": {
+                "width": "style2",
+                "symbols": {
+                  "size": 5
+                },
+                "bgStroke": true,
+                "interpolation": "monotone-x"
+              }
+            },
+            "stack": true,
+            "panels": {},
+            "x-grid": "ticks",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "symbols": {
+              "on": "both",
+              "size": 3.5,
+              "shape": "circle",
+              "style": "fill",
+              "enabled": false,
+              "opacity": 1,
+              "onRepeatedLines": true
+            },
+            "y2-grid": "on",
+            "areaFill": {
+              "to": "--zero-baseline--",
+              "enabled": false,
+              "opacity": 0.3,
+              "useLineColor": false,
+              "colorNegative": "#E31A1C",
+              "useMixedColors": false
+            },
+            "overlays": [],
+            "axisTitleY": "Electricity consumption",
+            "base-color": 0,
+            "gridLayout": "fixedCount",
+            "sort-areas": "asc",
+            "axisTitleY2": "",
+            "bar-padding": 22,
+            "legendSplit": "horizontal",
+            "valueLabels": {
+              "enabled": false,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "interpolation": "natural",
+            "otherMarkAxis": "y",
+            "otherMarkType": "column",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "useBaseColors": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "inside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Wind": "#63a58d",
+                "Nuclear": "#939e5b",
+                "Hydropower": "#96d3b6",
+                "Fossil/other": "#e57a63",
+                "All low-carbon": "#bdd4c4",
+                "Other low-carbon": "#55926c",
+                "Other low-carbon 2": "#85c07d",
+                "Temperature in °F": "#00344c"
+              },
+              "categoryLabels": {
+                "Temperature in °F": "Temperature"
+              },
+              "excludeFromKey": [
+                "Fossil/other",
+                "All low-carbon"
+              ]
+            },
+            "custom-range-x": [
+              "2024/04",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "legendSideKeys": false,
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "y2-grid-format": "auto",
+            "y2-grid-labels": "auto",
+            "connector-lines": true,
+            "custom-range-y2": [
+              "",
+              ""
+            ],
+            "custom-ticks-y2": "",
+            "gridColumnCount": 4,
+            "hover-highlight": true,
+            "plotHeightFixed": 291,
+            "plotHeightRatio": 0.5,
+            "showYAxisTitles": false,
+            "colorPanelTitles": false,
+            "interpolation-y2": "linear",
+            "panelSortIndexes": {},
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "lsz9EDzIz6",
+                "bold": true,
+                "size": 16,
+                "text": "<span style=\"background:#bdd4c4; padding:3px\">Low-carbon</span>",
+                "align": "tl",
+                "color": "#4e6354",
+                "width": 50.9375,
+                "italic": false,
+                "position": {
+                  "x": "2024/04/24 12:11",
+                  "y": "3.0936",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "CC7QYLwA0c",
+                "bold": true,
+                "size": 16,
+                "text": "<span style=\"background:#e57a63; padding:3px\">Fossil/other</span>",
+                "align": "tl",
+                "color": "#fffff8",
+                "width": 17.424242424242426,
+                "italic": false,
+                "position": {
+                  "x": "2024/04/21 13:57",
+                  "y": "9.4444",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": true,
+                "dx": -56,
+                "dy": -47,
+                "id": "ShwoEjnCiG",
+                "bold": false,
+                "size": 15,
+                "text": "Fossil fuel use in summer is <b>double</b> that of spring and fall",
+                "align": "br",
+                "color": "#86281a",
+                "width": 24.375,
+                "italic": false,
+                "position": {
+                  "x": "2025/07/06 13:34",
+                  "y": "13.7963",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": true,
+            "gridRowHeightMode": "fixed",
+            "range-annotations": [],
+            "gridColumnMinWidth": 200,
+            "gridRowHeightFixed": 140,
+            "gridRowHeightRatio": 1,
+            "independentYScales": true,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": true,
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": false,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 2,
+            "tooltipAutoHideNoData": true,
+            "value-label-colors-y2": true,
+            "independentYScalesRounded": true
+          },
+          "axes": {
+            "y": [
+              "Fossil/other",
+              "All low-carbon"
+            ]
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 524,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "export-svg": {
+              "dark": false,
+              "width": 640,
+              "border": {
+                "width": 0
+              },
+              "height": 525,
+              "include": "full",
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Staying cool in New York summers still means burning fossil fuels\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-lbtSj\" src=\"https://datawrapper.dwcdn.net/lbtSj/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"524\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Staying cool in New York summers still means burning fossil fuels\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-lbtSj\" src=\"https://datawrapper.dwcdn.net/lbtSj/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"524\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:524px\" id=\"datawrapper-vis-lbtSj\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/lbtSj/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-lbtSj\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/lbtSj/full.png\" alt=\"Staying cool in New York summers still means burning fossil fuels (Dual axis chart)\" /></noscript></div>"
+            },
+            "chart-height": 325
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Staying cool in New York summers still means burning fossil fuels",
+        "publicId": "lbtSj",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "lbtSj",
+        "type": "dual-axis",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-23T09:42:34.000Z",
+        "lastModifiedAt": "2026-07-23T09:42:35.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "date\tNuclear\tHydropower\tWind\tOther low-carbon\tFossil/other\tTemperature in °F\n01/2023\t2.47\t2.65\t0.30\t0.41\t7.08\t30.6\n02/2023\t2.19\t2.25\t0.54\t0.48\t6.64\t28.1\n03/2023\t2.14\t2.43\t0.53\t0.65\t6.58\t32.6\n04/2023\t1.77\t2.34\t0.46\t0.73\t6.11\t48\n05/2023\t2.45\t2.39\t0.35\t0.90\t5.24\t53.9\n06/2023\t2.37\t2.04\t0.23\t0.81\t6.81\t63.1\n07/2023\t2.39\t2.34\t0.24\t0.86\t9.56\t70.7\n08/2023\t2.41\t2.43\t0.30\t0.81\t8.97\t65.8\n09/2023\t2.11\t2.12\t0.21\t0.71\t8.73\t61.7\n10/2023\t2.40\t2.21\t0.47\t0.58\t6.10\t53\n11/2023\t2.38\t2.29\t0.63\t0.48\t6.20\t36.1\n12/2023\t2.45\t2.56\t0.55\t0.42\t6.55\t35\n01/2024\t2.46\t2.62\t0.52\t0.41\t6.90\t26.6\n02/2024\t2.30\t2.51\t0.54\t0.59\t6.52\t30.4\n03/2024\t1.72\t2.70\t0.66\t0.74\t6.32\t37.5\n04/2024\t2.40\t2.51\t0.59\t0.82\t5.20\t45.9\n05/2024\t2.46\t2.35\t0.36\t0.98\t5.18\t60\n06/2024\t2.36\t2.16\t0.44\t0.98\t7.50\t66.5\n07/2024\t2.40\t2.36\t0.28\t1.04\t10.17\t71.2\n08/2024\t2.19\t2.24\t0.34\t0.96\t9.89\t67.3\n09/2024\t1.79\t1.92\t0.35\t0.90\t8.53\t62.3\n10/2024\t2.23\t1.88\t0.54\t0.78\t6.18\t50.6\n11/2024\t2.34\t1.99\t0.73\t0.56\t5.69\t41.6\n12/2024\t2.43\t2.30\t0.68\t0.48\t7.23\t27\n01/2025\t2.43\t2.21\t0.79\t0.66\t8.44\t20.2\n02/2025\t2.18\t1.89\t0.61\t0.71\t8.28\t22.4\n03/2025\t2.19\t2.30\t0.89\t0.98\t6.40\t36.9\n04/2025\t2.30\t2.09\t0.68\t1.09\t5.66\t45.1\n05/2025\t2.48\t2.36\t0.55\t1.15\t5.40\t55.2\n06/2025\t2.38\t2.22\t0.49\t1.22\t7.27\t66.6\n07/2025\t2.41\t2.16\t0.34\t1.30\t10.79\t72\n08/2025\t2.43\t2.07\t0.32\t1.23\t9.99\t66.1\n"
+}

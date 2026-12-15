@@ -1,0 +1,262 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {},
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "https://ourworldindata.org/smoking-big-problem-in-brief",
+            "intro": "Cigarette sales and lung cancer mortality in the US",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/OsIiP",
+              "auto": false
+            },
+            "group": {
+              "num_slices": 5
+            },
+            "lines": {
+              "Cigarettes sold per adult per day": {
+                "width": "style2",
+                "valueLabels": {
+                  "first": false,
+                  "enabled": true,
+                  "showCircles": false,
+                  "maxInnerLabels": 2
+                },
+                "interpolation": "monotone-x"
+              },
+              "Rate of lung cancer deaths per 100,000 men": {
+                "dash": "style1",
+                "width": "style2",
+                "symbols": {
+                  "size": 0.5
+                },
+                "valueLabels": {
+                  "enabled": true,
+                  "maxInnerLabels": 1
+                },
+                "interpolation": "monotone-x"
+              },
+              "Rate of lung cancer deaths per 100,000 women": {
+                "dash": "style1",
+                "width": "style2",
+                "symbols": {
+                  "size": 0.5
+                },
+                "valueLabels": {
+                  "enabled": true,
+                  "maxInnerLabels": 1
+                },
+                "interpolation": "monotone-x"
+              }
+            },
+            "stack": true,
+            "x-grid": "ticks",
+            "y-grid": "off",
+            "scale-y": "linear",
+            "y2-grid": "off",
+            "overlays": [],
+            "axisTitleY": "",
+            "base-color": 0,
+            "sort-areas": "keep",
+            "axisTitleY2": "",
+            "bar-padding": 60,
+            "legendSplit": "horizontal",
+            "sort-values": true,
+            "valueLabels": {
+              "enabled": false,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "number-format": "0,0.[00]",
+            "otherMarkAxis": "y",
+            "otherMarkType": "line",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "useBaseColors": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "off",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Cigarettes sold per adult per day": "#3b3e43",
+                "Rate of lung cancer deaths per 100,000 men": "#c71e1d",
+                "Rate of lung cancer deaths per 100,000 women": "#fda54b"
+              },
+              "categoryLabels": {
+                "Rate of lung cancer deaths per 100,000 men": "Lung cancer deaths per 100,000 <b>men</b>",
+                "Rate of lung cancer deaths per 100,000 women": "...per 100,000 <b>women</b>"
+              },
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              "11.5"
+            ],
+            "custom-ticks-x": "1900, 1951, 1970,2014,2022",
+            "custom-ticks-y": "",
+            "legendSideKeys": true,
+            "plotHeightMode": "ratio",
+            "show-color-key": true,
+            "y2-grid-format": "0.[0]",
+            "y2-grid-labels": "off",
+            "connector-lines": true,
+            "custom-range-y2": [
+              "",
+              "60"
+            ],
+            "custom-ticks-y2": "",
+            "hover-highlight": false,
+            "plotHeightFixed": 347,
+            "plotHeightRatio": 0.548,
+            "showYAxisTitles": false,
+            "interpolation-y2": "linear",
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "NitW5a7Zgb",
+                "bold": false,
+                "size": 12,
+                "text": "1970: the US bans cigarette ads on radio and television",
+                "align": "tl",
+                "color": "#5e5e5e",
+                "width": 12.033130176590094,
+                "italic": false,
+                "position": {
+                  "x": "1971/02/17 00:35",
+                  "y": "7.1519",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": false,
+            "range-annotations": [
+              {
+                "id": "TydRNll0bS",
+                "type": "x",
+                "color": "#888",
+                "display": "line",
+                "opacity": 50,
+                "position": {
+                  "x0": "1970",
+                  "x1": "1966/08/19 16:08",
+                  "y0": "8.6987",
+                  "y1": "8.6987",
+                  "yAxis": "y"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "stack-color-legend": true,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": true,
+            "tooltipAutoHideNoData": true,
+            "value-label-colors-y2": true
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 519,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Lung cancer deaths dropped as smoking declined\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-OsIiP\" src=\"https://datawrapper.dwcdn.net/OsIiP/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"519\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Lung cancer deaths dropped as smoking declined\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-OsIiP\" src=\"https://datawrapper.dwcdn.net/OsIiP/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"519\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:519px\" id=\"datawrapper-vis-OsIiP\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/OsIiP/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-OsIiP\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/OsIiP/full.png\" alt=\"Lung cancer deaths dropped as smoking declined (Dual axis chart)\" /></noscript></div>"
+            },
+            "chart-height": 421
+          },
+          "annotate": {
+            "notes": "<span style=\"font-style:normal; font-size:11px\">Source: <a href=\"https://gco.iarc.who.int/overtime/en/dataviz/trends?populations=840&sexes=1_2&types=1&multiple_populations=0&mode=cancer&multiple_cancers=1\">WHO Cancer Mortality Database (IARC)</a> | <a href=\"https://ourworldindata.org/grapher/sales-of-cigarettes-per-adult-per-day?tab=line&country=~USA\">Our World in Data</a>. Inspired by <a href=\"https://ourworldindata.org/smoking-big-problem-in-brief\">a chart by Our World in Data</a>."
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Lung cancer deaths dropped as smoking declined",
+        "publicId": "OsIiP",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "OsIiP",
+        "type": "dual-axis",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-23T09:42:34.000Z",
+        "lastModifiedAt": "2026-07-23T09:42:35.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Year,Cigarettes sold per adult per day,\"Rate of lung cancer deaths per 100,000 men\",\"Rate of lung cancer deaths per 100,000 women\"\n1900,0.1,,\n1901,0.1,,\n1902,0.1,,\n1903,0.1,,\n1904,0.2,,\n1905,0.2,,\n1906,0.2,,\n1907,0.2,,\n1908,0.2,,\n1909,0.3,,\n1910,0.4,,\n1911,0.4,,\n1912,0.5,,\n1913,0.6,,\n1914,0.6,,\n1915,0.7,,\n1916,1,,\n1917,1.4,,\n1918,1.7,,\n1919,1.8,,\n1920,1.7,,\n1921,1.9,,\n1922,1.9,,\n1923,2.3,,\n1924,2.5,,\n1925,2.7,,\n1926,3,,\n1927,3.2,,\n1928,3.4,,\n1929,3.8,,\n1930,3.8,,\n1931,3.5,,\n1932,3.2,,\n1933,3.4,,\n1934,3.8,,\n1935,4,,\n1936,4.4,,\n1937,4.7,,\n1938,4.7,,\n1939,4.9,,\n1940,5.1,,\n1941,5.7,,\n1942,6.5,,\n1943,7,,\n1944,6.4,,\n1945,7.1,,\n1946,8.5,,\n1947,8.7,,\n1948,8.9,,\n1949,8.8,,\n1950,9,,\n1951,9.4,19.40642047,3.832332859\n1952,9.7,20.9740357,4.025845409\n1953,9.4,22.85391704,3.931300043\n1954,8.9,23.84417165,3.94679422\n1955,9.1,25.41551759,4.118285578\n1956,9.2,27.33975811,4.262701663\n1957,9.5,28.52378721,4.28048738\n1958,9.9,29.45887832,4.470016998\n1959,10.2,30.87985774,4.552929475\n1960,10.4,32.25506331,4.636974421\n1961,10.7,33.7143459,4.994832428\n1962,10.6,35.2023289,5.20880166\n1963,10.8,36.27704351,5.559955955\n1964,10.3,37.55108576,5.686432933\n1965,10.5,38.78777874,6.163097348\n1966,10.5,40.31158589,6.562256016\n1967,10.5,41.68149739,7.016970422\n1968,10.2,44.27511931,7.999849171\n1969,9.8,45.18415571,8.546307376\n1970,10,46.49642824,9.137137386\n1971,9.7,47.5302755,9.910448634\n1972,10,49.19648473,10.66731408\n1973,10.5,49.80428928,11.0259707\n1974,10.5,51.01535542,11.8606863\n1975,10.3,51.6403631,12.58357908\n1976,10.2,52.70276182,13.52937944\n1977,10.1,53.77153573,14.31587612\n1978,9.9,54.77213866,15.30972618\n1979,9.8,55.14185616,15.93639407\n1980,9.8,56.13514389,17.17833352\n1981,9.8,56.12809922,17.74884137\n1982,9.6,56.85643312,18.82741889\n1983,9,56.54902447,19.88273123\n1984,8.9,57.19164958,20.39657912\n1985,8.7,57.22551024,21.40118645\n1986,8.5,57.12854827,21.86797592\n1987,8.2,57.69863987,22.70205098\n1988,8,57.26120859,23.55468924\n1989,7.6,57.00279933,24.47289174\n1990,7.4,57.34703449,25.12734819\n1991,7.1,56.58405174,25.39401463\n1992,6.9,55.36060853,26.0779466\n1993,6.6,55.08067897,26.32714575\n1994,6.6,53.69062989,26.43763758\n1995,6.5,52.59068342,26.70894423\n1996,6.4,51.49748893,26.68665061\n1997,6.3,50.24723601,26.78236617\n1998,6,49.33071887,26.9155882\n1999,5.6,47.35461815,26.17846005\n2000,5.3,47.03909346,26.77245549\n2001,5.2,45.99419953,26.51950242\n2002,5,44.7357566,26.70983174\n2003,4.8,43.49700583,26.41450642\n2004,4.6,42.32208698,26.0660476\n2005,4.4,41.48771321,25.67429126\n2006,4.4,39.94825153,25.24552552\n2007,4.1,38.41053256,25.00066273\n2008,3.9,37.33021,24.14081783\n2009,3.6,35.94470793,23.74225658\n2010,3.4,34.89539636,23.13448065\n2011,3.3,33.55740331,22.45805748\n2012,3.3,32.48269915,22.14038897\n2013,3.1,31.09252112,21.50962542\n2014,3,29.93995998,20.99917409\n2015,,28.65994017,20.24902573\n2016,,26.80626785,19.12667769\n2017,,25.25514239,18.39730997\n2018,,23.72311176,17.55972654\n2019,,22.53586102,16.7343796\n2020,,21.46586818,16.04479612\n2021,,20.62900602,15.70149002\n2022,,19.45387794,15.22758354\n"
+}

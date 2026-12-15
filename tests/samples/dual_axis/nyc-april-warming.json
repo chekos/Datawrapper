@@ -1,0 +1,439 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "column-format": {
+              "City": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Date": {
+                "type": "date",
+                "number-append": "°C",
+                "number-prepend": ""
+              },
+              "State": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Value": {
+                "number-append": "°F",
+                "number-prepend": ""
+              },
+              "Column 1": {
+                "number-append": "°F",
+                "number-prepend": ""
+              },
+              "Humidity (%)": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Rainfall (mm)": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Value in Celcius": {
+                "number-append": "°C",
+                "number-prepend": ""
+              },
+              "Mean rainfall in mm": {
+                "ignore": true,
+                "number-append": "mm",
+                "number-prepend": ""
+              },
+              "Mean max temperature": {
+                "number-append": "°C",
+                "number-prepend": ""
+              },
+              "Mean min temperature": {
+                "ignore": true,
+                "number-append": "°C",
+                "number-prepend": ""
+              },
+              "Temperature_Avg (°C)": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Temperature_Max (°C)": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Temperature_Min (°C)": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "#  New York (Central Park)": {
+                "number-append": "°C",
+                "number-prepend": ""
+              },
+              "Mean max temperature in Fahrenheit": {
+                "number-append": "°C",
+                "number-prepend": ""
+              },
+              "New York April Average Temperature": {
+                "number-append": "°F",
+                "number-prepend": ""
+              },
+              "cNew York April Average Temperature": {
+                "number-append": "°F",
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "NOAA",
+            "source-url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/city/time-series/USW00094728/tavg/1/4/1895-2025",
+            "intro": "Average temperature in Central Park, New York City, in April, 1895-2025",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "computed-columns": [
+              {
+                "name": "Value in Celcius",
+                "formula": "(value-32)*(5/9)"
+              },
+              {
+                "name": "date for real",
+                "formula": "SUBSTR(date,0,4)"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/Jgk1p",
+              "auto": false
+            },
+            "lines": {
+              "Value": {
+                "symbols": {
+                  "on": "every",
+                  "size": 3,
+                  "enabled": true
+                },
+                "bgStroke": true,
+                "valueLabels": {
+                  "maxInnerLabels": 1
+                }
+              },
+              "Humidity (%)": {
+                "width": "invisible"
+              },
+              "Rainfall (mm)": {
+                "width": "invisible"
+              },
+              "Value in Celcius": {
+                "symbols": {
+                  "on": "every",
+                  "size": 3,
+                  "enabled": true
+                },
+                "bgStroke": true,
+                "valueLabels": {
+                  "maxInnerLabels": 1
+                },
+                "interpolation": "linear"
+              },
+              "Mean max temperature": {
+                "symbols": {
+                  "on": "every",
+                  "size": 4,
+                  "enabled": true
+                },
+                "bgStroke": true,
+                "valueLabels": {
+                  "enabled": true,
+                  "maxInnerLabels": 1
+                }
+              },
+              "Mean min temperature": {
+                "symbols": {
+                  "on": "every",
+                  "size": 4,
+                  "enabled": true
+                },
+                "bgStroke": true,
+                "valueLabels": {
+                  "enabled": true,
+                  "maxInnerLabels": 1
+                }
+              },
+              "Mean max temperature in Fahrenheit": {
+                "symbols": {
+                  "on": "every",
+                  "size": 4,
+                  "enabled": true
+                },
+                "bgStroke": true,
+                "valueLabels": {
+                  "enabled": true,
+                  "maxInnerLabels": 1
+                }
+              }
+            },
+            "stack": true,
+            "x-grid": "ticks",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "y2-grid": "ticks",
+            "overlays": [],
+            "axisTitleY": "",
+            "base-color": 0,
+            "sort-areas": "keep",
+            "axisTitleY2": "",
+            "bar-padding": 60,
+            "legendSplit": "horizontal",
+            "valueLabels": {
+              "enabled": true,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "otherMarkAxis": "y2",
+            "otherMarkType": "line",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "useBaseColors": false,
+            "x-grid-format": "YYYY",
+            "y-grid-format": "0",
+            "y-grid-labels": "outside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Value": "#335da5",
+                "Value in Celcius": "#335da5",
+                "Mean rainfall in mm": "#a0e2ea",
+                "Mean max temperature": "#c71e1d",
+                "Mean min temperature": "#15607a",
+                "Mean max temperature in Fahrenheit": "#c71e1d"
+              },
+              "categoryLabels": {
+                "Value": "Temp.",
+                "Value in Celcius": "Temp.",
+                "Mean rainfall in mm": "Rainfall",
+                "Mean max temperature": " ",
+                "Mean min temperature": "Min temp.",
+                "Mean max temperature in Fahrenheit": " "
+              },
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "41",
+              "60"
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "40,45,50,55,60",
+            "legendSideKeys": false,
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "y2-grid-format": "0.[0]",
+            "y2-grid-labels": "outside",
+            "connector-lines": true,
+            "custom-range-y2": [
+              "5",
+              "15.5556"
+            ],
+            "custom-ticks-y2": "",
+            "hover-highlight": true,
+            "plotHeightFixed": 186,
+            "plotHeightRatio": 0.5,
+            "showYAxisTitles": false,
+            "interpolation-y2": "linear",
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "jtQCWqI9WR",
+                "bold": false,
+                "size": 13,
+                "text": "19 of the 30 Aprils since 1895 averaged below 50°F (10°C).",
+                "align": "tl",
+                "width": 30.673758865248228,
+                "italic": false,
+                "position": {
+                  "x": "1896/08/22 22:52",
+                  "y": "60.3065"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "kCpuqjLwBb",
+                "bold": false,
+                "size": 13,
+                "text": "Just one of the last 30 Aprils was cooler than 50°F on average.",
+                "align": "tl",
+                "width": 23.93617021276596,
+                "italic": false,
+                "position": {
+                  "x": "1996/05/16 17:12",
+                  "y": "48.4570"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "tooltip-x-format": "YYYY",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": false,
+            "range-annotations": [
+              {
+                "id": "JbaLvDXKM7",
+                "type": "y",
+                "color": "#c71e1d",
+                "display": "line",
+                "opacity": 100,
+                "position": {
+                  "x0": "1960/09/15 02:56",
+                  "x1": "1960/06/21 09:57",
+                  "y0": "50",
+                  "y1": "48.3548"
+                },
+                "strokeType": "dashed",
+                "strokeWidth": 2
+              }
+            ],
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": false,
+            "tooltipAutoHideNoData": false,
+            "value-label-colors-y2": true,
+            "value-labels-format-y2": "0"
+          },
+          "axes": {
+            "y": [
+              "Value"
+            ],
+            "y2": [
+              "Value in Celcius"
+            ]
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 318,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Aprils in New York City are getting warmer\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-Jgk1p\" src=\"https://datawrapper.dwcdn.net/Jgk1p/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"318\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Aprils in New York City are getting warmer\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-Jgk1p\" src=\"https://datawrapper.dwcdn.net/Jgk1p/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"318\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:318px\" id=\"datawrapper-vis-Jgk1p\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Jgk1p/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Jgk1p\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Jgk1p/full.png\" alt=\"Aprils in New York City are getting warmer (Dual axis chart)\" /></noscript></div>"
+            },
+            "chart-height": 220
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Aprils in New York City are getting warmer",
+        "publicId": "Jgk1p",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "Jgk1p",
+        "type": "dual-axis",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-23T09:42:34.000Z",
+        "lastModifiedAt": "2026-07-23T09:42:35.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Date,Value\n189504,48.6\n189604,51.3\n189704,49.1\n189804,46.5\n189904,48.2\n190004,49.2\n190104,47.1\n190204,49.6\n190304,51.2\n190404,45.6\n190504,48.3\n190604,50.3\n190704,45\n190804,50.5\n190904,47.3\n191004,54.2\n191104,47.8\n191204,49.7\n191304,51.8\n191404,47.2\n191504,53.8\n191604,47.7\n191704,47.7\n191804,50.1\n191904,49.3\n192004,47.9\n192104,56\n192204,51.3\n192304,50.2\n192404,48.5\n192504,51.2\n192604,46.7\n192704,47.9\n192804,47.7\n192904,50.3\n193004,47.8\n193104,50.4\n193204,48.4\n193304,49.8\n193404,49.6\n193504,49\n193604,47.2\n193704,48.9\n193804,53\n193904,47.6\n194004,46.1\n194104,56.1\n194204,53.2\n194304,45.4\n194404,48.2\n194504,54.9\n194604,49.8\n194704,49.8\n194804,50.3\n194904,53.2\n195004,47.8\n195104,52.4\n195204,54.3\n195304,51.7\n195404,53.3\n195504,53.1\n195604,47.8\n195704,52.8\n195804,52.5\n195904,53.3\n196004,53.6\n196104,48.1\n196204,51.4\n196304,53.3\n196404,49.3\n196504,50.2\n196604,49\n196704,48.9\n196804,54.3\n196904,55.3\n197004,51.4\n197104,50.1\n197204,49.7\n197304,52.9\n197404,54.7\n197504,47.4\n197604,54.9\n197704,53.3\n197804,50.9\n197904,51\n198004,53.1\n198104,55\n198204,50.1\n198304,51.2\n198404,50.8\n198504,54.4\n198604,53.4\n198704,52.8\n198804,50.6\n198904,51.6\n199004,52.9\n199104,55.1\n199204,49.9\n199304,52.7\n199404,55.1\n199504,51.4\n199604,52.5\n199704,52\n199804,54.3\n199904,53.8\n200004,51.3\n200104,54.2\n200204,56.4\n200304,50.1\n200404,53.9\n200504,55.4\n200604,56\n200704,50.6\n200804,55.3\n200904,54.8\n201004,58.2\n201104,54.6\n201204,55.1\n201304,53.3\n201404,52.3\n201504,54.3\n201604,53.3\n201704,57.1\n201804,49.5\n201904,55.5\n202004,50.3\n202104,54.6\n202204,52.8\n202304,57.6\n202404,55.6\n202504,55.3\n"
+}

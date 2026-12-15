@@ -1,0 +1,13 @@
+Month,Customers,Avg spend (€),Summer Customers (Jun Aug),Shoulder Customers (May Sep)
+Jan,1180,9.20,0,0
+Feb,1050,9.60,0,0
+Mar,1320,8.80,0,0
+Apr,1490,8.40,0,0
+May,0,7.90,0,1680
+Jun,0,7.50,1920,0
+Jul,0,7.20,2010,0
+Aug,0,7.40,1980,0
+Sep,0,7.80,0,1710
+Oct,1560,8.30,0,0
+Nov,1390,8.90,0,0
+Dec,1740,9.80,0,0
