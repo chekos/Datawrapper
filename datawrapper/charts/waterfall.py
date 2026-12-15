@@ -86,7 +86,8 @@ class WaterfallChart(
 
     #
     # Grids. The shared mixin writes x_grid ("off") and y_grid ("on") always; every
-    # sample saves both. Datawrapper's own defaults for this type are unverified.
+    # sample saves both. A live defaults check (live_check_defaults.py WaterfallChart)
+    # drew the same picture with and without them.
     #
 
     #: Whether the y grid is subdivided (not written unless set)

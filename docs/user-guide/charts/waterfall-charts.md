@@ -3,7 +3,7 @@
 A waterfall chart shows how a starting value grows and shrinks, one step at a time.
 
 ```{note}
-`WaterfallChart` was built from six published example charts only. Datawrapper's own default settings for this chart type, and whether it sizes its own height when exported, have not been checked against Datawrapper yet. For that reason this class leaves most settings unset until you set them, and lets Datawrapper choose.
+`WaterfallChart` was built from six published example charts only. A live check (`scripts/live_check_defaults.py WaterfallChart`) drew a chart with nothing saved and one with the library defaults, and both came out the same. Whether the chart sizes its own height when exported has not been confirmed, because the API does not serve the type's definition. This class leaves most settings unset until you set them, and lets Datawrapper choose.
 ```
 
 ## A simple example
