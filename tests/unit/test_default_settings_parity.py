@@ -144,6 +144,20 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
     },
 }
 
+# Chart classes whose type is missing from the saved copy of Datawrapper's
+# definitions, so nothing can be compared yet. Each value says why. The type's
+# definition (GET /v3/visualizations/<type>) needs an API token to read, so a
+# maintainer has to run scripts/refresh_default_settings.py; then delete the entry,
+# add the class to LIBRARY_ONLY_COUNTS and work through any differences.
+# The list may only get shorter: an entry for a type that is in the saved copy
+# fails (see test_unverified_types_are_really_missing).
+DEFINITION_NOT_SAVED: dict[str, str] = {
+    "DualAxisChart": (
+        "'dual-axis' is not in the saved definitions and the public API answers "
+        "404 without a token. Its defaults come from nine samples and are unverified."
+    ),
+}
+
 # Settings the library writes that the definition has no default for at all (for
 # example dark-mode and sharing settings). Pinned per class so that a new one
 # is noticed. If you add a setting on purpose, raise the number.
@@ -197,7 +211,13 @@ def compare(cls: type) -> tuple[dict[str, tuple], list[str]]:
     return differ, library_only
 
 
-@pytest.mark.parametrize("cls", CHART_CLASSES, ids=lambda c: c.__name__)
+# The classes that can be compared: the ones whose type is in the saved copy.
+COMPARABLE_CLASSES = [
+    c for c in CHART_CLASSES if c.__name__ not in DEFINITION_NOT_SAVED
+]
+
+
+@pytest.mark.parametrize("cls", COMPARABLE_CLASSES, ids=lambda c: c.__name__)
 def test_defaults_match_datawrapper(cls) -> None:
     """Every difference from Datawrapper's definition is listed and explained."""
     differ, _ = compare(cls)
@@ -220,7 +240,7 @@ def test_defaults_match_datawrapper(cls) -> None:
     )
 
 
-@pytest.mark.parametrize("cls", CHART_CLASSES, ids=lambda c: c.__name__)
+@pytest.mark.parametrize("cls", COMPARABLE_CLASSES, ids=lambda c: c.__name__)
 def test_library_only_settings_are_pinned(cls) -> None:
     """The number of settings the library writes without a Datawrapper default is steady."""
     _, library_only = compare(cls)
@@ -228,10 +248,29 @@ def test_library_only_settings_are_pinned(cls) -> None:
 
 
 def test_snapshot_lists_every_chart_type_we_have_a_class_for() -> None:
-    """The saved copy of Datawrapper's definitions covers each chart class."""
+    """The saved copy of Datawrapper's definitions covers each chart class.
+
+    The only exceptions are the classes named in ``DEFINITION_NOT_SAVED``.
+    """
     missing = [
         c.__name__
         for c in CHART_CLASSES
         if c.model_fields["chart_type"].default not in SNAPSHOT
+        and c.__name__ not in DEFINITION_NOT_SAVED
     ]
     assert not missing, f"Not in the snapshot: {missing}. Refresh it."
+
+
+def test_unverified_types_are_really_missing() -> None:
+    """A class listed in ``DEFINITION_NOT_SAVED`` leaves it once its type is saved."""
+    by_name = {c.__name__: c for c in CHART_CLASSES}
+    stale = sorted(
+        name
+        for name in DEFINITION_NOT_SAVED
+        if name not in by_name
+        or by_name[name].model_fields["chart_type"].default in SNAPSHOT
+    )
+    assert not stale, (
+        f"{stale} are now in the saved definitions. Remove them from "
+        "DEFINITION_NOT_SAVED and add them to LIBRARY_ONLY_COUNTS."
+    )

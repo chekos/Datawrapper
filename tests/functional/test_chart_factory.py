@@ -17,6 +17,7 @@ from datawrapper.charts import (
     ColumnChart,
     DonutChart,
     DotPlot,
+    DualAxisChart,
     ElectionDonutChart,
     GroupedBarChart,
     GroupedColumnChart,
@@ -313,6 +314,30 @@ def test_get_chart_grouped_bar_chart():
         assert isinstance(result, GroupedBarChart)
         assert not isinstance(result, BarChart)
         assert result.chart_id == "group1"
+
+
+def test_get_chart_dual_axis_chart():
+    """Test get_chart returns DualAxisChart for dual-axis."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "dual1",
+        "title": "Rainfall and temperature",
+        "type": "dual-axis",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(DualAxisChart, "get") as mock_dual_get,
+    ):
+        mock_dual_chart = DualAxisChart(title="Rainfall and temperature")
+        mock_dual_chart.chart_id = "dual1"
+        mock_dual_get.return_value = mock_dual_chart
+
+        result = get_chart(chart_id="dual1")
+
+        assert isinstance(result, DualAxisChart)
+        assert result.chart_id == "dual1"
 
 
 def test_get_chart_dot_plot():

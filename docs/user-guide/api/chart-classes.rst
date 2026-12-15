@@ -85,6 +85,13 @@ Grouped Bar Chart
    :inherited-members:
    :show-inheritance:
 
+Dual Axis Chart
+---------------
+.. autoclass:: DualAxisChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Split Bar Chart
 ---------------
 .. autoclass:: SplitBarChart

@@ -114,6 +114,10 @@ def compare(
     keys = defaults[chart_type]
     best: Comparison | None = None
     for other in sorted(have):
+        # A type with a class but no saved definition (dual-axis) has nothing to
+        # compare with.
+        if other not in defaults:
+            continue
         theirs = defaults[other]
         candidate = Comparison(
             chart_type,
