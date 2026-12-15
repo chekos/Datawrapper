@@ -11,7 +11,13 @@ from .models import (
     GridFormatMixin,
 )
 from .models.mixins import StoredConnectorAnnotationsMixin
-from .models.settings import InitData, SettingsReader, drop_none, writable_section
+from .models.settings import (
+    InitData,
+    JsonValue,
+    SettingsReader,
+    drop_none,
+    writable_section,
+)
 from .models.text_annotations import StoredConnectorTextAnnotation
 from .models.validators import check_number_range, choice_validator, pair_validator
 
@@ -215,6 +221,172 @@ class WaterfallChart(
     )
 
     #
+    # Value labels and tooltips
+    #
+
+    #: Whether the value labels use the column colors. Not saved unless set.
+    value_label_colors: bool | None = Field(
+        default=None,
+        alias="value-label-colors",
+        description="Whether the value labels use the column colors. Not saved unless set.",
+    )
+
+    #: Whether tooltips are shown. Not saved unless set.
+    show_tooltips: bool | None = Field(
+        default=None,
+        alias="show-tooltips",
+        description="Whether tooltips are shown. Not saved unless set.",
+    )
+
+    #: Whether the value labels on the totals are shown. Not saved unless set.
+    value_labels_enabled: bool | None = Field(
+        default=None,
+        description="Whether the value labels on the totals are shown. Not saved unless set.",
+    )
+
+    #: Which columns get a value label. The samples use totals.
+    value_labels_show_on_columns: str | None = Field(
+        default=None,
+        description="Which columns get a value label. The samples use totals.",
+    )
+
+    #: Whether value labels are kept from overlapping. Not saved unless set.
+    value_labels_prevent_overlap: bool | None = Field(
+        default=None,
+        description="Whether value labels are kept from overlapping. Not saved unless set.",
+    )
+
+    #: Whether the labels on the changes are shown. Not saved unless set.
+    difference_labels_enabled: bool | None = Field(
+        default=None,
+        description="Whether the labels on the changes are shown. Not saved unless set.",
+    )
+
+    #: What the change labels show. The samples use absolute.
+    difference_labels_type: str | None = Field(
+        default=None,
+        description="What the change labels show. The samples use absolute.",
+    )
+
+    #: Where the change labels go. The samples use outside and inside.
+    difference_labels_placement: str | None = Field(
+        default=None,
+        description="Where the change labels go. The samples use outside and inside.",
+    )
+
+    #: Whether the change labels use the column color. Not saved unless set.
+    difference_labels_use_column_color: bool | None = Field(
+        default=None,
+        description="Whether the change labels use the column color. Not saved unless set.",
+    )
+
+    #: The number format for percentages in the change labels, such as 0.[0]%.
+    difference_labels_format_percentage: str | None = Field(
+        default=None,
+        description="The number format for percentages in the change labels, such as 0.[0]%.",
+    )
+
+    #: Whether tooltips on the totals are shown. Not saved unless set.
+    tooltips_totals_enabled: bool | None = Field(
+        default=None,
+        description="Whether tooltips on the totals are shown. Not saved unless set.",
+    )
+
+    #: Which columns get a totals tooltip. The samples use totals and all.
+    tooltips_totals_show_on_columns: str | None = Field(
+        default=None,
+        description="Which columns get a totals tooltip. The samples use totals and all.",
+    )
+
+    #: Whether tooltips on the changes are shown. Not saved unless set.
+    tooltips_differences_enabled: bool | None = Field(
+        default=None,
+        description="Whether tooltips on the changes are shown. Not saved unless set.",
+    )
+
+    #
+    # Start and end columns, connecting lines, zoom
+    #
+
+    #: Whether the start column is drawn. Not saved unless set.
+    start_column_enabled: bool | None = Field(
+        default=None,
+        description="Whether the start column is drawn. Not saved unless set.",
+    )
+
+    #: What the start column is. The samples use total.
+    start_column_type: str | None = Field(
+        default=None,
+        description="What the start column is. The samples use total.",
+    )
+
+    #: The label under the start column.
+    start_column_label: str | None = Field(
+        default=None,
+        description="The label under the start column.",
+    )
+
+    #: Whether the end column is drawn. Not saved unless set.
+    end_column_enabled: bool | None = Field(
+        default=None,
+        description="Whether the end column is drawn. Not saved unless set.",
+    )
+
+    #: The label under the end column.
+    end_column_label: str | None = Field(
+        default=None,
+        description="The label under the end column.",
+    )
+
+    #: How the lines between columns look. The samples use regular, thick and invisible.
+    connecting_lines: str | None = Field(
+        default=None,
+        alias="connectingLines",
+        description="How the lines between columns look. The samples use regular, thick and invisible.",
+    )
+
+    #: Whether the axis is zoomed in on the changes. Not saved unless set.
+    zoom_to_differences_enabled: bool | None = Field(
+        default=None,
+        description="Whether the axis is zoomed in on the changes. Not saved unless set.",
+    )
+
+    #: How the totals look when zoomed. The samples use column and point.
+    zoom_to_differences_total_style: str | None = Field(
+        default=None,
+        description="How the totals look when zoomed. The samples use column and point.",
+    )
+
+    #
+    # Color categories
+    #
+
+    #: The order of the categories in the color key. The samples use total, decrease, increase.
+    category_order: list[str] | None = Field(
+        default=None,
+        description="The order of the categories in the color key. The samples use total, decrease, increase.",
+    )
+
+    #: Names to show in the color key instead of the category names.
+    category_labels: dict[str, str] | None = Field(
+        default=None,
+        description="Names to show in the color key instead of the category names.",
+    )
+
+    #: Categories to leave out of the color key.
+    exclude_from_color_key: list[str] | None = Field(
+        default=None,
+        description="Categories to leave out of the color key.",
+    )
+
+    #: The column that groups the rows into categories (saved in ``axes``)
+    groups_column: str | None = Field(
+        default=None,
+        alias="groups-column",
+        description="The column that groups the rows into categories. Not saved unless set.",
+    )
+
+    #
     # Annotations
     #
 
@@ -255,6 +427,21 @@ class WaterfallChart(
         (None, "stack-color-legend", "stack_color_legend"),
         (None, "y-grid-subdivide", "y_grid_subdivide"),
         ("sort", "enabled", "sort_enabled"),
+        (None, "value-label-colors", "value_label_colors"),
+        (None, "show-tooltips", "show_tooltips"),
+        ("valueLabels", "enabled", "value_labels_enabled"),
+        ("valueLabels", "preventOverlap", "value_labels_prevent_overlap"),
+        ("valueLabelsDifferences", "enabled", "difference_labels_enabled"),
+        (
+            "valueLabelsDifferences",
+            "useColumnColor",
+            "difference_labels_use_column_color",
+        ),
+        ("tooltipsTotals", "enabled", "tooltips_totals_enabled"),
+        ("tooltipsDifferences", "enabled", "tooltips_differences_enabled"),
+        ("startValueColumn", "enabled", "start_column_enabled"),
+        ("endValueColumn", "enabled", "end_column_enabled"),
+        ("zoomToDifferences", "enabled", "zoom_to_differences_enabled"),
     )
 
     #: Settings that are text, as (section, key, field)
@@ -268,6 +455,20 @@ class WaterfallChart(
         (None, "y-grid-label-align", "y_grid_label_align"),
         (None, "plotHeightMode", "plot_height_mode"),
         ("sort", "by", "sort_by"),
+        (None, "connectingLines", "connecting_lines"),
+        ("valueLabels", "showOnColumns", "value_labels_show_on_columns"),
+        ("valueLabelsDifferences", "type", "difference_labels_type"),
+        ("valueLabelsDifferences", "placement", "difference_labels_placement"),
+        (
+            "valueLabelsDifferences",
+            "formatPercentage",
+            "difference_labels_format_percentage",
+        ),
+        ("tooltipsTotals", "showOnColumns", "tooltips_totals_show_on_columns"),
+        ("startValueColumn", "type", "start_column_type"),
+        ("startValueColumn", "label", "start_column_label"),
+        ("endValueColumn", "label", "end_column_label"),
+        ("zoomToDifferences", "totalStyle", "zoom_to_differences_total_style"),
     )
 
     #: Settings that are numbers, as (section, key, field)
@@ -334,6 +535,32 @@ class WaterfallChart(
             found[field] = source.get_number(key)
         return drop_none(found)
 
+    def _write_color_categories(self, visualize: JsonObject) -> None:
+        """Write the color category settings that are set.
+
+        Datawrapper keeps them in ``waterfall-color-category``. A key the class does
+        not model, in the same section, is kept.
+
+        Args:
+            visualize: The live ``visualize`` dictionary to write into.
+
+        Examples:
+            >>> chart = WaterfallChart(title="T", category_order=["total", "increase"])
+            >>> visualize: JsonObject = {}
+            >>> chart._write_color_categories(visualize)
+            >>> visualize
+            {'waterfall-color-category': {'categoryOrder': ['total', 'increase']}}
+        """
+        values: JsonObject = {}
+        if self.category_order is not None:
+            values["categoryOrder"] = list[JsonValue](self.category_order)
+        if self.category_labels is not None:
+            values["categoryLabels"] = JsonObject(self.category_labels)
+        if self.exclude_from_color_key is not None:
+            values["excludeFromKey"] = list[JsonValue](self.exclude_from_color_key)
+        if values:
+            writable_section(visualize, "waterfall-color-category").update(values)
+
     def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
@@ -359,12 +586,19 @@ class WaterfallChart(
         if self.base_color is not None:
             visualize["base-color"] = self.base_color
         self._write_settings(visualize)
+        self._write_color_categories(visualize)
         visualize["highlighted-series"] = list(self.highlighted_series)
         visualize.update(
             self._serialize_annotations(
                 text_annotation_class=StoredConnectorTextAnnotation
             )
         )
+
+        # Only the grouping column is modelled in ``axes``; any others are kept as read
+        axes: JsonObject = {}
+        if self.groups_column:
+            axes["groups"] = self.groups_column
+        self._merge_axes(model, axes, modelled=("groups",))
         return model
 
     @classmethod
@@ -407,6 +641,18 @@ class WaterfallChart(
             )
         )
         init_data.update(cls._read_settings(visualize))
+        groups = SettingsReader(api_response).section("metadata").section("axes")
+        init_data.update(drop_none({"groups_column": groups.get_str("groups")}))
+        colors = visualize.section("waterfall-color-category")
+        init_data.update(
+            drop_none(
+                {
+                    "category_order": colors.get_list("categoryOrder"),
+                    "category_labels": colors.get_dict("categoryLabels"),
+                    "exclude_from_color_key": colors.get_list("excludeFromKey"),
+                }
+            )
+        )
 
         # Settings the shared mixins read
         shared = visualize.as_dict()

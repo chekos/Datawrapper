@@ -77,7 +77,7 @@ PINNED_BY_FIELD = {
     "split_bar": 67,
     "stacked_bar": 38,
     "stacked_column": 78,
-    "waterfall": 69,
+    "waterfall": 93,
 }
 
 

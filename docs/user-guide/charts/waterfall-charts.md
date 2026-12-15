@@ -104,6 +104,16 @@ These are the settings you are most likely to want. The reference below lists al
 | `custom_range_x`, `custom_range_y` | Fix the ends of an axis as a pair, such as `["", 80]`. | not set |
 | `custom_ticks_x`, `custom_ticks_y` | Where the ticks go. | not set |
 | `show_color_key`, `stack_color_legend` | Show the color key, and stack it. | not set |
+| `category_order`, `category_labels`, `exclude_from_color_key` | The order of the categories in the color key, the names shown for them, and the ones left out. The samples with a `category` column use `["total", "decrease", "increase"]` and leave `total` out of the key. | not set |
+| `groups_column` | The column that groups the rows into categories (the German population sample uses `category`). | not set |
+| `start_column_enabled`, `start_column_label`, `start_column_type` | The start column: whether it is drawn, its label, and its type (`"total"` in the samples). | not set |
+| `end_column_enabled`, `end_column_label` | The end column: whether it is drawn and its label. | not set |
+| `connecting_lines` | How the lines between columns look: `"regular"`, `"thick"` or `"invisible"` in the samples. | not set |
+| `value_labels_enabled`, `value_labels_show_on_columns`, `value_labels_prevent_overlap` | Value labels on the columns (`"totals"` in the samples). | not set |
+| `difference_labels_enabled`, `difference_labels_type`, `difference_labels_placement`, `difference_labels_use_column_color`, `difference_labels_format_percentage` | Labels on the changes: `"absolute"` in the samples, placed `"outside"` or `"inside"`. | not set |
+| `value_label_colors`, `show_tooltips` | Value label colors, and tooltips. | not set |
+| `tooltips_totals_enabled`, `tooltips_totals_show_on_columns`, `tooltips_differences_enabled` | Tooltips on the totals (`"totals"` or `"all"` in the samples) and on the changes. | not set |
+| `zoom_to_differences_enabled`, `zoom_to_differences_total_style` | Zoom the axis in on the changes, with totals drawn as a `"column"` or a `"point"` in the samples. | not set |
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. | none |
 
 `x_grid` and `y_grid` are the only settings the class writes for every chart. Their defaults come from the grid settings the other chart classes share, and every sample saves both; they are not confirmed for this type.
