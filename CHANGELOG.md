@@ -8,6 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Waterfall charts: the new `WaterfallChart` class for Datawrapper's `waterfall` type (the
+  steps up and down from a starting value), so `get_chart()` now returns it for those
+  charts instead of a plain base chart. It reads and writes the six published example
+  charts exactly. It models the table layout (`data_format`, `subtotals`, sorting), the
+  total, up and down colors, labels, tooltips, the start and end columns, the color key,
+  grids, axis ranges and ticks, and text and range annotations. Every setting that is
+  specific to this type is saved only when you set it. **Not yet checked against
+  Datawrapper:** its default settings and whether it sizes its own height (`sizes_own_height`
+  is `False`) need `GET /v3/visualizations/waterfall`, which needs a token. See
+  [WaterfallChart](user-guide/charts/waterfall-charts.md).
 - Pie charts: the new `PieChart` class for Datawrapper's `d3-pies` type (one pie cut into a
   slice for each row). It reads and saves the slice order and colors, the labels inside
   and outside the pie, the color key, the percentage view and the grouping of small
