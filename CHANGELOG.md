@@ -8,6 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Dual axis charts: the new `DualAxisChart` class for Datawrapper's `dual-axis` type (data
+  columns drawn against a left and a right axis), so `get_chart()` now returns it for those
+  charts instead of a plain base chart. It reads and writes nine of Datawrapper's own
+  published example charts exactly. It sets which series sit on each axis (`y_columns`,
+  `y2_columns`), how one axis is drawn (`other_mark_type`, `other_mark_axis`), per-series
+  settings (`lines`), colors, axis titles, ranges, ticks and grids for both axes, value
+  labels, plot height and tooltips. Text notes (`DualAxisTextAnnotation`) can name the axis
+  they sit on and take its color. **Not yet confirmed against Datawrapper:** the type is
+  missing from the saved copy of Datawrapper's definitions (reading it needs an API token),
+  so the default values come from the samples, and whether the chart sizes its own height
+  (`sizes_own_height`, set to `False` for now) has not been checked. See
+  [DualAxisChart](user-guide/charts/dual-axis-charts.md).
 - Pie charts: the new `PieChart` class for Datawrapper's `d3-pies` type (one pie cut into a
   slice for each row). It reads and saves the slice order and colors, the labels inside
   and outside the pie, the color key, the percentage view and the grouping of small
