@@ -114,6 +114,10 @@ def compare(
     keys = defaults[chart_type]
     best: Comparison | None = None
     for other in sorted(have):
+        if other not in defaults:
+            # A class for a type missing from the saved definitions (waterfall)
+            # has nothing to compare with.
+            continue
         theirs = defaults[other]
         candidate = Comparison(
             chart_type,

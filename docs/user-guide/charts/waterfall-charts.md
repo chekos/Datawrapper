@@ -1,0 +1,115 @@
+# WaterfallChart
+
+A waterfall chart shows how a starting value grows and shrinks, one step at a time.
+
+```{note}
+`WaterfallChart` was built from six published example charts only. Datawrapper's own default settings for this chart type, and whether it sizes its own height when exported, have not been checked against Datawrapper yet. For that reason this class leaves most settings unset until you set them, and lets Datawrapper choose.
+```
+
+## A simple example
+
+The block below follows a bookshop's stock of one kind of book. The first row is the opening stock and is marked as a total; each row after it is a step up or down. The detailed example and "Key settings" below show what else you can change.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.WaterfallChart(
+    title="Fiction stock in the bookshop, Q1",
+    data=pd.DataFrame(
+        {
+            "label": ["Opening stock", "New deliveries", "Sales", "Returns"],
+            "value": [340, 180, -222, 24],
+            "is total": ["true", "", "", ""],
+        }
+    ),
+    data_format="differences",
+)
+chart.create()
+```
+
+## A detailed example
+
+This example follows the layout of the "German population" sample, a chart Datawrapper published (published chart `Nxpou`, [datawrapper.dwcdn.net/Nxpou/5/](https://datawrapper.dwcdn.net/Nxpou/5/)). Each row after the first is a change, and the first row (2023) is the starting value. The chart draws the changes as steps, in custom colors with a custom padding between the columns, and fixes the top of the y axis.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+df = pd.DataFrame(
+    {
+        "what": ["2023", "Births", "Deaths", "Arrivals", "Departures"],
+        "value": [83446248, 677117, -1007758, 1694192, -1264009],
+    }
+)
+
+chart = dw.WaterfallChart(
+    title="Germany's population is growing thanks to immigration",
+    data=df,
+    # The table holds changes, not running totals
+    data_format="differences",
+    # Colors for the total, up and down columns
+    color_total="#8F9595",
+    color_positive="#1f6d9c",
+    color_negative="#fa8c00",
+    # Space between the columns
+    bar_padding=25,
+    # Fix the top of the y axis
+    custom_range_y=["", 85100000],
+    # Hide the grid
+    y_grid="off",
+)
+chart.create()
+```
+
+## The data
+
+One row for each step. The first column holds the labels and the second the numbers. The samples show these table layouts:
+
+- A starting row followed by changes (the "German population" and "hiring and departures" samples). `data_format="differences"` means the numbers are changes.
+- A third column that names a category for each row (`category` in the electricity and hiring samples), or marks total rows (`is total`, with `true` in the total rows, in the bookshop sample).
+- Running totals instead of changes: the Nintendo sample holds yearly cash balances and saves `data_format="runningTotals"`.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.WaterfallChart(
+    title="Hiring and departures",
+    data=pd.DataFrame(
+        {
+            "what": ["Start", "Hires", "Departures"],
+            "value": [60, 12, -10],
+        }
+    ),
+)
+```
+
+## Key settings
+
+These are the settings you are most likely to want. The reference below lists all of them. Every setting below is left unset, and Datawrapper decides, unless noted.
+
+| Setting | What it does | Default |
+|---|---|---|
+| `data_format` | `"differences"` if the numbers are changes, `"runningTotals"` if they are running totals. | not set |
+| `subtotals` | Draw subtotal columns. | not set |
+| `sort_enabled`, `sort_by` | Sort the steps, `"ascending"` or `"descending"`. | not set |
+| `color_total`, `color_positive`, `color_negative` | Colors of the total columns, the columns that go up and the columns that go down. | not set |
+| `bar_padding` | The padding between columns. | not set |
+| `plot_height_mode`, `plot_height_fixed`, `plot_height_ratio` | How tall the plot is: `"fixed"` with a height, or a ratio. | not set |
+| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`) or keep them flat (`"off"`). | not set |
+| `x_grid`, `y_grid` | Grid lines. | `"off"` and `"on"` |
+| `y_grid_labels`, `y_grid_label_align`, `y_grid_subdivide` | The labels and subdivision of the y grid. | not set |
+| `x_grid_format`, `y_grid_format` | How the grid labels are formatted, such as `"0.[0]a"`. | not set |
+| `custom_range_x`, `custom_range_y` | Fix the ends of an axis as a pair, such as `["", 80]`. | not set |
+| `custom_ticks_x`, `custom_ticks_y` | Where the ticks go. | not set |
+| `show_color_key`, `stack_color_legend` | Show the color key, and stack it. | not set |
+| `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. | none |
+
+`x_grid` and `y_grid` are the only settings the class writes for every chart. Their defaults come from the grid settings the other chart classes share, and every sample saves both; they are not confirmed for this type.
+
+## Reference
+
+```{eval-rst}
+.. parameter-table:: datawrapper.charts.WaterfallChart
+```

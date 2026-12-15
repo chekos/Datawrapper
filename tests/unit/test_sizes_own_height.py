@@ -20,6 +20,7 @@ from datawrapper.charts import (
     ScatterPlot,
     SplitBarChart,
     StackedBarChart,
+    WaterfallChart,
 )
 from datawrapper.charts.base import BaseChart
 
@@ -55,6 +56,9 @@ def test_self_sizing_charts(chart_class):
         PieChart,
         MultipleDonutChart,
         ScatterPlot,
+        # Unverified: the samples fix the plot height, so False is the safe answer
+        # until someone checks GET /v3/visualizations/waterfall for supportsFitHeight.
+        WaterfallChart,
     ],
 )
 def test_fixed_height_charts(chart_class):

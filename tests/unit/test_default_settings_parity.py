@@ -172,6 +172,20 @@ LIBRARY_ONLY_COUNTS = {
 }
 
 
+# Chart types whose class exists but whose definition is not in the saved copy,
+# because ``GET /v3/visualizations/<type>`` needs a token and nobody has saved it
+# yet. Each value says why. The library defaults for these types are therefore NOT
+# checked against Datawrapper: a maintainer with a token must refresh the saved
+# copy (``scripts/refresh_default_settings.py``) and then delete the entry here.
+NOT_IN_SNAPSHOT: dict[str, str] = {
+    "WaterfallChart": (
+        "Added from six published samples. Its definition (GET "
+        "/v3/visualizations/waterfall) has not been saved yet, so its defaults "
+        "and its sizes_own_height answer are unverified."
+    ),
+}
+
+
 def flatten(value: object, prefix: str = "") -> dict[str, object]:
     """Flatten nested dictionaries into dotted keys (empty dictionaries stay as values)."""
     if isinstance(value, dict) and value:
@@ -185,6 +199,8 @@ def flatten(value: object, prefix: str = "") -> dict[str, object]:
 def compare(cls: type) -> tuple[dict[str, tuple], list[str]]:
     """Return the differing settings as (library, Datawrapper) pairs, and the library-only keys."""
     chart_type = cls.model_fields["chart_type"].default
+    if cls.__name__ in NOT_IN_SNAPSHOT:
+        return {}, []
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         saved = cls(title="t").serialize_model()["metadata"]["visualize"]
@@ -200,6 +216,8 @@ def compare(cls: type) -> tuple[dict[str, tuple], list[str]]:
 @pytest.mark.parametrize("cls", CHART_CLASSES, ids=lambda c: c.__name__)
 def test_defaults_match_datawrapper(cls) -> None:
     """Every difference from Datawrapper's definition is listed and explained."""
+    if cls.__name__ in NOT_IN_SNAPSHOT:
+        pytest.skip(NOT_IN_SNAPSHOT[cls.__name__])
     differ, _ = compare(cls)
     known = KNOWN_DIFFERENCES.get(cls.__name__, {})
 
@@ -223,6 +241,8 @@ def test_defaults_match_datawrapper(cls) -> None:
 @pytest.mark.parametrize("cls", CHART_CLASSES, ids=lambda c: c.__name__)
 def test_library_only_settings_are_pinned(cls) -> None:
     """The number of settings the library writes without a Datawrapper default is steady."""
+    if cls.__name__ in NOT_IN_SNAPSHOT:
+        pytest.skip(NOT_IN_SNAPSHOT[cls.__name__])
     _, library_only = compare(cls)
     assert len(library_only) == LIBRARY_ONLY_COUNTS[cls.__name__], library_only
 
@@ -233,5 +253,18 @@ def test_snapshot_lists_every_chart_type_we_have_a_class_for() -> None:
         c.__name__
         for c in CHART_CLASSES
         if c.model_fields["chart_type"].default not in SNAPSHOT
+        and c.__name__ not in NOT_IN_SNAPSHOT
     ]
     assert not missing, f"Not in the snapshot: {missing}. Refresh it."
+
+
+def test_not_in_snapshot_list_has_no_stale_entries() -> None:
+    """A class listed as missing from the saved copy really is missing, and exists."""
+    by_name = {c.__name__: c for c in CHART_CLASSES}
+    for name in NOT_IN_SNAPSHOT:
+        assert name in by_name, f"{name} is no longer a chart class: remove it."
+        chart_type = by_name[name].model_fields["chart_type"].default
+        assert chart_type not in SNAPSHOT, (
+            f"{name} is now in the saved definitions: remove it from "
+            "NOT_IN_SNAPSHOT so its defaults are checked."
+        )

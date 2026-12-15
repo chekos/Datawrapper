@@ -273,10 +273,15 @@ class RoundTrip:
         Returns:
             Map of path to the original value.
         """
+        # The data model leaves an empty column prefix or suffix out
+        # (``number-prepend: ""``) and writes it only when it holds text, so an empty
+        # text under ``metadata.data`` is not a lost setting.
         return {
             p: v
             for p, v in self._before.items()
-            if p not in self._after and p in modeled_paths
+            if p not in self._after
+            and p in modeled_paths
+            and not (p.startswith("metadata.data.") and v == "")
         }
 
     def invented(self) -> dict[str, Any]:
