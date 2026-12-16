@@ -8,7 +8,9 @@ A waterfall chart shows how a starting value grows and shrinks, one step at a ti
 
 ## A simple example
 
-The block below follows a bookshop's stock of one kind of book. The first row is the opening stock and is marked as a total; each row after it is a step up or down. The detailed example and "Key settings" below show what else you can change.
+The block below follows a bookshop's stock of one kind of book. The first row is the opening stock and is marked as a total; each row after it is a step up or down. Datawrapper draws the total columns in grey, the steps up in teal and the steps down in red, and adds a final "Total" column with the result (340 + 180 − 222 + 24 = 322). The detailed example and "Key settings" below show what else you can change.
+
+<iframe title="Fiction stock in the bookshop, Q1" aria-label="Waterfall chart" id="datawrapper-chart-3H3aD" src="https://datawrapper.dwcdn.net/3H3aD/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ```python
 import pandas as pd
