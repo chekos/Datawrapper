@@ -8,14 +8,16 @@ This class was built from nine published example charts, not from Datawrapper's 
 
 ## A simple example
 
-The block below plots monthly rainfall as columns against the right axis and temperature as a line against the left axis. The detailed example and "Key settings" below show what else you can change.
+The block below plots monthly rainfall as columns against the right axis and temperature as a line against the left axis. The left axis (the blue line) is the temperature and the right axis (the dark columns) is the rainfall. Datawrapper reads month names such as "Jan" as dates, so the first label also shows a year. The detailed example and "Key settings" below show what else you can change.
+
+<iframe title="Rain and temperature, January to April" aria-label="Dual axis chart" id="datawrapper-chart-bnusC" src="https://datawrapper.dwcdn.net/bnusC/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
 chart = dw.DualAxisChart(
-    title="Rain and temperature, 2025",
+    title="Rain and temperature, January to April",
     data=pd.DataFrame(
         {
             "Month": ["Jan", "Feb", "Mar", "Apr"],
