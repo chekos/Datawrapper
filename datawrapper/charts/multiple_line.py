@@ -419,7 +419,7 @@ class MultipleLineChart(
     dataset_type: str | None = Field(
         default=None,
         alias="datasetType",
-        description="How the data columns are read: one column per line (wide) or detected (auto). Left out unless set.",
+        description="How the data columns are read: 'wide' is one column per line, 'auto' also splits long-format data (a column of series names) into panels. Datawrapper's own default is now 'auto'. Left out unless set.",
     )
 
     #

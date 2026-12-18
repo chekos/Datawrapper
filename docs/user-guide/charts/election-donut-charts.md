@@ -127,10 +127,10 @@ These are the settings you are most likely to want. The reference below lists al
 | `sort_values` | Put the biggest slice first. Switch it off to keep the order of the data. | `True` |
 | `group_after` | How many slices to show before the rest are grouped into one slice. | `5` |
 | `group_label` | The label of the slice that holds the grouped rest. | none |
-| `group_color` | The color of the slice that holds the grouped rest, as a hex color. | not saved |
-| `donut_shape` | The shape of the donut as a text value. Datawrapper starts with `"extended-arc"`; the other values are not documented here. | not saved |
-| `color_by_column` | Take slice colors from a data column. | not saved |
-| `majority_line_enabled`, `majority_line_label`, `majority_line_show_label`, `majority_line_show_value` | Draw a line at the majority, with an optional label and number. | not saved |
+| `group_color` | The color of the slice that holds the grouped rest, as a hex color. It shows only when the party colors are on (see `color_by_column`). | not saved |
+| `donut_shape` | `"extended-arc"` (what Datawrapper starts with) or `"semicircle"`, which gives the donut a flat bottom edge. Other text draws the default shape. | not saved |
+| `color_by_column` | Whether the party colors in `color_category` are used. Datawrapper turns it on itself when there is a color map, so leave it alone unless you want the colors off (`False`). | not saved |
+| `majority_line_enabled`, `majority_line_label`, `majority_line_show_label`, `majority_line_show_value` | Draw a line that bisects the donut, with the number of seats needed to win. The label shows only with `majority_line_show_label=True`; blank label text gives Datawrapper's own word, "Majority". `majority_line_show_value=False` hides the number. | not saved |
 | `label_text_slices`, `label_values_slices` | Write the party name or the number of seats on each slice. | not saved |
 | `number_format` | How the numbers are formatted, such as `"0,0.[00]"`. | `"0,0.[00]"` |
 
