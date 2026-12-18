@@ -15,11 +15,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `y2_columns`), how one axis is drawn (`other_mark_type`, `other_mark_axis`), per-series
   settings (`lines`), colors, axis titles, ranges, ticks and grids for both axes, value
   labels, plot height and tooltips. Text notes (`DualAxisTextAnnotation`) can name the axis
-  they sit on and take its color. **Not yet confirmed against Datawrapper:** the type is
-  missing from the saved copy of Datawrapper's definitions (the API does not serve it), so
-  whether the chart sizes its own height (`sizes_own_height`, set to `False` for now) has
-  not been checked. The default values were checked live: a chart with nothing saved and
-  one with the library defaults draw the same. See
+  they sit on and take its color. The chart has a fixed
+  height (`sizes_own_height` is `False`), because Datawrapper's definition of the type has
+  `supportsFitHeight`. The default values are checked against that definition, which comes from
+  `GET /v3/workspaces/{slug}/visualizations/dual-axis` (the older `GET /v3/visualizations`
+  does not list the type). Where they differ, a live check showed the library matches what
+  Datawrapper draws: a chart with nothing saved and one with the library defaults draw the
+  same. See
   [DualAxisChart](user-guide/charts/dual-axis-charts.md).
 - Pie charts: the new `PieChart` class for Datawrapper's `d3-pies` type (one pie cut into a
   slice for each row). It reads and saves the slice order and colors, the labels inside

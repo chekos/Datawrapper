@@ -56,10 +56,7 @@ def test_self_sizing_charts(chart_class):
         PieChart,
         MultipleDonutChart,
         ScatterPlot,
-        # Not verified: whether Datawrapper's definition of 'dual-axis' has
-        # supportsFitHeight needs GET /v3/visualizations/dual-axis with a token.
-        # False is the safe answer (the base class default): exports keep the
-        # height asked for instead of "auto". A maintainer should confirm it.
+        # The workspace definition of dual-axis has supportsFitHeight.
         DualAxisChart,
     ],
 )

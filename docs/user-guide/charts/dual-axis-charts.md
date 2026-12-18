@@ -3,7 +3,7 @@
 A dual axis chart draws data columns against two vertical axes, a left one and a right one, so you can put two measures with different units in one chart.
 
 ```{note}
-This class was built from nine published example charts, not from Datawrapper's own definition of the type, which the library could not read when it was written. The default values below are the ones the samples agree on most, corrected by a live check: `scripts/live_check_defaults.py DualAxisChart` draws a chart with nothing saved and one with the library defaults, and both now come out the same. That check found that Datawrapper draws no color key, unaligned axis ticks and tick-style grids on both axes when nothing is saved, so those are the defaults here. Whether the chart sizes its own height is still unconfirmed.
+This class was built from nine published example charts and is checked against Datawrapper's own definition of the type. The definition is served from `GET /v3/workspaces/{slug}/visualizations/dual-axis`, not from the older `GET /v3/visualizations`. In three places the definition does not match what Datawrapper draws: it says the color key and the tick-and-grid lines are on, but a chart with nothing saved draws no color key and tick-style grids on both axes. A live check (`scripts/live_check_defaults.py DualAxisChart`) draws a chart with nothing saved and one with the library defaults, and both come out the same, so the defaults here follow what is drawn. The type has a fixed height, because its definition has `supportsFitHeight`, so exports keep the height you ask for.
 ```
 
 ## A simple example
@@ -104,7 +104,7 @@ chart = dw.DualAxisChart(
 
 ## Key settings
 
-These are the settings you are most likely to want. The reference below lists all of them. Defaults are taken from the samples and corrected by a live check (see the note at the top).
+These are the settings you are most likely to want. The reference below lists all of them. Defaults follow Datawrapper's definition, except where a live check showed otherwise (see the note at the top).
 
 | Setting | What it does | Default |
 |---|---|---|

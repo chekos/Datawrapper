@@ -150,11 +150,11 @@ class DualAxisChart(
     per-column settings live in :attr:`lines`.
 
     The settings come from nine published example charts
-    (``tests/samples/dual_axis/``), not from Datawrapper's saved definition,
-    which does not list this type. The default values are the ones the
-    samples agree on most, corrected where a live check
-    (``scripts/live_check_defaults.py DualAxisChart``) showed Datawrapper draws
-    something else when nothing is saved. Settings that only some samples use are ``None`` and are written
+    (``tests/samples/dual_axis/``) and are checked against Datawrapper's saved
+    definition of the type. Where the library differs from that definition, a
+    live check (``scripts/live_check_defaults.py DualAxisChart``) showed
+    Datawrapper draws something else when nothing is saved, and the library
+    follows what is drawn (see ``KNOWN_DIFFERENCES`` in the parity test). Settings that only some samples use are ``None`` and are written
     only when set.
     """
 
@@ -181,8 +181,7 @@ class DualAxisChart(
         },
     )
 
-    #: Not verified against Datawrapper's definition (it needs a token to read)
-    #: so the chart is treated like the other line and column charts.
+    #: False: the type's definition has ``supportsFitHeight``, so its height is fixed.
     sizes_own_height: ClassVar[bool] = False
 
     #: The type of datawrapper chart to create
@@ -372,9 +371,9 @@ class DualAxisChart(
         description="Whether the ticks of the two vertical axes are lined up",
     )
 
-    #: Whether the two axes share proportional domains
+    #: Whether the two axes share proportional domains. Off, like Datawrapper's definition.
     proportional_y_domains: bool = Field(
-        default=True,
+        default=False,
         alias="proportionalYDomains",
         description="Whether the two vertical axes keep proportional domains",
     )
