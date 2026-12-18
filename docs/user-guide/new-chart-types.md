@@ -225,10 +225,14 @@ has a short example.
 The rule is the opposite of what the name suggests: it is the reverse of `supportsFitHeight`
 in Datawrapper's definition. Types **without** `supportsFitHeight` size their own height.
 This holds for all the bar-style types, and the dot, arrow and range plots. To check, ask
-Datawrapper for the type's definition (a read; it spends no credits and needs no token) and see whether the key is there:
+Datawrapper for the type's definition (a read; it spends no credits) and see whether the key is there.
+Use the workspace route, because `GET /v3/visualizations` is deprecated and lists only the types every user
+can use. It leaves out types a workspace has early access to, such as `waterfall` and `dual-axis`. The
+workspace slug is in `workspaces` on `GET /v3/me`:
 
 ```bash
-curl -s https://api.datawrapper.de/v3/visualizations/d3-dot-plot | jq 'has("supportsFitHeight")'
+curl -s -H "Authorization: Bearer $DATAWRAPPER_ACCESS_TOKEN" \
+  https://api.datawrapper.de/v3/workspaces/SLUG/visualizations/d3-dot-plot | jq 'has("supportsFitHeight")'
 ```
 
 `false` means the type sizes its own height, and your class goes in the list; `true` means it

@@ -6,7 +6,10 @@ of that type starts with (the ``defaultMetadata`` of its definition). An offline
 test compares the library's defaults with it.
 
 This script only reads from Datawrapper. It creates no charts and uses no
-credits. It reads the API token from the ``DATAWRAPPER_ACCESS_TOKEN``
+credits. Datawrapper has deprecated ``GET /v3/visualizations``, which lists only
+the types every user can use. This script reads
+``GET /v3/workspaces/{slug}/visualizations`` instead, which also lists types that
+a workspace has early access to, such as ``waterfall`` and ``dual-axis``. It reads the API token from the ``DATAWRAPPER_ACCESS_TOKEN``
 environment variable and never prints it.
 
 Examples:
@@ -17,6 +20,10 @@ Examples:
     Show what would change without writing the file::
 
         uv run --env-file .env python scripts/refresh_default_settings.py --dry-run
+
+    Use a specific workspace instead of the first one on the account::
+
+        uv run --env-file .env python scripts/refresh_default_settings.py --workspace SLUG
 """
 
 from __future__ import annotations
@@ -40,7 +47,7 @@ SNAPSHOT_PATH = (
 TOKEN_VARIABLE = "DATAWRAPPER_ACCESS_TOKEN"  # noqa: S105 - Names the variable, not a secret.
 NOTE = (
     "Datawrapper's own default settings for each chart type, from "
-    "GET /v3/visualizations/{id} (defaultMetadata). Refresh with "
+    "GET /v3/workspaces/{slug}/visualizations/{id} (defaultMetadata). Refresh with "
     "scripts/refresh_default_settings.py."
 )
 
@@ -50,17 +57,39 @@ def fetch_json(session: requests.Session, path: str) -> object:
 
     Args:
         session: A session that already carries the authorization header.
-        path: The part of the address after ``/v3``, such as ``/visualizations``.
+        path: The part of the address after ``/v3``, such as ``/me``.
 
     Returns:
         The decoded JSON body.
 
     Examples:
-        >>> # fetch_json(session, "/visualizations")  # doctest: +SKIP
+        >>> # fetch_json(session, f"/workspaces/{workspace}/visualizations")  # doctest: +SKIP
     """
     response = session.get(f"{API_ROOT}{path}", timeout=30)
     response.raise_for_status()
     return response.json()
+
+
+def find_workspace(session: requests.Session) -> str:
+    """Find the slug of the account's first workspace.
+
+    Args:
+        session: A session that already carries the authorization header.
+
+    Returns:
+        The workspace slug, such as ``"XphsSLAUvT"``.
+
+    Raises:
+        SystemExit: If the account has no workspaces.
+
+    Examples:
+        >>> # find_workspace(session)  # doctest: +SKIP
+    """
+    me = fetch_json(session, "/me")
+    workspaces = me.get("workspaces") or []
+    if not workspaces:
+        raise SystemExit("This account has no workspaces. Pass --workspace SLUG.")
+    return workspaces[0]["slug"]
 
 
 def plain_title(definition: dict) -> str:
@@ -82,26 +111,29 @@ def plain_title(definition: dict) -> str:
     return title if isinstance(title, str) and title else str(definition["id"])
 
 
-def build_snapshot(session: requests.Session, fetched_on: str) -> dict:
+def build_snapshot(session: requests.Session, fetched_on: str, workspace: str) -> dict:
     """Fetch every chart type and keep only the parts the tests need.
 
     Args:
         session: A session that already carries the authorization header.
         fetched_on: The date to record in the note, as ``YYYY-MM-DD``.
+        workspace: The workspace slug whose chart types to read.
 
     Returns:
         A dictionary with a ``note`` and a ``types`` mapping from type id to
         its id, title, namespace and default settings.
 
     Examples:
-        >>> # build_snapshot(session, "2026-01-01")  # doctest: +SKIP
+        >>> # build_snapshot(session, "2026-01-01", "SLUG")  # doctest: +SKIP
     """
-    listing = fetch_json(session, "/visualizations")
+    listing = fetch_json(session, f"/workspaces/{workspace}/visualizations")
     entries = listing["list"] if isinstance(listing, dict) else listing
     types: dict[str, dict] = {}
     for entry in entries:
         type_id = entry["id"]
-        definition = fetch_json(session, f"/visualizations/{type_id}")
+        definition = fetch_json(
+            session, f"/workspaces/{workspace}/visualizations/{type_id}"
+        )
         types[type_id] = {
             "id": definition["id"],
             "title": plain_title(definition),
@@ -214,6 +246,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Show the changes without writing the file.",
     )
+    parser.add_argument(
+        "--workspace",
+        help="Workspace slug to read. Defaults to the first workspace on the account.",
+    )
     args = parser.parse_args(argv)
 
     token = os.environ.get(TOKEN_VARIABLE)
@@ -224,7 +260,8 @@ def main(argv: list[str] | None = None) -> int:
     session = requests.Session()
     session.headers["Authorization"] = f"Bearer {token}"
     today = datetime.now(UTC).date().isoformat()
-    new = build_snapshot(session, today)
+    workspace = args.workspace or find_workspace(session)
+    new = build_snapshot(session, today, workspace)
 
     old = json.loads(SNAPSHOT_PATH.read_text()) if SNAPSHOT_PATH.exists() else {}
     changes = summarize_changes(old, new)
