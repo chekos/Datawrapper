@@ -1,0 +1,267 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Returning guests": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "International guests": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Avg nightly rate (€)": {
+                "number-append": "€",
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Fictional data",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/q8BKm",
+              "auto": false
+            },
+            "lines": {
+              "Avg nightly rate (€)": {
+                "width": "style2",
+                "symbols": {
+                  "on": "every",
+                  "size": 6,
+                  "style": "hollow",
+                  "enabled": true
+                },
+                "valueLabels": {
+                  "enabled": true
+                }
+              },
+              "Avg booking value (€)": {
+                "width": "style2"
+              }
+            },
+            "stack": true,
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "y2-grid": "on",
+            "overlays": [],
+            "axisTitleY": "Number of guests",
+            "base-color": 0,
+            "sort-areas": "keep",
+            "axisTitleY2": "",
+            "bar-padding": 27,
+            "legendSplit": "horizontal",
+            "valueLabels": {
+              "enabled": false,
+              "placement": "outside",
+              "preventOverlap": false
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "otherMarkAxis": "y",
+            "otherMarkType": "column",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "useBaseColors": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "0a",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "New guests": "#ef6f6c",
+                "Domestic guests": "#bdd899",
+                "Returning guests": "#437c90",
+                "International guests": "#00ba87",
+                "Avg nightly rate (€)": "#295961",
+                "Avg booking value (€)": "#2e4052"
+              },
+              "categoryLabels": {
+                "Domestic guests": "Domestic",
+                "International guests": "International",
+                "Avg nightly rate (€)": "Avg. nightly rate"
+              },
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              "36000"
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "legendSideKeys": true,
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "y2-grid-format": "auto",
+            "y2-grid-labels": "auto",
+            "connector-lines": true,
+            "custom-range-y2": [
+              "0",
+              ""
+            ],
+            "custom-ticks-y2": "",
+            "hover-highlight": false,
+            "plotHeightFixed": 262,
+            "plotHeightRatio": 0.5,
+            "showYAxisTitles": true,
+            "interpolation-y2": "linear",
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "2FN2GnVJ8k",
+                "bold": false,
+                "size": 14,
+                "text": "<b style=\"color:#3c916b\">International bookings</b>&nbsp;\ncollapsed due to COVID-19",
+                "align": "tr",
+                "width": 66.40625,
+                "italic": false,
+                "position": {
+                  "x": "2021/04/26 07:18",
+                  "y": "38549.6183",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": true,
+            "range-annotations": [
+              {
+                "id": "dHguOGt4PR",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "opacity": 10,
+                "position": {
+                  "x0": "2019/06/22 21:15",
+                  "x1": "2021/07/03 20:30",
+                  "y0": "16960.0000",
+                  "y1": "16880.0000"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": false,
+            "tooltipAutoHideNoData": true,
+            "value-label-colors-y2": false
+          },
+          "axes": {
+            "y": [
+              "Domestic guests",
+              "International guests"
+            ]
+          },
+          "publish": {
+            "embed-width": 422,
+            "embed-height": 435,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "export-svg": {
+              "dark": false,
+              "width": 640,
+              "border": {
+                "width": 0
+              },
+              "height": 510,
+              "include": "full",
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"International guests return to our Green Hotel, at a higher price\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-q8BKm\" src=\"https://datawrapper.dwcdn.net/q8BKm/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"435\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"International guests return to our Green Hotel, at a higher price\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-q8BKm\" src=\"https://datawrapper.dwcdn.net/q8BKm/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"422\" height=\"435\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:435px\" id=\"datawrapper-vis-q8BKm\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/q8BKm/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-q8BKm\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/q8BKm/full.png\" alt=\"International guests return to our Green Hotel, at a higher price (Dual axis chart)\" /></noscript></div>"
+            },
+            "chart-height": 340
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "International guests return to our Green Hotel, at a higher price",
+        "publicId": "q8BKm",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "q8BKm",
+        "type": "dual-axis",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-22T10:35:48.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-22T10:34:13.000Z",
+        "lastModifiedAt": "2026-07-22T10:35:48.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Year,Domestic guests,International guests,Avg nightly rate (€)\n2015,12400,8600,89\n2016,12900,9100,93\n2017,13500,10200,97\n2018,14100,11400,104\n2019,14600,12800,112\n2020,17200,2900,96\n2021,18400,5600,102\n2022,16100,10800,119\n2023,15300,13900,131\n2024,14900,14700,138\n"
+}

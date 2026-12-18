@@ -9,6 +9,7 @@ from datawrapper.charts import (
     BulletBarChart,
     ColumnChart,
     DotPlot,
+    DualAxisChart,
     ElectionDonutChart,
     GroupedBarChart,
     LineChart,
@@ -56,6 +57,8 @@ def test_self_sizing_charts(chart_class):
         PieChart,
         MultipleDonutChart,
         ScatterPlot,
+        # The workspace definition of dual-axis has supportsFitHeight.
+        DualAxisChart,
         # The workspace definition of waterfall has supportsFitHeight.
         WaterfallChart,
     ],

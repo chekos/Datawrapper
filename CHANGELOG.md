@@ -8,6 +8,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Dual axis charts: the new `DualAxisChart` class for Datawrapper's `dual-axis` type (data
+  columns drawn against a left and a right axis), so `get_chart()` now returns it for those
+  charts instead of a plain base chart. It reads and writes nine of Datawrapper's own
+  published example charts exactly. It sets which series sit on each axis (`y_columns`,
+  `y2_columns`), how one axis is drawn (`other_mark_type`, `other_mark_axis`), per-series
+  settings (`lines`), colors, axis titles, ranges, ticks and grids for both axes, value
+  labels, plot height and tooltips. Text notes (`DualAxisTextAnnotation`) can name the axis
+  they sit on and take its color. The chart has a fixed
+  height (`sizes_own_height` is `False`), because Datawrapper's definition of the type has
+  `supportsFitHeight`. The default values are checked against that definition, which comes from
+  `GET /v3/workspaces/{slug}/visualizations/dual-axis` (the older `GET /v3/visualizations`
+  does not list the type). Where they differ, a live check showed the library matches what
+  Datawrapper draws: a chart with nothing saved and one with the library defaults draw the
+  same. See
+  [DualAxisChart](user-guide/charts/dual-axis-charts.md).
 - Waterfall charts: the new `WaterfallChart` class for Datawrapper's `waterfall` type (the
   steps up and down from a starting value), so `get_chart()` now returns it for those
   charts instead of a plain base chart. It reads and writes the six published example

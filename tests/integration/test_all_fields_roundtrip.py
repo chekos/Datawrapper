@@ -32,6 +32,7 @@ from datawrapper.charts.arrow import (
 )
 from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
+from datawrapper.charts.dual_axis import DualAxisTextAnnotation, DualAxisValueLabels
 from datawrapper.charts.grouped_column import GroupedColumnRangeAnnotation
 from datawrapper.charts.line import AreaFill, Line
 from datawrapper.charts.models import RangeAnnotation, TextAnnotation
@@ -123,6 +124,15 @@ CLASS_VALUE_OVERRIDES[("MultipleLineChart", "range_annotations")] = [
     # without an id gets "temp-<position>"; give it that id up front.
     MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
 ]
+CLASS_VALUE_OVERRIDES[("DualAxisChart", "y_columns")] = ["b"]
+CLASS_VALUE_OVERRIDES[("DualAxisChart", "y2_columns")] = ["c"]
+CLASS_VALUE_OVERRIDES[("DualAxisChart", "lines")] = {"b": {"width": "style2"}}
+CLASS_VALUE_OVERRIDES[("DualAxisChart", "value_labels")] = DualAxisValueLabels(
+    enabled=True, placement="inside", prevent_overlap=False
+)
+CLASS_VALUE_OVERRIDES[("DualAxisChart", "text_annotations")] = [
+    DualAxisTextAnnotation(text="Note", x="2020", y=5, y_axis="y2", use_axis_color=True)
+]
 CLASS_VALUE_OVERRIDES[("ArrowChart", "text_annotations")] = [
     ArrowTextAnnotation(text="Note", x="2020", group="g", row_index=1, row_offset=-2)
 ]
@@ -176,6 +186,7 @@ for _class in CHART_CLASSES:
         "ArrowChart",
         "DotPlot",
         "RangePlot",
+        "DualAxisChart",
     ):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "text_annotations")] = [
             TextAnnotation(text="Note", x="2020", y=5)

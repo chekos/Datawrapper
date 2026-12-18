@@ -92,6 +92,20 @@ They add the option to show an annotation on every panel or on chosen panels onl
    :members:
    :show-inheritance:
 
+Dual Axis Settings
+------------------
+.. currentmodule:: datawrapper.charts.dual_axis
+
+The value labels and the text annotation of a dual axis chart.
+
+.. autoclass:: DualAxisValueLabels
+   :members:
+   :show-inheritance:
+
+.. autoclass:: DualAxisTextAnnotation
+   :members:
+   :show-inheritance:
+
 Multiple Line Settings
 ----------------------
 .. currentmodule:: datawrapper.charts.multiple_line

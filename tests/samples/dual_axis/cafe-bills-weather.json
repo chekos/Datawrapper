@@ -1,0 +1,464 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "YnKHzoV24n",
+                "row": 4,
+                "time": 1782921179334,
+                "value": "8.8",
+                "column": 2,
+                "ignored": false,
+                "previous": "8.40"
+              },
+              {
+                "id": "PERTbvff26",
+                "row": 5,
+                "time": 1782921184069,
+                "value": "8.5",
+                "column": 2,
+                "ignored": false,
+                "previous": "7.90"
+              },
+              {
+                "id": "WBsF9qlpuu",
+                "row": 6,
+                "time": 1782921187561,
+                "value": "8.3",
+                "column": 2,
+                "ignored": false,
+                "previous": "7.50"
+              },
+              {
+                "id": "QGlBlZAqn3",
+                "row": 11,
+                "time": 1782921204979,
+                "value": "9.6",
+                "column": 2,
+                "ignored": false,
+                "previous": "8.90"
+              },
+              {
+                "id": "MnKKfKGDSW",
+                "row": 10,
+                "time": 1782921210041,
+                "value": "9.2",
+                "column": 2,
+                "ignored": false,
+                "previous": "8.30"
+              },
+              {
+                "id": "Gf11daekVJ",
+                "row": 9,
+                "time": 1782921215036,
+                "value": "8.7",
+                "column": 2,
+                "ignored": false,
+                "previous": "7.80"
+              },
+              {
+                "id": "InzRBOqdi8",
+                "row": 8,
+                "time": 1782921228439,
+                "value": "8.5",
+                "column": 2,
+                "ignored": false,
+                "previous": "7.40"
+              },
+              {
+                "id": "cBQRhykKve",
+                "row": 7,
+                "time": 1782921233745,
+                "value": "8.2",
+                "column": 2,
+                "ignored": false,
+                "previous": "7.20"
+              },
+              {
+                "id": "XXD4xn68nS",
+                "row": 1,
+                "time": 1782921268311,
+                "value": "9.6",
+                "column": 2,
+                "ignored": false,
+                "previous": "9.20"
+              },
+              {
+                "id": "L3zbclHevf",
+                "row": 12,
+                "time": 1782921282118,
+                "value": "9.6",
+                "column": 2,
+                "ignored": false,
+                "previous": "9.80"
+              },
+              {
+                "id": "68yDtGivLv",
+                "row": 1,
+                "time": 1782921297895,
+                "value": "9.7",
+                "column": 2,
+                "ignored": false,
+                "previous": "9.6"
+              },
+              {
+                "id": "CW8C24Ekj6",
+                "row": 12,
+                "time": 1782921303048,
+                "value": "9.7",
+                "column": 2,
+                "ignored": false,
+                "previous": "9.6"
+              },
+              {
+                "id": "q80h0oiBMV",
+                "row": 1,
+                "time": 1782921306720,
+                "value": "9.6",
+                "column": 2,
+                "ignored": false,
+                "previous": "9.7"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              2,
+              1,
+              3,
+              4,
+              5
+            ],
+            "column-format": {
+              "profit": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Customers": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Avg spend (€)": {
+                "number-append": "",
+                "number-prepend": "€"
+              },
+              "Shoulder Customers (May": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Summer Customers (Jun Aug)": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Summer Customers (Jun-Aug)": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Shoulder Customers (May Sep)": {
+                "number-append": "",
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Fictional data",
+            "source-url": "",
+            "intro": "Foot traffic peaks in July, but average spend hits its lowest point; suggesting summer visitors order less, not more.",
+            "byline": "Guillermina Sutter Schneider",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "computed-columns": [
+              {
+                "name": "profit",
+                "formula": "(summer_customers_jun_aug+shoulder_customers_may_sep+customers)*avg_spend"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "lines": {
+              "Avg spend (€)": {
+                "width": "style2",
+                "symbols": {
+                  "on": "every",
+                  "size": 5.5,
+                  "enabled": true
+                },
+                "valueLabels": {
+                  "first": false,
+                  "enabled": true,
+                  "maxInnerLabels": 2
+                },
+                "interpolation": "linear"
+              }
+            },
+            "stack": true,
+            "x-grid": "off",
+            "y-grid": "ticks",
+            "scale-y": "linear",
+            "y2-grid": "on",
+            "overlays": [],
+            "axisTitleY": "",
+            "base-color": 0,
+            "sort-areas": "keep",
+            "axisTitleY2": "",
+            "bar-padding": 9,
+            "legendSplit": "horizontal",
+            "valueLabels": {
+              "enabled": false,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "otherMarkAxis": "y",
+            "otherMarkType": "column",
+            "rotate-labels": "auto",
+            "show-tooltips": false,
+            "useBaseColors": true,
+            "x-grid-format": "MMM",
+            "y-grid-format": "0",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Customers": "#e1e1d3",
+                "Avg spend (€)": "#900084",
+                "Shoulder Customers (May": "#f5de99",
+                "Summer Customers (Jun Aug)": "#ffd882",
+                "Summer Customers (Jun-Aug)": "#facc67",
+                "Shoulder Customers (May Sep)": "#ede0b3"
+              },
+              "categoryLabels": {},
+              "excludeFromKey": [
+                "Shoulder Customers (May",
+                "Summer Customers (Jun-Aug)",
+                "Shoulder Customers (May Sep)",
+                "Summer Customers (Jun Aug)",
+                "profit"
+              ]
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "0",
+              "2500"
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "legendSideKeys": true,
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "y2-grid-format": "auto",
+            "y2-grid-labels": "auto",
+            "connector-lines": true,
+            "custom-range-y2": [
+              "0",
+              ""
+            ],
+            "custom-ticks-y2": "",
+            "hover-highlight": false,
+            "plotHeightFixed": 403,
+            "plotHeightRatio": 0.5,
+            "showYAxisTitles": false,
+            "interpolation-y2": "linear",
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "v5BBfwlGLF",
+                "bold": false,
+                "size": 14,
+                "text": "The <b>smallest orders</b>\nhappen in the \nsummer months...",
+                "align": "bc",
+                "color": "#841880",
+                "width": 50,
+                "italic": false,
+                "position": {
+                  "x": "2026/06/29 19:01",
+                  "y": "8.9305",
+                  "yAxis": "y2"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "5Bv4hbAKYh",
+                "bold": false,
+                "size": 14,
+                "text": "<span style=\"background:#f9da8e\">...although\nwe see <b>more\ncustomers</b>\ncoming in.",
+                "align": "tc",
+                "color": "#b85700",
+                "width": 50,
+                "italic": false,
+                "position": {
+                  "x": "2026/06/30 17:47",
+                  "y": "1798.8089",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": true,
+            "range-annotations": [
+              {
+                "id": "MKA6WXVuMS",
+                "type": "x",
+                "color": "#f9da8e",
+                "display": "range",
+                "opacity": 23,
+                "position": {
+                  "x0": "2026/05/15 19:00",
+                  "x1": "2026/08/17 14:09",
+                  "y0": "1952.3573",
+                  "y1": "1966.2531",
+                  "yAxis": "y"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              },
+              {
+                "id": "riKY7w5fsS",
+                "type": "x",
+                "color": "#f9da8e",
+                "display": "range",
+                "opacity": 10,
+                "position": {
+                  "x0": "2026/04/16 05:03",
+                  "x1": "2026/09/16 18:58",
+                  "y0": "1952.3573",
+                  "y1": "1966.2531",
+                  "yAxis": "y"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": false,
+            "tooltipAutoHideNoData": true,
+            "value-label-colors-y2": true,
+            "value-labels-format-y2": "0.0"
+          },
+          "axes": {
+            "y": [
+              "Customers",
+              "Summer Customers (Jun Aug)",
+              "Shoulder Customers (May Sep)"
+            ],
+            "y2": [
+              "profit",
+              "Avg spend (€)"
+            ]
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 583,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Warmer months, smaller bills in LeCafè\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-7Jmp2\" src=\"https://datawrapper.dwcdn.net/7Jmp2/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"583\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Warmer months, smaller bills in LeCafè\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-7Jmp2\" src=\"https://datawrapper.dwcdn.net/7Jmp2/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"583\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:583px\" id=\"datawrapper-vis-7Jmp2\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/7Jmp2/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-7Jmp2\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/7Jmp2/full.png\" alt=\"Warmer months, smaller bills in LeCafè (Dual axis chart)\" /></noscript></div>"
+            },
+            "chart-height": 468
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Warmer months, smaller bills in LeCafè",
+        "publicId": "7Jmp2",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "7Jmp2",
+        "type": "dual-axis",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-23T09:42:34.000Z",
+        "lastModifiedAt": "2026-07-23T09:42:35.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Month,Customers,Avg spend (€),Summer Customers (Jun Aug),Shoulder Customers (May Sep)\nJan,1180,9.20,0,0\nFeb,1050,9.60,0,0\nMar,1320,8.80,0,0\nApr,1490,8.40,0,0\nMay,0,7.90,0,1680\nJun,0,7.50,1920,0\nJul,0,7.20,2010,0\nAug,0,7.40,1980,0\nSep,0,7.80,0,1710\nOct,1560,8.30,0,0\nNov,1390,8.90,0,0\nDec,1740,9.80,0,0\n"
+}

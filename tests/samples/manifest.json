@@ -521,6 +521,184 @@
       }
     },
     {
+      "path": "dual_axis/cafe-bills-weather.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/7Jmp2/1/",
+      "version": 1,
+      "captured": "2026-12-15",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 2,
+        "overlays": 0,
+        "visualize_settings_set": 119,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "dual_axis/candy-problems.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/zl2YC/1/",
+      "version": 1,
+      "captured": "2026-12-15",
+      "rows": 6,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 97,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "dual_axis/exxon-crash.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/xtWdl/2/",
+      "version": 2,
+      "captured": "2026-12-15",
+      "rows": 998,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 77,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-y"
+        ]
+      }
+    },
+    {
+      "path": "dual_axis/global-deals.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Pfp1Z/1/",
+      "version": 1,
+      "captured": "2026-12-15",
+      "rows": 41,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 82,
+        "key_settings": [
+          "base-color",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x"
+        ]
+      }
+    },
+    {
+      "path": "dual_axis/green-hotel-guests.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/q8BKm/2/",
+      "version": 2,
+      "captured": "2026-12-15",
+      "rows": 10,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 85,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "dual_axis/lung-cancer-smoking.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/OsIiP/1/",
+      "version": 1,
+      "captured": "2026-12-15",
+      "rows": 123,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 99,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x"
+        ]
+      }
+    },
+    {
+      "path": "dual_axis/nyc-april-warming.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Jgk1p/1/",
+      "version": 1,
+      "captured": "2026-12-15",
+      "rows": 131,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 134,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-y"
+        ]
+      }
+    },
+    {
+      "path": "dual_axis/nyc-summer-cooling.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/lbtSj/1/",
+      "version": 1,
+      "captured": "2026-12-15",
+      "rows": 32,
+      "exercises": {
+        "text_annotations": 3,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 135,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "dual_axis/perth-rainfall-temperature.json",
+      "type": "dual-axis",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/JiXNq/2/",
+      "version": 2,
+      "captured": "2026-12-15",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 82,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
       "path": "election_donut/european-parliament-seats.json",
       "type": "election-donut-chart",
       "source": "Datawrapper published example",

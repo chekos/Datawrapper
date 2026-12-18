@@ -1,0 +1,316 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "City": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "State": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Humidity (%)": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Rainfall (mm)": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Mean rainfall in mm": {
+                "number-append": " mm",
+                "number-prepend": ""
+              },
+              "Mean max temperature": {
+                "number-append": " °C",
+                "number-prepend": ""
+              },
+              "Mean min temperature": {
+                "number-append": " °C",
+                "number-prepend": ""
+              },
+              "Temperature_Avg (°C)": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Temperature_Max (°C)": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Temperature_Min (°C)": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Australian Government, Bureau of Meteorology",
+            "source-url": "https://www.bom.gov.au/climate/averages/tables/cw_009225.shtml",
+            "intro": "Average maximum and minimum temperature and average rainfall in mm in Perth (Metro), 1993-2026.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/JiXNq",
+              "auto": false
+            },
+            "lines": {
+              "Humidity (%)": {
+                "width": "invisible"
+              },
+              "Rainfall (mm)": {
+                "width": "invisible"
+              },
+              "Mean max temperature": {
+                "symbols": {
+                  "on": "every",
+                  "size": 4,
+                  "enabled": true
+                },
+                "bgStroke": true,
+                "valueLabels": {
+                  "enabled": true,
+                  "showCircles": false,
+                  "maxInnerLabels": 1
+                }
+              },
+              "Mean min temperature": {
+                "symbols": {
+                  "on": "every",
+                  "size": 4,
+                  "enabled": true
+                },
+                "bgStroke": true,
+                "valueLabels": {
+                  "enabled": true,
+                  "showCircles": false,
+                  "maxInnerLabels": 1
+                }
+              }
+            },
+            "stack": true,
+            "x-grid": "off",
+            "y-grid": "off",
+            "scale-y": "linear",
+            "y2-grid": "off",
+            "overlays": [],
+            "axisTitleY": "",
+            "base-color": 0,
+            "sort-areas": "keep",
+            "axisTitleY2": "",
+            "bar-padding": 8,
+            "legendSplit": "combined",
+            "valueLabels": {
+              "enabled": true,
+              "placement": "outside",
+              "preventOverlap": true
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "base-color-y2": "#20342e",
+            "interpolation": "linear",
+            "otherMarkAxis": "y2",
+            "otherMarkType": "column",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "useBaseColors": true,
+            "x-grid-format": "MMM",
+            "y-grid-format": "0",
+            "y-grid-labels": "off",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Mean rainfall in mm": "#c0e8ea",
+                "Mean max temperature": "#c71e1d",
+                "Mean min temperature": "#15607a"
+              },
+              "categoryLabels": {
+                "Mean rainfall in mm": "Rainfall",
+                "Mean max temperature": "Max temp.",
+                "Mean min temperature": "Min temp."
+              },
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "legendSideKeys": false,
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "y2-grid-format": "auto",
+            "y2-grid-labels": "off",
+            "connector-lines": true,
+            "custom-range-y2": [
+              "",
+              ""
+            ],
+            "custom-ticks-y2": "",
+            "hover-highlight": true,
+            "plotHeightFixed": 268,
+            "plotHeightRatio": 0.5,
+            "showYAxisTitles": false,
+            "interpolation-y2": "linear",
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "XmoGhl1EOe",
+                "bold": false,
+                "size": 13,
+                "text": "Summers in Perth (December–February) are hot and dry.",
+                "align": "tl",
+                "color": "#5e5e5e",
+                "width": 18.484288354898336,
+                "italic": false,
+                "position": {
+                  "x": "2025/12/28 01:36",
+                  "y": "28.6007",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "tooltip-x-format": "MMMM",
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": false,
+            "range-annotations": [],
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": true,
+            "tooltipAutoHideNoData": true,
+            "value-label-colors-y2": true,
+            "value-labels-format-y2": "0"
+          },
+          "axes": {
+            "y": [
+              "Mean max temperature",
+              "Mean min temperature"
+            ],
+            "y2": [
+              "Mean rainfall in mm"
+            ]
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 453,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "export-svg": {
+              "dark": false,
+              "width": 640,
+              "border": {
+                "width": 0
+              },
+              "height": "auto",
+              "include": "full",
+              "transparent": true,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Rainfall and temperature in Perth, Australia\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-JiXNq\" src=\"https://datawrapper.dwcdn.net/JiXNq/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"453\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Rainfall and temperature in Perth, Australia\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-JiXNq\" src=\"https://datawrapper.dwcdn.net/JiXNq/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"453\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:453px\" id=\"datawrapper-vis-JiXNq\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/JiXNq/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-JiXNq\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/JiXNq/full.png\" alt=\"Rainfall and temperature in Perth, Australia (Dual axis chart)\" /></noscript></div>"
+            },
+            "chart-height": 339
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Rainfall and temperature in Perth, Australia",
+        "publicId": "JiXNq",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "JiXNq",
+        "type": "dual-axis",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-23T12:10:27.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-23T12:10:24.000Z",
+        "lastModifiedAt": "2026-07-23T12:10:37.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "\tMean max temperature\tMean min temperature\tMean rainfall in mm\nJanuary\t31.4\t18.2\t15.9\nFebruary\t31.7\t18.4\t12.7\nMarch\t29.7\t16.9\t20\nApril\t26\t13.8\t35.1\nMay\t22.5\t10.6\t85.5\nJune\t19.5\t8.7\t127.1\nJuly\t18.5\t8.1\t147\nAugust\t19.2\t8.5\t125.2\nSeptember\t20.7\t9.7\t79.9\nOctober\t23.5\t11.7\t40\nNovember\t26.8\t14.4\t24\nDecember\t29.6\t16.6\t9.6\n"
+}

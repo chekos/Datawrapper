@@ -1,0 +1,328 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "noPRp0qnSp",
+                "row": 2,
+                "time": 1773158277289,
+                "value": "Melted candy",
+                "column": 0,
+                "ignored": false,
+                "previous": "Missing wrapper"
+              },
+              {
+                "id": "lReHB9MFli",
+                "row": 4,
+                "time": 1773158281411,
+                "value": "Missing wrapper",
+                "column": 0,
+                "ignored": false,
+                "previous": "Melted candy"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "C": {
+                "number-append": " cases",
+                "number-prepend": ""
+              },
+              "Cases": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "Count": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " cases",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Cumulative": {
+                "number-append": "",
+                "number-prepend": ""
+              },
+              "aCumulative": {
+                "number-append": "",
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Fictional data",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/zl2YC",
+              "auto": false
+            },
+            "lines": {
+              "Cumulative": {
+                "symbols": {
+                  "on": "every",
+                  "size": 6,
+                  "style": "hollow",
+                  "enabled": true
+                },
+                "valueLabels": {
+                  "enabled": true,
+                  "showCircles": false,
+                  "maxInnerLabels": 18
+                }
+              },
+              "Cumulative Share": {
+                "symbols": {
+                  "on": "every",
+                  "size": 6,
+                  "style": "hollow",
+                  "enabled": true
+                },
+                "valueLabels": {
+                  "enabled": true,
+                  "maxInnerLabels": 6
+                },
+                "interpolation": "monotone-x"
+              }
+            },
+            "stack": true,
+            "x-grid": "off",
+            "y-grid": "off",
+            "scale-y": "linear",
+            "y2-grid": "off",
+            "overlays": [],
+            "axisTitleY": "",
+            "base-color": "#7261d4",
+            "sort-areas": "keep",
+            "axisTitleY2": "",
+            "bar-padding": 60,
+            "legendSplit": "combined",
+            "valueLabels": {
+              "enabled": true,
+              "placement": "outside",
+              "preventOverlap": false
+            },
+            "area-opacity": 0.5,
+            "label-colors": false,
+            "label-margin": 0,
+            "stack-to-100": false,
+            "totalsLabels": false,
+            "interpolation": "linear",
+            "otherMarkAxis": "y",
+            "otherMarkType": "column",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "useBaseColors": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "off",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {},
+              "categoryLabels": {},
+              "excludeFromKey": []
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              "404"
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "legendSideKeys": false,
+            "plotHeightMode": "fixed",
+            "show-color-key": true,
+            "y2-grid-format": "0%",
+            "y2-grid-labels": "off",
+            "connector-lines": true,
+            "custom-range-y2": [
+              "",
+              "102"
+            ],
+            "custom-ticks-y2": "",
+            "hover-highlight": false,
+            "plotHeightFixed": 340,
+            "plotHeightRatio": 0.5,
+            "showYAxisTitles": false,
+            "interpolation-y2": "linear",
+            "showTooltipTitle": true,
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "jP1jDXvYfD",
+                "bold": false,
+                "size": 14,
+                "text": "<b>Let’s ignore those three defects for now.</b> They only account for 17% of bad candy. ",
+                "align": "br",
+                "width": 22.741935483870968,
+                "italic": false,
+                "position": {
+                  "x": "6.3442",
+                  "y": "68.9176",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "sH3eKyizqZ",
+                "bold": false,
+                "size": 14,
+                "text": "<b>Let’s tackle these problems first.</b> Fixing these three defects would eliminate 83% of bad candy.",
+                "align": "tl",
+                "width": 25.483870967741932,
+                "italic": false,
+                "position": {
+                  "x": "0.6742",
+                  "y": "384.9882",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "useAxisColor": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "dualYTicksAligned": false,
+            "range-annotations": [
+              {
+                "id": "aRy3pLdT1W",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "opacity": 10,
+                "position": {
+                  "x0": "3.5097",
+                  "x1": "0.5000",
+                  "y0": "124.7647",
+                  "y1": "152.0941"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "axisTitlesBaseColor": true,
+            "area-separator-color": 0,
+            "area-separator-lines": false,
+            "proportionalYDomains": true,
+            "tooltipAutoHideNoData": true,
+            "value-label-colors-y2": false
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 614,
+            "embed-height": 477,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {
+              "dark": false,
+              "unit": "mm",
+              "scale": 1,
+              "width": 164.042,
+              "border": {
+                "width": 0
+              },
+              "height": 134.673,
+              "include": "plain",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Only three sticky situations cause most of our candy problems\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-zl2YC\" src=\"https://datawrapper.dwcdn.net/zl2YC/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"477\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Only three sticky situations cause most of our candy problems\" aria-label=\"Dual axis chart\" id=\"datawrapper-chart-zl2YC\" src=\"https://datawrapper.dwcdn.net/zl2YC/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"614\" height=\"477\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:477px\" id=\"datawrapper-vis-zl2YC\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/zl2YC/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-zl2YC\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/zl2YC/full.png\" alt=\"Only three sticky situations cause most of our candy problems (Dual axis chart)\" /></noscript></div>"
+            },
+            "chart-height": 407
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Only three sticky situations cause most of our candy problems",
+        "publicId": "zl2YC",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "zl2YC",
+        "type": "dual-axis",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-23T09:42:34.000Z",
+        "lastModifiedAt": "2026-07-23T09:42:35.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Defect Type\tCases\tCumulative\nBroken chocolate\t130\t32.2%\nMissing wrapper\t110\t59.4%\nWrong flavor\t95\t82.9%\nMelted candy\t35\t91.6%\nMisshapen candy\t22\t97.0%\nDouble wrapped\t12\t100.0%\n"
+}

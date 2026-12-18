@@ -11,6 +11,7 @@ from .bullet_bar import BulletBarChart
 from .column import ColumnChart
 from .donut import DonutChart
 from .dot import DotPlot
+from .dual_axis import DualAxisChart, DualAxisTextAnnotation, DualAxisValueLabels
 from .election_donut import ElectionDonutChart
 from .enums import (
     ArrowHead,
@@ -132,6 +133,9 @@ __all__ = (
     "Describe",
     "DonutChart",
     "DotPlot",
+    "DualAxisChart",
+    "DualAxisTextAnnotation",
+    "DualAxisValueLabels",
     "ElectionDonutChart",
     "GridDisplay",
     "GridDisplayMixin",

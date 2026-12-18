@@ -136,6 +136,23 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
         "tooltip-number-format": EMPTY_TEXT.format("null"),
         "valueLabels.format": EMPTY_TEXT.format("null"),
     },
+    "DualAxisChart": {
+        # The declared defaults are not what Datawrapper draws. A live render with
+        # nothing saved (scripts/live_check_defaults.py DualAxisChart) came out the
+        # same as one with the library defaults, so the library follows what is drawn.
+        "show-color-key": (
+            "Definition says True but a live render with nothing saved draws no "
+            "color key; the library follows what is drawn."
+        ),
+        "y-grid": (
+            "Definition says 'on' but a live render with nothing saved draws tick "
+            "marks; the library follows what is drawn."
+        ),
+        "y2-grid": (
+            "Definition says 'on' but a live render with nothing saved draws tick "
+            "marks; the library follows what is drawn."
+        ),
+    },
     "ScatterPlot": {
         "size-legend-label-format": EMPTY_TEXT.format("'auto'"),
         "size-legend-title": EMPTY_TEXT.format("null"),
@@ -169,6 +186,7 @@ LIBRARY_ONLY_COUNTS = {
     "DonutChart": 4,
     "MultipleDonutChart": 4,
     "ElectionDonutChart": 5,
+    "DualAxisChart": 5,
     "WaterfallChart": 5,
 }
 
