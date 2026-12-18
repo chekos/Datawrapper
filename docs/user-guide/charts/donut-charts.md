@@ -119,7 +119,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `donut_hole_size` | How wide the hole is, as a percent of the donut. | `50` |
 | `size_with_inside_labels`, `size_with_outside_labels` | How big the donut is, as a percent, when labels sit inside or outside the slices. | `75`, `50` |
 | `slice_order` | The order of the slices, such as `"descending"`. | `"descending"` |
-| `group_num_slices` | How many slices are drawn before the rest are joined into one. `group_text` names the joined slice. | `5` |
+| `group_num_slices` | How many slices are drawn before the rest are joined into one. `group_text` names the joined slice. `group_color` sets its color (a hex color, not saved unless set). | `5` |
 | `show_percent` | Show each slice's share as a percent. | `False` |
 | `label_text_slices`, `label_values_slices` | Print the name or the value of each slice. | `True`, `True` |
 | `inside_labels` | Put labels inside the slices. | `True` |

@@ -88,6 +88,13 @@ class ElectionDonutChart(BaseChart):
         description="The label of the slice that holds the grouped rest. Not saved unless set.",
     )
 
+    #: The color of the slice that holds the grouped rest (not written unless set)
+    group_color: str | None = Field(
+        default=None,
+        alias="group-color",
+        description="The color of the slice that holds the grouped rest, as a hex color. Not saved unless set.",
+    )
+
     #: The format of the numbers (use NumberFormat enum or custom format strings)
     number_format: NumberFormat | str = Field(
         default="0,0.[00]",
@@ -107,6 +114,48 @@ class ElectionDonutChart(BaseChart):
         default=None,
         alias="label-values-slices",
         description="Whether to write the number of seats on each slice. Not saved unless set.",
+    )
+
+    #: The shape of the donut. Datawrapper's default is "extended-arc"; other values are not documented here (not written unless set)
+    donut_shape: str | None = Field(
+        default=None,
+        alias="donut-shape",
+        description='The shape of the donut. Datawrapper starts with "extended-arc". Not saved unless set.',
+    )
+
+    #: Whether slices take their color from a data column (not written unless set)
+    color_by_column: bool | None = Field(
+        default=None,
+        alias="color-by-column",
+        description="Whether slices take their color from a data column. Not saved unless set.",
+    )
+
+    #: Whether the line that marks a majority is shown (not written unless set)
+    majority_line_enabled: bool | None = Field(
+        default=None,
+        alias="majority-line-enabled",
+        description="Whether the majority line is shown. Not saved unless set.",
+    )
+
+    #: The text next to the majority line (not written unless set)
+    majority_line_label: str | None = Field(
+        default=None,
+        alias="majority-line-label",
+        description="The text next to the majority line. Not saved unless set.",
+    )
+
+    #: Whether the label next to the majority line is shown (not written unless set)
+    majority_line_show_label: bool | None = Field(
+        default=None,
+        alias="majority-line-show-label",
+        description="Whether the label next to the majority line is shown. Not saved unless set.",
+    )
+
+    #: Whether the number at the majority line is shown (not written unless set)
+    majority_line_show_value: bool | None = Field(
+        default=None,
+        alias="majority-line-show-value",
+        description="Whether the number at the majority line is shown. Not saved unless set.",
     )
 
     #
@@ -169,6 +218,8 @@ class ElectionDonutChart(BaseChart):
         group: JsonObject = {"num_slices": self.group_after}
         if self.group_label is not None:
             group["text"] = self.group_label
+        if self.group_color is not None:
+            group["color"] = self.group_color
 
         visualize.update(
             {
@@ -188,6 +239,21 @@ class ElectionDonutChart(BaseChart):
         # These are saved only when set: no published example has them, and
         # Datawrapper writes them under the names label_text_slices and
         # label_values_slices. A live render showed that each changes the picture.
+        if self.donut_shape is not None:
+            visualize["donut-shape"] = self.donut_shape
+        if self.color_by_column is not None:
+            visualize["color-by-column"] = self.color_by_column
+        majority_line: JsonObject = {}
+        for key, value in (
+            ("enabled", self.majority_line_enabled),
+            ("label", self.majority_line_label),
+            ("showLabel", self.majority_line_show_label),
+            ("showValue", self.majority_line_show_value),
+        ):
+            if value is not None:
+                majority_line[key] = value
+        if majority_line:
+            visualize["majorityLine"] = majority_line
         if self.label_text_slices is not None:
             visualize["label_text_slices"] = self.label_text_slices
         if self.label_values_slices is not None:
@@ -220,6 +286,7 @@ class ElectionDonutChart(BaseChart):
             SettingsReader(api_response).section("metadata").section("visualize")
         )
         group = visualize.section("group")
+        majority_line = visualize.section("majorityLine")
 
         # A palette index (a number) or a color (text)
         base_color = visualize.get_str("base-color")
@@ -232,6 +299,13 @@ class ElectionDonutChart(BaseChart):
                     "sort_values": visualize.get_bool("sort-values"),
                     "group_after": group.get_int("num_slices"),
                     "group_label": group.get_str("text"),
+                    "group_color": group.get_str("color"),
+                    "donut_shape": visualize.get_str("donut-shape"),
+                    "color_by_column": visualize.get_bool("color-by-column"),
+                    "majority_line_enabled": majority_line.get_bool("enabled"),
+                    "majority_line_label": majority_line.get_str("label"),
+                    "majority_line_show_label": majority_line.get_bool("showLabel"),
+                    "majority_line_show_value": majority_line.get_bool("showValue"),
                     "number_format": visualize.get_str("number-format"),
                     "base_color": base_color,
                     "label_text_slices": visualize.get_bool("label_text_slices"),
