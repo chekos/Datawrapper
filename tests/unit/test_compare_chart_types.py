@@ -34,8 +34,8 @@ HAVE = {t: c for t, c in tool.registered().items() if t in BASELINE_TYPES}
 ROWS = {c.chart_type: c for c in tool.uncovered(DEFAULTS, HAVE)}
 
 
-def test_the_snapshot_holds_all_25_types():
-    assert len(DEFAULTS) == 25
+def test_the_snapshot_holds_all_27_types():
+    assert len(DEFAULTS) == 27
 
 
 def test_only_types_without_a_class_are_listed():
