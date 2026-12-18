@@ -108,7 +108,7 @@ These are the settings you are most likely to want. The reference below lists al
 |---|---|---|
 | `show_percent` | Show each slice as a percent of its pie. | `False` |
 | `slice_order` | Order the slices `"descending"` (largest first), `"ascending"` or as in the `"original"` data. | `"descending"` |
-| `group_num_slices` | Keep this many slices in each pie and join the rest into one group. `group_text` names the group. | `5` |
+| `group_num_slices` | Keep this many slices in each pie and join the rest into one group. `group_text` names the group. `group_color` sets its color (a hex color, not saved unless set). | `5` |
 | `inside_labels` | Put the labels inside the slices. | `True` |
 | `pie_size` | How large each pie is, as a percent of the space it has. | `75` |
 | `value_label_format` | How the values are formatted, such as `"0%"`. | `"0,0.[00]"` |

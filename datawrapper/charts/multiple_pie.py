@@ -81,6 +81,15 @@ class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
         description="The label of the group of joined small slices. Blank lets Datawrapper pick the word for the chart's language.",
     )
 
+    #: The color of the slice that holds the grouped slices (not written unless set)
+    group_color: str | None = Field(
+        default=None,
+        description=(
+            "The color of the slice that holds the grouped slices, as a hex color. "
+            "Not saved unless set."
+        ),
+    )
+
     #: The angle in radians the slices are turned by (not written unless set)
     rotation_angle: int | float | None = Field(
         default=None,
@@ -281,6 +290,11 @@ class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
                 "group": {
                     "num_slices": self.group_num_slices,
                     "text": self.group_text,
+                    **(
+                        {"color": self.group_color}
+                        if self.group_color is not None
+                        else {}
+                    ),
                 },
                 # Labels
                 "value-label-format": self.value_label_format,
@@ -366,6 +380,7 @@ class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
                     "show_percent": visualize.get_bool("show_percent"),
                     "group_num_slices": group.get_int("num_slices"),
                     "group_text": group.get_str("text"),
+                    "group_color": group.get_str("color"),
                     "rotation_angle": visualize.get_number("rotation_angle"),
                     # Labels
                     "value_label_format": visualize.get_str("value-label-format"),

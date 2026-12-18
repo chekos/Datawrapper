@@ -127,6 +127,10 @@ These are the settings you are most likely to want. The reference below lists al
 | `sort_values` | Put the biggest slice first. Switch it off to keep the order of the data. | `True` |
 | `group_after` | How many slices to show before the rest are grouped into one slice. | `5` |
 | `group_label` | The label of the slice that holds the grouped rest. | none |
+| `group_color` | The color of the slice that holds the grouped rest, as a hex color. | not saved |
+| `donut_shape` | The shape of the donut as a text value. Datawrapper starts with `"extended-arc"`; the other values are not documented here. | not saved |
+| `color_by_column` | Take slice colors from a data column. | not saved |
+| `majority_line_enabled`, `majority_line_label`, `majority_line_show_label`, `majority_line_show_value` | Draw a line at the majority, with an optional label and number. | not saved |
 | `label_text_slices`, `label_values_slices` | Write the party name or the number of seats on each slice. | not saved |
 | `number_format` | How the numbers are formatted, such as `"0,0.[00]"`. | `"0,0.[00]"` |
 

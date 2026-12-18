@@ -135,6 +135,15 @@ class MultipleDonutChart(
         description="The name of the slice that holds the grouped small slices. Not saved unless set.",
     )
 
+    #: The color of the slice that holds the grouped slices (not written unless set)
+    group_color: str | None = Field(
+        default=None,
+        description=(
+            "The color of the slice that holds the grouped slices, as a hex color. "
+            "Not saved unless set."
+        ),
+    )
+
     #
     # Labels
     #
@@ -301,6 +310,8 @@ class MultipleDonutChart(
         group: JsonObject = {"num_slices": self.group_num_slices}
         if self.group_text is not None:
             group["text"] = self.group_text
+        if self.group_color is not None:
+            group["color"] = self.group_color
 
         value_label: JsonObject = {
             "enabled": self.group_value_label,
@@ -407,6 +418,7 @@ class MultipleDonutChart(
                     "min_column_width": small_multiples.get_int("min_col_grid_width"),
                     "group_num_slices": group.get_int("num_slices"),
                     "group_text": group.get_str("text"),
+                    "group_color": group.get_str("color"),
                     "inside_labels": visualize.section("inside_labels").get_bool(
                         "enabled"
                     ),

@@ -234,6 +234,15 @@ class PieChart(ColorByColumnMixin, BaseChart):
         ),
     )
 
+    #: The color of the slice that holds the grouped slices (not written unless set)
+    group_color: str | None = Field(
+        default=None,
+        description=(
+            "The color of the slice that holds the grouped slices, as a hex color. "
+            "Not saved unless set."
+        ),
+    )
+
     def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
@@ -300,9 +309,10 @@ class PieChart(ColorByColumnMixin, BaseChart):
                 "label_values": self.color_key_values,
             }
         )
-        writable_section(visualize, "group").update(
-            {"num_slices": self.group_num_slices, "text": self.group_text}
-        )
+        group = writable_section(visualize, "group")
+        group.update({"num_slices": self.group_num_slices, "text": self.group_text})
+        if self.group_color is not None:
+            group["color"] = self.group_color
 
         # The column that sets the slice sizes (Datawrapper's other entries are kept)
         axes_config: JsonObject = {}
@@ -370,6 +380,7 @@ class PieChart(ColorByColumnMixin, BaseChart):
                     "color_key_values": color_key.get_bool("label_values"),
                     "group_num_slices": group.get_int("num_slices"),
                     "group_text": group.get_str("text"),
+                    "group_color": group.get_str("color"),
                 }
             )
         )

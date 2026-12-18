@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Newer settings Datawrapper now lists for existing types, found when the saved defaults were refreshed from the workspace endpoint (#810). Pie, donut, multiple pie, multiple donut and election donut charts take `group_color`, the color of the slice that holds the grouped rest. Election donut charts also take `donut_shape`, `color_by_column` and the majority line (`majority_line_enabled`, `majority_line_label`, `majority_line_show_label`, `majority_line_show_value`). Each is saved only when set, so existing charts save exactly as before. These were not drawn live, and no published example uses them. `donut_shape` is free text because Datawrapper's definition names only its default, `extended-arc`. The `datasetType` default for multiple lines changed from `wide` to `auto` in Datawrapper's definition; the library saves it only when set, so nothing changed there.
+
 - Dual axis charts: the new `DualAxisChart` class for Datawrapper's `dual-axis` type (data
   columns drawn against a left and a right axis), so `get_chart()` now returns it for those
   charts instead of a plain base chart. It reads and writes nine of Datawrapper's own
