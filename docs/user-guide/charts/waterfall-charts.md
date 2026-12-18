@@ -3,7 +3,7 @@
 A waterfall chart shows how a starting value grows and shrinks, one step at a time.
 
 ```{note}
-`WaterfallChart` was built from six published example charts only. A live check (`scripts/live_check_defaults.py WaterfallChart`) drew a chart with nothing saved and one with the library defaults, and both came out the same. Whether the chart sizes its own height when exported has not been confirmed, because the API does not serve the type's definition. This class leaves most settings unset until you set them, and lets Datawrapper choose.
+`WaterfallChart` was built from six published example charts only. Its defaults match Datawrapper's own definition of the type, and a live check (`scripts/live_check_defaults.py WaterfallChart`) drew a chart with nothing saved and one with the library defaults, and both came out the same. The type has a fixed height, because its definition has `supportsFitHeight`, so exports keep the height you ask for. Datawrapper serves the definition from `GET /v3/workspaces/{slug}/visualizations/waterfall`, not from the older `GET /v3/visualizations`. This class leaves most settings unset until you set them, and lets Datawrapper choose.
 ```
 
 ## A simple example
@@ -118,7 +118,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `zoom_to_differences_enabled`, `zoom_to_differences_total_style` | Zoom the axis in on the changes, with totals drawn as a `"column"` or a `"point"` in the samples. | not set |
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. | none |
 
-`x_grid` and `y_grid` are the only settings the class writes for every chart. Their defaults come from the grid settings the other chart classes share, and every sample saves both; they are not confirmed for this type.
+`x_grid` and `y_grid` are the only settings the class writes for every chart. Their defaults come from the grid settings the other chart classes share, and every sample saves both. They match Datawrapper's definition of this type.
 
 ## Reference
 

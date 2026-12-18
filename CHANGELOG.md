@@ -14,10 +14,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   charts exactly. It models the table layout (`data_format`, `subtotals`, sorting), the
   total, up and down colors, labels, tooltips, the start and end columns, the color key,
   grids, axis ranges and ticks, and text and range annotations. Every setting that is
-  specific to this type is saved only when you set it. The default settings were checked live: a chart with
-  nothing saved and one with the library defaults draw the same. **Not yet confirmed:**
-  whether it sizes its own height (`sizes_own_height` is `False`), because the API does not
-  serve `GET /v3/visualizations/waterfall`. See
+  specific to this type is saved only when you set it. The default settings match Datawrapper's own definition of
+  the type, and a live check drew a chart with nothing saved and one with the library
+  defaults the same. The type has a fixed height (`sizes_own_height` is `False`), because its
+  definition has `supportsFitHeight`. Both come from
+  `GET /v3/workspaces/{slug}/visualizations/waterfall`, which serves the type even though the older
+  `GET /v3/visualizations` does not list it. See
   [WaterfallChart](user-guide/charts/waterfall-charts.md).
 - Pie charts: the new `PieChart` class for Datawrapper's `d3-pies` type (one pie cut into a
   slice for each row). It reads and saves the slice order and colors, the labels inside

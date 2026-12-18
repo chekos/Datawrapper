@@ -73,8 +73,8 @@ class WaterfallChart(
         },
     )
 
-    #: Whether Datawrapper must be asked for this type's height. Not confirmed:
-    #: this chart has a fixed plot height in the samples, so it is False.
+    #: Whether Datawrapper must be asked for this type's height. It is False:
+    #: the type's definition has ``supportsFitHeight``, so its height is fixed.
     sizes_own_height: ClassVar[bool] = False
 
     #: The type of datawrapper chart to create
