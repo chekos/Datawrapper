@@ -325,7 +325,7 @@ To add a chart class:
 ## Checking defaults against Datawrapper
 
 Datawrapper publishes, for every chart type, the settings a brand new chart starts
-with. A saved copy of those settings (25 chart types) lives in
+with. A saved copy of those settings (27 chart types) lives in
 `tests/fixtures/datawrapper_default_settings.json`. The offline test
 `tests/unit/test_default_settings_parity.py` compares what each chart class saves
 for a new chart with that copy, setting by setting.

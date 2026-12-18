@@ -81,7 +81,7 @@ def load_defaults(path: Path = SNAPSHOT) -> dict[str, set[str]]:
 
     Example:
         >>> defaults = load_defaults()
-        >>> "d3-bars" in defaults and len(defaults) == 25
+        >>> "d3-bars" in defaults and len(defaults) == 27
         True
     """
     types = json.loads(path.read_text())["types"]
