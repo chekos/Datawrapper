@@ -169,6 +169,7 @@ LIBRARY_ONLY_COUNTS = {
     "DonutChart": 4,
     "MultipleDonutChart": 4,
     "ElectionDonutChart": 5,
+    "WaterfallChart": 5,
 }
 
 

@@ -1,0 +1,304 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "generation": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " TWh",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Fraunhofer (PDF)",
+            "source-url": "https://www.energy-charts.info/downloads/electricity_generation_germany_2025.pdf",
+            "intro": "Change in public net electricity generation by source, Germany, 2024 vs 2025, in TWh",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/L6KND",
+              "auto": false
+            },
+            "sort": {
+              "by": "descending",
+              "enabled": false
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "subtotals": false,
+            "base-color": 0,
+            "colorTotal": "#454a4a",
+            "dataFormat": "differences",
+            "bar-padding": 30,
+            "valueLabels": {
+              "enabled": true,
+              "showOnColumns": "totals",
+              "preventOverlap": true
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "colorNegative": "#f76d4c",
+            "colorPositive": "#3ca5a8",
+            "interpolation": "linear",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "endValueColumn": {
+              "label": "Total<br>2025",
+              "enabled": true
+            },
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "tooltipsTotals": {
+              "enabled": true,
+              "showOnColumns": "all"
+            },
+            "connectingLines": "regular",
+            "connector-lines": true,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "startValueColumn": {
+              "type": "total",
+              "label": "Total<br>2024",
+              "enabled": true
+            },
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "GllSomB3Yl",
+                "bold": false,
+                "size": 14,
+                "text": "<b>→\nNon-renewable\nenergy </b>\n+7.3TWh",
+                "align": "tl",
+                "width": 18.166666666666668,
+                "italic": false,
+                "position": {
+                  "x": "5.6477",
+                  "y": "406.6391",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "DC2sf4uXIZ",
+                "bold": false,
+                "size": 14,
+                "text": "<b>← \nRenewable \nenergy</b>\n+0.9 TWh",
+                "align": "tr",
+                "width": 35.86206896551724,
+                "italic": false,
+                "position": {
+                  "x": "5.3319",
+                  "y": "406.6391",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 23,
+                "dy": 101,
+                "id": "hcgjca3RTb",
+                "bold": false,
+                "size": 13,
+                "text": "Fossil gas alone contributed +8.3 TWh",
+                "align": "tr",
+                "width": 14.426229508196723,
+                "italic": false,
+                "position": {
+                  "x": "8.0300",
+                  "y": "400.4087",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": true,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [
+              {
+                "id": "DimeT2yvU5",
+                "type": "x",
+                "color": "#888",
+                "display": "line",
+                "opacity": 100,
+                "position": {
+                  "x0": "5.5016",
+                  "x1": "5.5607",
+                  "y0": "397.9760",
+                  "y1": "398.0680",
+                  "yAxis": "y"
+                },
+                "strokeType": "dotted",
+                "strokeWidth": 2
+              }
+            ],
+            "zoomToDifferences": {
+              "enabled": true,
+              "totalStyle": "column"
+            },
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "tooltipsDifferences": {
+              "enabled": true
+            },
+            "valueLabelsDifferences": {
+              "type": "absolute",
+              "enabled": true,
+              "placement": "outside",
+              "useColumnColor": true,
+              "formatPercentage": "0.[0]%"
+            },
+            "waterfall-color-category": {
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            }
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 886,
+            "embed-height": 538,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "export-svg": {
+              "dark": false,
+              "width": 640,
+              "border": {
+                "width": 0
+              },
+              "height": 538,
+              "include": "full",
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Germany’s electricity generation grew by 8.2 TWh in 2025, but renewables accounted for barely any of it\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-L6KND\" src=\"https://datawrapper.dwcdn.net/L6KND/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"538\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Germany’s electricity generation grew by 8.2 TWh in 2025, but renewables accounted for barely any of it\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-L6KND\" src=\"https://datawrapper.dwcdn.net/L6KND/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"886\" height=\"538\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:538px\" id=\"datawrapper-vis-L6KND\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/L6KND/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-L6KND\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/L6KND/full.png\" alt=\"Germany’s electricity generation grew by 8.2 TWh in 2025, but renewables accounted for barely any of it (Waterfall chart)\" /></noscript></div>"
+            },
+            "chart-height": 0
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Germany’s electricity generation grew by 8.2 TWh in 2025, but renewables accounted for barely any of it",
+        "publicId": "L6KND",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "L6KND",
+        "type": "waterfall",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-23T18:44:50.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-22T11:46:46.000Z",
+        "lastModifiedAt": "2026-08-03T14:17:26.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "what\tgeneration\tcategory\n2024\t398.7\nHydro Power\t-4.5\tRenewable\nWind\t-4.4\tRenewable\nBiomass\t-1.1\tRenewable\nSolar\t10.9\tRenewable\nLignite\t-3.9\tNon-renewable\nHard Coal\t2.9\tNon-renewable\nFossil Gas\t8.3\tNon-renewable\n"
+}

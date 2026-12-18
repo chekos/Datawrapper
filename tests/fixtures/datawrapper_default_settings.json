@@ -1,5 +1,5 @@
 {
-  "note": "Datawrapper's own default settings for each chart type, from GET /v3/visualizations/{id} (defaultMetadata). Refresh with scripts/refresh_default_settings.py. Fetched 2026-12-03.",
+  "note": "Datawrapper's own default settings for each chart type, from GET /v3/workspaces/{slug}/visualizations/{id} (defaultMetadata). Refresh with scripts/refresh_default_settings.py. Fetched 2026-12-18.",
   "types": {
     "column-chart": {
       "defaultMetadata": {
@@ -392,6 +392,7 @@
         },
         "donut_hole_size": 50,
         "group": {
+          "color": null,
           "num_slices": 5,
           "text": null
         },
@@ -747,6 +748,7 @@
         },
         "donut_hole_size": 50,
         "group": {
+          "color": null,
           "num_slices": 5,
           "text": null
         },
@@ -787,6 +789,7 @@
           "stack": false
         },
         "group": {
+          "color": null,
           "num_slices": 5,
           "text": null
         },
@@ -828,6 +831,7 @@
           "stack": false
         },
         "group": {
+          "color": null,
           "num_slices": 5,
           "text": null
         },
@@ -991,10 +995,92 @@
       "namespace": "chart",
       "title": "scatter plot"
     },
+    "dual-axis": {
+      "defaultMetadata": {
+        "area-opacity": 0.5,
+        "area-separator-color": 0,
+        "area-separator-lines": false,
+        "axisTitleY": "",
+        "axisTitleY2": "",
+        "axisTitlesBaseColor": true,
+        "bar-padding": 60,
+        "base-color": 0,
+        "color-category": {
+          "categoryLabels": {},
+          "excludeFromKey": [],
+          "map": {}
+        },
+        "custom-range-x": [
+          "",
+          ""
+        ],
+        "custom-range-y": [
+          "",
+          ""
+        ],
+        "custom-range-y2": [
+          "",
+          ""
+        ],
+        "custom-ticks-x": "",
+        "custom-ticks-y": "",
+        "custom-ticks-y2": "",
+        "dualYTicksAligned": false,
+        "hover-highlight": false,
+        "interpolation": "linear",
+        "interpolation-y2": "linear",
+        "legendSideKeys": true,
+        "legendSplit": "horizontal",
+        "lines": {},
+        "otherMarkAxis": "y",
+        "otherMarkType": "column",
+        "plotHeightFixed": 300,
+        "plotHeightMode": "fixed",
+        "plotHeightRatio": 0.5,
+        "proportionalYDomains": false,
+        "range-annotations": [],
+        "rotate-labels": "auto",
+        "show-color-key": true,
+        "show-tooltips": true,
+        "showTooltipTitle": true,
+        "showYAxisTitles": false,
+        "sort-areas": "keep",
+        "stack": true,
+        "stack-to-100": false,
+        "text-annotations": [],
+        "tooltip-number-format": null,
+        "tooltip-number-format-y2": null,
+        "tooltip-x-format": null,
+        "tooltipAutoHideNoData": true,
+        "totalsLabels": false,
+        "useBaseColors": true,
+        "value-label-colors": true,
+        "value-label-colors-y2": true,
+        "value-labels-format": null,
+        "value-labels-format-y2": null,
+        "valueLabels": {
+          "enabled": false,
+          "placement": "outside",
+          "preventOverlap": true
+        },
+        "x-grid": "off",
+        "y-grid": "on",
+        "y-grid-format": "auto",
+        "y-grid-labels": "auto",
+        "y2-grid": "on",
+        "y2-grid-format": "auto",
+        "y2-grid-labels": "auto"
+      },
+      "id": "dual-axis",
+      "namespace": "chart",
+      "title": "dual-axis / title"
+    },
     "election-donut-chart": {
       "defaultMetadata": {
         "base-color": 0,
+        "color-by-column": false,
         "color-category": {
+          "categoryLabels": {},
           "map": {}
         },
         "color_key": {
@@ -1002,12 +1088,20 @@
           "label_values": false,
           "stack": false
         },
+        "donut-shape": "extended-arc",
         "group": {
+          "color": null,
           "num_slices": 5,
           "text": null
         },
         "label_text_slices": true,
         "label_values_slices": true,
+        "majorityLine": {
+          "enabled": false,
+          "label": "",
+          "showLabel": false,
+          "showValue": true
+        },
         "number-format": "0,0.[00]",
         "sort-values": true
       },
@@ -1176,7 +1270,7 @@
         ],
         "custom-ticks-x": "",
         "custom-ticks-y": "",
-        "datasetType": "wide",
+        "datasetType": "auto",
         "gridColumnCount": 4,
         "gridColumnCountMobile": 2,
         "gridColumnMinWidth": 200,
@@ -1362,6 +1456,82 @@
       "id": "tables",
       "namespace": "table",
       "title": "table"
+    },
+    "waterfall": {
+      "defaultMetadata": {
+        "bar-padding": 40,
+        "colorNegative": null,
+        "colorPositive": null,
+        "colorTotal": null,
+        "connectingLines": "regular",
+        "custom-range-y": [
+          "",
+          ""
+        ],
+        "custom-ticks-y": "",
+        "dataFormat": "differences",
+        "endValueColumn": {
+          "enabled": true,
+          "label": null
+        },
+        "plotHeightFixed": 300,
+        "plotHeightMode": "fixed",
+        "plotHeightRatio": 0.5,
+        "range-annotations": [],
+        "rotate-labels": "auto",
+        "show-color-key": false,
+        "show-tooltips": false,
+        "sort": {
+          "by": "descending",
+          "enabled": false
+        },
+        "stack-color-legend": false,
+        "startValueColumn": {
+          "enabled": true,
+          "label": null,
+          "type": "total"
+        },
+        "subtotals": false,
+        "text-annotations": [],
+        "tooltipsDifferences": {
+          "enabled": true
+        },
+        "tooltipsTotals": {
+          "enabled": true,
+          "showOnColumns": "all"
+        },
+        "valueLabels": {
+          "enabled": true,
+          "format": null,
+          "preventOverlap": true,
+          "showOnColumns": "totals"
+        },
+        "valueLabelsDifferences": {
+          "enabled": true,
+          "format": null,
+          "formatPercentage": "0.[0]%",
+          "placement": "outside",
+          "type": "absolute",
+          "useColumnColor": true
+        },
+        "waterfall-color-category": {
+          "categoryLabels": {},
+          "categoryOrder": [],
+          "excludeFromKey": []
+        },
+        "x-grid": "off",
+        "y-grid": "on",
+        "y-grid-format": "auto",
+        "y-grid-label-align": "left",
+        "y-grid-labels": "outside",
+        "zoomToDifferences": {
+          "enabled": false,
+          "totalStyle": "point"
+        }
+      },
+      "id": "waterfall",
+      "namespace": "chart",
+      "title": "waterfall / title"
     }
   }
 }

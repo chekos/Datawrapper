@@ -31,6 +31,7 @@ from datawrapper.charts import (
     SplitBarChart,
     StackedBarChart,
     StackedColumnChart,
+    WaterfallChart,
 )
 from datawrapper.charts.registry import CHART_CLASSES
 
@@ -313,6 +314,30 @@ def test_get_chart_grouped_bar_chart():
         assert isinstance(result, GroupedBarChart)
         assert not isinstance(result, BarChart)
         assert result.chart_id == "group1"
+
+
+def test_get_chart_waterfall_chart():
+    """Test get_chart returns WaterfallChart for waterfall."""
+    mock_client = MagicMock(spec=Datawrapper)
+    mock_client.get_chart.return_value = {
+        "id": "water1",
+        "title": "Stock",
+        "type": "waterfall",
+        "metadata": {"visualize": {}},
+    }
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch.object(WaterfallChart, "get") as mock_waterfall_get,
+    ):
+        mock_chart = WaterfallChart(title="Stock")
+        mock_chart.chart_id = "water1"
+        mock_waterfall_get.return_value = mock_chart
+
+        result = get_chart(chart_id="water1")
+
+        assert isinstance(result, WaterfallChart)
+        assert result.chart_id == "water1"
 
 
 def test_get_chart_dot_plot():

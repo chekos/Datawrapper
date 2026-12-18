@@ -34,8 +34,8 @@ HAVE = {t: c for t, c in tool.registered().items() if t in BASELINE_TYPES}
 ROWS = {c.chart_type: c for c in tool.uncovered(DEFAULTS, HAVE)}
 
 
-def test_the_snapshot_holds_all_25_types():
-    assert len(DEFAULTS) == 25
+def test_the_snapshot_holds_all_27_types():
+    assert len(DEFAULTS) == 27
 
 
 def test_only_types_without_a_class_are_listed():
@@ -46,6 +46,13 @@ def test_only_types_without_a_class_are_listed():
 def test_the_real_list_leaves_out_every_registered_type():
     real = {c.chart_type for c in tool.uncovered(DEFAULTS, tool.registered())}
     assert real == set(DEFAULTS) - set(tool.registered())
+
+
+def test_a_class_for_a_type_with_no_saved_defaults_is_skipped():
+    """A registered type missing from the saved definitions (waterfall) is not compared."""
+    defaults = {"a": {"x"}, "b": {"x", "y"}}
+    row = tool.compare("a", defaults, {"b": "B", "waterfall": "WaterfallChart"})
+    assert row.closest_class == "B"
 
 
 def test_grouped_bars_are_closest_to_bar_chart():

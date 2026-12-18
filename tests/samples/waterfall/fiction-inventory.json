@@ -1,0 +1,317 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "As fictional as the books in the data",
+            "source-url": "",
+            "intro": "Unit counts across all fiction titles in our bookshop, January to March",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/gcVl8",
+              "auto": false
+            },
+            "sort": {
+              "by": "descending",
+              "enabled": false
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "overlays": [],
+            "subtotals": false,
+            "base-color": 0,
+            "colorTotal": "#e8dfd4",
+            "dataFormat": "differences",
+            "bar-padding": 40,
+            "valueLabels": {
+              "enabled": true,
+              "showOnColumns": "totals",
+              "preventOverlap": true
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "colorNegative": "#cd0076",
+            "colorPositive": "#5e99a2",
+            "interpolation": "linear",
+            "rotate-labels": "off",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "endValueColumn": {
+              "label": "End of March",
+              "enabled": true
+            },
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "tooltipsTotals": {
+              "enabled": true,
+              "showOnColumns": "totals"
+            },
+            "connectingLines": "regular",
+            "connector-lines": true,
+            "plotHeightFixed": 388,
+            "plotHeightRatio": 0.5,
+            "startValueColumn": {
+              "type": "total",
+              "label": "Beginning of Jan.",
+              "enabled": true
+            },
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "FNe3qSXQVE",
+                "bold": false,
+                "size": 14,
+                "text": "<b>57%</b>\nof \nsales",
+                "align": "tc",
+                "color": "#ffffff",
+                "width": 9.183673469387756,
+                "italic": false,
+                "position": {
+                  "x": "4.0000",
+                  "y": "398.0593",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "aiRnLyvzgI",
+                "bold": false,
+                "size": 14,
+                "text": "<b>43%</b>\nof \nsales",
+                "align": "tc",
+                "color": "#ffffff",
+                "width": 9.43877551020408,
+                "italic": false,
+                "position": {
+                  "x": "2.9959",
+                  "y": "507.3854",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": true,
+                "dx": 22,
+                "dy": -8,
+                "id": "YY6UAsdWHt",
+                "bold": false,
+                "size": 13,
+                "text": "Webshop traffic has been increasing since the redesign",
+                "align": "tl",
+                "width": 33.6734693877551,
+                "italic": false,
+                "position": {
+                  "x": "3.3839",
+                  "y": "506.6846",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": true,
+                "dx": 26,
+                "dy": 32,
+                "id": "vDNKLzVxeB",
+                "bold": false,
+                "size": 13,
+                "text": "17 books were returned in January (gift returns)",
+                "align": "tr",
+                "width": 25.510204081632654,
+                "italic": false,
+                "position": {
+                  "x": "5.0276",
+                  "y": "296.8625",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [
+              {
+                "id": "fVvLtA0Rmy",
+                "type": "x",
+                "color": "#c4c4c4",
+                "display": "range",
+                "opacity": 10,
+                "position": {
+                  "x0": "2.5000",
+                  "x1": "4.5000",
+                  "y0": "305.5526",
+                  "y1": "305.5526",
+                  "yAxis": "y"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "zoomToDifferences": {
+              "enabled": false,
+              "totalStyle": "point"
+            },
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "tooltipsDifferences": {
+              "enabled": true
+            },
+            "valueLabelsDifferences": {
+              "type": "absolute",
+              "enabled": true,
+              "placement": "outside",
+              "useColumnColor": true,
+              "formatPercentage": "0.[0]%"
+            },
+            "waterfall-color-category": {
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            }
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 422,
+            "embed-height": 568,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Inventory of our fiction section, Q1 2026\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-gcVl8\" src=\"https://datawrapper.dwcdn.net/gcVl8/4/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"568\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Inventory of our fiction section, Q1 2026\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-gcVl8\" src=\"https://datawrapper.dwcdn.net/gcVl8/4/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"422\" height=\"568\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:568px\" id=\"datawrapper-vis-gcVl8\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/gcVl8/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-gcVl8\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/gcVl8/full.png\" alt=\"Inventory of our fiction section, Q1 2026 (Waterfall chart)\" /></noscript></div>"
+            },
+            "chart-height": 452
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Inventory of our fiction section, Q1 2026",
+        "publicId": "gcVl8",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "gcVl8",
+        "type": "waterfall",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-23T18:13:22.000Z",
+        "publicVersion": 4,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-22T11:40:58.000Z",
+        "lastModifiedAt": "2026-07-23T18:13:32.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "label,value,is total\nOpening stock,340,true\nNew deliveries,180,\nOnline sales,-95,\nIn-store sales,-127,\nCustomer returns,24,\n"
+}
