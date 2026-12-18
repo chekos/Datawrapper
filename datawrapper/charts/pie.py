@@ -239,7 +239,8 @@ class PieChart(ColorByColumnMixin, BaseChart):
         default=None,
         description=(
             "The color of the slice that holds the grouped slices, as a hex color. "
-            "Not saved unless set."
+            "Drawn only when the colors come from a color map "
+            "(color_category with color_by_column on). Not saved unless set."
         ),
     )
 

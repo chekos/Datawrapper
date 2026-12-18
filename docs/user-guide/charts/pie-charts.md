@@ -117,7 +117,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `show_outside_labels` | Show labels outside the pie instead. `outside_labels_color` colors them like their slices and `outside_labels_edge` moves them to the edge. | `False` |
 | `inside_labels_size` | How much of the space the pie fills, in percent, with inside labels. `outside_labels_size` does the same with outside labels. | `75` |
 | `show_color_key` | Show the color key. `color_key_position` puts it at the `"top"`, `"bottom"`, `"left"` or `"right"`; `stack_color_key` lists the names below each other; `color_key_values` adds the numbers. | `True` |
-| `group_num_slices` | How many slices to show before the smallest are grouped into one. `group_text` names the grouped slice. `group_color` sets its color (a hex color, not saved unless set). | `5` |
+| `group_num_slices` | How many slices to show before the smallest are grouped into one. `group_text` names the grouped slice. `group_color` sets its color (a hex color, not saved unless set). It shows only when the slice colors come from a color map (`color_category` with `color_by_column=True`). | `5` |
 
 ## Reference
 

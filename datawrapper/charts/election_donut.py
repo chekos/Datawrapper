@@ -92,7 +92,7 @@ class ElectionDonutChart(BaseChart):
     group_color: str | None = Field(
         default=None,
         alias="group-color",
-        description="The color of the slice that holds the grouped rest, as a hex color. Not saved unless set.",
+        description="The color of the slice that holds the grouped rest, as a hex color. Drawn only when the party colors are on (color_category with color_by_column on). Not saved unless set.",
     )
 
     #: The format of the numbers (use NumberFormat enum or custom format strings)
@@ -116,32 +116,32 @@ class ElectionDonutChart(BaseChart):
         description="Whether to write the number of seats on each slice. Not saved unless set.",
     )
 
-    #: The shape of the donut. Datawrapper's default is "extended-arc"; other values are not documented here (not written unless set)
+    #: The shape of the donut: "extended-arc" (Datawrapper's default) or "semicircle", which has a flat bottom edge. Any other text draws the default (not written unless set)
     donut_shape: str | None = Field(
         default=None,
         alias="donut-shape",
-        description='The shape of the donut. Datawrapper starts with "extended-arc". Not saved unless set.',
+        description='The shape of the donut: "extended-arc" (the default) or "semicircle", which has a flat bottom edge. Any other text draws the default. Not saved unless set.',
     )
 
     #: Whether slices take their color from a data column (not written unless set)
     color_by_column: bool | None = Field(
         default=None,
         alias="color-by-column",
-        description="Whether slices take their color from a data column. Not saved unless set.",
+        description="Whether the party colors in color_category are used. Datawrapper turns it on itself when there is a color map, so only set it to turn the colors off. Not saved unless set.",
     )
 
     #: Whether the line that marks a majority is shown (not written unless set)
     majority_line_enabled: bool | None = Field(
         default=None,
         alias="majority-line-enabled",
-        description="Whether the majority line is shown. Not saved unless set.",
+        description="Whether the majority line is drawn. It bisects the donut and shows the number of seats needed. Not saved unless set.",
     )
 
     #: The text next to the majority line (not written unless set)
     majority_line_label: str | None = Field(
         default=None,
         alias="majority-line-label",
-        description="The text next to the majority line. Not saved unless set.",
+        description="The text next to the majority line. Drawn only when majority_line_show_label is on; blank text draws Datawrapper's own word, Majority. Not saved unless set.",
     )
 
     #: Whether the label next to the majority line is shown (not written unless set)
