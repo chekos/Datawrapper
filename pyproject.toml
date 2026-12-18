@@ -7,7 +7,7 @@ name = "datawrapper"
 dynamic = ["version"]
 requires-python = ">=3.10.0"
 dependencies = [
-    "chardet<6",  # needed by clevercsv; requests warns on import with chardet 6 or newer
+    "chardet<8",  # needed by clevercsv; requests warns on import with chardet 6 or newer
     "clevercsv>=0.8.5",
     "importlib_metadata",
     "requests",
