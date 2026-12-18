@@ -1,0 +1,463 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "1QcwyVXzhK",
+                "row": 1,
+                "time": 1774870058458,
+                "value": "&nbsp;",
+                "column": 0,
+                "ignored": false,
+                "previous": "2022"
+              },
+              {
+                "id": "bc587UDV3I",
+                "row": 2,
+                "time": 1774870080695,
+                "value": "&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "2023"
+              },
+              {
+                "id": "WmO9hcMyWx",
+                "row": 3,
+                "time": 1774870081484,
+                "value": "&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "2023"
+              },
+              {
+                "id": "Zl99mo2eDn",
+                "row": 4,
+                "time": 1774870082370,
+                "value": "&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "2023"
+              },
+              {
+                "id": "yQk1Yb0Nes",
+                "row": 5,
+                "time": 1774870083326,
+                "value": "&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "2023"
+              },
+              {
+                "id": "l5bu8iU5QY",
+                "row": 6,
+                "time": 1774870084993,
+                "value": "&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "2024"
+              },
+              {
+                "id": "VdFnttq1gs",
+                "row": 7,
+                "time": 1774870087110,
+                "value": "&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "2024"
+              },
+              {
+                "id": "P3SNFKY084",
+                "row": 8,
+                "time": 1774870088848,
+                "value": "&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "2024"
+              },
+              {
+                "id": "BTr4TvuTa2",
+                "row": 9,
+                "time": 1774870090361,
+                "value": "&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "2024"
+              },
+              {
+                "id": "hEsgzkwJi2",
+                "row": 6,
+                "time": 1774870103894,
+                "value": "&nbsp;&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "&nbsp;"
+              },
+              {
+                "id": "UafJ23uW19",
+                "row": 7,
+                "time": 1774870105956,
+                "value": "&nbsp;&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "&nbsp;"
+              },
+              {
+                "id": "c7MWuitKXX",
+                "row": 8,
+                "time": 1774870107174,
+                "value": "&nbsp;&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "&nbsp;"
+              },
+              {
+                "id": "5aGcSBJ1wC",
+                "row": 9,
+                "time": 1774870108611,
+                "value": "&nbsp;&nbsp;",
+                "column": 2,
+                "ignored": false,
+                "previous": "&nbsp;"
+              },
+              {
+                "id": "sQ8rDfUqUY",
+                "row": 1,
+                "time": 1784710841215,
+                "value": "",
+                "column": 0,
+                "ignored": false,
+                "previous": "&nbsp;"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Destatis",
+            "source-url": "https://www.destatis.de/EN/Themes/Society-Environment/Population/Migration/Tables/migration-year-01.html",
+            "intro": "Number of births, deaths, immigration, and emigration in Germany, 2024<br><br>",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "sort": {
+              "by": "ascending",
+              "enabled": false
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "off",
+            "scale-y": "linear",
+            "overlays": [],
+            "subtotals": true,
+            "base-color": 0,
+            "colorTotal": "#8F9595",
+            "dataFormat": "differences",
+            "bar-padding": 25,
+            "valueLabels": {
+              "enabled": true,
+              "showOnColumns": "totals",
+              "preventOverlap": true
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "colorNegative": "#fa8c00",
+            "colorPositive": "#1f6d9c",
+            "interpolation": "linear",
+            "rotate-labels": "off",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "0.[0]a",
+            "y-grid-labels": "off",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              "85.1e6"
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "endValueColumn": {
+              "label": " ",
+              "enabled": true
+            },
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "tooltipsTotals": {
+              "enabled": true,
+              "showOnColumns": "all"
+            },
+            "connectingLines": "thick",
+            "connector-lines": true,
+            "plotHeightFixed": 388,
+            "plotHeightRatio": 0.5,
+            "startValueColumn": {
+              "type": "total",
+              "enabled": true
+            },
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "kK8wUpNf4I",
+                "bold": true,
+                "size": 14,
+                "text": "2024",
+                "align": "tc",
+                "width": 6.25,
+                "italic": false,
+                "position": {
+                  "x": "6",
+                  "y": "83480364.5031",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "nJn8Ks8QTz",
+                "bold": true,
+                "size": 14,
+                "text": "2023",
+                "align": "tc",
+                "width": 6.25,
+                "italic": false,
+                "position": {
+                  "x": "1",
+                  "y": "83375200.5497",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "BVmA5DEbHN",
+                "bold": false,
+                "size": 13,
+                "text": "<b>Natural population change</b>\n\nSince 1972, deaths have outnumbered births.",
+                "align": "tl",
+                "color": "#2e2e2e",
+                "width": 27.488151658767773,
+                "italic": false,
+                "position": {
+                  "x": "1.6701",
+                  "y": "85015132.8780",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "YAaMhGyhlB",
+                "bold": false,
+                "size": 13,
+                "text": "<b>Net migration</b>",
+                "align": "tl",
+                "color": "#2e2e2e",
+                "width": 27.72511848341232,
+                "italic": false,
+                "position": {
+                  "x": "3.6280",
+                  "y": "85008892.6484",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [
+              {
+                "id": "J6E3VFPsvd",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "opacity": 15,
+                "position": {
+                  "x0": "3.4906",
+                  "x1": "5.5531",
+                  "y0": "82615984.6792",
+                  "y1": "82811167.2201"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              },
+              {
+                "id": "30rxRzBxDg",
+                "type": "x",
+                "color": "#888",
+                "display": "range",
+                "opacity": 6,
+                "position": {
+                  "x0": "1.4281",
+                  "x1": "3.5078",
+                  "y0": "83124853.4465",
+                  "y1": "83187590.6918"
+                },
+                "strokeType": "solid",
+                "strokeWidth": 1
+              }
+            ],
+            "zoomToDifferences": {
+              "enabled": true,
+              "totalStyle": "point"
+            },
+            "stack-color-legend": true,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "tooltipsDifferences": {
+              "enabled": true
+            },
+            "valueLabelsDifferences": {
+              "type": "absolute",
+              "enabled": true,
+              "placement": "inside",
+              "useColumnColor": false,
+              "formatPercentage": "0.[0]%"
+            },
+            "waterfall-color-category": {
+              "categoryOrder": [
+                "total",
+                "decrease",
+                "increase"
+              ],
+              "categoryLabels": {},
+              "excludeFromKey": [
+                "total"
+              ]
+            }
+          },
+          "axes": {
+            "groups": "category"
+          },
+          "publish": {
+            "embed-width": 422,
+            "embed-height": 597,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Germany’s population is growing thanks to immigration\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-Nxpou\" src=\"https://datawrapper.dwcdn.net/Nxpou/5/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"597\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Germany’s population is growing thanks to immigration\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-Nxpou\" src=\"https://datawrapper.dwcdn.net/Nxpou/5/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"422\" height=\"597\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:597px\" id=\"datawrapper-vis-Nxpou\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Nxpou/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Nxpou\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Nxpou/full.png\" alt=\"Germany’s population is growing thanks to immigration (Waterfall chart)\" /></noscript></div>"
+            },
+            "chart-height": 436
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Germany’s population is growing thanks to immigration",
+        "publicId": "Nxpou",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "Nxpou",
+        "type": "waterfall",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-23T18:13:28.000Z",
+        "publicVersion": 5,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-22T08:59:46.000Z",
+        "lastModifiedAt": "2026-07-23T18:13:37.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "what\tvalue\n2023\t83446248\nBirths\t677,117\nDeaths\t-1,007,758\nArrivals\t1,694,192\nDepartures\t-1,264,009\n"
+}

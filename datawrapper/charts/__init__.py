@@ -106,6 +106,7 @@ from .stacked_bar import StackedBarChart
 from .stacked_column import (
     StackedColumnChart,
 )
+from .waterfall import WaterfallChart
 
 __all__ = (
     "Annotate",
@@ -202,6 +203,7 @@ __all__ = (
     "ValueLabelMode",
     "ValueLabelPlacement",
     "Visualize",
+    "WaterfallChart",
     "XLineAnnotation",
     "XRangeAnnotation",
     "YLineAnnotation",

@@ -48,6 +48,13 @@ def test_the_real_list_leaves_out_every_registered_type():
     assert real == set(DEFAULTS) - set(tool.registered())
 
 
+def test_a_class_for_a_type_with_no_saved_defaults_is_skipped():
+    """A registered type missing from the saved definitions (waterfall) is not compared."""
+    defaults = {"a": {"x"}, "b": {"x", "y"}}
+    row = tool.compare("a", defaults, {"b": "B", "waterfall": "WaterfallChart"})
+    assert row.closest_class == "B"
+
+
 def test_grouped_bars_are_closest_to_bar_chart():
     row = ROWS["d3-bars-grouped"]
     assert row.closest_class == "BarChart"

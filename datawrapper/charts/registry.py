@@ -30,6 +30,7 @@ from .scatter import ScatterPlot
 from .split_bar import SplitBarChart
 from .stacked_bar import StackedBarChart
 from .stacked_column import StackedColumnChart
+from .waterfall import WaterfallChart
 
 CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-lines": LineChart,
@@ -54,6 +55,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "d3-multiple-donuts": MultipleDonutChart,
     "election-donut-chart": ElectionDonutChart,
     "dual-axis": DualAxisChart,
+    "waterfall": WaterfallChart,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

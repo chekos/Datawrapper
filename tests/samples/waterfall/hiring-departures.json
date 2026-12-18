@@ -1,0 +1,318 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "value": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Fictional data",
+            "source-url": "",
+            "intro": "Exits vs. (re)hires of our department in Q1 and Q2 show that we should increase our hiring efforts.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/uYvOf",
+              "auto": false
+            },
+            "sort": {
+              "by": "descending",
+              "enabled": true
+            },
+            "lines": {},
+            "x-grid": "off",
+            "y-grid": "off",
+            "scale-y": "linear",
+            "overlays": [],
+            "subtotals": true,
+            "base-color": 0,
+            "colorTotal": "#bcbcbc",
+            "dataFormat": "differences",
+            "bar-padding": 19,
+            "valueLabels": {
+              "enabled": true,
+              "showOnColumns": "totals",
+              "preventOverlap": true
+            },
+            "label-colors": false,
+            "label-margin": 0,
+            "colorNegative": "#ff7b68",
+            "colorPositive": "#c4cf6f",
+            "interpolation": "linear",
+            "rotate-labels": "auto",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "0.[0]a",
+            "y-grid-labels": "off",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {}
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              "80"
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "endValueColumn": {
+              "enabled": true
+            },
+            "plotHeightMode": "fixed",
+            "show-color-key": false,
+            "tooltipsTotals": {
+              "enabled": true,
+              "showOnColumns": "all"
+            },
+            "connectingLines": "regular",
+            "connector-lines": true,
+            "plotHeightFixed": 232,
+            "plotHeightRatio": 0.5,
+            "startValueColumn": {
+              "type": "total",
+              "enabled": true
+            },
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": -10,
+                "dy": -77,
+                "id": "zP0gBER2uz",
+                "bold": false,
+                "size": 14,
+                "text": "This is a problem.",
+                "align": "tl",
+                "width": 16.25,
+                "italic": false,
+                "position": {
+                  "x": "10.0171",
+                  "y": "55.0943",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "HxbMUnQts0",
+                "bold": false,
+                "size": 17,
+                "text": "<span style=\"color:#bcbcbc\">Q2 2025</span>\n<b>12</b> joined, \n<b>22</b> departed",
+                "align": "bl",
+                "width": 36.25,
+                "italic": false,
+                "position": {
+                  "x": "6.8456",
+                  "y": "5.2830",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "IE35HYtAA4",
+                "bold": false,
+                "size": 17,
+                "text": "<span style=\"color:#bcbcbc\">Q1 2025</span>\n<b>14</b> joined, \n<b>16</b> departed",
+                "align": "bl",
+                "width": 32.1875,
+                "italic": false,
+                "position": {
+                  "x": "1.7753",
+                  "y": "4.9057",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "NZiEdu3aLd",
+                "bold": false,
+                "size": 13,
+                "text": "We haven't been this small since 2023 ►",
+                "align": "br",
+                "color": "#727272",
+                "width": 23.56902356902357,
+                "italic": false,
+                "position": {
+                  "x": "10.2953",
+                  "y": "4.5377",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "range-annotations": [],
+            "zoomToDifferences": {
+              "enabled": false,
+              "totalStyle": "point"
+            },
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "tooltipsDifferences": {
+              "enabled": true
+            },
+            "valueLabelsDifferences": {
+              "type": "absolute",
+              "enabled": true,
+              "placement": "outside",
+              "useColumnColor": true,
+              "formatPercentage": "0.[0]%"
+            },
+            "waterfall-color-category": {
+              "categoryOrder": [],
+              "categoryLabels": {},
+              "excludeFromKey": []
+            }
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 460,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "export-svg": {
+              "dark": false,
+              "width": 496,
+              "border": {
+                "width": 0
+              },
+              "height": 481,
+              "include": "full",
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Hiring can’t keep up with departures\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-uYvOf\" src=\"https://datawrapper.dwcdn.net/uYvOf/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"460\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Hiring can’t keep up with departures\" aria-label=\"Waterfall chart\" id=\"datawrapper-chart-uYvOf\" src=\"https://datawrapper.dwcdn.net/uYvOf/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"460\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:460px\" id=\"datawrapper-vis-uYvOf\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/uYvOf/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-uYvOf\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/uYvOf/full.png\" alt=\"Hiring can’t keep up with departures (Waterfall chart)\" /></noscript></div>"
+            },
+            "chart-height": 344
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Hiring can’t keep up with departures",
+        "publicId": "uYvOf",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "uYvOf",
+        "type": "waterfall",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-23T08:53:38.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-07-23T08:53:23.000Z",
+        "lastModifiedAt": "2026-07-23T08:53:46.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "what\tvalue\tcategory\nend of Q4\t60\tend of Q4\nResignations\t-10\tend of Q1\nTerminations\t-6\tend of Q1\nNew Hires\t12\tend of Q1\nRehires\t2\tend of Q1\nResignations\t-14\tend of Q2\nTerminations\t-8\tend of Q2\nNew Hires\t8\tend of Q2\nRehires\t4\tend of Q2\n"
+}

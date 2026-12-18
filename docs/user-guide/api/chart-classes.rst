@@ -175,3 +175,10 @@ Stacked Column Chart
    :members:
    :inherited-members:
    :show-inheritance:
+
+Waterfall Chart
+---------------
+.. autoclass:: WaterfallChart
+   :members:
+   :inherited-members:
+   :show-inheritance:
