@@ -37,7 +37,7 @@ chart.create()
 
 This example is adapted from one of the sample charts, a [published Datawrapper example](https://datawrapper.dwcdn.net/JiXNq/2/) of rainfall and temperature in Perth, Australia (first four months of its data). It puts both temperatures on the left axis and rainfall on the right, with chosen colors, friendlier names in the color key and a title on each axis. It has not been drawn live, so there is no embedded picture.
 
-<iframe title="Rainfall and temperature in Perth, Australia" aria-label="Dual axis chart" id="datawrapper-chart-CtkDD" src="https://datawrapper.dwcdn.net/bnusC/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Rainfall and temperature in Perth, Australia" aria-label="Dual axis chart" id="datawrapper-chart-CtkDD" src="https://datawrapper.dwcdn.net/CtkDD/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ```python
 import pandas as pd
