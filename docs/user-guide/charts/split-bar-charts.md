@@ -32,6 +32,8 @@ The chart this code makes:
 
 A split bar chart gives each data column its own panel, so you can compare a few numbers across the same rows without piling them into one cluster. This example, drawn from [Datawrapper's split bar chart examples](https://www.datawrapper.de/docs/examples-of-datawrapper-split-bar-charts), shows how often U.K. university students use AI programs when studying. It mirrors the panels, uses custom colors for the two groups, ends the axis at 35 percent, formats the values as percentages and adds two text notes placed by the panel and row they point at.
 
+<iframe title="The AI gender imbalance" aria-label="Split Bars" id="datawrapper-chart-otzUM" src="https://datawrapper.dwcdn.net/otzUM/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ```python
 import pandas as pd
 import datawrapper as dw
