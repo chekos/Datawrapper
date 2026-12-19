@@ -36,6 +36,8 @@ The chart this code makes:
 
 This example is based on [Datawrapper's own range plot example](https://www.datawrapper.de/docs/how-to-create-a-range-plot). It shows what women and men earn at each level of education in the United States. It fixes the ends of the axis, puts a grid line every 20,000 dollars, shortens the numbers (`0a` writes 20,000 as 20k), colors each line from the start color to the end color, labels both ends of every line, and adds a note placed by the row it belongs to.
 
+<iframe title="The higher the degree, the higher the pay gap – up to a Master's" aria-label="Range Plot" id="datawrapper-chart-7v9F1" src="https://datawrapper.dwcdn.net/hLV2l/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ```python
 import pandas as pd
 import datawrapper as dw

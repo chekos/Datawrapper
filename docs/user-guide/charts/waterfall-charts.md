@@ -34,6 +34,8 @@ chart.create()
 
 This example follows the layout of the "German population" sample, a chart Datawrapper published (published chart `Nxpou`, [datawrapper.dwcdn.net/Nxpou/5/](https://datawrapper.dwcdn.net/Nxpou/5/)). Each row after the first is a change, and the first row (2023) is the starting value. The chart draws the changes as steps, in custom colors with a custom padding between the columns, and fixes the top of the y axis.
 
+<iframe title="Germany's population is growing thanks to immigration" aria-label="Waterfall chart" id="datawrapper-chart-SPEj4" src="https://datawrapper.dwcdn.net/SPEj4/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
 ```python
 import pandas as pd
 import datawrapper as dw
