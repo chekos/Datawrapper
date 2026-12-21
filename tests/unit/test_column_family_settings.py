@@ -132,3 +132,11 @@ def test_multiple_column_loaded_alignment_can_be_reset_to_baseline():
     assert chart.x_grid_alignment == "bottom"
     chart.x_grid_alignment = "baseline"
     assert visualize(chart)["xGridAlignment"] == "baseline"
+
+
+def test_multiple_column_alignment_reset_on_a_new_chart_is_sent():
+    """Set to "bottom", saved, then set back: the reset must be sent too."""
+    chart = MultipleColumnChart(title="t", data=DATA, x_grid_alignment="bottom")
+    assert visualize(chart)["xGridAlignment"] == "bottom"
+    chart.x_grid_alignment = "baseline"
+    assert visualize(chart)["xGridAlignment"] == "baseline"
