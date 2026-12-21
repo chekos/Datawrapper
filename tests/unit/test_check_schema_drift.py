@@ -31,6 +31,14 @@ class TestProbeValue:
     def test_fraction_stays_between_zero_and_one(self):
         assert drift.probe_value({"type": "number", "default": 0.5}) == (True, 0.25)
 
+    def test_opacity_like_default_of_one_is_probed_with_zero(self):
+        # The classes refuse an opacity above 1, though the schema sets no maximum.
+        assert drift.probe_value({"type": "number", "default": 1}) == (True, 0)
+
+    def test_opacity_like_probe_respects_a_minimum(self):
+        spec = {"type": "number", "default": 1, "minimum": 1}
+        assert drift.probe_value(spec) == (True, 2)
+
     def test_integer_stays_an_integer_and_respects_the_maximum(self):
         spec = {"type": "integer", "default": 10, "maximum": 10}
         assert drift.probe_value(spec) == (True, 9)
@@ -250,8 +258,54 @@ class TestDriftChecker:
         report, _ = self.results(
             BarChart, "d3-bars", **{"sort-bars": {"type": "boolean", "default": False}}
         )
-        assert "overlays" in report.unknown
+        assert "background" in report.unknown
         assert "sort-bars" not in report.unknown
+
+    def test_decided_unknown_settings_move_to_kept_on_purpose(self, monkeypatch):
+        monkeypatch.setitem(drift.DECIDED, ("BarChart", "overlays"), "just because")
+        report, _ = self.results(
+            BarChart, "d3-bars", **{"sort-bars": {"type": "boolean", "default": False}}
+        )
+        assert "overlays" not in report.unknown
+        assert report.decided["overlays"] == "just because"
+
+    def test_a_decided_lost_field_does_not_make_the_setting_partial(self, monkeypatch):
+        monkeypatch.setitem(drift.DECIDED, ("ColumnChart", "overlays[0].id"), "no need")
+        spec = {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "type": {"enum": ["value", "range"], "default": "value"},
+                    "from": {"type": "string"},
+                    "to": {"type": "string"},
+                    "id": {"type": "string", "minLength": 10, "maxLength": 10},
+                },
+            },
+        }
+        report, by_key = self.results(ColumnChart, "column-chart", overlays=spec)
+        assert by_key["overlays"].group == drift.KEPT
+        assert report.decided["overlays[0].id"] == "no need"
+
+    def test_a_decided_field_inside_an_object_setting_is_found_with_a_dot(
+        self, monkeypatch
+    ):
+        monkeypatch.setitem(
+            drift.DECIDED, ("ColumnChart", "yAxisLabels.brandNew"), "left out"
+        )
+        spec = {
+            "type": "object",
+            "properties": {
+                "enabled": {"type": "boolean", "default": True},
+                "brandNew": {"type": "boolean", "default": False},
+            },
+        }
+        report, by_key = self.results(ColumnChart, "column-chart", yAxisLabels=spec)
+        assert by_key["yAxisLabels"].group == drift.KEPT
+        assert report.decided["yAxisLabels.brandNew"] == "left out"
+
+    def test_every_decision_has_a_reason(self):
+        assert all(reason for reason in drift.DECIDED.values())
 
     def test_unknown_settings_in_raw_metadata_do_not_count_as_kept(self):
         # The class keeps raw metadata for round trips; the check must not be fooled.
@@ -272,6 +326,17 @@ class TestMain:
         out = capsys.readouterr().out
         assert "BarChart (d3-bars): 0 kept, 0 changed, 1 missing" in out
         assert "missing: brand-new" in out
+
+    def test_decided_items_get_their_own_section(self, tmp_path, capsys, monkeypatch):
+        monkeypatch.setitem(drift.DECIDED, ("BarChart", "overlays"), "just because")
+        drift.main(["--schema", self.write_schema(tmp_path)])
+        out = capsys.readouterr().out
+        unknown_line = next(
+            line for line in out.splitlines() if "unknown to Datawrapper" in line
+        )
+        assert "overlays" not in unknown_line
+        assert "Kept on purpose" in out
+        assert "BarChart overlays: just because" in out
 
     def test_fail_on_missing_exits_with_one(self, tmp_path):
         args = ["--schema", self.write_schema(tmp_path), "--fail-on-missing"]
