@@ -20,14 +20,20 @@ Each setting ends up in one of these groups:
     The class dropped the setting. Datawrapper has it and the library does not.
 ``rejected``
     The class refused the made-up value. Usually a probe that is too crude, not a gap.
+``partial``
+    The class kept part of a list or object and dropped the rest. The report names the
+    paths that were lost, such as ``position.yAxis``.
 ``not probed``
-    The value is a list or an object, so no safe made-up value exists. The report says
-    whether the class writes the setting out on its own.
+    No made-up value could be built (the schema gives too little to go on). The report
+    says whether the class writes the setting out on its own.
 
-It also lists ``unknown to Datawrapper``: settings the class writes that the schema no
-longer lists, which can mean Datawrapper renamed or removed them.
+Lists and objects are probed all the way down. The made-up value fills every field the
+schema describes, with one item in each list and one entry in each free-form map, and
+the result is compared field by field.
 
-Only the top level of ``visualize`` is checked. Settings inside an object are not.
+It also lists ``unknown to Datawrapper``: settings, or fields inside a setting, that the
+class writes but the schema does not list. That can mean Datawrapper renamed or removed
+them.
 
 Usage::
 
@@ -67,7 +73,20 @@ CHANGED = "changed"
 MISSING = "missing"
 REJECTED = "rejected"
 NOT_PROBED = "not probed"
-GROUPS = (KEPT, CHANGED, MISSING, REJECTED, NOT_PROBED)
+PARTIAL = "partial"
+GROUPS = (KEPT, CHANGED, MISSING, PARTIAL, REJECTED, NOT_PROBED)
+PROBE_KEY = "probe-key"
+PROBE_TEXT = "probe-value"
+
+# Any value JSON can hold.
+Json = dict[str, Any] | list[Any] | str | int | float | bool | None
+
+
+class _Nothing:
+    """Marks "no value could be built". ``None`` cannot do that, it is a real value."""
+
+
+NOTHING = _Nothing()
 
 
 def load_schema(source: str | None) -> dict[str, Any]:
@@ -86,43 +105,212 @@ def load_schema(source: str | None) -> dict[str, Any]:
     return response.json()
 
 
-def probe_value(spec: dict[str, Any]) -> tuple[bool, Any]:
-    """Choose a value for one setting that differs from its default.
+def probe_value(spec: Json) -> tuple[bool, Json]:
+    """Choose a value for a setting that differs from its default.
+
+    Lists and objects get one made-up item or entry for every field the schema
+    describes, so the check can look inside them.
 
     Args:
         spec: The setting's entry in the schema.
 
     Returns:
-        ``(True, value)`` when a safe value exists, or ``(False, None)`` for lists,
-        objects and anything else with no obvious made-up value.
+        ``(True, value)`` when a value could be built, or ``(False, None)`` when the
+        schema gives too little to go on.
     """
+    value = _build(spec)
+    return (False, None) if value is NOTHING else (True, value)
+
+
+def _build(spec: Json) -> Json | _Nothing:
+    """Build a made-up value.
+
+    Args:
+        spec: A schema entry.
+
+    Returns:
+        The value, or ``NOTHING`` when none can be built.
+    """
+    if not isinstance(spec, dict):
+        return PROBE_TEXT
     default = spec.get("default")
+    for word in ("anyOf", "oneOf"):
+        for option in spec.get(word, []):
+            if isinstance(option, dict) and option.get("type") != "null":
+                value = _build(option)
+                if value is not NOTHING:
+                    return value
     if "enum" in spec:
         others = [value for value in spec["enum"] if value != default]
-        return (True, others[0]) if others else (False, None)
+        return others[0] if others else NOTHING
     kind = spec.get("type")
+    if isinstance(kind, list):
+        kind = next((name for name in kind if name != "null"), None)
     if kind == "boolean":
-        return True, not bool(default)
+        return not bool(default)
     if kind in ("number", "integer"):
-        low = spec.get("minimum")
-        high = spec.get("maximum")
-        if isinstance(default, float) and 0 <= default <= 1:
-            # Fractions such as opacity: stay inside 0 to 1 even if the schema is silent.
-            return True, 0.25 if default != 0.25 else 0.75
-        base = default if isinstance(default, int | float) else 0
-        value = base + 1
-        if high is not None and value > high:
-            value = base - 1
-        if low is not None and value < low:
-            value = low if low != default else (low + 1)
-        if value == default:
-            return False, None
-        return True, int(value) if kind == "integer" else value
+        return _build_number(spec, kind)
     if kind == "string":
         if spec.get("format") == "uri":
-            return True, "https://example.com/probe"
-        return True, "probe-value"
-    return False, None
+            return "https://example.com/probe"
+        return PROBE_TEXT
+    if kind == "array":
+        return _build_list(spec)
+    if kind == "object" or "properties" in spec:
+        return _build_object(spec)
+    if kind == "null":
+        return NOTHING
+    # No type at all means anything goes.
+    return PROBE_TEXT
+
+
+def _build_number(spec: dict[str, Any], kind: str) -> Json | _Nothing:
+    default = spec.get("default")
+    low = spec.get("minimum")
+    high = spec.get("maximum")
+    if isinstance(default, float) and 0 <= default <= 1:
+        # Fractions such as opacity: stay inside 0 to 1 even if the schema is silent.
+        return 0.25 if default != 0.25 else 0.75
+    base = default if isinstance(default, int | float) else 0
+    value = base + 1
+    if high is not None and value > high:
+        value = base - 1
+    if low is not None and value < low:
+        value = low if low != default else (low + 1)
+    if value == default:
+        return NOTHING
+    return int(value) if kind == "integer" else value
+
+
+def _build_list(spec: dict[str, Any]) -> Json | _Nothing:
+    items = spec.get("items")
+    if not isinstance(items, dict):
+        return [PROBE_TEXT]
+    item = _build(items)
+    return NOTHING if item is NOTHING else [item]
+
+
+def _build_object(spec: dict[str, Any]) -> Json | _Nothing:
+    props = spec.get("properties")
+    if props:
+        built = {name: _build(sub) for name, sub in props.items()}
+        kept = {name: value for name, value in built.items() if value is not NOTHING}
+        # An empty object would look "kept" even if the class dropped it.
+        return kept or NOTHING
+    extra = spec.get("additionalProperties")
+    if isinstance(extra, dict):
+        value = _build(extra)
+        return NOTHING if value is NOTHING else {PROBE_KEY: value}
+    # A free-form map: any keys and values are allowed.
+    return {PROBE_KEY: PROBE_TEXT}
+
+
+def leaf_differences(
+    sent: Json, got: Json, path: str = "", baseline: Json = None
+) -> list[tuple[str, str, Json, Json]]:
+    """Compare a made-up value with what came back, field by field.
+
+    Args:
+        sent: The value that went in.
+        got: The value the class wrote out (``None`` when it wrote nothing).
+        path: Where we are inside the setting, such as ``position.yAxis``.
+        baseline: What the class writes when given nothing. A field that comes back
+            equal to this, but not equal to what went in, was ignored.
+
+    Returns:
+        One ``(path, outcome, sent, got)`` entry per leaf value, where the outcome is
+        ``kept``, ``changed`` or ``missing``.
+    """
+    if isinstance(sent, dict):
+        got_map = got if isinstance(got, dict) else {}
+        base_map = baseline if isinstance(baseline, dict) else {}
+        found: list[tuple[str, str, Json, Json]] = []
+        for key, value in sent.items():
+            sub = f"{path}.{key}" if path else str(key)
+            found.extend(
+                leaf_differences(value, got_map.get(key), sub, base_map.get(key))
+            )
+        return found
+    if isinstance(sent, list):
+        got_list = got if isinstance(got, list) else []
+        base_list = baseline if isinstance(baseline, list) else []
+        found = []
+        for index, value in enumerate(sent):
+            found.extend(
+                leaf_differences(
+                    value,
+                    got_list[index] if index < len(got_list) else None,
+                    f"{path}[{index}]",
+                    base_list[index] if index < len(base_list) else None,
+                )
+            )
+        return found
+    if got is None:
+        return [(path, MISSING, sent, got)]
+    if got == sent and isinstance(got, bool) == isinstance(sent, bool):
+        return [(path, KEPT, sent, got)]
+    if got == baseline:
+        return [(path, MISSING, sent, got)]
+    return [(path, CHANGED, sent, got)]
+
+
+def _pick(spec: Json, value: Json) -> dict[str, Any] | None:
+    """Pick the part of an ``anyOf`` or ``oneOf`` that fits a value.
+
+    Args:
+        spec: A schema entry.
+        value: The value it should describe.
+
+    Returns:
+        The matching entry, or ``None`` when no option fits.
+    """
+    if not isinstance(spec, dict):
+        return None
+    options = [o for o in spec.get("anyOf", []) + spec.get("oneOf", []) if o]
+    if not options:
+        return spec
+    wanted = {dict: "object", list: "array"}.get(type(value))
+    for option in options:
+        if isinstance(option, dict) and option.get("type") == wanted:
+            return option
+    return None
+
+
+def unknown_paths(value: Json, spec: Json, path: str = "") -> list[str]:
+    """Find fields the class wrote that the schema does not list.
+
+    Args:
+        value: What the class wrote.
+        spec: The schema entry for it.
+        path: Where we are, for the report.
+
+    Returns:
+        The paths of fields the schema has no entry for.
+    """
+    spec = _pick(spec, value)
+    if spec is None:
+        return []
+    if isinstance(value, dict):
+        props = spec.get("properties", {})
+        extra = spec.get("additionalProperties")
+        if not props and extra in (None, True):
+            return []  # a free-form map: any key is allowed
+        found: list[str] = []
+        for key, sub in value.items():
+            where = f"{path}.{key}" if path else str(key)
+            if key in props:
+                found.extend(unknown_paths(sub, props[key], where))
+            elif isinstance(extra, dict):
+                found.extend(unknown_paths(sub, extra, where))
+            elif extra is not True:
+                found.append(where)
+        return found
+    if isinstance(value, list) and isinstance(spec.get("items"), dict):
+        found = []
+        for item in value:
+            found.extend(unknown_paths(item, spec["items"], f"{path}[]"))
+        return found
+    return []
 
 
 @dataclass
@@ -135,13 +323,17 @@ class SettingResult:
         sent: The made-up value that was tried, if any.
         got: What the class wrote back, if anything.
         note: A short explanation for the report.
+        lost: Paths inside the setting that the class dropped.
+        altered: Paths inside the setting that came back different.
     """
 
     key: str
     group: str
-    sent: Any = None
-    got: Any = None
+    sent: Json = None
+    got: Json = None
     note: str = ""
+    lost: list[str] = field(default_factory=list)
+    altered: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -223,14 +415,28 @@ class DriftChecker:
         report = ChartReport(self.type_id, self.chart_class.__name__)
         specs = schema_for_type["properties"]["visualize"]["properties"]
         baseline = self.written({})
+        unknown = {
+            path
+            for key, value in baseline.items()
+            for path in (
+                unknown_paths(value, specs[key], key) if key in specs else [key]
+            )
+        }
         for key, spec in specs.items():
-            report.results.append(self._probe(key, spec, baseline))
-        report.unknown = sorted(set(baseline) - set(specs))
+            result, extra = self._probe(key, spec, baseline)
+            report.results.append(result)
+            unknown.update(extra)
+        report.unknown = sorted(unknown)
         return report
 
     def _probe(
         self, key: str, spec: dict[str, Any], baseline: dict[str, Any]
-    ) -> SettingResult:
+    ) -> tuple[SettingResult, list[str]]:
+        """Probe one setting.
+
+        Returns:
+            The result, and any fields inside it the schema does not list.
+        """
         usable, sent = probe_value(spec)
         if not usable:
             note = (
@@ -238,20 +444,31 @@ class DriftChecker:
                 if key in baseline
                 else "not written unless the class is given it"
             )
-            return SettingResult(key, NOT_PROBED, note=note)
+            return SettingResult(key, NOT_PROBED, note=note), []
         try:
             got = self.written({key: sent}).get(key)
         except Exception as error:  # noqa: BLE001 - report, never stop the sweep
-            return SettingResult(
+            result = SettingResult(
                 key, REJECTED, sent=sent, note=f"{type(error).__name__}"
             )
-        if got == sent:
-            return SettingResult(key, KEPT, sent=sent, got=got)
-        if key in baseline and got == baseline[key]:
-            return SettingResult(key, MISSING, sent=sent, got=got)
-        if got is None:
-            return SettingResult(key, MISSING, sent=sent, got=got)
-        return SettingResult(key, CHANGED, sent=sent, got=got)
+            return result, []
+        extra = unknown_paths(got, spec, key) if got is not None else []
+        leaves = leaf_differences(sent, got, "", baseline.get(key))
+        lost = [path for path, outcome, *_ in leaves if outcome == MISSING]
+        altered = [path for path, outcome, *_ in leaves if outcome == CHANGED]
+        kept = [path for path, outcome, *_ in leaves if outcome == KEPT]
+        if not lost and not altered:
+            group = KEPT
+        elif lost and not kept and not altered:
+            group = MISSING
+        elif lost:
+            group = PARTIAL
+        else:
+            group = CHANGED
+        result = SettingResult(
+            key, group, sent=sent, got=got, lost=lost, altered=altered
+        )
+        return result, extra
 
 
 def build_reports(
@@ -288,11 +505,20 @@ def print_reports(
     for report in reports:
         counts = ", ".join(f"{len(report.keys_in(g))} {g}" for g in GROUPS)
         print(f"{report.class_name} ({report.type_id}): {counts}")
-        listed = (MISSING, REJECTED, CHANGED, NOT_PROBED) if verbose else (MISSING,)
+        listed = (
+            (MISSING, PARTIAL, CHANGED, REJECTED, NOT_PROBED)
+            if verbose
+            else (MISSING, PARTIAL)
+        )
         for group in listed:
             keys = report.keys_in(group)
             if keys:
                 print(f"    {group}: {', '.join(keys)}")
+        for result in report.results:
+            if result.group == PARTIAL:
+                print(f"        {result.key} lost: {', '.join(result.lost)}")
+            if verbose and result.altered:
+                print(f"        {result.key} changed: {', '.join(result.altered)}")
         if report.unknown:
             print(f"    unknown to Datawrapper: {', '.join(report.unknown)}")
     if uncovered:
@@ -306,23 +532,27 @@ def main(argv: list[str] | None = None) -> int:
         argv: Command line words, without the program name.
 
     Returns:
-        0 normally. With ``--fail-on-missing``, 1 if any setting is missing.
+        0 normally. With ``--fail-on-missing``, 1 if any setting is missing or partial.
     """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--schema", help="a saved schema.json instead of downloading")
     parser.add_argument("--type", dest="only_type", help="check one chart type id")
     parser.add_argument(
-        "--verbose", action="store_true", help="also list changed, rejected, not probed"
+        "--verbose",
+        action="store_true",
+        help="also list changed, rejected, not probed and the changed fields",
     )
     parser.add_argument(
         "--fail-on-missing",
         action="store_true",
-        help="exit 1 if any setting is missing",
+        help="exit 1 if any setting is missing or partly missing",
     )
     args = parser.parse_args(argv)
     reports, uncovered = build_reports(load_schema(args.schema), args.only_type)
     print_reports(reports, uncovered, verbose=args.verbose)
-    if args.fail_on_missing and any(report.keys_in(MISSING) for report in reports):
+    if args.fail_on_missing and any(
+        report.keys_in(MISSING) or report.keys_in(PARTIAL) for report in reports
+    ):
         return 1
     return 0
 
