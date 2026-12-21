@@ -274,7 +274,6 @@ left out on purpose, so nobody needs to look into them again.
 | --- | --- | --- |
 | MultipleColumnChart | `tooltip-x-format` | No sample uses it. The library adds a setting only when a sample uses it or a live render shows it changes the picture; neither happened. |
 | ArrowChart | `valueLabelFormatPercentage` | No sample uses it, and no live render has shown it changes the picture. |
-| ScatterPlot | `custom-line` | No sample uses it, and no live render has shown it changes the picture. (The library does model the plural `custom-lines`.) |
 
 If a real sample ever uses one of these, model it then.
 

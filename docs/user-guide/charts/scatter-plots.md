@@ -70,7 +70,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `shape_column` | A column to choose the point shapes by. | `None` |
 | `label_column` | The column to label the points with. | `None` |
 | `x_log` | Put the x axis on a logarithmic scale. `y_log` does the same for y. | `False` |
-| `regression` | Draw a regression line. `regression_method` picks the kind. | `False` |
+| `regression` | Draw a regression line. `regression_method` picks the kind, and `"custom"` draws the line set by `custom_line`. | `False` |
+| `custom_line` | The two end points of a custom trend line, as a `ScatterCustomLine`. Only used with `regression_method="custom"`. | `None` |
 | `opacity` | How see-through the points are. | `1.0` |
 | `fixed_size` | The size of every point, when they are not sized by a column. `max_size` limits the largest. | `5` |
 | `auto_labels` | Label the points automatically. `add_labels` adds labels for particular values. | `True` |
@@ -195,6 +196,18 @@ chart.tooltip_body = (
 ```
 
 Charts made before Datawrapper changed its tooltips also carry the old tooltip in `chart.tooltip_legacy` (a dictionary with `title`, `body` and a `fields` entry for each data column). The library does not use it and does not draw it. It only keeps it, so a chart you read and save again does not lose it. Leave it alone on new charts.
+
+### Draw a custom trend line
+
+To draw a straight trend line between two points you choose, turn the trend line on, set the method to `"custom"` and give the two end points as `[x, y]` pairs. Set `unlimited` to `True` to run the line on past the two points to the edges of the plot.
+
+```python
+chart.regression = True
+chart.regression_method = "custom"
+chart.custom_line = dw.ScatterCustomLine(pt_from=(300, 30), pt_to=(40000, 80))
+```
+
+A plain dictionary works too: `chart.custom_line = {"pt-from": [300, 30], "pt-to": [40000, 80], "unlimited": True}`.
 
 ### Create the chart
 
