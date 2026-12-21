@@ -76,3 +76,16 @@ def test_stacked_column_sort_by_default_and_last():
 def test_stacked_column_sort_by_rejects_other_values():
     with pytest.raises(ValueError):
         StackedColumnChart(title="t", data=STACK_DATA, sort_by="middle")
+
+
+def test_arrow_loaded_percentage_format_can_be_reset_to_the_default():
+    """A chart loaded with "0.000%" sends the default after being set back."""
+    response = {
+        "id": "abc12",
+        "title": "t",
+        "type": "d3-arrow-plot",
+        "metadata": {"visualize": {"valueLabelFormatPercentage": "0.000%"}},
+    }
+    chart = ArrowChart(**ArrowChart.deserialize_model(response))
+    chart.value_label_format_percentage = "0.[0]%"
+    assert visualize(chart)["valueLabelFormatPercentage"] == "0.[0]%"
