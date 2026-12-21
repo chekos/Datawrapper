@@ -33,7 +33,6 @@ from datawrapper.charts.arrow import (
 from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
 from datawrapper.charts.dual_axis import DualAxisTextAnnotation, DualAxisValueLabels
-from datawrapper.charts.grouped_column import GroupedColumnRangeAnnotation
 from datawrapper.charts.line import AreaFill, Line
 from datawrapper.charts.models import RangeAnnotation, TextAnnotation
 from datawrapper.charts.models.text_annotations import RowTextAnnotation
@@ -160,7 +159,7 @@ CLASS_VALUE_OVERRIDES[("GroupedColumnChart", "text_annotations")] = [
     TextAnnotation(text="Note", x="2020", y=5, y_axis="y")
 ]
 CLASS_VALUE_OVERRIDES[("GroupedColumnChart", "range_annotations")] = [
-    GroupedColumnRangeAnnotation(
+    RangeAnnotation(
         type="x", x0="2019", x1="2020", y_axis="y", pattern={"type": "diagonal-up"}
     )
 ]

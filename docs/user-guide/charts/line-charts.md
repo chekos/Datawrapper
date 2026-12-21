@@ -174,6 +174,34 @@ chart = dw.LineChart(
 See the {doc}`extra models API reference <../api/models>` for the complete
 parameter list for `dw.Line`, `dw.LineSymbol`, and `dw.LineValueLabel`.
 
+## Stripes in a range annotation
+
+Every range annotation can fill its range with stripes instead of a flat color. Give it a
+`RangePattern` (or a dictionary with the same keys). `type` is `"diagonal-up"`,
+`"diagonal-down"` or `"solid"`; `width` and `gap` run from 1 to 20. Datawrapper draws the
+stripes only when the annotation's `display` is `"range"`.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.LineChart(
+    title="Stripes",
+    data=pd.DataFrame(
+        {"Year": ["2000", "2001", "2002", "2003"], "Value": [3, 5, 4, 6]}
+    ),
+    range_annotations=[
+        dw.RangeAnnotation(
+            x0="2001",
+            x1="2002",
+            color="#d55c00",
+            opacity=60,
+            pattern=dw.RangePattern(type="diagonal-up", width=3, gap=3),
+        )
+    ],
+)
+```
+
 ## The data
 
 The first column is the x axis, for example dates or categories, and every other column becomes a line. To use a different column for the x axis, name it with `x_column`.

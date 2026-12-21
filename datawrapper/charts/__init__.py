@@ -46,7 +46,6 @@ from .enums import (
 from .grouped_bar import GroupedBarChart
 from .grouped_column import (
     GroupedColumnChart,
-    GroupedColumnRangeAnnotation,
 )
 from .line import AreaFill, Line, LineChart, LineSymbol, LineValueLabel
 from .models import (
@@ -69,6 +68,7 @@ from .models import (
 )
 from .models.range_annotations import (
     RangeAnnotation,
+    RangePattern,
     XLineAnnotation,
     XRangeAnnotation,
     YLineAnnotation,
@@ -144,7 +144,6 @@ __all__ = (
     "GridLabelPosition",
     "GroupedBarChart",
     "GroupedColumnChart",
-    "GroupedColumnRangeAnnotation",
     "Line",
     "LineChart",
     "LineDash",
@@ -173,6 +172,7 @@ __all__ = (
     "Publish",
     "PublishBlocks",
     "RangeAnnotation",
+    "RangePattern",
     "RangePlot",
     "RegressionMethod",
     "ReplaceFlagsType",
