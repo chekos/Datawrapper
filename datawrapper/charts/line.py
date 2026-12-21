@@ -912,7 +912,6 @@ class LineChart(
             # Labels
             "stack-color-legend": self.stack_color_legend,
             "label-colors": self.label_colors,
-            "label-margin": self.label_margin,
             "value-labels-format": self.value_labels_format,
             "value-label-colors": self.value_label_colors,
             # Tooltips
@@ -933,6 +932,25 @@ class LineChart(
         }
 
         visualize.update(visualize_data)
+
+        # The label margin is Datawrapper's labelMargin object. The older
+        # "label-margin" number is deprecated, so it is never written by the
+        # library. Written when changed, already saved, or set on purpose (so a
+        # reset is sent). Once the object is written it replaces any older number
+        # saved on the chart (a stored 0 means automatic and is left alone).
+        if (
+            self.label_margin
+            or "labelMargin" in visualize
+            or "label_margin" in self.model_fields_set
+        ):
+            if visualize.get("label-margin"):
+                visualize.pop("label-margin")
+            margin = writable_section(visualize, "labelMargin")
+            if self.label_margin:
+                margin["custom"] = True
+                margin["size"] = self.label_margin
+            else:
+                margin["custom"] = False
         visualize.update(self._serialize_annotations())
 
         # Add line configurations
@@ -962,19 +980,17 @@ class LineChart(
         metadata = SettingsReader(api_response).section("metadata")
         visualize = metadata.section("visualize")
 
-        # Datawrapper's own definition saves the margin as an object, e.g.
-        # {"custom": true, "size": 150, "autoMobile": false}. A live check
-        # showed it moves the labels the same way as "label-margin". When the
-        # editor turned custom on, use its size so it is not lost on save.
-        label_margin = visualize.get_int("label-margin")
-        margin = visualize.section("labelMargin")
-        margin_size = margin.get_int("size")
-        if (
-            margin.get("custom") is True
-            and margin_size is not None
-            and not visualize.get("label-margin")
-        ):
-            label_margin = margin_size
+        # Datawrapper saves the margin as an object, e.g.
+        # {"custom": true, "size": 150, "autoMobile": false}. When custom is on,
+        # its size is the margin. A chart saved long ago has only the older
+        # "label-margin" number, which is read when the object is absent.
+        label_margin = None
+        if visualize.has("labelMargin"):
+            margin = visualize.section("labelMargin")
+            if margin.get("custom") is True:
+                label_margin = margin.get_int("size")
+        else:
+            label_margin = visualize.get_int("label-margin") or None
 
         # A color (text) or a palette index (a number)
         base_color = visualize.get_str("base-color")

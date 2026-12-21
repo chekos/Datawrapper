@@ -176,7 +176,7 @@ LIBRARY_ONLY_COUNTS = {
     "ArrowChart": 4,
     "RangePlot": 6,
     "ColumnChart": 7,
-    "LineChart": 6,
+    "LineChart": 5,
     "AreaChart": 6,
     "MultipleColumnChart": 7,
     "MultipleLineChart": 4,
