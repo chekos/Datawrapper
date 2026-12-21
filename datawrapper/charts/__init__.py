@@ -69,6 +69,7 @@ from .models import (
 from .models.range_annotations import (
     RangeAnnotation,
     RangePattern,
+    RowRangeAnnotation,
     XLineAnnotation,
     XRangeAnnotation,
     YLineAnnotation,
@@ -101,7 +102,7 @@ from .multiple_pie import MultiplePieChart
 from .pie import PieChart
 from .range_plot import RangePlot
 from .scatter import ScatterCustomLine, ScatterPlot
-from .split_bar import SplitBarChart, SplitBarTextAnnotation
+from .split_bar import SplitBarChart, SplitBarRangeAnnotation, SplitBarTextAnnotation
 from .stacked_bar import StackedBarChart
 from .stacked_column import (
     StackedColumnChart,
@@ -176,6 +177,7 @@ __all__ = (
     "RangePlot",
     "RegressionMethod",
     "ReplaceFlagsType",
+    "RowRangeAnnotation",
     "RowTextAnnotation",
     "ScatterAxisPosition",
     "ScatterCustomLine",
@@ -185,6 +187,7 @@ __all__ = (
     "ScatterSize",
     "Sharing",
     "SplitBarChart",
+    "SplitBarRangeAnnotation",
     "SplitBarTextAnnotation",
     "StackedBarChart",
     "StackedColumnChart",

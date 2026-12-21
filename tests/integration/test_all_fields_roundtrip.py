@@ -34,7 +34,11 @@ from datawrapper.charts.bar import BarOverlay
 from datawrapper.charts.base import BaseChart
 from datawrapper.charts.dual_axis import DualAxisTextAnnotation, DualAxisValueLabels
 from datawrapper.charts.line import AreaFill, Line
-from datawrapper.charts.models import RangeAnnotation, TextAnnotation
+from datawrapper.charts.models import (
+    RangeAnnotation,
+    RowRangeAnnotation,
+    TextAnnotation,
+)
 from datawrapper.charts.models.text_annotations import RowTextAnnotation
 from datawrapper.charts.multiple_column import (
     MultipleColumnPanel,
@@ -45,7 +49,10 @@ from datawrapper.charts.multiple_line import (
     MultipleLineAreaFill,
     MultipleLineSymbols,
 )
-from datawrapper.charts.split_bar import SplitBarTextAnnotation
+from datawrapper.charts.split_bar import (
+    SplitBarRangeAnnotation,
+    SplitBarTextAnnotation,
+)
 from tests.registry import CLASSES
 
 CHART_CLASSES: list[type[BaseChart]] = CLASSES
@@ -147,6 +154,18 @@ CLASS_VALUE_OVERRIDES[("DotPlot", "text_annotations")] = [
 CLASS_VALUE_OVERRIDES[("DotPlot", "range_annotations")] = [
     ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
 ]
+for _bar_class in (
+    "BarChart",
+    "StackedBarChart",
+    "GroupedBarChart",
+    "BulletBarChart",
+):
+    CLASS_VALUE_OVERRIDES[(_bar_class, "range_annotations")] = [
+        RowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
+    ]
+CLASS_VALUE_OVERRIDES[("SplitBarChart", "range_annotations")] = [
+    SplitBarRangeAnnotation(type="x", x0="2019", x1="2020", group="g", column="c")
+]
 for _bar_class in ("BarChart", "StackedBarChart"):
     CLASS_VALUE_OVERRIDES[(_bar_class, "text_annotations")] = [
         RowTextAnnotation(
@@ -206,6 +225,11 @@ for _class in CHART_CLASSES:
         "ArrowChart",
         "DotPlot",
         "RangePlot",
+        "BarChart",
+        "StackedBarChart",
+        "GroupedBarChart",
+        "BulletBarChart",
+        "SplitBarChart",
     ):
         CLASS_VALUE_OVERRIDES[(_class.__name__, "range_annotations")] = [
             RangeAnnotation(type="x", x0="2019", x1="2020")

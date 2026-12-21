@@ -6,6 +6,7 @@ from pydantic import ConfigDict, Field, field_validator
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
+from .models.range_annotations import RowRangeAnnotation
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
 from .models.text_annotations import RowTextAnnotation
 from .models.validators import choice_validator, pair_validator
@@ -72,6 +73,46 @@ class SplitBarTextAnnotation(RowTextAnnotation):
         position = super()._position()
         if self.plot is not None:
             position["plot"] = self.plot
+        if self.column is not None:
+            position["column"] = self.column
+        return position
+
+
+class SplitBarRangeAnnotation(RowRangeAnnotation):
+    """A range or line annotation on a split bar chart.
+
+    A split bar chart draws one panel for each data column, so on top of the
+    ``group`` of a :class:`~datawrapper.charts.RowRangeAnnotation` Datawrapper
+    places the annotation with the ``column`` it belongs to.
+
+    Examples:
+        >>> note = SplitBarRangeAnnotation(x0=2, x1=4, column="Women")
+        >>> note.serialize_model()["position"]
+        {'x0': 2, 'x1': 4, 'column': 'Women'}
+    """
+
+    position_keys: ClassVar[tuple[str, ...]] = (
+        *RowRangeAnnotation.position_keys,
+        "column",
+    )
+
+    #: The data column (panel) the annotation sits in
+    column: str | None = Field(
+        default=None,
+        description="The name of the data column (panel) the annotation sits in",
+    )
+
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block: the range plus ``group`` and ``column``.
+
+        Returns:
+            The position, without ``yAxis``.
+
+        Examples:
+            >>> SplitBarRangeAnnotation(x0=1, x1=2, column="Men")._position()
+            {'x0': 1, 'x1': 2, 'column': 'Men'}
+        """
+        position = super()._position()
         if self.column is not None:
             position["column"] = self.column
         return position
@@ -415,6 +456,26 @@ class SplitBarChart(
             for item in v or []
         ]
 
+    @field_validator("range_annotations", mode="before")
+    @classmethod
+    def convert_range_annotations(
+        cls, v: Sequence[SplitBarRangeAnnotation | JsonObject]
+    ) -> list[SplitBarRangeAnnotation]:
+        """Turn dictionaries into ``SplitBarRangeAnnotation`` objects.
+
+        Args:
+            v: Annotations, each a dictionary or a ``SplitBarRangeAnnotation``.
+
+        Returns:
+            The annotations, all as ``SplitBarRangeAnnotation`` objects.
+        """
+        return [
+            SplitBarRangeAnnotation.model_validate(item)
+            if isinstance(item, dict)
+            else item
+            for item in v or []
+        ]
+
     def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
@@ -485,7 +546,10 @@ class SplitBarChart(
 
         # Add annotations
         visualize.update(
-            self._serialize_annotations(text_annotation_class=SplitBarTextAnnotation)
+            self._serialize_annotations(
+                text_annotation_class=SplitBarTextAnnotation,
+                range_annotation_class=SplitBarRangeAnnotation,
+            )
         )
 
         # Add axes configuration to metadata
@@ -593,7 +657,9 @@ class SplitBarChart(
         init_data.update(cls._deserialize_group_by_column(shared))
         init_data.update(
             cls._deserialize_annotations(
-                shared, text_annotation_class=SplitBarTextAnnotation
+                shared,
+                text_annotation_class=SplitBarTextAnnotation,
+                range_annotation_class=SplitBarRangeAnnotation,
             )
         )
 
