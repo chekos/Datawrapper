@@ -750,6 +750,13 @@ class MultipleColumnChart(
         description="Whether to show tooltips synchronously across all panels",
     )
 
+    #: The format for the x values in tooltips
+    tooltip_x_format: DateFormat | NumberFormat | str | None = Field(
+        default=None,
+        alias="tooltip-x-format",
+        description="The format for the x values in tooltips. Left out unless set.",
+    )
+
     #: The format for the y-axis values in tooltips (use DateFormat or NumberFormat enum or custom format strings)
     tooltip_number_format: DateFormat | NumberFormat | str = Field(
         default="",
@@ -943,6 +950,9 @@ class MultipleColumnChart(
             or "stack_color_legend" in self.model_fields_set
         ):
             visualize["stack-color-legend"] = self.stack_color_legend
+
+        if self.tooltip_x_format is not None:
+            visualize["tooltip-x-format"] = self.tooltip_x_format
 
         # The overlap setting lives inside the value labels block written above
         writable_section(visualize, "valueLabels")["preventOverlap"] = (
@@ -1163,6 +1173,7 @@ class MultipleColumnChart(
                 "show_tooltips": visualize.get_bool("show-tooltips"),
                 "sync_multiple_tooltips": visualize.get_bool("syncMultipleTooltips"),
                 "tooltip_number_format": visualize.get_str("tooltip-number-format"),
+                "tooltip_x_format": visualize.get_str("tooltip-x-format"),
                 # Labels
                 "show_color_key": visualize.get_bool("show-color-key"),
                 "stack_color_legend": visualize.get_bool("stack-color-legend"),

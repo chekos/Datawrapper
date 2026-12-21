@@ -112,3 +112,23 @@ def test_rotate_labels_on_loads_and_is_saved(cls):
     chart = cls(**cls.deserialize_model(response))
     assert chart.rotate_labels == "on"
     assert _visualize(chart)["rotate-labels"] == "on"
+
+
+class TestTooltipXFormat:
+    def test_left_out_unless_set(self):
+        from datawrapper.charts import MultipleColumnChart
+
+        visualize = MultipleColumnChart(title="t").serialize_model()["metadata"][
+            "visualize"
+        ]
+        assert "tooltip-x-format" not in visualize
+
+    def test_written_and_read_back(self):
+        from datawrapper.charts import MultipleColumnChart
+
+        out = MultipleColumnChart(title="t", tooltip_x_format="YYYY").serialize_model()
+        assert out["metadata"]["visualize"]["tooltip-x-format"] == "YYYY"
+        loaded = MultipleColumnChart.deserialize_model(
+            out | {"type": "multiple-columns"}
+        )
+        assert loaded["tooltip_x_format"] == "YYYY"
