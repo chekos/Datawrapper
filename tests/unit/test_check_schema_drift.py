@@ -67,6 +67,13 @@ class TestProbeValue:
         spec = {"anyOf": [{"type": "null"}, {"type": "string"}]}
         assert drift.probe_value(spec) == (True, "probe-value")
 
+    def test_an_object_with_no_buildable_field_cannot_be_probed(self):
+        spec = {
+            "type": "object",
+            "properties": {"mode": {"enum": ["a"], "default": "a"}},
+        }
+        assert drift.probe_value(spec) == (False, None)
+
     def test_an_enum_with_only_the_default_cannot_be_probed(self):
         assert drift.probe_value({"enum": ["a"], "default": "a"}) == (False, None)
 
@@ -88,6 +95,14 @@ class TestLeafDifferences:
             ("b[0]", "kept"),
             ("b[1]", "missing"),
         ]
+
+    def test_a_field_that_comes_back_as_the_baseline_was_ignored(self):
+        found = drift.leaf_differences({"a": 1}, {"a": 0}, baseline={"a": 0})
+        assert found == [("a", "missing", 1, 0)]
+
+    def test_a_changed_field_that_is_not_the_baseline_stays_changed(self):
+        found = drift.leaf_differences({"a": 1}, {"a": 2}, baseline={"a": 0})
+        assert found == [("a", "changed", 1, 2)]
 
     def test_true_does_not_count_as_one(self):
         assert drift.leaf_differences(1, True)[0][1] == "changed"
@@ -145,6 +160,13 @@ class TestDriftChecker:
         )
         assert by_key["overlays"].group == drift.NOT_PROBED
         assert by_key["overlays"].note == "written on its own"
+
+    def test_a_setting_the_class_ignores_but_still_writes_is_missing(self):
+        # Declared as an integer, the class reads it as a boolean and ignores it.
+        _, by_key = self.results(
+            BarChart, "d3-bars", **{"sort-bars": {"type": "integer", "default": 0}}
+        )
+        assert by_key["sort-bars"].group == drift.MISSING
 
     def test_a_list_the_class_keeps_only_part_of_is_partial(self):
         # ColumnChart overlays keep type, from and to, but not "invisible".

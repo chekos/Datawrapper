@@ -194,7 +194,9 @@ def _build_object(spec: dict[str, Any]) -> Json | _Nothing:
     props = spec.get("properties")
     if props:
         built = {name: _build(sub) for name, sub in props.items()}
-        return {name: value for name, value in built.items() if value is not NOTHING}
+        kept = {name: value for name, value in built.items() if value is not NOTHING}
+        # An empty object would look "kept" even if the class dropped it.
+        return kept or NOTHING
     extra = spec.get("additionalProperties")
     if isinstance(extra, dict):
         value = _build(extra)
@@ -204,7 +206,7 @@ def _build_object(spec: dict[str, Any]) -> Json | _Nothing:
 
 
 def leaf_differences(
-    sent: Json, got: Json, path: str = ""
+    sent: Json, got: Json, path: str = "", baseline: Json = None
 ) -> list[tuple[str, str, Json, Json]]:
     """Compare a made-up value with what came back, field by field.
 
@@ -212,33 +214,43 @@ def leaf_differences(
         sent: The value that went in.
         got: The value the class wrote out (``None`` when it wrote nothing).
         path: Where we are inside the setting, such as ``position.yAxis``.
+        baseline: What the class writes when given nothing. A field that comes back
+            equal to this, but not equal to what went in, was ignored.
 
     Returns:
         One ``(path, outcome, sent, got)`` entry per leaf value, where the outcome is
         ``kept``, ``changed`` or ``missing``.
     """
     if isinstance(sent, dict):
-        if not isinstance(got, dict):
-            got = {}
+        got_map = got if isinstance(got, dict) else {}
+        base_map = baseline if isinstance(baseline, dict) else {}
         found: list[tuple[str, str, Json, Json]] = []
         for key, value in sent.items():
             sub = f"{path}.{key}" if path else str(key)
-            found.extend(leaf_differences(value, got.get(key), sub))
+            found.extend(
+                leaf_differences(value, got_map.get(key), sub, base_map.get(key))
+            )
         return found
     if isinstance(sent, list):
-        if not isinstance(got, list):
-            got = []
+        got_list = got if isinstance(got, list) else []
+        base_list = baseline if isinstance(baseline, list) else []
         found = []
         for index, value in enumerate(sent):
-            sub = f"{path}[{index}]"
             found.extend(
-                leaf_differences(value, got[index] if index < len(got) else None, sub)
+                leaf_differences(
+                    value,
+                    got_list[index] if index < len(got_list) else None,
+                    f"{path}[{index}]",
+                    base_list[index] if index < len(base_list) else None,
+                )
             )
         return found
     if got is None:
         return [(path, MISSING, sent, got)]
     if got == sent and isinstance(got, bool) == isinstance(sent, bool):
         return [(path, KEPT, sent, got)]
+    if got == baseline:
+        return [(path, MISSING, sent, got)]
     return [(path, CHANGED, sent, got)]
 
 
@@ -441,7 +453,7 @@ class DriftChecker:
             )
             return result, []
         extra = unknown_paths(got, spec, key) if got is not None else []
-        leaves = leaf_differences(sent, got)
+        leaves = leaf_differences(sent, got, "", baseline.get(key))
         lost = [path for path, outcome, *_ in leaves if outcome == MISSING]
         altered = [path for path, outcome, *_ in leaves if outcome == CHANGED]
         kept = [path for path, outcome, *_ in leaves if outcome == KEPT]
