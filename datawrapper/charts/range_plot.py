@@ -226,6 +226,13 @@ class RangePlot(
         description="The number format for value labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
     )
 
+    #: The number format for percentage-change labels (used when range_value_labels is "change")
+    value_label_format_percentage: str = Field(
+        default="0.[0]%",
+        alias="valueLabelFormatPercentage",
+        description="The number format for percentage-change labels. It is used when range_value_labels is 'change'.",
+    )
+
     #: The field you want to use for the value labels
     range_value_labels: str = Field(
         default="start",
@@ -444,6 +451,10 @@ class RangePlot(
             }
         )
 
+        # Written only when changed: a new chart does not store it
+        if self.value_label_format_percentage != "0.[0]%":
+            visualize["valueLabelFormatPercentage"] = self.value_label_format_percentage
+
         # Add axes section (separate from visualize) - only include non-None fields
         axes_dict: JsonObject = {}
         if self.start_column is not None:
@@ -528,6 +539,9 @@ class RangePlot(
                     # Labels & formatting
                     "range_value_labels": visualize.get_str("range-value-labels"),
                     "value_label_format": visualize.get_str("value-label-format"),
+                    "value_label_format_percentage": visualize.get_str(
+                        "valueLabelFormatPercentage"
+                    ),
                     "date_label_format": visualize.get_str("date-label-format"),
                     "label_alignment": visualize.get_str("label-alignment"),
                     "show_value_labels": visualize.get_bool("show-value-labels"),

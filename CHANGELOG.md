@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Range plots: the new `value_label_format_percentage` setting sets the number format of the
+  percentage labels (default `"0.[0]%"`). A live check showed `"0.000%"` changes the labels (#819).
+
 - Column charts: `x_grid_alignment` (`"baseline"` or `"bottom"`) sets where the x axis labels sit when
   the data has negative values, and `absolute_scale` keeps one shared scale across tabs. Stacked,
   multiple and grouped column charts take `x_grid_alignment` too, and multiple column charts take
