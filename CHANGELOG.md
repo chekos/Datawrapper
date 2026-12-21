@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Column charts: `x_grid_alignment` (`"baseline"` or `"bottom"`) sets where the x axis labels sit when
+  the data has negative values, and `absolute_scale` keeps one shared scale across tabs. Stacked,
+  multiple and grouped column charts take `x_grid_alignment` too, and multiple column charts take
+  `y_grid_label_all_columns`. Each was shown to change the picture in a live check (#819).
+
 - Dual axis charts: the new `sort_areas` setting (`"keep"`, `"asc"` or `"desc"`) sets the
   order of stacked areas from the bottom. It was found with `make schema-drift` and is read and
   written the same way as on area charts (#819).

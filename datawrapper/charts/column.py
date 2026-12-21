@@ -199,6 +199,13 @@ class ColumnChart(
         description="Whether or not to hide the tabs that switch between the views of a comparison. Only matters when compare is on.",
     )
 
+    #: Whether the tabs share one scale so column heights stay comparable
+    absolute_scale: bool = Field(
+        default=False,
+        alias="absolute-scale",
+        description="When several value columns are shown as reader-switchable tabs (see disable_tabs), use one shared scale across all tabs so column heights stay comparable. No effect when tabs are disabled or there is only one value column.",
+    )
+
     #: Colored bars or ranges drawn behind or over the columns
     overlays: list[BarOverlay | JsonObject] = Field(
         default_factory=list,
@@ -235,6 +242,13 @@ class ColumnChart(
         default="hover",
         alias="show-value-labels",
         description="Whether or not to show value labels",
+    )
+
+    #: Where the x axis labels sit when the data has negative values: along the zero line ("baseline") or at the bottom of the chart ("bottom")
+    x_grid_alignment: Literal["baseline", "bottom"] = Field(
+        default="baseline",
+        alias="xGridAlignment",
+        description="Where the x axis labels sit when the data has negative values. With baseline they sit along the zero line, with bottom they sit at the bottom of the chart.",
     )
 
     #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
@@ -507,8 +521,10 @@ class ColumnChart(
                     "differenceLabel": self.compare_difference_label,
                 },
                 "disable-tabs": self.disable_tabs,
+                "absolute-scale": self.absolute_scale,
                 "overlays": list[JsonValue](serialize_overlays(self.overlays)),
                 "rotate-labels": self.rotate_labels,
+                "xGridAlignment": self.x_grid_alignment,
                 **ValueLabels.serialize(
                     show=self.show_value_labels,
                     format_str=self.value_labels_format,
@@ -574,7 +590,9 @@ class ColumnChart(
                     "reverse_order": visualize.get_bool("reverse-order"),
                     "sort_values": visualize.get_bool("sort-values"),
                     "disable_tabs": visualize.get_bool("disable-tabs"),
+                    "absolute_scale": visualize.get_bool("absolute-scale"),
                     "rotate_labels": visualize.get_str("rotate-labels"),
+                    "x_grid_alignment": visualize.get_str("xGridAlignment"),
                     # Annotations
                     "highlighted_series": visualize.get_list("highlighted-series"),
                 }
