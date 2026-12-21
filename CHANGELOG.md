@@ -473,6 +473,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Line charts: a custom area fill saved with "use mixed colors" off and a negative color is no longer
+  written back with it switched on (#819).
+
 - Column and stacked column charts with the y axis labels off now save `placement` as `"outside"`,
   as Datawrapper does and as the grouped column chart already did, instead of an empty string that
   the schema does not allow (#819).
