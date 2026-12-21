@@ -112,6 +112,7 @@ These are the settings you are most likely to want. The reference below lists al
 |---|---|---|
 | `y_columns`, `y2_columns` | The series drawn against the left and the right axis, as lists of column names. | not set |
 | `other_mark_type`, `other_mark_axis` | How the series of one axis are drawn (`"column"`, `"line"` or `"area"`) and which axis (`"y"` or `"y2"`) that is. | `"column"`, `"y"` |
+| `sort_areas` | The order of stacked areas, from the bottom: `"keep"` (the order of the data columns), `"asc"` (smallest at the bottom) or `"desc"` (largest at the bottom). | `"keep"` |
 | `lines` | Settings for single series, as a dictionary of column name to Datawrapper's own settings (width, symbols, value labels, interpolation). | none |
 | `interpolation`, `interpolation_y2` | How lines are joined on each axis, such as `"linear"`, `"step"` or `"monotone-x"`. | `"linear"` |
 | `bar_padding` | The space between columns, as a percentage. | `60` |
@@ -130,7 +131,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `show_tooltips`, `tooltip_x_format` | Tooltips on hover and how the x value is formatted. | `True`, not set |
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges. A note can name the axis its y value belongs to with `y_axis` (`"y"` or `"y2"`), and `use_axis_color` (notes) takes that axis's color. | none |
 
-A few settings in the samples stay in `raw_metadata` without a field of their own: they appear with the same value in nearly every sample (`stack`, `stack-to-100`, `scale-y`, `rotate-labels`, `sort-areas`, `label-colors`, `totalsLabels`, and others), or in a single sample as left-overs that look like they came from a multiple lines chart (`gridLayout`, `panels`, `sort`, `symbols`). They are read and written back unchanged.
+A few settings in the samples stay in `raw_metadata` without a field of their own: they appear with the same value in nearly every sample (`stack`, `stack-to-100`, `scale-y`, `rotate-labels`, `label-colors`, `totalsLabels`, and others), or in a single sample as left-overs that look like they came from a multiple lines chart (`gridLayout`, `panels`, `sort`, `symbols`). They are read and written back unchanged.
 
 ## Reference
 

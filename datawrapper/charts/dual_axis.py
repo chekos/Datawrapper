@@ -221,6 +221,13 @@ class DualAxisChart(
         description="Which axis (y or y2) holds the columns drawn as other_mark_type",
     )
 
+    #: How the stacked areas are ordered, from bottom to top
+    sort_areas: Literal["keep", "asc", "desc"] = Field(
+        default="keep",
+        alias="sort-areas",
+        description="Stacking order of areas, from bottom to top: keep (the order of the data columns), asc (smallest area at the bottom) or desc (largest area at the bottom)",
+    )
+
     #
     # Marks
     #
@@ -598,6 +605,7 @@ class DualAxisChart(
                 # Columns and marks
                 "otherMarkType": self.other_mark_type,
                 "otherMarkAxis": self.other_mark_axis,
+                "sort-areas": self.sort_areas,
                 "bar-padding": self.bar_padding,
                 "interpolation": self.interpolation,
                 "interpolation-y2": self.interpolation_y2,
@@ -804,6 +812,7 @@ class DualAxisChart(
             {
                 "other_mark_type": visualize.get_str("otherMarkType"),
                 "other_mark_axis": visualize.get_str("otherMarkAxis"),
+                "sort_areas": visualize.get_str("sort-areas"),
                 "bar_padding": visualize.get_number("bar-padding"),
                 "interpolation": visualize.get_str("interpolation"),
                 "interpolation_y2": visualize.get_str("interpolation-y2"),
