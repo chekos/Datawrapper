@@ -89,7 +89,6 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
     },
     "ColumnChart": {
         "negativeColor.value": EMPTY_TEXT.format("null"),
-        "valueLabels.format": EMPTY_TEXT.format("null"),
         # The declared default is not what Datawrapper draws.
         "bar-padding": (
             "Definition says 60 but Datawrapper draws the equivalent of 30; "
@@ -106,7 +105,6 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
         ),
     },
     "GroupedColumnChart": {
-        "valueLabels.format": EMPTY_TEXT.format("null"),
         # The declared default is not what Datawrapper draws.
         "series-padding": (
             "Definition says 60 but a live render with nothing saved matches "
@@ -134,7 +132,6 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
     "MultipleColumnChart": {
         "negativeColor.value": EMPTY_TEXT.format("null"),
         "tooltip-number-format": EMPTY_TEXT.format("null"),
-        "valueLabels.format": EMPTY_TEXT.format("null"),
     },
     "DualAxisChart": {
         # The declared defaults are not what Datawrapper draws. A live render with

@@ -473,6 +473,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Loading a saved column chart and saving it again no longer changes its value labels. A chart with
+  value labels switched off keeps its `hover` setting instead of getting an empty one, and a chart
+  with no label format no longer gets an empty `format` added (#819).
 - Column and stacked column charts with the y axis labels off now save `placement` as `"outside"`,
   as Datawrapper does and as the grouped column chart already did, instead of an empty string that
   the schema does not allow (#819).

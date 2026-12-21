@@ -566,7 +566,7 @@ class TestMultipleColumnChartSerialization:
         serialized_off = chart_off.serialize_model()
         val_labels_off = serialized_off["metadata"]["visualize"]["valueLabels"]
 
-        assert val_labels_off["show"] == ""
+        assert val_labels_off["show"] == "hover"
         assert val_labels_off["enabled"] is False
         assert val_labels_off["placement"] == "outside"
 

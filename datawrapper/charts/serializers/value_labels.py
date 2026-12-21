@@ -41,7 +41,7 @@ class ValueLabels(BaseSerializer):
             >>> ValueLabels.serialize(
             ...     "hover", "", placement="outside", always=False, chart_type="column"
             ... )
-            {'valueLabels': {'show': 'hover', 'format': '', 'enabled': True, 'placement': 'outside'}}
+            {'valueLabels': {'show': 'hover', 'enabled': True, 'placement': 'outside'}}
             >>> ValueLabels.serialize(
             ...     "always",
             ...     "0.0a",
@@ -71,14 +71,17 @@ class ValueLabels(BaseSerializer):
             if always is None:
                 always = show == "always"
 
-            result = {
-                "valueLabels": {
-                    "show": show if show != "off" else "",
-                    "format": format_str,
-                    "enabled": show != "off",  # True for hover or always, False for off
-                    "placement": placement or "outside",
-                }
+            # Datawrapper only accepts "hover" or "always" for ``show``, so a chart
+            # that is off keeps the default "hover" next to ``enabled: False``.
+            labels: JsonObject = {
+                "show": show if show != "off" else "hover",
+                "enabled": show != "off",  # True for hover or always, False for off
+                "placement": placement or "outside",
             }
+            # A chart with no format stores none, so leave the key out
+            if format_str:
+                labels["format"] = format_str
+            result = {"valueLabels": labels}
 
             # Only include optional top-level fields when they have meaningful values
             # Note: We check for truthiness, not just None, to exclude empty strings

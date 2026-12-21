@@ -19,7 +19,6 @@ class TestValueLabelsSerialize:
             "valueLabels": {
                 "show": "hover",
                 "enabled": True,
-                "format": "",
                 "placement": "outside",
             }
         }
@@ -55,9 +54,8 @@ class TestValueLabelsSerialize:
         )
         assert result == {
             "valueLabels": {
-                "show": "",
+                "show": "hover",
                 "enabled": False,
-                "format": "",
                 "placement": "outside",
             }
         }
@@ -110,7 +108,6 @@ class TestValueLabelsDeserialize:
         visualize = {
             "valueLabels": {
                 "enabled": True,
-                "format": "",
                 "placement": "outside",
             }
         }

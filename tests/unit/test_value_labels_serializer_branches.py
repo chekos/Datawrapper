@@ -31,8 +31,7 @@ class TestSerialize:
         """Off writes a disabled nested object and no top-level extras."""
         assert ValueLabels.serialize("off", chart_type=chart_type) == {
             "valueLabels": {
-                "show": "",
-                "format": "",
+                "show": "hover",
                 "enabled": False,
                 "placement": "outside",
             }
