@@ -21,6 +21,10 @@ Annotations
    :members:
    :show-inheritance:
 
+.. autoclass:: RowRangeAnnotation
+   :members:
+   :show-inheritance:
+
 .. autoclass:: XRangeAnnotation
    :members:
    :show-inheritance:
@@ -173,6 +177,10 @@ A split bar chart draws one panel for each data column, so its text annotations 
 placed by the column they sit in, a row index and a row offset instead of by a y position.
 
 .. autoclass:: SplitBarTextAnnotation
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SplitBarRangeAnnotation
    :members:
    :show-inheritance:
 

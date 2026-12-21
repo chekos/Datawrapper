@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
+from .models.range_annotations import RowRangeAnnotation
 from .models.settings import (
     InitData,
     JsonValue,
@@ -209,6 +210,24 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         """
         return [
             RowTextAnnotation.model_validate(item) if isinstance(item, dict) else item
+            for item in v or []
+        ]
+
+    @field_validator("range_annotations", mode="before")
+    @classmethod
+    def convert_range_annotations(
+        cls, v: Sequence[RowRangeAnnotation | JsonObject]
+    ) -> list[RowRangeAnnotation]:
+        """Turn dictionaries into ``RowRangeAnnotation`` objects.
+
+        Args:
+            v: Annotations, each a dictionary or a ``RowRangeAnnotation``.
+
+        Returns:
+            The annotations, all as ``RowRangeAnnotation`` objects.
+        """
+        return [
+            RowRangeAnnotation.model_validate(item) if isinstance(item, dict) else item
             for item in v or []
         ]
 
@@ -504,7 +523,10 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
 
         # Add annotations
         visualize.update(
-            self._serialize_annotations(text_annotation_class=RowTextAnnotation)
+            self._serialize_annotations(
+                text_annotation_class=RowTextAnnotation,
+                range_annotation_class=RowRangeAnnotation,
+            )
         )
 
         # Add axes configuration to metadata
@@ -628,7 +650,9 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         init_data.update(cls._deserialize_group_by_column(shared))
         init_data.update(
             cls._deserialize_annotations(
-                shared, text_annotation_class=RowTextAnnotation
+                shared,
+                text_annotation_class=RowTextAnnotation,
+                range_annotation_class=RowRangeAnnotation,
             )
         )
 

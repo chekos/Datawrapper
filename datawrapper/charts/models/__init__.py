@@ -22,6 +22,7 @@ from .mixins import (
 from .range_annotations import (
     RangeAnnotation,
     RangePattern,
+    RowRangeAnnotation,
     XLineAnnotation,
     XRangeAnnotation,
     YLineAnnotation,
@@ -58,6 +59,7 @@ __all__ = [
     "PublishBlocks",
     "RangeAnnotation",
     "RangePattern",
+    "RowRangeAnnotation",
     "SettingsReader",
     "Sharing",
     "TextAnnotation",

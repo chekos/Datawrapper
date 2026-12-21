@@ -442,6 +442,41 @@ class RangeAnnotation(BaseModel):
         return result
 
 
+class RowRangeAnnotation(RangeAnnotation):
+    """A range or line annotation on a bar-like chart that groups its rows.
+
+    Bar charts draw one axis, so the range is between ``x0`` and ``x1``. On a
+    chart with several groups, ``group`` says which group of rows it is drawn in.
+
+    Examples:
+        >>> note = RowRangeAnnotation(x0=10, x1=20, group="South")
+        >>> note.serialize_model()["position"]
+        {'x0': 10, 'x1': 20, 'group': 'South'}
+    """
+
+    position_keys: ClassVar[tuple[str, ...]] = ("group",)
+
+    #: The group of rows the annotation is drawn in
+    group: str | None = Field(
+        default=None, description="The group of rows the annotation is drawn in"
+    )
+
+    def _position(self) -> JsonObject:
+        """Give the ``position`` block: the range plus ``group`` when set.
+
+        Returns:
+            The position, without ``yAxis``.
+
+        Examples:
+            >>> RowRangeAnnotation(x0=1, x1=2, group="A")._position()
+            {'x0': 1, 'x1': 2, 'group': 'A'}
+        """
+        position = super()._position()
+        if self.group is not None:
+            position["group"] = self.group
+        return position
+
+
 class XRangeAnnotation(RangeAnnotation):
     """A horizontal range annotation (shaded area between two x positions).
 

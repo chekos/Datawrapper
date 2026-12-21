@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Bar, stacked bar, grouped bar and bullet bar charts: range annotations now take `group`, the group of
+  rows the range is drawn in, as a new `RowRangeAnnotation`. Split bar charts use `SplitBarRangeAnnotation`,
+  which adds `column`. Live checks showed that `group` (on a bar chart) and `column` (on a split bar chart)
+  each move the range (#819).
+
 - Bar charts and stacked bar charts: text annotations now take `group`, `row_index` and `row_offset`
   (the shared `RowTextAnnotation`), as the grouped, bullet and split bar charts already did. `group`
   is also on `RowTextAnnotation` itself, so those charts take it too. Live checks on a bar chart showed
