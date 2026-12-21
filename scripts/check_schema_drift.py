@@ -114,6 +114,11 @@ CONTEXT_FIELDS: dict[str, frozenset[str]] = {
 # merged back in when it is written. The check removes that copy, so it cannot see this.
 KEPT_FROM_LOADED_CHART = frozenset({("sharing", "auto")})
 
+# Values Datawrapper treats as the same thing. A class may write the first form where
+# the probe sent the second, and that is not a gap. ``grid-lines`` on a grouped column
+# chart is written as "show" when on (as Datawrapper does) and read back from either.
+SAME_MEANING: dict[str, dict[str, Json]] = {"grid-lines": {"show": True}}
+
 PROBE_KEY = "probe-key"
 PROBE_TEXT = "probe-value"
 
@@ -509,6 +514,8 @@ class DriftChecker:
             )
             return result, []
         extra = unknown_paths(got, spec, key) if got is not None else []
+        if isinstance(got, str):
+            got = SAME_MEANING.get(key, {}).get(got, got)
         leaves = [
             leaf
             for leaf in leaf_differences(sent, got, "", baseline.get(key))

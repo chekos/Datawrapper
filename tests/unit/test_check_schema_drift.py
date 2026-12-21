@@ -108,6 +108,17 @@ class TestLeafDifferences:
         assert drift.leaf_differences(1, True)[0][1] == "changed"
 
 
+class TestSameMeaning:
+    def test_show_and_true_are_the_same_for_grid_lines(self):
+        # A grouped column chart writes "show" for an on grid, which is the baseline.
+        from datawrapper.charts.grouped_column import GroupedColumnChart
+
+        checker = drift.DriftChecker(GroupedColumnChart, "grouped-column-chart")
+        spec = {"anyOf": [{"type": "boolean"}, {"enum": ["show"]}], "default": "show"}
+        result, _ = checker._probe("grid-lines", spec, checker.written({}))
+        assert result.group == drift.KEPT
+
+
 class TestNotExpected:
     def checker(self, type_id="d3-lines"):
         return drift.DriftChecker(BarChart, type_id)
