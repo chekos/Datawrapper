@@ -27,6 +27,11 @@ Each setting ends up in one of these groups:
     No made-up value could be built (the schema gives too little to go on). The report
     says whether the class writes the setting out on its own.
 
+Read "missing" and "partial" as "cannot be set from Python", not as "lost on a round
+trip". A chart loaded from Datawrapper writes back every field it was given, including
+ones the class has no field for. Fields the schema ties to other chart types (for example
+``showInAllPlots`` outside multiple-plot charts) are not reported.
+
 Lists and objects are probed all the way down. The made-up value fills every field the
 schema describes, with one item in each list and one entry in each free-form map, and
 the result is compared field by field.
@@ -75,6 +80,37 @@ REJECTED = "rejected"
 NOT_PROBED = "not probed"
 PARTIAL = "partial"
 GROUPS = (KEPT, CHANGED, MISSING, PARTIAL, REJECTED, NOT_PROBED)
+
+# Fields the schema says belong to some chart types only. Where a class leaves one out
+# for a type it does not belong to, that is correct, so it is not reported.
+MULTI_PLOT = frozenset(
+    {"multiple-columns", "multiple-lines", "d3-multiple-pies", "d3-multiple-donuts"}
+)
+BAR_TYPES = frozenset(
+    {
+        "d3-bars",
+        "d3-bars-stacked",
+        "d3-bars-grouped",
+        "d3-bars-split",
+        "d3-bars-bullet",
+    }
+)
+ANNOTATION_SETTINGS = frozenset({"text-annotations", "range-annotations"})
+CONTEXT_FIELDS: dict[str, frozenset[str]] = {
+    "plot": MULTI_PLOT,
+    "showInAllPlots": MULTI_PLOT,
+    "group": BAR_TYPES,
+    "column": BAR_TYPES,
+    "rowIndex": BAR_TYPES,
+    "rowOffset": BAR_TYPES,
+    "useAxisColor": frozenset({"dual-axis"}),
+}
+
+# Fields the class leaves out of its own settings on purpose. A chart loaded from
+# Datawrapper still keeps them, because its saved copy of the original settings is
+# merged back in when it is written. The check removes that copy, so it cannot see this.
+KEPT_FROM_LOADED_CHART = frozenset({("sharing", "auto")})
+
 PROBE_KEY = "probe-key"
 PROBE_TEXT = "probe-value"
 
@@ -429,6 +465,23 @@ class DriftChecker:
         report.unknown = sorted(unknown)
         return report
 
+    def _not_expected(self, key: str, path: str) -> bool:
+        """True for a field this class is right to leave out.
+
+        Args:
+            key: The setting's name.
+            path: The field's path inside the setting.
+
+        Returns:
+            Whether the report should skip it.
+        """
+        if (key, path) in KEPT_FROM_LOADED_CHART:
+            return True
+        if key not in ANNOTATION_SETTINGS:
+            return False
+        types = CONTEXT_FIELDS.get(field_name(path))
+        return types is not None and self.type_id not in types
+
     def _probe(
         self, key: str, spec: dict[str, Any], baseline: dict[str, Any]
     ) -> tuple[SettingResult, list[str]]:
@@ -453,7 +506,11 @@ class DriftChecker:
             )
             return result, []
         extra = unknown_paths(got, spec, key) if got is not None else []
-        leaves = leaf_differences(sent, got, "", baseline.get(key))
+        leaves = [
+            leaf
+            for leaf in leaf_differences(sent, got, "", baseline.get(key))
+            if not self._not_expected(key, leaf[0])
+        ]
         lost = [path for path, outcome, *_ in leaves if outcome == MISSING]
         altered = [path for path, outcome, *_ in leaves if outcome == CHANGED]
         kept = [path for path, outcome, *_ in leaves if outcome == KEPT]
@@ -469,6 +526,18 @@ class DriftChecker:
             key, group, sent=sent, got=got, lost=lost, altered=altered
         )
         return result, extra
+
+
+def field_name(path: str) -> str:
+    """The last field name in a path such as ``[0].position.plot``.
+
+    Args:
+        path: A path inside a setting.
+
+    Returns:
+        The last name, without any list index.
+    """
+    return path.rsplit(".", 1)[-1].split("[", 1)[0]
 
 
 def build_reports(
