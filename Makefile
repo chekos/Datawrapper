@@ -8,7 +8,7 @@ COVERAGE_FAIL_UNDER ?= 80
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
-.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-example live-strays build-docs serve-docs hooks clean
+.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-example schema-drift live-strays build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -123,6 +123,9 @@ live-smoke: ## Run one chart through create, update, read back, publish and dele
 
 live-example: ## Run a docs page's example on the real service, publish it, save the PNG and print the embed code: make live-example LIVE_ARGS="range-plots" (add --detailed for a throwaway, --reuse-id ID to update a chart; needs DATAWRAPPER_ACCESS_TOKEN; uses API credits; not part of check, verify or test)
 	$(RUN) python scripts/make_example_chart.py --yes $(LIVE_ARGS)
+
+schema-drift: ## Compare Datawrapper's published settings list with what each chart class supports (needs the network, no token or credits; not part of check, verify or test)
+	$(RUN) python scripts/check_schema_drift.py $(DRIFT_ARGS)
 
 live-strays: ## List throwaway "(safe to delete)" charts; add LIVE_ARGS="--delete --yes" to remove them (needs DATAWRAPPER_ACCESS_TOKEN)
 	$(RUN) python scripts/live_find_strays.py $(LIVE_ARGS)

@@ -35,7 +35,7 @@ MUST_REQUIRE_YES = {
     "make_example_chart.py",
 }
 # Scripts that reach the API but only read, so they need no --yes.
-READ_ONLY = {"refresh_default_settings.py"}
+READ_ONLY = {"refresh_default_settings.py", "check_schema_drift.py"}
 # Not scripts that call the API themselves (the harness is the toolkit).
 TOOLKIT = {"live_harness.py"}
 
