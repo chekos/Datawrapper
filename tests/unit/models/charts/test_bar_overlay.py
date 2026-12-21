@@ -145,3 +145,32 @@ class TestBarOverlay:
             datawrapper.BarOverlay(to="sales", opacity=1.5)
         with pytest.raises(ValueError, match=r"Invalid opacity: -0\.1"):
             datawrapper.BarOverlay(to="sales", opacity=-0.1)
+
+
+class TestBarOverlayInvisible:
+    """The ``invisible`` flag hides an overlay and is only written when set."""
+
+    def test_invisible_true_is_written(self):
+        overlay = datawrapper.BarOverlay(to="sales", invisible=True)
+        assert overlay.model_dump(by_alias=True)["invisible"] is True
+
+    def test_invisible_unset_writes_no_key(self):
+        overlay = datawrapper.BarOverlay(to="sales")
+        assert overlay.invisible is None
+        assert "invisible" not in overlay.model_dump(by_alias=True)
+
+    def test_dict_form_validates(self):
+        from datawrapper.charts.overlays import serialize_overlays
+
+        saved = serialize_overlays([{"to": "sales", "invisible": False}])
+        assert saved[0]["invisible"] is False
+
+    def test_loaded_overlay_keeps_invisible(self):
+        from datawrapper.charts.overlays import (
+            deserialize_overlays,
+            serialize_overlays,
+        )
+
+        loaded = deserialize_overlays([{"to": "sales", "invisible": True}])
+        assert loaded[0].invisible is True
+        assert serialize_overlays(loaded)[0]["invisible"] is True

@@ -1,7 +1,14 @@
 from collections.abc import Sequence
 from typing import ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer,
+)
 
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
@@ -98,6 +105,26 @@ class BarOverlay(BaseModel):
         alias="labelDirectly",
         description="Whether or not to show the overlay directly on the bar",
     )
+
+    #: When true, the overlay is hidden. Left out of the saved chart unless set.
+    invisible: bool | None = Field(
+        default=None,
+        description="When true, the overlay is hidden",
+    )
+
+    @model_serializer(mode="wrap")
+    def _leave_out_unset_invisible(
+        self, handler: SerializerFunctionWrapHandler
+    ) -> dict[str, object]:
+        """Write ``invisible`` only when it is set.
+
+        Returns:
+            The overlay as a dictionary, without an unset ``invisible``.
+        """
+        data: dict[str, object] = handler(self)
+        if data.get("invisible") is None:
+            data.pop("invisible", None)
+        return data
 
 
 class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseChart):

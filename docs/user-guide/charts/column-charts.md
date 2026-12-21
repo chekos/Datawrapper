@@ -126,7 +126,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `reverse_order` | Reverse the order of the columns. | `False` |
 | `sort_values` | Sort the columns by their values. | `False` |
 | `compare` | Compare two columns of values. `compare_difference_label` labels the difference, and `disable_tabs` set to `False` shows the tabs that switch views. | `False` |
-| `overlays` | Colored bars or ranges behind or over the columns, as `BarOverlay` objects. | none |
+| `overlays` | Colored bars or ranges behind or over the columns, as `BarOverlay` objects. Set `invisible=True` on an overlay to hide it. | none |
 | `rotate_labels` | Turn the labels under the columns to fit (`"auto"`), always turn them (`"on"`) or keep them flat (`"off"`). | `"auto"` |
 | `x_grid_alignment` | Where the x axis labels sit when the data has negative values: `"baseline"` (along the zero line) or `"bottom"` (at the bottom of the chart). | `"baseline"` |
 | `absolute_scale` | When several value columns are shown as tabs (`disable_tabs` set to `False`), use one shared scale on every tab so column heights stay comparable. | `False` |
