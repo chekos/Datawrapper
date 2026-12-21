@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Multiple line charts: `independent_y_scales_extend_to_zero` extends every panel y axis to include zero
+  when `independent_y_scales` is on. It is left out unless you set it. A live check showed it changes the
+  picture (#819).
+
 - Line charts: custom area fills keep their `id` when a chart is loaded and saved again, and an
   `id` you set on `AreaFill` is written. It is left out unless set (#819).
 
