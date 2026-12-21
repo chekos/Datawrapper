@@ -125,6 +125,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `label_alignment` | Align the row labels to the `"left"` or `"right"`. | `"left"` |
 | `custom_range` | Fix the ends of the axis as a pair, such as `[0, 100]`. | `["", ""]` |
 | `force_grid` | Show the grid. `custom_grid_lines` sets where the lines go, as a list of numbers. | `False` |
+| `axis_label_format` | The number format of the grid labels, such as `"0,0.0"`, `"$0,0"` or `"0.0a"`. Only shows when the grid is on. | `None` (automatic) |
 | `tick_position` | Put the axis labels at the `"top"` or `"bottom"`. | `"top"` |
 | `replace_flags` | Replace country names or codes in the labels with flags (`"4x3"`, `"1x1"` or `"circle"`). | `"off"` |
 | `groups_column` | A column to group the clusters by. `group_by_column` switches the grouping on or off. | `None` |

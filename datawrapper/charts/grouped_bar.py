@@ -191,6 +191,13 @@ class GroupedBarChart(
         description="Set custom grid lines",
     )
 
+    #: The number format of the horizontal grid labels (automatic when not set)
+    axis_label_format: DateFormat | NumberFormat | str | None = Field(
+        default=None,
+        alias="axis-label-format",
+        description="Number format for the horizontal grid labels. When not set, Datawrapper formats them automatically.",
+    )
+
     #: The position of the ticks
     tick_position: Literal["top", "bottom"] = Field(
         default="top", alias="tick-position", description="The position of the ticks"
@@ -392,6 +399,14 @@ class GroupedBarChart(
         if self.show_category_labels is not None:
             visualize["show-category-labels"] = self.show_category_labels
 
+        # Written when set, already saved, or set on purpose (so a reset is sent)
+        if (
+            self.axis_label_format is not None
+            or "axis-label-format" in visualize
+            or "axis_label_format" in self.model_fields_set
+        ):
+            visualize["axis-label-format"] = self.axis_label_format
+
         # Add annotations
         visualize.update(
             self._serialize_annotations(text_annotation_class=RowTextAnnotation)
@@ -457,6 +472,8 @@ class GroupedBarChart(
                     # Horizontal axis
                     "force_grid": visualize.get_bool("force-grid"),
                     "tick_position": visualize.get_str("tick-position"),
+                    # Datawrapper saves "no format" as null
+                    "axis_label_format": visualize.get_str("axis-label-format"),
                     # Appearance
                     "base_color": base_color,
                     "rules": visualize.get_bool("rules"),
