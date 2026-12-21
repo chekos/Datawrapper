@@ -266,7 +266,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `show_value_labels` | Show value labels on the columns. | `"off"` |
 | `value_labels_prevent_overlap` | Hide value labels that would run into each other. | `True` |
 | `reverse_order` | Reverse the order of the columns in every panel. | `False` |
-| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`) or keep them flat (`"off"`). | `"auto"` |
+| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`), always turn them (`"on"`) or keep them flat (`"off"`). | `"auto"` |
 | `x_grid_labels` | Show the labels of the x axis. | `"on"` |
 | `y_grid_labels` | Where the y axis labels go: `"inside"`, `"outside"` or `"off"`. `y_grid_label_align` puts them on the `"left"` or `"right"`. | `"inside"` |
 | `negative_color` | A color for negative values, if you want one. | `None` |

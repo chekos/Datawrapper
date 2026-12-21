@@ -63,11 +63,11 @@ class TestDriftChecker:
         assert by_key["brand-new"].group == drift.MISSING
 
     def test_a_value_the_class_refuses_is_rejected(self):
-        # Datawrapper accepts "on"; ColumnChart only allows "auto" and "off".
-        spec = {"enum": ["auto", "on", "off"], "type": "string", "default": "auto"}
+        # ColumnChart only allows "auto", "on" and "off"; "sideways" is refused.
+        spec = {"enum": ["auto", "sideways"], "type": "string", "default": "auto"}
         _, by_key = self.results(ColumnChart, "column-chart", **{"rotate-labels": spec})
         assert by_key["rotate-labels"].group == drift.REJECTED
-        assert by_key["rotate-labels"].sent == "on"
+        assert by_key["rotate-labels"].sent == "sideways"
 
     def test_lists_are_not_probed_and_say_whether_the_class_writes_them(self):
         _, by_key = self.results(

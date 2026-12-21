@@ -404,6 +404,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Column, multiple column, stacked column, grouped column and waterfall charts now accept
+  `rotate_labels="on"`, a value Datawrapper allows. A chart saved in Datawrapper with the labels
+  always turned used to fail to load with a validation error (#818).
 - Grid lines and ticks read from Datawrapper now keep exactly the text Datawrapper
   saved. A value typed as `150e3` or `-20e3` used to be turned into `150000` and
   `-20000`, so a chart read and saved again no longer matched the original. This

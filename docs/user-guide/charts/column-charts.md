@@ -127,7 +127,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `sort_values` | Sort the columns by their values. | `False` |
 | `compare` | Compare two columns of values. `compare_difference_label` labels the difference, and `disable_tabs` set to `False` shows the tabs that switch views. | `False` |
 | `overlays` | Colored bars or ranges behind or over the columns, as `BarOverlay` objects. | none |
-| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`) or keep them flat (`"off"`). | `"auto"` |
+| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`), always turn them (`"on"`) or keep them flat (`"off"`). | `"auto"` |
 | `stack_color_legend` | Stack the color key entries on top of each other. | `False` |
 | `plot_height_mode` | Whether the plot height is fixed or a ratio. `plot_height_fixed` sets the fixed height. | `"fixed"` |
 | `y_grid_labels` | Where the labels of the y axis go. | `"outside"` |
