@@ -144,6 +144,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `show_range_ends`, `range_end_shape` | Draw a mark at each end, a `"circle"` or a `"line"`. | `True`, `"circle"` |
 | `range_value_labels` | Which value labels to show: `"start"`, `"both"` or `"diff"`. | `"start"` |
 | `value_label_format` | How the value labels are formatted, such as `"0a"`. | `"0,0.[00]"` |
+| `value_label_format_percentage` | How the labels are formatted when `range_value_labels` is `"change"` and they show a percentage, such as `"0.000%"` for +50.000%. | `"0.[0]%"` |
 | `sort_ranges`, `sort_by` | Sort the rows by `"start"`, `"end"` or `"diff"`. `reverse_order` flips the order. | `False`, `"start"` |
 | `range_extent`, `custom_range` | Fit the axis to the data, or fix its ends as a pair such as `[0, 100]`. | `"nice"`, `["", ""]` |
 | `custom_grid_lines`, `tick_position` | Where the grid lines go, and whether the axis labels sit at the `"top"` or `"bottom"`. | none, `"bottom"` |
