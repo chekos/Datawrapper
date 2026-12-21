@@ -1,6 +1,6 @@
 # Upgrading
 
-This page lists the changes in the next release (after 2.1.0) that can affect code you
+This page lists the changes in 3.0.0 (since 2.1.0) that can affect code you
 already have. The [changelog](../changelog.md) has the complete list.
 
 The changes come in three groups: [what you must change](#what-you-must-change) so
