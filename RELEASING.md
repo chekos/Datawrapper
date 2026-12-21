@@ -78,6 +78,37 @@ Releases publish to PyPI from the `release` job in
 `.github/workflows/continuous-deployment.yml`, authenticating with the
 `PYPI_API_TOKEN` repository secret.
 
+## Release Candidates
+
+Release candidates go to [TestPyPI](https://test.pypi.org/project/datawrapper/),
+not production PyPI. Tags containing `rc` (for example `2.1.0rc1`) are skipped by
+the production `release` job.
+
+1. With explicit human approval, tag the commit you want to test, for example
+   `2.1.0rc1`, and push the tag. CI runs the checks and tests; nothing is
+   published.
+2. With explicit human approval, open the Actions tab, run "Continuous
+   deployment" on that tag, and choose the `testpypi` target. The
+   `release-candidate` job uploads through the `testpypi` environment.
+3. Try it out from TestPyPI, resolving dependencies from PyPI:
+
+   ```sh
+   uv venv /tmp/datawrapper-rc
+   uv pip install --python /tmp/datawrapper-rc/bin/python \
+     --index-url https://test.pypi.org/simple/ \
+     --extra-index-url https://pypi.org/simple/ \
+     --index-strategy unsafe-best-match \
+     --prerelease allow datawrapper==2.1.0rc1
+   ```
+
+4. If it needs fixes, merge them and tag the next candidate (`2.1.0rc2`).
+   TestPyPI never accepts the same version twice.
+
+One-time setup (repository owner): on test.pypi.org add a trusted publisher for
+`datawrapper` (workflow `continuous-deployment.yml`, environment `testpypi`), and
+create a `testpypi` environment in the repository settings, ideally with
+required reviewers.
+
 ## Agent Boundaries
 
 Agents may update release documentation and run the checklist's validation
