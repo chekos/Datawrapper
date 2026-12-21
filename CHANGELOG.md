@@ -473,6 +473,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Column and stacked column charts with the y axis labels off now save `placement` as `"outside"`,
+  as Datawrapper does and as the grouped column chart already did, instead of an empty string that
+  the schema does not allow (#819).
 - Column, multiple column, stacked column, grouped column and waterfall charts now accept
   `rotate_labels="on"`, a value Datawrapper allows. A chart saved in Datawrapper with the labels
   always turned used to fail to load with a validation error (#818).
