@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Scatter plots: `hover_highlight` (default `True`), which makes the legend highlight the
+  matching points when a reader hovers over it. All five scatter samples store it (#831).
+
 - Arrow charts: `value_label_format_percentage`, `show_color_key` and `stack_color_legend`.
   Stacked column charts: `sort_by` (`"first"` or `"last"`). Live checks showed each one changes
   the picture (#819).

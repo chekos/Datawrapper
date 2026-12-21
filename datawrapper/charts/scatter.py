@@ -223,6 +223,13 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="Whether to stack the color key and the size legend on top of one another instead of side by side",
     )
 
+    #: Whether the legend is interactive and highlights the matching points on hover
+    hover_highlight: bool = Field(
+        default=True,
+        alias="hover-highlight",
+        description="Whether hovering over the legend highlights the matching points in the chart",
+    )
+
     #: Whether to show the color key
     show_color_key: bool = Field(
         default=False,
@@ -670,6 +677,14 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
             # Held as plain objects so tuples are accepted; they save as lists.
             tooltip["legacy"] = cast("JsonObject", self.tooltip_legacy)
 
+        # Written when changed, already saved, or set on purpose (so a reset is sent)
+        if (
+            not self.hover_highlight
+            or "hover-highlight" in visualize
+            or "hover_highlight" in self.model_fields_set
+        ):
+            visualize["hover-highlight"] = self.hover_highlight
+
         # Add chart specific properties to visualize section
         visualize.update(
             {
@@ -882,6 +897,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
                 "color_outline": visualize.get_str("color-outline"),
                 "show_color_key": visualize.get_bool("show-color-key"),
                 "stack_color_legend": visualize.get_bool("stack-color-legend"),
+                "hover_highlight": visualize.get_bool("hover-highlight"),
             }
         )
 
