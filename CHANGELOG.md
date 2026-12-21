@@ -484,6 +484,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Loading a saved column chart and saving it again no longer changes its value labels. A chart with
+  value labels switched off keeps its `hover` setting instead of getting an empty one, and a chart
+  with no label format no longer gets an empty `format` added. To clear a format on purpose, set
+  `value_labels_format=""` and it is written as empty (#819).
+
 - Line charts: a custom area fill saved with "use mixed colors" off and a negative color is no longer
   written back with it switched on (#819).
 

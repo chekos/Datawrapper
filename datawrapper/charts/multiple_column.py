@@ -920,6 +920,7 @@ class MultipleColumnChart(
                 self.value_labels_format,
                 placement=self.value_labels_placement,
                 chart_type="multiple-column",
+                clear_format="value_labels_format" in self.model_fields_set,
             ),
             "xGridLabelAllColumns": self.x_grid_label_all,
             "yGridLabelAllColumns": self.y_grid_label_all_columns,

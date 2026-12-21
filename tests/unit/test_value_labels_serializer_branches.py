@@ -31,8 +31,7 @@ class TestSerialize:
         """Off writes a disabled nested object and no top-level extras."""
         assert ValueLabels.serialize("off", chart_type=chart_type) == {
             "valueLabels": {
-                "show": "",
-                "format": "",
+                "show": "hover",
                 "enabled": False,
                 "placement": "outside",
             }
@@ -131,10 +130,9 @@ class TestDeserialize:
         assert result["value_labels_format"] == "0.0"
 
     def test_column_missing_object_uses_defaults(self) -> None:
-        """No nested object at all gives hover, empty format, outside placement."""
+        """No nested object at all gives hover and outside placement, and no format."""
         assert ValueLabels.deserialize({}, chart_type="column") == {
             "show_value_labels": "hover",
-            "value_labels_format": "",
             "value_labels_placement": "outside",
         }
 
@@ -143,7 +141,6 @@ class TestDeserialize:
         api = {"valueLabels": "oops", "value-labels-always": True}
         assert ValueLabels.deserialize(api, chart_type="column") == {
             "show_value_labels": "always",
-            "value_labels_format": "",
             "value_labels_placement": "outside",
         }
 

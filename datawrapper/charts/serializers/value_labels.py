@@ -22,6 +22,7 @@ class ValueLabels(BaseSerializer):
         alignment: str | None = None,
         always: bool | None = None,
         chart_type: str = "column",
+        clear_format: bool = False,
     ) -> JsonObject:
         """Convert Python value label config to API format.
 
@@ -33,6 +34,9 @@ class ValueLabels(BaseSerializer):
             always: Whether labels are always shown (value-labels-always field) - for column charts
                    If None, will be derived from show parameter for column charts
             chart_type: Type of chart ("column", "multiple-column", "bar", "line", "arrow", "stacked-bar")
+            clear_format: Write an empty ``format`` for column charts when the format is
+                   empty, so an update can clear a format saved earlier. Pass ``True``
+                   when the format was set on purpose.
 
         Returns:
             Dictionary in appropriate API format for the chart type (with None values filtered out)
@@ -41,7 +45,7 @@ class ValueLabels(BaseSerializer):
             >>> ValueLabels.serialize(
             ...     "hover", "", placement="outside", always=False, chart_type="column"
             ... )
-            {'valueLabels': {'show': 'hover', 'format': '', 'enabled': True, 'placement': 'outside'}}
+            {'valueLabels': {'show': 'hover', 'enabled': True, 'placement': 'outside'}}
             >>> ValueLabels.serialize(
             ...     "always",
             ...     "0.0a",
@@ -49,7 +53,7 @@ class ValueLabels(BaseSerializer):
             ...     always=True,
             ...     chart_type="column",
             ... )
-            {'valueLabels': {'show': 'always', 'format': '0.0a', 'enabled': True, 'placement': 'outside'}, 'value-label-format': '0.0a', 'value-labels-always': True}
+            {'valueLabels': {'show': 'always', 'enabled': True, 'placement': 'outside', 'format': '0.0a'}, 'value-label-format': '0.0a', 'value-labels-always': True}
             >>> ValueLabels.serialize(True, "0.0a", alignment="left", chart_type="bar")
             {'show-value-labels': True, 'value-label-format': '0.0a', 'value-label-alignment': 'left'}
         """
@@ -71,14 +75,17 @@ class ValueLabels(BaseSerializer):
             if always is None:
                 always = show == "always"
 
-            result = {
-                "valueLabels": {
-                    "show": show if show != "off" else "",
-                    "format": format_str,
-                    "enabled": show != "off",  # True for hover or always, False for off
-                    "placement": placement or "outside",
-                }
+            # Datawrapper only accepts "hover" or "always" for ``show``, so a chart
+            # that is off keeps the default "hover" next to ``enabled: False``.
+            labels: JsonObject = {
+                "show": show if show != "off" else "hover",
+                "enabled": show != "off",  # True for hover or always, False for off
+                "placement": placement or "outside",
             }
+            # A chart with no format stores none, so leave the key out
+            if format_str or clear_format:
+                labels["format"] = format_str
+            result = {"valueLabels": labels}
 
             # Only include optional top-level fields when they have meaningful values
             # Note: We check for truthiness, not just None, to exclude empty strings
@@ -171,8 +178,10 @@ class ValueLabels(BaseSerializer):
 
             result["show_value_labels"] = show
 
-            # Always include format and placement
-            result["value_labels_format"] = value_labels.get_str("format", "")
+            # A chart saved with no format keeps the field unset, so it is left out
+            # again when the chart is saved
+            if value_labels.has("format"):
+                result["value_labels_format"] = value_labels.get_str("format", "")
             result["value_labels_placement"] = value_labels.get_str(
                 "placement", "outside"
             )
