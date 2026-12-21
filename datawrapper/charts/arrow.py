@@ -499,10 +499,11 @@ class ArrowChart(
             }
         )
 
-        # Written when changed, or when the chart already has a saved value to replace
+        # Written when changed, already saved, or set on purpose (so a reset is sent)
         if (
             self.value_label_format_percentage != "0.[0]%"
             or "valueLabelFormatPercentage" in visualize
+            or "value_label_format_percentage" in self.model_fields_set
         ):
             visualize["valueLabelFormatPercentage"] = self.value_label_format_percentage
 
