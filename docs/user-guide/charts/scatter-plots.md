@@ -78,6 +78,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `label_format` | How point labels are formatted when the label column holds numbers or dates. | `"auto"` |
 | `symbol` | Which shape each category gets when the shape comes from a column. | `{}` |
 | `stack_color_legend` | Stack the color key and size legend on top of one another. | `False` |
+| `hover_highlight` | Hovering over the legend highlights the matching points. | `True` |
 | `tooltip_enabled` | Show a tooltip when you hover over a point. | `True` |
 | `category_labels` | Names to show in the color key instead of the category names, as a dictionary of name to label. | none |
 | `category_order` | The order of the categories in the color key, as a list of names. | none |
