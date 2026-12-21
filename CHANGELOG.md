@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Dual axis charts: the new `sort_areas` setting (`"keep"`, `"asc"` or `"desc"`) sets the
+  order of stacked areas from the bottom. It was found with `make schema-drift` and is read and
+  written the same way as on area charts (#819).
+
 - Newer settings Datawrapper now lists for existing types, found when the saved defaults were refreshed from the workspace endpoint (#810). Pie, donut, multiple pie, multiple donut and election donut charts take `group_color`, the color of the slice that holds the grouped rest. Election donut charts also take `donut_shape`, `color_by_column` and the majority line (`majority_line_enabled`, `majority_line_label`, `majority_line_show_label`, `majority_line_show_value`). Each is saved only when set, so existing charts save exactly as before. All of them were drawn live. `group_color` shows only when the slice colors come from a color map (`color_category` with `color_by_column` on). `donut_shape` takes `"extended-arc"` (the default) or `"semicircle"` (a flat bottom edge); about 30 other names drew the default. Datawrapper's `datasetType` default for multiple lines changed from `wide` to `auto`: with long-format data, `auto` splits the series into panels and `wide` draws one garbled line, so leaving `dataset_type` unset is right.
 
 - Dual axis charts: the new `DualAxisChart` class for Datawrapper's `dual-axis` type (data
