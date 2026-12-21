@@ -1,6 +1,7 @@
+import contextlib
 from typing import Any, Literal, cast
 
-from pydantic import ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from .base import BaseChart
 from .enums import (
@@ -25,6 +26,64 @@ from .models.settings import (
 from .models.text_annotations import StoredConnectorTextAnnotation
 from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import ColorCategory, CustomRange, PlotHeight
+
+
+class ScatterCustomLine(BaseModel):
+    """The two end points of a custom trend line, for the Datawrapper API's 'custom-line' attribute.
+
+    Datawrapper draws the line when ``ScatterPlot.regression`` is on and
+    ``ScatterPlot.regression_method`` is ``"custom"``.
+
+    Examples:
+        >>> line = ScatterCustomLine(pt_from=(1, 2), pt_to=(6, 10))
+        >>> line.pt_to
+        (6, 10)
+        >>> line.unlimited
+        False
+    """
+
+    model_config = ConfigDict(
+        populate_by_name=True,
+        strict=True,
+        json_schema_extra={"examples": [{"pt_from": [1, 1], "pt_to": [6, 10]}]},
+    )
+
+    #: Where the line starts, as an x value and a y value
+    pt_from: tuple[str | int | float, str | int | float] = Field(
+        default=("", ""),
+        alias="pt-from",
+        description="Where the line starts, as an x value and a y value",
+    )
+
+    #: Where the line ends, as an x value and a y value
+    pt_to: tuple[str | int | float, str | int | float] = Field(
+        default=("", ""),
+        alias="pt-to",
+        description="Where the line ends, as an x value and a y value",
+    )
+
+    #: Whether the line runs on past its two end points to the edges of the plot
+    unlimited: bool = Field(
+        default=False,
+        description="Whether the line runs on past its two end points to the edges of the plot",
+    )
+
+    @field_validator("pt_from", "pt_to", mode="before")
+    @classmethod
+    def points_from_lists(cls, value: object) -> object:
+        """Accept a list, which is how Datawrapper saves a point, as a pair.
+
+        Args:
+            value: The point as given.
+
+        Returns:
+            A tuple when a list was given, otherwise the value unchanged.
+
+        Examples:
+            >>> ScatterCustomLine.points_from_lists([1, 2])
+            (1, 2)
+        """
+        return tuple(value) if isinstance(value, list) else value
 
 
 class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart):
@@ -468,6 +527,13 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="The regression method to use",
     )
 
+    #: The end points of a custom trend line
+    custom_line: ScatterCustomLine | None = Field(
+        default=None,
+        alias="custom-line",
+        description="The two end points of a custom trend line. Datawrapper draws it when regression is on and regression_method is 'custom'. Takes a ScatterCustomLine or a dictionary such as {'pt-from': [1, 1], 'pt-to': [6, 10]}",
+    )
+
     #
     # Appearance
     #
@@ -509,6 +575,26 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     )
     check_opacity = range_validator("opacity", minimum=0, maximum=1)
     check_ranges = pair_validator("x_range", "y_range")
+
+    @field_validator("custom_line", mode="before")
+    @classmethod
+    def custom_line_from_dict(cls, value: object) -> object:
+        """Turn a plain dictionary into a ``ScatterCustomLine``.
+
+        Args:
+            value: The custom line as given.
+
+        Returns:
+            A ``ScatterCustomLine`` when a dictionary was given, otherwise the
+            value unchanged.
+
+        Examples:
+            >>> ScatterPlot.custom_line_from_dict({"pt-to": [6, 10]}).pt_to
+            (6, 10)
+        """
+        if isinstance(value, dict):
+            return ScatterCustomLine.model_validate(value)
+        return value
 
     #
     # Annotations
@@ -684,6 +770,14 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
             or "hover_highlight" in self.model_fields_set
         ):
             visualize["hover-highlight"] = self.hover_highlight
+
+        # Written only when set (a chart read back from Datawrapper sets it)
+        if self.custom_line is not None:
+            visualize["custom-line"] = {
+                "pt-from": [*self.custom_line.pt_from],
+                "pt-to": [*self.custom_line.pt_to],
+                "unlimited": self.custom_line.unlimited,
+            }
 
         # Add chart specific properties to visualize section
         visualize.update(
@@ -984,6 +1078,11 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
             }
         )
         init_data["symbol"] = visualize.get_dict("symbol", {})
+        custom_line = visualize.get_dict("custom-line")
+        if custom_line is not None:
+            # Points that are not text or numbers can only be bad API data
+            with contextlib.suppress(ValidationError):
+                init_data["custom_line"] = ScatterCustomLine.model_validate(custom_line)
         return init_data
 
     @classmethod

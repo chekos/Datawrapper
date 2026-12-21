@@ -43,6 +43,14 @@ class TestProbeValue:
         spec = {"type": "array", "items": {"type": "boolean", "default": False}}
         assert drift.probe_value(spec) == (True, [True])
 
+    def test_a_pair_gets_one_value_for_each_position(self):
+        spec = {
+            "type": "array",
+            "items": [{"type": "number"}, {"type": "string"}],
+            "minItems": 2,
+        }
+        assert drift.probe_value(spec) == (True, [1, "probe-value"])
+
     def test_an_object_gets_every_field_it_lists(self):
         spec = {
             "type": "object",

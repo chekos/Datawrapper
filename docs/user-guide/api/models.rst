@@ -53,6 +53,14 @@ You can also build them yourself, to write such a block back as it was stored.
    :members:
    :show-inheritance:
 
+Scatter Plot Custom Lines
+-------------------------
+.. currentmodule:: datawrapper.charts.scatter
+
+.. autoclass:: ScatterCustomLine
+   :members:
+   :show-inheritance:
+
 Multiple Column Panels
 ----------------------
 .. currentmodule:: datawrapper.charts.multiple_column

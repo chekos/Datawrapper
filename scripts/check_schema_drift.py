@@ -228,6 +228,10 @@ def _build_number(spec: dict[str, Any], kind: str) -> Json | _Nothing:
 
 def _build_list(spec: dict[str, Any]) -> Json | _Nothing:
     items = spec.get("items")
+    if isinstance(items, list) and items:
+        # A pair such as [x, y]: the schema lists one entry for each position
+        built = [_build(entry) for entry in items]
+        return NOTHING if any(entry is NOTHING for entry in built) else built
     if not isinstance(items, dict):
         return [PROBE_TEXT]
     item = _build(items)

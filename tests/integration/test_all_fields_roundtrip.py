@@ -24,7 +24,7 @@ import pandas as pd
 import pytest
 from pydantic import BaseModel
 
-from datawrapper.charts import AreaChart
+from datawrapper.charts import AreaChart, ScatterCustomLine
 from datawrapper.charts.arrow import (
     ArrowRangeAnnotation,
     ArrowTextAnnotation,
@@ -78,6 +78,7 @@ VALUE_OVERRIDES: dict[str, Any] = {
     "negative_color": "#aa0000",
     "language": "fr-FR",
     "overlays": [BarOverlay(to_column="b")],
+    "custom_line": ScatterCustomLine(pt_from=(1, 2), pt_to=("a", 4), unlimited=True),
     "lines": [Line(column="b", title="Bee")],
     "area_fills": [AreaFill(from_column="b", to_column="c")],
     "custom_area_fills": [AreaFill(from_column="b", to_column="c")],

@@ -117,6 +117,8 @@ class RegressionMethod(str, Enum):
         EXPONENTIAL: Exponential regression
         LOGARITHMIC: Logarithmic regression
         POWER: Power regression
+        CUSTOM: A straight line between two points you choose, set with
+            ``ScatterPlot.custom_line``
 
     Examples:
         >>> from datawrapper.charts import ScatterPlot, RegressionMethod
@@ -131,3 +133,4 @@ class RegressionMethod(str, Enum):
     EXPONENTIAL = "exponential"
     LOGARITHMIC = "logarithmic"
     POWER = "power"
+    CUSTOM = "custom"

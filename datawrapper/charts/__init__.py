@@ -100,7 +100,7 @@ from .multiple_line import (
 from .multiple_pie import MultiplePieChart
 from .pie import PieChart
 from .range_plot import RangePlot
-from .scatter import ScatterPlot
+from .scatter import ScatterCustomLine, ScatterPlot
 from .split_bar import SplitBarChart, SplitBarTextAnnotation
 from .stacked_bar import StackedBarChart
 from .stacked_column import (
@@ -178,6 +178,7 @@ __all__ = (
     "ReplaceFlagsType",
     "RowTextAnnotation",
     "ScatterAxisPosition",
+    "ScatterCustomLine",
     "ScatterGridLines",
     "ScatterPlot",
     "ScatterShape",

@@ -16,6 +16,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (for example `"0,0.0"`, `"$0,0"` or `"0.0a"`). It is left out unless you set it. Live checks
   showed each of those formats changes the labels (#819).
 
+- Scatter plots: `custom_line` sets the two end points of a custom trend line, as a new
+  `ScatterCustomLine` (or a plain dictionary), and `RegressionMethod.CUSTOM` selects it.
+  A live check showed that different end points draw different lines (#819).
+
 - Scatter plots: `hover_highlight` (default `True`), which makes the legend highlight the
   matching points when a reader hovers over it. All five scatter samples store it (#831).
 
