@@ -451,8 +451,11 @@ class RangePlot(
             }
         )
 
-        # Written only when changed: a new chart does not store it
-        if self.value_label_format_percentage != "0.[0]%":
+        # Written when changed, or when the chart already has a saved value to replace
+        if (
+            self.value_label_format_percentage != "0.[0]%"
+            or "valueLabelFormatPercentage" in visualize
+        ):
             visualize["valueLabelFormatPercentage"] = self.value_label_format_percentage
 
         # Add axes section (separate from visualize) - only include non-None fields

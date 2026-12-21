@@ -48,3 +48,10 @@ def test_value_is_read_back():
 def test_missing_key_keeps_default():
     chart = read_back({"visualize": {"range-value-labels": "change"}})
     assert chart.value_label_format_percentage == "0.[0]%"
+
+
+def test_loaded_format_can_be_reset_to_the_default():
+    """A chart loaded with "0.000%" sends the default after being set back."""
+    chart = read_back({"visualize": {"valueLabelFormatPercentage": "0.000%"}})
+    chart.value_label_format_percentage = "0.[0]%"
+    assert visualize(chart)["valueLabelFormatPercentage"] == "0.[0]%"
