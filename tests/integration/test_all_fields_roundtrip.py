@@ -147,6 +147,12 @@ CLASS_VALUE_OVERRIDES[("DotPlot", "text_annotations")] = [
 CLASS_VALUE_OVERRIDES[("DotPlot", "range_annotations")] = [
     ArrowRangeAnnotation(type="x", x0="2019", x1="2020", group="g")
 ]
+for _bar_class in ("BarChart", "StackedBarChart"):
+    CLASS_VALUE_OVERRIDES[(_bar_class, "text_annotations")] = [
+        RowTextAnnotation(
+            text="Note", x="2020", y_axis="y", group="g", row_index=1, row_offset=-2
+        )
+    ]
 CLASS_VALUE_OVERRIDES[("GroupedBarChart", "text_annotations")] = [
     RowTextAnnotation(text="Note", x="2020", y_axis="y", row_index=1, row_offset=-2)
 ]
@@ -180,6 +186,8 @@ for _class in CHART_CLASSES:
         "BulletBarChart",
         "SplitBarChart",
     ) and _class.__name__ not in (
+        "BarChart",
+        "StackedBarChart",
         "GroupedColumnChart",
         "MultipleColumnChart",
         "MultipleLineChart",

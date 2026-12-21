@@ -1,6 +1,7 @@
+from collections.abc import Sequence
 from typing import ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
@@ -12,6 +13,7 @@ from .models.settings import (
     drop_none,
     writable_section,
 )
+from .models.text_annotations import RowTextAnnotation
 from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
 
@@ -191,6 +193,24 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         alias="value-label-alignment",
         description="The alignment of the value labels",
     )
+
+    @field_validator("text_annotations", mode="before")
+    @classmethod
+    def convert_text_annotations(
+        cls, v: Sequence[RowTextAnnotation | JsonObject]
+    ) -> list[RowTextAnnotation]:
+        """Turn dictionaries into ``RowTextAnnotation`` objects.
+
+        Args:
+            v: Annotations, each a dictionary or a ``RowTextAnnotation``.
+
+        Returns:
+            The annotations, all as ``RowTextAnnotation`` objects.
+        """
+        return [
+            RowTextAnnotation.model_validate(item) if isinstance(item, dict) else item
+            for item in v or []
+        ]
 
     check_value_label_alignment = choice_validator(
         "value_label_alignment", enum=ValueLabelAlignment
@@ -483,7 +503,9 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         )
 
         # Add annotations
-        visualize.update(self._serialize_annotations())
+        visualize.update(
+            self._serialize_annotations(text_annotation_class=RowTextAnnotation)
+        )
 
         # Add axes configuration to metadata
         axes_config: JsonObject = {
@@ -604,6 +626,10 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         shared = visualize.as_dict()
         init_data.update(cls._deserialize_color_by_column(shared))
         init_data.update(cls._deserialize_group_by_column(shared))
-        init_data.update(cls._deserialize_annotations(shared))
+        init_data.update(
+            cls._deserialize_annotations(
+                shared, text_annotation_class=RowTextAnnotation
+            )
+        )
 
         return init_data
