@@ -657,12 +657,14 @@ class TextAnnotation(BaseModel):
 class RowTextAnnotation(TextAnnotation):
     """A text annotation on a chart drawn as a stack of rows.
 
-    Bar-like charts (bullet bars, grouped bars, split bars, arrow charts) are
+    Bar-like charts (bars, stacked bars, bullet bars, grouped bars, split bars, arrow
+    charts) are
     stacks of rows, not plots with a y axis. So instead of a ``y`` position,
     Datawrapper places the text with a ``row_index`` (the row the offset counts
     from) and a ``row_offset`` (how many rows to move from there, negative is
-    up). ``x`` is a position on the value axis. ``y`` is only written when it is
-    set.
+    up). ``x`` is a position on the value axis. ``group`` names the group of rows
+    the text sits in, on a chart that groups its rows. ``y`` is only written when
+    it is set.
 
     Examples:
         >>> note = RowTextAnnotation(
@@ -672,7 +674,12 @@ class RowTextAnnotation(TextAnnotation):
         {'x': '63.8', 'rowIndex': 4, 'rowOffset': -26}
     """
 
-    position_keys: ClassVar[tuple[str, ...]] = ("rowIndex", "rowOffset")
+    position_keys: ClassVar[tuple[str, ...]] = ("rowIndex", "rowOffset", "group")
+
+    #: The group of rows the annotation sits in, on a chart with several groups
+    group: str | None = Field(
+        default=None, description="The group of rows the annotation sits in"
+    )
 
     #: The y position, not used by the usual stack of rows
     y: int | float | str | None = Field(  # ty: ignore[incompatible-attribute-override]
@@ -714,6 +721,8 @@ class RowTextAnnotation(TextAnnotation):
             position["rowIndex"] = self.row_index
         if self.row_offset is not None:
             position["rowOffset"] = self.row_offset
+        if self.group is not None:
+            position["group"] = self.group
         return position
 
 

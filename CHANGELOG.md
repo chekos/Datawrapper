@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Bar charts and stacked bar charts: text annotations now take `group`, `row_index` and `row_offset`
+  (the shared `RowTextAnnotation`), as the grouped, bullet and split bar charts already did. `group`
+  is also on `RowTextAnnotation` itself, so those charts take it too. Live checks on a bar chart showed
+  that each of the three moves the note (#819).
+
 - Range annotations: `pattern` fills the range with stripes, as a new `RangePattern` (`type` of
   `"solid"`, `"diagonal-up"` or `"diagonal-down"`, and `width` and `gap` from 1 to 20) or a plain
   dictionary. It is on the shared `RangeAnnotation`, so every chart that takes range annotations can

@@ -1,8 +1,9 @@
 """Stacked bar chart implementation for Datawrapper API."""
 
+from collections.abc import Sequence
 from typing import ClassVar, Literal
 
-from pydantic import ConfigDict, Field
+from pydantic import ConfigDict, Field, field_validator
 
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelMode
@@ -18,6 +19,7 @@ from .models.settings import (
     drop_none,
     writable_section,
 )
+from .models.text_annotations import RowTextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import (
     ColorCategory,
@@ -96,6 +98,24 @@ class StackedBarChart(
         alias="replace-flags",
         description="Whether to replace country codes with flags. Use ReplaceFlagsType enum for type safety or provide raw strings.",
     )
+
+    @field_validator("text_annotations", mode="before")
+    @classmethod
+    def convert_text_annotations(
+        cls, v: Sequence[RowTextAnnotation | JsonObject]
+    ) -> list[RowTextAnnotation]:
+        """Turn dictionaries into ``RowTextAnnotation`` objects.
+
+        Args:
+            v: Annotations, each a dictionary or a ``RowTextAnnotation``.
+
+        Returns:
+            The annotations, all as ``RowTextAnnotation`` objects.
+        """
+        return [
+            RowTextAnnotation.model_validate(item) if isinstance(item, dict) else item
+            for item in v or []
+        ]
 
     check_replace_flags = choice_validator("replace_flags", enum=ReplaceFlagsType)
 
@@ -355,7 +375,9 @@ class StackedBarChart(
         )
 
         # Add annotations
-        visualize.update(self._serialize_annotations())
+        visualize.update(
+            self._serialize_annotations(text_annotation_class=RowTextAnnotation)
+        )
 
         # Add the groups column to the axes, keeping Datawrapper's own entries
         self._merge_axes(
@@ -457,6 +479,10 @@ class StackedBarChart(
         shared = visualize.as_dict()
         init_data.update(cls._deserialize_color_by_column(shared))
         init_data.update(cls._deserialize_group_by_column(shared))
-        init_data.update(cls._deserialize_annotations(shared))
+        init_data.update(
+            cls._deserialize_annotations(
+                shared, text_annotation_class=RowTextAnnotation
+            )
+        )
 
         return init_data

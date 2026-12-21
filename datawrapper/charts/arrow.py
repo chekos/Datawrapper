@@ -35,11 +35,10 @@ class ArrowTextAnnotation(RowTextAnnotation):
     """A text annotation on an arrow chart.
 
     An arrow chart is a stack of rows, so it places text like any
-    :class:`~datawrapper.charts.RowTextAnnotation` (``row_index`` and
-    ``row_offset``). It adds ``group``, the group of rows the text sits in.
-    ``x`` is a position on the horizontal axis. ``y`` is only set for an arrow
-    chart drawn against a y axis, such as one whose start and end are years;
-    otherwise it stays ``None`` and is not written.
+    :class:`~datawrapper.charts.RowTextAnnotation` (``row_index``, ``row_offset``
+    and ``group``). ``x`` is a position on the horizontal axis. ``y`` is only set
+    for an arrow chart drawn against a y axis, such as one whose start and end are
+    years; otherwise it stays ``None`` and is not written.
 
     Examples:
         >>> note = ArrowTextAnnotation(
@@ -48,31 +47,6 @@ class ArrowTextAnnotation(RowTextAnnotation):
         >>> note.serialize_model()["position"]
         {'x': 50, 'rowIndex': 1, 'rowOffset': -2, 'group': 'Europe'}
     """
-
-    position_keys: ClassVar[tuple[str, ...]] = (
-        *RowTextAnnotation.position_keys,
-        "group",
-    )
-
-    #: The group of rows the annotation sits in
-    group: str | None = Field(
-        default=None, description="The group of rows the annotation sits in"
-    )
-
-    def _position(self) -> JsonObject:
-        """Give the ``position`` block: the row position plus ``group`` when set.
-
-        Returns:
-            The position, without ``yAxis``.
-
-        Examples:
-            >>> ArrowTextAnnotation(text="Hi", x=1, group="A", row_index=2)._position()
-            {'x': 1, 'rowIndex': 2, 'group': 'A'}
-        """
-        position = super()._position()
-        if self.group is not None:
-            position["group"] = self.group
-        return position
 
 
 class StoredConnectorArrowTextAnnotation(ArrowTextAnnotation):
