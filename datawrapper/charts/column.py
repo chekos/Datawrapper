@@ -237,11 +237,11 @@ class ColumnChart(
         description="Whether or not to show value labels",
     )
 
-    #: Whether the labels under the columns are turned to fit ("auto") or kept flat ("off")
-    rotate_labels: Literal["auto", "off"] = Field(
+    #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
+    rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
         alias="rotate-labels",
-        description="Whether the labels under the columns are turned to fit (auto) or kept flat (off)",
+        description="Whether the labels under the columns are turned to fit (auto), always turned (on) or kept flat (off)",
     )
 
     #: How to format the value labels (use DateFormat or NumberFormat enum or custom format strings)

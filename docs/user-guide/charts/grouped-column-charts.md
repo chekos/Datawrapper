@@ -118,7 +118,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `sort_values` | Sort the clusters. `sort_by` picks the bar to sort by (`"first"` or `"last"`), and `reverse_order` flips the order. | `False` |
 | `show_value_labels` | Show the value labels: `"always"`, `"hover"` or `"off"`. `value_labels_placement` puts them `"outside"` or `"inside"`. | `"hover"` |
 | `value_labels_format` | How the value labels are formatted, such as `"0%"`. | `""` |
-| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`) or keep them flat (`"off"`). | `"auto"` |
+| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`), always turn them (`"on"`) or keep them flat (`"off"`). | `"auto"` |
 | `custom_range_y` | Fix the ends of the vertical axis as a pair, such as `[0, 100]`. | none |
 | `custom_ticks_y` | Where the vertical axis labels go, as a list of numbers. | none |
 | `y_grid` | Draw the horizontal grid lines. `y_grid_format` formats the axis labels. | `True` |

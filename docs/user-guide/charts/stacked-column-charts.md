@@ -135,7 +135,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `sort_values` | Sort the columns by their value. | `False` |
 | `custom_range` | Fix the ends of the vertical axis as a pair, such as `[0, 100]`. | `["", ""]` |
 | `custom_ticks` | Choose where the vertical axis labels go. | none |
-| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`) or keep them flat (`"off"`). | `"auto"` |
+| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`), always turn them (`"on"`) or keep them flat (`"off"`). | `"auto"` |
 | `plot_height_mode`, `plot_height_fixed`, `plot_height_ratio` | How tall the plot is. | `"fixed"`, `300` |
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. | none |
 

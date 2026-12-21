@@ -101,7 +101,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `color_total`, `color_positive`, `color_negative` | Colors of the total columns, the columns that go up and the columns that go down. | not set |
 | `bar_padding` | The padding between columns. | not set |
 | `plot_height_mode`, `plot_height_fixed`, `plot_height_ratio` | How tall the plot is: `"fixed"` with a height, or a ratio. | not set |
-| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`) or keep them flat (`"off"`). | not set |
+| `rotate_labels` | Turn the labels under the columns to fit (`"auto"`), always turn them (`"on"`) or keep them flat (`"off"`). | not set |
 | `x_grid`, `y_grid` | Grid lines. | `"off"` and `"on"` |
 | `y_grid_labels`, `y_grid_label_align`, `y_grid_subdivide` | The labels and subdivision of the y grid. | not set |
 | `x_grid_format`, `y_grid_format` | How the grid labels are formatted, such as `"0.[0]a"`. | not set |

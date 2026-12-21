@@ -4,7 +4,14 @@ import pandas as pd
 import pytest
 from pydantic import ValidationError
 
-from datawrapper.charts import AreaChart, ColumnChart, MultipleColumnChart
+from datawrapper.charts import (
+    AreaChart,
+    ColumnChart,
+    GroupedColumnChart,
+    MultipleColumnChart,
+    StackedColumnChart,
+    WaterfallChart,
+)
 
 DATA = pd.DataFrame({"Name": ["a", "b"], "Start": [1, 2], "End": [3, 4]})
 
@@ -55,7 +62,7 @@ def test_setting_round_trips(cls, field, key, default, value):
 
 @pytest.mark.parametrize("cls", [ColumnChart, MultipleColumnChart])
 def test_rotate_labels_rejects_other_values(cls):
-    """Only "auto" and "off" are accepted for turning labels."""
+    """Only "auto", "on" and "off" are accepted for turning labels."""
     with pytest.raises(ValidationError):
         cls(title="t", data=DATA, rotate_labels="sideways")
 
@@ -80,3 +87,28 @@ def test_prevent_overlap_default_and_round_trip():
     assert _visualize(chart)["valueLabels"]["preventOverlap"] is True
     off = MultipleColumnChart(title="t", data=DATA, value_labels_prevent_overlap=False)
     assert _read_back(MultipleColumnChart, off)["value_labels_prevent_overlap"] is False
+
+
+@pytest.mark.parametrize(
+    "cls",
+    [
+        ColumnChart,
+        MultipleColumnChart,
+        StackedColumnChart,
+        GroupedColumnChart,
+        WaterfallChart,
+    ],
+)
+def test_rotate_labels_on_loads_and_is_saved(cls):
+    """A chart saved in Datawrapper with the labels turned on loads and saves "on".
+
+    Datawrapper accepts "auto", "on" and "off"; the classes used to refuse "on".
+    """
+    response = {
+        "type": cls.model_fields["chart_type"].default,
+        "title": "t",
+        "metadata": {"visualize": {"rotate-labels": "on"}},
+    }
+    chart = cls(**cls.deserialize_model(response))
+    assert chart.rotate_labels == "on"
+    assert _visualize(chart)["rotate-labels"] == "on"

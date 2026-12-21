@@ -111,11 +111,11 @@ class WaterfallChart(
         description="Which side the y-axis labels are on. The samples use left.",
     )
 
-    #: Whether the labels under the columns are turned to fit ("auto") or kept flat ("off")
-    rotate_labels: Literal["auto", "off"] | None = Field(
+    #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
+    rotate_labels: Literal["auto", "on", "off"] | None = Field(
         default=None,
         alias="rotate-labels",
-        description="Whether the labels under the columns are turned to fit (auto) or kept flat (off)",
+        description="Whether the labels under the columns are turned to fit (auto), always turned (on) or kept flat (off)",
     )
 
     #
