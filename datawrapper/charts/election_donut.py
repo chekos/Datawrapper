@@ -197,6 +197,31 @@ class ElectionDonutChart(BaseChart):
         description="A list of series to leave out of the color key",
     )
 
+    #
+    # Color key
+    #
+
+    #: Whether to show a color legend (only when a slice has a custom color)
+    show_color_key: bool = Field(
+        default=False,
+        description=(
+            "Whether to show a color legend. It appears only when at least one "
+            "slice has a custom color."
+        ),
+    )
+
+    #: Whether to list the names in the color key below each other
+    stack_color_key: bool = Field(
+        default=False,
+        description="Whether to list the names in the color key below each other",
+    )
+
+    #: Whether to add the value of each slice to the color key
+    color_key_values: bool = Field(
+        default=False,
+        description="Whether to add the value of each slice to the color key",
+    )
+
     def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary.
 
@@ -258,6 +283,18 @@ class ElectionDonutChart(BaseChart):
             visualize["label_text_slices"] = self.label_text_slices
         if self.label_values_slices is not None:
             visualize["label_values_slices"] = self.label_values_slices
+
+        # Each color key setting is written when on, already saved, or set on
+        # purpose (so a reset is sent). Datawrapper's own charts often lack them.
+        existing = visualize.get("color_key")
+        saved: JsonObject = existing if isinstance(existing, dict) else {}
+        for key, field, value in (
+            ("enabled", "show_color_key", self.show_color_key),
+            ("stack", "stack_color_key", self.stack_color_key),
+            ("label_values", "color_key_values", self.color_key_values),
+        ):
+            if value or key in saved or field in self.model_fields_set:
+                writable_section(visualize, "color_key")[key] = value
         return model
 
     @classmethod
@@ -287,6 +324,7 @@ class ElectionDonutChart(BaseChart):
         )
         group = visualize.section("group")
         majority_line = visualize.section("majorityLine")
+        color_key = visualize.section("color_key")
 
         # A palette index (a number) or a color (text)
         base_color = visualize.get_str("base-color")
@@ -310,6 +348,9 @@ class ElectionDonutChart(BaseChart):
                     "base_color": base_color,
                     "label_text_slices": visualize.get_bool("label_text_slices"),
                     "label_values_slices": visualize.get_bool("label_values_slices"),
+                    "show_color_key": color_key.get_bool("enabled"),
+                    "stack_color_key": color_key.get_bool("stack"),
+                    "color_key_values": color_key.get_bool("label_values"),
                 }
             )
         )
