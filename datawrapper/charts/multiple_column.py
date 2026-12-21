@@ -620,6 +620,13 @@ class MultipleColumnChart(
         description="Which side to put the y-axis labels on",
     )
 
+    #: Show the y axis labels in every panel column, not just the leftmost
+    y_grid_label_all_columns: bool = Field(
+        default=False,
+        alias="yGridLabelAllColumns",
+        description="Show y-axis labels in every panel column, not just the leftmost. Only shows when y_grid_labels is on.",
+    )
+
     #
     # Appearance
     #
@@ -774,6 +781,13 @@ class MultipleColumnChart(
         description="Colored bars or ranges drawn behind or over the columns",
     )
 
+    #: Where the x axis labels sit when the data has negative values: along the zero line ("baseline") or at the bottom of the chart ("bottom")
+    x_grid_alignment: Literal["baseline", "bottom"] = Field(
+        default="baseline",
+        alias="xGridAlignment",
+        description="Where the x axis labels sit when the data has negative values. With baseline they sit along the zero line, with bottom they sit at the bottom of the chart.",
+    )
+
     #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
     rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
@@ -894,6 +908,7 @@ class MultipleColumnChart(
                 chart_type="multiple-column",
             ),
             "xGridLabelAllColumns": self.x_grid_label_all,
+            "yGridLabelAllColumns": self.y_grid_label_all_columns,
             "reverse-order": self.reverse_order,
             "overlays": [*serialize_overlays(self.overlays)],
             "rotate-labels": self.rotate_labels,
@@ -905,6 +920,14 @@ class MultipleColumnChart(
         }
 
         visualize.update(visualize_data)
+
+        # Written when changed, already saved, or set on purpose (so a reset is sent)
+        if (
+            self.x_grid_alignment != "baseline"
+            or "xGridAlignment" in visualize
+            or "x_grid_alignment" in self.model_fields_set
+        ):
+            visualize["xGridAlignment"] = self.x_grid_alignment
 
         # The overlap setting lives inside the value labels block written above
         writable_section(visualize, "valueLabels")["preventOverlap"] = (
@@ -1128,8 +1151,10 @@ class MultipleColumnChart(
                 # Labels
                 "show_color_key": visualize.get_bool("show-color-key"),
                 "x_grid_label_all": visualize.get_bool("xGridLabelAllColumns"),
+                "y_grid_label_all_columns": visualize.get_bool("yGridLabelAllColumns"),
                 "reverse_order": visualize.get_bool("reverse-order"),
                 "rotate_labels": visualize.get_str("rotate-labels"),
+                "x_grid_alignment": visualize.get_str("xGridAlignment"),
                 # The overlap setting lives inside the value labels block
                 "value_labels_prevent_overlap": visualize.section(
                     "valueLabels"

@@ -275,6 +275,13 @@ class GroupedColumnChart(
         description="Whether or not to show value labels",
     )
 
+    #: Where the x axis labels sit when the data has negative values: along the zero line ("baseline") or at the bottom of the chart ("bottom")
+    x_grid_alignment: Literal["baseline", "bottom"] = Field(
+        default="baseline",
+        alias="xGridAlignment",
+        description="Where the x axis labels sit when the data has negative values. With baseline they sit along the zero line, with bottom they sit at the bottom of the chart.",
+    )
+
     #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
     rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
@@ -548,6 +555,7 @@ class GroupedColumnChart(
                 "reverse-order": self.reverse_order,
                 "sort-values": self.sort_values,
                 "rotate-labels": self.rotate_labels,
+                "xGridAlignment": self.x_grid_alignment,
                 **ValueLabels.serialize(
                     show=self.show_value_labels,
                     format_str=self.value_labels_format,
@@ -632,6 +640,7 @@ class GroupedColumnChart(
                     "reverse_order": visualize.get_bool("reverse-order"),
                     "sort_values": visualize.get_bool("sort-values"),
                     "rotate_labels": visualize.get_str("rotate-labels"),
+                    "x_grid_alignment": visualize.get_str("xGridAlignment"),
                 }
             )
         )
