@@ -86,6 +86,7 @@ GROUPS = (KEPT, CHANGED, MISSING, PARTIAL, REJECTED, NOT_PROBED)
 MULTI_PLOT = frozenset(
     {"multiple-columns", "multiple-lines", "d3-multiple-pies", "d3-multiple-donuts"}
 )
+ROW_TYPES = frozenset({"d3-arrow-plot", "d3-dot-plot", "d3-range-plot"})
 BAR_TYPES = frozenset(
     {
         "d3-bars",
@@ -96,13 +97,15 @@ BAR_TYPES = frozenset(
     }
 )
 ANNOTATION_SETTINGS = frozenset({"text-annotations", "range-annotations"})
+# Arrow, dot and range plots are stacks of rows, so they place annotations by row and
+# group like the bar charts do (``showInAllPlots`` too, for their groups).
 CONTEXT_FIELDS: dict[str, frozenset[str]] = {
     "plot": MULTI_PLOT,
-    "showInAllPlots": MULTI_PLOT,
-    "group": BAR_TYPES,
+    "showInAllPlots": MULTI_PLOT | ROW_TYPES,
+    "group": BAR_TYPES | ROW_TYPES,
     "column": BAR_TYPES,
-    "rowIndex": BAR_TYPES,
-    "rowOffset": BAR_TYPES,
+    "rowIndex": BAR_TYPES | ROW_TYPES,
+    "rowOffset": BAR_TYPES | ROW_TYPES,
     "useAxisColor": frozenset({"dual-axis"}),
 }
 

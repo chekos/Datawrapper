@@ -129,6 +129,13 @@ class TestNotExpected:
             "text-annotations", "[0].useAxisColor"
         )
 
+    def test_arrow_family_charts_place_annotations_by_row_and_group(self):
+        for type_id in ("d3-arrow-plot", "d3-dot-plot", "d3-range-plot"):
+            checker = self.checker(type_id)
+            for path in ("[0].position.group", "[0].position.rowIndex"):
+                assert not checker._not_expected("text-annotations", path)
+            assert not checker._not_expected("range-annotations", "[0].showInAllPlots")
+
     def test_the_rule_only_covers_annotations(self):
         assert not self.checker("d3-lines")._not_expected("overlays", "[0].column")
 
