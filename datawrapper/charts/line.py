@@ -63,10 +63,10 @@ class AreaFill(BaseModel):
         },
     )
 
-    #: The unique ID for this area fill (preserved during deserialization, auto-generated during serialization)
+    #: The unique ID for this area fill, kept as read and written only when set
     id: str | None = Field(
         default=None,
-        description="The unique ID for this area fill (used as dict key, not included in serialized output)",
+        description="The unique ID for this area fill. Written into the saved fill only when set",
     )
 
     #: The line to fill upwards from
@@ -125,22 +125,25 @@ class AreaFill(BaseModel):
     def auto_enable_mixed_colors(self) -> "AreaFill":
         """Auto-enable use_mixed_colors when color_negative is provided.
 
-        If a user provides a color_negative value (not None),
-        automatically enable use_mixed_colors to make the feature work as expected.
+        If a user provides a color_negative value (not None) and did not say
+        whether to use mixed colors, enable it to make the feature work as
+        expected. An explicit value, such as ``False`` read from a saved chart,
+        is kept as it is.
 
         Returns:
             The result.
         """
-        # Only auto-enable if color_negative is provided and use_mixed_colors is False
-        if self.color_negative is not None and not self.use_mixed_colors:
+        if (
+            self.color_negative is not None
+            and "use_mixed_colors" not in self.model_fields_set
+        ):
             self.use_mixed_colors = True
         return self
 
     def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary for the Datawrapper API.
 
-        Note: The 'id' field is not included in the output as it's used as the dict key.
-        Only includes colorNegative if it's not None.
+        Only includes id and colorNegative when they are set.
 
         Returns:
             The serialized data as a dictionary.
@@ -154,7 +157,8 @@ class AreaFill(BaseModel):
             "interpolation": self.interpolation,
         }
 
-        # Only include colorNegative if it's provided (not None)
+        if self.id is not None:
+            result["id"] = self.id
         if self.color_negative is not None:
             result["colorNegative"] = self.color_negative
 

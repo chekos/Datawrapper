@@ -12,6 +12,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   is hidden. It is left out unless you set it. A live check on a column chart showed that it changes
   the picture (#819).
 
+- Multiple line charts: `independent_y_scales_extend_to_zero` extends every panel y axis to include zero
+  when `independent_y_scales` is on. It is left out unless you set it. A live check showed it changes the
+  picture (#819).
+
+- Line charts: custom area fills keep their `id` when a chart is loaded and saved again, and an
+  `id` you set on `AreaFill` is written. It is left out unless set (#819).
+
 - Bar, stacked bar, grouped bar and bullet bar charts: range annotations now take `group`, the group of
   rows the range is drawn in, as a new `RowRangeAnnotation`. Split bar charts use `SplitBarRangeAnnotation`,
   which adds `column`. Live checks showed that `group` (on a bar chart) and `column` (on a split bar chart)
@@ -481,6 +488,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   value labels switched off keeps its `hover` setting instead of getting an empty one, and a chart
   with no label format no longer gets an empty `format` added. To clear a format on purpose, set
   `value_labels_format=""` and it is written as empty (#819).
+
+- Line charts: a custom area fill saved with "use mixed colors" off and a negative color is no longer
+  written back with it switched on (#819).
+
 - Column and stacked column charts with the y axis labels off now save `placement` as `"outside"`,
   as Datawrapper does and as the grouped column chart already did, instead of an empty string that
   the schema does not allow (#819).

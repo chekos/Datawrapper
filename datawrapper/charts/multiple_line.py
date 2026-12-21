@@ -381,6 +381,12 @@ class MultipleLineChart(
         description="Whether the independent y axis scales are rounded to tidy numbers. Only matters when independent_y_scales is on.",
     )
 
+    #: Whether every independent y axis scale is extended to include zero
+    independent_y_scales_extend_to_zero: bool = Field(
+        default=False,
+        description="Whether every panel y axis scale is extended to include zero. Only matters when independent_y_scales is on. Written only when set.",
+    )
+
     #: Whether to color the panel titles like the lines
     color_panel_titles: bool = Field(
         default=False,
@@ -694,6 +700,11 @@ class MultipleLineChart(
         }
 
         visualize.update(visualize_data)
+        # Only written when set (or already saved), so existing charts save what
+        # they did before.
+        if "independent_y_scales_extend_to_zero" in self.model_fields_set:
+            scales = writable_section(visualize, "independentYScales")
+            scales["extendToZero"] = self.independent_y_scales_extend_to_zero
         # Only written when set: most charts do not save it, and Datawrapper
         # decides for itself ("wide" in its own definition).
         if self.dataset_type is not None:
@@ -780,6 +791,9 @@ class MultipleLineChart(
             scales = SettingsReader(independent)
             init_data["independent_y_scales"] = scales.get_bool("enabled", False)
             init_data["independent_y_scales_rounded"] = scales.get_bool("rounded", True)
+            extend = scales.get_bool("extendToZero")
+            if extend is not None:
+                init_data["independent_y_scales_extend_to_zero"] = extend
         elif isinstance(independent, bool):
             init_data["independent_y_scales"] = independent
             # Older charts keep the rounding choice in a separate key.
