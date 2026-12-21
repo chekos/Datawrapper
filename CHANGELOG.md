@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (shown only when a slice has a custom color), stack its items vertically, and add the values to it.
   They match the pie and donut classes. A live check showed each one changes the picture (#819).
 
+- Grouped bar charts: `axis_label_format` sets the number format of the horizontal grid labels
+  (for example `"0,0.0"`, `"$0,0"` or `"0.0a"`). It is left out unless you set it. Live checks
+  showed each of those formats changes the labels (#819).
+
 - Scatter plots: `hover_highlight` (default `True`), which makes the legend highlight the
   matching points when a reader hovers over it. All five scatter samples store it (#831).
 
