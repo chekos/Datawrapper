@@ -55,3 +55,10 @@ def test_loaded_format_can_be_reset_to_the_default():
     chart = read_back({"visualize": {"valueLabelFormatPercentage": "0.000%"}})
     chart.value_label_format_percentage = "0.[0]%"
     assert visualize(chart)["valueLabelFormatPercentage"] == "0.[0]%"
+
+
+def test_reset_to_the_default_on_a_new_chart_is_sent():
+    """Set to "0.000%", saved, then set back: the reset must be sent too."""
+    chart = RangePlot(title="t", data=DATA, value_label_format_percentage="0.000%")
+    chart.value_label_format_percentage = "0.[0]%"
+    assert visualize(chart)["valueLabelFormatPercentage"] == "0.[0]%"
