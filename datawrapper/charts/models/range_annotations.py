@@ -12,6 +12,54 @@ from datawrapper.charts.models.text_annotations import (
 )
 
 
+class RangePattern(BaseModel):
+    """The stripes that fill a range annotation, for the Datawrapper API's 'pattern' attribute.
+
+    Datawrapper uses the stripes only when the annotation's ``display`` is
+    ``"range"``. A ``"solid"`` pattern looks the same as no pattern.
+
+    Examples:
+        >>> RangePattern(type="diagonal-up", width=2, gap=4).gap
+        4
+        >>> RangePattern().type
+        'solid'
+    """
+
+    model_config = ConfigDict(
+        populate_by_name=True,
+        strict=True,
+        json_schema_extra={"examples": [{"type": "diagonal-up", "width": 3, "gap": 3}]},
+    )
+
+    #: The direction of the stripes, or ``"solid"`` for none
+    type: Literal["solid", "diagonal-up", "diagonal-down"] = Field(
+        default="solid",
+        description="The direction of the stripes, or 'solid' for none",
+    )
+
+    #: The width of each stripe, from 1 to 20
+    width: int = Field(
+        default=3, ge=1, le=20, description="The width of each stripe, from 1 to 20"
+    )
+
+    #: The gap between stripes, from 1 to 20
+    gap: int = Field(
+        default=3, ge=1, le=20, description="The gap between stripes, from 1 to 20"
+    )
+
+    def serialize_model(self) -> JsonObject:
+        """Serialize the pattern to the format Datawrapper stores.
+
+        Returns:
+            A dictionary with ``type``, ``width`` and ``gap``.
+
+        Examples:
+            >>> RangePattern(type="diagonal-down").serialize_model()
+            {'type': 'diagonal-down', 'width': 3, 'gap': 3}
+        """
+        return {"type": self.type, "width": self.width, "gap": self.gap}
+
+
 class RangeAnnotation(BaseModel):
     """A base class for the Datawrapper API's 'range-annotations' attribute."""
 
@@ -234,6 +282,35 @@ class RangeAnnotation(BaseModel):
                 )
         return v
 
+    #: The stripes that fill the range (written only when set)
+    pattern: RangePattern | None = Field(
+        default=None,
+        description=(
+            "The stripes that fill the range, used when the display style is "
+            "'range'. Not saved unless set"
+        ),
+    )
+
+    @field_validator("pattern", mode="before")
+    @classmethod
+    def pattern_from_dict(cls, value: object) -> object:
+        """Accept the dictionary Datawrapper saves as a ``RangePattern``.
+
+        Args:
+            value: The pattern as given.
+
+        Returns:
+            A ``RangePattern`` when a dictionary was given, otherwise the value
+            unchanged.
+
+        Examples:
+            >>> RangeAnnotation(x0=1, x1=2, pattern={"type": "diagonal-up"}).pattern.gap
+            3
+        """
+        if isinstance(value, dict):
+            return RangePattern.model_validate(value)
+        return value
+
     #: Which y axis the position is measured on (written only when set)
     y_axis: str | None = Field(
         default=None,
@@ -290,8 +367,8 @@ class RangeAnnotation(BaseModel):
 
         Only includes position values that are not None. The ``id`` is written
         when it is set, unless it was read from the key of a dictionary.
-        ``yAxis`` (inside ``position``), ``showDesktop``, ``showMobile`` and
-        ``isValid`` are written only when they are set.
+        ``yAxis`` (inside ``position``), ``pattern``, ``showDesktop``, ``showMobile``
+        and ``isValid`` are written only when they are set.
 
         Returns:
             A dictionary in the format the Datawrapper API expects.
@@ -319,6 +396,8 @@ class RangeAnnotation(BaseModel):
         }
         if self.id is not None and self.write_id:
             result["id"] = self.id
+        if self.pattern is not None:
+            result["pattern"] = self.pattern.serialize_model()
         if self.show_desktop is not None:
             result["showDesktop"] = self.show_desktop
         if self.show_mobile is not None:

@@ -36,42 +36,6 @@ from .serializers import (
 )
 
 
-class GroupedColumnRangeAnnotation(RangeAnnotation):
-    """A range or line annotation on a grouped column chart.
-
-    It is a :class:`~datawrapper.charts.RangeAnnotation` that can also fill a range
-    with a striped ``pattern``, which Datawrapper offers on this chart type.
-
-    Examples:
-        >>> note = GroupedColumnRangeAnnotation(
-        ...     x0=1, x1=2, pattern={"type": "diagonal-up", "width": 2, "gap": 4}
-        ... )
-        >>> note.serialize_model()["pattern"]["type"]
-        'diagonal-up'
-    """
-
-    #: The stripes that fill the range (``type``, ``width`` and ``gap``)
-    pattern: JsonObject | None = Field(
-        default=None,
-        description="The stripes that fill the range, with a type, a width and a gap",
-    )
-
-    def serialize_model(self) -> JsonObject:
-        """Serialize the annotation to the format Datawrapper stores.
-
-        Returns:
-            The annotation as a dictionary, with its ``pattern`` if it has one.
-
-        Examples:
-            >>> "pattern" in GroupedColumnRangeAnnotation(x0=1, x1=2).serialize_model()
-            False
-        """
-        result = super().serialize_model()
-        if self.pattern is not None:
-            result["pattern"] = self.pattern
-        return result
-
-
 class GroupedColumnChart(
     AnnotationsMixin,
     ColorByColumnMixin,
@@ -328,20 +292,18 @@ class GroupedColumnChart(
     @field_validator("range_annotations", mode="before")
     @classmethod
     def convert_range_annotations(
-        cls, v: Sequence[GroupedColumnRangeAnnotation | JsonObject]
-    ) -> list[GroupedColumnRangeAnnotation]:
-        """Turn dictionaries into ``GroupedColumnRangeAnnotation`` objects.
+        cls, v: Sequence[RangeAnnotation | JsonObject]
+    ) -> list[RangeAnnotation]:
+        """Turn dictionaries into ``RangeAnnotation`` objects.
 
         Args:
-            v: Annotations, each a dictionary or a ``GroupedColumnRangeAnnotation``.
+            v: Annotations, each a dictionary or a ``RangeAnnotation``.
 
         Returns:
-            The annotations, all as ``GroupedColumnRangeAnnotation`` objects.
+            The annotations, all as ``RangeAnnotation`` objects.
         """
         return [
-            GroupedColumnRangeAnnotation.model_validate(item)
-            if isinstance(item, dict)
-            else item
+            RangeAnnotation.model_validate(item) if isinstance(item, dict) else item
             for item in v or []
         ]
 
@@ -573,7 +535,7 @@ class GroupedColumnChart(
 
         visualize.update(
             self._serialize_annotations(
-                range_annotation_class=GroupedColumnRangeAnnotation,
+                range_annotation_class=RangeAnnotation,
             )
         )
 
@@ -660,7 +622,7 @@ class GroupedColumnChart(
         init_data.update(
             cls._deserialize_annotations(
                 shared,
-                range_annotation_class=GroupedColumnRangeAnnotation,
+                range_annotation_class=RangeAnnotation,
             )
         )
 

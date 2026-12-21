@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Range annotations: `pattern` fills the range with stripes, as a new `RangePattern` (`type` of
+  `"solid"`, `"diagonal-up"` or `"diagonal-down"`, and `width` and `gap` from 1 to 20) or a plain
+  dictionary. It is on the shared `RangeAnnotation`, so every chart that takes range annotations can
+  write it. It is left out unless you set it. Live checks on line, column and bar charts showed the
+  stripes (#835).
+
 - Dual axis charts: `tooltip_number_format` and `tooltip_number_format_y2` set the number format of
   the left and right axis values in tooltips. Multiple column charts: `tooltip_x_format` sets the format
   of the x values in tooltips. Each is left out unless you set it. Not live-checked, because a tooltip
@@ -150,7 +156,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `grouped-column-chart`, which draws a cluster of columns for each row of the data. It
   has the settings of a column chart that this type uses, plus `series_padding` (the space
   between clusters), `color_key` and `sort_by`, and its own range annotation
-  class (`GroupedColumnRangeAnnotation`) that adds the stripe `pattern` Datawrapper saves.
+  range annotations with the stripe `pattern` Datawrapper saves.
   Its text annotations are the shared `TextAnnotation`, which keeps the `yAxis` and `id`. It is built from five real
   Datawrapper example charts, and `get_chart` returns it for `grouped-column-chart`.
 - `MultipleLineChart` for Datawrapper's multiple lines chart (small multiples: one small
@@ -649,8 +655,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   2.1.0 (`TextAnnotation`, `RangeAnnotation`, the x and y range and line annotations and the
   `MultipleColumn` annotation classes) keeps its name and still works. The classes that
   stay (`ArrowTextAnnotation`, `ArrowRangeAnnotation`, `SplitBarTextAnnotation`,
-  `GroupedColumnRangeAnnotation`, `StoredConnectorTextAnnotation`) keep only what is
-  really different about them: a position shape, or the stripe `pattern`.
+  `StoredConnectorTextAnnotation`) keep only what is really different about them: a
+  position shape. The stripe `pattern` is now part of the shared `RangeAnnotation`.
 - **Breaking:** remove settings that Datawrapper ignores. Live render tests on
   throwaway charts found that none of them changed the picture. Passing a removed
   field now gives the usual "unrecognized field" warning and is ignored, and the
