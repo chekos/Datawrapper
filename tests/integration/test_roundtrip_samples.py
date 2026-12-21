@@ -27,7 +27,6 @@ KNOWN_CHANGES = {
     "metadata.visualize.negativeColor.value": "negative color is blanked (off)",
     "metadata.visualize.valueLabels.show": "'hover' written as empty (labels off)",
     "metadata.visualize.grid-lines-x.type": "'ticks' is blanked (x grid off)",
-    "metadata.visualize.custom-area-fills[*].useMixedColors": "false written as true",
     "metadata.visualize.axis-label-format": "null written as empty text (same picture)",
     "metadata.visualize.categoryLabels.*": (
         "area chart category labels: 'direct' position and enabled replaced by defaults"
