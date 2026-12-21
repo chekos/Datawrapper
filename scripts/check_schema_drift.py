@@ -287,7 +287,7 @@ def _build_number(spec: dict[str, Any], kind: str) -> Json | _Nothing:
     default = spec.get("default")
     low = spec.get("minimum")
     high = spec.get("maximum")
-    if default == 1 and kind == "number" and high is None:
+    if default == 1 and kind == "number" and high is None and (low is None or low <= 0):
         # Opacity-like settings: the classes reject anything above 1 even though the
         # schema sets no maximum. 0 is valid for them, and for plain version numbers.
         return 0
@@ -626,8 +626,11 @@ class DriftChecker:
         for leaf in leaf_differences(sent, got, "", baseline.get(key)):
             if self._not_expected(key, leaf[0]):
                 continue
-            if leaf[1] == MISSING and self._decision(key + leaf[0]):
-                self.decided.add(key + leaf[0])
+            full = (
+                key + ("." if leaf[0] and not leaf[0].startswith("[") else "") + leaf[0]
+            )
+            if leaf[1] == MISSING and self._decision(full):
+                self.decided.add(full)
                 continue
             leaves.append(leaf)
         lost = [path for path, outcome, *_ in leaves if outcome == MISSING]

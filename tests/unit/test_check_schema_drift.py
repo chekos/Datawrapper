@@ -35,6 +35,10 @@ class TestProbeValue:
         # The classes refuse an opacity above 1, though the schema sets no maximum.
         assert drift.probe_value({"type": "number", "default": 1}) == (True, 0)
 
+    def test_opacity_like_probe_respects_a_minimum(self):
+        spec = {"type": "number", "default": 1, "minimum": 1}
+        assert drift.probe_value(spec) == (True, 2)
+
     def test_integer_stays_an_integer_and_respects_the_maximum(self):
         spec = {"type": "integer", "default": 10, "maximum": 10}
         assert drift.probe_value(spec) == (True, 9)
@@ -284,6 +288,23 @@ class TestDriftChecker:
         report, by_key = self.results(ColumnChart, "column-chart", overlays=spec)
         assert by_key["overlays"].group == drift.KEPT
         assert report.decided["overlays[0].invisible"] == "no need"
+
+    def test_a_decided_field_inside_an_object_setting_is_found_with_a_dot(
+        self, monkeypatch
+    ):
+        monkeypatch.setitem(
+            drift.DECIDED, ("ColumnChart", "yAxisLabels.brandNew"), "left out"
+        )
+        spec = {
+            "type": "object",
+            "properties": {
+                "enabled": {"type": "boolean", "default": True},
+                "brandNew": {"type": "boolean", "default": False},
+            },
+        }
+        report, by_key = self.results(ColumnChart, "column-chart", yAxisLabels=spec)
+        assert by_key["yAxisLabels"].group == drift.KEPT
+        assert report.decided["yAxisLabels.brandNew"] == "left out"
 
     def test_every_decision_has_a_reason(self):
         assert all(reason for reason in drift.DECIDED.values())
