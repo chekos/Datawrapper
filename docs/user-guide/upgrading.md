@@ -347,10 +347,16 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
 
 ## Other changes you may notice
 
-- **Multiple-column and grouped bar charts load as their own classes.** `get_chart()`
-  used to fall back to the generic `BaseChart` (with a warning) for both. It now returns
-  `MultipleColumnChart` for `multiple-columns` and `GroupedBarChart` for
-  `d3-bars-grouped`, so their settings are fields you can read and change.
+- **More chart types load as their own classes.** `get_chart()` used to fall back to the
+  generic `BaseChart` (with a warning) for chart types the library had no class for. It
+  now returns a class for each of these types: `multiple-columns` (`MultipleColumnChart`),
+  `d3-bars-grouped` (`GroupedBarChart`), `multiple-lines`, `d3-dot-plot`,
+  `stacked-column-chart`, `d3-bars-split`, `grouped-column-chart`, `d3-bars-bullet`,
+  `d3-range-plot`, `d3-pies`, `d3-donuts`, `d3-multiple-pies`, `d3-multiple-donuts`,
+  `election-donut-chart`, `dual-axis` and `waterfall`. Their settings are fields you can
+  read and change. Code that tests `type(chart) is BaseChart` to spot an unsupported type
+  will no longer see these charts; `isinstance(chart, BaseChart)` still works, because
+  every class builds on it.
 - **Switched-off connector lines are kept.** On area charts and scatter plots, a text
   annotation that Datawrapper saved with a connector line turned off used to read with
   `connector_line` set to `None`. It is now a `StoredConnectorLine` with `enabled=False`,
