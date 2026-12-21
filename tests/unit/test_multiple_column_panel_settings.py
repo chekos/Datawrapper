@@ -93,3 +93,39 @@ def test_row_height_mode_rejects_other_values():
     """Only "fixed" and "ratio" are accepted."""
     with pytest.raises(ValidationError):
         MultipleColumnChart(title="t", data=DATA, grid_row_height_mode="tall")
+
+
+def test_stack_color_legend_is_not_written_on_a_new_chart():
+    """A new chart leaves the setting out, like Datawrapper's own charts."""
+    chart = MultipleColumnChart(title="t", data=DATA)
+    assert chart.stack_color_legend is False
+    assert "stack-color-legend" not in _visualize(chart)
+
+
+def test_stack_color_legend_is_saved_and_read_back():
+    """Turning it on writes the key and reads back as True."""
+    chart = MultipleColumnChart(title="t", data=DATA, stack_color_legend=True)
+    assert _visualize(chart)["stack-color-legend"] is True
+    assert _read_back(chart)["stack_color_legend"] is True
+
+
+def test_stack_color_legend_reset_is_sent():
+    """Set on, saved, then set back off: the reset must be sent too."""
+    chart = MultipleColumnChart(title="t", data=DATA, stack_color_legend=True)
+    chart.stack_color_legend = False
+    assert _visualize(chart)["stack-color-legend"] is False
+    chart = MultipleColumnChart(title="t", data=DATA, stack_color_legend=False)
+    assert _visualize(chart)["stack-color-legend"] is False
+
+
+def test_stack_color_legend_saved_value_is_kept():
+    """A chart read with the setting already saved keeps writing it."""
+    response = {
+        "id": "abc12",
+        "title": "t",
+        "type": "multiple-columns",
+        "metadata": {"visualize": {"stack-color-legend": True}},
+    }
+    chart = MultipleColumnChart(**MultipleColumnChart.deserialize_model(response))
+    assert chart.stack_color_legend is True
+    assert _visualize(chart)["stack-color-legend"] is True

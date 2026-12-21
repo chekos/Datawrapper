@@ -768,6 +768,13 @@ class MultipleColumnChart(
         description="Whether or not to show the color key above the chart",
     )
 
+    #: Whether or not to stack the color legend vertically instead of side by side
+    stack_color_legend: bool = Field(
+        default=False,
+        alias="stack-color-legend",
+        description="Whether or not to stack the color legend vertically instead of side by side",
+    )
+
     #: Whether or not to reverse the order of the columns in every panel
     reverse_order: bool = Field(
         default=False,
@@ -928,6 +935,14 @@ class MultipleColumnChart(
             or "x_grid_alignment" in self.model_fields_set
         ):
             visualize["xGridAlignment"] = self.x_grid_alignment
+
+        # Written when changed, already saved, or set on purpose (so a reset is sent)
+        if (
+            self.stack_color_legend
+            or "stack-color-legend" in visualize
+            or "stack_color_legend" in self.model_fields_set
+        ):
+            visualize["stack-color-legend"] = self.stack_color_legend
 
         # The overlap setting lives inside the value labels block written above
         writable_section(visualize, "valueLabels")["preventOverlap"] = (
@@ -1150,6 +1165,7 @@ class MultipleColumnChart(
                 "tooltip_number_format": visualize.get_str("tooltip-number-format"),
                 # Labels
                 "show_color_key": visualize.get_bool("show-color-key"),
+                "stack_color_legend": visualize.get_bool("stack-color-legend"),
                 "x_grid_label_all": visualize.get_bool("xGridLabelAllColumns"),
                 "y_grid_label_all_columns": visualize.get_bool("yGridLabelAllColumns"),
                 "reverse_order": visualize.get_bool("reverse-order"),
