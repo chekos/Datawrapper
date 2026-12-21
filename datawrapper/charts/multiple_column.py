@@ -921,8 +921,8 @@ class MultipleColumnChart(
 
         visualize.update(visualize_data)
 
-        # Written only when changed: a new chart does not store it
-        if self.x_grid_alignment != "baseline":
+        # Written when changed, or when the chart already has a saved value to replace
+        if self.x_grid_alignment != "baseline" or "xGridAlignment" in visualize:
             visualize["xGridAlignment"] = self.x_grid_alignment
 
         # The overlap setting lives inside the value labels block written above

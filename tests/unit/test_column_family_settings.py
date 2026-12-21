@@ -117,3 +117,18 @@ class TestBoolSettings:
     def test_other_values_are_refused(self, cls, type_name, field, key):
         with pytest.raises(ValidationError):
             cls(title="t", data=DATA, **{field: "sideways"})
+
+
+def test_multiple_column_loaded_alignment_can_be_reset_to_baseline():
+    """A chart loaded with "bottom" sends "baseline" after being set back."""
+    cls, type_name = MultipleColumnChart, "multiple-columns"
+    response = {
+        "id": "abc12",
+        "title": "t",
+        "type": type_name,
+        "metadata": {"visualize": {"xGridAlignment": "bottom"}},
+    }
+    chart = cls(**cls.deserialize_model(response))
+    assert chart.x_grid_alignment == "bottom"
+    chart.x_grid_alignment = "baseline"
+    assert visualize(chart)["xGridAlignment"] == "baseline"
