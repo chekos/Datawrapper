@@ -574,7 +574,6 @@ class TestStackedBarChartCompatibility:
         assert chart.source_name == ""
         assert chart.source_url == ""
         assert chart.aria_description == ""
-        assert chart.range_value_labels == ""
         assert chart.groups_column is None
         assert chart.show_color_key is False
         assert chart.value_label_mode == "left"
@@ -613,3 +612,38 @@ class TestStackedBarChartHasNoSortRanges:
                 title="Test", data=pd.DataFrame({"A": [1]}), sort_ranges=True
             )
         assert not hasattr(chart, "sort_ranges")
+
+
+class TestStackedBarChartHasNoRangeValueLabels:
+    """Datawrapper lists range-value-labels only for arrow and range plots (#832)."""
+
+    def test_field_is_gone_and_key_is_not_written(self):
+        """range_value_labels is not a field, and the key is not written by default."""
+        assert "range_value_labels" not in StackedBarChart.model_fields
+        chart = StackedBarChart(title="Test", data=pd.DataFrame({"A": [1], "B": [2]}))
+        visualize = chart.serialize_model()["metadata"]["visualize"]
+        assert "range-value-labels" not in visualize
+
+    def test_passing_it_warns_and_is_ignored(self):
+        """Old code that passes range_value_labels gets the unrecognized-field warning."""
+        with pytest.warns(UserWarning, match="range_value_labels"):
+            chart = StackedBarChart(
+                title="Test",
+                data=pd.DataFrame({"A": [1]}),
+                range_value_labels="all",
+            )
+        assert not hasattr(chart, "range_value_labels")
+
+    def test_key_from_datawrapper_is_kept_through_raw_metadata(self):
+        """A chart read from Datawrapper with the key still saves it back."""
+        response = {
+            "type": "d3-bars-stacked",
+            "title": "Test",
+            "metadata": {"visualize": {"range-value-labels": "total"}},
+        }
+        chart = StackedBarChart.model_validate(
+            StackedBarChart.deserialize_model(response)
+        )
+        assert chart.raw_metadata["visualize"]["range-value-labels"] == "total"
+        visualize = chart.serialize_model()["metadata"]["visualize"]
+        assert visualize["range-value-labels"] == "total"

@@ -63,6 +63,28 @@ chart = dw.StackedBarChart(title="...", data=data, sort_bars=True, sort_by="Tota
 
 `ArrowChart.sort_ranges` is unchanged.
 
+### `StackedBarChart.range_value_labels` is gone
+
+The setting had no effect on a stacked bar chart. Datawrapper lists `range-value-labels`
+only for arrow and range plots, and a live check found that every value drew the same
+picture as leaving it empty (#832). Passing it now gives the usual "unrecognized field"
+warning and is ignored. There is nothing to change except removing the argument. A
+chart you load with `get()` that holds the key still saves it back, because the
+original settings are kept in `raw_metadata`. To send the key on a new chart anyway, put
+it in `raw_metadata`:
+
+```python
+# Before: no effect
+chart = dw.StackedBarChart(title="...", data=data, range_value_labels="total")
+
+# Now: nothing to do. To still send the key, use raw_metadata
+chart = dw.StackedBarChart(
+    title="...",
+    data=data,
+    raw_metadata={"visualize": {"range-value-labels": "total"}},
+)
+```
+
 ### Settings Datawrapper ignores are gone
 
 Live render tests found that these settings never changed the picture, so they were

@@ -127,13 +127,6 @@ class StackedBarChart(
         description="The date format. Use DateFormat enum for common formats or provide custom format strings.",
     )
 
-    #: The field you want to use for the value labels
-    range_value_labels: str = Field(
-        default="",
-        alias="range-value-labels",
-        description="The field you want to use for the value labels",
-    )
-
     #: Enables the legend
     show_color_key: bool = Field(
         default=False,
@@ -325,7 +318,6 @@ class StackedBarChart(
                 "color-category": ColorCategory.serialize(
                     self.color_category, self.category_labels, self.category_order
                 ),
-                "range-value-labels": self.range_value_labels,
                 "show-color-key": self.show_color_key,
                 "value-label-format": self.value_label_format,
                 "date-label-format": self.date_label_format,
@@ -409,7 +401,6 @@ class StackedBarChart(
             drop_none(
                 {
                     "reverse_order": visualize.get_bool("reverse-order"),
-                    "range_value_labels": visualize.get_str("range-value-labels"),
                     "show_color_key": visualize.get_bool("show-color-key"),
                     "value_label_format": visualize.get_str("value-label-format"),
                     "date_label_format": visualize.get_str("date-label-format"),

@@ -166,7 +166,7 @@ KNOWN_DIFFERENCES: dict[str, dict[str, str]] = {
 # is noticed. If you add a setting on purpose, raise the number.
 LIBRARY_ONLY_COUNTS = {
     "BarChart": 6,
-    "StackedBarChart": 9,
+    "StackedBarChart": 8,
     "GroupedBarChart": 6,
     "DotPlot": 4,
     "StackedColumnChart": 9,
