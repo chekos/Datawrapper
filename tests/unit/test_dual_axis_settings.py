@@ -121,3 +121,29 @@ def test_sample_area_separator_color_round_trips(path):
     chart = DualAxisChart(**DualAxisChart.deserialize_model(saved))
     assert chart.area_separator_color == 0
     assert visualize(read_back(chart))["area-separator-color"] == 0
+
+
+class TestTooltipNumberFormats:
+    def visualize(self, chart):
+        return chart.serialize_model()["metadata"]["visualize"]
+
+    def test_left_out_unless_set(self):
+        from datawrapper.charts import DualAxisChart
+
+        visualize = self.visualize(DualAxisChart(title="t"))
+        assert "tooltip-number-format" not in visualize
+        assert "tooltip-number-format-y2" not in visualize
+
+    def test_written_and_read_back(self):
+        from datawrapper.charts import DualAxisChart
+
+        chart = DualAxisChart(
+            title="t", tooltip_number_format="0,0.0", tooltip_number_format_y2="$0,0"
+        )
+        out = chart.serialize_model()
+        visualize = out["metadata"]["visualize"]
+        assert visualize["tooltip-number-format"] == "0,0.0"
+        assert visualize["tooltip-number-format-y2"] == "$0,0"
+        loaded = DualAxisChart.deserialize_model(out | {"type": "dual-axis"})
+        assert loaded["tooltip_number_format"] == "0,0.0"
+        assert loaded["tooltip_number_format_y2"] == "$0,0"

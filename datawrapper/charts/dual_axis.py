@@ -563,6 +563,20 @@ class DualAxisChart(
         description="The format for the x values in tooltips. Left out unless set.",
     )
 
+    #: The format for the left axis values in tooltips
+    tooltip_number_format: DateFormat | NumberFormat | str | None = Field(
+        default=None,
+        alias="tooltip-number-format",
+        description="The format for the left axis values in tooltips. Left out unless set.",
+    )
+
+    #: The format for the right axis values in tooltips
+    tooltip_number_format_y2: DateFormat | NumberFormat | str | None = Field(
+        default=None,
+        alias="tooltip-number-format-y2",
+        description="The format for the right axis values in tooltips. Left out unless set.",
+    )
+
     @field_validator("text_annotations", mode="before")
     @classmethod
     def convert_text_annotations(
@@ -626,6 +640,8 @@ class DualAxisChart(
         ("value_labels_format", "value-labels-format"),
         ("value_labels_format_y2", "value-labels-format-y2"),
         ("tooltip_x_format", "tooltip-x-format"),
+        ("tooltip_number_format", "tooltip-number-format"),
+        ("tooltip_number_format_y2", "tooltip-number-format-y2"),
     )
 
     def serialize_model(self) -> JsonObject:
@@ -950,6 +966,10 @@ class DualAxisChart(
                     "tooltipAutoHideNoData"
                 ),
                 "tooltip_x_format": visualize.get_str("tooltip-x-format"),
+                "tooltip_number_format": visualize.get_str("tooltip-number-format"),
+                "tooltip_number_format_y2": visualize.get_str(
+                    "tooltip-number-format-y2"
+                ),
             }
         )
         if visualize.has("custom-range-y2"):

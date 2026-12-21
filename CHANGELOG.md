@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Dual axis charts: `tooltip_number_format` and `tooltip_number_format_y2` set the number format of
+  the left and right axis values in tooltips. Multiple column charts: `tooltip_x_format` sets the format
+  of the x values in tooltips. Each is left out unless you set it. Not live-checked, because a tooltip
+  does not show in a still picture; they follow the schema's description (#819).
+
 - Election donut charts: `show_color_key`, `stack_color_key` and `color_key_values` set the color legend
   (shown only when a slice has a custom color), stack its items vertically, and add the values to it.
   They match the pie and donut classes. A live check showed each one changes the picture (#819).
