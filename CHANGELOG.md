@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Line charts: custom area fills keep their `id` when a chart is loaded and saved again, and an
+  `id` you set on `AreaFill` is written. It is left out unless set (#819).
+
 - Bar, stacked bar, grouped bar and bullet bar charts: range annotations now take `group`, the group of
   rows the range is drawn in, as a new `RowRangeAnnotation`. Split bar charts use `SplitBarRangeAnnotation`,
   which adds `column`. Live checks showed that `group` (on a bar chart) and `column` (on a split bar chart)

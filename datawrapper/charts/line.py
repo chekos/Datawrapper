@@ -157,6 +157,8 @@ class AreaFill(BaseModel):
             "interpolation": self.interpolation,
         }
 
+        if self.id is not None:
+            result["id"] = self.id
         if self.color_negative is not None:
             result["colorNegative"] = self.color_negative
 
