@@ -489,7 +489,8 @@ class ColumnChart(
                 "yAxisLabels": {
                     "enabled": self.y_grid_labels != "off",
                     "alignment": self.y_grid_label_align,
-                    "placement": ""
+                    # Datawrapper keeps its own "outside" while the labels are off
+                    "placement": "outside"
                     if self.y_grid_labels == "off"
                     else self.y_grid_labels,
                 },
