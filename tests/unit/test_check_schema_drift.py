@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import ClassVar
 
 import pytest
 
@@ -38,9 +39,78 @@ class TestProbeValue:
         spec = {"type": "string", "format": "uri"}
         assert drift.probe_value(spec) == (True, "https://example.com/probe")
 
-    def test_lists_and_objects_are_not_probed(self):
-        assert drift.probe_value({"type": "array"}) == (False, None)
-        assert drift.probe_value({"type": "object"}) == (False, None)
+    def test_a_list_gets_one_item_built_from_its_item_schema(self):
+        spec = {"type": "array", "items": {"type": "boolean", "default": False}}
+        assert drift.probe_value(spec) == (True, [True])
+
+    def test_an_object_gets_every_field_it_lists(self):
+        spec = {
+            "type": "object",
+            "properties": {
+                "on": {"type": "boolean", "default": True},
+                "mode": {"enum": ["a", "b"], "default": "a"},
+            },
+        }
+        assert drift.probe_value(spec) == (True, {"on": False, "mode": "b"})
+
+    def test_a_map_gets_one_entry_built_from_its_value_schema(self):
+        spec = {"type": "object", "additionalProperties": {"type": "number"}}
+        assert drift.probe_value(spec) == (True, {"probe-key": 1})
+
+    def test_a_free_form_object_gets_one_made_up_entry(self):
+        assert drift.probe_value({"type": "object"}) == (
+            True,
+            {"probe-key": "probe-value"},
+        )
+
+    def test_any_of_skips_null_and_uses_the_first_real_option(self):
+        spec = {"anyOf": [{"type": "null"}, {"type": "string"}]}
+        assert drift.probe_value(spec) == (True, "probe-value")
+
+    def test_an_enum_with_only_the_default_cannot_be_probed(self):
+        assert drift.probe_value({"enum": ["a"], "default": "a"}) == (False, None)
+
+
+class TestLeafDifferences:
+    def test_every_field_is_compared_inside_lists_and_objects(self):
+        sent = {"a": 1, "b": [{"c": "x", "d": "y"}]}
+        got = {"a": 1, "b": [{"c": "x", "d": "z"}]}
+        assert drift.leaf_differences(sent, got) == [
+            ("a", "kept", 1, 1),
+            ("b[0].c", "kept", "x", "x"),
+            ("b[0].d", "changed", "y", "z"),
+        ]
+
+    def test_a_dropped_field_and_a_dropped_list_item_are_missing(self):
+        found = drift.leaf_differences({"a": 1, "b": [1, 2]}, {"b": [1]})
+        assert [(path, outcome) for path, outcome, *_ in found] == [
+            ("a", "missing"),
+            ("b[0]", "kept"),
+            ("b[1]", "missing"),
+        ]
+
+    def test_true_does_not_count_as_one(self):
+        assert drift.leaf_differences(1, True)[0][1] == "changed"
+
+
+class TestUnknownPaths:
+    spec: ClassVar[dict] = {
+        "type": "object",
+        "properties": {
+            "known": {"type": "boolean"},
+            "items": {"type": "array", "items": {"properties": {"id": {}}}},
+            "free": {"type": "object"},
+        },
+    }
+
+    def test_fields_the_schema_lacks_are_found_at_any_depth(self):
+        value = {
+            "known": True,
+            "extra": 1,
+            "items": [{"id": "a", "stray": 2}],
+            "free": {"anything": 3},
+        }
+        assert drift.unknown_paths(value, self.spec) == ["extra", "items[].stray"]
 
 
 class TestDriftChecker:
@@ -69,12 +139,36 @@ class TestDriftChecker:
         assert by_key["rotate-labels"].group == drift.REJECTED
         assert by_key["rotate-labels"].sent == "sideways"
 
-    def test_lists_are_not_probed_and_say_whether_the_class_writes_them(self):
+    def test_a_setting_with_no_usable_probe_says_whether_the_class_writes_it(self):
         _, by_key = self.results(
-            BarChart, "d3-bars", overlays={"type": "array", "default": []}
+            BarChart, "d3-bars", overlays={"enum": ["a"], "default": "a"}
         )
         assert by_key["overlays"].group == drift.NOT_PROBED
         assert by_key["overlays"].note == "written on its own"
+
+    def test_a_list_the_class_keeps_only_part_of_is_partial(self):
+        # ColumnChart overlays keep type, from and to, but not "invisible".
+        spec = {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "type": {"enum": ["value", "range"], "default": "value"},
+                    "from": {"type": "string"},
+                    "to": {"type": "string"},
+                    "invisible": {"type": "boolean", "default": False},
+                },
+            },
+        }
+        _, by_key = self.results(ColumnChart, "column-chart", overlays=spec)
+        result = by_key["overlays"]
+        assert result.group == drift.PARTIAL
+        assert result.lost == ["[0].invisible"]
+
+    def test_a_field_inside_a_setting_is_reported_as_unknown(self):
+        spec = {"type": "object", "properties": {"enabled": {"type": "boolean"}}}
+        report, _ = self.results(BarChart, "d3-bars", sharing=spec)
+        assert "sharing.url" in report.unknown
 
     def test_settings_the_schema_does_not_list_are_reported_as_unknown(self):
         report, _ = self.results(
