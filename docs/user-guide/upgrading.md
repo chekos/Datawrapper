@@ -338,6 +338,12 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
 - **Line chart label margin is kept.** A line chart whose label margin was set in the
   Datawrapper editor (saved as `labelMargin`) now reads it into `label_margin`. Before,
   saving the chart through the library reset it to automatic.
+- **Line chart label margin is saved as `labelMargin`.** `LineChart.label_margin` used to
+  be written as the deprecated `label-margin` number. It is now written as the
+  `labelMargin` object (`custom` true and `size` set to your number; `0` sets `custom` to
+  false), and `label-margin` is no longer written. The picture is the same. Code that reads
+  `serialize_model()["metadata"]["visualize"]["label-margin"]` should read
+  `["labelMargin"]["size"]` instead.
 - **Scatter plots keep the old-style tooltip.** `tooltip_legacy` holds the tooltip block
   some charts carry and writes it back exactly. A new chart does not get one.
 - **A setting of the wrong kind is ignored when a chart is read.** If Datawrapper sends

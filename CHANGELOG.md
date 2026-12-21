@@ -301,6 +301,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Line charts now save the label margin as Datawrapper's `labelMargin` object (`custom`,
+  `autoMobile` and `size`) and no longer write the deprecated `label-margin` number, which
+  Datawrapper removes when it loads a chart. `label_margin` keeps its meaning: a number sets
+  `custom` to true and `size` to that number, and `0` turns `custom` off. A chart that already
+  has a `labelMargin` keeps its other fields (a new one leaves `autoMobile` out, so Datawrapper's default of true applies), and an old chart with only `label-margin` still
+  loads its size. A live check showed the object moves the labels (#819).
+
 - `deserialize_model` on the annotation classes now uses the class it is called on, so
   `keep_disabled_connector_line` and `position_keys` of a subclass are honoured. A
   `MultipleColumnRangeAnnotation` read from a list keeps the `id` the entry carries; only

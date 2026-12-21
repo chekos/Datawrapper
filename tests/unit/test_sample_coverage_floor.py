@@ -68,7 +68,7 @@ PINNED_BY_FIELD = {
     "election_donut": 10,
     "grouped_bar": 62,
     "grouped_column": 84,
-    "line": 79,
+    "line": 78,
     "multiple_column": 93,
     "multiple_donut": 34,
     "multiple_line": 126,
