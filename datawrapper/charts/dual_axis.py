@@ -228,6 +228,47 @@ class DualAxisChart(
         description="Stacking order of areas, from bottom to top: keep (the order of the data columns), asc (smallest area at the bottom) or desc (largest area at the bottom)",
     )
 
+    #: Whether stacked columns or areas are stacked on top of each other
+    stack: bool = Field(
+        default=True,
+        description="Stack columns or areas (whichever is in other_mark_type) on top of each other. Turn it off to draw them side by side or overlapping",
+    )
+
+    #: Whether stacked values are shown as shares of 100%
+    stack_to_100: bool = Field(
+        default=False,
+        alias="stack-to-100",
+        description="Change the shown values of stacked columns or areas so that every total adds up to 100%",
+    )
+
+    #: Whether each stacked column shows its total
+    totals_labels: bool = Field(
+        default=False,
+        alias="totalsLabels",
+        description="On stacked columns, show the total of each column. It does nothing if some columns mix positive and negative values",
+    )
+
+    #: Whether text labels on the horizontal axis are turned sideways
+    rotate_labels: Literal["auto", "on", "off"] = Field(
+        default="auto",
+        alias="rotate-labels",
+        description="Turn text labels on the horizontal axis sideways (by 90 degrees). With auto, they only turn when they would overlap otherwise",
+    )
+
+    #: Whether lines are drawn between stacked areas
+    area_separator_lines: bool = Field(
+        default=False,
+        alias="area-separator-lines",
+        description="Draw lines between stacked areas to set them apart. Only shows when the other marks are areas",
+    )
+
+    #: How solid areas are
+    area_opacity: float = Field(
+        default=0.5,
+        alias="area-opacity",
+        description="How solid areas are, from 0 (see-through) to 1 (solid). Applies to areas when other_mark_type is area",
+    )
+
     #
     # Marks
     #
@@ -568,6 +609,7 @@ class DualAxisChart(
         "x_grid", "y_grid", "y2_grid", enum=GridDisplay, allow_bool=True
     )
     check_bar_padding = range_validator("bar_padding", minimum=0)
+    check_area_opacity = range_validator("area_opacity", minimum=0, maximum=1)
     check_custom_ranges = pair_validator(
         "custom_range_x", "custom_range_y", "custom_range_y2"
     )
@@ -606,6 +648,12 @@ class DualAxisChart(
                 "otherMarkType": self.other_mark_type,
                 "otherMarkAxis": self.other_mark_axis,
                 "sort-areas": self.sort_areas,
+                "stack": self.stack,
+                "stack-to-100": self.stack_to_100,
+                "totalsLabels": self.totals_labels,
+                "rotate-labels": self.rotate_labels,
+                "area-separator-lines": self.area_separator_lines,
+                "area-opacity": self.area_opacity,
                 "bar-padding": self.bar_padding,
                 "interpolation": self.interpolation,
                 "interpolation-y2": self.interpolation_y2,
@@ -813,6 +861,12 @@ class DualAxisChart(
                 "other_mark_type": visualize.get_str("otherMarkType"),
                 "other_mark_axis": visualize.get_str("otherMarkAxis"),
                 "sort_areas": visualize.get_str("sort-areas"),
+                "stack": visualize.get_bool("stack"),
+                "stack_to_100": visualize.get_bool("stack-to-100"),
+                "totals_labels": visualize.get_bool("totalsLabels"),
+                "rotate_labels": visualize.get_str("rotate-labels"),
+                "area_separator_lines": visualize.get_bool("area-separator-lines"),
+                "area_opacity": visualize.get_number("area-opacity"),
                 "bar_padding": visualize.get_number("bar-padding"),
                 "interpolation": visualize.get_str("interpolation"),
                 "interpolation_y2": visualize.get_str("interpolation-y2"),

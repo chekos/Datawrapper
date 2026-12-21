@@ -1,0 +1,83 @@
+"""Stacking, totals, label turning, area lines and area opacity on a dual axis chart."""
+
+import pandas as pd
+import pytest
+from pydantic import ValidationError
+
+from datawrapper.charts import DualAxisChart
+
+DATA = pd.DataFrame({"Year": ["2020", "2021"], "A": [1, 2], "B": [3, 4]})
+
+# field, Datawrapper key, default, a non-default value
+SETTINGS = [
+    ("stack", "stack", True, False),
+    ("stack_to_100", "stack-to-100", False, True),
+    ("totals_labels", "totalsLabels", False, True),
+    ("rotate_labels", "rotate-labels", "auto", "on"),
+    ("rotate_labels", "rotate-labels", "auto", "off"),
+    ("area_separator_lines", "area-separator-lines", False, True),
+    ("area_opacity", "area-opacity", 0.5, 0.2),
+]
+
+
+def visualize(chart: DualAxisChart) -> dict:
+    """The saved visualize block of a chart."""
+    return chart.serialize_model()["metadata"]["visualize"]
+
+
+def read_back(chart: DualAxisChart) -> DualAxisChart:
+    """Write a chart out and read it in again, as an API response would."""
+    response = {
+        "id": "abc12",
+        "title": "t",
+        "type": "dual-axis",
+        **chart.serialize_model(),
+    }
+    return DualAxisChart(**DualAxisChart.deserialize_model(response))
+
+
+@pytest.mark.parametrize(("field", "key", "default", "value"), SETTINGS)
+def test_default_is_saved(field, key, default, value):
+    chart = DualAxisChart(title="t", data=DATA)
+    assert getattr(chart, field) == default
+    assert visualize(chart)[key] == default
+
+
+@pytest.mark.parametrize(("field", "key", "default", "value"), SETTINGS)
+def test_value_is_saved_and_read_back(field, key, default, value):
+    chart = DualAxisChart(title="t", data=DATA, **{field: value})
+    assert visualize(chart)[key] == value
+    assert getattr(read_back(chart), field) == value
+
+
+@pytest.mark.parametrize(("field", "key", "default", "value"), SETTINGS)
+def test_reads_from_api_style_response(field, key, default, value):
+    response = {
+        "id": "abc12",
+        "title": "t",
+        "type": "dual-axis",
+        "metadata": {"visualize": {key: value}},
+    }
+    init = DualAxisChart.deserialize_model(response)
+    assert getattr(DualAxisChart(**init), field) == value
+
+
+def test_rotate_labels_refuses_other_values():
+    with pytest.raises(ValidationError):
+        DualAxisChart(title="t", data=DATA, rotate_labels="sideways")
+
+
+@pytest.mark.parametrize("value", [-0.1, 1.5])
+def test_area_opacity_outside_zero_to_one_is_refused(value):
+    with pytest.raises(ValidationError):
+        DualAxisChart(title="t", data=DATA, area_opacity=value)
+
+
+@pytest.mark.parametrize("value", [0, 1])
+def test_area_opacity_edges_are_allowed(value):
+    assert (
+        visualize(DualAxisChart(title="t", data=DATA, area_opacity=value))[
+            "area-opacity"
+        ]
+        == value
+    )
