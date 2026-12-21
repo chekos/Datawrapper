@@ -471,6 +471,8 @@ class DriftChecker:
             )
         }
         for key, spec in specs.items():
+            if str(spec.get("description", "")).startswith("Deprecated"):
+                continue
             result, extra = self._probe(key, spec, baseline)
             report.results.append(result)
             unknown.update(extra)
