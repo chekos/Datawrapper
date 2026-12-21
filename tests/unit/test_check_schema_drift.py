@@ -283,3 +283,22 @@ class TestMain:
         path.write_text(json.dumps({"tables": schema_with()}))
         assert drift.main(["--schema", str(path), *flag]) == 0
         assert "no class: tables" in capsys.readouterr().out
+
+
+class TestDeprecatedSettings:
+    def test_a_setting_the_schema_calls_deprecated_is_not_reported(self):
+        checker = drift.DriftChecker(BarChart, "d3-bars")
+        schema = {
+            "properties": {
+                "visualize": {
+                    "properties": {
+                        "old-thing": {
+                            "type": "boolean",
+                            "description": "Deprecated. Use new-thing.",
+                        }
+                    }
+                }
+            }
+        }
+        report = checker.check(schema)
+        assert [r.key for r in report.results] == []
