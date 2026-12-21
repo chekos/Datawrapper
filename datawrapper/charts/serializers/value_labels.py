@@ -22,6 +22,7 @@ class ValueLabels(BaseSerializer):
         alignment: str | None = None,
         always: bool | None = None,
         chart_type: str = "column",
+        clear_format: bool = False,
     ) -> JsonObject:
         """Convert Python value label config to API format.
 
@@ -33,6 +34,9 @@ class ValueLabels(BaseSerializer):
             always: Whether labels are always shown (value-labels-always field) - for column charts
                    If None, will be derived from show parameter for column charts
             chart_type: Type of chart ("column", "multiple-column", "bar", "line", "arrow", "stacked-bar")
+            clear_format: Write an empty ``format`` for column charts when the format is
+                   empty, so an update can clear a format saved earlier. Pass ``True``
+                   when the format was set on purpose.
 
         Returns:
             Dictionary in appropriate API format for the chart type (with None values filtered out)
@@ -79,7 +83,7 @@ class ValueLabels(BaseSerializer):
                 "placement": placement or "outside",
             }
             # A chart with no format stores none, so leave the key out
-            if format_str:
+            if format_str or clear_format:
                 labels["format"] = format_str
             result = {"valueLabels": labels}
 
@@ -174,8 +178,10 @@ class ValueLabels(BaseSerializer):
 
             result["show_value_labels"] = show
 
-            # Always include format and placement
-            result["value_labels_format"] = value_labels.get_str("format", "")
+            # A chart saved with no format keeps the field unset, so it is left out
+            # again when the chart is saved
+            if value_labels.has("format"):
+                result["value_labels_format"] = value_labels.get_str("format", "")
             result["value_labels_placement"] = value_labels.get_str(
                 "placement", "outside"
             )

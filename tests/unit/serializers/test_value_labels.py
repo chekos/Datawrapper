@@ -114,7 +114,6 @@ class TestValueLabelsDeserialize:
         result = ValueLabels.deserialize(visualize, chart_type="column")
         assert result == {
             "show_value_labels": "hover",
-            "value_labels_format": "",
             "value_labels_placement": "outside",
         }
 
@@ -174,7 +173,6 @@ class TestValueLabelsDeserialize:
         result = ValueLabels.deserialize(visualize, chart_type="column")
         assert result == {
             "show_value_labels": "hover",
-            "value_labels_format": "",
             "value_labels_placement": "outside",
         }
 
@@ -219,7 +217,7 @@ class TestValueLabelsRoundTrip:
         assert deserialized["value_labels_format"] == original["format_str"]
         assert deserialized["value_labels_placement"] == original["placement"]
 
-    def test_round_trip_always_mode(self):
+        assert deserialized.get("value_labels_format", "") == original["format_str"]
         """Test round-trip for always mode."""
         original = {
             "show": "always",
@@ -258,5 +256,5 @@ class TestValueLabelsRoundTrip:
         deserialized = ValueLabels.deserialize(serialized, chart_type="column")
 
         assert deserialized["show_value_labels"] == original["show"]
-        assert deserialized["value_labels_format"] == original["format_str"]
+        assert deserialized.get("value_labels_format", "") == original["format_str"]
         assert deserialized["value_labels_placement"] == original["placement"]

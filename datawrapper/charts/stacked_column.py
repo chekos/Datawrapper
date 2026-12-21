@@ -547,6 +547,7 @@ class StackedColumnChart(
             format_str=self.value_labels_format,
             placement=self.value_labels_placement,
             chart_type="column",
+            clear_format="value_labels_format" in self.model_fields_set,
         )
         labels = writable_section(result, "valueLabels")
         labels["preventOverlap"] = self.value_labels_prevent_overlap

@@ -33,3 +33,15 @@ def test_labels_switched_off_write_a_show_value_datawrapper_accepts():
     labels = chart.serialize_model()["metadata"]["visualize"]["valueLabels"]
     assert labels["enabled"] is False
     assert labels["show"] == "hover"
+
+
+def test_a_format_cleared_on_purpose_is_written_as_empty():
+    chart = ColumnChart(title="t", value_labels_format="")
+    labels = chart.serialize_model()["metadata"]["visualize"]["valueLabels"]
+    assert labels["format"] == ""
+
+
+def test_a_format_never_set_is_left_out():
+    chart = ColumnChart(title="t")
+    labels = chart.serialize_model()["metadata"]["visualize"]["valueLabels"]
+    assert "format" not in labels

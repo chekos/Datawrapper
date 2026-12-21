@@ -523,6 +523,7 @@ class GroupedColumnChart(
                     format_str=self.value_labels_format,
                     placement=self.value_labels_placement,
                     chart_type="column",
+                    clear_format="value_labels_format" in self.model_fields_set,
                 ),
             }
         )
