@@ -134,6 +134,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `color_by_column` | Whether the party colors in `color_category` are used. Datawrapper turns it on itself when there is a color map, so leave it alone unless you want the colors off (`False`). | not saved |
 | `majority_line_enabled`, `majority_line_label`, `majority_line_show_label`, `majority_line_show_value` | Draw a line that bisects the donut, with the number of seats needed to win. The label shows only with `majority_line_show_label=True`; blank label text gives Datawrapper's own word, "Majority". `majority_line_show_value=False` hides the number. | not saved |
 | `label_text_slices`, `label_values_slices` | Write the party name or the number of seats on each slice. | not saved |
+| `show_color_key`, `stack_color_key`, `color_key_values` | Show a color legend (only when at least one slice has a custom color), stack its items vertically, and add the values next to the names. | `False` |
 | `number_format` | How the numbers are formatted, such as `"0,0.[00]"`. | `"0,0.[00]"` |
 
 ## Reference
