@@ -262,6 +262,13 @@ class DualAxisChart(
         description="Draw lines between stacked areas to set them apart. Only shows when the other marks are areas",
     )
 
+    #: The color of the lines between stacked areas
+    area_separator_color: str | int = Field(
+        default=0,
+        alias="area-separator-color",
+        description="The color of the lines between stacked areas, when area_separator_lines is on. A hex color or a palette index",
+    )
+
     #: How solid areas are
     area_opacity: float = Field(
         default=0.5,
@@ -703,6 +710,14 @@ class DualAxisChart(
             }
         )
 
+        # Written when changed, already saved, or set on purpose (so a reset is sent)
+        if (
+            self.area_separator_color != 0
+            or "area-separator-color" in visualize
+            or "area_separator_color" in self.model_fields_set
+        ):
+            visualize["area-separator-color"] = self.area_separator_color
+
         # Written only when set: the samples do not all have them.
         if self.base_color_y2 is not None:
             visualize["base-color-y2"] = self.base_color_y2
@@ -866,6 +881,9 @@ class DualAxisChart(
                 "totals_labels": visualize.get_bool("totalsLabels"),
                 "rotate_labels": visualize.get_str("rotate-labels"),
                 "area_separator_lines": visualize.get_bool("area-separator-lines"),
+                "area_separator_color": cls._read_color(
+                    visualize, "area-separator-color"
+                ),
                 "area_opacity": visualize.get_number("area-opacity"),
                 "bar_padding": visualize.get_number("bar-padding"),
                 "interpolation": visualize.get_str("interpolation"),

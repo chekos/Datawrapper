@@ -22,6 +22,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `totals_labels`, `rotate_labels`, `area_separator_lines` and `area_opacity`. Live checks
   against control charts showed each one changes the picture (#819).
 
+- Dual axis charts: `area_separator_color` sets the color of the lines between stacked areas, as a
+  hex color or a palette number (default `0`). All nine sample charts store it (#819).
+
 - Range plots: the new `value_label_format_percentage` setting sets the number format of the
   percentage labels (default `"0.[0]%"`). A live check showed `"0.000%"` changes the labels (#819).
 

@@ -118,6 +118,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `totals_labels` | Show the total on top of each stacked column. It does nothing if some columns mix positive and negative values. | `False` |
 | `rotate_labels` | Turn text labels on the horizontal axis sideways: `"on"`, `"off"`, or `"auto"` (turn them only when they would overlap). | `"auto"` |
 | `area_separator_lines` | Draw lines between stacked areas. It only shows when the other marks are areas. | `False` |
+| `area_separator_color` | The color of those lines, as a hex color such as `"#ffffff"` or a number for a color in the palette. It only matters when `area_separator_lines` is on. | `0` |
 | `area_opacity` | How solid areas are, from `0` (see-through) to `1` (solid). Values outside that range are refused. | `0.5` |
 | `lines` | Settings for single series, as a dictionary of column name to Datawrapper's own settings (width, symbols, value labels, interpolation). | none |
 | `interpolation`, `interpolation_y2` | How lines are joined on each axis, such as `"linear"`, `"step"` or `"monotone-x"`. | `"linear"` |
