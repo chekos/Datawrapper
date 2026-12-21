@@ -127,7 +127,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `grid_column` | How many panels go across on a desktop. | `4` |
 | `grid_row_height` | The height of each row of panels. | `140` |
 | `grid_row_height_mode` | Set the row height as a fixed height (`"fixed"`) or as a ratio of the panel width (`"ratio"`, with `grid_row_height_ratio`). | `"fixed"` |
-| `independent_y_scales` | Give every panel its own y axis scale. `independent_y_scales_rounded` rounds them to tidy numbers. | `False` |
+| `independent_y_scales` | Give every panel its own y axis scale. `independent_y_scales_rounded` rounds them to tidy numbers. `independent_y_scales_extend_to_zero` extends every scale to include zero (written only when you set it). | `False` |
 | `color_panel_titles` | Color the panel titles like the lines. | `False` |
 | `panel_sort_indexes` | The position of each panel, by column name. | none |
 | `sort` | Sort the panels. `sort_by` picks how, and `sort_reverse` flips the order. | `False` |
