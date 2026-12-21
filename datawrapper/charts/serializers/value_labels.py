@@ -49,7 +49,7 @@ class ValueLabels(BaseSerializer):
             ...     always=True,
             ...     chart_type="column",
             ... )
-            {'valueLabels': {'show': 'always', 'format': '0.0a', 'enabled': True, 'placement': 'outside'}, 'value-label-format': '0.0a', 'value-labels-always': True}
+            {'valueLabels': {'show': 'always', 'enabled': True, 'placement': 'outside', 'format': '0.0a'}, 'value-label-format': '0.0a', 'value-labels-always': True}
             >>> ValueLabels.serialize(True, "0.0a", alignment="left", chart_type="bar")
             {'show-value-labels': True, 'value-label-format': '0.0a', 'value-label-alignment': 'left'}
         """
