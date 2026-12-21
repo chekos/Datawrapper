@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Column charts, multiple column charts and bar charts: overlays take `invisible`. When true the overlay
+  is hidden. It is left out unless you set it. A live check on a column chart showed that it changes
+  the picture (#819).
+
 - Multiple line charts: `independent_y_scales_extend_to_zero` extends every panel y axis to include zero
   when `independent_y_scales` is on. It is left out unless you set it. A live check showed it changes the
   picture (#819).
