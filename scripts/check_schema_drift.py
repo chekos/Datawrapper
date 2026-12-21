@@ -40,6 +40,10 @@ It also lists ``unknown to Datawrapper``: settings, or fields inside a setting, 
 class writes but the schema does not list. That can mean Datawrapper renamed or removed
 them.
 
+Things we looked at and decided to leave as they are live in ``DECIDED`` below, each with
+a one-line reason. The report shows them in a separate "kept on purpose" section, so
+everything else in the report is still undecided.
+
 Usage::
 
     uv run python scripts/check_schema_drift.py
@@ -118,6 +122,77 @@ KEPT_FROM_LOADED_CHART = frozenset({("sharing", "auto")})
 # the probe sent the second, and that is not a gap. ``grid-lines`` on a grouped column
 # chart is written as "show" when on (as Datawrapper does) and read back from either.
 SAME_MEANING: dict[str, dict[str, Json]] = {"grid-lines": {"show": True}}
+
+# Settings we looked at and decided not to change, so the report does not list them as
+# undecided. The key is (class name, path as the report prints it) and the value is the
+# reason. Most come from chekos/Datawrapper#832: Datawrapper's own sample charts store
+# them, although the schema leaves them out. Add a line here once a decision is made.
+STORED_BY_SAMPLES = (
+    "Datawrapper's own samples store it; the schema leaves it out (#832)"
+)
+NO_ANNOTATION_COLUMN = (
+    "no sample stores it; only SplitBarChart models annotation column"
+)
+DECIDED: dict[tuple[str, str], str] = {
+    (
+        "LineChart",
+        "stack-color-legend",
+    ): "live check: it stacks the legend; schema is missing it",
+    ("BarChart", "highlighted-series"): STORED_BY_SAMPLES,
+    ("BarChart", "overlays"): STORED_BY_SAMPLES,
+    ("ColumnChart", "highlighted-series"): STORED_BY_SAMPLES,
+    ("ColumnChart", "x-grid"): STORED_BY_SAMPLES,
+    ("ColumnChart", "y-grid"): STORED_BY_SAMPLES,
+    ("AreaChart", "categoryLabels"): STORED_BY_SAMPLES,
+    ("MultipleColumnChart", "grid-lines-x"): STORED_BY_SAMPLES,
+    ("MultipleColumnChart", "valueLabels.show"): STORED_BY_SAMPLES,
+    ("ScatterPlot", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+    (
+        "ScatterPlot",
+        "tooltip.migrated",
+    ): "internal flag Datawrapper sets when it moves old tooltip settings",
+    ("StackedBarChart", "negativeColor"): STORED_BY_SAMPLES,
+    ("StackedBarChart", "sort-bars"): STORED_BY_SAMPLES,
+    (
+        "StackedBarChart",
+        "sort-by",
+    ): "samples store a column name; the schema's sort-by means first or last",
+    ("GroupedBarChart", "sort-bars"): STORED_BY_SAMPLES,
+    ("GroupedBarChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+    ("StackedColumnChart", "color-by-column"): STORED_BY_SAMPLES,
+    ("StackedColumnChart", "highlighted-series"): STORED_BY_SAMPLES,
+    ("StackedColumnChart", "negativeColor"): STORED_BY_SAMPLES,
+    ("StackedColumnChart", "normalize"): STORED_BY_SAMPLES,
+    ("SplitBarChart", "block-labels"): STORED_BY_SAMPLES,
+    ("SplitBarChart", "custom-grid-lines"): STORED_BY_SAMPLES,
+    ("SplitBarChart", "force-grid"): STORED_BY_SAMPLES,
+    ("SplitBarChart", "value-label-visibility"): STORED_BY_SAMPLES,
+    ("SplitBarChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "background"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "block-labels"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "color-by-column"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "color-category"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "force-grid"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "show-value-labels"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "sort-bars"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "value-label-alignment"): STORED_BY_SAMPLES,
+    ("BulletBarChart", "value-label-visibility"): STORED_BY_SAMPLES,
+    ("RangePlot", "color-by-column"): STORED_BY_SAMPLES,
+    ("RangePlot", "color-category"): STORED_BY_SAMPLES,
+    ("PieChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+    ("MultiplePieChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+    (
+        "ElectionDonutChart",
+        "color-category.excludeFromKey",
+    ): "live check: no effect; kept per maintainer decision",
+    ("DualAxisChart", "y-grid-label-align"): STORED_BY_SAMPLES,
+    ("WaterfallChart", "highlighted-series"): STORED_BY_SAMPLES,
+    ("ArrowChart", "text-annotations[0].showInAllPlots"): "live check: no effect",
+} | {
+    (name, f"{kind}[0].position.column"): NO_ANNOTATION_COLUMN
+    for name in ("BarChart", "StackedBarChart", "GroupedBarChart", "BulletBarChart")
+    for kind in sorted(ANNOTATION_SETTINGS)
+}
 
 PROBE_KEY = "probe-key"
 PROBE_TEXT = "probe-value"
@@ -212,6 +287,10 @@ def _build_number(spec: dict[str, Any], kind: str) -> Json | _Nothing:
     default = spec.get("default")
     low = spec.get("minimum")
     high = spec.get("maximum")
+    if default == 1 and kind == "number" and high is None:
+        # Opacity-like settings: the classes reject anything above 1 even though the
+        # schema sets no maximum. 0 is valid for them, and for plain version numbers.
+        return 0
     if isinstance(default, float) and 0 <= default <= 1:
         # Fractions such as opacity: stay inside 0 to 1 even if the schema is silent.
         return 0.25 if default != 0.25 else 0.75
@@ -392,13 +471,16 @@ class ChartReport:
         type_id: The Datawrapper chart type, such as ``d3-lines``.
         class_name: The library class that handles it.
         results: One entry per setting in the schema.
-        unknown: Settings the class writes that the schema does not list.
+        unknown: Undecided settings the class writes that the schema does not list.
+        decided: Things left out of the lists above because ``DECIDED`` covers them,
+            each with its reason.
     """
 
     type_id: str
     class_name: str
     results: list[SettingResult] = field(default_factory=list)
     unknown: list[str] = field(default_factory=list)
+    decided: dict[str, str] = field(default_factory=dict)
 
     def keys_in(self, group: str) -> list[str]:
         """Names of the settings in one group.
@@ -423,6 +505,18 @@ class DriftChecker:
     def __init__(self, chart_class: type[BaseChart], type_id: str) -> None:
         self.chart_class = chart_class
         self.type_id = type_id
+        self.decided: set[str] = set()
+
+    def _decision(self, path: str) -> str | None:
+        """Look up a path in ``DECIDED``.
+
+        Args:
+            path: The setting or field, as the report prints it.
+
+        Returns:
+            The recorded reason, or ``None`` when nothing was decided.
+        """
+        return DECIDED.get((self.chart_class.__name__, path))
 
     def written(self, visualize: dict[str, Any]) -> dict[str, Any]:
         """Load the given ``visualize`` settings and write the chart back out.
@@ -463,6 +557,7 @@ class DriftChecker:
         report = ChartReport(self.type_id, self.chart_class.__name__)
         specs = schema_for_type["properties"]["visualize"]["properties"]
         baseline = self.written({})
+        self.decided = set()
         unknown = {
             path
             for key, value in baseline.items()
@@ -476,7 +571,12 @@ class DriftChecker:
             result, extra = self._probe(key, spec, baseline)
             report.results.append(result)
             unknown.update(extra)
-        report.unknown = sorted(unknown)
+        report.unknown = sorted(path for path in unknown if not self._decision(path))
+        report.decided = {
+            path: reason
+            for path in sorted(unknown | self.decided)
+            if (reason := self._decision(path))
+        }
         return report
 
     def _not_expected(self, key: str, path: str) -> bool:
@@ -522,11 +622,14 @@ class DriftChecker:
         extra = unknown_paths(got, spec, key) if got is not None else []
         if isinstance(got, str):
             got = SAME_MEANING.get(key, {}).get(got, got)
-        leaves = [
-            leaf
-            for leaf in leaf_differences(sent, got, "", baseline.get(key))
-            if not self._not_expected(key, leaf[0])
-        ]
+        leaves = []
+        for leaf in leaf_differences(sent, got, "", baseline.get(key)):
+            if self._not_expected(key, leaf[0]):
+                continue
+            if leaf[1] == MISSING and self._decision(key + leaf[0]):
+                self.decided.add(key + leaf[0])
+                continue
+            leaves.append(leaf)
         lost = [path for path, outcome, *_ in leaves if outcome == MISSING]
         altered = [path for path, outcome, *_ in leaves if outcome == CHANGED]
         kept = [path for path, outcome, *_ in leaves if outcome == KEPT]
@@ -608,6 +711,13 @@ def print_reports(
             print(f"    unknown to Datawrapper: {', '.join(report.unknown)}")
     if uncovered:
         print(f"Chart types in the schema with no class: {', '.join(uncovered)}")
+    kept = [
+        (r.class_name, path, why) for r in reports for path, why in r.decided.items()
+    ]
+    if kept:
+        print(f"\nKept on purpose ({len(kept)}, from DECIDED in this script):")
+        for class_name, path, why in kept:
+            print(f"    {class_name} {path}: {why}")
 
 
 def main(argv: list[str] | None = None) -> int:
