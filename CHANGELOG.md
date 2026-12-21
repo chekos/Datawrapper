@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Column charts, multiple column charts and bar charts: overlays take `invisible`. When true the overlay
+  is hidden. It is left out unless you set it. A live check on a column chart showed that it changes
+  the picture (#819).
+
 - Bar, stacked bar, grouped bar and bullet bar charts: range annotations now take `group`, the group of
   rows the range is drawn in, as a new `RowRangeAnnotation`. Split bar charts use `SplitBarRangeAnnotation`,
   which adds `column`. Live checks showed that `group` (on a bar chart) and `column` (on a split bar chart)

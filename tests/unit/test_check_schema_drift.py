@@ -223,7 +223,7 @@ class TestDriftChecker:
         assert by_key["sort-bars"].group == drift.MISSING
 
     def test_a_list_the_class_keeps_only_part_of_is_partial(self):
-        # ColumnChart overlays keep type, from and to, but not "invisible".
+        # ColumnChart overlays keep type, from and to, but not "id".
         spec = {
             "type": "array",
             "items": {
@@ -232,14 +232,14 @@ class TestDriftChecker:
                     "type": {"enum": ["value", "range"], "default": "value"},
                     "from": {"type": "string"},
                     "to": {"type": "string"},
-                    "invisible": {"type": "boolean", "default": False},
+                    "id": {"type": "string", "minLength": 10, "maxLength": 10},
                 },
             },
         }
         _, by_key = self.results(ColumnChart, "column-chart", overlays=spec)
         result = by_key["overlays"]
         assert result.group == drift.PARTIAL
-        assert result.lost == ["[0].invisible"]
+        assert result.lost == ["[0].id"]
 
     def test_a_field_inside_a_setting_is_reported_as_unknown(self):
         spec = {"type": "object", "properties": {"enabled": {"type": "boolean"}}}
