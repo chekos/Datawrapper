@@ -643,6 +643,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     `grid_row_height_mode`, `grid_row_height` and `grid_row_height_ratio` to set the
     height of the rows. Nothing replaces `label_colors` and `label_margin`.
   - `ArrowChart`: `y_grid`. Datawrapper ignores the grid settings on an arrow plot.
+- **Breaking:** remove `StackedBarChart.range_value_labels` (#832). Datawrapper lists
+  `range-value-labels` only for arrow and range plots, none of the stacked bar samples
+  store it, and a live check on a real stacked bar chart found that "change", "total",
+  "start" and "First" all draw the same picture as leaving it empty. Passing
+  `range_value_labels` now gives the usual "unrecognized field" warning and is ignored,
+  and the key is no longer written by default. A chart loaded from Datawrapper that
+  holds the key still saves it back through `raw_metadata`. The arrow and range plot
+  settings are unchanged.
 - **Breaking:** remove `StackedBarChart.sort_ranges`. It was never saved to or read from
   Datawrapper, so setting it did nothing (it was probably copied from the arrow
   chart). A live check found that a stacked bar chart has no range-sorting

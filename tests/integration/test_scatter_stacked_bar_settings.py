@@ -76,7 +76,6 @@ SCATTER_SETTINGS: dict[str, Any] = {
 STACKED_BAR_SETTINGS: dict[str, Any] = {
     "reverse_order": True,
     "color_category": {"a": "#ff0000"},
-    "range_value_labels": "all",
     "show_color_key": False,
     "value_label_format": "0.0a",
     "date_label_format": "YYYY",
@@ -216,7 +215,6 @@ class TestStackedBarChartSettings:
         assert init["color_category"] == {}
         for absent in (
             "reverse_order",
-            "range_value_labels",
             "thick_bars",
             "replace_flags",
             "sort_by",
