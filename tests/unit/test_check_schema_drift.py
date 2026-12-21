@@ -108,6 +108,41 @@ class TestLeafDifferences:
         assert drift.leaf_differences(1, True)[0][1] == "changed"
 
 
+class TestNotExpected:
+    def checker(self, type_id="d3-lines"):
+        return drift.DriftChecker(BarChart, type_id)
+
+    def test_a_field_for_other_chart_types_is_not_expected(self):
+        checker = self.checker("d3-lines")
+        assert checker._not_expected("text-annotations", "[0].position.plot")
+        assert checker._not_expected("range-annotations", "[0].showInAllPlots")
+        assert checker._not_expected("text-annotations", "[0].useAxisColor")
+
+    def test_the_same_field_is_expected_on_the_types_it_belongs_to(self):
+        assert not self.checker("multiple-lines")._not_expected(
+            "text-annotations", "[0].position.plot"
+        )
+        assert not self.checker("d3-bars")._not_expected(
+            "text-annotations", "[0].position.group"
+        )
+        assert not self.checker("dual-axis")._not_expected(
+            "text-annotations", "[0].useAxisColor"
+        )
+
+    def test_arrow_family_charts_place_annotations_by_row_and_group(self):
+        for type_id in ("d3-arrow-plot", "d3-dot-plot", "d3-range-plot"):
+            checker = self.checker(type_id)
+            for path in ("[0].position.group", "[0].position.rowIndex"):
+                assert not checker._not_expected("text-annotations", path)
+            assert not checker._not_expected("range-annotations", "[0].showInAllPlots")
+
+    def test_the_rule_only_covers_annotations(self):
+        assert not self.checker("d3-lines")._not_expected("overlays", "[0].column")
+
+    def test_sharing_auto_is_left_to_the_loaded_chart(self):
+        assert self.checker()._not_expected("sharing", "auto")
+
+
 class TestUnknownPaths:
     spec: ClassVar[dict] = {
         "type": "object",
