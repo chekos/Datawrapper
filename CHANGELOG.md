@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Arrow charts: `value_label_format_percentage`, `show_color_key` and `stack_color_legend`.
+  Stacked column charts: `sort_by` (`"first"` or `"last"`). Live checks showed each one changes
+  the picture (#819).
+
 - Dual axis charts: six more settings from Datawrapper's schema, `stack`, `stack_to_100`,
   `totals_labels`, `rotate_labels`, `area_separator_lines` and `area_opacity`. Live checks
   against control charts showed each one changes the picture (#819).
