@@ -146,17 +146,21 @@ def _annotations_as_lists(value: Any) -> Any:
     """Turn the API's id-keyed dicts into plain lists.
 
     The API stores annotations as ``{id: {...}}``; the library writes a list.
-    Both become a list without ids and without the ``_index`` bookkeeping field,
-    in the order the original listed them.
+    Both become a list without the ``_index`` bookkeeping field, in the order the
+    original listed them. Annotations and overlays also lose their ids; custom
+    area fills keep theirs, because the library writes them.
     """
     if isinstance(value, dict):
         out = {}
         for key, child in value.items():
             if key in ID_KEYED_LISTS and isinstance(child, dict):
                 ordered = sorted(child.values(), key=lambda a: a.get("_index", 0))
+                # Area fills keep their id; annotations and overlays do not.
+                dropped = (
+                    ("_index",) if key == "custom-area-fills" else ("id", "_index")
+                )
                 child = [
-                    {k: v for k, v in a.items() if k not in ("id", "_index")}
-                    for a in ordered
+                    {k: v for k, v in a.items() if k not in dropped} for a in ordered
                 ]
             out[key] = _annotations_as_lists(child)
         return out

@@ -21,7 +21,7 @@ from tests.unit import test_chart_class_contract as contract
 
 CHARTS_DIR = Path(__file__).parents[2] / "datawrapper" / "charts"
 
-MAX_KNOWN_CHANGES = 7
+MAX_KNOWN_CHANGES = 6
 """Accepted differences listed in ``KNOWN_CHANGES`` in test_roundtrip_samples.py."""
 
 MAX_KNOWN_DROPPED = 1
