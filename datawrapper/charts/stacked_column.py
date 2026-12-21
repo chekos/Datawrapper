@@ -183,6 +183,13 @@ class StackedColumnChart(
         description="Whether or not to sort the columns by their values",
     )
 
+    #: Which value column the columns are sorted by when sort_values is on ("first" or "last")
+    sort_by: Literal["first", "last"] = Field(
+        default="first",
+        alias="sort-by",
+        description="Which value column the columns are sorted by when sort_values is on.",
+    )
+
     #: Whether or not to show the total above each stack of columns
     totals_labels: bool = Field(
         default=False,
@@ -606,6 +613,7 @@ class StackedColumnChart(
                 },
                 "reverse-order": self.reverse_order,
                 "sort-values": self.sort_values,
+                "sort-by": self.sort_by,
                 "rotate-labels": self.rotate_labels,
                 "xGridAlignment": self.x_grid_alignment,
                 **self._serialize_value_labels(),
@@ -682,6 +690,7 @@ class StackedColumnChart(
                     "category_labels_position": category_labels.get_str("position"),
                     "reverse_order": visualize.get_bool("reverse-order"),
                     "sort_values": visualize.get_bool("sort-values"),
+                    "sort_by": visualize.get_str("sort-by"),
                     "rotate_labels": visualize.get_str("rotate-labels"),
                     "x_grid_alignment": visualize.get_str("xGridAlignment"),
                     # Annotations

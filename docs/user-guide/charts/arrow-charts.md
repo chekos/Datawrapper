@@ -117,6 +117,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `label_alignment` | Align the labels to the `"left"` or `"right"`. | `"left"` |
 | `show_value_labels` | Show the values at the ends of the arrows. | `True` |
 | `show_group_labels` | Show the group labels when the arrows are grouped. | `True` |
+| `value_label_format_percentage` | How the percentage labels are written when `range_value_labels` is `"change"`, such as `"0.000%"`. | `"0.[0]%"` |
+| `show_color_key` | Show a color key. `stack_color_legend` set to `True` stacks its entries on top of each other. | `False` |
 | `date_label_format` | How dates in the labels are written. | `"YYYY"` |
 | `arrow_key` | Add a label to the first arrow that names the columns. | `False` |
 | `category_labels` | Names to show in the color key instead of the column names, as a dictionary of name to label. | none |

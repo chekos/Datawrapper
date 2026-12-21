@@ -270,6 +270,27 @@ class ArrowChart(
         description="The number format for value labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
     )
 
+    #: The number format for the percentage-change labels (used when range_value_labels is "change")
+    value_label_format_percentage: str = Field(
+        default="0.[0]%",
+        alias="valueLabelFormatPercentage",
+        description="The number format for the percentage-change labels, used when range_value_labels is change.",
+    )
+
+    #: Whether to show the color key
+    show_color_key: bool = Field(
+        default=False,
+        alias="show-color-key",
+        description="Whether to show the color key",
+    )
+
+    #: Whether the color key entries are stacked on top of each other instead of side by side
+    stack_color_legend: bool = Field(
+        default=False,
+        alias="stack-color-legend",
+        description="Whether the color key entries are stacked on top of each other instead of side by side",
+    )
+
     #: The field you want to use for the value labels
     range_value_labels: str = Field(
         default="start",
@@ -454,6 +475,8 @@ class ArrowChart(
                 "custom-range": CustomRange.serialize(self.custom_range),
                 "range-extent": self.range_extent,
                 "value-label-format": self.value_label_format,
+                "show-color-key": self.show_color_key,
+                "stack-color-legend": self.stack_color_legend,
                 "date-label-format": self.date_label_format,
                 "label-alignment": self.label_alignment,
                 "show-value-labels": self.show_value_labels,
@@ -475,6 +498,14 @@ class ArrowChart(
                 ),
             }
         )
+
+        # Written when changed, already saved, or set on purpose (so a reset is sent)
+        if (
+            self.value_label_format_percentage != "0.[0]%"
+            or "valueLabelFormatPercentage" in visualize
+            or "value_label_format_percentage" in self.model_fields_set
+        ):
+            visualize["valueLabelFormatPercentage"] = self.value_label_format_percentage
 
         # Add axes section (separate from visualize) - only include non-None fields
         axes_dict: JsonObject = {}
@@ -540,6 +571,11 @@ class ArrowChart(
                     # Labels & formatting
                     "range_value_labels": visualize.get_str("range-value-labels"),
                     "value_label_format": visualize.get_str("value-label-format"),
+                    "value_label_format_percentage": visualize.get_str(
+                        "valueLabelFormatPercentage"
+                    ),
+                    "show_color_key": visualize.get_bool("show-color-key"),
+                    "stack_color_legend": visualize.get_bool("stack-color-legend"),
                     "date_label_format": visualize.get_str("date-label-format"),
                     "label_alignment": visualize.get_str("label-alignment"),
                     "show_value_labels": visualize.get_bool("show-value-labels"),

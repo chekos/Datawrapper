@@ -132,7 +132,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `show_value_labels` | Show value labels `"always"`, on `"hover"` or `"off"`. `value_labels_format` formats them. | `"hover"` |
 | `bar_padding` | The gap between columns, as a percentage of the column width. | `30` |
 | `reverse_order` | Reverse the order of the layers. | `False` |
-| `sort_values` | Sort the columns by their value. | `False` |
+| `sort_values` | Sort the columns by their value. `sort_by` picks the layer to sort by (`"first"` or `"last"`). | `False` |
 | `custom_range` | Fix the ends of the vertical axis as a pair, such as `[0, 100]`. | `["", ""]` |
 | `custom_ticks` | Choose where the vertical axis labels go. | none |
 | `rotate_labels` | Turn the labels under the columns to fit (`"auto"`), always turn them (`"on"`) or keep them flat (`"off"`). | `"auto"` |
