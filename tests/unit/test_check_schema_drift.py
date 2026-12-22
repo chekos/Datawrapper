@@ -230,7 +230,9 @@ class TestDriftChecker:
         )
         assert by_key["sort-bars"].group == drift.MISSING
 
-    def test_a_list_the_class_keeps_only_part_of_is_partial(self):
+    def test_a_list_the_class_keeps_only_part_of_is_partial(self, monkeypatch):
+        # The real list already records this field as decided; take it out here.
+        monkeypatch.delitem(drift.DECIDED, ("ColumnChart", "overlays[0].id"))
         # ColumnChart overlays keep type, from and to, but not "id".
         spec = {
             "type": "array",
