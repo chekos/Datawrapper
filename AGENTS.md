@@ -141,13 +141,26 @@ release sections.
 ## Releases
 
 Follow `RELEASING.md` for the full checklist. The routine order is: merge the
-approved release PR, confirm the exact version tag resolves to its merge
-commit, obtain explicit approval for the tag-triggered package publication,
-then create a public GitHub Release from that existing tag with concise
-changelog-based notes. Agents may prepare release notes and validate a
-release, but must not create tags, releases, or package publications without
-explicit human approval. Agents also must not merge pull requests or change
-repository settings.
+release PR, confirm the exact version tag resolves to its merge commit, publish
+from that tag, then create a public GitHub Release from the existing tag with
+concise changelog-based notes.
+
+The maintainer has given agents permission to merge, tag and release, within
+these limits (details in `RELEASING.md`, "Agent Boundaries"):
+
+- **Merging.** An agent may merge a pull request when CI is green, there is no
+  merge conflict, and every review thread is resolved. Use the repository's
+  squash merge. Merge a stack from the top, one pull request at a time, and wait
+  for CI after each.
+- **Release candidates.** Once the maintainer has named the version, an agent may
+  tag `X.Y.ZrcN` and run the TestPyPI workflow.
+- **Final releases.** An agent may tag the final version, publish it and create the
+  GitHub Release only after the maintainer has named that exact version in the
+  conversation or on the tracking issue, and after a release candidate of it was
+  installed from TestPyPI without problems. The agent never picks the version.
+- **Never:** change repository settings, secrets or environments, force-push,
+  move or delete a published tag, or yank a release. Stop and ask the maintainer
+  if a step fails.
 
 ## Change Guidelines
 

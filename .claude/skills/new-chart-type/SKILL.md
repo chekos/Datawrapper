@@ -15,7 +15,7 @@ The full procedure is `docs/user-guide/new-chart-types.md`. Read it first. This 
 
 ## Rules that never bend
 
-- Never merge a pull request. Maintainers merge.
+- Merge only under the rules in `AGENTS.md` (green CI, no conflict, no open review threads), from the top of a stack. Otherwise leave merging to the maintainer.
 - Never print, log or write the token (`DATAWRAPPER_ACCESS_TOKEN`). Do not read `.env` files.
 - Stop at the first 402 ("Insufficient API credits"). Do not retry or work around it.
 - Reuse one chart for live checks. Run `uv run python scripts/live_find_strays.py` at the end (add `--delete --yes` to remove leftovers).
@@ -64,7 +64,7 @@ zsh does not split a list held in a variable: run loops over lists with `bash -c
 
 ## Pull requests
 
-One small branch per group of settings, each stacked on the previous. The description says what was missing, what was added, the live evidence, and how you verified it, and names the Datawrapper example page of each sample. End with `Part of #N` (and `Fixes #N` on the last). Open them; never merge them.
+One small branch per group of settings, each stacked on the previous. The description says what was missing, what was added, the live evidence, and how you verified it, and names the Datawrapper example page of each sample. End with `Part of #N` (and `Fixes #N` on the last). Open them, and merge only under the rules in `AGENTS.md` (green CI, no conflict, no open review threads, from the top of the stack).
 
 ## Final self-check
 

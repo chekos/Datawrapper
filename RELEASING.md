@@ -15,10 +15,10 @@ Git tags through `setuptools-scm`; do not edit a version file.
 - [ ] Review `CHANGELOG.md` and move relevant `Unreleased` entries into a
       dated version section.
 - [ ] Choose a major, minor, or patch version according to Semantic Versioning.
-- [ ] Obtain explicit human approval for the version and release.
-- [ ] Merge the approved release PR.
-- [ ] With explicit human approval, create or confirm the exact version tag on
-      the release PR's merge commit to trigger package publication.
+- [ ] The maintainer names the version to release (an agent never picks it).
+- [ ] Merge the release PR.
+- [ ] Create or confirm the exact version tag on the release PR's merge commit
+      to trigger package publication.
 - [ ] Confirm the release workflow published the expected package to PyPI.
 - [ ] Complete the post-merge GitHub Release follow-up below.
 - [ ] Confirm Read the Docs built the matching documentation.
@@ -26,9 +26,8 @@ Git tags through `setuptools-scm`; do not edit a version file.
 ## Post-merge GitHub Release Follow-up
 
 Do not create the GitHub Release until the release PR has merged, the exact
-version tag exists, and the approved package publication has completed. The tag
-must point to the expected merge commit. Creating a tag, publishing a package,
-or creating a release still requires explicit human approval.
+version tag exists, and the package publication has completed. The tag must
+point to the expected merge commit.
 
 1. Record the release PR's merge commit and confirm the exact tag resolves to
    it:
@@ -41,8 +40,8 @@ or creating a release still requires explicit human approval.
    ```
 
 2. Prepare concise release notes from the matching version section in
-   `CHANGELOG.md`. After the package publication succeeds and with explicit
-   human approval, create the GitHub Release from the existing tag:
+   `CHANGELOG.md`. After the package publication succeeds, create the
+   GitHub Release from the existing tag:
 
    ```sh
    gh release create "$VERSION" \
@@ -84,10 +83,10 @@ Release candidates go to [TestPyPI](https://test.pypi.org/project/datawrapper/),
 not production PyPI. Tags containing `rc` (for example `2.1.0rc1`) are skipped by
 the production `release` job.
 
-1. With explicit human approval, tag the commit you want to test, for example
-   `2.1.0rc1`, and push the tag. CI runs the checks and tests; nothing is
+1. Once the maintainer has named the version, tag the commit you want to test, for
+   example `2.1.0rc1`, and push the tag. CI runs the checks and tests; nothing is
    published.
-2. With explicit human approval, open the Actions tab, run "Continuous
+2. Open the Actions tab (or dispatch the workflow with `gh api`), run "Continuous
    deployment" on that tag, and choose the `testpypi` target. The
    `release-candidate` job uploads through the `testpypi` environment.
 3. Try it out from TestPyPI, resolving dependencies from PyPI:
@@ -111,6 +110,20 @@ required reviewers.
 
 ## Agent Boundaries
 
-Agents may update release documentation and run the checklist's validation
-commands. They must not create tags, GitHub releases, documentation
-deployments, or package publications without explicit human approval.
+The maintainer has given agents permission to run the release, with these limits:
+
+- **The maintainer names the version.** An agent never picks a version number. It
+  proceeds with a tag only after the maintainer has written the exact version in
+  the conversation or on the tracking issue.
+- **Release candidates.** An agent may tag `X.Y.ZrcN`, push the tag, run the
+  TestPyPI workflow and install the candidate in a fresh environment to try it.
+- **Final release.** An agent may tag the final version, publish it and create the
+  GitHub Release only after a release candidate of that version installed from
+  TestPyPI without problems and the maintainer has named the version to release.
+  Check the tag resolves to the release PR's merge commit first.
+- **Merging.** An agent may merge a pull request when CI is green, there is no
+  merge conflict and every review thread is resolved. Use the squash merge, and
+  merge a stack from the top, waiting for CI after each.
+- **Never.** Change repository settings, secrets or environments, force-push, move
+  or delete a published tag, or yank a release. If a step fails, stop and ask the
+  maintainer.

@@ -433,7 +433,7 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
   were drawn and what the picture did), and how you verified it (the commands above).
   Name the Datawrapper example page each sample came from.
 - End with `Part of #N` on every pull request except the last, and `Fixes #N` on the last.
-- Maintainers merge. Do not merge your own pull request.
+- Merge only under the rules in `AGENTS.md` (green CI, no conflict, no open review threads), from the top of a stack. Otherwise leave merging to the maintainer.
 - Keep dependency updates and unrelated refactors out of these branches.
 
 ## Which types are left
