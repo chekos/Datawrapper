@@ -15,7 +15,7 @@ The full procedure is `docs/user-guide/new-chart-types.md`. Read it first. This 
 
 ## Rules that never bend
 
-- Never merge a pull request. Maintainers merge.
+- Merge only under the rules in `AGENTS.md` (green CI, no conflict, no open review threads), from the top of a stack. Otherwise leave merging to the maintainer.
 - Never print, log or write the token (`DATAWRAPPER_ACCESS_TOKEN`). Do not read `.env` files.
 - Stop at the first 402 ("Insufficient API credits"). Do not retry or work around it.
 - Reuse one chart for live checks. Run `uv run python scripts/live_find_strays.py` at the end (add `--delete --yes` to remove leftovers).
