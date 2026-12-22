@@ -130,69 +130,108 @@ SAME_MEANING: dict[str, dict[str, Json]] = {"grid-lines": {"show": True}}
 STORED_BY_SAMPLES = (
     "Datawrapper's own samples store it; the schema leaves it out (#832)"
 )
+NO_SAMPLE_STORES_IT = "no sample stores it, so by the evidence rule it is not modelled"
 NO_ANNOTATION_COLUMN = (
     "no sample stores it; only SplitBarChart models annotation column"
 )
-DECIDED: dict[tuple[str, str], str] = {
-    (
-        "LineChart",
-        "stack-color-legend",
-    ): "live check: it stacks the legend; schema is missing it",
-    ("BarChart", "highlighted-series"): STORED_BY_SAMPLES,
-    ("BarChart", "overlays"): STORED_BY_SAMPLES,
-    ("ColumnChart", "highlighted-series"): STORED_BY_SAMPLES,
-    ("ColumnChart", "x-grid"): STORED_BY_SAMPLES,
-    ("ColumnChart", "y-grid"): STORED_BY_SAMPLES,
-    ("AreaChart", "categoryLabels"): STORED_BY_SAMPLES,
-    ("MultipleColumnChart", "grid-lines-x"): STORED_BY_SAMPLES,
-    ("MultipleColumnChart", "valueLabels.show"): STORED_BY_SAMPLES,
-    ("ScatterPlot", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
-    (
-        "ScatterPlot",
-        "tooltip.migrated",
-    ): "internal flag Datawrapper sets when it moves old tooltip settings",
-    ("StackedBarChart", "negativeColor"): STORED_BY_SAMPLES,
-    ("StackedBarChart", "sort-bars"): STORED_BY_SAMPLES,
-    (
-        "StackedBarChart",
-        "sort-by",
-    ): "samples store a column name; the schema's sort-by means first or last",
-    ("GroupedBarChart", "sort-bars"): STORED_BY_SAMPLES,
-    ("GroupedBarChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
-    ("StackedColumnChart", "color-by-column"): STORED_BY_SAMPLES,
-    ("StackedColumnChart", "highlighted-series"): STORED_BY_SAMPLES,
-    ("StackedColumnChart", "negativeColor"): STORED_BY_SAMPLES,
-    ("StackedColumnChart", "normalize"): STORED_BY_SAMPLES,
-    ("SplitBarChart", "block-labels"): STORED_BY_SAMPLES,
-    ("SplitBarChart", "custom-grid-lines"): STORED_BY_SAMPLES,
-    ("SplitBarChart", "force-grid"): STORED_BY_SAMPLES,
-    ("SplitBarChart", "value-label-visibility"): STORED_BY_SAMPLES,
-    ("SplitBarChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "background"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "block-labels"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "color-by-column"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "color-category"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "force-grid"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "show-value-labels"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "sort-bars"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "value-label-alignment"): STORED_BY_SAMPLES,
-    ("BulletBarChart", "value-label-visibility"): STORED_BY_SAMPLES,
-    ("RangePlot", "color-by-column"): STORED_BY_SAMPLES,
-    ("RangePlot", "color-category"): STORED_BY_SAMPLES,
-    ("PieChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
-    ("MultiplePieChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
-    (
-        "ElectionDonutChart",
-        "color-category.excludeFromKey",
-    ): "live check: no effect; kept per maintainer decision",
-    ("DualAxisChart", "y-grid-label-align"): STORED_BY_SAMPLES,
-    ("WaterfallChart", "highlighted-series"): STORED_BY_SAMPLES,
-    ("ArrowChart", "text-annotations[0].showInAllPlots"): "live check: no effect",
-} | {
-    (name, f"{kind}[0].position.column"): NO_ANNOTATION_COLUMN
-    for name in ("BarChart", "StackedBarChart", "GroupedBarChart", "BulletBarChart")
-    for kind in sorted(ANNOTATION_SETTINGS)
-}
+DECIDED: dict[tuple[str, str], str] = (
+    {
+        (
+            "LineChart",
+            "stack-color-legend",
+        ): "live check: it stacks the legend; schema is missing it",
+        ("BarChart", "highlighted-series"): STORED_BY_SAMPLES,
+        ("BarChart", "overlays"): STORED_BY_SAMPLES,
+        ("ColumnChart", "highlighted-series"): STORED_BY_SAMPLES,
+        ("ColumnChart", "x-grid"): STORED_BY_SAMPLES,
+        ("ColumnChart", "y-grid"): STORED_BY_SAMPLES,
+        ("AreaChart", "categoryLabels"): STORED_BY_SAMPLES,
+        ("MultipleColumnChart", "grid-lines-x"): STORED_BY_SAMPLES,
+        ("MultipleColumnChart", "valueLabels.show"): STORED_BY_SAMPLES,
+        ("ScatterPlot", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+        (
+            "ScatterPlot",
+            "tooltip.migrated",
+        ): "internal flag Datawrapper sets when it moves old tooltip settings",
+        ("StackedBarChart", "negativeColor"): STORED_BY_SAMPLES,
+        ("StackedBarChart", "sort-bars"): STORED_BY_SAMPLES,
+        (
+            "StackedBarChart",
+            "sort-by",
+        ): "samples store a column name; the schema's sort-by means first or last",
+        ("GroupedBarChart", "sort-bars"): STORED_BY_SAMPLES,
+        ("GroupedBarChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+        ("StackedColumnChart", "color-by-column"): STORED_BY_SAMPLES,
+        ("StackedColumnChart", "highlighted-series"): STORED_BY_SAMPLES,
+        ("StackedColumnChart", "negativeColor"): STORED_BY_SAMPLES,
+        ("StackedColumnChart", "normalize"): STORED_BY_SAMPLES,
+        ("SplitBarChart", "block-labels"): STORED_BY_SAMPLES,
+        ("SplitBarChart", "custom-grid-lines"): STORED_BY_SAMPLES,
+        ("SplitBarChart", "force-grid"): STORED_BY_SAMPLES,
+        ("SplitBarChart", "value-label-visibility"): STORED_BY_SAMPLES,
+        ("SplitBarChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "background"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "block-labels"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "color-by-column"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "color-category"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "force-grid"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "show-value-labels"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "sort-bars"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "value-label-alignment"): STORED_BY_SAMPLES,
+        ("BulletBarChart", "value-label-visibility"): STORED_BY_SAMPLES,
+        ("RangePlot", "color-by-column"): STORED_BY_SAMPLES,
+        ("RangePlot", "color-category"): STORED_BY_SAMPLES,
+        ("PieChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+        ("MultiplePieChart", "color-category.excludeFromKey"): STORED_BY_SAMPLES,
+        (
+            "ElectionDonutChart",
+            "color-category.excludeFromKey",
+        ): "live check: no effect; kept per maintainer decision",
+        ("DualAxisChart", "y-grid-label-align"): STORED_BY_SAMPLES,
+        ("WaterfallChart", "highlighted-series"): STORED_BY_SAMPLES,
+        ("ArrowChart", "text-annotations[0].showInAllPlots"): "live check: no effect",
+        (
+            "DotPlot",
+            "text-annotations[0].showInAllPlots",
+        ): "live check on ArrowChart: no effect",
+        (
+            "RangePlot",
+            "text-annotations[0].showInAllPlots",
+        ): "live check on ArrowChart: no effect",
+        (
+            "ColumnChart",
+            "sort-by",
+        ): "live check: first and last draw the same picture (#828)",
+        ("ColumnChart", "overlays[0].id"): NO_SAMPLE_STORES_IT,
+        ("MultipleColumnChart", "overlays[0].id"): NO_SAMPLE_STORES_IT,
+        ("ColumnChart", "valueLabels.preventOverlap"): "live check: no effect",
+        ("WaterfallChart", "valueLabels.format"): NO_SAMPLE_STORES_IT,
+        ("WaterfallChart", "valueLabelsDifferences.format"): NO_SAMPLE_STORES_IT,
+        ("MultipleLineChart", "sort.series"): NO_SAMPLE_STORES_IT,
+        ("ScatterPlot", "color-category.palette[0]"): NO_SAMPLE_STORES_IT,
+        ("LineChart", "lines.probe-key.color"): NO_SAMPLE_STORES_IT,
+        ("LineChart", "lines.probe-key.symbols.onRepeatedLines"): (
+            "only used on multiple line charts, and no sample stores it"
+        ),
+        ("LineChart", "labelMargin.autoMobile"): (
+            "only changes the mobile layout, which a picture cannot show; a loaded chart keeps it"
+        ),
+        ("StackedColumnChart", "category"): (
+            "written from category_labels_position together with categoryLabels.position (#829)"
+        ),
+    }
+    | {
+        (name, "yAxisLabels.placement"): (
+            "with the labels off the class writes the default, outside, as Datawrapper does"
+        )
+        for name in ("ColumnChart", "GroupedColumnChart", "StackedColumnChart")
+    }
+    | {
+        (name, f"{kind}[0].position.column"): NO_ANNOTATION_COLUMN
+        for name in ("BarChart", "StackedBarChart", "GroupedBarChart", "BulletBarChart")
+        for kind in sorted(ANNOTATION_SETTINGS)
+    }
+)
 
 PROBE_KEY = "probe-key"
 PROBE_TEXT = "probe-value"
