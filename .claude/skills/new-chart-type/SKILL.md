@@ -64,7 +64,7 @@ zsh does not split a list held in a variable: run loops over lists with `bash -c
 
 ## Pull requests
 
-One small branch per group of settings, each stacked on the previous. The description says what was missing, what was added, the live evidence, and how you verified it, and names the Datawrapper example page of each sample. End with `Part of #N` (and `Fixes #N` on the last). Open them; never merge them.
+One small branch per group of settings, each stacked on the previous. The description says what was missing, what was added, the live evidence, and how you verified it, and names the Datawrapper example page of each sample. End with `Part of #N` (and `Fixes #N` on the last). Open them, and merge only under the rules in `AGENTS.md` (green CI, no conflict, no open review threads, from the top of the stack).
 
 ## Final self-check
 
