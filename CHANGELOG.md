@@ -15,11 +15,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   a pinned first column and the header row, with `TableHeader` and `TableTextStyle` for the
   header's text and borders. `get_chart()` now returns it for tables. `columns` takes a
   `TableColumn` for each column to set: text style, alignment, format, width, left border,
-  visibility, sorting, flags and category colors. `update()` clears the saved column settings
-  and then sends them whole, so that removed ones go away. `rows` does the same with a `TableRow`
-  for each row to set: text style, top and bottom borders, number format, pinning, and moving to the
-  top or bottom. Settings for bars and mini charts, heatmaps and legends have no fields yet; a
-  loaded table keeps them (#747).
+  visibility, sorting, flags and category colors. `rows` does the same with a `TableRow` for
+  each row to set: text style, top and bottom borders, number format, pinning, and moving to the
+  top or bottom. When something saved was removed, `update()` clears the saved column or row
+  settings and then sends them whole, so that it goes away. Settings for bars and mini charts,
+  heatmaps and legends have no fields yet; a loaded table keeps them (#747).
 
 - Column charts, multiple column charts and bar charts: overlays take `invisible`. When true the overlay
   is hidden. It is left out unless you set it. A live check on a column chart showed that it changes

@@ -58,6 +58,8 @@ Set `first_row_is_header` when the first row of the data is a second row of colu
 
 The header's text style is a `TableTextStyle`: `bold`, `italic`, `underline`, `color`, `background` and `font_size` (a multiple of the table's text size, so `1.1` is 110 percent). Settings you leave out keep Datawrapper's defaults for headers: bold, not italic, at 110 percent.
 
+Text colors, background colors and line colors are text, such as `"#c71e1d"`. Datawrapper does not look palette numbers up there, so a number raises an error. Palette numbers work for category colors (`background_colors` and `text_colors`). A number already saved on a chart is kept as it is.
+
 ```python
 chart = dw.TableChart(
     data=pd.DataFrame({"Library": ["Harbor"], "Loans": [41200]}),
@@ -101,7 +103,7 @@ chart = dw.TableChart(
 | `alignment` | `"auto"`, `"left"`, `"center"` or `"right"`. |
 | `alignment_vertical` | `"top"`, `"middle"` or `"bottom"`. |
 | `format` | A [number or date format](https://www.datawrapper.de/docs/custom-number-formats-that-you-can-display-in-datawrapper). |
-| `width`, `fixed_width` | The column's share of the table's width, from 0 to 1. |
+| `width`, `fixed_width` | The column's share of the table's width, above 0 and at most 1. Setting `width` to `None` returns the column to an automatic width. |
 | `min_width` | The narrowest the column can be, in pixels. Counts only with a fixed width. |
 | `border_left`, `border_left_color` | A line left of the column: `"none"`, `"1px"`, `"2px"` or `"3px"`. The color alone draws nothing. |
 | `show_on_mobile`, `show_on_desktop` | Hide the column on phones or wide screens. |
@@ -109,11 +111,11 @@ chart = dw.TableChart(
 | `replace_flags`, `flag_style` | Draw country codes such as `:fr:` as flags: `"1x1"`, `"4x3"` or `"circle"`. Text columns only. |
 | `use_category_colors`, `color_by`, `background_colors`, `text_colors` | Color cells by category. |
 
-Some settings only work when a switch is on, so giving them turns the switch on: `width` turns on `fixed_width`, `flag_style` turns on `replace_flags`, and `color_by`, `background_colors` and `text_colors` turn on `use_category_colors`. A switch you give yourself is left as you gave it. Colors with no `color_by` follow the column's own values. `min_width` turns nothing on.
+Some settings only work when a switch is on, so giving them turns the switch on: `width` turns on `fixed_width`, `flag_style` turns on `replace_flags`, and `color_by`, `background_colors` and `text_colors` turn on `use_category_colors`. A switch you give yourself is left as you gave it. Colors with no `color_by` follow the column's own values. Adding the first color to an empty color map in place also turns the switch on, unless you set the switch. `min_width` turns nothing on.
 
 A `format` changes number and date columns, not text. With no format, numbers are drawn with no decimal places. A format with `%` reads the number as already a percentage, so `12` is drawn as `12%`.
 
-A column name that is not in your data raises an error. A table read from Datawrapper loads even when it holds settings for a column that is no longer there.
+Datawrapper trims the spaces around the names in your data's header, so give names without them: `"Loans"` for a column named `" Loans"`. A column name that is not in your data, or listed twice, raises an error, when you set it or when you save. A table read from Datawrapper loads even when it holds settings for a column that is no longer there.
 
 ## Row settings
 
@@ -152,13 +154,17 @@ chart = dw.TableChart(
 
 As with columns, some settings need a partner, so giving them fills it in unless you give it yourself: `format` turns on `override_format`, `move_to` turns on `move_row`, and a border gets the color `#333333`, because a border with no color is not drawn. Borders are not drawn in the phone card layout.
 
-A row number past the end of your data raises an error. A table read from Datawrapper loads even when it holds settings for such a row. Settings follow the position, not the contents: if you reorder or filter your data, change the row numbers to match.
+Line colors and text colors are text, such as `"#c71e1d"`; a palette number raises an error. A row listed twice or past the end of your data raises an error, when you set it or when you save. A table read from Datawrapper loads even when it holds settings for such a row. Settings follow the position, not the contents: if you reorder or filter your data, change the row numbers to match.
 
 ### Saving changes
 
 To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for, such as bars, mini charts and heatmaps, stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
 
-Datawrapper keeps whatever a save leaves out, so `update()` makes two requests: the first clears the column and row settings and the second sends them all. If the second one fails, the table is without them until `update()` succeeds, so call it again. A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones.
+Renaming an entry, by changing a column's `column` or a row's `row`, drops the settings saved under the old name or number that this library has no field for.
+
+Datawrapper keeps whatever a save leaves out. So when something saved is no longer there, `update()` makes two requests: the first clears the column or row settings and the second sends them all. If the second one fails, the settings saved before are sent back once, and a warning says whether that worked. Call `update()` again to save your changes. The data is uploaded after the settings.
+
+A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones.
 
 Settings for bars and mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
 
