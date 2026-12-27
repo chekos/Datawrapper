@@ -1,18 +1,29 @@
 """Datawrapper's table: the chart type ``tables``.
 
-This module holds :class:`TableChart` and the two small models that style its
-header, :class:`TableHeader` and :class:`TableTextStyle`.
+This module holds :class:`TableChart` and the small models it is built from:
+:class:`TableColumn`, :class:`TableHeader` and :class:`TableTextStyle`.
 """
 
+import logging
+from copy import deepcopy
 from typing import ClassVar, Literal, get_args
 
 import pandas as pd
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    field_validator,
+    model_validator,
+)
 
 from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart, JsonObject
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
+
+logger = logging.getLogger(__name__)
 
 #: A color as Datawrapper saves it: a hex string or a number from the theme's palette.
 ColorValue = str | int
@@ -31,6 +42,49 @@ _HEADER_STYLE_DEFAULTS: JsonObject = {"bold": True, "italic": False, "fontSize":
 
 #: Header style settings that are only saved when set, so clearing one removes it.
 _OPTIONAL_STYLE_KEYS = ("underline", "color", "background")
+
+#: Where the text in a column's cells sits, left to right.
+Alignment = Literal["auto", "left", "center", "right"]
+
+#: Where the text in a column's cells sits, top to bottom.
+VerticalAlignment = Literal["top", "middle", "bottom"]
+
+#: The shapes of flag Datawrapper draws.
+FlagStyle = Literal["1x1", "4x3", "circle"]
+
+#: A column's settings: each field of ``TableColumn`` and its name in Datawrapper.
+_COLUMN_KEYS = {
+    "alignment": "alignment",
+    "alignment_vertical": "alignmentVertical",
+    "format": "format",
+    "width": "width",
+    "fixed_width": "fixedWidth",
+    "min_width": "minWidth",
+    "border_left": "borderLeft",
+    "border_left_color": "borderLeftColor",
+    "show_on_mobile": "showOnMobile",
+    "show_on_desktop": "showOnDesktop",
+    "sortable": "sortable",
+    "replace_flags": "replaceFlags",
+    "flag_style": "flagStyle",
+    "use_category_colors": "customColor",
+    "color_by": "customColorBy",
+    "background_colors": "customColorBackground",
+    "text_colors": "customColorText",
+}
+
+#: A text style's settings: each field and its name in Datawrapper.
+_STYLE_KEYS = {
+    "bold": "bold",
+    "italic": "italic",
+    "underline": "underline",
+    "color": "color",
+    "background": "background",
+    "font_size": "fontSize",
+}
+
+#: Settings that are cleared before an update, so that what was removed goes away.
+_REPLACED_WHOLE = ("columns",)
 
 
 def _read_color(reader: SettingsReader, key: str) -> ColorValue | None:
@@ -93,6 +147,113 @@ def _read_border(reader: SettingsReader, key: str) -> str | None:
     if reader.get_str(key) == "0px":
         return "none"
     return _read_choice(reader, key, get_args(BorderWidth))
+
+
+def _read_color_map(reader: SettingsReader, key: str) -> dict[str, ColorValue] | None:
+    """Read saved category colors.
+
+    Datawrapper leaves a ``"__object"`` marker in these, and saves an empty one
+    as ``[]`` at times. Neither is a color.
+
+    Args:
+        reader: The column settings.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The color of each category, or ``None`` when nothing usable is saved.
+
+    Examples:
+        >>> reader = SettingsReader({"a": {"x": "#000000", "__object": True}, "b": []})
+        >>> _read_color_map(reader, "a"), _read_color_map(reader, "b")
+        ({'x': '#000000'}, {})
+    """
+    if reader.get_list(key) == []:
+        return {}
+    saved = reader.get_dict(key)
+    if saved is None:
+        return None
+    return {
+        name: color
+        for name, color in saved.items()
+        if isinstance(color, str | int) and not isinstance(color, bool)
+    }
+
+
+def _write_changed(entry: JsonObject, key: str, value: object, before: object) -> None:
+    """Write one setting, but only when it differs from what is saved.
+
+    A setting that was not changed stays exactly as it was saved, so an old
+    spelling or a value this library cannot read is not rewritten.
+
+    Args:
+        entry: The saved dictionary being updated. It is changed in place.
+        key: The setting's name in Datawrapper's JSON.
+        value: The value the model holds now.
+        before: The value the model reads from what is saved.
+
+    Returns:
+        None.
+
+    Examples:
+        >>> entry = {"color": False, "width": 0.2}
+        >>> _write_changed(entry, "color", None, None)
+        >>> _write_changed(entry, "width", None, 0.2)
+        >>> entry
+        {'color': False}
+    """
+    if value == before:
+        return
+    if value is None:
+        entry.pop(key, None)
+    elif isinstance(value, dict):
+        entry[key] = JsonObject(value)
+    elif isinstance(value, str | int | float):
+        entry[key] = value
+
+
+def _column_names(data: object) -> list[str]:
+    """Give the column names of a chart's data, as they are sent to Datawrapper.
+
+    Args:
+        data: A DataFrame or a list of rows.
+
+    Returns:
+        The names, or an empty list when there are none yet.
+
+    Examples:
+        >>> _column_names([{"a": 1}, {"b": 2}])
+        ['a', 'b']
+    """
+    if isinstance(data, pd.DataFrame):
+        columns = list(data.columns)
+    elif isinstance(data, list):
+        columns = list(
+            dict.fromkeys(k for row in data if isinstance(row, dict) for k in row)
+        )
+    else:
+        return []
+    return ChartDataReader.name_blank_columns([str(column) for column in columns])
+
+
+def _unknown_column(label: str, name: str, names: list[str]) -> str:
+    """Word the error for a column that is not in the data.
+
+    Args:
+        label: The setting that named the column.
+        name: The name that was not found.
+        names: The columns the data has.
+
+    Returns:
+        The message of the error.
+
+    Examples:
+        >>> _unknown_column("sort_by", "b", ["a"])
+        "sort_by column 'b' is not in the data. Available columns: 'a'."
+    """
+    available = ", ".join(repr(column) for column in names)
+    return (
+        f"{label} column {name!r} is not in the data. Available columns: {available}."
+    )
 
 
 class TableTextStyle(BaseModel):
@@ -332,12 +493,291 @@ class TableHeader(BaseModel):
         )
 
 
+class TableColumn(BaseModel):
+    """The settings of one column of a table.
+
+    Every setting but ``column`` is optional. One that is left as ``None`` is
+    not saved, so Datawrapper's own default applies.
+
+    Some settings only work when a switch is on, so giving them turns the switch
+    on, unless you give the switch yourself: ``width`` turns on ``fixed_width``,
+    ``flag_style`` turns on ``replace_flags``, and ``color_by``,
+    ``background_colors`` and ``text_colors`` turn on ``use_category_colors``.
+    Colors with no ``color_by`` follow the column's own values.
+
+    Examples:
+        >>> TableColumn(column="Country", width=0.25).serialize_model()
+        {'width': 0.25, 'fixedWidth': True}
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: The name of the column in the data
+    column: str = Field(description="The name of the column in the data")
+
+    #: How the text in the column looks
+    style: TableTextStyle = Field(
+        default_factory=TableTextStyle, description="How the text in the column looks"
+    )
+
+    #: Where the text sits, left to right
+    alignment: Alignment | None = Field(
+        default=None, description="auto, left, center or right"
+    )
+
+    #: Where the text sits, top to bottom
+    alignment_vertical: VerticalAlignment | None = Field(
+        default=None, description="top, middle or bottom"
+    )
+
+    #: The number or date format of the column
+    format: str | None = Field(
+        default=None,
+        description="The number or date format of the column, such as 0.0",
+    )
+
+    #: The column's share of the table's width
+    width: float | None = Field(
+        default=None,
+        description="The column's share of the table's width: 0.25 is a quarter",
+    )
+
+    #: Whether the column has the width given by ``width``
+    fixed_width: bool | None = Field(
+        default=None, description="Whether the column has the width given by width"
+    )
+
+    #: The narrowest the column can be, in pixels, when its width is fixed
+    min_width: float | None = Field(
+        default=None,
+        description=(
+            "The narrowest the column can be, in pixels, when its width is fixed"
+        ),
+    )
+
+    #: The width of the line left of the column
+    border_left: BorderWidth | None = Field(
+        default=None, description="The width of the line left of the column"
+    )
+
+    #: The color of the line left of the column
+    border_left_color: ColorValue | None = Field(
+        default=None, description="The color of the line left of the column"
+    )
+
+    #: Whether phones show the column
+    show_on_mobile: bool | None = Field(
+        default=None, description="Whether phones show the column"
+    )
+
+    #: Whether wide screens show the column
+    show_on_desktop: bool | None = Field(
+        default=None, description="Whether wide screens show the column"
+    )
+
+    #: Whether readers can sort the table by this column
+    sortable: bool | None = Field(
+        default=None, description="Whether readers can sort the table by this column"
+    )
+
+    #: Whether to draw country codes such as ``:de:`` as flags
+    replace_flags: bool | None = Field(
+        default=None, description="Whether to draw country codes such as :de: as flags"
+    )
+
+    #: The shape of the flags
+    flag_style: FlagStyle | None = Field(
+        default=None, description="The shape of the flags: 1x1, 4x3 or circle"
+    )
+
+    #: Whether to color cells by category
+    use_category_colors: bool | None = Field(
+        default=None, description="Whether to color cells by category"
+    )
+
+    #: The column whose values choose each cell's color
+    color_by: str | None = Field(
+        default=None, description="The column whose values choose each cell's color"
+    )
+
+    #: The color behind the text for each category
+    background_colors: dict[str, ColorValue] | None = Field(
+        default=None, description="The color behind the text for each category"
+    )
+
+    #: The text color for each category
+    text_colors: dict[str, ColorValue] | None = Field(
+        default=None, description="The text color for each category"
+    )
+
+    @field_validator("border_left_color", mode="before")
+    @classmethod
+    def _false_is_no_color(cls, value: object) -> object:
+        """Read ``False``, the old way of saying "no color", as ``None``.
+
+        Args:
+            value: The color as given.
+
+        Returns:
+            ``None`` in place of ``False``, and anything else unchanged.
+
+        Examples:
+            >>> TableColumn(column="a", border_left_color=False).border_left_color
+        """
+        return None if value is False else value
+
+    @model_validator(mode="before")
+    @classmethod
+    def _turn_on_switches(cls, data: object) -> object:
+        """Turn on the switches that the given settings need.
+
+        A switch that is given, even as ``None``, is left as it is.
+
+        Args:
+            data: The values the column is built from.
+
+        Returns:
+            The values, with the switches added.
+
+        Examples:
+            >>> TableColumn(column="a", flag_style="circle").replace_flags
+            True
+        """
+        if not isinstance(data, dict):
+            return data
+        added: InitData = {}
+        if data.get("width") is not None:
+            added["fixed_width"] = True
+        if data.get("flag_style") is not None:
+            added["replace_flags"] = True
+        colored = bool(data.get("background_colors")) or bool(data.get("text_colors"))
+        if colored or data.get("color_by") is not None:
+            added["use_category_colors"] = True
+        if colored:
+            added["color_by"] = data.get("column")
+        return {**added, **data}
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, turning on the switch it needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> column = TableColumn(column="a")
+            >>> column.width = 0.5
+            >>> column.fixed_width
+            True
+        """
+        super().__setattr__(name, value)
+        if value is None:
+            return
+        if name == "width":
+            super().__setattr__("fixed_width", True)
+        elif name == "flag_style":
+            super().__setattr__("replace_flags", True)
+        elif name == "color_by":
+            super().__setattr__("use_category_colors", True)
+        elif name in ("background_colors", "text_colors") and value:
+            super().__setattr__("use_category_colors", True)
+            if self.color_by is None:
+                super().__setattr__("color_by", self.column)
+
+    def serialize_model(self, saved: JsonObject | None = None) -> JsonObject:
+        """Give the column's settings under Datawrapper's names.
+
+        Args:
+            saved: The settings Datawrapper already holds for this column. Keys
+                this class has no field for are kept, and a setting that was not
+                changed stays as it was saved. A setting that is now ``None`` is
+                left out.
+
+        Returns:
+            The column's entry in ``columns``.
+
+        Examples:
+            >>> column = TableColumn(column="a", sortable=False)
+            >>> column.serialize_model({"showAsBar": True, "format": "0.0"})
+            {'showAsBar': True, 'sortable': False}
+        """
+        entry: JsonObject = deepcopy(saved) if saved else JsonObject()
+        before = self.deserialize_model(self.column, entry)
+        for name, key in _COLUMN_KEYS.items():
+            _write_changed(entry, key, getattr(self, name), before[name])
+
+        style = SettingsReader(entry).section("style").as_dict()
+        style_before = TableTextStyle.deserialize_model(style)
+        for name, key in _STYLE_KEYS.items():
+            _write_changed(
+                style, key, getattr(self.style, name), style_before.get(name)
+            )
+        if style or isinstance(entry.get("style"), dict):
+            entry["style"] = style
+        return entry
+
+    @classmethod
+    def deserialize_model(cls, column: str, data: JsonObject) -> InitData:
+        """Read the saved settings of one column.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a chart turns no switches on.
+
+        Args:
+            column: The name of the column.
+            data: The column's entry in ``columns``.
+
+        Returns:
+            The values to build a :class:`TableColumn` from.
+
+        Examples:
+            >>> read = TableColumn.deserialize_model("a", {"width": 0.3})
+            >>> read["width"], read["fixed_width"]
+            (0.3, None)
+        """
+        entry = SettingsReader(data)
+        style = entry.section("style").as_dict()
+        return {
+            "column": column,
+            "style": TableTextStyle.model_validate(
+                TableTextStyle.deserialize_model(style)
+            ),
+            "alignment": _read_choice(entry, "alignment", get_args(Alignment)),
+            "alignment_vertical": _read_choice(
+                entry, "alignmentVertical", get_args(VerticalAlignment)
+            ),
+            "format": entry.get_str("format"),
+            "width": entry.get_float("width"),
+            "fixed_width": entry.get_bool("fixedWidth"),
+            "min_width": entry.get_float("minWidth"),
+            "border_left": _read_border(entry, "borderLeft"),
+            "border_left_color": _read_color(entry, "borderLeftColor"),
+            "show_on_mobile": entry.get_bool("showOnMobile"),
+            "show_on_desktop": entry.get_bool("showOnDesktop"),
+            "sortable": entry.get_bool("sortable"),
+            "replace_flags": entry.get_bool("replaceFlags"),
+            "flag_style": _read_choice(entry, "flagStyle", get_args(FlagStyle)),
+            "use_category_colors": entry.get_bool("customColor"),
+            "color_by": entry.get_str("customColorBy"),
+            "background_colors": _read_color_map(entry, "customColorBackground"),
+            "text_colors": _read_color_map(entry, "customColorText"),
+        }
+
+
 class TableChart(BaseChart):
     """A table: the rows of your data, which readers can search, sort and page through.
 
-    Settings for single columns and rows, heatmaps and legends do not have fields
-    yet. A chart read from Datawrapper keeps them when it is saved again.
-    Datawrapper's table has no annotations.
+    Settings for single rows, bars and mini charts in cells, heatmaps and legends
+    do not have fields yet. A chart read from Datawrapper keeps them when it is
+    saved again. Datawrapper's table has no annotations.
 
     Examples:
         >>> chart = TableChart(title="Museum visitors", sort_by="Visitors")
@@ -365,6 +805,7 @@ class TableChart(BaseChart):
                     "source_name": "Example data",
                     "sort_by": "Visitors",
                     "searchable": True,
+                    "columns": [{"column": "Visitors", "format": "0.0"}],
                     "data": [
                         {"Museum": "Louvre", "Visitors": 8.9},
                         {"Museum": "Vatican Museums", "Visitors": 6.8},
@@ -470,6 +911,19 @@ class TableChart(BaseChart):
     )
 
     #
+    # Columns
+    #
+
+    #: The settings of single columns
+    columns: list[TableColumn] = Field(
+        default_factory=list,
+        description=(
+            "The settings of single columns. Columns with no entry keep "
+            "Datawrapper's defaults."
+        ),
+    )
+
+    #
     # Header
     #
 
@@ -517,10 +971,10 @@ class TableChart(BaseChart):
 
     # pydantic accepts any field as a keyword, so the keywords are passed on as is.
     def __init__(self, **data: object) -> None:
-        """Build a table, checking that ``sort_by`` names a column of the data.
+        """Build a table, checking the column names given against the data.
 
-        A sort column that matches the chart's saved settings is not checked, so
-        a chart read from Datawrapper always loads.
+        A name that matches the chart's saved settings is not checked, so a
+        chart read from Datawrapper always loads.
 
         Args:
             **data: The chart's fields.
@@ -529,7 +983,9 @@ class TableChart(BaseChart):
             None.
 
         Raises:
-            ValueError: If ``sort_by`` is not a column of ``data``.
+            ValueError: If ``sort_by``, a column setting or its ``color_by``
+                names a column that ``data`` does not have, or a column is
+                listed twice.
 
         Examples:
             >>> TableChart(data=[{"a": 1}], sort_by="b")
@@ -541,6 +997,84 @@ class TableChart(BaseChart):
         saved = SettingsReader(self.raw_metadata).section("visualize")
         if self.sort_by != saved.get_str("sortBy"):
             self._check_sort_column(self.sort_by, self.data)
+        self._check_columns(self.columns, self.data)
+
+    def _saved_columns(self) -> JsonObject | None:
+        """Give the column settings Datawrapper holds, as far as this chart knows.
+
+        Returns:
+            The saved ``columns`` dictionary, or ``None`` when there is none.
+
+        Examples:
+            >>> TableChart()._saved_columns() is None
+            True
+        """
+        saved = SettingsReader(self.raw_metadata).section("visualize")
+        return saved.get_dict("columns")
+
+    def _check_columns(self, columns: list[TableColumn], data: object) -> None:
+        """Raise when column settings given by the user cannot work.
+
+        Names that match the chart's saved settings are not checked, and nothing
+        is compared with the data until it has columns.
+
+        Args:
+            columns: The column settings.
+            data: The chart's data, as a DataFrame or a list of rows.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If a column is listed twice or is not in the data.
+
+        Examples:
+            >>> TableChart()._check_columns([TableColumn(column="a")], [{"a": 1}])
+        """
+        listed = [entry.column for entry in columns]
+        twice = next((name for name in listed if listed.count(name) > 1), None)
+        if twice is not None:
+            raise ValueError(f"columns lists {twice!r} more than once.")
+        names = _column_names(data)
+        if not names:
+            return
+        saved = SettingsReader(self._saved_columns())
+        for entry in columns:
+            if not saved.has(entry.column) and entry.column not in names:
+                raise ValueError(_unknown_column("columns", entry.column, names))
+            color_by = entry.color_by
+            if (
+                color_by is not None
+                and color_by != saved.section(entry.column).get_str("customColorBy")
+                and color_by not in names
+            ):
+                raise ValueError(_unknown_column("color_by", color_by, names))
+
+    def _check_new_data(self, data: object) -> None:
+        """Raise when new data drops a column that has settings.
+
+        A saved setting for a column the old data did not have either is left
+        alone, so it never stops new data from going in.
+
+        Args:
+            data: The new data.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If a column with settings is missing from the new data.
+
+        Examples:
+            >>> TableChart(data=[{"a": 1}])._check_new_data([{"a": 2}])
+        """
+        old = _column_names(self.data)
+        if old:
+            self._check_columns(
+                [entry for entry in self.columns if entry.column in old], data
+            )
+        else:
+            self._check_columns(self.columns, data)
 
     @staticmethod
     def _check_sort_column(sort_by: object, data: object) -> None:
@@ -561,21 +1095,9 @@ class TableChart(BaseChart):
         Examples:
             >>> TableChart._check_sort_column("a", [{"a": 1}])
         """
-        if isinstance(data, pd.DataFrame):
-            columns = list(data.columns)
-        elif isinstance(data, list):
-            columns = list(
-                dict.fromkeys(k for row in data if isinstance(row, dict) for k in row)
-            )
-        else:
-            return
-        names = ChartDataReader.name_blank_columns([str(column) for column in columns])
+        names = _column_names(data)
         if isinstance(sort_by, str) and names and sort_by not in names:
-            available = ", ".join(repr(name) for name in names)
-            raise ValueError(
-                f"sort_by column {sort_by!r} is not in the data. "
-                f"Available columns: {available}."
-            )
+            raise ValueError(_unknown_column("sort_by", sort_by, names))
 
     def create(
         self, access_token: str | None = None, folder_id: int | None = None
@@ -603,6 +1125,13 @@ class TableChart(BaseChart):
     def update(self, access_token: str | None = None) -> "TableChart":
         """Update the table in Datawrapper and remember what was saved there.
 
+        Datawrapper keeps any setting a save leaves out, so a removed column
+        setting would stay. To prevent that, ``columns`` is first cleared and
+        then sent whole, in two requests. This happens for a chart that was read
+        from Datawrapper or saved by this object, or when ``columns`` was given.
+        If the second request fails, the chart has no column settings until
+        ``update()`` succeeds; this object still holds them, so call it again.
+
         Args:
             access_token: Optional Datawrapper API access token.
 
@@ -616,9 +1145,56 @@ class TableChart(BaseChart):
         Examples:
             >>> TableChart.get("abc12").update()  # doctest: +SKIP
         """
-        super().update(access_token=access_token)
+        cleared = self._clear_replaced_settings(access_token)
+        try:
+            super().update(access_token=access_token)
+        except Exception:
+            if cleared:
+                logger.warning(
+                    "Updating table %s failed after its %s settings were cleared. "
+                    "Call update() again to put them back.",
+                    self.chart_id,
+                    " and ".join(cleared),
+                )
+            raise
         self._remember_saved()
         return self
+
+    def _clear_replaced_settings(self, access_token: str | None) -> list[str]:
+        """Clear the settings that the coming update sends whole.
+
+        The new settings and data are prepared first, so that a mistake in them
+        raises before anything is cleared.
+
+        Args:
+            access_token: Optional Datawrapper API access token.
+
+        Returns:
+            The names of the settings that were cleared.
+
+        Raises:
+            ValueError: If no access token is available.
+            FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> TableChart()._clear_replaced_settings(None)
+            []
+        """
+        if not self.chart_id:
+            return []
+        sent = SettingsReader(self.serialize_model())
+        visualize = sent.section("metadata").section("visualize")
+        cleared = [
+            key for key in _REPLACED_WHOLE if visualize.get_dict(key) is not None
+        ]
+        if cleared:
+            self.serialize_data()
+            client = self._get_client(access_token)
+            client.patch(
+                f"{client._CHARTS_URL}/{self.chart_id}",
+                data={"metadata": {"visualize": dict.fromkeys(cleared)}},
+            )
+        return cleared
 
     def _remember_saved(self) -> None:
         """Keep the settings just sent, so the next save can clear them.
@@ -646,8 +1222,8 @@ class TableChart(BaseChart):
             None.
 
         Raises:
-            ValueError: If the new ``sort_by`` or ``data`` leaves the sort column
-                out of the data.
+            ValueError: If the new ``sort_by``, ``columns`` or ``data`` names a
+                column that is not in the data.
 
         Examples:
             >>> chart = TableChart()
@@ -657,8 +1233,12 @@ class TableChart(BaseChart):
         """
         if name == "sort_by":
             self._check_sort_column(value, self.data)
+        elif name == "columns" and isinstance(value, list):
+            value = [TableColumn.model_validate(entry) for entry in value]
+            self._check_columns(value, self.data)
         elif name == "data":
             self._check_sort_column(self.sort_by, value)
+            self._check_new_data(value)
         super().__setattr__(name, value)
         if name == "sort_by" and value is not None:
             super().__setattr__("sort_table", True)
@@ -704,10 +1284,44 @@ class TableChart(BaseChart):
             # Leaving it out would not clear it: Datawrapper keeps the old value.
             visualize["sortBy"] = None
 
+        self._write_columns(visualize)
         self._write_show_header(visualize)
         self.header.write(writable_section(visualize, "header"))
 
         return model
+
+    def _write_columns(self, visualize: JsonObject) -> None:
+        """Write the column settings, replacing the saved ones whole.
+
+        Nothing is written for a chart that has no column settings, was not
+        given any and holds none from Datawrapper.
+
+        Args:
+            visualize: The ``visualize`` settings being written. Changed in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> visualize = {}
+            >>> chart = TableChart(columns=[TableColumn(column="a", sortable=False)])
+            >>> chart._write_columns(visualize)
+            >>> visualize
+            {'columns': {'a': {'sortable': False}}}
+        """
+        saved = self._saved_columns()
+        if not (
+            self.columns or saved is not None or "columns" in self.model_fields_set
+        ):
+            return
+        previous = SettingsReader(saved)
+        entries: dict[str, JsonValue] = {
+            entry.column: entry.serialize_model(
+                previous.section(entry.column).as_dict()
+            )
+            for entry in self.columns
+        }
+        visualize["columns"] = entries
 
     def _write_show_header(self, visualize: JsonObject) -> None:
         """Write the two settings that show or hide the header.
@@ -817,6 +1431,13 @@ class TableChart(BaseChart):
         )
         if visualize.has("showHeader") or visualize.has("noHeader"):
             init_data["show_header"] = cls._header_is_shown(visualize)
+        columns = visualize.get_dict("columns")
+        if columns is not None:
+            init_data["columns"] = [
+                TableColumn.model_validate(TableColumn.deserialize_model(name, entry))
+                for name, entry in columns.items()
+                if isinstance(entry, dict)
+            ]
         header = visualize.section("header").as_dict()
         init_data["header"] = TableHeader.model_validate(
             TableHeader.deserialize_model(header)
