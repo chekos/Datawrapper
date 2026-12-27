@@ -1197,14 +1197,20 @@ class _MiniChart(BaseModel):
     range_min: float | None = Field(
         default=None,
         allow_inf_nan=False,
-        description="A number the chart's scale reaches down to, when below the data",
+        description=(
+            "A number the chart's scale reaches down to, when below the data, in "
+            "the data's own units"
+        ),
     )
 
     #: A number the chart's scale reaches up to
     range_max: float | None = Field(
         default=None,
         allow_inf_nan=False,
-        description="A number the chart's scale reaches up to, when above the data",
+        description=(
+            "A number the chart's scale reaches up to, when above the data, in "
+            "the data's own units"
+        ),
     )
 
     @field_validator("color", mode="before")
@@ -1318,8 +1324,13 @@ class MiniLine(_MiniChart):
     Datawrapper's own default applies. Colors are text, such as ``#c71e1d``, or
     a number from the theme's palette.
 
-    ``range_min`` and ``range_max`` can only widen the scale: a number inside the
-    row's own values changes nothing.
+    Without a range, an area chart's scale includes zero, and so does the top of
+    a line chart whose values are all negative. Giving ``range_min`` or
+    ``range_max`` replaces that zero, so an area may no longer start at zero.
+
+    Mini charts ignore a column's number divisor, so give ranges in the data's
+    own units. Text added before or after the number still shows on the labels,
+    so a divisor with 'k' gives wrong labels; use a format such as ``0a`` instead.
 
     Examples:
         >>> column = TableColumn(column="2020", mini_chart=MiniLine(area=True))
@@ -1409,6 +1420,10 @@ class MiniColumn(_MiniChart):
 
     The scale always includes zero. ``range_min`` and ``range_max`` can only
     widen it.
+
+    Mini charts ignore a column's number divisor, so give ranges in the data's
+    own units. Text added before or after the number still shows on the labels,
+    so a divisor with 'k' gives wrong labels; use a format such as ``0a`` instead.
 
     Examples:
         >>> MiniColumn(negative_color="#c71e1d").negative_color
