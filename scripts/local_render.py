@@ -16,8 +16,10 @@ page). It is a developer tool: it never runs in CI and is not part of the
 package. It is a quick first look; ``scripts/live_check_settings.py`` asks the
 real service.
 
-The case file is the same JSON that ``live_check_settings.py`` reads, with these
-keys:
+The case file is JSON in the style of ``live_check_settings.py``. A case file
+written for that script works here, but not always the other way round: the live
+script needs a ``baseline`` value for every key a case sets, and it ignores
+``compare_with``. The keys are:
 
 ``chart_type``
     A Datawrapper type, such as ``"tables"``.
@@ -38,9 +40,21 @@ A setting whose only effect is outside the drawn HTML (for example a purely
 visual change made by a style sheet) reads as ``SAME``, so look at the PNGs when
 in doubt.
 
-The downloaded page and code are untrusted. They are kept in a temporary folder,
-only ever run inside Chrome, and Chrome is stopped from reaching any host other
-than this computer and Datawrapper's two file hosts.
+The downloaded page and code are untrusted. They are kept in a temporary folder
+and only ever run inside Chrome, with these limits:
+
+- The page carries a content policy: it can fetch data and scripts only from the
+  small server this script runs on this computer. Styles, fonts and images may
+  also come from ``static.dwcdn.net``.
+- Chrome is told to use no proxy, to find no host other than this computer and
+  ``static.dwcdn.net``, and not to send WebRTC traffic around a proxy.
+
+This is not a complete sandbox. The code can still send requests (and so data) to
+``static.dwcdn.net`` by asking it for a style, font or image. The content policy
+does not stop a script from sending the whole page to another address; only the
+host rule limits where that can go. Chrome's own background traffic is not
+controlled here, and the download step itself contacts
+``datawrapper.dwcdn.net``.
 """
 
 from __future__ import annotations
@@ -72,6 +86,17 @@ MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 Settings = dict[str, object]
 Fetcher = Callable[[str], bytes]
+
+# Put at the top of every page drawn: see the module docstring. The host has no
+# "https://" because the flag style sheet is asked for over the page's own scheme.
+CONTENT_POLICY = (
+    "default-src 'none'; "
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval'; "
+    "style-src 'self' 'unsafe-inline' static.dwcdn.net; "
+    "font-src 'self' data: static.dwcdn.net; "
+    "img-src 'self' data: static.dwcdn.net; "
+    "connect-src 'self'; base-uri 'none'; form-action 'none'"
+)
 
 
 class RenderError(Exception):
@@ -182,6 +207,8 @@ class CaseFile:
         if not isinstance(compare_with, dict):
             raise RenderError("'compare_with' must be a JSON object.")
         for name, other in compare_with.items():
+            if not isinstance(other, str):
+                raise RenderError(f"'compare_with' for {name} must be a case name.")
             if name not in cases or (other != "baseline" and other not in cases):
                 raise RenderError(
                     f"'compare_with' names a case that does not exist: {name} -> {other}"
@@ -264,7 +291,7 @@ class EmbedPage:
     def rewrite(self, chart_type: str, csv: str, visualize: Settings) -> str:
         r"""Swap the chart's data and settings for new ones.
 
-        The title is fixed and the description, source, byline and notes are
+        A content policy is added at the top of the page. The title is fixed and the description, source, byline and notes are
         emptied, so that every case differs only in its settings.
 
         Args:
@@ -277,8 +304,8 @@ class EmbedPage:
             The new page source.
 
         Raises:
-            RenderError: If the page has no chart settings, or the chart is of
-                another type.
+            RenderError: If the page has no readable chart settings, or the chart
+                is of another type.
 
         Example:
             >>> import json
@@ -295,14 +322,20 @@ class EmbedPage:
                 "The embed page has no chart settings where expected. "
                 "Datawrapper may have changed its page layout."
             )
-        props = json.loads(json.loads(found.group(2)))
-        chart = props["chart"]
+        try:
+            props = json.loads(json.loads(found.group(2)))
+            chart = props["chart"]
+            metadata = chart["metadata"]
+        except (ValueError, KeyError, TypeError):
+            raise RenderError(
+                "The embed page's chart settings could not be read. "
+                "Datawrapper may have changed its page layout."
+            ) from None
         if chart.get("type") != chart_type:
             raise RenderError(
                 f"The embed chart is of type '{chart.get('type')}' but the case file "
                 f"wants '{chart_type}'. Pass --embed-chart with a chart of that type."
             )
-        metadata = chart["metadata"]
         metadata["visualize"] = {
             "dark-mode-invert": True,
             "sharing": {"enabled": False},
@@ -326,7 +359,14 @@ class EmbedPage:
         props["assets"] = {"dataset.csv": {"load": True, "url": "dataset.csv"}}
         # "</" would end the surrounding <script> element early.
         text = json.dumps(json.dumps(props)).replace("</", "<\\/")
-        return self.html[: found.start(2)] + text + self.html[found.end(2) :]
+        html = self.html[: found.start(2)] + text + self.html[found.end(2) :]
+        # Straight after the doctype, so that it applies before anything else.
+        doctype = re.match(r"\s*<!DOCTYPE[^>]*>", html, re.IGNORECASE)
+        cut = doctype.end() if doctype else 0
+        policy = (
+            f'<meta http-equiv="Content-Security-Policy" content="{CONTENT_POLICY}">'
+        )
+        return html[:cut] + policy + html[cut:]
 
 
 class _ChartParser(HTMLParser):
@@ -610,12 +650,8 @@ def download(url: str) -> bytes:
         The file's bytes.
 
     Raises:
-        RenderError: If the address is elsewhere or the download fails.
-
-    Example:
-        Needs the network::
-
-            download("https://datawrapper.dwcdn.net/uFSM1/")
+        RenderError: If the address, or where it redirects to, is elsewhere, or
+            the download fails.
     """
     if not url.startswith(f"{CDN}/"):
         raise RenderError(f"Refusing to download from outside {CDN}: {url}")
@@ -624,6 +660,9 @@ def download(url: str) -> bytes:
     )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310 (same)
+            final = str(response.geturl())
+            if not final.startswith(f"{CDN}/"):
+                raise RenderError(f"{url} redirected outside {CDN}: {final}")
             return bytes(response.read())
     except OSError as exc:
         raise RenderError(f"Could not download {url}: {exc}") from None
@@ -656,11 +695,6 @@ class Site:
 
         Raises:
             RenderError: If the id is malformed or a download fails.
-
-        Example:
-            Needs the network::
-
-                Site(Path("site")).load_embed("uFSM1")
         """
         if not re.fullmatch(r"[A-Za-z0-9]{5}", chart_id):
             raise RenderError(f"'{chart_id}' is not a five-character chart id.")
@@ -704,31 +738,11 @@ class Site:
 
         Returns:
             A context manager giving the server's address.
-
-        Example:
-            >>> import tempfile
-            >>> with Site(
-            ...     Path(tempfile.mkdtemp())
-            ... ).serve() as address:  # doctest: +SKIP
-            ...     print(address)
         """
 
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, format: str, *args: object) -> None:
-                """Say nothing about requests.
-
-                Args:
-                    format: The log line's pattern, ignored.
-                    *args: The log line's parts, ignored.
-
-                Returns:
-                    Nothing.
-
-                Example:
-                    Called by the server for each request::
-
-                        handler.log_message("%s", "GET /")
-                """
+                """Ignore the request log line (``format`` and ``args``)."""
 
         handler = functools.partial(Quiet, directory=str(self.root))
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -759,12 +773,8 @@ class Chrome:
     width: int = 600
     height: int = 900
 
-    # Stop downloaded code from reaching anything but this computer and the two
-    # hosts Datawrapper serves code and fonts from (no view counting).
-    HOST_RULES = (
-        "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, "
-        "EXCLUDE datawrapper.dwcdn.net, EXCLUDE static.dwcdn.net"
-    )
+    # Only this computer and Datawrapper's style and font host can be looked up.
+    HOST_RULES = "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE static.dwcdn.net"
 
     @classmethod
     def find(cls, chosen: str | None = None, width: int = 600) -> Chrome:
@@ -812,11 +822,6 @@ class Chrome:
 
         Raises:
             RenderError: If Chrome cannot start, fails or takes too long.
-
-        Example:
-            Needs Chrome::
-
-                Chrome.find()._run("http://127.0.0.1:8000/", "--dump-dom")
         """
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
             command = [
@@ -828,6 +833,9 @@ class Chrome:
                 f"--user-data-dir={profile}",
                 f"--window-size={self.width},{self.height}",
                 f"--host-resolver-rules={self.HOST_RULES}",
+                # A proxy would look host names up itself, skipping the rules.
+                "--no-proxy-server",
+                "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
                 "--virtual-time-budget=6000",
                 action,
                 url,
@@ -848,11 +856,6 @@ class Chrome:
 
         Returns:
             The HTML.
-
-        Example:
-            Needs Chrome::
-
-                Chrome.find().dump_dom("http://127.0.0.1:8000/")
         """
         return self._run(url, "--dump-dom")
 
@@ -868,11 +871,6 @@ class Chrome:
 
         Raises:
             RenderError: If no picture was written.
-
-        Example:
-            Needs Chrome::
-
-                Chrome.find().screenshot("http://127.0.0.1:8000/", Path("a.png"))
         """
         path.unlink(missing_ok=True)
         self._run(url, f"--screenshot={path.resolve()}")
@@ -916,11 +914,6 @@ def render(
 
     Returns:
         The results from :func:`compare`.
-
-    Example:
-        Needs the network and Chrome::
-
-            render(CaseFile.from_path(Path("c.json")), Chrome.find(), "uFSM1")
     """
     names = ["baseline", *spec.cases]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:

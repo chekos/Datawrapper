@@ -87,6 +87,7 @@ class TestCaseFile:
             ({"cases": {"one": 3}}, "must be a JSON object"),
             ({"cases": {"baseline": {}}}, "cannot be named"),
             ({"compare_with": {"one": "nope"}}, "does not exist"),
+            ({"compare_with": {"one": ["baseline"]}}, "must be a case name"),
         ],
     )
     def test_rejects_bad_files(self, tmp_path, overrides, message):
@@ -122,6 +123,21 @@ class TestRewrite:
         with pytest.raises(tool.RenderError, match="--embed-chart"):
             embed_page("d3-bars").rewrite("tables", "a", {})
 
+    @pytest.mark.parametrize("props", ["{}", "[]", '{"chart": {}}', "not json"])
+    def test_rejects_unreadable_settings(self, props):
+        script = f"window.__DW_SVELTE_PROPS__ = JSON.parse({json.dumps(props)});\n"
+        with pytest.raises(tool.RenderError, match="could not be read"):
+            tool.EmbedPage(script).rewrite("tables", "a", {})
+
+    @pytest.mark.parametrize("doctype", ["<!DOCTYPE html>", ""])
+    def test_adds_the_content_policy_before_everything(self, doctype):
+        page = tool.EmbedPage(doctype + embed_page().html)
+        html = page.rewrite("tables", "a", {})
+        assert html.startswith(
+            f'{doctype}<meta http-equiv="Content-Security-Policy" content="'
+        )
+        assert "connect-src 'self';" in html
+
     def test_rejects_a_page_without_settings(self):
         with pytest.raises(tool.RenderError, match="no chart settings"):
             tool.EmbedPage("<p></p>").rewrite("tables", "a", {})
@@ -139,6 +155,59 @@ class TestRewrite:
     def test_download_refuses_other_hosts(self):
         with pytest.raises(tool.RenderError, match="Refusing"):
             tool.download("https://example.com/x.js")
+
+
+class FakeResponse:
+    def __init__(self, url):
+        self.url = url
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return None
+
+    def geturl(self):
+        return self.url
+
+    def read(self):
+        return b"code"
+
+
+class TestDownload:
+    @pytest.mark.parametrize(
+        "final",
+        ["https://example.com/x.js", "https://datawrapper.dwcdn.net.example.com/x"],
+    )
+    def test_refuses_a_redirect_to_another_host(self, monkeypatch, final):
+        monkeypatch.setattr(
+            tool.urllib.request, "urlopen", lambda *a, **k: FakeResponse(final)
+        )
+        with pytest.raises(tool.RenderError, match="redirected outside"):
+            tool.download(f"{tool.CDN}/lib/x.js")
+
+    def test_returns_the_bytes(self, monkeypatch):
+        monkeypatch.setattr(
+            tool.urllib.request,
+            "urlopen",
+            lambda *a, **k: FakeResponse(f"{tool.CDN}/lib/x.js"),
+        )
+        assert tool.download(f"{tool.CDN}/lib/x.js") == b"code"
+
+
+class TestChrome:
+    def test_switches_that_limit_the_network(self, monkeypatch):
+        seen = []
+
+        def run(command, **kwargs):
+            seen.extend(command)
+            return tool.subprocess.CompletedProcess(command, 0, "dom", "")
+
+        monkeypatch.setattr(tool.subprocess, "run", run)
+        assert tool.Chrome("chrome").dump_dom("http://127.0.0.1:1/") == "dom"
+        assert "--no-proxy-server" in seen
+        assert "--force-webrtc-ip-handling-policy=disable_non_proxied_udp" in seen
+        assert f"--host-resolver-rules={tool.Chrome.HOST_RULES}" in seen
 
 
 class TestCompare:
