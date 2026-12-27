@@ -7,10 +7,11 @@ This module holds :class:`TableChart` and the small models it is built from:
 
 import logging
 import math
+import operator
 import re
 import warnings
 from copy import deepcopy
-from typing import ClassVar, Literal, get_args
+from typing import ClassVar, Literal, SupportsIndex, get_args
 
 import pandas as pd
 from pydantic import (
@@ -30,6 +31,7 @@ from datawrapper.exceptions import FailedRequestError
 
 from .base import BaseChart, JsonObject
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
+from .models.transforms import Transform
 
 logger = logging.getLogger(__name__)
 
@@ -1403,7 +1405,8 @@ class TableRow(BaseModel):
     Some settings only work together with another, so giving them fills it in,
     unless you give that one yourself: ``format`` turns on ``override_format``,
     ``move_to`` turns on ``move_row``, and ``border_top`` and ``border_bottom``
-    set their color to ``#333333``.
+    set their color to ``#333333``. Setting ``format`` or ``move_to`` to
+    ``None`` also clears ``override_format`` or ``move_row``.
 
     Examples:
         >>> TableRow(row=0, border_top="1px").serialize_model()
@@ -1467,6 +1470,27 @@ class TableRow(BaseModel):
     move_to: RowPosition | None = Field(
         default=None, description="Where a moved row goes: top or bottom"
     )
+
+    @field_validator("row", mode="before")
+    @classmethod
+    def _read_whole_number(cls, value: object) -> object:
+        """Accept any kind of whole number, such as NumPy's, as the row.
+
+        Args:
+            value: The row as given.
+
+        Returns:
+            The row as an ``int``. Booleans and other values are returned as
+            given, so the field's own check refuses them.
+
+        Examples:
+            >>> import numpy as np
+            >>> TableRow(row=np.int64(3)).row
+            3
+        """
+        if pd.api.types.is_bool(value) or not isinstance(value, SupportsIndex):
+            return value
+        return operator.index(value)
 
     @field_validator("border_top_color", "border_bottom_color", mode="before")
     @classmethod
@@ -1537,12 +1561,12 @@ class TableRow(BaseModel):
             True
         """
         super().__setattr__(name, value)
-        if value is None:
-            return
         if name == "format":
-            super().__setattr__("override_format", True)
+            super().__setattr__("override_format", None if value is None else True)
         elif name == "move_to":
-            super().__setattr__("move_row", True)
+            super().__setattr__("move_row", None if value is None else True)
+        elif value is None:
+            return
         elif (
             name in ("border_top", "border_bottom")
             and value != "none"
@@ -1830,12 +1854,15 @@ class TableChart(BaseChart):
     #: The row settings the chart was built with from Datawrapper, if any
     _loaded_rows: JsonObject = PrivateAttr(default_factory=JsonObject)
 
+    #: The chart the saved settings in ``raw_metadata`` belong to
+    _saved_chart_id: str | None = PrivateAttr(default=None)
+
     # pydantic accepts any field as a keyword, so the keywords are passed on as is.
     def __init__(self, **data: object) -> None:
         """Build a table, checking the columns and rows given against the data.
 
-        A name or row number that matches the chart's saved settings is not checked, so a
-        chart read from Datawrapper always loads.
+        A name or row number that matches the settings the chart was loaded with
+        is not checked, so a chart read from Datawrapper always loads.
 
         Args:
             **data: The chart's fields.
@@ -1857,6 +1884,7 @@ class TableChart(BaseChart):
         super().__init__(**data)
         self._loaded_columns = deepcopy(self._saved_columns() or JsonObject())
         self._loaded_rows = deepcopy(self._saved_rows() or JsonObject())
+        self._saved_chart_id = self.chart_id
         saved = SettingsReader(self.raw_metadata).section("visualize")
         if self.sort_by != saved.get_str("sortBy"):
             self._check_sort_column(self.sort_by, self.data)
@@ -1876,11 +1904,50 @@ class TableChart(BaseChart):
         saved = SettingsReader(self.raw_metadata).section("visualize")
         return saved.get_dict("columns")
 
+    def _drawn_names(self, data: object) -> list[str] | None:
+        """Give the column names of the table Datawrapper draws.
+
+        These are the data's columns, the chart's computed columns and the names
+        typed into header cells in Datawrapper.
+
+        Args:
+            data: The chart's data, as a DataFrame or a list of rows.
+
+        Returns:
+            The names, an empty list when the data has no columns yet, or
+            ``None`` when Datawrapper swaps the data's rows and columns, so the
+            data does not tell what the table holds.
+
+        Examples:
+            >>> TableChart(transformations={"transpose": True})._drawn_names([])
+        """
+        transforms = (
+            self.transformations
+            if isinstance(self.transformations, Transform)
+            else Transform.model_validate(self.transformations)
+        )
+        if transforms.transpose:
+            return None
+        names = _column_names(data)
+        if not names:
+            return names
+        describe = SettingsReader(self.raw_metadata).section("describe")
+        for computed in describe.get_list("computed-columns") or []:
+            if isinstance(computed, dict) and isinstance(computed.get("name"), str):
+                names.append(str(computed["name"]).strip())
+        names.extend(
+            change.value.strip()
+            for change in transforms.changes
+            if change.row == 0 and not change.ignored
+        )
+        return list(dict.fromkeys(names))
+
     def _check_columns(self, columns: list[TableColumn], data: object) -> None:
         """Raise when column settings given by the user cannot work.
 
-        Names that match the chart's saved settings are not checked, and nothing
-        is compared with the data until it has columns.
+        Names the chart was loaded with are not checked. Nothing is compared
+        with the data until it has columns, or when its rows and columns are
+        swapped.
 
         Args:
             columns: The column settings.
@@ -1899,14 +1966,12 @@ class TableChart(BaseChart):
         twice = next((name for name in listed if listed.count(name) > 1), None)
         if twice is not None:
             raise ValueError(f"columns lists {twice!r} more than once.")
-        names = _column_names(data)
+        names = self._drawn_names(data)
         if not names:
             return
-        saved = SettingsReader(self._saved_columns())
         loaded = SettingsReader(self._loaded_columns)
         for entry in columns:
-            known = saved.has(entry.column) or loaded.has(entry.column)
-            if not known and entry.column not in names:
+            if not loaded.has(entry.column) and entry.column not in names:
                 raise ValueError(_unknown_column("columns", entry.column, names))
             bar_color_by = None if entry.bar is None else entry.bar.color_by
             for color_by, key in (
@@ -1916,7 +1981,6 @@ class TableChart(BaseChart):
                 if (
                     color_by is not None
                     and color_by != entry.column
-                    and color_by != saved.section(entry.column).get_str(key)
                     and color_by != loaded.section(entry.column).get_str(key)
                     and color_by not in names
                 ):
@@ -1938,8 +2002,9 @@ class TableChart(BaseChart):
     def _check_rows(self, rows: list[TableRow], data: object) -> None:
         """Raise when row settings given by the user cannot work.
 
-        Rows that have saved settings are not compared with the data, and nothing
-        is compared with it until it has columns.
+        Rows the chart was loaded with are not compared with the data. Nothing
+        is compared with it until it has columns, or when its rows and columns
+        are swapped.
 
         Args:
             rows: The row settings.
@@ -1958,13 +2023,11 @@ class TableChart(BaseChart):
         twice = next((row for row in listed if listed.count(row) > 1), None)
         if twice is not None:
             raise ValueError(f"rows lists row {twice} more than once.")
-        if not isinstance(data, pd.DataFrame | list) or not _column_names(data):
+        if not isinstance(data, pd.DataFrame | list) or not self._drawn_names(data):
             return
-        saved = SettingsReader(self._saved_rows())
         loaded = SettingsReader(self._loaded_rows)
         for row in listed:
-            known = saved.has(f"row-{row}") or loaded.has(f"row-{row}")
-            if row >= len(data) and not known:
+            if row >= len(data) and not loaded.has(f"row-{row}"):
                 raise ValueError(
                     f"rows lists row {row}, but the data has {len(data)} rows, "
                     "counted from 0."
@@ -2001,11 +2064,12 @@ class TableChart(BaseChart):
             rows = [entry for entry in rows if entry.row < len(self.data)]
         self._check_rows(rows, data)
 
-    @staticmethod
-    def _check_sort_column(sort_by: object, data: object) -> None:
-        """Raise when the sort column is not one of the data's columns.
+    def _check_sort_column(self, sort_by: object, data: object) -> None:
+        """Raise when the sort column is not one of the table's columns.
 
-        Nothing is checked when there is no sort column or no columns yet.
+        Names the chart was loaded with column settings for are accepted. Nothing
+        is checked when there is no sort column or no columns yet, or when the
+        data's rows and columns are swapped.
 
         Args:
             sort_by: The name of the sort column.
@@ -2018,10 +2082,15 @@ class TableChart(BaseChart):
             ValueError: If the column is not in the data.
 
         Examples:
-            >>> TableChart._check_sort_column("a", [{"a": 1}])
+            >>> TableChart()._check_sort_column("a", [{"a": 1}])
         """
-        names = _column_names(data)
-        if isinstance(sort_by, str) and names and sort_by not in names:
+        names = self._drawn_names(data)
+        if (
+            isinstance(sort_by, str)
+            and names
+            and sort_by not in names
+            and not SettingsReader(self._loaded_columns).has(sort_by)
+        ):
             raise ValueError(_unknown_column("sort_by", sort_by, names))
 
     def create(
@@ -2055,7 +2124,9 @@ class TableChart(BaseChart):
         ``columns`` or ``rows`` was given to a chart this object never read or
         saved, that one is first cleared and then sent whole, in two requests.
         Both are also cleared on the call after a failed save. Otherwise they are
-        only sent.
+        only sent. Before clearing a chart this object never read or saved (or
+        whose ``chart_id`` was changed), its settings are read, so that they can
+        be sent back if the second request fails.
 
         If the second request fails after a clear, the settings saved before are
         sent back once. A warning says whether that worked. Call ``update()``
@@ -2084,14 +2155,16 @@ class TableChart(BaseChart):
         # Both are prepared first, so a mistake raises before anything is sent.
         data = self.serialize_data()
         cleared = self._settings_to_clear()
+        before: JsonObject = JsonObject()
         if cleared:
+            before = self._settings_before(client, url)
             self._clear_settings(client, url, cleared)
         try:
             self._send_update(client, chart_id, None)
         except Exception:
             self._saved_is_unsure = True
             if cleared:
-                self._put_back(client, url, cleared)
+                self._put_back(client, url, cleared, before)
             raise
         self._saved_is_unsure = False
         self._remember_saved()
@@ -2119,13 +2192,51 @@ class TableChart(BaseChart):
         sent = SettingsReader(self.serialize_model())
         visualize = sent.section("metadata").section("visualize")
         saved = SettingsReader(self.raw_metadata).section("visualize").as_dict()
-        no_copy = not self.raw_metadata or self._saved_is_unsure
+        no_copy = not self._has_saved_copy() or self._saved_is_unsure
         return [
             key
             for key in _REPLACED_WHOLE
             if (entries := visualize.get_dict(key)) is not None
             and (no_copy or _is_missing(saved.get(key), entries))
         ]
+
+    def _has_saved_copy(self) -> bool:
+        """Say whether this object holds the settings of the chart it updates.
+
+        Returns:
+            ``False`` for a chart this object never read or saved, and after its
+            ``chart_id`` was changed.
+
+        Examples:
+            >>> TableChart()._has_saved_copy()
+            False
+        """
+        return bool(self.raw_metadata) and self.chart_id == self._saved_chart_id
+
+    def _settings_before(self, client: Datawrapper, url: str) -> JsonObject:
+        """Give the settings to send back if a save fails after a clear.
+
+        Args:
+            client: The API client to read with.
+            url: The chart's address.
+
+        Returns:
+            The saved ``visualize`` settings, read from Datawrapper when this
+            object holds no copy of them.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> chart._settings_before(client, url)  # doctest: +SKIP
+        """
+        if self._has_saved_copy():
+            metadata = SettingsReader(self.raw_metadata)
+        else:
+            response = client.get(url)
+            chart = SettingsReader(response if isinstance(response, dict) else {})
+            metadata = chart.section("metadata")
+        return metadata.section("visualize").as_dict()
 
     def _clear_settings(self, client: Datawrapper, url: str, keys: list[str]) -> None:
         """Clear settings in Datawrapper.
@@ -2157,21 +2268,23 @@ class TableChart(BaseChart):
             )
             raise
 
-    def _put_back(self, client: Datawrapper, url: str, keys: list[str]) -> None:
+    def _put_back(
+        self, client: Datawrapper, url: str, keys: list[str], saved: JsonObject
+    ) -> None:
         """Try once to send back settings that were cleared, and say how it went.
 
         Args:
             client: The API client to send with.
             url: The chart's address.
             keys: The names of the settings that were cleared.
+            saved: The ``visualize`` settings saved before the clear.
 
         Returns:
             None.
 
         Examples:
-            >>> chart._put_back(client, url, ["columns"])  # doctest: +SKIP
+            >>> chart._put_back(client, url, ["columns"], {})  # doctest: +SKIP
         """
-        saved = SettingsReader(self.raw_metadata).section("visualize").as_dict()
         before = {key: saved[key] for key in keys if saved.get(key)}
         names = " and ".join(keys)
         if before:
@@ -2210,6 +2323,7 @@ class TableChart(BaseChart):
         """
         sent = SettingsReader(self.serialize_model())
         self.raw_metadata = sent.section("metadata").as_dict()
+        self._saved_chart_id = self.chart_id
 
     def __setattr__(self, name: str, value: object) -> None:
         """Set a field, turning on ``sort_table`` when ``sort_by`` is given.
@@ -2242,6 +2356,9 @@ class TableChart(BaseChart):
         elif name == "data":
             self._check_sort_column(self.sort_by, value)
             self._check_new_data(value)
+        elif name == "chart_id" and self._saved_chart_id is None and self.raw_metadata:
+            # get() sets the chart_id of the settings it read after building.
+            self._saved_chart_id = value if isinstance(value, str) else None
         super().__setattr__(name, value)
         if name == "sort_by" and value is not None:
             super().__setattr__("sort_table", True)

@@ -7,6 +7,7 @@ import warnings
 from copy import deepcopy
 from io import StringIO
 
+import numpy as np
 import pandas as pd
 import pytest
 import responses
@@ -1606,3 +1607,136 @@ def test_an_unknown_bar_color_by_column_is_rejected():
     column = TableColumn(column="a", bar=TableBar(color_by="Typo"))
     with pytest.raises(ValueError, match="color_by column 'Typo' is not in the data"):
         TableChart(data=[{"a": 1}], columns=[column])
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"raw_metadata": {"describe": {"computed-columns": [{"name": "total"}]}}},
+        {
+            "transformations": {
+                "changes": [{"row": 0, "column": 0, "value": "total", "previous": "a"}]
+            }
+        },
+    ],
+)
+def test_computed_and_retyped_column_names_are_known(extra):
+    """Datawrapper draws these columns, though the data does not have them."""
+    chart = TableChart(
+        data=[{"a": 1}],
+        columns=[TableColumn(column="total")],
+        sort_by="total",
+        **extra,
+    )
+    assert list(columns_saved(chart)) == ["total"]
+
+
+def test_a_transposed_table_is_not_compared_with_its_data():
+    """The uploaded columns and rows are not the ones drawn."""
+    chart = TableChart(
+        data=[{"year": "1820", "a": 1}],
+        transformations={"transpose": True},
+        columns=[TableColumn(column="1820")],
+        rows=[TableRow(row=5)],
+        sort_by="1820",
+    )
+    chart.data = pd.DataFrame({"year": ["1821"], "a": [2]})
+    assert list(columns_saved(chart)) == ["1820"]
+    assert list(rows_saved(chart)) == ["row-5"]
+
+
+@responses.activate
+def test_sort_by_may_name_a_loaded_column_missing_from_the_data():
+    """A column with saved settings may be sorted by."""
+    serve({"columns": {"gone": {}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.sort_by = "gone"
+    assert chart.sort_by == "gone"
+
+
+@pytest.mark.parametrize(
+    ("setting", "switch", "value"),
+    [("format", "override_format", "0%"), ("move_to", "move_row", "top")],
+)
+def test_clearing_a_row_setting_clears_its_switch(setting, switch, value):
+    """Nothing is left turned on for a setting that was removed."""
+    row = TableRow(row=0, **{setting: value})
+    setattr(row, setting, None)
+    assert getattr(row, switch) is None
+    assert row.serialize_model() == {}
+
+
+@responses.activate
+def test_a_failed_save_of_a_hand_set_chart_sends_back_what_it_read():
+    """With no saved copy, the settings are read before they are cleared."""
+    answer_writes(200, 500, 200)
+    serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
+    chart = TableChart(columns=[TableColumn(column="a", sortable=False)])
+    chart.chart_id = "abc12"
+    with pytest.raises(FailedRequestError):
+        chart.update(access_token="test-token")
+    assert responses.calls[0].request.method == "GET"
+    assert patched()[-1] == {"columns": OLD_COLUMNS}
+
+
+@responses.activate
+def test_a_changed_chart_id_is_not_compared_with_the_old_chart():
+    """The other chart's settings are read, cleared and replaced."""
+    other = "https://api.datawrapper.de/v3/charts/xyz34"
+    theirs: JsonObject = {"columns": {"z": {"width": 0.5}}}
+    serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
+    responses.add(responses.GET, other, json={"metadata": {"visualize": theirs}})
+    responses.add(responses.PATCH, other, json={"id": "xyz34"})
+    responses.add(responses.PATCH, other, status=500)
+    responses.add(responses.PATCH, other, json={"id": "xyz34"})
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.chart_id = "xyz34"
+    with pytest.raises(FailedRequestError):
+        chart.update()
+    assert patched()[0] == {"columns": None}
+    assert patched()[-1] == theirs
+
+
+@pytest.mark.parametrize("number", [np.int64(2), np.uint8(2)])
+def test_numpy_whole_numbers_are_rows(number):
+    """Row numbers often come out of NumPy."""
+    row = TableRow(row=number)
+    assert row.row == 2
+    assert type(row.row) is int
+    row.row = np.int32(3)
+    assert row.row == 3
+
+
+@pytest.mark.parametrize("number", [True, np.True_, 1.0, np.float64(1), "1"])
+def test_other_values_are_not_rows(number):
+    """A boolean is not a row number."""
+    with pytest.raises(ValidationError):
+        TableRow(row=number)
+
+
+@pytest.mark.parametrize(
+    ("settings", "data", "message"),
+    [
+        ({"columns": [TableColumn(column="a")]}, {"b": [1]}, "'a' is not in"),
+        ({"rows": [TableRow(row=1)]}, {"a": [1]}, "row 1, but the data has 1"),
+    ],
+)
+@responses.activate
+def test_shrinking_data_is_still_refused_after_a_save(settings, data, message):
+    """What this object saved itself does not switch the check off."""
+    serve({}, "a\n1\n")
+    responses.add(responses.POST, CHART_URL.rsplit("/", 1)[0], json={"id": "abc12"})
+    chart = TableChart(data=[{"a": 1}, {"a": 2}], **settings)
+    chart.create(access_token="test-token")
+    with pytest.raises(ValueError, match=message):
+        chart.data = pd.DataFrame(data)
+
+
+def test_a_bar_colored_by_a_computed_column_is_accepted():
+    """Bar colors may follow a column Datawrapper computes."""
+    chart = TableChart(
+        data=[{"a": 1}],
+        columns=[TableColumn(column="a", bar=TableBar(color_by="total"))],
+        raw_metadata={"describe": {"computed-columns": [{"name": "total"}]}},
+    )
+    assert columns_saved(chart)["a"]["customBarColorBy"] == "total"
