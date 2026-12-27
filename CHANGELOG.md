@@ -9,8 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Every chart type: a chart loads when Datawrapper saved a column with no format as an empty list. Before,
-  loading it raised "column_format values must be dictionaries". This was found on published
-  example maps: ten of 26 now load that did not before.
+  loading it raised "column_format values must be dictionaries". A format saved
+  for a column with a blank name no longer stops a chart from loading either. It is left out, because
+  Datawrapper ignores it. Twelve of 26 published example maps now load that did not before.
 
 ## [3.0.0] - 2026-12-21
 

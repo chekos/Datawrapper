@@ -665,6 +665,15 @@ class BaseChart(BaseModel):
         visualize = metadata.section("visualize")
         sharing = visualize.section("sharing")
 
+        # Datawrapper looks up column formats by name and calls a column with a
+        # blank header "X.1", so a format saved under a blank name does nothing.
+        data_section = dict(metadata.section("data").as_dict())
+        column_format = data_section.get("column-format")
+        if isinstance(column_format, dict):
+            data_section["column-format"] = {
+                name: config for name, config in column_format.items() if name
+            }
+
         # Only what the API sent is copied. Pydantic fills in every other field
         # from its own default, so no default is repeated here.
         return drop_none(
@@ -676,9 +685,7 @@ class BaseChart(BaseModel):
                 "language": response.get_str("language"),
                 "forkable": response.get_bool("forkable"),
                 # Data transformations (but not the data itself)
-                "transformations": Transform.model_validate(
-                    metadata.section("data").as_dict()
-                ),
+                "transformations": Transform.model_validate(data_section),
                 # Description
                 "intro": describe.get_str("intro"),
                 "notes": metadata.section("annotate").get_str("notes"),

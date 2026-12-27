@@ -193,3 +193,29 @@ class TestEmptyListColumnFormat:
 
         saved = chart.serialize_model()["metadata"]["data"]["column-format"]
         assert saved == {"code": {"type": "text"}, "country": {}}
+
+    def test_format_for_a_blank_column_name_is_left_out_when_loading(self):
+        """Datawrapper ignores a format saved under a blank name, so we skip it."""
+        saved = {"": {"type": "text"}, "2017": {"type": "number"}, "Units": []}
+        response = {
+            "type": "d3-maps-choropleth",
+            "title": "Unemployment",
+            "metadata": {"data": {"column-format": saved}},
+        }
+
+        chart = datawrapper.BaseChart(
+            **datawrapper.BaseChart.deserialize_model(response)
+        )
+
+        written = chart.serialize_model()["metadata"]["data"]["column-format"]
+        assert written == {"2017": {"type": "number"}, "Units": {}}
+        assert "" in saved, "the reply passed in must not be changed"
+
+    def test_blank_column_name_from_a_user_is_still_refused(self):
+        """A blank name typed by a person is a mistake worth reporting."""
+        with pytest.raises(ValidationError, match="at least 1 character"):
+            datawrapper.BaseChart(
+                chart_type="d3-lines",
+                title="T",
+                transformations={"column-format": {"": {"type": "text"}}},
+            )
