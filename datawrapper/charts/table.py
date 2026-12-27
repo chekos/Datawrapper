@@ -1075,6 +1075,28 @@ class TableBar(BaseModel):
         ):
             super().__setattr__("use_category_colors", True)
 
+    def _take_on_category_colors(self, entry: JsonObject) -> None:
+        """Turn the switch on here when the save just made turned it on.
+
+        Only the switch is taken on. A bar can be shared by columns, so
+        ``color_by`` stays empty to keep meaning each column's own values.
+
+        Args:
+            entry: The column's entry as it was sent.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> bar = TableBar()
+            >>> bar._take_on_category_colors({"customBarColor": True})
+            >>> bar.use_category_colors
+            True
+        """
+        if SettingsReader(entry).get_bool("customBarColor"):
+            # Not self.__setattr__, which would mark the switch as given.
+            super().__setattr__("use_category_colors", True)
+
     def write(self, entry: JsonObject, column: str) -> None:
         """Write the bar into a column's entry, keeping what is not modelled.
 
@@ -2875,6 +2897,38 @@ class TableColumn(BaseModel):
             and bool(self.background_colors or self.text_colors),
         )
 
+    def _take_on_category_colors(self, entry: JsonObject) -> None:
+        """Match the category color settings to the ones just saved.
+
+        Saving can turn the switch on and name the column to follow. The next
+        save would undo that if this column did not say the same. A switch set
+        here does not count as one the user gave.
+
+        Args:
+            entry: The column's entry as it was sent.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> column = TableColumn(column="a")
+            >>> column._take_on_category_colors(
+            ...     {"customColor": True, "customColorBy": "a"}
+            ... )
+            >>> column.use_category_colors, column.color_by
+            (True, 'a')
+        """
+        sent = SettingsReader(entry)
+        for name, value in (
+            ("use_category_colors", sent.get_bool("customColor")),
+            ("color_by", sent.get_str("customColorBy")),
+        ):
+            if value is not None and value != getattr(self, name):
+                # Not self.__setattr__, which would mark the switch as given.
+                super().__setattr__(name, value)
+        if self.bar is not None:
+            self.bar._take_on_category_colors(entry)
+
     @classmethod
     def deserialize_model(cls, column: str, data: JsonObject) -> InitData:
         """Read the saved settings of one column.
@@ -3830,7 +3884,8 @@ class TableChart(BaseChart):
         whose ``chart_id`` was changed), its settings are read, so that they can
         be sent back if the second request fails.
         For such a chart, a ``heatmap`` that was not given keeps the saved one,
-        with any value set on it in place laid on top.
+        with any value set on it in place laid on top. A legend with custom labels
+        is checked against it before anything is sent.
 
         If the second request fails after a clear, the settings saved before are
         sent back once. A warning says whether that worked. Call ``update()``
@@ -3861,7 +3916,7 @@ class TableChart(BaseChart):
         self._warn_about_mini_charts()
         cleared = self._settings_to_clear()
         before: JsonObject = JsonObject()
-        if cleared or self._edits_unread_heatmap():
+        if cleared or self._needs_saved_heatmap():
             before = self._settings_before(client, url)
             if not self._has_saved_copy():
                 self._target_settings = before
@@ -3898,26 +3953,29 @@ class TableChart(BaseChart):
                 client.add_data(chart_id=chart_id, data=data)
         return self
 
-    def _edits_unread_heatmap(self) -> bool:
-        """Say whether single heatmap settings were set on a chart not yet read.
+    def _needs_saved_heatmap(self) -> bool:
+        """Say whether a save has to read the heatmap of a chart not yet read.
 
         Returns:
             ``True`` when this object holds no copy of the chart's settings, was
-            given no ``heatmap``, and one of its values was set in place.
+            given no ``heatmap``, and either one of its values was set in place
+            or a legend with custom labels has to be checked against it.
 
         Examples:
             >>> chart = TableChart()
             >>> chart.heatmap.range_max = 5.0
-            >>> chart._edits_unread_heatmap()
+            >>> chart._needs_saved_heatmap()
+            True
+            >>> TableChart(
+            ...     legend=TableLegend(custom_labels=["a"])
+            ... )._needs_saved_heatmap()
             True
         """
-        return (
-            not self._has_saved_copy()
-            and "heatmap" not in self.model_fields_set
-            and any(
-                value is not None for value in self.heatmap._saved_values().values()
-            )
-        )
+        if self._has_saved_copy() or "heatmap" in self.model_fields_set:
+            return False
+        if self.legend is not None and self.legend.labels == "custom":
+            return True
+        return any(value is not None for value in self.heatmap._saved_values().values())
 
     def _take_on_saved_heatmap(self) -> None:
         """Make ``heatmap`` match the one just saved, so the next save keeps it.
@@ -4083,6 +4141,9 @@ class TableChart(BaseChart):
         sent = SettingsReader(self.serialize_model())
         self.raw_metadata = sent.section("metadata").as_dict()
         self._saved_chart_id = self.chart_id
+        saved = sent.section("metadata").section("visualize").section("columns")
+        for column in self.columns:
+            column._take_on_category_colors(saved.section(column.column).as_dict())
 
     def __setattr__(self, name: str, value: object) -> None:
         """Set a field, turning on ``sort_table`` when ``sort_by`` is given.
@@ -4290,8 +4351,10 @@ class TableChart(BaseChart):
             self.heatmap.write(section, complete=turned_on, keep_unset=True)
         else:
             section = writable_section(visualize, "heatmap")
-            # Keys the source did not have would keep the other chart's values.
-            complete = turned_on or (self._lacks_copy() and bool(section))
+            # With no saved copy, a heatmap the user gave replaces the chart's own,
+            # and keys a source chart did not have would keep the other's values.
+            given = not self.raw_metadata and "heatmap" in self.model_fields_set
+            complete = turned_on or (self._lacks_copy() and (given or bool(section)))
             self.heatmap.write(section, complete=complete)
         if not section and not had_section:
             del visualize["heatmap"]

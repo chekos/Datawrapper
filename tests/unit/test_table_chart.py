@@ -2716,3 +2716,71 @@ def test_a_loaded_table_sent_to_another_chart_fills_missing_settings():
     visualize = chart.serialize_model()["metadata"]["visualize"]
     assert visualize["legend"]["labelFormat"] == ""
     assert visualize["heatmap"]["rangeMax"] == ""
+
+
+@pytest.mark.parametrize("color_map", ["background_colors", "text_colors"])
+@responses.activate
+def test_colors_filled_in_place_stay_on_at_the_next_save(color_map):
+    """A later save, even of the title only, does not switch the colors off."""
+    entry = {
+        "customColor": False,
+        "customColorBackground": {},
+        "customColorText": {},
+    }
+    serve({"columns": {"a": entry}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    column = chart.columns[0]
+    getattr(column, color_map)["x"] = "#000000"
+    chart.update()
+    first = last_sent()["columns"]["a"]
+    assert (first["customColor"], first["customColorBy"]) == (True, "a")
+    assert (column.use_category_colors, column.color_by) == (True, "a")
+    chart.title = "New title"
+    chart.update()
+    assert last_sent()["columns"]["a"] == first
+
+
+@responses.activate
+def test_bar_colors_filled_in_place_stay_on_at_the_next_save():
+    """A later save, even of the title only, does not switch the colors off."""
+    entry = {"showAsBar": True, "customBarColor": False, "customColorBarBackground": {}}
+    serve({"columns": {"a": entry}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    bar = chart.columns[0].bar
+    assert bar is not None and bar.category_colors is not None
+    bar.category_colors["x"] = "#000000"
+    chart.update()
+    first = last_sent()["columns"]["a"]
+    assert (first["customBarColor"], first["customBarColorBy"]) == (True, "a")
+    assert bar.use_category_colors is True
+    chart.title = "New title"
+    chart.update()
+    assert last_sent()["columns"]["a"] == first
+
+
+@responses.activate
+def test_a_given_heatmap_is_sent_in_full_with_no_columns():
+    """An empty heatmap resets the saved colors, mode and ranges."""
+    serve(deepcopy(TARGET), "a\n1\n")
+    chart = TableChart(chart_id="abc12", heatmap=TableHeatmap())
+    chart.update(access_token="t")
+    chart.update(access_token="t")
+    for visualize in sent_settings()[-2:]:
+        assert visualize["heatmap"] == TableHeatmap._defaults()
+
+
+@responses.activate
+def test_a_legend_alone_is_checked_against_the_saved_heatmap():
+    """Too few labels would leave the table with no rows."""
+    serve(deepcopy(TARGET), "a\n1\n")
+    chart = TableChart(chart_id="abc12", legend=TableLegend(custom_labels=["x"]))
+    with pytest.raises(ValueError, match="2 steps"):
+        chart.update(access_token="t")
+    assert sent_settings() == []
+    chart.legend = TableLegend(custom_labels=["x", "y"])
+    chart.update(access_token="t")
+    chart.update(access_token="t")
+    for visualize in sent_settings()[-2:]:
+        assert visualize["legend"]["customLabels"] == ["x", "y"]
+        heatmap = visualize["heatmap"]
+        assert {key: heatmap[key] for key in TARGET["heatmap"]} == TARGET["heatmap"]
