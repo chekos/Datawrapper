@@ -245,12 +245,16 @@ legend = dw.TableLegend(custom_labels=["Very low", "Low", "Middle", "High", "Top
 | `colors` | Colors such as `"#c71e1d"`, spread evenly from low to high, or `TableColorStop(color=..., position=...)` objects that place each one from 0 to 1. Palette numbers draw as black, so they raise an error. |
 | `mode` | `"continuous"` (smooth, the default) or `"discrete"` (steps). |
 | `interpolation` | How a smooth scale spreads its colors: `"equidistant"`, `"quantiles-5"`, `"quantiles-6"`, `"quantiles-11"` or `"natural-9"`. |
-| `stops`, `stop_count` | How a stepped scale picks its boundaries (`"equidistant"`, `"quantiles"`, `"pretty"`, `"natural"` or `"custom"`) and how many steps it has. |
+| `stops`, `stop_count` | How a stepped scale picks its boundaries (`"equidistant"`, `"quantiles"`, `"pretty"`, `"natural"` or `"custom"`) and how many steps it has. With `"pretty"`, `stop_count` is only a target: Datawrapper picks round boundaries from the data. |
 | `custom_stops` | Your own boundaries, from low to high. |
-| `range_min`, `range_max` | The numbers at the two ends of the scale. With a number divisor format, give them in the units shown. |
+| `range_min`, `range_max` | The numbers at the two ends of the scale. They do nothing with `custom_stops`. |
 | `range_center` | The number that gets the middle color of a smooth scale. |
 | `hide_values` | Shows only the colors. |
 | `value_tooltips` | Shows a hidden number when a reader points at its cell. |
+
+With a number divisor format, give `custom_stops`, `range_min`, `range_max` and `range_center` in the units shown.
+
+To change colors, assign the whole list, as in `chart.heatmap.colors = ["#ffffff", "#000000"]`. A plain color added or replaced inside the list raises an error when saving.
 
 | `TableLegend` setting | What it does |
 | --- | --- |
@@ -259,7 +263,7 @@ legend = dw.TableLegend(custom_labels=["Very low", "Low", "Middle", "High", "Top
 | `title`, `show_title` | The heading of the legend. |
 | `labels` | `"ranges"` (numbers, the default), `"ruler"` (numbers between the steps of a stepped scale) or `"custom"`. |
 | `label_min`, `label_center`, `label_max` | Custom labels of a smooth scale. `label_center` shows only when the heatmap has a `range_center`. One you leave out reads `low`, `medium` or `high`. |
-| `custom_labels` | Custom labels of a stepped scale, one for each step. Without them a stepped legend with custom labels is not drawn. |
+| `custom_labels` | Custom labels of a stepped scale, one for each step. |
 | `hide_items` | Steps to leave out of the legend, counting from 0. Only with custom labels on a stepped scale. |
 | `reverse` | Lists the colors from high to low. |
 | `format` | The number format of the labels. |
@@ -269,6 +273,16 @@ Some settings only work with another, so giving them fills it in unless you give
 Datawrapper draws nothing for a heatmap column without complete heatmap settings, or for a legend with settings missing, so the library writes both in full. A heatmap you give no colors gets the Datawrapper editor's green to blue ones.
 
 Only number columns are colored. A category color covers the heatmap color of a cell. The legend shows only when a column uses the heatmap. Set `legend` to `None` to remove it, and a column's `heatmap` to `False` or `None` to stop coloring it.
+
+### Custom labels
+
+A stepped legend needs one label for each step that is not in `hide_items`. With too few, Datawrapper draws no table rows at all, so saving raises an error. `stops="quantiles"` can add a step for each of `range_min` and `range_max`, so give that many more labels. `stops="natural"` can draw fewer steps than `stop_count` when the data has few different numbers; still give `stop_count` labels. `stops="pretty"` picks the number of steps from the data, so it cannot be used with custom labels.
+
+Saving also raises an error when labels would be ignored or would hide the legend: `custom_labels` on a smooth scale, a stepped legend with custom labels but no `custom_labels` (only `label_min` or `label_max`, for example), and as many `hide_items` as `custom_labels`. On a stepped scale with `custom_labels`, `label_min`, `label_center` and `label_max` are ignored. These checks apply when you change the heatmap or legend; a chart saves as you loaded it. Setting `custom_labels` to `None` returns the legend to number labels, unless you have set another custom label.
+
+### Saving a heatmap to another chart
+
+When you give a new object a `chart_id` but no `heatmap`, `update()` keeps that chart's saved heatmap, and only the values you set on `chart.heatmap` change it. A `heatmap` or `legend` you give replaces the saved one. A loaded table whose `chart_id` you change sends its own heatmap and legend, with Datawrapper's defaults for anything it did not have.
 
 ## Row settings
 

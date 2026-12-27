@@ -177,7 +177,8 @@ CLASS_VALUE_OVERRIDES[("TableChart", "heatmap")] = TableHeatmap(
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",
     size=200.0,
-    custom_labels=["low", "mid", "high"],
+    # custom_labels need a stepped heatmap, so the table tests cover them.
+    custom_labels=[],
     label_min="a",
     label_center="b",
     label_max="c",
