@@ -2756,3 +2756,14 @@ def test_bar_colors_filled_in_place_stay_on_at_the_next_save():
     chart.title = "New title"
     chart.update()
     assert last_sent()["columns"]["a"] == first
+
+
+@responses.activate
+def test_a_given_heatmap_is_sent_in_full_with_no_columns():
+    """An empty heatmap resets the saved colors, mode and ranges."""
+    serve(deepcopy(TARGET), "a\n1\n")
+    chart = TableChart(chart_id="abc12", heatmap=TableHeatmap())
+    chart.update(access_token="t")
+    chart.update(access_token="t")
+    for visualize in sent_settings()[-2:]:
+        assert visualize["heatmap"] == TableHeatmap._defaults()

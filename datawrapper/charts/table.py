@@ -4347,8 +4347,10 @@ class TableChart(BaseChart):
             self.heatmap.write(section, complete=turned_on, keep_unset=True)
         else:
             section = writable_section(visualize, "heatmap")
-            # Keys the source did not have would keep the other chart's values.
-            complete = turned_on or (self._lacks_copy() and bool(section))
+            # With no saved copy, a heatmap the user gave replaces the chart's own,
+            # and keys a source chart did not have would keep the other's values.
+            given = not self.raw_metadata and "heatmap" in self.model_fields_set
+            complete = turned_on or (self._lacks_copy() and (given or bool(section)))
             self.heatmap.write(section, complete=complete)
         if not section and not had_section:
             del visualize["heatmap"]
