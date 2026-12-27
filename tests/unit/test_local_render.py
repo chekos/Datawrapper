@@ -17,6 +17,8 @@ sys.modules["local_render"] = tool
 spec.loader.exec_module(tool)
 
 EXAMPLE = SCRIPTS / "examples" / "local_cases_table.json"
+MAP_EXAMPLE = SCRIPTS / "examples" / "local_cases_map.json"
+BASEMAP_URL = "../../lib/basemaps/us-states.abc123.json"
 
 
 def write_cases(tmp_path, **overrides):
@@ -43,6 +45,49 @@ def embed_page(chart_type="tables"):
     return tool.EmbedPage(
         f"<script>window.__DW_SVELTE_PROPS__ = JSON.parse({text});</script><p>end</p>"
     )
+
+
+def map_page(url=BASEMAP_URL):
+    props = {
+        "chart": {
+            "type": "d3-maps-choropleth",
+            "metadata": {"visualize": {"basemap": "us-states"}},
+        },
+        "assets": {
+            "dataset.csv": {"load": True, "url": "dataset.csv"},
+            "us-states.json": {"load": True, "url": url},
+        },
+    }
+    text = json.dumps(json.dumps(props))
+    return tool.EmbedPage(
+        f"<script>window.__DW_SVELTE_PROPS__ = JSON.parse({text});</script>"
+    )
+
+
+class FakeChrome(tool.Chrome):
+    """Gives the same HTML for every page; the "picture" is the fill setting."""
+
+    def __init__(self):
+        super().__init__("chrome")
+        self.screenshots = []
+
+    def dump_dom(self, url):
+        return chart("<canvas></canvas><table><td>1</td></table>")
+
+    def screenshot(self, url, path):
+        with tool.urllib.request.urlopen(url) as response:
+            html = response.read().decode()
+        self.screenshots.append(path.name)
+        visualize = props_of(html)["chart"]["metadata"]["visualize"]
+        path.write_bytes(str(visualize.get("fill")).encode())
+
+
+def fake_fetch(page):
+    replies = {
+        f"{tool.CDN}/ab1CD/": page.html.encode(),
+        f"{tool.CDN}/lib/basemaps/us-states.abc123.json": b"{}",
+    }
+    return replies.__getitem__
 
 
 def props_of(html):
@@ -98,6 +143,26 @@ class TestCaseFile:
         loaded = tool.CaseFile.from_path(EXAMPLE)
         assert loaded.chart_type in tool.DEFAULT_EMBED_CHARTS
         assert loaded.compare_with == {"slim bars": "bars in Change"}
+
+    def test_the_map_example_file_loads(self):
+        loaded = tool.CaseFile.from_path(MAP_EXAMPLE)
+        assert loaded.chart_type == "d3-maps-choropleth"
+        assert loaded.axes == {"keys": "State", "values": "Rate"}
+        assert loaded.column_format["Rate"] == {"type": "number"}
+        assert loaded.settings("crop")["mapView"] == "crop"
+        assert loaded.compare_with["crop, hide empty"] == "crop"
+
+    @pytest.mark.parametrize(
+        ("overrides", "message"),
+        [
+            ({"axes": ["State"]}, "'axes' must be"),
+            ({"column_format": ["number"]}, "'column_format' must be"),
+            ({"column_format": {"Rate": "number"}}, "'column_format' must be"),
+        ],
+    )
+    def test_rejects_bad_axes_and_formats(self, tmp_path, overrides, message):
+        with pytest.raises(tool.RenderError, match=message):
+            tool.CaseFile.from_path(write_cases(tmp_path, **overrides))
 
 
 class TestRewrite:
@@ -155,6 +220,106 @@ class TestRewrite:
     def test_download_refuses_other_hosts(self):
         with pytest.raises(tool.RenderError, match="Refusing"):
             tool.download("https://example.com/x.js")
+
+
+class TestMaps:
+    def test_keeps_the_base_map_and_passes_the_columns_on(self):
+        props = props_of(
+            map_page().rewrite(
+                "d3-maps-choropleth",
+                "a",
+                {},
+                {"keys": "State", "values": "Rate"},
+                {"Rate": {"type": "number"}},
+            )
+        )
+        metadata = props["chart"]["metadata"]
+        assert metadata["visualize"]["basemap"] == "us-states"
+        assert metadata["axes"] == {"keys": "State", "values": "Rate"}
+        assert metadata["data"]["column-format"] == {"Rate": {"type": "number"}}
+        assert props["assets"] == {
+            "dataset.csv": {"load": True, "url": "dataset.csv"},
+            "us-states.json": {"load": True, "url": BASEMAP_URL},
+        }
+
+    def test_axes_and_formats_are_empty_by_default(self):
+        metadata = props_of(embed_page().rewrite("tables", "a", {}))["chart"][
+            "metadata"
+        ]
+        assert metadata["axes"] == {}
+        assert metadata["data"]["column-format"] == {}
+
+    def test_rejects_another_base_map(self):
+        with pytest.raises(tool.RenderError) as caught:
+            map_page().rewrite("d3-maps-choropleth", "a", {"basemap": "world-2019"})
+        message = str(caught.value)
+        assert "'world-2019'" in message
+        assert "'us-states'" in message
+        assert "--embed-chart" in message
+
+    def test_site_downloads_the_base_map(self, tmp_path):
+        page = map_page()
+        tool.Site(tmp_path, fetch=fake_fetch(page)).load_embed("ab1CD")
+        saved = tmp_path / "lib" / "basemaps" / "us-states.abc123.json"
+        assert saved.read_bytes() == b"{}"
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "../../lib/../../secret.json",
+            "https://example.com/us-states.json",
+            "../../other/us-states.json",
+            "../../lib/basemaps/us states.json",
+            "../../lib/basemaps/us-states.json?x=1",
+        ],
+    )
+    def test_refuses_an_unsafe_base_map_address(self, tmp_path, url):
+        site = tool.Site(tmp_path, fetch=fake_fetch(map_page(url)))
+        with pytest.raises(tool.RenderError, match="base map address"):
+            site.load_embed("ab1CD")
+        assert not (tmp_path / "lib").exists()
+
+    def test_does_not_mistake_a_json_file_for_a_script(self):
+        assert map_page().libraries() == []
+
+    @pytest.mark.parametrize("png_dir", [None, "pngs"])
+    def test_a_color_only_change_counts_for_a_map(self, tmp_path, png_dir):
+        spec = tool.CaseFile(
+            "d3-maps-choropleth",
+            "a",
+            {"fill": "red"},
+            {"blue": {"fill": "blue"}, "red again": {"fill": "red"}},
+        )
+        chrome = FakeChrome()
+        results = tool.render(
+            spec,
+            chrome,
+            "ab1CD",
+            tmp_path / png_dir if png_dir else None,
+            fetch=fake_fetch(map_page()),
+        )
+        assert [r.verdict for r in results] == ["baseline", "CHANGES", "SAME"]
+        # Saving and comparing share one screenshot per case.
+        assert sorted(chrome.screenshots) == [
+            "00-baseline.png",
+            "01-blue.png",
+            "02-red-again.png",
+        ]
+
+    def test_the_same_picture_with_other_html_is_a_change(self):
+        spec = tool.CaseFile("d3-maps-choropleth", "a", cases={"one": {}})
+        drawings = {
+            "baseline": tool.Drawing("a", True, b"png"),
+            "one": tool.Drawing("b", True, b"png"),
+        }
+        assert tool.compare(spec, drawings)[1].verdict == "CHANGES"
+
+    def test_tables_take_no_screenshot(self, tmp_path):
+        spec = tool.CaseFile("tables", "a", cases={"blue": {"fill": "blue"}})
+        chrome = FakeChrome()
+        results = tool.render(spec, chrome, "ab1CD", fetch=fake_fetch(embed_page()))
+        assert [r.verdict for r in results] == ["baseline", "SAME"]
+        assert chrome.screenshots == []
 
 
 class FakeResponse:
