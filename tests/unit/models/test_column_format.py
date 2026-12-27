@@ -1,5 +1,7 @@
 """Unit tests for ColumnFormat model."""
 
+from typing import ClassVar
+
 import pytest
 from pydantic import ValidationError
 
@@ -149,3 +151,45 @@ class TestColumnFormat:
 
         assert col_format.number_prepend == ""
         assert col_format.number_append == ""
+
+
+class TestEmptyListColumnFormat:
+    """Datawrapper sometimes saves a column with no format as an empty list."""
+
+    SAVED: ClassVar[dict[str, object]] = {"code": {"type": "text"}, "country": []}
+
+    def test_empty_list_means_no_format(self):
+        """An empty list reads the same as an empty dictionary."""
+        formats = datawrapper.ColumnFormatList.model_validate(self.SAVED)
+
+        assert [(f.column, f.type) for f in formats] == [
+            ("code", "text"),
+            ("country", "auto"),
+        ]
+        assert formats.model_dump() == {"code": {"type": "text"}, "country": {}}
+
+    @pytest.mark.parametrize("value", [["text"], "text", None, 1])
+    def test_other_non_dictionaries_are_still_refused(self, value):
+        """Only an empty list is accepted in place of a dictionary."""
+        with pytest.raises(ValidationError, match="for column 'country'"):
+            datawrapper.ColumnFormatList.model_validate({"country": value})
+
+    @pytest.mark.parametrize(
+        ("chart_class", "chart_type"),
+        [
+            (datawrapper.BaseChart, "d3-maps-choropleth"),
+            (datawrapper.LineChart, "d3-lines"),
+        ],
+    )
+    def test_chart_loads_and_saves(self, chart_class, chart_type):
+        """A chart holding an empty list loads, and saves its other formats."""
+        response = {
+            "type": chart_type,
+            "title": "Internet use",
+            "metadata": {"data": {"column-format": self.SAVED}},
+        }
+
+        chart = chart_class(**chart_class.deserialize_model(response))
+
+        saved = chart.serialize_model()["metadata"]["data"]["column-format"]
+        assert saved == {"code": {"type": "text"}, "country": {}}
