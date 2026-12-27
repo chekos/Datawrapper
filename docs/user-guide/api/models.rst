@@ -315,6 +315,33 @@ These style the header row of a :class:`TableChart`.
    :members:
    :show-inheritance:
 
+Table Heatmap
+-------------
+.. currentmodule:: datawrapper.charts
+
+These color the number columns of a :class:`TableChart`.
+
+.. autoclass:: TableHeatmap
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+.. autoclass:: TableColorStop
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Table Legend
+------------
+.. currentmodule:: datawrapper.charts
+
+This shows the color legend of a :class:`TableChart` heatmap.
+
+.. autoclass:: TableLegend
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Column Format
 -------------
 .. currentmodule:: datawrapper.charts.models

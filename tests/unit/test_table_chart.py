@@ -19,8 +19,11 @@ from datawrapper.charts import (
     MiniLine,
     TableBar,
     TableChart,
+    TableColorStop,
     TableColumn,
     TableHeader,
+    TableHeatmap,
+    TableLegend,
     TableRow,
     TableTextStyle,
 )
@@ -2134,3 +2137,339 @@ def test_the_column_order_is_unknown_when_the_first_row_is_not_names():
         data=[{"a": 1, "b": 2}], transformations={"horizontal-header": False}
     )
     assert chart._drawn_order({}) == []
+
+
+#: The colors a heatmap gets when none are given.
+EDITOR_COLORS = [
+    "#f0f9e8",
+    "#b6e3bb",
+    "#75c8c5",
+    "#4ba8c9",
+    "#2989bd",
+    "#0a6aad",
+    "#254b8c",
+]
+
+#: A complete heatmap with nothing set, without its colors.
+PLAIN_HEATMAP = {
+    "mode": "continuous",
+    "interpolation": "equidistant",
+    "stops": "equidistant",
+    "stopCount": 5,
+    "customStops": [],
+    "rangeMin": "",
+    "rangeMax": "",
+    "rangeCenter": "",
+    "hideValues": False,
+    "valueTooltips": False,
+}
+
+#: A complete legend with nothing set.
+PLAIN_LEGEND = {
+    "enabled": True,
+    "position": "above",
+    "size": 170,
+    "labels": "ranges",
+    "customLabels": [],
+    "labelMin": "low",
+    "labelCenter": "medium",
+    "labelMax": "high",
+    "title": "",
+    "titleEnabled": False,
+    "reverse": False,
+    "labelFormat": "",
+    "hideItems": [],
+}
+
+
+def heated(**settings: object) -> TableChart:
+    """Build a table whose one number column uses the heatmap.
+
+    Args:
+        **settings: More settings of the chart.
+
+    Returns:
+        The chart.
+
+    Examples:
+        ``heated().columns[0].heatmap`` is ``True``.
+    """
+    return TableChart(
+        data=[{"a": 1}], columns=[TableColumn(column="a", heatmap=True)], **settings
+    )
+
+
+def test_a_heatmap_column_gets_complete_settings():
+    """A heatmap column draws nothing without settings, so all are written."""
+    visualize = saved(heated())
+    heatmap = dict(visualize["heatmap"])
+    colors = heatmap.pop("colors")
+    assert heatmap == PLAIN_HEATMAP
+    assert [stop["color"] for stop in colors] == EDITOR_COLORS
+    assert [colors[0]["position"], colors[-1]["position"]] == [0, 1]
+    assert visualize["columns"]["a"] == {"heatmap": {"enabled": True}}
+
+
+def test_a_table_without_a_heatmap_writes_no_heatmap_or_legend():
+    """Nothing is added to a table that uses neither."""
+    visualize = saved(TableChart(data=[{"a": 1}]))
+    assert "heatmap" not in visualize
+    assert "legend" not in visualize
+
+
+@pytest.mark.parametrize(
+    ("given", "written"),
+    [
+        (
+            {"colors": ["#ffffff", "#888888", "#000000"]},
+            {
+                "colors": [
+                    {"color": "#ffffff", "position": 0.0},
+                    {"color": "#888888", "position": 0.5},
+                    {"color": "#000000", "position": 1.0},
+                ]
+            },
+        ),
+        (
+            {
+                "colors": [
+                    TableColorStop(color="#ffffff", position=0.0),
+                    TableColorStop(color="#000000", position=0.2),
+                ]
+            },
+            {
+                "colors": [
+                    {"color": "#ffffff", "position": 0.0},
+                    {"color": "#000000", "position": 0.2},
+                ]
+            },
+        ),
+        ({"mode": "discrete"}, {"mode": "discrete"}),
+        (
+            {"interpolation": "natural-9"},
+            {"mode": "continuous", "interpolation": "natural-9"},
+        ),
+        ({"stops": "pretty"}, {"mode": "discrete", "stops": "pretty"}),
+        ({"stop_count": 3}, {"mode": "discrete", "stopCount": 3}),
+        (
+            {"custom_stops": [1, 4.5]},
+            {
+                "mode": "discrete",
+                "stops": "custom",
+                "stopCount": 3,
+                "customStops": [None, 1, 4.5, None],
+            },
+        ),
+        ({"range_min": -78, "range_max": 7.5}, {"rangeMin": "-78", "rangeMax": "7.5"}),
+        ({"range_center": 0}, {"rangeCenter": "0"}),
+        ({"hide_values": True}, {"hideValues": True}),
+        ({"value_tooltips": True}, {"hideValues": True, "valueTooltips": True}),
+    ],
+)
+def test_heatmap_setting_is_saved_and_read(given, written):
+    """Each heatmap setting is saved under Datawrapper's name and read back."""
+    heatmap = saved(heated(heatmap=TableHeatmap(**given)))["heatmap"]
+    assert {key: heatmap[key] for key in written} == written
+    again = loaded({"heatmap": heatmap}).heatmap
+    assert again._saved_values().items() >= written.items()
+
+
+def test_heatmap_switches_given_by_the_user_stay():
+    """A partner setting the user gives is left as given."""
+    heatmap = TableHeatmap(value_tooltips=True, hide_values=False)
+    assert heatmap.hide_values is False
+
+
+def test_assigning_heatmap_settings_fills_in_partners():
+    """Setting a field later turns on what it needs, as at the start."""
+    heatmap = TableHeatmap()
+    heatmap.custom_stops = [10.0]
+    assert (heatmap.mode, heatmap.stops, heatmap.stop_count) == (
+        "discrete",
+        "custom",
+        2,
+    )
+    heatmap.custom_stops = None
+    assert heatmap.stops is None
+    heatmap.interpolation = "quantiles-5"
+    assert heatmap.mode == "continuous"
+
+
+@pytest.mark.parametrize(
+    "given",
+    [
+        {"colors": []},
+        {"colors": ["#ffffff"]},
+        {"colors": [1, 2]},
+        {"colors": ["#ffffff", TableColorStop(color="#000000", position=1.0)]},
+        {"custom_stops": []},
+        {"custom_stops": [4, 1]},
+        {"stop_count": 1},
+    ],
+)
+def test_heatmap_settings_that_cannot_work_are_rejected(given):
+    """A mistake in what the user gives raises."""
+    with pytest.raises(ValidationError):
+        TableHeatmap(**given)
+
+
+@pytest.mark.parametrize("given", [{"color": 1, "position": 0.0}, {"position": 2.0}])
+def test_color_stops_that_cannot_work_are_rejected(given):
+    """A palette number draws black, and a position is from 0 to 1."""
+    with pytest.raises(ValidationError):
+        TableColorStop(**{"color": "#000000", **given})
+
+
+@pytest.mark.parametrize(
+    ("given", "message"),
+    [
+        ({"stops": "custom"}, "needs custom_stops"),
+        ({"custom_stops": [1], "stop_count": 7}, "not stop_count=7"),
+    ],
+)
+def test_class_boundaries_that_do_not_match_are_rejected(given, message):
+    """Boundaries and the number of steps are checked when saving."""
+    with pytest.raises(ValueError, match=message):
+        saved(heated(heatmap=TableHeatmap(**given)))
+
+
+#: Heatmap settings as old charts hold them, with things the library cannot read.
+OLD_HEATMAP = {
+    "mode": "discrete",
+    "stops": "custom",
+    "stopCount": 3,
+    "customStops": [None, "1", "", ""],
+    "colors": [{"color": 1, "position": 2}],
+    "rangeMin": "",
+    "rangeMax": 9,
+    "map": {"__object": True},
+    "palette": 0,
+}
+
+#: A legend as old charts hold it.
+OLD_LEGEND = {
+    "enabled": True,
+    "position": "mt",
+    "labels": "custom",
+    "interactive": True,
+}
+
+
+def test_old_heatmap_and_legend_settings_load_and_stay_as_saved():
+    """Loading raises nothing and saving unchanged rewrites nothing."""
+    visualize = {
+        "columns": {"a": {"heatmap": {"enabled": True}}},
+        "heatmap": OLD_HEATMAP,
+        "legend": OLD_LEGEND,
+    }
+    chart = loaded(deepcopy(visualize))
+    assert chart.heatmap.range_min is None
+    assert chart.heatmap.range_max == 9.0
+    assert chart.heatmap.custom_stops is None
+    assert chart.legend is not None
+    assert chart.legend.position == "above"
+    again = saved(chart)
+    assert again["heatmap"] == OLD_HEATMAP
+    assert again["legend"] == OLD_LEGEND
+
+
+def test_changing_a_loaded_heatmap_keeps_what_has_no_field():
+    """Unknown keys stay, and a cleared setting is sent as the default."""
+    chart = loaded(
+        {
+            "heatmap": {**PLAIN_HEATMAP, "rangeMin": "5", "new-setting": 1},
+            "legend": {**PLAIN_LEGEND, "title": "Old", "interactive": True},
+        }
+    )
+    chart.heatmap.range_min = None
+    assert chart.legend is not None
+    chart.legend.title = None
+    visualize = saved(chart)
+    assert visualize["heatmap"]["rangeMin"] == ""
+    assert visualize["heatmap"]["new-setting"] == 1
+    assert visualize["legend"]["title"] == ""
+    assert visualize["legend"]["interactive"] is True
+
+
+def test_replacing_a_loaded_heatmap_resets_what_it_does_not_set():
+    """A new heatmap object takes the place of the saved one."""
+    chart = loaded({"heatmap": {**PLAIN_HEATMAP, "mode": "discrete"}})
+    chart.heatmap = TableHeatmap(hide_values=True)
+    heatmap = saved(chart)["heatmap"]
+    assert (heatmap["mode"], heatmap["hideValues"]) == ("continuous", True)
+
+
+def test_turning_a_heatmap_on_completes_an_empty_saved_one():
+    """A saved empty color list would draw gray, so it gets colors."""
+    chart = loaded({"heatmap": {"colors": []}, "columns": {"a": {}}})
+    chart.columns[0].heatmap = True
+    heatmap = saved(chart)["heatmap"]
+    assert [stop["color"] for stop in heatmap["colors"]] == EDITOR_COLORS
+    assert heatmap["mode"] == "continuous"
+
+
+@pytest.mark.parametrize("off", [False, None])
+def test_turning_a_column_heatmap_off(off):
+    """``False`` is sent, and ``None`` removes the switch."""
+    chart = loaded({"columns": {"a": {"heatmap": {"enabled": True}}}})
+    chart.columns[0].heatmap = off
+    entry = saved(chart)["columns"]["a"]
+    assert entry == ({"heatmap": {"enabled": False}} if off is False else {})
+
+
+def test_a_legend_is_written_complete():
+    """Datawrapper does not draw a legend with settings missing."""
+    assert saved(heated(legend=TableLegend()))["legend"] == PLAIN_LEGEND
+
+
+@pytest.mark.parametrize(
+    ("given", "written"),
+    [
+        ({"position": "below"}, {"position": "below"}),
+        ({"size": 240}, {"size": 240}),
+        ({"labels": "ruler"}, {"labels": "ruler"}),
+        (
+            {"custom_labels": ["x", "y"]},
+            {"labels": "custom", "customLabels": ["x", "y"]},
+        ),
+        (
+            {"label_min": "a", "label_center": "b", "label_max": "c"},
+            {"labels": "custom", "labelMin": "a", "labelCenter": "b", "labelMax": "c"},
+        ),
+        ({"title": "Percent"}, {"title": "Percent", "titleEnabled": True}),
+        ({"reverse": True}, {"reverse": True}),
+        ({"format": "0.0"}, {"labelFormat": "0.0"}),
+        ({"hide_items": [0, 2]}, {"hideItems": [0, 2]}),
+    ],
+)
+def test_legend_setting_is_saved_and_read(given, written):
+    """Each legend setting is saved under Datawrapper's name and read back."""
+    legend = saved(heated(legend=TableLegend(**given)))["legend"]
+    assert {key: legend[key] for key in written} == written
+    again = loaded({"legend": legend}).legend
+    assert again is not None
+    assert again._saved_values().items() >= written.items()
+
+
+def test_hidden_legend_steps_must_be_whole_numbers():
+    """Datawrapper does not hide a step named as text."""
+    with pytest.raises(ValidationError):
+        TableLegend(hide_items=["1"])
+
+
+def test_removing_a_legend_turns_it_off_and_keeps_its_settings():
+    """``legend = None`` turns the saved legend off."""
+    chart = loaded({"legend": {**PLAIN_LEGEND, "title": "Old"}})
+    chart.legend = None
+    assert saved(chart)["legend"] == {
+        **PLAIN_LEGEND,
+        "title": "Old",
+        "enabled": False,
+    }
+
+
+def test_a_switched_off_legend_loads_as_none_and_stays():
+    """A legend that is off is left as saved."""
+    chart = loaded({"legend": {"enabled": False, "size": 300}})
+    assert chart.legend is None
+    assert saved(chart)["legend"] == {"enabled": False, "size": 300}
