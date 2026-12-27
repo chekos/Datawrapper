@@ -127,13 +127,13 @@ CLASS_VALUE_OVERRIDES[("TableChart", "header")] = TableHeader(
         italic=True,
         underline=True,
         color="#123456",
-        background=2,
+        background="#eeeeee",
         font_size=1.5,
     ),
     border_top="1px",
     border_top_color="#654321",
     border_bottom="3px",
-    border_bottom_color=1,
+    border_bottom_color="#111111",
 )
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "panel_sort_indexes")] = {"b": 1, "c": 0}
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "area_fill")] = MultipleLineAreaFill(

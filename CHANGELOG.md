@@ -15,8 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   a pinned first column and the header row, with `TableHeader` and `TableTextStyle` for the
   header's text and borders. `get_chart()` now returns it for tables. `columns` takes a
   `TableColumn` for each column to set: text style, alignment, format, width, left border,
-  visibility, sorting, flags and category colors. `update()` clears the saved column settings
-  and then sends them whole, so that removed ones go away. Settings for single rows, bars and mini
+  visibility, sorting, flags and category colors. When something saved was removed, `update()`
+  clears the saved column settings and then sends them whole, so that it goes away. Settings for single rows, bars and mini
   charts, heatmaps and legends have no fields yet; a loaded table keeps them (#747).
 
 - Column charts, multiple column charts and bar charts: overlays take `invisible`. When true the overlay

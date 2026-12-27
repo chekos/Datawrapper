@@ -953,6 +953,30 @@ class BaseChart(BaseModel):
         # Get the client
         client = self._get_client(access_token)
 
+        self._send_update(client, self.chart_id, self.serialize_data())
+
+        # Return self for chaining
+        return self
+
+    def _send_update(
+        self, client: Datawrapper, chart_id: str, data: str | None
+    ) -> None:
+        """Send the chart's settings, then its data.
+
+        Args:
+            client: The API client to send with.
+            chart_id: The chart to update.
+            data: The CSV text to upload, or ``None`` to send only the settings.
+
+        Returns:
+            None.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers a request with an error.
+
+        Examples:
+            >>> chart._send_update(client, "abc12", None)  # doctest: +SKIP
+        """
         # Get the serialized chart metadata
         payload = SettingsReader(self.serialize_model())
 
@@ -965,17 +989,14 @@ class BaseChart(BaseModel):
                 category=DeprecationWarning,
             )
             client.update_chart(
-                chart_id=self.chart_id,
+                chart_id=chart_id,
                 title=payload.get_str("title", ""),
                 chart_type=payload.get_str("type", ""),
                 theme=payload.get_str("theme") or None,
-                data=self.serialize_data(),
+                data=data,
                 language=payload.get_str("language"),
                 metadata=payload.section("metadata").as_dict(),
             )
-
-        # Return self for chaining
-        return self
 
     def publish(
         self: _ChartT,
