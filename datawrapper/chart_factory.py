@@ -57,7 +57,7 @@ def get_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
         raise ValueError(f"Chart {chart_id} has no type field in metadata")
 
     # Get the appropriate chart class. Unsupported types intentionally fall back to
-    # BaseChart so users can still create, fetch, update and publish maps, tables and
+    # BaseChart so users can still create, fetch, update and publish maps and
     # newly introduced Datawrapper types while dedicated classes are added gradually.
     chart_class = CHART_CLASSES.get(chart_type)
     if not chart_class:

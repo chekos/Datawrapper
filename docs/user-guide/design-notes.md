@@ -170,7 +170,8 @@ def deserialize_model(cls, api_response: JsonObject) -> InitData:
 
 ## Annotations
 
-All nine chart classes share `AnnotationsMixin`. It provides two fields,
+Every chart class except the pie and donut classes, `ElectionDonutChart` and
+`TableChart` shares `AnnotationsMixin`. It provides two fields,
 `text_annotations` and `range_annotations`, and two helpers:
 
 - `_serialize_annotations()` returns `text-annotations` and `range-annotations` for

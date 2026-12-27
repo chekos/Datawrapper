@@ -164,6 +164,11 @@ longer see tables, and settings the class has fields for, such as search, sortin
 column settings, are written from those fields. A change you make to them in
 `raw_metadata` is now ignored.
 
+A table also reads its data more carefully. A column is read as numbers only when they
+write back as the same text, so a column holding `20.50` and `3.00` is now text:
+convert it with `pd.to_numeric` before doing math. New data must still contain the
+`sort_by` column. To rename it, set `sort_by = None`, then the data, then `sort_by`.
+
 ```python
 chart = dw.get_chart("abc12")
 
