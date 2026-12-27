@@ -85,8 +85,9 @@ docs = [
 # this overrides their limit. `make docs-check` shows whether that still works.
 # Remove once they allow it.
 override-dependencies = ["docutils>=0.23.1"]
-# virtualenv before 20.26.6 has a security hole.
-constraint-dependencies = ["virtualenv>=20.26.6"]
+# virtualenv before 21.14.9 has several security holes. Without this limit, an
+# update to one of its dependencies can move virtualenv back to an old release.
+constraint-dependencies = ["virtualenv>=21.14.9"]
 
 [tool.setuptools.packages.find]
 include = ["datawrapper*"]
