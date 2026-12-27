@@ -10,6 +10,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,
+  sorting, row numbers, stripes, the compact and phone card layouts, Markdown, merged empty cells,
+  a pinned first column and the header row, with `TableHeader` and `TableTextStyle` for the
+  header's text and borders. `get_chart()` now returns it for tables. Settings for single columns
+  and rows, heatmaps and legends have no fields yet; a loaded table keeps them (#747).
+
 - Column charts, multiple column charts and bar charts: overlays take `invisible`. When true the overlay
   is hidden. It is left out unless you set it. A live check on a column chart showed that it changes
   the picture (#819).

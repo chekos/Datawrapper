@@ -1,0 +1,196 @@
+Country,Total confirmed cases,that's like ... out of a million inhabitants,or one in ... inhabitants,Deaths,continent
+:af: Afghanistan,206465,  5303.7,188,7839,Asia
+:al: Albania,333472,115877.4,8,3594,Europe
+:dz: Algeria,271128,  6182.9,161,6881,Africa
+:ad: Andorra,47446,614068.5,1,158,Europe
+:ao: Angola,104808,  3188.9,313,1925,Africa
+:ag: Antigua and Barbuda,9106, 92986.7,10,146,North America
+:ar: Argentina,9739856,215503.7,4,130034,South America
+:am: Armenia,445828,150453.2,6,8712,Asia
+:au: Australia,10767933,422273.9,2,16304,Oceania
+:at: Austria,5600568,621843.1,1,21257,Europe
+:az: Azerbaijan,824691, 81337.1,12,9984,Asia
+:bs: Bahamas,37491, 95336.8,10,833,North America
+:bh: Bahrain,696851,409531.0,2,1536,Asia
+:bd: Bangladesh,2036730, 12367.1,80,29436,Asia
+:bb: Barbados,104416,363349.1,2,567,North America
+:by: Belarus,994037,105196.7,9,7118,Europe
+:be: Belgium,4644478,400744.8,2,33086,Europe
+:bz: Belize,69117,173826.3,5,688,North America
+:bj: Benin,27980,  2308.0,433,163,Africa
+:bt: Bhutan,62512, 81014.8,12,21,Asia
+:bo: Bolivia,1114914, 95512.0,10,22252,South America
+:ba: Bosnia and Herzegovina,400636,122114.8,8,16212,Europe
+:bw: Botswana,326800,138967.7,7,2793,Africa
+:br: Brazil,35396191,166523.8,6,690229,South America
+:bn: Brunei,261440,597600.4,1,225,Asia
+:bg: Bulgaria,1288400,185422.8,5,38054,Europe
+:bf: Burkina Faso,21631,  1034.8,966,387,Africa
+:bi: Burundi,51276,  4312.2,231,38,Africa
+:cv: Cabo Verde,63107,113504.2,8,412,Africa
+:kh: Cambodia,138202,  8266.2,120,3056,Asia
+:cm: Cameroon,123993,  4670.9,214,1965,Africa
+:ca: Canada,4461131,118200.2,8,48417,North America
+:cf: Central African Republic,15311,  3170.1,315,113,Africa
+:td: Chad,7647,   465.5,2148,194,Africa
+:cl: Chile,4949655,258924.5,3,62659,South America
+:cn: China without Hubei,3968189,  2873.8,347,11620,Asia
+:co: Colombia,6317010,124148.0,8,141643,South America
+:km: Comoros,8977, 10323.2,96,161,Africa
+:cg: Congo (Brazzaville),25375, 10625.6,94,386,Africa
+:cd: Congo (Kinshasa),94452,  6585.5,151,1456,Africa
+:cr: Costa Rica,1148914,225537.6,4,9046,North America
+:ci: Côte d'Ivoire,87891,  3331.9,300,830,Africa
+:hr: Croatia,1256073,305966.1,3,17379,Europe
+:cu: Cuba,1111484, 98130.3,10,8530,North America
+:cy: Cyprus,618248,512065.6,1,1237,Europe
+:cz: Czechia,4565229,426299.1,2,41937,Europe
+:dk: Denmark,3410244,588764.6,1,7622,Europe
+:dj: Djibouti,15690, 15880.5,62,189,Africa
+:dm: Dominica,15760,218916.3,4,74,North America
+:do: Dominican Republic,650990, 60010.7,16,4384,North America
+:ec: Ecuador,1018179, 57709.9,17,35940,South America
+:eg: Egypt,515645,  5038.8,198,24799,Africa
+:sv: El Salvador,201785, 31109.9,32,4230,North America
+:gq: Equatorial Guinea,17184, 12248.2,81,183,Africa
+:er: Eritrea,10189,  2873.0,348,103,Africa
+:ee: Estonia,609827,459712.8,2,2799,Europe
+:sz: Eswatini,73908, 63704.8,15,1422,Africa
+:et: Ethiopia,494926,  4305.1,232,7572,Africa
+:fj: Fiji,68451, 76358.4,13,878,Oceania
+:fi: Finland,1417909,255907.1,3,7572,Europe
+:fr: France,38532618,590325.5,1,160557,Europe
+:ga: Gabon,48973, 22003.1,45,306,Africa
+:gm: Gambia,12586,  5208.0,192,372,Africa
+:ge: Georgia,1807654,453139.8,2,16888,Asia
+:de: Germany,36690235,437914.9,2,158684,Europe
+:gh: Ghana,171023,  5503.9,181,1461,Africa
+:gr: Greece,5448700,522754.6,1,34482,Europe
+:gd: Grenada,19636,174512.7,5,237,North America
+:gt: Guatemala,1166662, 65120.0,15,19960,North America
+:gn: Guinea,38153,  2905.2,344,464,Africa
+:gw: Guinea-Bissau,8848,  4495.9,222,176,Africa
+:gy: Guyana,71679, 91129.8,10,1285,South America
+:ht: Haiti,33862,  2969.7,336,860,North America
+:va: Holy See,29, 35846.7,27,0,Europe
+:hn: Honduras,458921, 46334.1,21,11051,North America
+":cn: Hubei, China",68796,  1176.0,850,4512,Asia
+:hu: Hungary,2171056,224738.9,4,48337,Europe
+:is: Iceland,207101,606889.4,1,219,Europe
+:in: India,44674190, 32372.5,30,530647,Asia
+:id: Indonesia,6692509, 24467.8,40,160139,Asia
+:ir: Iran,7560048, 90008.1,11,144651,Asia
+:iq: Iraq,2464375, 61268.6,16,25366,Asia
+:ie: Ireland,1682409,340720.6,2,8231,Europe
+:il: Israel,4734792,547024.4,1,11905,Asia
+:it: Italy,24488080,405017.2,2,181733,Europe
+:jm: Jamaica,152624, 51541.9,19,3433,North America
+:jp: Japan,25709940,203278.5,4,51070,Asia
+:jo: Jordan,1746997,171221.5,5,14122,Asia
+:kz: Kazakhstan,1488306, 79263.4,12,19054,Asia
+:ke: Kenya,342026,  6360.8,157,5684,Africa
+:ki: Kiribati,3430, 28715.9,34,13,Oceania
+Kosovo,272216,150344.1,6,3202,Europe
+:kw: Kuwait,662747,155189.6,6,2570,Asia
+:kg: Kyrgyzstan,206543, 31658.0,31,2991,Asia
+:la: Laos,217026, 29829.5,33,758,Asia
+:lv: Latvia,967273,512815.2,1,6107,Europe
+:lb: Lebanon,1220831,178864.8,5,10740,Asia
+:ls: Lesotho,34490, 16099.9,62,706,Africa
+:lr: Liberia,8035,  1588.7,629,294,Africa
+:ly: Libya,507100, 73799.9,13,6437,Africa
+:li: Liechtenstein,21064,552324.5,1,88,Europe
+:lt: Lithuania,1279559,470030.2,2,9440,Europe
+:lu: Luxembourg,308274,492469.4,2,1168,Europe
+:mk: Macedonia,345067,165628.4,6,9591,Europe
+:mg: Madagascar,67488,  2437.2,410,1413,Africa
+:mw: Malawi,88220,  4611.6,216,2685,Africa
+:my: Malaysia,5006855,154694.9,6,36742,Asia
+:mv: Maldives,185632,343418.3,2,311,Asia
+:ml: Mali,32760,  1617.7,618,742,Africa
+:mt: Malta,115933,262565.7,3,809,Europe
+:mh: Marshall Islands,15541,262543.5,3,17,Oceania
+:mr: Mauritania,63421, 13639.9,73,997,Africa
+:mu: Mauritius,281163,221080.6,4,1036,Africa
+:mx: Mexico,7152852, 55477.4,18,330633,North America
+:md: Moldova,595402,147597.3,6,11920,Europe
+:mc: Monaco,15674,399398.6,2,65,Europe
+:mn: Mongolia,993910,303179.2,3,2135,Asia
+:me: Montenegro,283979,452151.2,2,2790,Europe
+:ma: Morocco,1269851, 34403.5,29,16287,Africa
+:mz: Mozambique,230624,  7378.7,135,2226,Africa
+:mm: Myanmar,633381, 11640.9,85,19488,Asia
+:na: Namibia,169946, 66883.8,14,4080,Africa
+:nr: Nauru,4621,426527.6,2,1,Oceania
+:np: Nepal,1000924, 34352.6,29,12019,Asia
+:nl: Netherlands,8659523,505374.2,1,23631,Europe
+:nz: New Zealand,1986190,411881.8,2,2236,Oceania
+:ni: Nicaragua,15263,  2304.0,434,245,North America
+:ne: Niger,9434,   389.7,2565,314,Africa
+:ng: Nigeria,266283,  1291.8,774,3155,Africa
+:no: Norway,1470201,271192.7,3,4439,Europe
+:om: Oman,399119, 78157.1,12,4628,Asia
+:pk: Pakistan,1575406,  7132.0,140,30634,Asia
+:pw: Palau,5896,325889.9,3,7,Oceania
+:pa: Panama,1009252,233906.4,4,8533,North America
+:pg: Papua New Guinea,46374,  5183.2,192,668,Oceania
+:py: Paraguay,778895,109203.2,9,19646,South America
+:pe: Peru,4330521,131340.0,7,217566,South America
+:ph: Philippines,4045358, 36916.6,27,64820,Asia
+:pl: Poland,6356729,167960.3,5,118365,Europe
+:pt: Portugal,5546290,543929.5,1,25517,Europe
+:qa: Qatar,482499,167472.7,5,685,Asia
+:ro: Romania,3298738,171472.7,5,67289,Europe
+:ru: Russia,21336448,146205.7,6,384546,Europe
+:rw: Rwanda,132811, 10253.9,97,1467,Africa
+:kn: Saint Kitts and Nevis,6559,123308.0,8,46,North America
+:lc: Saint Lucia,29723,161864.4,6,409,North America
+:vc: Saint Vincent and the Grenadines,9474, 85392.1,11,116,North America
+:ws: Samoa,15968, 80479.8,12,29,Oceania
+:sm: San Marino,22406,660203.9,1,119,Europe
+:st: Sao Tome and Principe,6279, 28650.2,34,77,Africa
+:sa: Saudi Arabia,826064, 23728.0,42,9480,Asia
+:sn: Senegal,88887,  5308.6,188,1968,Africa
+:rs: Serbia,2428291,277920.1,3,17426,Europe
+:sc: Seychelles,50068,509131.6,1,171,Africa
+:sl: Sierra Leone,7760,   972.8,1027,126,Africa
+:sg: Singapore,2177701,372234.8,2,1707,Asia
+:sk: Slovakia,2652086,485761.8,2,20750,Europe
+:si: Slovenia,1271249,611491.4,1,6946,Europe
+:sb: Solomon Islands,24575, 35777.8,27,153,Oceania
+:so: Somalia,27286,  1716.8,582,1361,Africa
+:za: South Africa,4044422, 68192.7,14,102550,Africa
+:kr: South Korea,27611555,538560.5,1,30975,Asia
+:ss: South Sudan,18352,  1639.5,609,138,Africa
+:es: Spain,13614807,291196.0,3,116108,Europe
+:lk: Sri Lanka,671742, 31370.4,31,16807,Asia
+:sd: Sudan,63660,  1451.8,688,4992,Africa
+:sr: Suriname,81581,139066.3,7,1393,South America
+:se: Sweden,2640369,261441.6,3,21234,Europe
+:ch: Switzerland,4356582,503382.4,1,14147,Europe
+:sy: Syria,57410,  3280.4,304,3163,Asia
+:tw: Taiwan,8427473,353846.1,2,14585,Asia
+:tj: Tajikistan,17786,  1864.8,536,125,Asia
+:tz: Tanzania,40806,   683.1,1463,845,Africa
+:th: Thailand,4711528, 67500.4,14,33285,Asia
+:tl: Timor-Leste,23360, 17717.9,56,138,Asia
+:tg: Togo,39334,  4751.2,210,290,Africa
+:to: Tonga,16182,153098.0,6,12,Oceania
+:tt: Trinidad and Tobago,185528,132568.2,7,4268,South America
+:tn: Tunisia,1147145, 97062.5,10,29269,Africa
+:tr: Turkey,16919638,200614.5,4,101203,Asia
+:tv: Tuvalu,2805,237873.1,4,0,Oceania
+:ug: Uganda,169810,  3712.4,269,3630,Africa
+:ua: Ukraine,5652840,129255.8,7,118548,Europe
+:ae: United Arab Emirates,1045163,105674.5,9,2348,Asia
+:gb: United Kingdom,24281031,357673.6,2,213182,Europe
+:us: United States,99346650,300138.5,3,1083132,North America
+:uy: Uruguay,995402,286551.6,3,7541,South America
+:uz: Uzbekistan,247716,  7401.3,135,1637,Asia
+:vu: Vanuatu,11981, 39007.0,25,14,Oceania
+:ve: Venezuela,548061, 19273.5,51,5829,South America
+:vn: Vietnam,11519539,118345.0,8,43178,Asia
+West Bank and Gaza,703036,150061.0,6,5708,Asia
+:ye: Yemen,11945,   400.5,2496,2159,Asia
+:zm: Zambia,333746, 18154.2,55,4019,Africa
+:zw: Zimbabwe,259356, 17449.9,57,5622,Africa

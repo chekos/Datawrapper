@@ -107,6 +107,7 @@ from .stacked_bar import StackedBarChart
 from .stacked_column import (
     StackedColumnChart,
 )
+from .table import TableChart, TableHeader, TableTextStyle
 from .waterfall import WaterfallChart
 
 __all__ = (
@@ -199,6 +200,9 @@ __all__ = (
     "SymbolDisplay",
     "SymbolShape",
     "SymbolStyle",
+    "TableChart",
+    "TableHeader",
+    "TableTextStyle",
     "TextAlign",
     "TextAnnotation",
     "Transform",

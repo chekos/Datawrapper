@@ -1,0 +1,579 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "iznl78axq6",
+                "row": 42,
+                "time": 1679503371082,
+                "value": "Getty Center",
+                "column": 1,
+                "ignored": false,
+                "previous": "Getty Center [iii]"
+              },
+              {
+                "id": "m2rfdbz35e",
+                "row": 48,
+                "time": 1679503387898,
+                "value": "Museum of European and Mediterranean Civilisations (MUCEM)",
+                "column": 1,
+                "ignored": false,
+                "previous": "Museum of European and Mediterranean Civilisations(MUCEM)"
+              },
+              {
+                "id": "jl4tml5i8p",
+                "row": 0,
+                "time": 1679503434505,
+                "value": "Visitors in 2018",
+                "column": 3,
+                "ignored": false,
+                "previous": "Visitors 2018"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Wikipedia",
+            "source-url": "https://en.wikipedia.org/wiki/List_of_most_visited_art_museums",
+            "intro": " ",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false,
+            "computed-columns": []
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rows": {
+              "row-0": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-4": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row--1": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              },
+              "row-15": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              }
+            },
+            "header": {
+              "style": {
+                "bold": true,
+                "italic": false,
+                "fontSize": 0.9
+              },
+              "borderTop": "none",
+              "borderBottom": "1px",
+              "borderTopColor": "#333333",
+              "borderBottomColor": "#333333"
+            },
+            "legend": {
+              "size": 170,
+              "title": "",
+              "labels": "ranges",
+              "enabled": false,
+              "reverse": false,
+              "labelMax": "high",
+              "labelMin": "low",
+              "position": "above",
+              "hideItems": [],
+              "interactive": false,
+              "labelCenter": "medium",
+              "customLabels": []
+            },
+            "sortBy": "Visitors 2018",
+            "columns": {
+              "City": {
+                "style": {
+                  "bold": false,
+                  "color": "#989898",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.3,
+                "append": "",
+                "format": "0,0",
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 0,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "circle",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "color": 0,
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "dotFirst": true,
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": true,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customColorBackground": {
+                  "__object": true
+                }
+              },
+              "Name": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.41,
+                "append": "",
+                "format": "0,0",
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "color": 0,
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "dotFirst": true,
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": "Name",
+                "showOnDesktop": true,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customColorBackground": {
+                  "__object": true
+                }
+              },
+              "Rank": {
+                "style": {
+                  "bold": false,
+                  "color": "#989898",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.03,
+                "append": "",
+                "format": "0,0",
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "slim",
+                "minWidth": 0,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "color": 0,
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "dotFirst": true,
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": true,
+                "replaceFlags": false,
+                "showOnMobile": false,
+                "customColorBy": "Name",
+                "showOnDesktop": false,
+                "barNoBackground": true,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customColorBackground": {
+                  "__object": true
+                }
+              },
+              "city": {
+                "style": {
+                  "bold": false,
+                  "color": "#858585",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "alignment": "auto",
+                "flagStyle": "circle",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "color": 0,
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "dotFirst": true,
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": true,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customColorBackground": {
+                  "__object": true
+                }
+              },
+              "rank": {
+                "style": {
+                  "bold": false,
+                  "color": "#858585",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.03,
+                "append": "",
+                "format": "0,0",
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "color": 0,
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "dotFirst": true,
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customColorBackground": {
+                  "__object": true
+                }
+              },
+              "Visitors 2018": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.33,
+                "append": "",
+                "format": "0.[0]a",
+                "prepend": "",
+                "barColor": "#cf0048",
+                "barStyle": "normal",
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": true,
+                "sparkline": {
+                  "area": false,
+                  "color": 0,
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "dotFirst": true,
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": "Name",
+                "showOnDesktop": true,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customColorBackground": {
+                  "__object": true
+                }
+              }
+            },
+            "heatmap": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "hideValues": false,
+              "customStops": [],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "perPage": 10,
+            "striped": true,
+            "markdown": false,
+            "noHeader": false,
+            "overlays": [],
+            "showRank": true,
+            "sort-asc": false,
+            "sortable": true,
+            "show-rank": true,
+            "sortTable": true,
+            "hide-after": 10,
+            "pagination": {
+              "enabled": true,
+              "position": "top"
+            },
+            "searchable": true,
+            "showHeader": true,
+            "compactMode": false,
+            "hide-header": false,
+            "sortDirection": "desc",
+            "chart-type-set": true,
+            "flag-icon-type": "4x3",
+            "mobileFallback": false,
+            "mergeEmptyCells": false,
+            "firstRowIsHeader": false,
+            "text-annotations": [],
+            "custom-area-fills": [],
+            "range-annotations": [],
+            "replace-flag-icons": false,
+            "firstColumnIsSticky": false,
+            "animate-highlighting": true
+          },
+          "axes": [],
+          "publish": {
+            "embed-width": 555,
+            "embed-height": 544,
+            "blocks": {},
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 159,
+              "height": 139,
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 600,
+              "height": 522,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The most visited art museums in the world\" aria-label=\"Table\" id=\"datawrapper-chart-nLiRr\" src=\"https://datawrapper.dwcdn.net/nLiRr/9/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"The most visited art museums in the world\" aria-label=\"Table\" id=\"datawrapper-chart-nLiRr\" src=\"https://datawrapper.dwcdn.net/nLiRr/9/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-nLiRr\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/nLiRr/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-nLiRr\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/nLiRr/full.png\" alt=\"The most visited art museums in the world (Table)\" /></noscript></div>"
+            },
+            "chart-height": 453,
+            "embed-heights": {
+              "100": 721.011364,
+              "200": 670.011364,
+              "300": 645.011364,
+              "400": 645.011364,
+              "500": 619.011364,
+              "700": 619.011364,
+              "800": 619.011364,
+              "900": 619.011364,
+              "1000": 619.011364
+            }
+          },
+          "annotate": {
+            "notes": "As of 2023, art museum attendance around the world is still well below these pre-pandemic figures."
+          },
+          "custom": {}
+        },
+        "title": "The most visited art museums in the world",
+        "publicId": "nLiRr",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "nLiRr",
+        "type": "tables",
+        "lastEditStep": 5,
+        "publishedAt": "2025-01-30T11:36:51.000Z",
+        "publicVersion": 9,
+        "forkable": true,
+        "isFork": false,
+        "createdAt": "2019-05-03T14:28:15.000Z",
+        "lastModifiedAt": "2026-06-05T05:46:44.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Rank\tName\tCity\tVisitors 2018\n1\tMusée du Louvre\t:fr: Paris\t10,200,000\n2\tNational Museum of China\t:cn: Beijing\t8,610,092\n3\tMetropolitan Museum of Art\t:us: New York City\t6,953,927\n4\tVatican Museums\t:it: Vatican City\t6,756,186\n5\tTate Modern\t:gb: London\t5,868,562\n6\tBritish Museum\t:gb: London\t5,820,000\n7\tNational Gallery\t:gb: London\t5,735,831\n8\tNational Gallery of Art\t:us: Washington, D.C.\t4,404,212\n9\tState Hermitage Museum\t:ru: Saint Petersburg\t4,220,000\n10\tVictoria and Albert Museum\t:gb: London\t3,967,566\n11\tReina Sofía\t:es: Madrid\t3,898,309\n12\tNational Palace Museum\t:tw: Taipei\t3,860,644\n13\tMuseo del Prado\t:es: Madrid\t3,672,853\n14\tMusée National d'Art Moderne (Centre Pompidou)\t:fr: Paris\t3,551,544\n15\tNational Museum of Korea\t:kr: Seoul\t3,304,453\n16\tMusée d'Orsay\t:fr: Paris\t3,286,224\n17\tSomerset House\t:gb: London\t3,143,626\n18\tMoscow Kremlin Museums\t:ru: Moscow\t2,867,295\n19\tTokyo Metropolitan Art Museum\t:jp: Tokyo\t2,787,770\n20\tMuseum of Modern Art\t:us: New York City\t2,774,103\n21\tThe National Art Center, Tokyo\t:jp: Tokyo\t2,717,565\n22\tNational Gallery of Victoria\t:au: Melbourne\t2,565,474\n23\tTokyo National Museum\t:jp: Tokyo\t2,431,073\n24\tSmithsonian American Art Museum\t:us: Washington, D.C.\t2,304,404\n24\tNational Portrait Gallery\t:us: Washington, D.C.\t2,304,404\n26\tRijksmuseum\t:nl: Amsterdam\t2,300,000\n27\tGalleria degli Uffizi\t:it: Florence\t2,230,914\n28\tNational Museum of Scotland\t:gb: Edinburgh\t2,227,773\n29\tVan Gogh Museum\t:nl: Amsterdam\t2,190,000\n30\tTretyakov Gallery\t:ru: Moscow\t2,148,538\n31\tShanghai Museum\t:cn: Shanghai\t2,111,730\n32\tNational Folk Museum of Korea\t:kr: Seoul\t1,813,626\n33\tNational Museum of Singapore\t:sg: Singapore\t1,803,340\n33\tNational Gallery Singapore\t:sg: Singapore\t1,803,340\n35\tAcropolis Museum\t:gr: Athens\t1,774,304\n36\tScottish National Gallery\t:gb: Edinburgh\t1,739,128\n37\tGalleria dell'Accademia\t:it: Florence\t1,719,645\n38\tArt Institute of Chicago\t:us: Chicago\t1,621,861\n39\tRoyal Academy of Arts\t:gb: London\t1,594,140\n40\tNational Portrait Gallery\t:gb: London\t1,586,451\n41\tBelvedere\t:at: Vienna\t1,510,468\n42\tGetty Center [iii]\t:us: Los Angeles\t1,509,196\n43\tQueensland Gallery of Modern Art\t:au: Brisbane\t1,463,448\n44\tAustralian Centre for the Moving Image\t:au: Melbourne\t1,412,630\n45\tCentro Cultural Banco do Brasil\t:br: Rio de Janeiro\t1,388,664\n46\tRoyal Ontario Museum\t:ca: Toronto\t1,381,712\n47\tNational Museum of Western Art\t:jp: Tokyo\t1,436,941\n48\tMuseum of European and Mediterranean Civilisations(MUCEM)\t:fr: Marseille\t1,335,000\n49\tArt Gallery of New South Wales\t:au: Sydney\t1,303,789\n50\tPushkin State Museum of Fine Arts\t:ru: Moscow\t1,301,832\n51\tTate Britain\t:gb: London\t1,272,523\n52\tGuggenheim Museum Bilbao\t:es: Bilbao\t1,265,756\n53\tMusée du quai Branly\t:fr: Paris\t1,261,817\n54\tMuseum of Fine Arts\t:us: Boston\t1,249,080\n55\tPetit Palais\t:fr: Paris\t1,203,810\n56\tSaatchi Gallery\t:gb: London\t1,200,000\n57\tNational Museum of Modern and Contemporary Art\t:kr: Seoul\t1,185,168\n58\tNational Museum in Krakow\t:pl: Krakow\t1,147,140\n59\tCentro Cultural Banco do Brasil\t:br: Brasília\t1,146,995\n60\tLouis Vuitton Foundation\t:fr: Paris\t1,142,731\n61\tHong Kong Heritage Museum\t:hk: Hong Kong\t1,142,235\n62\tNational Museum of Modern Art\t:jp: Tokyo\t1,129,270\n63\tMuseum of Fine Arts, Houston\t:us: Houston\t1,117,269\n64\tGrand Palais\t:fr: Paris\t1,106,868\n65\tDalí Theatre and Museum\t:es: Figueres\t1,105,169\n66\tNational Museum of the American Indian\t:us: Washington, D.C.\t1,104,751\n67\tGyeongju National Museum\t:kr: Gyeongju\t1,102,837\n68\tLos Angeles County Museum of Art\t:us: Los Angeles\t1,096,741\n69\tMuseum of Contemporary Art Australia\t:au: Sydney\t1,089,551\n70\tKelvingrove Art Gallery and Museum\t:gb: Glasgow\t1,054,562\n71\tGuggenheim Museum\t:us: New York City\t1,031,085\n72\tTel Aviv Museum of Art\t:il: Tel Aviv\t1,108,323\n73\tSan Francisco Museum of Modern Art\t:us: San Francisco\t1,014,000\n74\tWhitney Museum\t:us: New York City\t1,006,918\n75\tAlbertina\t:at: Vienna\t1,004,800\n76\tMontreal Museum of Fine Arts\t:ca: Montreal\t1,004,287\n76\tMusée de l'Orangerie\t:fr: Paris\t1,004,287\n78\tLouvre Abu Dhabi\t:ae: Abu Dhabi\t1,000,700\n79\tNational Art Museum of China\t:cn: Beijing\t1,000,000\n"
+}

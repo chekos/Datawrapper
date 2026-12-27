@@ -1,0 +1,815 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Data was compiled by Our World in Data based on estimates by James C. Riley, Clio Infra, and the United Nations Population Division.",
+            "source-url": "https://ourworldindata.org/life-expectancy#:~:text=Today%20most%20people%20in%20the,any%20country%20back%20in%201950.",
+            "intro": "",
+            "byline": "Lisa Charlotte Rost, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": true
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/3fQ8i",
+              "auto": false
+            },
+            "rows": {
+              "row-0": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": true,
+                "moveRow": true,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "1px",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              },
+              "row-4": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              },
+              "row--1": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              }
+            },
+            "header": {
+              "style": {
+                "bold": true,
+                "italic": false,
+                "fontSize": 1.1
+              },
+              "borderTop": "none",
+              "borderBottom": "2px",
+              "borderTopColor": "#333333",
+              "borderBottomColor": "#333333"
+            },
+            "legend": {
+              "size": 179,
+              "title": "",
+              "labels": "ranges",
+              "enabled": false,
+              "reverse": false,
+              "labelMax": "high",
+              "labelMin": "low",
+              "position": "below",
+              "hideItems": [],
+              "interactive": false,
+              "labelCenter": "medium",
+              "labelFormat": "0,0.[00]",
+              "customLabels": []
+            },
+            "sortBy": "diff",
+            "columns": {
+              "1960": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1961": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true,
+                "customColor": false,
+                "customColorBy": "country"
+              },
+              "1962": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true,
+                "customColor": false,
+                "customColorBy": "country"
+              },
+              "1963": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true,
+                "customColor": false,
+                "customColorBy": "country"
+              },
+              "1964": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true,
+                "customColor": false,
+                "customColorBy": "country"
+              },
+              "1965": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1966": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1967": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1968": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1969": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1970": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1971": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1972": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1973": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1974": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1975": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1976": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1977": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1978": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1979": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1980": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1981": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1982": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1983": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1984": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1985": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1986": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1987": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1988": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1989": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1990": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1991": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1992": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1993": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1994": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1995": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1996": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1997": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1998": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "1999": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2000": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2001": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2002": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2003": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2004": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2005": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2006": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2007": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2008": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2009": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2010": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2011": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2012": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2013": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2014": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2015": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2016": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2017": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2018": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "2019": {
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": true
+              },
+              "diff": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": false,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "label": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "country": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "circle",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": true,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              }
+            },
+            "heatmap": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [
+                {
+                  "color": "#a80f06",
+                  "position": 0
+                },
+                {
+                  "color": "#ec900b",
+                  "position": 0.16666666666666666
+                },
+                {
+                  "color": "#f3e5c0",
+                  "position": 0.3333333333333333
+                },
+                {
+                  "color": "#f5f7ea",
+                  "position": 0.5
+                },
+                {
+                  "color": "#cdebfa",
+                  "position": 0.6666666666666666
+                },
+                {
+                  "color": "#38b1de",
+                  "position": 0.8333333333333334
+                },
+                {
+                  "color": "#095a74",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "hideValues": true,
+              "customStops": [
+                null,
+                37.3,
+                44.64,
+                50.7,
+                56.43,
+                62.09,
+                67.33,
+                72.26,
+                null
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "natural-9",
+              "valueTooltips": true,
+              "categoryLabels": {}
+            },
+            "perPage": 75,
+            "striped": false,
+            "markdown": false,
+            "noHeader": true,
+            "overlays": [],
+            "showRank": false,
+            "sortTable": true,
+            "pagination": {
+              "enabled": true,
+              "position": "top"
+            },
+            "searchable": false,
+            "showHeader": true,
+            "compactMode": true,
+            "sortDirection": "desc",
+            "chart-type-set": true,
+            "mobileFallback": false,
+            "mergeEmptyCells": true,
+            "firstRowIsHeader": false,
+            "text-annotations": [],
+            "custom-area-fills": [],
+            "range-annotations": [],
+            "firstColumnIsSticky": false
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 550,
+            "embed-height": 872,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Life expectancy at birth, 1960-2019\" aria-label=\"Table\" id=\"datawrapper-chart-3fQ8i\" src=\"https://datawrapper.dwcdn.net/3fQ8i/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Life expectancy at birth, 1960-2019\" aria-label=\"Table\" id=\"datawrapper-chart-3fQ8i\" src=\"https://datawrapper.dwcdn.net/3fQ8i/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-3fQ8i\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/3fQ8i/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-3fQ8i\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/3fQ8i/full.png\" alt=\"Table\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 766
+          },
+          "annotate": {
+            "notes": "Life expectancy in countries with the biggest change since 1960. Life expectancy at birth is defined as the average number of years that a newborn could expect to live if he or she were to pass through life subject to the age-specific mortality rates of a given period."
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Life expectancy at birth, 1960-2019",
+        "publicId": "3fQ8i",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "3fQ8i",
+        "type": "tables",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:45:47.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T09:32:15.000Z",
+        "lastModifiedAt": "2026-06-05T05:50:48.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "country\tlabel\t1960\t1961\t1962\t1963\t1964\t1965\t1966\t1967\t1968\t1969\t1970\t1971\t1972\t1973\t1974\t1975\t1976\t1977\t1978\t1979\t1980\t1981\t1982\t1983\t1984\t1985\t1986\t1987\t1988\t1989\t1990\t1991\t1992\t1993\t1994\t1995\t1996\t1997\t1998\t1999\t2000\t2001\t2002\t2003\t2004\t2005\t2006\t2007\t2008\t2009\t2010\t2011\t2012\t2013\t2014\t2015\t2016\t2017\t2018\t2019\tdiff\ncountry\tLife expectancy at birth, 1960-2019\n:kh: Cambodia\t\t41.2\t41.4\t41.5\t41.7\t41.9\t42.1\t42.3\t42.5\t42.6\t42.4\t41.6\t39.699\t36.676\t32.667\t28.04\t23.595\t20.317\t18.907\t19.725\t22.744\t27.536\t33.342\t39.157\t44.173\t48.025\t50.563\t51.916\t52.587\t52.999\t53.302\t53.595\t53.916\t54.228\t54.514\t54.82\t55.189\t55.653\t56.212\t56.862\t57.604\t58.432\t59.335\t60.283\t61.241\t62.186\t63.088\t63.927\t64.697\t65.394\t66.014\t66.56\t67.043\t67.48\t67.888\t68.273\t68.637\t68.977\t69.289\t69.57\t69.823\t50.9\n:rw: Rwanda\t\t42.6\t42.9\t43.3\t43.5\t43.8\t44.0\t44.2\t44.4\t44.5\t44.6\t44.7\t44.772\t44.848\t44.945\t45.084\t45.315\t45.692\t46.225\t46.895\t47.661\t48.527\t49.498\t50.487\t51.342\t51.888\t51.685\t50.233\t47.409\t43.361\t38.439\t33.413\t29.248\t26.691\t26.172\t27.738\t31.037\t35.38\t39.838\t43.686\t46.639\t48.649\t49.936\t50.987\t52.178\t53.595\t55.254\t57.083\t58.915\t60.612\t62.129\t63.433\t64.523\t65.438\t66.219\t66.884\t67.45\t67.93\t68.341\t68.7\t69.024\t42.9\n:mv: Maldives\t\t37.3\t37.9\t38.6\t39.2\t39.9\t40.6\t41.3\t42.0\t42.7\t43.4\t44.1\t44.908\t45.7\t46.52\t47.368\t48.25\t49.167\t50.116\t51.087\t52.069\t53.046\t53.998\t54.913\t55.787\t56.621\t57.424\t58.213\t59.008\t59.823\t60.664\t61.529\t62.413\t63.302\t64.185\t65.059\t65.923\t66.784\t67.644\t68.501\t69.348\t70.173\t70.964\t71.708\t72.399\t73.034\t73.612\t74.138\t74.621\t75.073\t75.499\t75.905\t76.293\t76.664\t77.018\t77.36\t77.691\t78.013\t78.325\t78.627\t78.921\t41.6\n:bt: Bhutan\t\t34.5\t34.9\t35.3\t35.7\t36.2\t36.7\t37.3\t37.9\t38.5\t39.1\t39.6\t40.194\t40.735\t41.263\t41.784\t42.311\t42.861\t43.447\t44.077\t44.751\t45.464\t46.204\t46.954\t47.702\t48.442\t49.173\t49.901\t50.632\t51.372\t52.122\t52.878\t53.633\t54.384\t55.131\t55.878\t56.636\t57.418\t58.236\t59.089\t59.974\t60.884\t61.808\t62.728\t63.624\t64.483\t65.289\t66.031\t66.709\t67.325\t67.882\t68.384\t68.84\t69.263\t69.662\t70.046\t70.419\t70.781\t71.129\t71.46\t71.777\t37.3\n:tl: Timor\t\t33.7\t34.2\t34.7\t35.2\t35.7\t36.3\t36.9\t37.6\t38.3\t39.0\t39.5\t39.574\t39.085\t38.077\t36.66\t35.092\t33.714\t32.827\t32.629\t33.178\t34.419\t36.185\t38.175\t40.132\t41.932\t43.482\t44.755\t45.831\t46.791\t47.661\t48.492\t49.345\t50.261\t51.267\t52.366\t53.538\t54.737\t55.907\t57.011\t58.037\t59.002\t59.945\t60.901\t61.888\t62.893\t63.882\t64.803\t65.61\t66.276\t66.796\t67.186\t67.477\t67.72\t67.953\t68.197\t68.459\t68.735\t69.007\t69.26\t69.495\t36.9\n:ye: Yemen\t\t29.9\t30.2\t30.5\t30.9\t31.5\t32.2\t33.0\t33.8\t34.8\t35.8\t36.8\t37.888\t38.981\t40.093\t41.219\t42.364\t43.54\t44.753\t46\t47.265\t48.532\t49.778\t50.981\t52.117\t53.17\t54.12\t54.959\t55.692\t56.331\t56.881\t57.346\t57.73\t58.047\t58.318\t58.566\t58.817\t59.096\t59.415\t59.782\t60.204\t60.683\t61.216\t61.781\t62.358\t62.931\t63.481\t63.997\t64.47\t64.892\t65.255\t65.549\t65.768\t65.92\t66.016\t66.066\t66.085\t66.087\t66.086\t66.096\t66.125\t36.2\n:np: Nepal\t\t35.6\t35.9\t36.4\t36.8\t37.3\t37.9\t38.5\t39.1\t39.7\t40.3\t40.9\t41.457\t42.024\t42.588\t43.151\t43.718\t44.294\t44.885\t45.493\t46.124\t46.776\t47.45\t48.142\t48.852\t49.577\t50.324\t51.095\t51.891\t52.712\t53.551\t54.404\t55.262\t56.118\t56.964\t57.793\t58.6\t59.383\t60.144\t60.884\t61.6\t62.288\t62.945\t63.57\t64.165\t64.729\t65.264\t65.773\t66.26\t66.727\t67.178\t67.611\t68.028\t68.426\t68.806\t69.168\t69.515\t69.848\t70.169\t70.478\t70.778\t35.2\n:om: Oman\t\t42.7\t43.5\t44.3\t45.1\t45.9\t46.7\t47.4\t48.1\t48.9\t49.6\t50.3\t51.087\t51.92\t52.811\t53.76\t54.755\t55.781\t56.813\t57.829\t58.813\t59.758\t60.659\t61.523\t62.356\t63.153\t63.915\t64.638\t65.324\t65.975\t66.593\t67.18\t67.739\t68.273\t68.786\t69.283\t69.77\t70.25\t70.726\t71.197\t71.664\t72.126\t72.58\t73.022\t73.447\t73.851\t74.23\t74.577\t74.893\t75.179\t75.44\t75.682\t75.916\t76.149\t76.388\t76.634\t76.887\t77.142\t77.393\t77.633\t77.861\t35.2\n:tn: Tunisia\t\t42.0\t42.7\t43.4\t44.1\t44.9\t45.8\t46.8\t47.8\t48.9\t50.0\t51.1\t52.299\t53.452\t54.59\t55.704\t56.794\t57.866\t58.928\t59.979\t61.01\t61.999\t62.924\t63.769\t64.53\t65.211\t65.831\t66.414\t66.989\t67.574\t68.176\t68.792\t69.407\t70.001\t70.555\t71.062\t71.517\t71.921\t72.282\t72.608\t72.904\t73.172\t73.415\t73.638\t73.842\t74.034\t74.217\t74.391\t74.558\t74.72\t74.88\t75.041\t75.206\t75.376\t75.552\t75.734\t75.922\t76.115\t76.31\t76.505\t76.699\t34.7\n:cn: China\t\t43.7\t44.1\t44.8\t46.0\t47.6\t49.5\t51.7\t53.8\t55.8\t57.6\t59.1\t60.303\t61.344\t62.281\t63.134\t63.915\t64.631\t65.278\t65.857\t66.377\t66.844\t67.26\t67.627\t67.949\t68.231\t68.473\t68.673\t68.831\t68.954\t69.054\t69.145\t69.242\t69.355\t69.496\t69.67\t69.885\t70.14\t70.428\t70.737\t71.063\t71.397\t71.732\t72.061\t72.381\t72.689\t72.985\t73.271\t73.553\t73.835\t74.119\t74.409\t74.708\t75.013\t75.321\t75.629\t75.928\t76.21\t76.47\t76.704\t76.912\t33.2\n:af: Afghanistan\t\t32.4\t33.0\t33.5\t34.0\t34.5\t34.9\t35.4\t35.9\t36.4\t36.9\t37.4\t37.93\t38.461\t39.003\t39.558\t40.128\t40.715\t41.32\t41.944\t42.585\t43.244\t43.923\t44.617\t45.324\t46.04\t46.761\t47.486\t48.211\t48.93\t49.64\t50.331\t50.999\t51.641\t52.256\t52.842\t53.398\t53.924\t54.424\t54.906\t55.376\t55.841\t56.308\t56.784\t57.271\t57.772\t58.29\t58.826\t59.375\t59.93\t60.484\t61.028\t61.553\t62.054\t62.525\t62.966\t63.377\t63.763\t64.13\t64.486\t64.833\t32.4\n:tr: Turkey\t\t45.4\t46.1\t46.8\t47.6\t48.3\t49.0\t49.7\t50.4\t51.1\t51.7\t52.3\t52.887\t53.492\t54.109\t54.741\t55.387\t56.046\t56.709\t57.37\t58.023\t58.667\t59.297\t59.915\t60.52\t61.111\t61.682\t62.231\t62.758\t63.266\t63.763\t64.256\t64.757\t65.275\t65.815\t66.377\t66.963\t67.57\t68.189\t68.807\t69.417\t70.005\t70.56\t71.078\t71.559\t72.004\t72.424\t72.83\t73.235\t73.649\t74.074\t74.507\t74.944\t75.373\t75.784\t76.172\t76.532\t76.86\t77.161\t77.437\t77.691\t32.3\n:eh: Western Sahara\t\t38.4\t38.7\t39.1\t39.5\t39.9\t40.3\t40.6\t41.0\t41.3\t41.7\t42.1\t42.524\t43.066\t43.699\t44.426\t45.234\t46.104\t47.008\t47.919\t48.823\t49.716\t50.607\t51.502\t52.402\t53.297\t54.166\t54.985\t55.741\t56.425\t57.037\t57.586\t58.086\t58.561\t59.031\t59.508\t60\t60.51\t61.032\t61.559\t62.088\t62.615\t63.136\t63.646\t64.143\t64.625\t65.094\t65.557\t66.017\t66.475\t66.929\t67.372\t67.797\t68.196\t68.565\t68.904\t69.213\t69.496\t69.762\t70.017\t70.263\t31.9\n:ir: Iran\t\t44.9\t45.5\t46.1\t46.6\t47.2\t47.7\t48.3\t48.9\t49.5\t50.1\t50.9\t51.661\t52.559\t53.513\t54.463\t55.264\t55.744\t55.827\t55.514\t54.882\t54.114\t53.453\t53.126\t53.287\t53.983\t55.196\t56.828\t58.665\t60.516\t62.272\t63.837\t65.153\t66.243\t67.137\t67.84\t68.377\t68.791\t69.139\t69.471\t69.813\t70.176\t70.553\t70.921\t71.265\t71.592\t71.917\t72.257\t72.626\t73.027\t73.457\t73.905\t74.352\t74.776\t75.162\t75.502\t75.796\t76.047\t76.271\t76.479\t76.677\t31.7\n:ml: Mali\t\t28.2\t28.3\t28.5\t28.8\t29.1\t29.5\t30.0\t30.5\t31.1\t31.7\t32.4\t33.078\t33.782\t34.493\t35.205\t35.921\t36.645\t37.385\t38.142\t38.909\t39.677\t40.435\t41.173\t41.879\t42.545\t43.17\t43.759\t44.315\t44.838\t45.323\t45.746\t46.076\t46.305\t46.445\t46.52\t46.573\t46.658\t46.823\t47.103\t47.515\t48.069\t48.758\t49.54\t50.373\t51.224\t52.057\t52.839\t53.553\t54.193\t54.756\t55.251\t55.701\t56.135\t56.578\t57.036\t57.509\t57.987\t58.452\t58.893\t59.306\t31.1\n:dz: Algeria\t\t46.1\t46.6\t47.1\t47.5\t48.0\t48.4\t48.8\t49.2\t49.6\t50.0\t50.4\t50.773\t51.201\t51.676\t52.218\t52.866\t53.661\t54.609\t55.7\t56.909\t58.198\t59.519\t60.813\t62.029\t63.13\t64.087\t64.884\t65.545\t66.097\t66.554\t66.938\t67.27\t67.575\t67.877\t68.194\t68.54\t68.919\t69.323\t69.745\t70.183\t70.64\t71.116\t71.605\t72.101\t72.594\t73.072\t73.521\t73.936\t74.311\t74.644\t74.938\t75.199\t75.436\t75.661\t75.878\t76.09\t76.298\t76.499\t76.693\t76.88\t30.7\n:ly: Libya\t\t42.6\t44.2\t45.8\t47.4\t48.9\t50.3\t51.6\t52.8\t53.9\t55.0\t56.1\t57.046\t57.995\t58.902\t59.77\t60.6\t61.393\t62.15\t62.869\t63.548\t64.185\t64.771\t65.306\t65.793\t66.235\t66.644\t67.03\t67.405\t67.775\t68.141\t68.503\t68.85\t69.175\t69.469\t69.732\t69.965\t70.169\t70.352\t70.522\t70.684\t70.852\t71.038\t71.244\t71.466\t71.693\t71.902\t72.063\t72.155\t72.174\t72.129\t72.044\t71.956\t71.901\t71.907\t71.981\t72.121\t72.311\t72.52\t72.724\t72.913\t30.3\n:gm: Gambia\t\t32.1\t32.3\t32.7\t33.1\t33.5\t34.1\t34.7\t35.4\t36.2\t37.0\t37.9\t38.734\t39.61\t40.485\t41.352\t42.205\t43.047\t43.882\t44.712\t45.533\t46.341\t47.133\t47.903\t48.645\t49.348\t49.998\t50.577\t51.082\t51.518\t51.892\t52.221\t52.528\t52.834\t53.157\t53.508\t53.889\t54.296\t54.715\t55.133\t55.547\t55.956\t56.359\t56.761\t57.159\t57.553\t57.939\t58.313\t58.671\t59.012\t59.334\t59.637\t59.917\t60.178\t60.426\t60.667\t60.91\t61.166\t61.44\t61.735\t62.05\t30.0\n:lr: Liberia\t\t34.3\t34.6\t34.9\t35.3\t35.8\t36.3\t36.9\t37.5\t38.1\t38.7\t39.3\t39.98\t40.65\t41.346\t42.061\t42.786\t43.514\t44.226\t44.902\t45.52\t46.053\t46.474\t46.776\t46.962\t47.038\t47.004\t46.862\t46.645\t46.399\t46.174\t46.046\t46.097\t46.357\t46.832\t47.506\t48.314\t49.163\t49.963\t50.657\t51.234\t51.734\t52.236\t52.826\t53.554\t54.422\t55.393\t56.4\t57.365\t58.229\t58.971\t59.6\t60.146\t60.663\t61.186\t61.723\t62.269\t62.802\t63.295\t63.73\t64.104\t29.8\n:sn: Senegal\t\t38.2\t38.4\t38.5\t38.5\t38.4\t38.4\t38.4\t38.4\t38.6\t38.8\t39.2\t39.814\t40.562\t41.445\t42.442\t43.521\t44.641\t45.767\t46.869\t47.927\t48.944\t49.94\t50.938\t51.945\t52.946\t53.914\t54.813\t55.61\t56.283\t56.818\t57.202\t57.43\t57.529\t57.535\t57.48\t57.404\t57.342\t57.323\t57.376\t57.523\t57.787\t58.177\t58.675\t59.259\t59.912\t60.62\t61.365\t62.126\t62.88\t63.607\t64.284\t64.898\t65.448\t65.939\t66.37\t66.747\t67.078\t67.38\t67.665\t67.941\t29.7\n:bo: Bolivia\t\t41.8\t42.2\t42.5\t42.8\t43.2\t43.6\t43.9\t44.3\t44.7\t45.1\t45.6\t45.999\t46.441\t46.893\t47.355\t47.828\t48.312\t48.806\t49.31\t49.824\t50.349\t50.883\t51.427\t51.98\t52.543\t53.115\t53.695\t54.284\t54.881\t55.486\t56.099\t56.721\t57.351\t57.989\t58.631\t59.276\t59.922\t60.566\t61.204\t61.835\t62.452\t63.054\t63.64\t64.21\t64.766\t65.312\t65.853\t66.395\t66.937\t67.476\t68.007\t68.521\t69.01\t69.468\t69.891\t70.277\t70.626\t70.945\t71.239\t71.513\t29.7\n:sa: Saudi Arabia\t\t45.6\t46.1\t46.7\t47.2\t47.8\t48.4\t49.1\t49.9\t50.8\t51.7\t52.7\t53.771\t54.872\t55.981\t57.078\t58.148\t59.179\t60.169\t61.116\t62.016\t62.863\t63.66\t64.411\t65.122\t65.795\t66.43\t67.028\t67.589\t68.116\t68.611\t69.078\t69.522\t69.945\t70.349\t70.733\t71.099\t71.445\t71.766\t72.06\t72.327\t72.561\t72.759\t72.92\t73.051\t73.159\t73.256\t73.355\t73.467\t73.598\t73.75\t73.917\t74.089\t74.254\t74.402\t74.533\t74.651\t74.761\t74.874\t74.998\t75.133\t29.5\n:hn: Honduras\t\t46.3\t47.0\t47.6\t48.3\t48.9\t49.5\t50.2\t50.7\t51.3\t51.9\t52.5\t53.14\t53.778\t54.439\t55.124\t55.834\t56.567\t57.317\t58.08\t58.851\t59.632\t60.427\t61.236\t62.05\t62.859\t63.643\t64.382\t65.062\t65.679\t66.229\t66.723\t67.175\t67.605\t68.028\t68.45\t68.871\t69.284\t69.676\t70.041\t70.378\t70.689\t70.976\t71.249\t71.511\t71.77\t72.026\t72.285\t72.544\t72.803\t73.061\t73.317\t73.569\t73.814\t74.051\t74.278\t74.495\t74.701\t74.898\t75.088\t75.27\t29.0\n:pe: Peru\t\t48.0\t48.6\t49.2\t49.8\t50.3\t50.9\t51.4\t52.0\t52.7\t53.4\t54.2\t54.935\t55.671\t56.36\t56.994\t57.575\t58.114\t58.636\t59.158\t59.691\t60.24\t60.804\t61.378\t61.958\t62.542\t63.132\t63.731\t64.338\t64.949\t65.56\t66.165\t66.757\t67.33\t67.88\t68.405\t68.903\t69.378\t69.834\t70.274\t70.7\t71.111\t71.505\t71.882\t72.24\t72.581\t72.908\t73.222\t73.528\t73.826\t74.12\t74.41\t74.697\t74.981\t75.258\t75.529\t75.792\t76.044\t76.286\t76.516\t76.736\t28.7\n:in: India\t\t41.4\t42.0\t42.6\t43.3\t43.9\t44.5\t45.1\t45.8\t46.4\t47.1\t47.7\t48.398\t49.061\t49.722\t50.374\t51.012\t51.63\t52.222\t52.786\t53.319\t53.814\t54.268\t54.686\t55.074\t55.441\t55.801\t56.169\t56.553\t56.963\t57.4\t57.865\t58.353\t58.851\t59.349\t59.84\t60.32\t60.783\t61.233\t61.669\t62.093\t62.505\t62.907\t63.304\t63.699\t64.095\t64.5\t64.918\t65.35\t65.794\t66.244\t66.693\t67.13\t67.545\t67.931\t68.286\t68.607\t68.897\t69.165\t69.416\t69.656\t28.2\n:ma: Morocco\t\t48.5\t48.9\t49.3\t49.7\t50.2\t50.6\t51.0\t51.4\t51.8\t52.2\t52.6\t52.94\t53.305\t53.676\t54.066\t54.492\t54.976\t55.525\t56.142\t56.823\t57.56\t58.339\t59.139\t59.936\t60.717\t61.469\t62.188\t62.877\t63.535\t64.157\t64.732\t65.251\t65.715\t66.128\t66.501\t66.846\t67.175\t67.508\t67.86\t68.245\t68.684\t69.193\t69.769\t70.399\t71.067\t71.746\t72.403\t73.009\t73.546\t74.003\t74.382\t74.696\t74.97\t75.227\t75.477\t75.726\t75.974\t76.218\t76.453\t76.68\t28.2\n:et: Ethiopia\t\t38.4\t39.1\t39.7\t40.3\t40.8\t41.3\t41.7\t42.0\t42.4\t42.7\t42.9\t43.213\t43.465\t43.693\t43.894\t44.044\t44.116\t44.103\t44.016\t43.881\t43.747\t43.675\t43.712\t43.885\t44.199\t44.633\t45.147\t45.682\t46.194\t46.667\t47.099\t47.504\t47.911\t48.344\t48.81\t49.303\t49.81\t50.32\t50.835\t51.366\t51.941\t52.595\t53.349\t54.211\t55.174\t56.223\t57.334\t58.467\t59.581\t60.645\t61.627\t62.505\t63.281\t63.961\t64.547\t65.048\t65.482\t65.872\t66.24\t66.597\t28.2\n"
+}

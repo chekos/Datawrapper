@@ -1,0 +1,5257 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "1c1c1c1c1c",
+                "row": 14,
+                "time": 1604825185065,
+                "value": "&nbsp;",
+                "column": 58,
+                "ignored": false
+              },
+              {
+                "id": "1d1d1d1d1d",
+                "row": 14,
+                "time": 1604825185065,
+                "value": "<span style=\"display: inline-block; width:47%; text-align: left;\">←&nbsp;West</span>&nbsp;&nbsp;<span style=\"display: inline-block; width:47%; text-align: right;\">East&nbsp;→</span>",
+                "column": 55,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "1e1e1e1e1e",
+                "row": 14,
+                "time": 1604825185065,
+                "value": "",
+                "column": 1,
+                "ignored": false,
+                "previous": "&nbsp;"
+              },
+              {
+                "id": "1f1f1f1f1f",
+                "row": 14,
+                "time": 1604825185066,
+                "value": "",
+                "column": 2,
+                "ignored": false,
+                "previous": "<span style="
+              },
+              {
+                "id": "1g1g1g1g1g",
+                "row": 14,
+                "time": 1604825185066,
+                "value": "",
+                "column": 3,
+                "ignored": false
+              },
+              {
+                "id": "1h1h1h1h1h",
+                "row": 14,
+                "time": 1604825185066,
+                "value": "",
+                "column": 4,
+                "ignored": false
+              },
+              {
+                "id": "1i1i1i1i1i",
+                "row": 14,
+                "time": 1604825185067,
+                "value": "",
+                "column": 5,
+                "ignored": false
+              },
+              {
+                "id": "1j1j1j1j1j",
+                "row": 14,
+                "time": 1604825185067,
+                "value": "",
+                "column": 6,
+                "ignored": false
+              },
+              {
+                "id": "1k1k1k1k1k",
+                "row": 14,
+                "time": 1604825185067,
+                "value": "",
+                "column": 7,
+                "ignored": false
+              },
+              {
+                "id": "1l1l1l1l1l",
+                "row": 14,
+                "time": 1604825185067,
+                "value": "",
+                "column": 8,
+                "ignored": false
+              },
+              {
+                "id": "17j17j17j1",
+                "row": 14,
+                "time": 1604825185067,
+                "value": "",
+                "column": 9,
+                "ignored": false
+              },
+              {
+                "id": "17k17k17k1",
+                "row": 14,
+                "time": 1604825185067,
+                "value": "",
+                "column": 10,
+                "ignored": false
+              },
+              {
+                "id": "17l17l17l1",
+                "row": 14,
+                "time": 1604825185068,
+                "value": "",
+                "column": 11,
+                "ignored": false
+              },
+              {
+                "id": "17m17m17m1",
+                "row": 14,
+                "time": 1604825185068,
+                "value": "",
+                "column": 12,
+                "ignored": false
+              },
+              {
+                "id": "17n17n17n1",
+                "row": 14,
+                "time": 1604825185068,
+                "value": "",
+                "column": 13,
+                "ignored": false
+              },
+              {
+                "id": "17o17o17o1",
+                "row": 14,
+                "time": 1604825185068,
+                "value": "",
+                "column": 14,
+                "ignored": false
+              },
+              {
+                "id": "17p17p17p1",
+                "row": 14,
+                "time": 1604825185068,
+                "value": "",
+                "column": 15,
+                "ignored": false
+              },
+              {
+                "id": "17q17q17q1",
+                "row": 14,
+                "time": 1604825185069,
+                "value": "",
+                "column": 16,
+                "ignored": false
+              },
+              {
+                "id": "17r17r17r1",
+                "row": 14,
+                "time": 1604825185069,
+                "value": "",
+                "column": 17,
+                "ignored": false
+              },
+              {
+                "id": "17s17s17s1",
+                "row": 14,
+                "time": 1604825185069,
+                "value": "",
+                "column": 18,
+                "ignored": false
+              },
+              {
+                "id": "18e18e18e1",
+                "row": 14,
+                "time": 1604825185069,
+                "value": "",
+                "column": 19,
+                "ignored": false
+              },
+              {
+                "id": "18f18f18f1",
+                "row": 14,
+                "time": 1604825185069,
+                "value": "",
+                "column": 20,
+                "ignored": false
+              },
+              {
+                "id": "18g18g18g1",
+                "row": 14,
+                "time": 1604825185069,
+                "value": "",
+                "column": 21,
+                "ignored": false
+              },
+              {
+                "id": "18h18h18h1",
+                "row": 14,
+                "time": 1604825185069,
+                "value": "",
+                "column": 22,
+                "ignored": false
+              },
+              {
+                "id": "18i18i18i1",
+                "row": 14,
+                "time": 1604825185070,
+                "value": "",
+                "column": 23,
+                "ignored": false
+              },
+              {
+                "id": "18j18j18j1",
+                "row": 14,
+                "time": 1604825185070,
+                "value": "",
+                "column": 24,
+                "ignored": false
+              },
+              {
+                "id": "18k18k18k1",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 25,
+                "ignored": false
+              },
+              {
+                "id": "18l18l18l1",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 26,
+                "ignored": false
+              },
+              {
+                "id": "18m18m18m1",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 27,
+                "ignored": false
+              },
+              {
+                "id": "18n18n18n1",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 28,
+                "ignored": false
+              },
+              {
+                "id": "1991991991",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 29,
+                "ignored": false
+              },
+              {
+                "id": "19a19a19a1",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 30,
+                "ignored": false
+              },
+              {
+                "id": "19b19b19b1",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 31,
+                "ignored": false
+              },
+              {
+                "id": "19c19c19c1",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 32,
+                "ignored": false
+              },
+              {
+                "id": "19d19d19d1",
+                "row": 14,
+                "time": 1604825185071,
+                "value": "",
+                "column": 33,
+                "ignored": false
+              },
+              {
+                "id": "19e19e19e1",
+                "row": 14,
+                "time": 1604825185072,
+                "value": "",
+                "column": 34,
+                "ignored": false
+              },
+              {
+                "id": "19f19f19f1",
+                "row": 14,
+                "time": 1604825185073,
+                "value": "",
+                "column": 35,
+                "ignored": false
+              },
+              {
+                "id": "19g19g19g1",
+                "row": 14,
+                "time": 1604825185073,
+                "value": "",
+                "column": 36,
+                "ignored": false
+              },
+              {
+                "id": "19h19h19h1",
+                "row": 14,
+                "time": 1604825185073,
+                "value": "",
+                "column": 37,
+                "ignored": false
+              },
+              {
+                "id": "19i19i19i1",
+                "row": 14,
+                "time": 1604825185073,
+                "value": "",
+                "column": 38,
+                "ignored": false
+              },
+              {
+                "id": "1a41a41a41",
+                "row": 14,
+                "time": 1604825185073,
+                "value": "",
+                "column": 39,
+                "ignored": false
+              },
+              {
+                "id": "1a51a51a51",
+                "row": 14,
+                "time": 1604825185073,
+                "value": "",
+                "column": 40,
+                "ignored": false
+              },
+              {
+                "id": "1a61a61a61",
+                "row": 14,
+                "time": 1604825185073,
+                "value": "",
+                "column": 41,
+                "ignored": false
+              },
+              {
+                "id": "1a71a71a71",
+                "row": 14,
+                "time": 1604825185074,
+                "value": "",
+                "column": 42,
+                "ignored": false
+              },
+              {
+                "id": "1a81a81a81",
+                "row": 14,
+                "time": 1604825185074,
+                "value": "",
+                "column": 43,
+                "ignored": false
+              },
+              {
+                "id": "1a91a91a91",
+                "row": 14,
+                "time": 1604825185074,
+                "value": "",
+                "column": 44,
+                "ignored": false
+              },
+              {
+                "id": "1aa1aa1aa1",
+                "row": 14,
+                "time": 1604825185074,
+                "value": "",
+                "column": 45,
+                "ignored": false
+              },
+              {
+                "id": "1ab1ab1ab1",
+                "row": 14,
+                "time": 1604825185075,
+                "value": "",
+                "column": 46,
+                "ignored": false
+              },
+              {
+                "id": "1ac1ac1ac1",
+                "row": 14,
+                "time": 1604825185075,
+                "value": "",
+                "column": 47,
+                "ignored": false
+              },
+              {
+                "id": "1ad1ad1ad1",
+                "row": 14,
+                "time": 1604825185075,
+                "value": "",
+                "column": 48,
+                "ignored": false
+              },
+              {
+                "id": "1az1az1az1",
+                "row": 14,
+                "time": 1604825185075,
+                "value": "",
+                "column": 49,
+                "ignored": false
+              },
+              {
+                "id": "1b01b01b01",
+                "row": 14,
+                "time": 1604825185076,
+                "value": "",
+                "column": 50,
+                "ignored": false
+              },
+              {
+                "id": "1b11b11b11",
+                "row": 14,
+                "time": 1604825185076,
+                "value": "",
+                "column": 51,
+                "ignored": false
+              },
+              {
+                "id": "1b21b21b21",
+                "row": 14,
+                "time": 1604825185076,
+                "value": "",
+                "column": 52,
+                "ignored": false
+              },
+              {
+                "id": "1b31b31b31",
+                "row": 14,
+                "time": 1604825185076,
+                "value": "",
+                "column": 54,
+                "ignored": false
+              },
+              {
+                "id": "1b41b41b41",
+                "row": 14,
+                "time": 1604825185076,
+                "value": "",
+                "column": 53,
+                "ignored": false
+              },
+              {
+                "id": "1b51b51b51",
+                "row": 14,
+                "time": 1604825185076,
+                "value": "<span style=\"background:#4374b3; display: inline-block; width: 10px; height: 10px; margin-right: 5px\"></span>",
+                "column": 56,
+                "ignored": false
+              },
+              {
+                "id": "1b61b61b61",
+                "row": 14,
+                "time": 1604825185076,
+                "value": "",
+                "column": 57,
+                "ignored": false
+              },
+              {
+                "id": "1b71b71b71",
+                "row": 1,
+                "time": 1604825191028,
+                "value": "&nbsp;",
+                "column": 0,
+                "ignored": false
+              },
+              {
+                "id": "1b81b81b81",
+                "row": 1,
+                "time": 1604825191028,
+                "value": "&nbsp;",
+                "column": 58,
+                "ignored": false
+              },
+              {
+                "id": "1bu1bu1bu1",
+                "row": 1,
+                "time": 1604825191029,
+                "value": "<span style=\"display: inline-block; width:47%; text-align: left;\">←&nbsp;West</span>&nbsp;&nbsp;<span style=\"display: inline-block; width:47%; text-align: right;\">East&nbsp;→</span>",
+                "column": 55,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "1bv1bv1bv1",
+                "row": 1,
+                "time": 1604825191029,
+                "value": "",
+                "column": 1,
+                "ignored": false
+              },
+              {
+                "id": "1bw1bw1bw1",
+                "row": 1,
+                "time": 1604825191030,
+                "value": "",
+                "column": 2,
+                "ignored": false
+              },
+              {
+                "id": "1bx1bx1bx1",
+                "row": 1,
+                "time": 1604825191030,
+                "value": "",
+                "column": 3,
+                "ignored": false
+              },
+              {
+                "id": "1by1by1by1",
+                "row": 1,
+                "time": 1604825191031,
+                "value": "",
+                "column": 4,
+                "ignored": false
+              },
+              {
+                "id": "1bz1bz1bz1",
+                "row": 1,
+                "time": 1604825191031,
+                "value": "",
+                "column": 5,
+                "ignored": false
+              },
+              {
+                "id": "1c01c01c01",
+                "row": 1,
+                "time": 1604825191032,
+                "value": "",
+                "column": 6,
+                "ignored": false
+              },
+              {
+                "id": "1c11c11c11",
+                "row": 1,
+                "time": 1604825191032,
+                "value": "",
+                "column": 7,
+                "ignored": false
+              },
+              {
+                "id": "1c21c21c21",
+                "row": 1,
+                "time": 1604825191032,
+                "value": "",
+                "column": 8,
+                "ignored": false
+              },
+              {
+                "id": "1c31c31c31",
+                "row": 1,
+                "time": 1604825191033,
+                "value": "",
+                "column": 9,
+                "ignored": false
+              },
+              {
+                "id": "1cp1cp1cp1",
+                "row": 1,
+                "time": 1604825191033,
+                "value": "",
+                "column": 10,
+                "ignored": false
+              },
+              {
+                "id": "1cq1cq1cq1",
+                "row": 1,
+                "time": 1604825191033,
+                "value": "",
+                "column": 11,
+                "ignored": false
+              },
+              {
+                "id": "1cr1cr1cr1",
+                "row": 1,
+                "time": 1604825191033,
+                "value": "",
+                "column": 12,
+                "ignored": false
+              },
+              {
+                "id": "1cs1cs1cs1",
+                "row": 1,
+                "time": 1604825191034,
+                "value": "",
+                "column": 13,
+                "ignored": false
+              },
+              {
+                "id": "1ct1ct1ct1",
+                "row": 1,
+                "time": 1604825191034,
+                "value": "",
+                "column": 14,
+                "ignored": false
+              },
+              {
+                "id": "1cu1cu1cu1",
+                "row": 1,
+                "time": 1604825191034,
+                "value": "",
+                "column": 15,
+                "ignored": false
+              },
+              {
+                "id": "1cv1cv1cv1",
+                "row": 1,
+                "time": 1604825191035,
+                "value": "",
+                "column": 16,
+                "ignored": false
+              },
+              {
+                "id": "1cw1cw1cw1",
+                "row": 1,
+                "time": 1604825191035,
+                "value": "",
+                "column": 17,
+                "ignored": false
+              },
+              {
+                "id": "1cx1cx1cx1",
+                "row": 1,
+                "time": 1604825191035,
+                "value": "",
+                "column": 18,
+                "ignored": false
+              },
+              {
+                "id": "1cy1cy1cy1",
+                "row": 1,
+                "time": 1604825191036,
+                "value": "",
+                "column": 19,
+                "ignored": false
+              },
+              {
+                "id": "1dk1dk1dk1",
+                "row": 1,
+                "time": 1604825191036,
+                "value": "",
+                "column": 20,
+                "ignored": false
+              },
+              {
+                "id": "1dl1dl1dl1",
+                "row": 1,
+                "time": 1604825191037,
+                "value": "",
+                "column": 21,
+                "ignored": false
+              },
+              {
+                "id": "1dm1dm1dm1",
+                "row": 1,
+                "time": 1604825191037,
+                "value": "",
+                "column": 22,
+                "ignored": false
+              },
+              {
+                "id": "1dn1dn1dn1",
+                "row": 1,
+                "time": 1604825191037,
+                "value": "",
+                "column": 23,
+                "ignored": false
+              },
+              {
+                "id": "1do1do1do1",
+                "row": 1,
+                "time": 1604825191038,
+                "value": "",
+                "column": 24,
+                "ignored": false
+              },
+              {
+                "id": "1dp1dp1dp1",
+                "row": 1,
+                "time": 1604825191038,
+                "value": "",
+                "column": 25,
+                "ignored": false
+              },
+              {
+                "id": "1dq1dq1dq1",
+                "row": 1,
+                "time": 1604825191039,
+                "value": "",
+                "column": 26,
+                "ignored": false
+              },
+              {
+                "id": "1dr1dr1dr1",
+                "row": 1,
+                "time": 1604825191039,
+                "value": "",
+                "column": 27,
+                "ignored": false
+              },
+              {
+                "id": "1ds1ds1ds1",
+                "row": 1,
+                "time": 1604825191039,
+                "value": "",
+                "column": 28,
+                "ignored": false
+              },
+              {
+                "id": "1dt1dt1dt1",
+                "row": 1,
+                "time": 1604825191039,
+                "value": "",
+                "column": 29,
+                "ignored": false
+              },
+              {
+                "id": "1ef1ef1ef1",
+                "row": 1,
+                "time": 1604825191040,
+                "value": "",
+                "column": 30,
+                "ignored": false
+              },
+              {
+                "id": "1eg1eg1eg1",
+                "row": 1,
+                "time": 1604825191041,
+                "value": "",
+                "column": 31,
+                "ignored": false
+              },
+              {
+                "id": "1eh1eh1eh1",
+                "row": 1,
+                "time": 1604825191041,
+                "value": "",
+                "column": 32,
+                "ignored": false
+              },
+              {
+                "id": "1ei1ei1ei1",
+                "row": 1,
+                "time": 1604825191041,
+                "value": "",
+                "column": 33,
+                "ignored": false
+              },
+              {
+                "id": "1ej1ej1ej1",
+                "row": 1,
+                "time": 1604825191042,
+                "value": "",
+                "column": 34,
+                "ignored": false
+              },
+              {
+                "id": "1ek1ek1ek1",
+                "row": 1,
+                "time": 1604825191042,
+                "value": "",
+                "column": 35,
+                "ignored": false
+              },
+              {
+                "id": "1el1el1el1",
+                "row": 1,
+                "time": 1604825191042,
+                "value": "",
+                "column": 36,
+                "ignored": false
+              },
+              {
+                "id": "1em1em1em1",
+                "row": 1,
+                "time": 1604825191043,
+                "value": "",
+                "column": 37,
+                "ignored": false
+              },
+              {
+                "id": "1en1en1en1",
+                "row": 1,
+                "time": 1604825191043,
+                "value": "",
+                "column": 38,
+                "ignored": false
+              },
+              {
+                "id": "1eo1eo1eo1",
+                "row": 1,
+                "time": 1604825191043,
+                "value": "",
+                "column": 39,
+                "ignored": false
+              },
+              {
+                "id": "11ip11ip11",
+                "row": 1,
+                "time": 1604825191043,
+                "value": "",
+                "column": 40,
+                "ignored": false
+              },
+              {
+                "id": "11iq11iq11",
+                "row": 1,
+                "time": 1604825191044,
+                "value": "",
+                "column": 41,
+                "ignored": false
+              },
+              {
+                "id": "11ir11ir11",
+                "row": 1,
+                "time": 1604825191044,
+                "value": "",
+                "column": 42,
+                "ignored": false
+              },
+              {
+                "id": "11is11is11",
+                "row": 1,
+                "time": 1604825191044,
+                "value": "",
+                "column": 43,
+                "ignored": false
+              },
+              {
+                "id": "11it11it11",
+                "row": 1,
+                "time": 1604825191044,
+                "value": "",
+                "column": 44,
+                "ignored": false
+              },
+              {
+                "id": "11iu11iu11",
+                "row": 1,
+                "time": 1604825191045,
+                "value": "",
+                "column": 45,
+                "ignored": false
+              },
+              {
+                "id": "11iv11iv11",
+                "row": 1,
+                "time": 1604825191046,
+                "value": "",
+                "column": 46,
+                "ignored": false
+              },
+              {
+                "id": "11iw11iw11",
+                "row": 1,
+                "time": 1604825191046,
+                "value": "",
+                "column": 47,
+                "ignored": false
+              },
+              {
+                "id": "11ix11ix11",
+                "row": 1,
+                "time": 1604825191046,
+                "value": "",
+                "column": 48,
+                "ignored": false
+              },
+              {
+                "id": "11iy11iy11",
+                "row": 1,
+                "time": 1604825191047,
+                "value": "",
+                "column": 49,
+                "ignored": false
+              },
+              {
+                "id": "11jk11jk11",
+                "row": 1,
+                "time": 1604825191047,
+                "value": "",
+                "column": 50,
+                "ignored": false
+              },
+              {
+                "id": "11jl11jl11",
+                "row": 1,
+                "time": 1604825191047,
+                "value": "",
+                "column": 51,
+                "ignored": false
+              },
+              {
+                "id": "11jm11jm11",
+                "row": 1,
+                "time": 1604825191047,
+                "value": "",
+                "column": 52,
+                "ignored": false
+              },
+              {
+                "id": "11jn11jn11",
+                "row": 1,
+                "time": 1604825191047,
+                "value": "",
+                "column": 54,
+                "ignored": false
+              },
+              {
+                "id": "11jo11jo11",
+                "row": 1,
+                "time": 1604825191048,
+                "value": "",
+                "column": 53,
+                "ignored": false
+              },
+              {
+                "id": "11jp11jp11",
+                "row": 1,
+                "time": 1604825191049,
+                "value": "<span style=\"background:#4374b3; display: inline-block; width: 10px; height: 10px; margin-right: 5px\"></span>",
+                "column": 56,
+                "ignored": false
+              },
+              {
+                "id": "11jq11jq11",
+                "row": 1,
+                "time": 1604825191049,
+                "value": "",
+                "column": 57,
+                "ignored": false
+              },
+              {
+                "id": "11jr11jr11",
+                "row": 13,
+                "time": 1604831862280,
+                "value": "Biden, Joe \\*",
+                "column": 52,
+                "ignored": false,
+                "previous": "Biden, Joe *"
+              },
+              {
+                "id": "11js11js11",
+                "row": 13,
+                "time": 1604831886875,
+                "value": "Biden, Joe *",
+                "column": 52,
+                "ignored": false,
+                "previous": "Biden, Joe \\*"
+              },
+              {
+                "id": "11jt11jt11",
+                "row": 13,
+                "time": 1604832116417,
+                "value": "Biden, Joe ●",
+                "column": 52,
+                "ignored": false,
+                "previous": "Biden, Joe *"
+              },
+              {
+                "id": "11kf11kf11",
+                "row": 13,
+                "time": 1604832707508,
+                "value": "Biden, Joe ✱",
+                "column": 52,
+                "ignored": false,
+                "previous": "Biden, Joe ●"
+              },
+              {
+                "id": "11kg11kg11",
+                "row": 1,
+                "time": 1604833363032,
+                "value": "<span style=\"display: inline-block; width:45%; padding-left:3% text-align: left;\">←&nbsp;West</span>&nbsp;&nbsp;<span style=\"display: inline-block; width:45%; text-align: right;\">East&nbsp;→</span>",
+                "column": 55,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "11kh11kh11",
+                "row": 1,
+                "time": 1604833464647,
+                "value": "<span style=\"display: inline-block; width:45%; padding-left:3%; text-align: left;\">←&nbsp;West</span>&nbsp;&nbsp;<span style=\"display: inline-block; width:45%; text-align: right;\">East&nbsp;→</span>",
+                "column": 55,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "11ki11ki11",
+                "row": 1,
+                "time": 1604833546145,
+                "value": "<span style=\"display: inline-block; width:45%; padding-left:5%; text-align: left;\">←&nbsp;West</span>&nbsp;&nbsp;<span style=\"display: inline-block; width:45%; text-align: right;\">East&nbsp;→</span>",
+                "column": 55,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "11kj11kj11",
+                "row": 1,
+                "time": 1604833740300,
+                "value": "<span style=\"display: inline-block; width:45%; padding-left:5%; text-align: left;\">←&nbsp;West</span>&nbsp;&nbsp;<span style=\"display: inline-block; width:42%; text-align: right;\">East&nbsp;→</span>",
+                "column": 55,
+                "ignored": false,
+                "previous": ""
+              },
+              {
+                "id": "11kk11kk11",
+                "row": 14,
+                "time": 1604833799608,
+                "value": "<span style=\"display: inline-block; width:45%; padding-left:5%; text-align: left;\">←&nbsp;West</span>&nbsp;&nbsp;<span style=\"display: inline-block; width:42%; text-align: right;\">East&nbsp;→</span>",
+                "column": 55,
+                "ignored": false,
+                "previous": ""
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              58,
+              55,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              54,
+              53,
+              56,
+              57
+            ],
+            "column-format": {
+              "year": {
+                "type": "text",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Alaska": {
+                "type": "number",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "winner": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "democrats": {
+                "type": "auto",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "republicans": {
+                "type": "text",
+                "ignore": true,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "MIT Election Data + Science Lab",
+            "source-url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/42MVDX",
+            "intro": "The width of the stripes is proportional to each states' votes in the electoral college.",
+            "byline": "Simon Jockers",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "computed-columns": [
+              {
+                "name": "Label",
+                "formula": ""
+              },
+              {
+                "name": "democrats_formatted",
+                "formula": "CONCAT('<span style=\"background:#4374b3; display: inline-block; width: 10px; height: 10px; margin-right: 5px\"></span>', democrats)"
+              },
+              {
+                "name": "republicans_formatted",
+                "formula": "CONCAT('<span style=\"background:#cd4d49; display: inline-block; width: 10px; height: 10px; margin-right: 5px\"></span>', republicans)"
+              },
+              {
+                "name": "candidates",
+                "formula": "IF(winner == 'democrats', CONCAT('__', democrats_formatted, '__', '<br>', republicans_formatted), CONCAT('__',republicans_formatted, '__', '<br>', democrats_formatted))"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rows": {
+              "row-0": {
+                "style": {
+                  "bold": false,
+                  "color": "#858585",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": true,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              },
+              "row--1": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              },
+              "row-13": {
+                "style": {
+                  "bold": false,
+                  "color": "#858585",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              }
+            },
+            "header": {
+              "style": {
+                "bold": true,
+                "color": "#858585",
+                "italic": false,
+                "fontSize": 1
+              },
+              "borderTop": "none",
+              "borderBottom": "2px",
+              "borderTopColor": "#333333",
+              "borderBottomColor": "#333333"
+            },
+            "legend": {
+              "size": 240,
+              "title": "",
+              "labels": "custom",
+              "enabled": true,
+              "reverse": false,
+              "labelMax": "Democrats win",
+              "labelMin": "Republicans win",
+              "position": "below",
+              "hideItems": [],
+              "interactive": false,
+              "labelCenter": "",
+              "customLabels": []
+            },
+            "sortBy": "year",
+            "x-grid": "off",
+            "y-grid": "on",
+            "columns": {
+              "East": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.03,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "alignment": "left",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Iowa": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.007936507936507936,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Ohio": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.02380952380952381,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Utah": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.007936507936507936,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "year": {
+                "style": {
+                  "bold": false,
+                  "color": "#858585",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.08,
+                "append": "",
+                "format": "0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 15,
+                "sortable": true,
+                "alignment": "right",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Idaho": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.005291005291005292,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Label": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {},
+                "alignmentVertical": "middle",
+                "customColorBackground": {},
+                "customColorBarBackground": {}
+              },
+              "Maine": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.002645502645502646,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Texas": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.05026455026455027,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Alaska": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.003968253968253968,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 1,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Hawaii": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.005291005291005292,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 1,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Kansas": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.007936507936507936,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Nevada": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.007936507936507936,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Oregon": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.00925925925925926,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Alabama": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.011904761904761906,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Arizona": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.014550264550264551,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Florida": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.03835978835978836,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Georgia": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.021164021164021166,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Indiana": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.014550264550264551,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Label L": {
+                "style": {
+                  "bold": false,
+                  "color": "#989898",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "alignment": "center",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Montana": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.003968253968253968,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Vermont": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.003968253968253968,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Wyoming": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.003968253968253968,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Arkansas": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.007936507936507936,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Colorado": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.011904761904761906,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Delaware": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.003968253968253968,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Illinois": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.026455026455026457,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Kentucky": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.010582010582010583,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Maryland": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.013227513227513229,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Michigan": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.021164021164021166,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Missouri": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.013227513227513229,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Nebraska": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.002645502645502646,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "New York": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.03835978835978836,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Oklahoma": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.00925925925925926,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Virginia": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.017195767195767195,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Louisiana": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.010582010582010583,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Minnesota": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.013227513227513229,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Tennessee": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.014550264550264551,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Wisconsin": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.013227513227513229,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "California": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.07275132275132275,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "New Jersey": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.018518518518518517,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "New Mexico": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.006613756613756613,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Washington": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.015873015873015872,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "candidates": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.18,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 140,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Connecticut": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.00925925925925926,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Mississippi": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.007936507936507936,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "North Dakota": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.003968253968253968,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Pennsylvania": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.026455026455026457,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Rhode Island": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.005291005291005292,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "South Dakota": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.003968253968253968,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Massachusetts": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.014550264550264551,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "New Hampshire": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.005291005291005292,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "West Virginia": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.006613756613756613,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "North Carolina": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.01984126984126984,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "South Carolina": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.011904761904761906,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "democrats_formatted": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": false,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "District of Columbia": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.003968253968253968,
+                "append": "",
+                "format": "(0.0%)",
+                "heatmap": {
+                  "enabled": true
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 2,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "republicans_formatted": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": false,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              }
+            },
+            "heatmap": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [
+                {
+                  "color": "#c3333a",
+                  "position": 0
+                },
+                {
+                  "color": "#f6b89b",
+                  "position": 0.1338
+                },
+                {
+                  "color": "#f8efe0",
+                  "position": 0.3025
+                },
+                {
+                  "color": "#f8f6e9",
+                  "position": 0.7038
+                },
+                {
+                  "color": "#a5cce3",
+                  "position": 0.8597
+                },
+                {
+                  "color": "#29609d",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "78",
+              "rangeMin": "-78",
+              "stopCount": 5,
+              "hideValues": true,
+              "customStops": [
+                null,
+                -46.8,
+                -15.6,
+                15.6,
+                46.8,
+                null,
+                "",
+                "",
+                ""
+              ],
+              "rangeCenter": "0",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "valueTooltips": true,
+              "categoryLabels": {}
+            },
+            "perPage": 20,
+            "scale-y": "linear",
+            "striped": false,
+            "labeling": "right",
+            "markdown": true,
+            "noHeader": true,
+            "overlays": [],
+            "showRank": false,
+            "sortTable": true,
+            "base-color": 0,
+            "fill-below": false,
+            "pagination": {
+              "enabled": true,
+              "position": "top"
+            },
+            "searchable": false,
+            "showHeader": true,
+            "compactMode": false,
+            "line-dashes": {},
+            "line-widths": {},
+            "fill-between": false,
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "custom-colors": {},
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "sortDirection": "desc",
+            "x-tick-format": "YYYY",
+            "y-grid-format": "0,0.[00]",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "mobileFallback": false,
+            "connector-lines": true,
+            "line-symbols-on": "both",
+            "mergeEmptyCells": true,
+            "firstRowIsHeader": false,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "line-symbols-shape": "circle",
+            "y-grid-label-align": "left",
+            "firstColumnIsSticky": false,
+            "line-symbols-opacity": 1,
+            "area-fill-color-below": "#cccccc",
+            "tooltip-number-format": "0,0.[00]",
+            "area-fill-color-between": "#cccccc",
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": [],
+          "publish": {
+            "embed-width": 700,
+            "embed-height": 908,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "212",
+              "height": "221",
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 800,
+              "height": 835,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"States won by Democrats and Republicans in the U.S. presidential election\" aria-label=\"Table\" id=\"datawrapper-chart-0nJmp\" src=\"https://datawrapper.dwcdn.net/0nJmp/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"States won by Democrats and Republicans in the U.S. presidential election\" aria-label=\"Table\" id=\"datawrapper-chart-0nJmp\" src=\"https://datawrapper.dwcdn.net/0nJmp/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-0nJmp\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/0nJmp/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-0nJmp\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/0nJmp/full.png\" alt=\"States won by Democrats and Republicans in the U.S. presidential election (Table)\" /></noscript></div>"
+            },
+            "chart-height": 763.40625
+          },
+          "annotate": {
+            "notes": "<span style=\"font-style: normal\">✱ The data for 2020 is taken from the <a href=\"https://edition.cnn.com/election/2020/results/president\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">CNN Projection</a>\n(Updated 02:15 p.m. ET, Nov. 17).</span>"
+          },
+          "custom": {}
+        },
+        "title": "States won by <b style=\"color: #29609d; background: #d3e3e6; padding: 0px 5px;\">Democrats</b> and <b style=\"color: #cd4d49; background: #f9d9c3; padding: 0px 5px;\">Republicans</b> in the U.S. presidential election",
+        "publicId": "0nJmp",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "0nJmp",
+        "type": "tables",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:45:44.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:43:38.000Z",
+        "lastModifiedAt": "2026-06-05T05:52:19.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "year,Alaska,Hawaii,Washington,Oregon,California,Idaho,Nevada,Montana,Utah,Wyoming,Arizona,Colorado,New Mexico,North Dakota,South Dakota,Nebraska,Minnesota,Kansas,Oklahoma,Iowa,Texas,Wisconsin,Missouri,Arkansas,Illinois,Louisiana,Michigan,Indiana,Mississippi,Tennessee,Kentucky,Alabama,Ohio,West Virginia,Georgia,South Carolina,North Carolina,Pennsylvania,Virginia,District of Columbia,Maryland,New York,Florida,Delaware,Vermont,New Jersey,Connecticut,New Hampshire,Massachusetts,Rhode Island,Maine,democrats,republicans,winner\n\n1976,-57.90457539611893,50.59199934088795,-49.997749968821,-47.78439346096035,-49.748313955946934,-59.880269379231045,-50.16594345043492,-52.839986128602455,-62.43473055219893,-59.303582507691424,-56.36613577948053,-54.02777777777777,-50.74989798122854,-51.69184818437446,-50.387790260677534,-59.20388826351588,54.89630145887213,-52.487824230433944,-49.96177618514426,-49.469437654722924,51.1389568072175,49.50336357441171,51.10498566748567,64.96172812966185,-50.07684353529401,51.77499622274604,-51.860751070081804,-53.322746471070936,49.62701232447065,55.94074830696869,52.75424926872652,55.727268884473936,48.89868666639419,58.06951864533234,66.93829485931741,56.169517669823556,55.269186712485684,50.39567935072532,-49.29332140706408,81.63122667772316,53.035419923436386,48.65083285569763,51.92610623078361,51.969088702353574,-54.58722580504835,-50.08134094461651,-51.881444507359234,-54.74682519352113,56.111578225108126,55.44200455935935,-48.9307780225605,\"Carter, Jimmy\",\"Ford, Gerald\",democrats\n1980,-54.34819653507527,44.80211812573569,-49.65834363525127,-48.33146567630062,-52.69750288304541,-66.45596676961624,-63.611854307896856,-56.82452631116192,-72.77754604801441,-62.64394809663126,-60.60884838290739,-55.06893494871037,-54.966826452041374,-64.32570836488264,-60.5252316884496,-65.55001852914548,46.50156244212726,-57.850060471833395,-60.49970949145348,-51.305001817614695,-55.28195126161586,-47.89877447023409,-51.15576353065781,-48.13427222648051,-49.646052894475275,-51.19834740095997,-48.986181892588355,-56.00524167128673,-49.46330249509391,-48.698887745917446,-49.032167437078726,-48.75012016284021,-51.511426245616136,49.81083480747985,55.79610534786652,-49.45376230779796,-49.30497517826227,-49.586134037896734,-53.03279900880585,74.89317898199425,47.138129537499616,43.99209991552669,-55.51916270650328,-47.20708793726768,-44.36401483363729,-51.97315978443948,-48.15595700729226,-57.73718065574624,-41.901477364119344,47.68214786269103,-45.605541757247934,\"Carter, Jimmy\",\"Reagan, Ronald\",republicans\n1984,-66.6539823221984,-55.09965877217534,-56.091759071102075,-55.9058218856984,-57.51694285169312,-72.3646702858366,-66.7699501621763,-60.47448208399566,-74.50179145438143,-70.50982176876508,-66.42148285841562,-63.44215596967685,-59.70429846219647,-64.83974224118121,-63.003394501473885,-70.55069085555675,49.71884656328843,-66.272207876586,-68.610851843947,-53.27211216808544,-63.6106129961051,-54.19315283477921,-60.024750667877036,-60.46702532547269,-56.17459154097206,-60.77370692433072,-59.22602717025045,-61.674314586786174,-61.88232118873154,-57.83972247550078,-60.006937623462306,-60.54249354760621,-58.69868634861014,-55.1121181066189,-60.172298566017844,-63.554008191804265,-61.89689895148437,-53.34106792230928,-62.2871610683698,85.38487751315739,-52.50505259050059,-49.605013214707036,-65.3185810412361,-59.78269409047342,-57.9230988953833,-60.09051973018109,-60.73195173495126,-68.66733178367926,-51.22078250890938,-51.66520905554107,-60.834068524651805,\"Mondale, Walter\",\"Reagan, Ronald\",republicans\n1988,-59.5909372563913,54.269440079444564,50.04768790078343,51.27811239799816,-51.126567894516725,-62.078451125760445,-60.04668743606706,-52.07151725307241,-66.21896483505614,-60.53038498790718,-59.95026764845679,-53.05888833673129,-51.85035300074608,-56.03123181312045,-52.84976245323348,-60.16282040621953,52.912833426332625,-55.79299608073761,-57.92879125833878,54.71192398259158,-55.9535579585843,51.414030246284916,-51.83157305367595,-56.367836199377095,-50.68826878871361,-54.274715299453014,-53.56769377648254,-59.84277566250626,-59.88983679485405,-57.89048128342246,-55.521479118982974,-59.16504893810266,-55.00175824525984,52.198110853789395,-59.752872343717534,-61.50481385058352,-57.96829977932598,-50.70457961872039,-59.735199116265726,82.64697190437428,-51.1075866300971,50.19497561012464,-60.871559089261986,-55.87996366415757,-51.0960514203051,-56.24010946094485,-51.97756122029051,-62.4908717607236,53.229051493067644,55.637854590210125,-55.33542929725152,\"Dukakis, Michael\",\"Bush, George H.W.\",republicans\n1992,-39.457498085150824,48.09275779016313,43.41022003746342,42.47885505895834,46.00658784028094,-42.03258980241188,37.35754999822246,37.63112452293446,-43.364632700625535,-39.69652398391067,-38.47314178113284,40.128028651907364,45.89884663833848,-44.2159716745691,-40.65914457523182,-46.59750035929962,43.48465127847806,-38.88152459826691,-42.64574832830945,43.28583862330551,-40.560021111410464,41.13155574098482,44.07168575694087,53.20795284925204,48.579677819917286,45.584539141248385,43.773687484399396,-42.90678012776951,-49.68389467026145,47.084793088803906,44.55114207247639,-47.64540359939813,40.181280563210244,48.41482161898089,43.46868533599755,-46.993356725298476,-43.442808737102055,45.146164873251195,-44.95736635394308,84.64090485648498,49.81260518598394,47.276306912757974,-40.90249693604387,43.52392790553139,46.11375176475055,42.953959123027495,42.218572959541035,38.91179509135077,47.54141092792782,47.047963561368874,38.76679730212995,\"Clinton, Bill\",\"Bush, George H.W.\",democrats\n1996,-50.80125817399222,56.92880151060757,49.840472048333574,47.151971315758914,51.09886561852729,-52.184108144824904,43.933496884416485,-44.131540742305624,-54.37127889560101,-49.81211980848037,46.517065946076805,-45.7964575409313,49.18320223567367,-46.938752528987166,-46.48885512590095,-53.65499730593506,51.10075658200805,-54.2907009215303,-48.256296236139,50.26096469015254,-48.7587416450509,48.810952162606796,47.53957827961623,53.73644915194817,54.31527783028726,52.00999574541791,51.69482057469723,-47.142380156511734,-49.20675231049262,47.998711792640854,45.84217848532593,-50.121843205163884,47.37574744720069,51.505595804285896,-47.015680114698384,-49.8476762807973,-48.72941366328975,49.226124767761895,-47.1046187230049,85.19001109160807,54.254774351861734,56.678939030418555,48.02557119781926,51.82784978398139,53.35443356329489,53.72029286118354,52.83158147196567,49.57057734944029,61.4720987115381,59.71858848370392,51.62395588689167,\"Clinton, Bill\",\"Dole, Robert\",democrats\n2000,-58.620955315870575,55.791667912303545,50.158215316754266,46.95994002412073,53.44973682775446,-67.17043948047807,-49.485089247915255,-58.4394602249225,-66.83014295092858,-69.22274313841086,-51.02113816043696,-50.7502147736722,47.908554054844174,-60.65858126110124,-60.29677268401266,-62.245362034607375,-45.502350652093234,-58.0416632469577,-60.307852108482294,47.19191557860848,-59.298599468103454,47.832819660687434,-50.42281595937441,-51.30719769663293,54.59652120955491,-52.551063174253656,51.27979887069135,-56.6468816015263,-57.61951509982056,-51.14915318076796,-56.5064833631888,-56.483755353267654,-49.98647383516539,-51.91521992705099,-54.95956965137921,-56.86038462261056,-55.9577562873286,50.60817131276612,-52.47372918694905,85.15508137933767,56.488308384504926,56.639270482305506,-48.84682657204043,54.977727163090904,50.63470921619528,56.12560891508792,55.909628132440346,-48.07030985044308,59.12612602067912,60.9877001896791,49.08601647394898,\"Gore, Al\",\"Bush, George W.\",republicans\n2004,-61.065329912539426,54.00955215809311,52.82114831183694,51.348663042211875,54.305557534674364,-68.39094482399027,-50.4696915453111,-59.06814316858851,-71.53594785330293,-68.73956885274808,-54.869434086013754,-51.7110953545921,-49.8384247604138,-62.86133496146506,-59.91113171824891,-65.89864119889074,-47.613533791521455,-62.003980615547306,-65.57040166475606,-49.90065750530225,-61.08582276906154,49.69971708441122,-53.29619193926551,-54.30595907843537,54.82316020902781,-56.72202134108999,51.23070672905647,-59.944765036657174,-59.01437414899142,-56.799089491363254,-59.54951383220055,-62.46068975770077,-50.814024335529595,-56.07071786946673,-57.974756766988456,-57.98194968164678,-56.01719733779452,50.923809144150624,-53.731956569021555,89.18386895503238,55.97146761355201,56.13058126549186,-52.09751623233695,53.34683760228152,58.93746257712714,52.92340900702746,54.3137089719902,50.201610822557406,61.6166602048537,59.42342622628301,53.57285569259347,\"Kerry, John\",\"Bush, George W.\",republicans\n2008,-59.42451953880631,71.45291011787819,57.65289221364836,56.748806256920645,61.01263834713425,-61.51709147303861,55.1466759243187,-49.5324509445858,-62.583869714501716,-64.71377459749553,-53.63524782262724,53.66023684069159,56.90748026279336,-53.250100277618984,-53.15897637279927,-56.53185336979162,54.060292698279845,-56.612254343491884,-65.64508112269351,53.92802007386527,-55.45236045232641,56.21778651794235,-49.42607441187882,-58.71590449992959,61.91811452001323,-58.56272131075638,57.43324730745945,49.94591163968428,-56.1761889810174,-56.89695428289423,-57.39902114287592,-60.31691302917061,51.50427006052537,-55.71034310695479,-52.204517992929524,-53.873643978637865,49.70366639904743,54.48552801203738,52.62946987317566,92.45710975614342,61.919344762645935,60.15696154075767,51.03330527066491,61.942668981503935,67.45568319560924,57.27213715188599,60.58882967612181,54.12689705613458,61.36319910280229,62.86400461245617,57.705737297975965,\"Obama, Barack\",\"McCain, John\",democrats\n2012,-54.801577397294466,70.14793244563191,56.163398299672764,54.239326652769,60.23895914168964,-64.52978349589283,52.35624947040056,-55.3515353849205,-72.7905331026891,-68.19358518713527,-53.654533165974705,51.492226551615175,52.992760520466774,-58.31568255855723,-57.88931187554114,-59.80319217904804,-44.958201106668646,-59.711320369216125,-66.77231974301657,51.98801653414908,-57.16697746805639,52.77616253515459,-53.76374113587708,-60.566936084109116,57.60213536247709,-57.78457572847425,54.20820421051875,-54.12553238022445,-55.285846743581125,-59.478714719937585,-60.49314159932162,-60.54582232982282,50.66674765831986,-62.29584241943327,-53.32924217752451,-54.561131255861405,-50.39306410214295,52.0768577021407,51.15645679621864,90.91311392818724,61.97419077931849,60.76098417487449,50.007865068698685,58.61074198458528,66.5705503023823,58.3423549106376,58.085013258854424,51.97968415071198,60.33830832021647,62.7009588632639,55.371034193482515,\"Obama, Barack\",\"Romney, Mitt\",democrats\n2016,-51.281512077537286,60.98079805512905,52.53868006182659,50.07185200286208,61.72639960455788,-59.26143236919689,47.91782367811904,-56.466191868577184,-45.54081658810042,-67.3984110546084,-48.67161647232105,48.1569803828474,48.255647178634106,-62.9556278313393,-61.5307503789588,-58.74735112712576,46.44503396176695,-56.65458180583958,-65.32286481962736,-51.16206134467737,-52.234685579335384,-47.21818456731012,-56.77234783816165,-60.57410216382829,55.8253666987933,-58.0886846535688,-47.49756421999615,-56.94003344841128,-57.94103808883564,-60.722033694214616,-62.519638551900094,-62.08309236440906,-51.68765067578619,-68.63057481161935,-50.771326054771,-54.93933268569543,-49.828094696180415,-48.57788580374602,49.7513528334177,90.48388386787171,60.32574423519277,56.13614259984896,-49.021941416590735,53.353336805634186,55.72274212321393,55.4530844496942,54.56630109670987,46.82626266969056,59.05006509667129,54.40660657037471,46.345214097308954,\"Clinton, Hillary\",\"Trump, Donald J.\",republicans\n2020,-53.2,63.7,58.4,56.6,63.7,-63.8,50.1,-56.7,-58,-69.9,49.4,55.4,54.3,-65.1,-61.8,-58.5,52.5,-56.5,-65.4,-53.2,-52.1,49.4,-56.9,-62.4,57.3,-58.5,50.5,-57,-58.5,-60.6,-62.1,-62.1,-53.3,-68.6,49.5,-55.1,-49.9,49.9,54.3,92.1,65.3,56,-51.2,58.8,66.1,57,59.2,52.8,65.2,59.6,53.5,\"Biden, Joe ✱\",\"Trump, Donald J.\",democrats\n&nbsp;,&nbsp;,<span style=\"display: inline-block; width:47%; text-align: left;\">←&nbsp;West</span>&nbsp;&nbsp;<span style=\"display: inline-block; width:47%; text-align: right;\">East&nbsp;→</span>,\n"
+}

@@ -40,6 +40,7 @@ user-guide/charts/multiple-pie-charts.md
 user-guide/charts/range-plots.md
 user-guide/charts/scatter-plots.md
 user-guide/charts/waterfall-charts.md
+user-guide/charts/table-charts.md
 user-guide/charts/stacked-bar-charts.md
 user-guide/charts/stacked-column-charts.md
 ```

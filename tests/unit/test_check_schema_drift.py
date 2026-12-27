@@ -347,9 +347,9 @@ class TestMain:
     @pytest.mark.parametrize("flag", [[], ["--verbose"]])
     def test_chart_types_without_a_class_are_listed(self, tmp_path, capsys, flag):
         path = tmp_path / "schema.json"
-        path.write_text(json.dumps({"tables": schema_with()}))
+        path.write_text(json.dumps({"locator-map": schema_with()}))
         assert drift.main(["--schema", str(path), *flag]) == 0
-        assert "no class: tables" in capsys.readouterr().out
+        assert "no class: locator-map" in capsys.readouterr().out
 
 
 class TestDeprecatedSettings:

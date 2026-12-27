@@ -2259,6 +2259,207 @@
       }
     },
     {
+      "path": "table/art-museums.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/nLiRr/9/",
+      "version": 9,
+      "captured": "2026-12-27",
+      "rows": 79,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 192,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "table/card-layout.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/JUuIp/2/",
+      "version": 2,
+      "captured": "2026-12-27",
+      "rows": 7,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 81,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "table/covid-country-cases.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/AMdho/7/",
+      "version": 7,
+      "captured": "2026-12-27",
+      "rows": 195,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 495,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "table/covid-doubling-rate.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/gyOY1/9/",
+      "version": 9,
+      "captured": "2026-12-27",
+      "rows": 136,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 764,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "table/eu-election-polls.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/EGg61/10/",
+      "version": 10,
+      "captured": "2026-12-27",
+      "rows": 13,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 384,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "table/life-expectancy.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/3fQ8i/2/",
+      "version": 2,
+      "captured": "2026-12-27",
+      "rows": 28,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 268,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "table/nintendo-consoles.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/EAYec/6/",
+      "version": 6,
+      "captured": "2026-12-27",
+      "rows": 5,
+      "exercises": {
+        "text_annotations": 3,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 845,
+        "key_settings": [
+          "base-color",
+          "custom-colors"
+        ]
+      }
+    },
+    {
+      "path": "table/population-growth.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/66sZG/5/",
+      "version": 5,
+      "captured": "2026-12-27",
+      "rows": 264,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 1753,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "table/presidential-elections.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/0nJmp/2/",
+      "version": 2,
+      "captured": "2026-12-27",
+      "rows": 14,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 1469,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "table/running-streak.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/gh6Qj/2/",
+      "version": 2,
+      "captured": "2026-12-27",
+      "rows": 12,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 289,
+        "key_settings": [
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "table/temperature-change.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/y55xW/1/",
+      "version": 1,
+      "captured": "2026-12-27",
+      "rows": 201,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 793,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "table/unemployment-rate.json",
+      "type": "tables",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/uFSM1/4/",
+      "version": 4,
+      "captured": "2026-12-27",
+      "rows": 11,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 453,
+        "key_settings": []
+      }
+    },
+    {
       "path": "waterfall/fiction-inventory.json",
       "type": "waterfall",
       "source": "Datawrapper published example",

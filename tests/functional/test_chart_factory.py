@@ -32,6 +32,7 @@ from datawrapper.charts import (
     SplitBarChart,
     StackedBarChart,
     StackedColumnChart,
+    TableChart,
     WaterfallChart,
 )
 from datawrapper.charts.registry import CHART_CLASSES
@@ -787,13 +788,33 @@ def test_get_chart_multiple_pie_sample_without_mocked_get():
     assert result.chart_type == "d3-multiple-pies"
 
 
-def test_get_chart_table_falls_back_to_base_chart():
-    """Tables have no dedicated class yet and must not raise a type mismatch."""
+def test_get_chart_table():
+    """Test get_chart returns TableChart for tables."""
     chart_metadata = {
-        "id": "split123",
+        "id": "tabl1",
         "type": "tables",
         "title": "A table",
         "metadata": {"visualize": {"striped": True}},
+    }
+    mock_client = _mock_api_client(chart_metadata, "label,a,b\nx,1,2\n")
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch("datawrapper.charts.base.Datawrapper", return_value=mock_client),
+    ):
+        result = get_chart(chart_id="tabl1", access_token="test-token")
+
+    assert type(result) is TableChart
+    assert result.striped is True
+
+
+def test_get_chart_locator_map_falls_back_to_base_chart():
+    """Locator maps have no dedicated class and must not raise a type mismatch."""
+    chart_metadata = {
+        "id": "split123",
+        "type": "locator-map",
+        "title": "A map",
+        "metadata": {"visualize": {}},
     }
     mock_client = _mock_api_client(chart_metadata, "label,a,b\nx,1,2\n")
 
@@ -805,7 +826,7 @@ def test_get_chart_table_falls_back_to_base_chart():
         result = get_chart(chart_id="split123", access_token="test-token")
 
     assert type(result) is BaseChart
-    assert result.chart_type == "tables"
+    assert result.chart_type == "locator-map"
 
 
 def test_get_chart_multiple_donut_chart():

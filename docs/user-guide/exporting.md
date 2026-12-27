@@ -51,7 +51,7 @@ png = chart.export_png(width=930, height=height)
 ```
 
 It is `True` for `BarChart`, `BulletBarChart`, `ElectionDonutChart`, `GroupedBarChart`, `RangePlot`, `SplitBarChart`,
-`StackedBarChart`, `ArrowChart` and `DotPlot`, and `False` for the other chart classes.
+`StackedBarChart`, `ArrowChart`, `DotPlot` and `TableChart`, and `False` for the other chart classes.
 
 **Sharper images.** `zoom` multiplies the resolution without changing the layout.
 It is `2` by default, so a PNG with `width=600` is 1,200 pixels wide. Use `zoom=1`

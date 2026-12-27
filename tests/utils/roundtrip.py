@@ -24,6 +24,7 @@ list of paths and values.
 import contextlib
 import json
 import re
+from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -200,6 +201,41 @@ def _fold_spelling(path: str) -> str:
     return path
 
 
+def fold_table_spellings(value: Any) -> Any:
+    """Write a table's old setting spellings the current way.
+
+    Older tables save ``pagination`` as a plain true or false, or leave out
+    where the page buttons go, and save ``false`` for "no color" in the header.
+
+    Args:
+        value: A chart as ``{"metadata": {...}}``. It is not changed.
+
+    Returns:
+        A copy with the old spellings replaced, or ``value`` itself when it
+        holds no ``pagination`` setting (only tables have one).
+
+    Example:
+        >>> chart = {"metadata": {"visualize": {"pagination": True}}}
+        >>> fold_table_spellings(chart)["metadata"]["visualize"]["pagination"]
+        {'enabled': True, 'position': 'top'}
+    """
+    try:
+        pagination = value["metadata"]["visualize"]["pagination"]
+    except (KeyError, TypeError):
+        return value
+    folded = deepcopy(value)
+    visualize = folded["metadata"]["visualize"]
+    if isinstance(pagination, bool):
+        visualize["pagination"] = {"enabled": pagination, "position": "top"}
+    else:
+        visualize["pagination"] = {"position": "top", **pagination}
+    style = visualize.get("header", {}).get("style", {})
+    for key in ("color", "background"):
+        if style.get(key) is False:
+            del style[key]
+    return folded
+
+
 def flatten(value: Any, prefix: str = "") -> dict[str, Any]:
     """Flatten nested data into ``{"a.b.c": leaf}``, ignoring empty containers.
 
@@ -214,7 +250,7 @@ def flatten(value: Any, prefix: str = "") -> dict[str, Any]:
         >>> flatten({"a": {"b": 1}, "c": [1, 2], "d": {}})
         {'a.b': 1.0, 'c': [1.0, 2.0]}
     """
-    value = _normalize(_annotations_as_lists(value))
+    value = _normalize(_annotations_as_lists(fold_table_spellings(value)))
     out: dict[str, Any] = {}
 
     def walk(node: Any, path: str) -> None:
