@@ -34,8 +34,9 @@ MUST_REQUIRE_YES = {
     "live_smoke.py",
     "make_example_chart.py",
 }
-# Scripts that reach the API but only read, so they need no --yes.
-READ_ONLY = {"refresh_default_settings.py", "check_schema_drift.py"}
+# Scripts that go to the network but only read, so they need no --yes.
+# local_render.py only downloads public chart pages and never takes a token.
+READ_ONLY = {"refresh_default_settings.py", "check_schema_drift.py", "local_render.py"}
 # Not scripts that call the API themselves (the harness is the toolkit).
 TOOLKIT = {"live_harness.py"}
 
