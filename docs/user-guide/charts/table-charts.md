@@ -32,6 +32,8 @@ A table loaded with `get_chart()` keeps every row, blank ones too, and the text 
 
 `sort_by` must name a column of your data.
 
+Names are checked against the table Datawrapper draws. Computed columns and header cells retyped in Datawrapper count as columns too. When the chart swaps rows and columns (`transpose`), column names, row numbers and `sort_by` are not checked.
+
 Set `first_row_is_header` when the first row of the data is a second row of column names.
 
 ## Key settings
@@ -115,19 +117,58 @@ Some settings only work when a switch is on, so giving them turns the switch on:
 
 A `format` changes number and date columns, not text. With no format, numbers are drawn with no decimal places. A format with `%` reads the number as already a percentage, so `12` is drawn as `12%`.
 
-Datawrapper trims the spaces around the names in your data's header, so give names without them: `"Loans"` for a column named `" Loans"`. A column name that is not in your data, or listed twice, raises an error, when you set it or when you save. A table read from Datawrapper loads even when it holds settings for a column that is no longer there.
+Datawrapper trims the spaces around the names in your data's header, so give names without them: `"Loans"` for a column named `" Loans"`. A column name that is not in your data, or listed twice, raises an error, when you set it or when you save. A table read from Datawrapper loads even when it holds settings for a column that is no longer there, and `sort_by` may name it.
+
+## Row settings
+
+Give `rows` a list of `TableRow` objects, one for each row you want to change. `row` is the row's position in your data, counting from 0, so the first row of your DataFrame is row 0 however the table is sorted. With `first_row_is_header`, row 0 is that header row.
+
+```python
+chart = dw.TableChart(
+    data=pd.DataFrame(
+        {
+            "Library": ["All libraries", "Harbor", "Central"],
+            "Loans": [139900, 41200, 98700],
+        }
+    ),
+    sort_by="Loans",
+    rows=[
+        dw.TableRow(
+            row=0,
+            style=dw.TableTextStyle(bold=True),
+            border_bottom="2px",
+            sticky=True,
+            move_to="bottom",
+        ),
+    ],
+)
+```
+
+| Setting | What it does |
+| --- | --- |
+| `row` | The row's position in the data, from 0. Required. |
+| `style` | A `TableTextStyle` for the row's text. |
+| `border_top`, `border_top_color` | A line above the row: `"none"`, `"1px"`, `"2px"` or `"3px"`. |
+| `border_bottom`, `border_bottom_color` | A line below the row. |
+| `format`, `override_format` | A number format used for the row in place of each column's own. |
+| `sticky` | Shows the row on every page. |
+| `move_row`, `move_to` | Takes the row out of its sorted place and puts it at the `"top"` or `"bottom"`. |
+
+As with columns, some settings need a partner, so giving them fills it in unless you give it yourself: `format` turns on `override_format`, `move_to` turns on `move_row` (setting either back to `None` clears its switch too), and a border gets the color `#333333`, because a border with no color is not drawn.
+
+Line colors and text colors are text, such as `"#c71e1d"`; a palette number raises an error. A row listed twice or past the end of your data raises an error, when you set it or when you save. A table read from Datawrapper loads even when it holds settings for such a row. Settings follow the position, not the contents: if you reorder or filter your data, change the row numbers to match.
 
 ### Saving changes
 
-To remove a column's settings, take its entry out of `columns`; to remove one setting, set it to `None`. Settings this library has no field for, such as bars, mini charts and heatmaps, stay with an entry as long as its column name is listed.
+To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for, such as bars, mini charts and heatmaps, stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
 
-Renaming an entry, by changing its `column`, drops the settings saved under the old name that this library has no field for.
+Renaming an entry, by changing a column's `column` or a row's `row`, drops the settings saved under the old name or number that this library has no field for.
 
-Datawrapper keeps whatever a save leaves out. So when something saved is no longer there, `update()` makes two requests: the first clears the column settings and the second sends them all. If the second one fails, the settings saved before are sent back once, and a warning says whether that worked. Call `update()` again to save your changes. The data is uploaded after the settings.
+Datawrapper keeps whatever a save leaves out. So when something saved is no longer there, `update()` makes two requests: the first clears the column or row settings and the second sends them all. If the second one fails, the settings saved before are sent back once, and a warning says whether that worked. Call `update()` again to save your changes. The data is uploaded after the settings.
 
-A new `TableChart` object given a `chart_id` leaves the saved column settings alone unless you give it `columns`; if you do, they replace the saved ones.
+A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones. `update()` first reads the saved settings, so it can send them back if the save fails. Changing the `chart_id` of a loaded table works the same way.
 
-Settings for single rows, bars and mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
+Settings for bars and mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
 
 A table sizes its own height from its rows, so export it with `height="auto"`. See [Exporting](../exporting.md).
 
