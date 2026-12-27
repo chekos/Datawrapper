@@ -1,6 +1,6 @@
 """Annotation positions accept numbers and text such as dates, and nothing else."""
 
-import datetime
+import datetime as dt
 
 import pytest
 from pydantic import ValidationError
@@ -28,7 +28,7 @@ def test_range_annotation_positions_may_be_left_out():
     assert RangeAnnotation(type="y", y0=1).serialize_model()["position"] == {"y0": 1}
 
 
-@pytest.mark.parametrize("value", [datetime.date(2020, 1, 1), [1, 2], {"a": 1}])
+@pytest.mark.parametrize("value", [dt.date(2020, 1, 1), [1, 2], {"a": 1}])
 def test_positions_that_cannot_be_sent_as_json_are_rejected(value):
     with pytest.raises(ValidationError):
         TextAnnotation(x=value, y=0, text="Label")

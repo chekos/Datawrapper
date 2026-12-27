@@ -121,14 +121,14 @@ class Datawrapper:
             headers.update(extra_headers)
 
         # Set kwargs
-        kwargs = {"headers": headers}
+        kwargs: dict[str, Any] = {"headers": headers}
 
         # Add data if provided
         if data:
             kwargs["json"] = data
 
         # Make the request
-        response = r.delete(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
+        response = r.delete(url, timeout=timeout, **kwargs)
 
         # Handle the response
         if response.ok:
@@ -215,14 +215,14 @@ class Datawrapper:
             headers.update(extra_headers)
 
         # Set kwargs to post
-        kwargs = {"headers": headers}
+        kwargs: dict[str, Any] = {"headers": headers}
 
         # Convert data to json
         if data:
             kwargs["data"] = json.dumps(data)
 
         # Make the request
-        response = r.patch(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
+        response = r.patch(url, timeout=timeout, **kwargs)
 
         # Check if the request was successful
         if response.ok:
@@ -266,14 +266,14 @@ class Datawrapper:
             headers.update(extra_headers)
 
         # Set kwargs to post
-        kwargs = {"headers": headers}
+        kwargs: dict[str, Any] = {"headers": headers}
 
         # Convert data to json
         if data:
             kwargs["data"] = json.dumps(data)
 
         # Make the request
-        response = r.post(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
+        response = r.post(url, timeout=timeout, **kwargs)
 
         # Check if the request was successful
         if response.ok:
@@ -320,7 +320,7 @@ class Datawrapper:
             headers.update(extra_headers)
 
         # Set kwargs to post
-        kwargs = {"headers": headers}
+        kwargs: dict[str, Any] = {"headers": headers}
 
         # Convert data to json
         if data:
@@ -330,7 +330,7 @@ class Datawrapper:
                 kwargs["data"] = data
 
         # Make the request
-        response = r.put(url, timeout=timeout, **kwargs)  # type: ignore[arg-type]
+        response = r.put(url, timeout=timeout, **kwargs)
 
         # Handle the response
         if response.ok:
