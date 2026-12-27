@@ -48,7 +48,7 @@ dev = [
     "check-manifest",
     "check-wheel-contents",
     "deptry",
-    "pre-commit",
+    "pre-commit>=4",
     "ruff>=0.16.0",
     "setuptools-scm",
     "twine",
@@ -71,11 +71,22 @@ test = [
     "freezegun",
 ]
 docs = [
-    "sphinx",
-    "sphinx-autobuild",
-    "myst-parser",
-    "sphinx_rtd_theme",
+    "sphinx>=8.1",
+    "sphinx-autobuild>=2024.10",
+    "myst-parser>=4",
+    "sphinx_rtd_theme>=3",
 ]
+
+# The minimum versions above, and the two rules below, stop uv from moving one
+# tool far backwards in order to move another one forwards.
+[tool.uv]
+# docutils before 0.23.1 has two security holes. Current Sphinx releases for
+# Python 3.10 to 3.12, and myst-parser 4, say they do not support 0.23 yet, so
+# this overrides their limit. `make docs-check` shows whether that still works.
+# Remove once they allow it.
+override-dependencies = ["docutils>=0.23.1"]
+# virtualenv before 20.26.6 has a security hole.
+constraint-dependencies = ["virtualenv>=20.26.6"]
 
 [tool.setuptools.packages.find]
 include = ["datawrapper*"]
