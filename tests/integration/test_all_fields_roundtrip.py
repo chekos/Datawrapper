@@ -59,6 +59,8 @@ from datawrapper.charts.table import (
     TableBar,
     TableColumn,
     TableHeader,
+    TableHeatmap,
+    TableLegend,
     TableRow,
     TableTextStyle,
 )
@@ -131,6 +133,7 @@ CLASS_VALUE_OVERRIDES[("TableChart", "columns")] = [
         column="b",
         width=0.3,
         format="0.0",
+        heatmap=True,
         background_colors={"1": 2},
         bar=TableBar(
             color=1,
@@ -161,6 +164,29 @@ CLASS_VALUE_OVERRIDES[("TableChart", "columns")] = [
 CLASS_VALUE_OVERRIDES[("TableChart", "rows")] = [
     TableRow(row=0, format="0.0", move_to="bottom", border_top="1px", sticky=True)
 ]
+CLASS_VALUE_OVERRIDES[("TableChart", "heatmap")] = TableHeatmap(
+    colors=["#ffffff", "#c71e1d"],
+    custom_stops=[1.0, 2.5],
+    range_min=-5.0,
+    range_max=10.5,
+    range_center=0.0,
+    interpolation="natural-9",
+    mode="discrete",
+    value_tooltips=True,
+)
+CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
+    position="below",
+    size=200.0,
+    # custom_labels need a stepped heatmap, so the table tests cover them.
+    custom_labels=[],
+    label_min="a",
+    label_center="b",
+    label_max="c",
+    title="Percent",
+    reverse=True,
+    format="0.0",
+    hide_items=[1],
+)
 CLASS_VALUE_OVERRIDES[("TableChart", "header")] = TableHeader(
     style=TableTextStyle(
         bold=False,

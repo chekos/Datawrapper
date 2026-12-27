@@ -112,6 +112,7 @@ chart = dw.TableChart(
 | `sortable` | Whether readers can sort by this column. |
 | `replace_flags`, `flag_style` | Draw country codes such as `:fr:` as flags: `"1x1"`, `"4x3"` or `"circle"`. Text columns only. |
 | `use_category_colors`, `color_by`, `background_colors`, `text_colors` | Color cells by category. |
+| `heatmap` | Colors the column's numbers with the table's heatmap. See [Heatmaps and legends](#heatmaps-and-legends). |
 | `bar` | A `TableBar`, to draw the column's numbers as bars. See [Bars in cells](#bars-in-cells). |
 | `mini_chart` | A `MiniLine` or `MiniColumn`, to draw several columns of numbers as one small chart. See [Mini charts](#mini-charts). |
 
@@ -213,6 +214,76 @@ Mini charts ignore a column's number divisor, for both `MiniLine` and `MiniColum
 
 Mini charts are for number columns. Set `mini_chart` to `None` to remove a column from its chart.
 
+## Heatmaps and legends
+
+A heatmap colors each cell by its number. Turn it on with `heatmap=True` on every column it should color. A table has one color scale, set with `heatmap` on the chart, and it runs over the numbers of all those columns together. Add a `legend` to explain the colors.
+
+```python
+chart = dw.TableChart(
+    data=pd.DataFrame(
+        {
+            "Library": ["Harbor", "Central", "Hillside"],
+            "2023": [38, 81, 17],
+            "2024": [41, 98, 23],
+        }
+    ),
+    columns=[dw.TableColumn(column=year, heatmap=True) for year in ["2023", "2024"]],
+    heatmap=dw.TableHeatmap(colors=["#feebe2", "#7a0177"]),
+    legend=dw.TableLegend(title="Loans, thousands"),
+)
+```
+
+For steps in place of a smooth scale, give the boundaries between them. Four boundaries make five steps.
+
+```python
+heatmap = dw.TableHeatmap(custom_stops=[10, 25, 50, 75])
+legend = dw.TableLegend(custom_labels=["Very low", "Low", "Middle", "High", "Top"])
+```
+
+| `TableHeatmap` setting | What it does |
+| --- | --- |
+| `colors` | Colors such as `"#c71e1d"`, spread evenly from low to high, or `TableColorStop(color=..., position=...)` objects that place each one from 0 to 1. Palette numbers draw as black, so they raise an error. |
+| `mode` | `"continuous"` (smooth, the default) or `"discrete"` (steps). |
+| `interpolation` | How a smooth scale spreads its colors: `"equidistant"`, `"quantiles-5"`, `"quantiles-6"`, `"quantiles-11"` or `"natural-9"`. |
+| `stops`, `stop_count` | How a stepped scale picks its boundaries (`"equidistant"`, `"quantiles"`, `"pretty"`, `"natural"` or `"custom"`) and how many steps it has. With `"pretty"`, `stop_count` is only a target: Datawrapper picks round boundaries from the data. |
+| `custom_stops` | Your own boundaries, from low to high. |
+| `range_min`, `range_max` | The numbers at the two ends of the scale. They do nothing with `custom_stops`. |
+| `range_center` | The number that gets the middle color of a smooth scale. |
+| `hide_values` | Shows only the colors. |
+| `value_tooltips` | Shows a hidden number when a reader points at its cell. |
+
+With a number divisor format, give `custom_stops`, `range_min`, `range_max` and `range_center` in the units shown.
+
+To change colors, assign the whole list, as in `chart.heatmap.colors = ["#ffffff", "#000000"]`. A plain color added or replaced inside the list raises an error when saving.
+
+| `TableLegend` setting | What it does |
+| --- | --- |
+| `position` | `"above"` (default) or `"below"` the table. |
+| `size` | The width in pixels. 170 by default. |
+| `title`, `show_title` | The heading of the legend. |
+| `labels` | `"ranges"` (numbers, the default), `"ruler"` (numbers between the steps of a stepped scale) or `"custom"`. |
+| `label_min`, `label_center`, `label_max` | Custom labels of a smooth scale. `label_center` shows only when the heatmap has a `range_center`. One you leave out reads `low`, `medium` or `high`. |
+| `custom_labels` | Custom labels of a stepped scale, one for each step. |
+| `hide_items` | Steps to leave out of the legend, counting from 0. Only with custom labels on a stepped scale. |
+| `reverse` | Lists the colors from high to low. |
+| `format` | The number format of the labels. |
+
+Some settings only work with another, so giving them fills it in unless you give it yourself: `custom_stops` sets `mode`, `stops` and `stop_count`; `stops` and `stop_count` set `mode` to `"discrete"`; `interpolation` sets it to `"continuous"`; `value_tooltips` turns on `hide_values`; a legend `title` turns on `show_title`; and a custom label sets `labels` to `"custom"`.
+
+Datawrapper draws nothing for a heatmap column without complete heatmap settings, or for a legend with settings missing, so the library writes both in full. A heatmap you give no colors gets the Datawrapper editor's green to blue ones.
+
+Only number columns are colored. A category color covers the heatmap color of a cell. The legend shows only when a column uses the heatmap. Set `legend` to `None` to remove it, and a column's `heatmap` to `False` or `None` to stop coloring it.
+
+### Custom labels
+
+A stepped legend needs one label for each step that is not in `hide_items`. With too few, Datawrapper draws no table rows at all, so saving raises an error. `stops="quantiles"` can add a step for each of `range_min` and `range_max`, so give that many more labels. `stops="natural"` can draw fewer steps than `stop_count` when the data has few different numbers; still give `stop_count` labels. `stops="pretty"` picks the number of steps from the data, so it cannot be used with custom labels.
+
+Saving also raises an error when labels would be ignored or would hide the legend: `custom_labels` on a smooth scale, a stepped legend with custom labels but no `custom_labels` (only `label_min` or `label_max`, for example), and as many `hide_items` as `custom_labels`. On a stepped scale with `custom_labels`, `label_min`, `label_center` and `label_max` are ignored. These checks apply when you change the heatmap or legend; a chart saves as you loaded it. Setting `custom_labels` to `None` returns the legend to number labels, unless you have set another custom label.
+
+### Saving a heatmap to another chart
+
+When you give a new object a `chart_id` but no `heatmap`, `update()` keeps that chart's saved heatmap, and only the values you set on `chart.heatmap` change it. A `heatmap` or `legend` you give replaces the saved one, and a legend with `custom_labels` is checked against the chart's saved heatmap before anything is sent. A loaded table whose `chart_id` you change sends its own heatmap and legend, with Datawrapper's defaults for anything it did not have.
+
 ## Row settings
 
 Give `rows` a list of `TableRow` objects, one for each row you want to change. `row` is the row's position in your data, counting from 0, so the first row of your DataFrame is row 0 however the table is sorted. With `first_row_is_header`, row 0 is that header row.
@@ -254,7 +325,7 @@ Line colors and text colors are text, such as `"#c71e1d"`; a palette number rais
 
 ### Saving changes
 
-To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for, such as heatmaps, stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
+To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
 
 Renaming an entry, by changing a column's `column` or a row's `row`, drops the settings saved under the old name or number that this library has no field for.
 
@@ -262,7 +333,7 @@ Datawrapper keeps whatever a save leaves out. So when something saved is no long
 
 A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones. `update()` first reads the saved settings, so it can send them back if the save fails. Changing the `chart_id` of a loaded table works the same way.
 
-Settings for heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
+A table loaded with `get_chart()` keeps the heatmap and legend settings this library has no field for when you save it again.
 
 A table sizes its own height from its rows, so export it with `height="auto"`. See [Exporting](../exporting.md).
 

@@ -22,8 +22,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `TableBar` to draw its numbers as bars: color, negative color, slim style, range, background
   and color by category. A column's `mini_chart` takes a `MiniLine` or `MiniColumn` to draw
   neighboring columns as one small chart. Datawrapper uses the first column's settings, so
-  `create()` and `update()` warn when a neighbor's differ. Settings for heatmaps and legends have
-  no fields yet; a loaded table keeps them (#747).
+  `create()` and `update()` warn when a neighbor's differ. A column's `heatmap=True`
+  colors its numbers, with a `TableHeatmap` for the color scale (colors, smooth or stepped, range,
+  center, class boundaries, hidden and hover values) and a `TableLegend` for the color
+  legend (#747).
 
 - Column charts, multiple column charts and bar charts: overlays take `invisible`. When true the overlay
   is hidden. It is left out unless you set it. A live check on a column chart showed that it changes

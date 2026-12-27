@@ -2,7 +2,8 @@
 
 This module holds :class:`TableChart` and the small models it is built from:
 :class:`TableColumn`, :class:`TableBar`, :class:`MiniLine`, :class:`MiniColumn`,
-:class:`TableRow`, :class:`TableHeader` and :class:`TableTextStyle`.
+:class:`TableRow`, :class:`TableHeader`, :class:`TableTextStyle`,
+:class:`TableHeatmap`, :class:`TableColorStop` and :class:`TableLegend`.
 """
 
 import logging
@@ -175,6 +176,37 @@ _STYLE_KEYS = {
     "background": "background",
     "font_size": "fontSize",
 }
+
+#: Whether a heatmap's colors blend smoothly or change in steps
+HeatmapMode = Literal["continuous", "discrete"]
+
+#: How a smooth heatmap spreads its colors over the numbers
+HeatmapInterpolation = Literal[
+    "equidistant", "quantiles-5", "quantiles-6", "quantiles-11", "natural-9"
+]
+
+#: How a stepped heatmap picks where one color ends and the next starts
+HeatmapStops = Literal["equidistant", "quantiles", "pretty", "natural", "custom"]
+
+#: Where the legend sits
+LegendPosition = Literal["above", "below"]
+
+#: How the legend is labelled
+LegendLabels = Literal["ranges", "ruler", "custom"]
+
+#: What old charts call the legend positions.
+_OLD_POSITIONS = {"mt": "above", "mb": "below"}
+
+#: The colors the Datawrapper editor gives a new heatmap, light to dark.
+_HEATMAP_COLORS = (
+    "#f0f9e8",
+    "#b6e3bb",
+    "#75c8c5",
+    "#4ba8c9",
+    "#2989bd",
+    "#0a6aad",
+    "#254b8c",
+)
 
 #: Settings Datawrapper has to drop before an update, so that what was removed
 #: goes away.
@@ -435,6 +467,22 @@ def _saved_form(name: str, value: object) -> object:
     if name in ("height", "line_width") and isinstance(value, float):
         return int(value) if value.is_integer() else value
     return value
+
+
+def _whole(number: float) -> int | float:
+    """Drop a needless ``.0``, as Datawrapper saves numbers.
+
+    Args:
+        number: The number.
+
+    Returns:
+        The number, as an ``int`` when it is a whole one.
+
+    Examples:
+        >>> _whole(170.0), _whole(1.5)
+        (170, 1.5)
+    """
+    return int(number) if float(number).is_integer() else number
 
 
 def _read_size(reader: SettingsReader, key: str) -> float | None:
@@ -1540,6 +1588,948 @@ def _mini_chart_mismatches(
     return found
 
 
+def _write_settings(
+    section: JsonObject,
+    values: dict[str, JsonValue],
+    before: dict[str, JsonValue],
+    defaults: JsonObject,
+    *,
+    complete: bool,
+) -> None:
+    """Write the settings of a heatmap or legend, keeping what is not modelled.
+
+    A setting that changed is written, and one that was cleared is written as
+    Datawrapper's default, because Datawrapper keeps what a save leaves out.
+    When anything changed, or ``complete`` is true, every setting that is
+    missing is filled in too.
+
+    Args:
+        section: The chart's saved dictionary. It is changed in place.
+        values: The settings the model holds now, ``None`` when not set.
+        before: The settings the model reads from what is saved.
+        defaults: Datawrapper's default for every setting.
+        complete: Whether to fill in missing settings even with no change.
+
+    Returns:
+        None.
+
+    Examples:
+        >>> section = {"size": 200}
+        >>> _write_settings(
+        ...     section,
+        ...     {"size": None},
+        ...     {"size": 200},
+        ...     {"size": 170},
+        ...     complete=False,
+        ... )
+        >>> section
+        {'size': 170}
+    """
+    changed = False
+    for key, value in values.items():
+        if value != before[key]:
+            changed = True
+            section[key] = deepcopy(defaults[key]) if value is None else value
+    if changed or complete:
+        for key, default in defaults.items():
+            section.setdefault(key, deepcopy(default))
+
+
+def _differs(
+    new: SettingsReader,
+    old: SettingsReader,
+    defaults: JsonObject,
+    keys: tuple[str, ...] | None = None,
+) -> bool:
+    """Say whether settings differ, counting a missing one as its default.
+
+    Args:
+        new: The settings about to be sent.
+        old: The settings Datawrapper holds.
+        defaults: Datawrapper's default for every setting.
+        keys: The settings to compare. All those with a default, and
+            ``enabled``, when not given.
+
+    Returns:
+        ``True`` when one of them differs.
+
+    Examples:
+        >>> new, old = SettingsReader({"size": 170}), SettingsReader({})
+        >>> _differs(new, old, {"size": 170})
+        False
+    """
+    sent, saved = new.as_dict(), old.as_dict()
+    return any(
+        sent.get(key, defaults.get(key)) != saved.get(key, defaults.get(key))
+        for key in keys or (*defaults, "enabled")
+    )
+
+
+def _step_count(heatmap: SettingsReader) -> int | None:
+    """Count the steps Datawrapper draws for a stepped heatmap, at the most.
+
+    This follows Datawrapper's drawing code. ``quantiles`` can add a step for
+    each end of the range that is set. ``natural`` can draw fewer when the data
+    has few different numbers, which is not counted here.
+
+    Args:
+        heatmap: The ``heatmap`` settings about to be sent.
+
+    Returns:
+        The number of steps, or ``None`` when it cannot be told: ``pretty``
+        picks it from the data, and custom boundaries may be missing.
+
+    Examples:
+        >>> _step_count(SettingsReader({"stops": "quantiles", "stopCount": 4}))
+        4
+    """
+    # 14 is what the drawing code uses when no number of steps is saved.
+    count = int(_read_number(heatmap, "stopCount") or 14)
+    stops = heatmap.get_str("stops") or "equidistant"
+    if stops == "pretty":
+        return None
+    if stops == "custom":
+        boundaries = (heatmap.get_list("customStops") or [])[1:count]
+        return len(boundaries) + 1 if boundaries else None
+    if stops == "quantiles":
+        return count + sum(
+            _read_number(heatmap, key) is not None for key in ("rangeMin", "rangeMax")
+        )
+    return count
+
+
+class TableColorStop(BaseModel):
+    """One color of a heatmap and where it sits on the scale.
+
+    ``position`` runs from 0, the low end of the scale, to 1, the high end.
+
+    Examples:
+        >>> TableColorStop(color="#c71e1d", position=0.5).position
+        0.5
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: The color
+    color: ColorValue = Field(description="The color, such as #c71e1d")
+
+    #: Where the color sits on the scale, from 0 to 1
+    position: float = Field(
+        allow_inf_nan=False,
+        description="Where the color sits on the scale: 0 is low, 1 is high",
+    )
+
+    @field_validator("color", mode="before")
+    @classmethod
+    def _only_text_colors(cls, value: object, info: ValidationInfo) -> object:
+        """Refuse a palette number, which a heatmap draws as black.
+
+        Args:
+            value: The color as given.
+            info: What pydantic knows about the check.
+
+        Returns:
+            The color.
+
+        Raises:
+            ValueError: If the user gives a number.
+
+        Examples:
+            >>> TableColorStop(color="#000000", position=0.0).color
+            '#000000'
+        """
+        # False is not a color a heatmap takes, so it is left to fail.
+        return value if value is False else _text_color(value, info)
+
+    @field_validator("position")
+    @classmethod
+    def _position_is_on_the_scale(cls, value: float, info: ValidationInfo) -> float:
+        """Refuse a position outside the scale.
+
+        Args:
+            value: The position.
+            info: What pydantic knows about the check.
+
+        Returns:
+            The position.
+
+        Raises:
+            ValueError: If the user gives a position below 0 or above 1.
+
+        Examples:
+            >>> TableColorStop(color="#000000", position=1.0).position
+            1.0
+        """
+        if not 0 <= value <= 1 and not _is_saved(info):
+            raise ValueError(f"position runs from 0 to 1. Got {value!r}.")
+        return value
+
+
+def _read_color_stops(reader: SettingsReader) -> list[TableColorStop] | None:
+    """Read the saved colors of a heatmap.
+
+    Args:
+        reader: The heatmap settings.
+
+    Returns:
+        The colors, or ``None`` when there are none or one cannot be read.
+
+    Examples:
+        >>> reader = SettingsReader({"colors": [{"color": "#000000", "position": 0}]})
+        >>> _read_color_stops(reader)[0].color
+        '#000000'
+    """
+    stops = []
+    for item in reader.get_list("colors") or []:
+        stop = SettingsReader(item if isinstance(item, dict) else {})
+        color, position = _read_color(stop, "color"), _read_number(stop, "position")
+        if color is None or position is None:
+            return None
+        stops.append(
+            TableColorStop.model_validate(
+                {"color": color, "position": position}, context=_FROM_DATAWRAPPER
+            )
+        )
+    return stops or None
+
+
+def _read_boundaries(reader: SettingsReader) -> list[float] | None:
+    """Read the saved class boundaries of a stepped heatmap.
+
+    Datawrapper saves them after an empty first item, followed by blanks. Only
+    the first ``stopCount - 1`` are used.
+
+    Args:
+        reader: The heatmap settings.
+
+    Returns:
+        The boundaries, or ``None`` when the heatmap does not use its own or one
+        cannot be read.
+
+    Examples:
+        >>> _read_boundaries(
+        ...     SettingsReader(
+        ...         {"stops": "custom", "stopCount": 3, "customStops": [None, "1", 4]}
+        ...     )
+        ... )
+        [1.0, 4.0]
+    """
+    if reader.get_str("stops") != "custom":
+        return None
+    count = reader.get_int("stopCount") or 5
+    boundaries = []
+    for item in (reader.get_list("customStops") or [])[1:count]:
+        number = _read_number(SettingsReader({"value": item}), "value")
+        if number is None:
+            return None
+        boundaries.append(number)
+    return boundaries or None
+
+
+class TableHeatmap(BaseModel):
+    """The colors of a table's heatmap.
+
+    Turn the heatmap on for a column with ``TableColumn(heatmap=True)``. A table
+    has one color scale, shared by every column that uses it. Only number columns
+    are colored.
+
+    Every setting is optional. One that is left as ``None`` draws as
+    Datawrapper's default: a smooth, evenly spread scale in the editor's
+    green to blue colors, over the lowest to the highest number.
+
+    ``colors`` is a list of colors, such as ``#c71e1d``, spread evenly from low to
+    high, or a list of :class:`TableColorStop` to place each one. Palette numbers
+    draw as black, so they cannot be given. ``mode`` is ``continuous`` (smooth,
+    the default) or ``discrete`` (steps). ``interpolation`` and ``range_center``
+    work on smooth scales. ``stops``, ``stop_count`` and ``custom_stops`` work on
+    stepped ones. ``custom_stops`` are the boundaries between the steps, so four
+    boundaries make five steps; ``range_min`` and ``range_max`` do nothing with
+    them. With ``stops="pretty"``, ``stop_count`` is only a target. With a number
+    divisor format, give boundaries and range numbers in the units shown. Change
+    colors by assigning the whole list.
+
+    Some settings only work with another, so giving them fills it in, unless you
+    give that one yourself: ``custom_stops`` sets ``mode``, ``stops`` and
+    ``stop_count``, ``stops`` and ``stop_count`` set ``mode`` to ``discrete``,
+    ``interpolation`` sets it to ``continuous``, and ``value_tooltips`` turns on
+    ``hide_values``.
+
+    Examples:
+        >>> TableHeatmap(custom_stops=[1, 4]).stop_count
+        3
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: The colors of the scale
+    colors: list[str | TableColorStop] | None = Field(
+        default=None,
+        description=(
+            "The colors of the scale: a list of colors spread evenly from low to "
+            "high, or a list of colors with their positions from 0 to 1"
+        ),
+    )
+
+    #: Whether the colors blend smoothly or change in steps
+    mode: HeatmapMode | None = Field(
+        default=None, description="continuous (smooth) or discrete (steps)"
+    )
+
+    #: How a smooth scale spreads its colors over the numbers
+    interpolation: HeatmapInterpolation | None = Field(
+        default=None, description="How a smooth scale spreads its colors"
+    )
+
+    #: How a stepped scale picks its class boundaries
+    stops: HeatmapStops | None = Field(
+        default=None, description="How a stepped scale picks its class boundaries"
+    )
+
+    #: How many steps a stepped scale has
+    stop_count: int | None = Field(
+        default=None, ge=2, description="How many steps a stepped scale has"
+    )
+
+    #: The boundaries between the steps
+    custom_stops: list[float] | None = Field(
+        default=None,
+        description="Your own boundaries between the steps, from low to high",
+    )
+
+    #: The number at the low end of the scale
+    range_min: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The number at the low end of the scale",
+    )
+
+    #: The number at the high end of the scale
+    range_max: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The number at the high end of the scale",
+    )
+
+    #: The number that gets the middle color of a smooth scale
+    range_center: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The number that gets the middle color of a smooth scale",
+    )
+
+    #: Whether to hide the numbers and show only the colors
+    hide_values: bool | None = Field(
+        default=None, description="Whether to hide the numbers in heatmap cells"
+    )
+
+    #: Whether a hidden number shows when a reader points at its cell
+    value_tooltips: bool | None = Field(
+        default=None,
+        description="Whether a hidden number shows when a reader points at its cell",
+    )
+
+    @field_validator("colors")
+    @classmethod
+    def _colors_make_a_scale(
+        cls, value: list[str | TableColorStop] | None, info: ValidationInfo
+    ) -> list[str | TableColorStop] | None:
+        """Check the colors, and give plain ones their places on the scale.
+
+        Args:
+            value: The colors.
+            info: What pydantic knows about the check.
+
+        Returns:
+            The colors, each a :class:`TableColorStop`.
+
+        Raises:
+            ValueError: If the user gives fewer than two colors, mixes plain
+                colors with placed ones or gives a palette number.
+
+        Examples:
+            >>> heatmap = TableHeatmap(colors=["#ffffff", "#000000"])
+            >>> [stop.position for stop in heatmap.colors]
+            [0.0, 1.0]
+        """
+        if value is None or _is_saved(info):
+            return value
+        if len(value) < 2:
+            raise ValueError("colors needs at least two colors.")
+        if len({isinstance(color, TableColorStop) for color in value}) > 1:
+            raise ValueError(
+                "colors is a list of colors or a list of TableColorStop, not a mix."
+            )
+        last = len(value) - 1
+        return [
+            color
+            if isinstance(color, TableColorStop)
+            else TableColorStop(color=color, position=index / last)
+            for index, color in enumerate(value)
+        ]
+
+    @field_validator("custom_stops")
+    @classmethod
+    def _boundaries_rise(
+        cls, value: list[float] | None, info: ValidationInfo
+    ) -> list[float] | None:
+        """Refuse boundaries that are missing or out of order.
+
+        Args:
+            value: The boundaries.
+            info: What pydantic knows about the check.
+
+        Returns:
+            The boundaries.
+
+        Raises:
+            ValueError: If the user gives an empty list, a number that is not
+                finite or numbers that do not go from low to high.
+
+        Examples:
+            >>> TableHeatmap(custom_stops=[1, 2.5]).custom_stops
+            [1.0, 2.5]
+        """
+        if value is None or _is_saved(info):
+            return value
+        if not value or not all(map(math.isfinite, value)) or value != sorted(value):
+            raise ValueError("custom_stops needs numbers from low to high.")
+        return value
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_in_partners(cls, data: object) -> object:
+        """Fill in the settings that the given ones need.
+
+        A setting that is given, even as ``None``, is left as it is.
+
+        Args:
+            data: The values the heatmap is built from.
+
+        Returns:
+            The values, with the needed settings added.
+
+        Examples:
+            >>> TableHeatmap(value_tooltips=True).hide_values
+            True
+        """
+        if not isinstance(data, dict):
+            return data
+        added: InitData = {}
+        if data.get("interpolation") is not None:
+            added["mode"] = "continuous"
+        if data.get("stops") is not None or data.get("stop_count") is not None:
+            added["mode"] = "discrete"
+        boundaries = data.get("custom_stops")
+        if isinstance(boundaries, list):
+            added.update(
+                {"mode": "discrete", "stops": "custom"},
+                stop_count=len(boundaries) + 1,
+            )
+        if data.get("value_tooltips"):
+            added["hide_values"] = True
+        return {**added, **data}
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, filling in the settings it needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> heatmap = TableHeatmap()
+            >>> heatmap.custom_stops = [10]
+            >>> heatmap.mode, heatmap.stops, heatmap.stop_count
+            ('discrete', 'custom', 2)
+        """
+        super().__setattr__(name, value)
+        if name == "custom_stops":
+            boundaries = self.custom_stops
+            if boundaries is not None:
+                super().__setattr__("mode", "discrete")
+                super().__setattr__("stops", "custom")
+                super().__setattr__("stop_count", len(boundaries) + 1)
+            elif self.stops == "custom":
+                super().__setattr__("stops", None)
+        elif value is None:
+            return
+        elif name in ("stops", "stop_count"):
+            super().__setattr__("mode", "discrete")
+        elif name == "interpolation":
+            super().__setattr__("mode", "continuous")
+        elif name == "value_tooltips" and value:
+            super().__setattr__("hide_values", True)
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set.
+
+        Raises:
+            ValueError: If a plain color was put into ``colors`` after it was
+                assigned.
+
+        Examples:
+            >>> values = TableHeatmap(range_max=50.0)._saved_values()
+            >>> values["rangeMax"], values["mode"]
+            ('50', None)
+        """
+        colors: list[JsonValue] | None = None
+        if self.colors is not None:
+            colors = []
+            for stop in self.colors:
+                # Only a color added or replaced inside the list gets here.
+                if not isinstance(stop, TableColorStop):
+                    raise ValueError(
+                        f"heatmap colors holds {stop!r}, which has no place on the "
+                        "scale. Do not add or replace single colors; assign the "
+                        'whole list, such as heatmap.colors = ["#ffffff", "#000000"].'
+                    )
+                colors.append({"color": stop.color, "position": stop.position})
+        ranges = {
+            key: None if value is None else str(_whole(value))
+            for key, value in (
+                ("rangeMin", self.range_min),
+                ("rangeMax", self.range_max),
+                ("rangeCenter", self.range_center),
+            )
+        }
+        boundaries: list[JsonValue] | None = None
+        if self.custom_stops is not None:
+            boundaries = [None, *map(_whole, self.custom_stops), None]
+        return {
+            "colors": colors,
+            "mode": self.mode,
+            "interpolation": self.interpolation,
+            "stops": self.stops,
+            "stopCount": self.stop_count,
+            "customStops": boundaries,
+            **ranges,
+            "hideValues": self.hide_values,
+            "valueTooltips": self.value_tooltips,
+        }
+
+    @staticmethod
+    def _defaults() -> JsonObject:
+        """Give what a complete heatmap holds when nothing is set.
+
+        Returns:
+            Datawrapper's defaults, with the editor's colors.
+
+        Examples:
+            >>> TableHeatmap._defaults()["mode"]
+            'continuous'
+        """
+        last = len(_HEATMAP_COLORS) - 1
+        return {
+            "colors": [
+                {"color": color, "position": index / last}
+                for index, color in enumerate(_HEATMAP_COLORS)
+            ],
+            "mode": "continuous",
+            "interpolation": "equidistant",
+            "stops": "equidistant",
+            "stopCount": 5,
+            "customStops": [],
+            "rangeMin": "",
+            "rangeMax": "",
+            "rangeCenter": "",
+            "hideValues": False,
+            "valueTooltips": False,
+        }
+
+    def write(
+        self, section: JsonObject, *, complete: bool, keep_unset: bool = False
+    ) -> None:
+        """Write the heatmap into the saved settings, keeping what is not modelled.
+
+        A setting that was not changed stays as it was saved. When anything
+        changed, or ``complete`` is true, the heatmap is written in full,
+        because a column with a heatmap draws nothing without its settings.
+
+        Args:
+            section: The chart's saved ``heatmap`` dictionary. It is changed in
+                place.
+            complete: Whether to fill in missing settings even with no change,
+                as when a column has just started to use the heatmap.
+            keep_unset: Whether a setting that is ``None`` stays as saved, for a
+                heatmap that was not read from ``section``.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If new class boundaries do not match ``stop_count``, or
+                ``stops="custom"`` has no boundaries.
+
+        Examples:
+            >>> section = {}
+            >>> TableHeatmap(hide_values=True).write(section, complete=False)
+            >>> section["hideValues"], len(section["colors"])
+            (True, 7)
+        """
+        saved = self.deserialize_model(section)
+        before = TableHeatmap.model_validate(saved, context=_FROM_DATAWRAPPER)
+        values, old = self._saved_values(), before._saved_values()
+        if keep_unset:
+            values = {k: old[k] if v is None else v for k, v in values.items()}
+        if self.stops == "custom" and any(
+            values[key] != old[key] for key in ("stops", "stopCount", "customStops")
+        ):
+            if self.custom_stops is None:
+                raise ValueError('heatmap stops="custom" needs custom_stops.')
+            if self.stop_count != len(self.custom_stops) + 1:
+                raise ValueError(
+                    f"heatmap has {len(self.custom_stops)} custom_stops, which make "
+                    f"{len(self.custom_stops) + 1} steps, not stop_count="
+                    f"{self.stop_count}."
+                )
+        _write_settings(section, values, old, self._defaults(), complete=complete)
+        # An empty list of colors draws in gray.
+        if (complete or values != old) and not section.get("colors"):
+            section["colors"] = self._defaults()["colors"]
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved heatmap.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a chart fills nothing in.
+
+        Args:
+            data: The ``heatmap`` dictionary as Datawrapper saves it.
+
+        Returns:
+            The values to build a :class:`TableHeatmap` from.
+
+        Examples:
+            >>> read = TableHeatmap.deserialize_model({"rangeMin": "", "rangeMax": "5"})
+            >>> read["range_min"], read["range_max"]
+            (None, 5.0)
+        """
+        heatmap = SettingsReader(data)
+        count = heatmap.get_int("stopCount")
+        return {
+            "colors": _read_color_stops(heatmap),
+            "mode": _read_choice(heatmap, "mode", get_args(HeatmapMode)),
+            "interpolation": _read_choice(
+                heatmap, "interpolation", get_args(HeatmapInterpolation)
+            ),
+            "stops": _read_choice(heatmap, "stops", get_args(HeatmapStops)),
+            "stop_count": count if count is not None and count >= 2 else None,
+            "custom_stops": _read_boundaries(heatmap),
+            "range_min": _read_number(heatmap, "rangeMin"),
+            "range_max": _read_number(heatmap, "rangeMax"),
+            "range_center": _read_number(heatmap, "rangeCenter"),
+            "hide_values": heatmap.get_bool("hideValues"),
+            "value_tooltips": heatmap.get_bool("valueTooltips"),
+        }
+
+
+class TableLegend(BaseModel):
+    """The color legend of a table's heatmap.
+
+    Give one to ``TableChart(legend=...)`` to show it. It only shows when a
+    column uses the heatmap.
+
+    Every setting is optional. One that is left as ``None`` draws as
+    Datawrapper's default: above the table, 170 pixels wide, labelled with
+    numbers and with no title.
+
+    On a smooth scale, custom labels are ``label_min``, ``label_max`` and, when
+    the heatmap has a ``range_center``, ``label_center``. One you do not give
+    reads ``low``, ``medium`` or ``high``. On a stepped scale they are
+    ``custom_labels``, one for each step, and ``hide_items`` leaves steps out,
+    counting from 0. With too few, Datawrapper draws no table rows, so saving
+    raises. ``ruler`` labels are for stepped scales.
+
+    Giving ``title`` turns on ``show_title``, and giving any custom label sets
+    ``labels`` to ``custom``, unless you give those yourself.
+
+    Examples:
+        >>> TableLegend(title="Percent").show_title
+        True
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: Where the legend sits
+    position: LegendPosition | None = Field(default=None, description="above or below")
+
+    #: The width of the legend in pixels
+    size: float | None = Field(
+        default=None,
+        gt=0,
+        allow_inf_nan=False,
+        description="The width of the legend in pixels",
+    )
+
+    #: How the legend is labelled
+    labels: LegendLabels | None = Field(
+        default=None, description="ranges, ruler or custom"
+    )
+
+    #: The labels of the steps of a stepped scale
+    custom_labels: list[str] | None = Field(
+        default=None, description="One label for each step of a stepped scale"
+    )
+
+    #: The label at the low end of a smooth scale
+    label_min: str | None = Field(
+        default=None, description="The label at the low end of a smooth scale"
+    )
+
+    #: The label in the middle of a smooth scale
+    label_center: str | None = Field(
+        default=None, description="The label in the middle of a smooth scale"
+    )
+
+    #: The label at the high end of a smooth scale
+    label_max: str | None = Field(
+        default=None, description="The label at the high end of a smooth scale"
+    )
+
+    #: The heading of the legend
+    title: str | None = Field(default=None, description="The heading of the legend")
+
+    #: Whether to show ``title``
+    show_title: bool | None = Field(
+        default=None, description="Whether to show the title"
+    )
+
+    #: Whether to list the colors from high to low
+    reverse: bool | None = Field(
+        default=None, description="Whether to list the colors from high to low"
+    )
+
+    #: The number format of the labels
+    format: str | None = Field(
+        default=None, description="The number format of the labels, such as 0.0"
+    )
+
+    #: The steps to leave out, counting from 0
+    hide_items: list[int] | None = Field(
+        default=None,
+        description=(
+            "The steps to leave out, counting from 0. Only for custom labels on a "
+            "stepped scale."
+        ),
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_in_partners(cls, data: object) -> object:
+        """Fill in the settings that the given ones need.
+
+        A setting that is given, even as ``None``, is left as it is.
+
+        Args:
+            data: The values the legend is built from.
+
+        Returns:
+            The values, with the needed settings added.
+
+        Examples:
+            >>> TableLegend(label_max="More").labels
+            'custom'
+        """
+        if not isinstance(data, dict):
+            return data
+        added: InitData = {}
+        if data.get("title") is not None:
+            added["show_title"] = True
+        if any(
+            data.get(name) is not None
+            for name in ("custom_labels", "label_min", "label_center", "label_max")
+        ):
+            added["labels"] = "custom"
+        return {**added, **data}
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, filling in the setting it needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> legend = TableLegend()
+            >>> legend.title = "Percent"
+            >>> legend.show_title
+            True
+        """
+        super().__setattr__(name, value)
+        if name == "custom_labels" and not value:
+            # Datawrapper's own labels do not count as ones the user chose.
+            if self.labels == "custom" and all(
+                label in (None, default)
+                for label, default in (
+                    (self.label_min, "low"),
+                    (self.label_center, "medium"),
+                    (self.label_max, "high"),
+                )
+            ):
+                super().__setattr__("labels", None)
+            return
+        if value is None:
+            return
+        if name == "title":
+            super().__setattr__("show_title", True)
+        elif name in ("custom_labels", "label_min", "label_center", "label_max"):
+            super().__setattr__("labels", "custom")
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set.
+
+        Examples:
+            >>> TableLegend(hide_items=[0])._saved_values()["hideItems"]
+            [0]
+        """
+        return {
+            "position": self.position,
+            "size": None if self.size is None else _whole(self.size),
+            "labels": self.labels,
+            "customLabels": None
+            if self.custom_labels is None
+            else list(self.custom_labels),
+            "labelMin": self.label_min,
+            "labelCenter": self.label_center,
+            "labelMax": self.label_max,
+            "title": self.title,
+            "titleEnabled": self.show_title,
+            "reverse": self.reverse,
+            "labelFormat": self.format,
+            "hideItems": None if self.hide_items is None else list(self.hide_items),
+        }
+
+    @staticmethod
+    def _defaults() -> JsonObject:
+        """Give what a complete legend holds when nothing is set.
+
+        Returns:
+            Datawrapper's defaults.
+
+        Examples:
+            >>> TableLegend._defaults()["size"]
+            170
+        """
+        return {
+            "position": "above",
+            "size": 170,
+            "labels": "ranges",
+            "customLabels": [],
+            "labelMin": "low",
+            "labelCenter": "medium",
+            "labelMax": "high",
+            "title": "",
+            "titleEnabled": False,
+            "reverse": False,
+            "labelFormat": "",
+            "hideItems": [],
+        }
+
+    def write(self, section: JsonObject, *, complete: bool = False) -> None:
+        """Turn the legend on in the saved settings, keeping what is not modelled.
+
+        A setting that was not changed stays as it was saved. When the legend was
+        off or anything changed, it is written in full, because Datawrapper does
+        not draw a legend with settings missing.
+
+        Args:
+            section: The chart's saved ``legend`` dictionary. It is changed in
+                place.
+            complete: Whether to fill in missing settings even with no change.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> section = {}
+            >>> TableLegend().write(section)
+            >>> section["enabled"], section["customLabels"], section["size"]
+            (True, [], 170)
+        """
+        is_new = section.get("enabled") is not True
+        before = TableLegend.model_validate(
+            self.deserialize_model(section), context=_FROM_DATAWRAPPER
+        )
+        values, old = self._saved_values(), before._saved_values()
+        complete = complete or is_new
+        _write_settings(section, values, old, self._defaults(), complete=complete)
+        position = section.get("position")
+        if (complete or values != old) and isinstance(position, str):
+            section["position"] = _OLD_POSITIONS.get(position, position)
+        section["enabled"] = True
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved legend.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read. Old charts call the positions ``mt`` and ``mb``. Whether the
+        legend is on is not read here.
+
+        Args:
+            data: The ``legend`` dictionary as Datawrapper saves it.
+
+        Returns:
+            The values to build a :class:`TableLegend` from.
+
+        Examples:
+            >>> TableLegend.deserialize_model({"position": "mb"})["position"]
+            'below'
+        """
+        legend = SettingsReader(data)
+        position = legend.get_str("position")
+        if position is not None:
+            position = _OLD_POSITIONS.get(position, position)
+        texts = legend.get_list("customLabels")
+        saved_hidden = legend.get_list("hideItems")
+        hidden = [
+            int(str(item)) for item in saved_hidden or [] if str(item).isdecimal()
+        ]
+        return {
+            "position": position if position in get_args(LegendPosition) else None,
+            "size": _read_size(legend, "size"),
+            "labels": _read_choice(legend, "labels", get_args(LegendLabels)),
+            "custom_labels": None
+            if texts is None
+            else [text for text in texts if isinstance(text, str)],
+            "label_min": legend.get_str("labelMin"),
+            "label_center": legend.get_str("labelCenter"),
+            "label_max": legend.get_str("labelMax"),
+            "title": legend.get_str("title"),
+            "show_title": legend.get_bool("titleEnabled"),
+            "reverse": legend.get_bool("reverse"),
+            "format": legend.get_str("labelFormat"),
+            "hide_items": None if saved_hidden is None else hidden,
+        }
+
+
 class TableColumn(BaseModel):
     """The settings of one column of a table.
 
@@ -1660,6 +2650,12 @@ class TableColumn(BaseModel):
     #: The text color for each category
     text_colors: dict[str, ColorValue] | None = Field(
         default=None, description="The text color for each category"
+    )
+
+    #: Whether the column's cells are colored by the table's heatmap
+    heatmap: bool | None = Field(
+        default=None,
+        description="Whether the column's cells are colored by the table's heatmap",
     )
 
     #: Bars in the column's cells
@@ -1839,6 +2835,14 @@ class TableColumn(BaseModel):
         self._write_category_colors(entry, before, is_new=not saved)
 
         _write_style(entry, self.style)
+        if self.heatmap != before["heatmap"]:
+            switch = writable_section(entry, "heatmap")
+            if self.heatmap is None:
+                switch.pop("enabled", None)
+                if not switch:
+                    del entry["heatmap"]
+            else:
+                switch["enabled"] = self.heatmap
         if self.bar is not None:
             self.bar.write(entry, self.column)
         elif entry.get(_BAR_SWITCH) is True:
@@ -1970,6 +2974,7 @@ class TableColumn(BaseModel):
             "color_by": entry.get_str("customColorBy"),
             "background_colors": _read_color_map(entry, "customColorBackground"),
             "text_colors": _read_color_map(entry, "customColorText"),
+            "heatmap": entry.section("heatmap").get_bool("enabled"),
             "bar": TableBar.model_validate(
                 TableBar.deserialize_model(data), context=_FROM_DATAWRAPPER
             )
@@ -2226,8 +3231,8 @@ class TableRow(BaseModel):
 class TableChart(BaseChart):
     """A table: the rows of your data, which readers can search, sort and page through.
 
-    Settings for heatmaps and legends do not have fields yet. A chart read from
-    Datawrapper keeps them when it is saved again. Datawrapper's table has no
+    Color number columns with ``TableColumn(heatmap=True)``, choose the colors
+    with ``heatmap`` and add a ``legend``. Datawrapper's table has no
     annotations.
 
     Examples:
@@ -2256,7 +3261,10 @@ class TableChart(BaseChart):
                     "source_name": "Example data",
                     "sort_by": "Visitors",
                     "searchable": True,
-                    "columns": [{"column": "Visitors", "format": "0.0"}],
+                    "columns": [
+                        {"column": "Visitors", "format": "0.0", "heatmap": True}
+                    ],
+                    "legend": {"title": "Millions"},
                     "data": [
                         {"Museum": "Louvre", "Visitors": 8.9},
                         {"Museum": "Vatican Museums", "Visitors": 6.8},
@@ -2388,6 +3396,24 @@ class TableChart(BaseChart):
     )
 
     #
+    # Heatmap
+    #
+
+    #: The colors of the columns that use the heatmap
+    heatmap: TableHeatmap = Field(
+        default_factory=TableHeatmap,
+        description=(
+            "The color scale shared by the columns that have heatmap turned on"
+        ),
+    )
+
+    #: The heatmap's color legend
+    legend: TableLegend | None = Field(
+        default=None,
+        description="The heatmap's color legend. None shows no legend.",
+    )
+
+    #
     # Header
     #
 
@@ -2444,6 +3470,9 @@ class TableChart(BaseChart):
 
     #: The chart ``raw_metadata`` was read from or saved to, if any
     _saved_chart_id: str | None = PrivateAttr(default=None)
+
+    #: During an update, the settings read from a chart this object holds none of
+    _target_settings: JsonObject | None = PrivateAttr(default=None)
 
     # pydantic accepts any field as a keyword, so the keywords are passed on as is.
     def __init__(self, **data: object) -> None:
@@ -2854,6 +3883,9 @@ class TableChart(BaseChart):
         only sent. Before clearing a chart this object never read or saved (or
         whose ``chart_id`` was changed), its settings are read, so that they can
         be sent back if the second request fails.
+        For such a chart, a ``heatmap`` that was not given keeps the saved one,
+        with any value set on it in place laid on top. A legend with custom labels
+        is checked against it before anything is sent.
 
         If the second request fails after a clear, the settings saved before are
         sent back once. A warning says whether that worked. Call ``update()``
@@ -2884,18 +3916,32 @@ class TableChart(BaseChart):
         self._warn_about_mini_charts()
         cleared = self._settings_to_clear()
         before: JsonObject = JsonObject()
-        if cleared:
+        if cleared or self._needs_saved_heatmap():
             before = self._settings_before(client, url)
-            self._clear_settings(client, url, cleared)
+            if not self._has_saved_copy():
+                self._target_settings = before
         try:
-            self._send_update(client, chart_id, None)
-        except Exception:
-            self._saved_is_unsure = True
+            if self._target_settings is not None:
+                # Checked against the chart's own settings before any are cleared.
+                self.serialize_model()
             if cleared:
-                self._put_back(client, url, cleared, before)
-            raise
-        self._saved_is_unsure = False
-        self._remember_saved()
+                self._clear_settings(client, url, cleared)
+            try:
+                self._send_update(client, chart_id, None)
+            except Exception:
+                self._saved_is_unsure = True
+                if cleared:
+                    self._put_back(client, url, cleared, before)
+                raise
+            self._saved_is_unsure = False
+            self._remember_saved()
+            if (
+                self._target_settings is not None
+                and "heatmap" not in self.model_fields_set
+            ):
+                self._take_on_saved_heatmap()
+        finally:
+            self._target_settings = None
         if data is not None:
             # As in BaseChart, users of the object-oriented API are not warned.
             with warnings.catch_warnings():
@@ -2906,6 +3952,49 @@ class TableChart(BaseChart):
                 )
                 client.add_data(chart_id=chart_id, data=data)
         return self
+
+    def _needs_saved_heatmap(self) -> bool:
+        """Say whether a save has to read the heatmap of a chart not yet read.
+
+        Returns:
+            ``True`` when this object holds no copy of the chart's settings, was
+            given no ``heatmap``, and either one of its values was set in place
+            or a legend with custom labels has to be checked against it.
+
+        Examples:
+            >>> chart = TableChart()
+            >>> chart.heatmap.range_max = 5.0
+            >>> chart._needs_saved_heatmap()
+            True
+            >>> TableChart(
+            ...     legend=TableLegend(custom_labels=["a"])
+            ... )._needs_saved_heatmap()
+            True
+        """
+        if self._has_saved_copy() or "heatmap" in self.model_fields_set:
+            return False
+        if self.legend is not None and self.legend.labels == "custom":
+            return True
+        return any(value is not None for value in self.heatmap._saved_values().values())
+
+    def _take_on_saved_heatmap(self) -> None:
+        """Make ``heatmap`` match the one just saved, so the next save keeps it.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart = TableChart()
+            >>> chart.raw_metadata = {"visualize": {"heatmap": {"hideValues": True}}}
+            >>> chart._take_on_saved_heatmap()
+            >>> chart.heatmap.hide_values
+            True
+        """
+        saved = SettingsReader(self.raw_metadata).section("visualize")
+        self.heatmap = TableHeatmap.model_validate(
+            TableHeatmap.deserialize_model(saved.section("heatmap").as_dict()),
+            context=_FROM_DATAWRAPPER,
+        )
 
     def _settings_to_clear(self) -> list[str]:
         """Name the settings that have to be cleared before they are sent.
@@ -3134,6 +4223,9 @@ class TableChart(BaseChart):
 
         self._write_columns(visualize)
         self._write_rows(visualize)
+        self._write_heatmap(visualize)
+        self._write_legend(visualize)
+        self._check_legend(visualize)
         self._write_show_header(visualize)
         self.header.write(writable_section(visualize, "header"))
 
@@ -3216,6 +4308,182 @@ class TableChart(BaseChart):
             name = f"row-{row.row}"
             entries[name] = row.serialize_model(previous.section(name).as_dict())
         visualize["rows"] = entries
+
+    def _write_heatmap(self, visualize: JsonObject) -> None:
+        """Write the heatmap, complete when a column starts to use it.
+
+        Nothing is written for a chart with no heatmap column, no saved heatmap
+        and no heatmap setting.
+
+        Args:
+            visualize: The ``visualize`` settings being written. Changed in place.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If the class boundaries cannot work.
+
+        Examples:
+            >>> visualize = {}
+            >>> chart = TableChart(columns=[TableColumn(column="a", heatmap=True)])
+            >>> chart._write_heatmap(visualize)
+            >>> visualize["heatmap"]["mode"]
+            'continuous'
+        """
+        saved = SettingsReader(self.raw_metadata).section("visualize")
+        saved_columns = saved.section("columns")
+        used = [column.column for column in self.columns if column.heatmap]
+        turned_on = bool(used) and (
+            saved.get_dict("heatmap") is None
+            or any(
+                saved_columns.section(name).section("heatmap").get_bool("enabled")
+                is not True
+                for name in used
+            )
+        )
+        had_section = isinstance(visualize.get("heatmap"), dict)
+        if self._target_settings is not None and "heatmap" not in self.model_fields_set:
+            # Keep the chart's own heatmap; only what was set in place changes it.
+            target = SettingsReader(self._target_settings).section("heatmap")
+            section = JsonObject(deepcopy(target.as_dict()))
+            visualize["heatmap"] = section
+            self.heatmap.write(section, complete=turned_on, keep_unset=True)
+        else:
+            section = writable_section(visualize, "heatmap")
+            # With no saved copy, a heatmap the user gave replaces the chart's own,
+            # and keys a source chart did not have would keep the other's values.
+            given = not self.raw_metadata and "heatmap" in self.model_fields_set
+            complete = turned_on or (self._lacks_copy() and (given or bool(section)))
+            self.heatmap.write(section, complete=complete)
+        if not section and not had_section:
+            del visualize["heatmap"]
+
+    def _lacks_copy(self) -> bool:
+        """Say whether a save goes to a chart this object holds no settings of.
+
+        Returns:
+            ``True`` when there is a ``chart_id`` that this object never read or
+            saved.
+
+        Examples:
+            >>> TableChart(chart_id="abc12")._lacks_copy()
+            True
+        """
+        return bool(self.chart_id) and not self._has_saved_copy()
+
+    def _write_legend(self, visualize: JsonObject) -> None:
+        """Write the legend, turning it off when it was removed.
+
+        Args:
+            visualize: The ``visualize`` settings being written. Changed in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> visualize = {}
+            >>> TableChart(legend=None)._write_legend(visualize)
+            >>> visualize
+            {'legend': {'enabled': False}}
+        """
+        if self.legend is not None:
+            section = writable_section(visualize, "legend")
+            self.legend.write(section, complete=self._lacks_copy())
+            return
+        saved = SettingsReader(self.raw_metadata).section("visualize")
+        was_on = saved.section("legend").get_bool("enabled") is True
+        if was_on or "legend" in self.model_fields_set:
+            writable_section(visualize, "legend")["enabled"] = False
+
+    def _check_legend(self, visualize: JsonObject) -> None:
+        """Raise when a changed legend cannot be drawn as asked.
+
+        Settings that were not changed are never checked, so a chart read from
+        Datawrapper always saves again.
+
+        Args:
+            visualize: The ``visualize`` settings being written.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If custom labels would be ignored, hide the legend or
+                stop Datawrapper drawing the table.
+
+        Examples:
+            >>> TableChart(legend=TableLegend(custom_labels=["a"])).serialize_model()
+            Traceback (most recent call last):
+            ...
+            ValueError: legend custom_labels are only for a stepped heatmap. ...
+        """
+        if self.legend is None or (
+            self._lacks_copy()
+            and self._target_settings is None
+            and "heatmap" not in self.model_fields_set
+        ):
+            # With no legend, or an unread heatmap, there is nothing to compare.
+            return
+        sent = SettingsReader(visualize)
+        saved = (
+            SettingsReader(self.raw_metadata).section("visualize")
+            if self._target_settings is None
+            else SettingsReader(self._target_settings)
+        )
+        legend, old_legend = sent.section("legend"), saved.section("legend")
+        heatmap, old_heatmap = sent.section("heatmap"), saved.section("heatmap")
+        if legend.get_str("labels") != "custom":
+            return
+        texts = legend.get_list("customLabels") or []
+        defaults = TableLegend._defaults()
+        if heatmap.get_str("mode") != "discrete":
+            if texts and _differs(legend, old_legend, defaults, ("customLabels",)):
+                raise ValueError(
+                    "legend custom_labels are only for a stepped heatmap. On a "
+                    "smooth one use label_min, label_center and label_max."
+                )
+            return
+        label_keys = ("labels", "customLabels", "labelMin", "labelCenter", "labelMax")
+        if not texts:
+            if _differs(legend, old_legend, defaults, label_keys) or _differs(
+                heatmap, old_heatmap, TableHeatmap._defaults(), ("mode",)
+            ):
+                raise ValueError(
+                    "A stepped heatmap needs custom_labels, one for each step, for "
+                    "a legend with custom labels: without them Datawrapper draws no "
+                    "legend. label_min, label_center and label_max are for smooth "
+                    "heatmaps."
+                )
+            return
+        if not (
+            _differs(legend, old_legend, defaults)
+            or _differs(heatmap, old_heatmap, TableHeatmap._defaults())
+        ):
+            return
+        if heatmap.get_str("stops") == "pretty":
+            raise ValueError(
+                'legend custom_labels cannot be used with heatmap stops="pretty", '
+                "which picks the number of steps from the data. Use other stops or "
+                "custom_stops."
+            )
+        steps = _step_count(heatmap)
+        if steps is None:
+            return
+        hidden = legend.get_list("hideItems") or []
+        left_out = {int(str(item)) for item in hidden if str(item).isdecimal()}
+        if any(step not in left_out for step in range(len(texts), steps)):
+            raise ValueError(
+                f"legend has {len(texts)} custom_labels, but the heatmap can have "
+                f"{steps} steps. Give one label for each step: with too few, "
+                "Datawrapper draws no table rows at all."
+            )
+        if len(hidden) == len(texts):
+            raise ValueError(
+                "legend hide_items has as many entries as custom_labels, so "
+                "Datawrapper draws no legend. Give a label for every step, hidden "
+                "ones too."
+            )
 
     def _write_show_header(self, visualize: JsonObject) -> None:
         """Write the two settings that show or hide the header.
@@ -3346,6 +4614,16 @@ class TableChart(BaseChart):
                 if (number := _row_number(name, entry)) is not None
                 and isinstance(entry, dict)
             ]
+        heatmap = visualize.section("heatmap").as_dict()
+        init_data["heatmap"] = TableHeatmap.model_validate(
+            TableHeatmap.deserialize_model(heatmap), context=_FROM_DATAWRAPPER
+        )
+        legend = visualize.section("legend")
+        if legend.get_bool("enabled"):
+            init_data["legend"] = TableLegend.model_validate(
+                TableLegend.deserialize_model(legend.as_dict()),
+                context=_FROM_DATAWRAPPER,
+            )
         header = visualize.section("header").as_dict()
         init_data["header"] = TableHeader.model_validate(
             TableHeader.deserialize_model(header), context=_FROM_DATAWRAPPER
