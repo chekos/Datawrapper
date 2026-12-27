@@ -453,10 +453,10 @@ def test_a_column_with_nothing_set_is_an_empty_entry():
 
 def test_column_text_style_writes_only_what_is_set():
     """A column style is not filled out with defaults."""
-    style = TableTextStyle(bold=True, color=2, font_size=0.9)
+    style = TableTextStyle(bold=True, color="#000000", font_size=0.9)
     chart = TableChart(columns=[TableColumn(column="a", style=style)])
     assert columns_saved(chart) == {
-        "a": {"style": {"bold": True, "color": 2, "fontSize": 0.9}}
+        "a": {"style": {"bold": True, "color": "#000000", "fontSize": 0.9}}
     }
     assert loaded(saved(chart)).columns[0].style == style
 
@@ -679,7 +679,7 @@ def sent_requests() -> list[tuple[str, object]]:
 
 @responses.activate
 def test_updating_a_loaded_table_clears_columns_first():
-    """Clear, send the columns whole, then upload the data."""
+    """A removed column: clear, send the columns whole, then upload the data."""
     serve({"columns": {"a": {"width": 0.3}, "b": {"width": 0.4}}}, "a,b\n1,2\n")
     chart = TableChart.get("abc12", access_token="test-token")
     del chart.columns[0]
@@ -689,6 +689,36 @@ def test_updating_a_loaded_table_clears_columns_first():
         ("PATCH", {"b": {"width": 0.4}}),
         ("PUT", None),
     ]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda chart: None,
+        lambda chart: setattr(chart, "theme", "other"),
+        lambda chart: setattr(chart.columns[0], "width", 0.5),
+        lambda chart: chart.columns.append(TableColumn(column="b")),
+    ],
+)
+@responses.activate
+def test_nothing_is_cleared_when_nothing_saved_is_left_out(change):
+    """Adding or changing settings needs only the one request."""
+    serve({"columns": {"a": {"width": 0.3, "style": {"bold": True}}}}, "a,b\n1,2\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    change(chart)
+    chart.update()
+    assert CLEAR not in [body for _, body in sent_requests()]
+    assert [method for method, _ in sent_requests()] == ["PATCH", "PUT"]
+
+
+@responses.activate
+def test_removing_a_setting_deep_inside_a_column_clears():
+    """A missing name at any depth needs a clear."""
+    serve({"columns": {"a": {"style": {"bold": True, "italic": True}}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.columns[0].style.italic = None
+    chart.update()
+    assert sent_requests()[0] == ("PATCH", CLEAR)
 
 
 @responses.activate
@@ -749,39 +779,129 @@ def test_a_mistake_in_the_data_is_raised_before_anything_is_cleared(mocker):
     """Nothing is sent when the data cannot be written out."""
     serve({"columns": {"a": {}}}, "a\n1\n")
     chart = TableChart.get("abc12", access_token="test-token")
+    chart.columns.clear()
     mocker.patch.object(TableChart, "serialize_data", side_effect=TypeError("bad"))
     with pytest.raises(TypeError, match="bad"):
         chart.update()
     assert sent_requests() == []
 
 
-@responses.activate
-def test_a_failed_second_request_warns_and_can_be_run_again(caplog):
-    """The object keeps the columns, so calling ``update()`` again restores them."""
-    chart = TableChart(columns=[TableColumn(column="a", sortable=False)])
-    chart.chart_id = "abc12"
-    responses.add(responses.PATCH, CHART_URL, json={"id": "abc12"})
-    responses.add(responses.PATCH, CHART_URL, status=500)
-    responses.add(responses.PATCH, CHART_URL, json={"id": "abc12"})
-    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
-        chart.update(access_token="test-token")
-    assert "columns settings were cleared" in caplog.text
-    chart.update()
-    assert sent_requests()[-2:] == [
-        ("PATCH", CLEAR),
-        ("PATCH", {"a": {"sortable": False}}),
+def answer_writes(*statuses: int | Exception) -> None:
+    """Answer the settings requests in turn, before ``serve()`` can.
+
+    Args:
+        *statuses: For each request, its status code or the error it raises.
+
+    Returns:
+        None.
+
+    Examples:
+        ``answer_writes(200, 500)`` fails the second request.
+    """
+    for status in statuses:
+        if isinstance(status, Exception):
+            responses.add(responses.PATCH, CHART_URL, body=status)
+        else:
+            responses.add(
+                responses.PATCH, CHART_URL, status=status, json={"id": "abc12"}
+            )
+
+
+OLD_COLUMNS: JsonObject = {"a": {"width": 0.3}, "b": {"width": 0.4}}
+
+
+def patched() -> list[JsonObject]:
+    """Give the ``visualize`` settings of every settings request.
+
+    Returns:
+        The settings, in order.
+
+    Examples:
+        ``patched()[0]`` is ``{"columns": None}`` after clearing.
+    """
+    return [
+        json.loads(call.request.body)["metadata"]["visualize"]
+        for call in responses.calls
+        if call.request.method == "PATCH"
     ]
 
 
+@pytest.mark.parametrize(
+    ("put_back", "said"),
+    [(200, "settings saved before were sent back"), (500, "may still be empty")],
+)
 @responses.activate
-def test_a_failed_clear_sends_nothing_more():
-    """When clearing fails, the chart is untouched and the update stops."""
+def test_a_failed_save_after_a_clear_sends_the_old_settings_back(
+    put_back, said, caplog
+):
+    """One try to restore, and a warning that says how it went."""
+    answer_writes(200, 500, put_back)
+    serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    del chart.columns[0]
+    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
+        chart.update()
+    assert patched()[2:] == [{"columns": OLD_COLUMNS}]
+    assert said in caplog.text
+    assert ("PUT", None) not in sent_requests()
+
+
+@responses.activate
+def test_a_failed_save_with_nothing_saved_before_warns(caplog):
+    """A fresh object has nothing to send back; calling again saves."""
+    answer_writes(200, 500)
+    serve({}, "a\n1\n")
+    chart = TableChart(columns=[TableColumn(column="a", sortable=False)])
+    chart.chart_id = "abc12"
+    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
+        chart.update(access_token="test-token")
+    assert "may still be empty" in caplog.text
+    assert len(patched()) == 2
+    chart.update(access_token="test-token")
+    assert patched()[-1]["columns"] == {"a": {"sortable": False}}
+
+
+@responses.activate
+def test_the_call_after_a_failed_save_clears_again():
+    """A save that timed out may have been applied, so nothing is assumed."""
+    answer_writes(TimeoutError("slow"))
+    serve({"columns": {"a": {}}}, "a,b\n1,2\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.columns.append(TableColumn(column="b"))
+    with pytest.raises(TimeoutError):
+        chart.update()
+    del chart.columns[1]
+    chart.update()
+    assert patched()[1] == {"columns": None}
+
+
+@pytest.mark.parametrize("failure", [500, TimeoutError("slow")])
+@responses.activate
+def test_a_failed_clear_warns_and_sends_nothing_more(failure, caplog):
+    """The update stops, and the warning does not claim to know what happened."""
+    answer_writes(failure)
+    serve({}, "a\n1\n")
     chart = TableChart(columns=[TableColumn(column="a")])
     chart.chart_id = "abc12"
-    responses.add(responses.PATCH, CHART_URL, status=500)
-    with pytest.raises(FailedRequestError):
+    errors = (FailedRequestError, TimeoutError)
+    with caplog.at_level(logging.WARNING), pytest.raises(errors):
         chart.update(access_token="test-token")
+    assert "may or may not have been cleared" in caplog.text
     assert sent_requests() == [("PATCH", CLEAR)]
+
+
+@responses.activate
+def test_a_failed_data_upload_leaves_the_new_settings(caplog):
+    """Nothing is sent back and nothing claims the columns are gone."""
+    responses.add(responses.PUT, f"{CHART_URL}/data", status=500)
+    serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    del chart.columns[0]
+    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
+        chart.update()
+    assert patched() == [{"columns": None}, patched()[1]]
+    assert patched()[1]["columns"] == {"b": {"width": 0.4}}
+    assert "cleared" not in caplog.text
 
 
 def test_a_saved_entry_that_is_not_a_dictionary_still_loads():
@@ -789,3 +909,172 @@ def test_a_saved_entry_that_is_not_a_dictionary_still_loads():
     chart = loaded({"columns": {"a": None, "b": {"width": "wide"}}})
     assert columns_saved(chart) == {"b": {"width": "wide"}}
     assert loaded({"columns": []}).columns == []
+
+
+@pytest.mark.parametrize(
+    ("column", "message"),
+    [
+        (TableColumn(column="a"), "'a' more than once"),
+        (TableColumn(column="Typo"), "'Typo' is not in the data"),
+    ],
+)
+@responses.activate
+def test_a_column_added_in_place_is_checked_when_saved(column, message):
+    """``append`` skips the list's checks, so they run again before anything goes."""
+    serve({"columns": {"a": {"width": 0.3}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.columns.append(column)
+    with pytest.raises(ValueError, match=message):
+        chart.update()
+    assert sent_requests() == []
+
+
+@pytest.mark.parametrize("field", ["sort_by", "columns", "color_by"])
+def test_names_are_known_without_their_outer_spaces(field):
+    """Datawrapper trims header names, so the trimmed name is the one to give."""
+    data = pd.DataFrame({" book2": [1], "  ": [2]})
+
+    def build(name: str) -> TableChart:
+        """Build a table that names one column.
+
+        Args:
+            name: The column name to use.
+
+        Returns:
+            The chart.
+
+        Examples:
+            ``build("book2")``.
+        """
+        if field == "sort_by":
+            return TableChart(data=data, sort_by=name)
+        if field == "columns":
+            return TableChart(data=data, columns=[TableColumn(column=name)])
+        column = TableColumn(column="X.1", color_by=name)
+        return TableChart(data=data, columns=[column])
+
+    assert saved(build("book2"))
+    with pytest.raises(ValueError, match=r"Available columns: 'book2', 'X\.1'"):
+        build(" book2")
+
+
+@responses.activate
+def test_a_saved_name_with_spaces_never_blocks():
+    """Loading and saving do not compare what is saved with the data."""
+    visualize = {"sortBy": " a", "columns": {" a": {"customColorBy": " a"}}}
+    serve(visualize, " a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.update()
+    assert last_sent()["columns"] == visualize["columns"]
+
+
+@pytest.mark.parametrize(
+    "build",
+    [
+        lambda: TableTextStyle(color=1),
+        lambda: TableTextStyle(background=1),
+        lambda: TableColumn(column="a", border_left_color=1),
+        lambda: TableColumn(column="a", style={"color": 1}),
+        lambda: TableHeader(border_top_color=1),
+        lambda: TableHeader(border_bottom_color=1),
+    ],
+)
+def test_palette_numbers_are_refused_where_datawrapper_ignores_them(build):
+    """Only category and bar colors are looked up in the palette."""
+    with pytest.raises(ValidationError, match="only a text color"):
+        build()
+
+
+def test_saved_palette_numbers_load_and_stay():
+    """A number already on a chart is not a reason to fail or to rewrite it."""
+    visualize: JsonObject = {
+        "columns": {"a": {"borderLeftColor": 1, "style": {"color": 2}}},
+        "header": {
+            "borderTopColor": 3,
+            "borderBottomColor": 4,
+            "style": {"background": 5},
+        },
+    }
+    chart = loaded(deepcopy(visualize))
+    chart.columns[0].sortable = False
+    assert columns_saved(chart)["a"]["borderLeftColor"] == 1
+    assert columns_saved(chart)["a"]["style"] == {"color": 2}
+    header = saved(chart)["header"]
+    assert (header["borderTopColor"], header["borderBottomColor"]) == (3, 4)
+    assert header["style"]["background"] == 5
+
+
+@responses.activate
+def test_clearing_width_returns_the_column_to_automatic_width():
+    """``fixedWidth`` goes with the width."""
+    serve({"columns": {"a": {"width": 0.3, "fixedWidth": True}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.columns[0].width = None
+    assert chart.columns[0].fixed_width is None
+    chart.update()
+    assert patched() == [{"columns": None}, patched()[1]]
+    assert patched()[1]["columns"] == {"a": {}}
+
+
+@pytest.mark.parametrize("width", [0.0, -0.1, 1.5, 25.0])
+def test_a_new_width_outside_the_table_is_refused(width):
+    """A width is a share: above 0 and at most 1."""
+    with pytest.raises(ValidationError, match="above 0 and at most 1"):
+        TableColumn(column="a", width=width)
+    with pytest.raises(ValidationError, match="above 0 and at most 1"):
+        TableColumn(column="a").width = width
+
+
+def test_a_saved_width_outside_the_table_loads():
+    """What is saved is not checked."""
+    chart = loaded({"columns": {"a": {"width": 25}}})
+    assert columns_saved(chart) == {"a": {"width": 25}}
+
+
+@pytest.mark.parametrize(
+    "column",
+    [
+        TableColumn(column="a", background_colors={"x": "#000000"}, color_by=None),
+        TableColumn(column="a", use_category_colors=True, text_colors={"x": 1}),
+    ],
+)
+def test_colors_with_no_color_by_follow_the_column(column):
+    """Without a column to follow Datawrapper draws no colors."""
+    assert column.serialize_model()["customColorBy"] == "a"
+
+
+@pytest.mark.parametrize("empty", [[], {"__object": True}])
+def test_filling_an_empty_color_map_in_place_turns_colors_on(empty):
+    """Editing the map is as good as assigning it."""
+    entry = {"customColor": False, "customColorBackground": empty}
+    chart = loaded({"columns": {"a": entry}})
+    colors = chart.columns[0].background_colors
+    assert colors == {}
+    colors["x"] = "#000000"
+    assert columns_saved(chart)["a"] == {
+        "customColor": True,
+        "customColorBackground": {"x": "#000000"},
+        "customColorBy": "a",
+    }
+
+
+def test_editing_a_filled_color_map_leaves_the_switch_off():
+    """Colors switched off in the editor stay off."""
+    entry = {"customColor": False, "customColorBackground": {"x": "#000000"}}
+    chart = loaded({"columns": {"a": entry}})
+    assert chart.columns[0].background_colors is not None
+    chart.columns[0].background_colors["y"] = "#ffffff"
+    assert columns_saved(chart)["a"]["customColor"] is False
+
+
+@pytest.mark.parametrize("when", ["built", "assigned"])
+def test_a_switch_set_by_the_user_is_left_alone(when):
+    """An explicit off wins over a map filled in place."""
+    if when == "built":
+        column = TableColumn(column="a", use_category_colors=False, text_colors={})
+    else:
+        column = TableColumn(column="a", text_colors={})
+        column.use_category_colors = False
+    assert column.text_colors is not None
+    column.text_colors["x"] = "#000000"
+    assert column.serialize_model()["customColor"] is False
