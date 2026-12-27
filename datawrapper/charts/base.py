@@ -3,7 +3,7 @@ import warnings
 from collections.abc import Mapping
 from copy import deepcopy
 from functools import reduce
-from typing import Any, ClassVar, Literal, TypeVar
+from typing import Any, ClassVar, Literal, TypeVar, get_args
 
 import pandas as pd
 from IPython.display import IFrame
@@ -669,6 +669,15 @@ class BaseChart(BaseModel):
         visualize = metadata.section("visualize")
         sharing = visualize.section("sharing")
 
+        # Datawrapper looks up column formats by name and calls a column with a
+        # blank header "X.1", so a format saved under a blank name does nothing.
+        data_section = dict(metadata.section("data").as_dict())
+        column_format = data_section.get("column-format")
+        if isinstance(column_format, dict):
+            data_section["column-format"] = {
+                name: config for name, config in column_format.items() if name
+            }
+
         # Only what the API sent is copied. Pydantic fills in every other field
         # from its own default, so no default is repeated here.
         return drop_none(
@@ -680,9 +689,7 @@ class BaseChart(BaseModel):
                 "language": response.get_str("language"),
                 "forkable": response.get_bool("forkable"),
                 # Data transformations (but not the data itself)
-                "transformations": Transform.model_validate(
-                    metadata.section("data").as_dict()
-                ),
+                "transformations": Transform.model_validate(data_section),
                 # Description
                 "intro": describe.get_str("intro"),
                 "notes": metadata.section("annotate").get_str("notes"),
@@ -780,14 +787,12 @@ class BaseChart(BaseModel):
         """
         if hasattr(cls, "model_fields") and "chart_type" in cls.model_fields:
             field_info = cls.model_fields["chart_type"]
-            if hasattr(field_info.annotation, "__args__"):
-                assert field_info.annotation
-                allowed_types = field_info.annotation.__args__
-                if chart_type not in allowed_types:
-                    raise ValueError(
-                        f"Chart type mismatch: expected one of {allowed_types}, "
-                        f"got '{chart_type}'. Use BaseChart.get() or the correct chart class."
-                    )
+            allowed_types = get_args(field_info.annotation)
+            if allowed_types and chart_type not in allowed_types:
+                raise ValueError(
+                    f"Chart type mismatch: expected one of {allowed_types}, "
+                    f"got '{chart_type}'. Use BaseChart.get() or the correct chart class."
+                )
 
     @classmethod
     def get(
