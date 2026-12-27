@@ -67,6 +67,10 @@ class BaseChart(BaseModel):
     #: do). Such charts should be exported with ``height="auto"``.
     sizes_own_height: ClassVar[bool] = False
 
+    #: Reads the data of a chart loaded from Datawrapper. The text of the cells
+    #: is kept, because ``update()`` uploads that data again.
+    data_reader: ClassVar[ChartDataReader] = ChartDataReader(keep_text=True)
+
     model_config = ConfigDict(
         populate_by_name=True,
         arbitrary_types_allowed=True,
@@ -638,7 +642,7 @@ class BaseChart(BaseModel):
         """
         if isinstance(csv_data, pd.DataFrame):
             return csv_data
-        return ChartDataReader(keep_text=True).read(csv_data)
+        return cls.data_reader.read(csv_data)
 
     @classmethod
     def deserialize_model(cls, api_response: JsonObject) -> InitData:
@@ -815,9 +819,7 @@ class BaseChart(BaseModel):
 
         # Create a Datawrapper client instance. The chart's data is uploaded
         # again on update(), so the client keeps the text of the CSV it fetches.
-        client = Datawrapper(
-            access_token=token, data_reader=ChartDataReader(keep_text=True)
-        )
+        client = Datawrapper(access_token=token, data_reader=cls.data_reader)
 
         try:
             # Fetch chart metadata

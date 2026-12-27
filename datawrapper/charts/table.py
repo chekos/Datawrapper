@@ -4,9 +4,12 @@ This module holds :class:`TableChart` and the two small models that style its
 header, :class:`TableHeader` and :class:`TableTextStyle`.
 """
 
-from typing import ClassVar, Literal
+from typing import ClassVar, Literal, get_args
 
+import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart, JsonObject
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
@@ -16,6 +19,12 @@ ColorValue = str | int
 
 #: The border widths Datawrapper offers.
 BorderWidth = Literal["none", "1px", "2px", "3px"]
+
+#: Where the page buttons can sit.
+PagePosition = Literal["top", "bottom", "both"]
+
+#: The order of the sorted column.
+SortDirection = Literal["asc", "desc"]
 
 #: What Datawrapper draws in the header when a style setting is not saved.
 _HEADER_STYLE_DEFAULTS: JsonObject = {"bold": True, "italic": False, "fontSize": 1.1}
@@ -43,6 +52,47 @@ def _read_color(reader: SettingsReader, key: str) -> ColorValue | None:
     """
     value = reader.get_str(key)
     return reader.get_int(key) if value is None else value
+
+
+def _read_choice(
+    reader: SettingsReader, key: str, choices: tuple[str, ...]
+) -> str | None:
+    """Read a saved setting that takes one of a few words.
+
+    Args:
+        reader: The settings that hold the value.
+        key: The setting's name in Datawrapper's JSON.
+        choices: The words the setting takes.
+
+    Returns:
+        The word, or ``None`` when the saved value is not one of them.
+
+    Examples:
+        >>> reader = SettingsReader({"a": "asc", "b": ""})
+        >>> _read_choice(reader, "a", ("asc",)), _read_choice(reader, "b", ("asc",))
+        ('asc', None)
+    """
+    value = reader.get_str(key)
+    return value if value in choices else None
+
+
+def _read_border(reader: SettingsReader, key: str) -> str | None:
+    """Read a saved border width, where ``"0px"`` means no line.
+
+    Args:
+        reader: The header settings.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The width, or ``None`` when the saved value is not one Datawrapper offers.
+
+    Examples:
+        >>> _read_border(SettingsReader({"borderTop": "0px"}), "borderTop")
+        'none'
+    """
+    if reader.get_str(key) == "0px":
+        return "none"
+    return _read_choice(reader, key, get_args(BorderWidth))
 
 
 class TableTextStyle(BaseModel):
@@ -225,8 +275,10 @@ class TableHeader(BaseModel):
     def write(self, section: JsonObject) -> None:
         """Write the header into the saved settings, keeping what is not modelled.
 
-        A color or underline that this header does not set is removed, so
-        clearing it in code also clears it on the chart.
+        A saved color, background or underline that this header does not set is
+        written as ``False``, so clearing it in code also clears it on the chart.
+        Leaving the setting out would not: Datawrapper keeps what a save leaves
+        out.
 
         Args:
             section: The chart's saved ``header`` dictionary. It is changed in place.
@@ -237,15 +289,15 @@ class TableHeader(BaseModel):
         Examples:
             >>> section = {"style": {"color": "#000000", "new-setting": 1}}
             >>> TableHeader().write(section)
-            >>> "color" in section["style"], section["style"]["new-setting"]
+            >>> section["style"]["color"], section["style"]["new-setting"]
             (False, 1)
         """
         values = self.serialize_model()
         style = writable_section(section, "style")
         new_style = writable_section(values, "style")
         for key in _OPTIONAL_STYLE_KEYS:
-            if key not in new_style and isinstance(style.get(key), str | int):
-                del style[key]
+            if key not in new_style and style.get(key) is not None:
+                style[key] = False
         style.update(new_style)
         section.update(
             {key: value for key, value in values.items() if key != "style"},
@@ -272,9 +324,9 @@ class TableHeader(BaseModel):
                 "style": TableTextStyle.model_validate(
                     TableTextStyle.deserialize_model(style)
                 ),
-                "border_top": header.get_str("borderTop"),
+                "border_top": _read_border(header, "borderTop"),
                 "border_top_color": _read_color(header, "borderTopColor"),
-                "border_bottom": header.get_str("borderBottom"),
+                "border_bottom": _read_border(header, "borderBottom"),
                 "border_bottom_color": _read_color(header, "borderBottomColor"),
             }
         )
@@ -295,6 +347,9 @@ class TableChart(BaseChart):
 
     #: Tables size their own height from their rows
     sizes_own_height: ClassVar[bool] = True
+
+    #: A row's position matters in a table, so every row and cell is kept
+    data_reader: ClassVar[ChartDataReader] = ChartDataReader(exact=True)
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -336,7 +391,7 @@ class TableChart(BaseChart):
     )
 
     #: Where the page buttons sit
-    pagination_position: Literal["top", "bottom", "both"] = Field(
+    pagination_position: PagePosition = Field(
         default="top", description="Where the page buttons sit: top, bottom or both"
     )
 
@@ -368,7 +423,7 @@ class TableChart(BaseChart):
     )
 
     #: Whether the sorted column starts with its largest or its smallest value
-    sort_direction: Literal["asc", "desc"] = Field(
+    sort_direction: SortDirection = Field(
         default="desc",
         description="The order of the sorted column: asc (smallest first) or desc",
     )
@@ -460,6 +515,126 @@ class TableChart(BaseChart):
             return {**data, "sort_table": True}
         return data
 
+    # pydantic accepts any field as a keyword, so the keywords are passed on as is.
+    def __init__(self, **data: object) -> None:
+        """Build a table, checking that ``sort_by`` names a column of the data.
+
+        A sort column that matches the chart's saved settings is not checked, so
+        a chart read from Datawrapper always loads.
+
+        Args:
+            **data: The chart's fields.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If ``sort_by`` is not a column of ``data``.
+
+        Examples:
+            >>> TableChart(data=[{"a": 1}], sort_by="b")
+            Traceback (most recent call last):
+            ...
+            ValueError: sort_by column 'b' is not in the data. Available columns: 'a'.
+        """
+        super().__init__(**data)
+        saved = SettingsReader(self.raw_metadata).section("visualize")
+        if self.sort_by != saved.get_str("sortBy"):
+            self._check_sort_column(self.sort_by, self.data)
+
+    @staticmethod
+    def _check_sort_column(sort_by: object, data: object) -> None:
+        """Raise when the sort column is not one of the data's columns.
+
+        Nothing is checked when there is no sort column or no columns yet.
+
+        Args:
+            sort_by: The name of the sort column.
+            data: The chart's data, as a DataFrame or a list of rows.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If the column is not in the data.
+
+        Examples:
+            >>> TableChart._check_sort_column("a", [{"a": 1}])
+        """
+        if isinstance(data, pd.DataFrame):
+            columns = list(data.columns)
+        elif isinstance(data, list):
+            columns = list(
+                dict.fromkeys(k for row in data if isinstance(row, dict) for k in row)
+            )
+        else:
+            return
+        names = ChartDataReader.name_blank_columns([str(column) for column in columns])
+        if isinstance(sort_by, str) and names and sort_by not in names:
+            available = ", ".join(repr(name) for name in names)
+            raise ValueError(
+                f"sort_by column {sort_by!r} is not in the data. "
+                f"Available columns: {available}."
+            )
+
+    def create(
+        self, access_token: str | None = None, folder_id: int | None = None
+    ) -> "TableChart":
+        """Create the table in Datawrapper and remember what was saved there.
+
+        Args:
+            access_token: Optional Datawrapper API access token.
+            folder_id: Optional folder ID to create the chart in.
+
+        Returns:
+            Self, to enable method chaining.
+
+        Raises:
+            ValueError: If no access token is available or the answer is invalid.
+            FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> TableChart(title="Visitors").create()  # doctest: +SKIP
+        """
+        super().create(access_token=access_token, folder_id=folder_id)
+        self._remember_saved()
+        return self
+
+    def update(self, access_token: str | None = None) -> "TableChart":
+        """Update the table in Datawrapper and remember what was saved there.
+
+        Args:
+            access_token: Optional Datawrapper API access token.
+
+        Returns:
+            Self, to enable method chaining.
+
+        Raises:
+            ValueError: If no chart_id is set or no access token is available.
+            FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> TableChart.get("abc12").update()  # doctest: +SKIP
+        """
+        super().update(access_token=access_token)
+        self._remember_saved()
+        return self
+
+    def _remember_saved(self) -> None:
+        """Keep the settings just sent, so the next save can clear them.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart = TableChart(sort_by="a")
+            >>> chart._remember_saved()
+            >>> chart.raw_metadata["visualize"]["sortBy"]
+            'a'
+        """
+        sent = SettingsReader(self.serialize_model())
+        self.raw_metadata = sent.section("metadata").as_dict()
+
     def __setattr__(self, name: str, value: object) -> None:
         """Set a field, turning on ``sort_table`` when ``sort_by`` is given.
 
@@ -470,12 +645,20 @@ class TableChart(BaseChart):
         Returns:
             None.
 
+        Raises:
+            ValueError: If the new ``sort_by`` or ``data`` leaves the sort column
+                out of the data.
+
         Examples:
             >>> chart = TableChart()
             >>> chart.sort_by = "Name"
             >>> chart.sort_table
             True
         """
+        if name == "sort_by":
+            self._check_sort_column(value, self.data)
+        elif name == "data":
+            self._check_sort_column(self.sort_by, value)
         super().__setattr__(name, value)
         if name == "sort_by" and value is not None:
             super().__setattr__("sort_table", True)
@@ -518,7 +701,8 @@ class TableChart(BaseChart):
         if self.sort_by is not None:
             visualize["sortBy"] = self.sort_by
         elif isinstance(visualize.get("sortBy"), str):
-            del visualize["sortBy"]
+            # Leaving it out would not clear it: Datawrapper keeps the old value.
+            visualize["sortBy"] = None
 
         self._write_show_header(visualize)
         self.header.write(writable_section(visualize, "header"))
@@ -529,9 +713,9 @@ class TableChart(BaseChart):
         """Write the two settings that show or hide the header.
 
         Datawrapper hides the header when ``noHeader`` is true or ``showHeader``
-        is false. A new chart gets both. A loaded chart whose saved settings
-        already say what ``show_header`` says is left as it was saved, since the
-        editor itself saves ``noHeader`` true beside ``showHeader`` true.
+        is false. A shown header always gets both, because Datawrapper keeps
+        whichever one a save leaves out. A hidden header whose saved settings
+        already hide it is left as it was saved.
 
         Args:
             visualize: The ``visualize`` settings being written. Changed in place.
@@ -546,9 +730,7 @@ class TableChart(BaseChart):
             {'showHeader': False, 'noHeader': True}
         """
         saved = SettingsReader(self.raw_metadata).section("visualize")
-        if (saved.has("showHeader") or saved.has("noHeader")) and (
-            self._header_is_shown(saved) == self.show_header
-        ):
+        if not self.show_header and not self._header_is_shown(saved):
             return
         visualize["showHeader"] = self.show_header
         visualize["noHeader"] = not self.show_header
@@ -578,7 +760,8 @@ class TableChart(BaseChart):
 
         A setting that is missing, ``null`` or the wrong kind of value is left
         out, so the field keeps its default. Old ways of saving a setting are
-        read too: ``pagination`` as true or false, and ``false`` for "no color".
+        read too: ``pagination`` as true or false, ``false`` for "no color" and a
+        ``"0px"`` border for no line.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -611,12 +794,16 @@ class TableChart(BaseChart):
             drop_none(
                 {
                     "pagination": pages.get_bool("enabled") if paged is None else paged,
-                    "pagination_position": pages.get_str("position"),
+                    "pagination_position": _read_choice(
+                        pages, "position", get_args(PagePosition)
+                    ),
                     "per_page": None if per_page is None else int(per_page),
                     "searchable": visualize.get_bool("searchable"),
                     "sort_table": sort_table,
                     "sort_by": sort_by,
-                    "sort_direction": visualize.get_str("sortDirection"),
+                    "sort_direction": _read_choice(
+                        visualize, "sortDirection", get_args(SortDirection)
+                    ),
                     "show_rank": visualize.get_bool("showRank"),
                     "striped": visualize.get_bool("striped"),
                     "compact_mode": visualize.get_bool("compactMode"),

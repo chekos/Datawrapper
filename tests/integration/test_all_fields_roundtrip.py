@@ -116,6 +116,8 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
         MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
     ],
 }
+# The sort column has to be one of DATA's columns.
+CLASS_VALUE_OVERRIDES[("TableChart", "sort_by")] = "b"
 CLASS_VALUE_OVERRIDES[("TableChart", "header")] = TableHeader(
     style=TableTextStyle(
         bold=False,

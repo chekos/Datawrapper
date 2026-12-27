@@ -28,6 +28,10 @@ chart.create()
 
 A table takes any set of columns. Each column of your data is a column of the table, and each row is a row, in the order you give them until the table is sorted. The column names become the header.
 
+A table loaded with `get_chart()` keeps every row, blank ones too, and the text of every cell. A column is read as numbers only when they write back as the same text, so a column holding `Inf` or `20.50` is read as text, and a column of whole numbers with empty cells has pandas' `Int64` type.
+
+`sort_by` must name a column of your data.
+
 Set `first_row_is_header` when the first row of the data is a second row of column names.
 
 ## Key settings

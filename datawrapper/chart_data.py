@@ -35,6 +35,12 @@ class ChartDataReader:
             "10" as "10.0" next to a blank cell); the chart draws the same.
             ``BaseChart.get()`` uses it, because ``update()`` uploads the data it
             read.
+        exact: Keep every row and every cell exactly as written, for data where
+            a row's position matters, such as a table's. A blank line is read as
+            a row of empty cells, and a column becomes numeric only when every
+            cell writes back as the same text ("Inf" and "20.50" stay text). A
+            whole-number column with empty cells is read as ``Int64``. It takes
+            the place of ``keep_text``.
         sniff_lines: How many lines from the start of the data are looked at when
             guessing the delimiter. Large data is not read in full for this.
 
@@ -47,6 +53,9 @@ class ChartDataReader:
         >>> keeping = ChartDataReader(keep_text=True)
         >>> keeping.read("Code,Value\n05001,3\n")["Code"].tolist()
         ['05001']
+        >>> exact = ChartDataReader(exact=True)
+        >>> exact.read("Year,Rate\n\n2020,Inf\n")["Rate"].tolist()
+        [nan, 'Inf']
     """
 
     #: The delimiters Datawrapper accepts for chart data.
@@ -59,6 +68,7 @@ class ChartDataReader:
     )
 
     keep_text: bool = False
+    exact: bool = False
     sniff_lines: int = 1000
 
     def read(self, text: str) -> pd.DataFrame:
@@ -77,7 +87,7 @@ class ChartDataReader:
 
         Returns:
             The data as a DataFrame, with types inferred by pandas, or with the
-            text kept when ``keep_text`` is true.
+            text kept when ``keep_text`` or ``exact`` is true.
 
         Raises:
             pandas.errors.ParserError: If ``text`` cannot be split into rows.
@@ -95,7 +105,11 @@ class ChartDataReader:
         if not text.strip():
             return pd.DataFrame()
         sep = self.guess_delimiter(text)
-        if self.keep_text:
+        if self.exact:
+            # Blank lines before the header are not rows of the data.
+            text = text.lstrip("\r\n")
+            df = self._read_exact(text, sep)
+        elif self.keep_text:
             df = self._read_keeping_text(text, sep)
         else:
             df = pd.read_csv(StringIO(text), sep=sep)
@@ -147,6 +161,69 @@ class ChartDataReader:
                     else df[column].astype(float)
                 )
         return df
+
+    def _read_exact(self, text: str, sep: str) -> pd.DataFrame:
+        r"""Read every row and cell as written.
+
+        Args:
+            text: The chart data, starting with its header row.
+            sep: The delimiter of ``text``.
+
+        Returns:
+            The data as a DataFrame, with a row for every line after the header
+            (blank ones too). A column is numeric only if writing it out gives
+            back the same text.
+
+        Raises:
+            pandas.errors.EmptyDataError: If ``text`` has no data.
+            pandas.errors.ParserError: If ``text`` cannot be split into rows.
+
+        Examples:
+            >>> df = ChartDataReader()._read_exact("N,M\n1,1.50\n\n2,2\n", ",")
+            >>> str(df["N"].dtype), df["M"].tolist()
+            ('Int64', ['1.50', nan, '2'])
+        """
+        df = pd.read_csv(
+            StringIO(text),
+            sep=sep,
+            dtype=str,
+            keep_default_na=False,
+            na_values=[""],
+            skip_blank_lines=False,
+        )
+        for column in df.columns:
+            numbers = self._as_numbers(df[column].dropna())
+            if numbers is None:
+                continue
+            if len(numbers) < len(df) and numbers.dtype == "int64":
+                # A plain integer column cannot hold an empty cell.
+                numbers = numbers.astype("Int64")
+            df[column] = numbers.reindex(df.index)
+        return df
+
+    @staticmethod
+    def _as_numbers(values: pd.Series) -> pd.Series | None:
+        """Turn text into numbers, only if the numbers write back as that text.
+
+        Args:
+            values: The cells of a column that are not empty.
+
+        Returns:
+            The numbers, or ``None`` when any cell would be written differently.
+
+        Examples:
+            >>> ChartDataReader._as_numbers(pd.Series(["1.5", "2.0"])).tolist()
+            [1.5, 2.0]
+            >>> ChartDataReader._as_numbers(pd.Series(["Inf"])) is None
+            True
+        """
+        numbers = pd.Series(pd.to_numeric(values, errors="coerce"))
+        if values.empty or numbers.isna().any():
+            return None
+        if not pd.api.types.is_integer_dtype(numbers):
+            # astype(float) parses long decimals exactly; to_numeric may not.
+            numbers = pd.Series(values.astype(float))
+        return numbers if numbers.astype(str).tolist() == values.tolist() else None
 
     def _written_headers(self, text: str, sep: str) -> list[str]:
         r"""Read what the header row of the data says.

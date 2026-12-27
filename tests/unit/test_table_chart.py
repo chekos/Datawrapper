@@ -1,11 +1,16 @@
 """Each rule of the table class, checked on the settings it saves."""
 
+import csv as csv_module
+import json
 import warnings
+from io import StringIO
 
 import pandas as pd
 import pytest
+import responses
 from pydantic import ValidationError
 
+from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts import TableChart, TableHeader, TableTextStyle
 from datawrapper.charts.base import JsonObject
 from tests.utils.roundtrip import build_chart, load_sample, sample_names
@@ -81,14 +86,14 @@ def test_old_paging_spelling_loads_and_saves_the_current_form(old):
 
 
 def test_false_color_means_no_color():
-    """Old charts save ``false`` for no color; it is not written back."""
+    """Old charts save ``false`` for no color; it stays ``false``."""
     chart = loaded(
         {"header": {"style": {"bold": True, "color": False, "background": False}}}
     )
     assert chart.header.style.color is None
     style = saved(chart)["header"]["style"]
-    assert "color" not in style
-    assert "background" not in style
+    assert style["color"] is False
+    assert style["background"] is False
 
 
 def test_sort_by_turns_sorting_on():
@@ -113,11 +118,11 @@ def test_loading_does_not_turn_sorting_on(extra):
     assert saved(chart)["sortTable"] is False
 
 
-def test_clearing_sort_by_removes_it():
-    """``sort_by = None`` also clears the saved setting."""
+def test_clearing_sort_by_sends_null():
+    """A missing key keeps the old value on the server, so ``null`` is sent."""
     chart = loaded({"sortBy": "a", "sortTable": True})
     chart.sort_by = None
-    assert "sortBy" not in saved(chart)
+    assert saved(chart)["sortBy"] is None
 
 
 @pytest.mark.parametrize("shown", [True, False])
@@ -169,16 +174,21 @@ def test_header_accepts_a_dictionary():
     assert saved(chart)["header"]["borderTop"] == "1px"
 
 
-def test_clearing_a_header_color_removes_it():
-    """A color set to ``None`` does not come back from the loaded settings."""
-    chart = loaded({"header": {"style": {"color": "#000000", "underline": True}}})
-    chart.header.style.color = None
-    chart.header.style.underline = None
-    assert saved(chart)["header"]["style"] == {
-        "bold": True,
-        "italic": False,
-        "fontSize": 1.1,
-    }
+def test_clearing_a_header_style_sends_false():
+    """A missing key keeps the old value on the server, so ``false`` is sent."""
+    old = {"color": 0, "background": "#ffffff", "underline": True}
+    chart = loaded({"header": {"style": dict(old)}})
+    for name in old:
+        setattr(chart.header.style, name, None)
+    style = saved(chart)["header"]["style"]
+    assert [style[name] for name in old] == [False, False, False]
+
+
+def test_new_table_sends_nothing_to_clear():
+    """A table that never had a setting does not send a value to clear it."""
+    visualize = saved(TableChart())
+    assert "sortBy" not in visualize
+    assert not {"color", "background", "underline"} & set(visualize["header"]["style"])
 
 
 def test_unknown_border_width_is_rejected():
@@ -220,3 +230,169 @@ def test_loading_and_changing_one_setting_leaves_the_rest(name):
     original = metadata["metadata"]["visualize"]
     for key in ("columns", "rows", "heatmap", "legend"):
         assert after.get(key) == original.get(key)
+
+
+CHART_URL = "https://api.datawrapper.de/v3/charts/abc12"
+
+
+def rows_of(text: str, delimiter: str) -> list[list[str]]:
+    """Split CSV text into rows as wide as the header.
+
+    A short or blank line has empty cells where nothing was written.
+
+    Args:
+        text: The CSV text.
+        delimiter: Its delimiter.
+
+    Returns:
+        The rows, the header first.
+
+    Examples:
+        ``rows_of("a,b\\n\\n", ",")`` is ``[["a", "b"], ["", ""]]``.
+    """
+    rows = list(csv_module.reader(StringIO(text), delimiter=delimiter))
+    return [row + [""] * (len(rows[0]) - len(row)) for row in rows]
+
+
+def serve(visualize: JsonObject, data: str) -> None:
+    """Answer the requests that load and update a table.
+
+    Args:
+        visualize: The saved ``visualize`` settings.
+        data: The saved CSV text.
+
+    Returns:
+        None.
+
+    Examples:
+        ``serve({}, "a\\n1\\n")`` inside ``@responses.activate``.
+    """
+    metadata = {"visualize": visualize}
+    chart = {"id": "abc12", "type": "tables", "title": "t", "metadata": metadata}
+    responses.add(responses.GET, CHART_URL, json=chart)
+    responses.add(
+        responses.GET,
+        f"{CHART_URL}/data",
+        body=data,
+        content_type="text/csv; charset=utf-8",
+    )
+    responses.add(responses.PUT, f"{CHART_URL}/data", status=204)
+    responses.add(responses.PATCH, CHART_URL, json=chart)
+
+
+def last_sent() -> JsonObject:
+    """Give the ``visualize`` settings of the latest update.
+
+    Returns:
+        The settings as they were sent.
+
+    Examples:
+        ``last_sent()["noHeader"]`` after ``chart.update()``.
+    """
+    body = [c.request.body for c in responses.calls if c.request.method == "PATCH"]
+    return json.loads(body[-1])["metadata"]["visualize"]
+
+
+@pytest.mark.parametrize("name", sample_names("table"))
+@responses.activate
+def test_data_of_a_loaded_table_is_uploaded_unchanged(name):
+    """Every row and cell comes back, including blank rows and text like "Inf"."""
+    metadata, text = load_sample("table", name)
+    serve(metadata["metadata"]["visualize"], text)
+    chart = TableChart.get("abc12", access_token="test-token")
+    uploaded = chart.serialize_data()
+    delimiter = ChartDataReader().guess_delimiter(text)
+    assert rows_of(uploaded, ",") == rows_of(text, delimiter)
+
+
+@responses.activate
+def test_loaded_table_keeps_blank_rows_and_useful_types():
+    """A blank row stays a row, and number columns are still numbers."""
+    serve({}, "year,rate,x\n\n1976,1.5,Inf\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    assert chart.data["year"].tolist() == [pd.NA, 1976]
+    assert chart.data["rate"].dtype == float
+    assert chart.serialize_data() == "year,rate,x\n,,\n1976,1.5,Inf\n"
+
+
+@responses.activate
+def test_showing_the_header_again_on_the_same_object():
+    """``noHeader: false`` is sent even though the loaded chart never had it."""
+    serve({"showHeader": True}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    for shown in (False, True, False):
+        chart.show_header = shown
+        chart.update()
+        assert last_sent()["showHeader"] is shown
+        assert last_sent()["noHeader"] is not shown
+
+
+@responses.activate
+def test_hiding_the_header_again_on_the_same_object():
+    """A table loaded hidden can be shown and then hidden again."""
+    serve({"showHeader": False, "noHeader": True}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    for shown in (True, False):
+        chart.show_header = shown
+        chart.update()
+        assert last_sent()["noHeader"] is not shown
+
+
+@responses.activate
+def test_a_new_table_can_clear_what_it_saved():
+    """Settings sent by ``create()`` are cleared by a later ``update()``."""
+    serve({}, "a\n1\n")
+    responses.add(responses.POST, CHART_URL.rsplit("/", 1)[0], json={"id": "abc12"})
+    chart = TableChart(
+        data=[{"a": 1}],
+        sort_by="a",
+        header=TableHeader(style=TableTextStyle(color="#000000")),
+    )
+    chart.create(access_token="test-token")
+    chart.sort_by = None
+    chart.header.style.color = None
+    chart.update()
+    assert last_sent()["sortBy"] is None
+    assert last_sent()["header"]["style"]["color"] is False
+
+
+@pytest.mark.parametrize(
+    "data", [pd.DataFrame({"a": [1], "b": [2]}), [{"a": 1}, {"b": 2}]]
+)
+def test_unknown_sort_column_is_rejected(data):
+    """A typo in ``sort_by`` raises and lists the columns there are."""
+    message = "'Typo' is not in the data. Available columns: 'a', 'b'"
+    with pytest.raises(ValueError, match=message):
+        TableChart(data=data, sort_by="Typo")
+    chart = TableChart(data=data)
+    with pytest.raises(ValueError, match=message):
+        chart.sort_by = "Typo"
+    assert chart.sort_by is None
+    chart.sort_by = "b"
+    with pytest.raises(ValueError, match="'b' is not in the data"):
+        chart.data = pd.DataFrame({"a": [1]})
+
+
+@responses.activate
+def test_a_saved_sort_column_missing_from_the_data_still_loads():
+    """Loading never fails on what is already saved."""
+    serve({"sortBy": "gone", "sortTable": True}, "a\n1\n")
+    assert TableChart.get("abc12", access_token="test-token").sort_by == "gone"
+
+
+@pytest.mark.parametrize(
+    ("visualize", "field", "value"),
+    [
+        ({"sortDirection": ""}, "sort_direction", "desc"),
+        ({"pagination": {"position": ""}}, "pagination_position", "top"),
+    ],
+)
+def test_wrong_saved_words_are_left_out(visualize, field, value):
+    """A saved value the field does not take gives the default."""
+    assert getattr(loaded(visualize), field) == value
+
+
+@pytest.mark.parametrize(("width", "read"), [("0px", "none"), ("9px", "2px")])
+def test_wrong_saved_border_widths_load(width, read):
+    """``"0px"`` is no line, and an unknown width gives the default."""
+    assert loaded({"header": {"borderBottom": width}}).header.border_bottom == read
