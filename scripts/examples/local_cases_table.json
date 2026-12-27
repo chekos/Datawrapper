@@ -1,0 +1,16 @@
+{
+  "chart_type": "tables",
+  "csv": "Country,Region,2010,2020,Change\n:de: Germany,Europe,14,12,-2.5\n:br: Brazil,Americas,18,30,8\n:jp: Japan,Asia,15,14,-1\n:us: United States,Americas,44,49,5.25\n",
+  "baseline": {},
+  "cases": {
+    "nothing added": {},
+    "striped rows": {"striped": true},
+    "bars in Change": {"columns": {"Change": {"showAsBar": true}}},
+    "slim bars": {"columns": {"Change": {"showAsBar": true, "barStyle": "slim"}}},
+    "sortBy without sortTable": {"sortBy": "Change"},
+    "flags": {"columns": {"Country": {"replaceFlags": true}}}
+  },
+  "compare_with": {
+    "slim bars": "bars in Change"
+  }
+}
