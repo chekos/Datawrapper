@@ -244,6 +244,20 @@ loading. It is meant for people adding or changing chart classes.
    :members:
    :show-inheritance:
 
+Table Header
+------------
+.. currentmodule:: datawrapper.charts
+
+These style the header row of a :class:`TableChart`.
+
+.. autoclass:: TableHeader
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TableTextStyle
+   :members:
+   :show-inheritance:
+
 Column Format
 -------------
 .. currentmodule:: datawrapper.charts.models

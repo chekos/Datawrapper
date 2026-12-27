@@ -1,0 +1,1235 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "column-format": {
+              "1st": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "2nd": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "3rd": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "4th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "5th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "6th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "7th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "8th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "9th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "10th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "11th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "12th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "13th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "14th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "15th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "16th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "17th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "18th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "19th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "20th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "21st": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "22nd": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "23rd": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "24th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "25th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "26th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "27th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "28th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "29th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "30th": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "31st": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Month": {
+                "type": "text",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Total": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": " km",
+                "number-format": "-",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Apple Health App",
+            "source-url": "",
+            "intro": "To reach my goal of running 1000 km in 2023, I had to consistently run about 84 km per month.",
+            "byline": "Alexander Käßner, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false,
+            "computed-columns": []
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/gh6Qj",
+              "auto": false
+            },
+            "rows": {
+              "row--1": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              },
+              "row-11": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false,
+                  "background": "#e0e0e0"
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#aaaaaa",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              }
+            },
+            "header": {
+              "style": {
+                "bold": true,
+                "italic": false,
+                "fontSize": 1.1
+              },
+              "borderTop": "none",
+              "borderBottom": "2px",
+              "borderTopColor": "#333333",
+              "borderBottomColor": "#333333"
+            },
+            "legend": {
+              "size": 258,
+              "title": "",
+              "labels": "ranges",
+              "enabled": true,
+              "reverse": false,
+              "labelMax": "high",
+              "labelMin": "low",
+              "position": "below",
+              "hideItems": [],
+              "showTitle": true,
+              "interactive": false,
+              "labelCenter": "medium",
+              "labelFormat": "0",
+              "customLabels": [
+                "Group A",
+                "Group B",
+                "Group C",
+                "Group D",
+                "Group E"
+              ]
+            },
+            "x-grid": "off",
+            "y-grid": "on",
+            "columns": {
+              "1": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "2": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "3": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "4": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "5": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "6": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "7": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "8": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "9": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "10": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "11": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "12": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "13": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "14": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "15": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "16": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "17": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "18": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "19": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "20": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "21": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "22": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "23": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "24": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "25": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "26": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "27": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "28": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "29": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "30": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "31": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                },
+                "sortable": false,
+                "showAsBar": false,
+                "fixedWidth": false,
+                "customColor": false,
+                "customColorBy": "Month"
+              },
+              "1st": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "2nd": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "3rd": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "4th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "5th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "6th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "7th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "8th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "9th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "10th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "11th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "12th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "13th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "14th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "15th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "16th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "17th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "18th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "19th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "20th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "21st": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "22nd": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "23rd": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "24th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "25th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "26th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "27th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "28th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "29th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "30th": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "31st": {
+                "format": "0.[0]",
+                "heatmap": {
+                  "enabled": true
+                }
+              },
+              "Month": {
+                "style": {
+                  "bold": true,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false,
+                  "background": "#ffffff"
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              },
+              "Total": {
+                "style": {
+                  "bold": false,
+                  "color": "#858585",
+                  "italic": true,
+                  "fontSize": 0.9,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0.0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": 0,
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "left",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": "Month",
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#c4c4c4",
+                "customColorText": {
+                  "__object": true
+                },
+                "customBarColorBy": 0,
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {
+                  "__object": true
+                }
+              }
+            },
+            "heatmap": {
+              "map": {},
+              "mode": "discrete",
+              "stops": "custom",
+              "colors": [
+                {
+                  "color": "#fff4f0",
+                  "position": 0
+                },
+                {
+                  "color": "#ffd1be",
+                  "position": 0.25
+                },
+                {
+                  "color": "#ffab8a",
+                  "position": 0.5
+                },
+                {
+                  "color": "#ff824f",
+                  "position": 0.75
+                },
+                {
+                  "color": "#ff4900",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "hideValues": true,
+              "customStops": [
+                null,
+                "1",
+                "4",
+                "7",
+                "10",
+                null,
+                "",
+                "",
+                ""
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "valueTooltips": true,
+              "categoryLabels": {}
+            },
+            "perPage": 20,
+            "scale-y": "linear",
+            "striped": false,
+            "labeling": "right",
+            "markdown": false,
+            "noHeader": true,
+            "overlays": [],
+            "showRank": false,
+            "sortTable": false,
+            "base-color": 0,
+            "pagination": {
+              "enabled": true,
+              "position": "top"
+            },
+            "searchable": false,
+            "showHeader": true,
+            "compactMode": true,
+            "line-dashes": {},
+            "line-widths": {},
+            "label-colors": false,
+            "label-margin": 0,
+            "line-symbols": false,
+            "custom-colors": {},
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "sortDirection": "desc",
+            "x-tick-format": "auto",
+            "y-grid-format": "auto",
+            "y-grid-labels": "auto",
+            "chart-type-set": true,
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "mobileFallback": false,
+            "connector-lines": true,
+            "line-symbols-on": "both",
+            "mergeEmptyCells": false,
+            "firstRowIsHeader": false,
+            "text-annotations": [],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [],
+            "line-symbols-size": 3.5,
+            "line-value-labels": false,
+            "range-annotations": [],
+            "line-symbols-shape": "circle",
+            "y-grid-label-align": "left",
+            "firstColumnIsSticky": true,
+            "line-symbols-opacity": 1,
+            "line-symbols-shape-multiple": {}
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 472,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 158.75,
+              "border": {
+                "width": 0
+              },
+              "height": 129.646,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"One year of consistent running\" aria-label=\"Table\" id=\"datawrapper-chart-gh6Qj\" src=\"https://datawrapper.dwcdn.net/gh6Qj/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"One year of consistent running\" aria-label=\"Table\" id=\"datawrapper-chart-gh6Qj\" src=\"https://datawrapper.dwcdn.net/gh6Qj/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-gh6Qj\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/gh6Qj/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-gh6Qj\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/gh6Qj/full.png\" alt=\"One year of consistent running (Table)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 377
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "One year of consistent running",
+        "publicId": "gh6Qj",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "gh6Qj",
+        "type": "tables",
+        "lastEditStep": 5,
+        "publishedAt": "2025-06-12T08:46:24.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:43:10.000Z",
+        "lastModifiedAt": "2026-06-05T05:51:23.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Month;1st;2nd;3rd;4th;5th;6th;7th;8th;9th;10th;11th;12th;13th;14th;15th;16th;17th;18th;19th;20th;21st;22nd;23rd;24th;25th;26th;27th;28th;29th;30th;31st;Total\nJan;0;8.97958;0;11.4324;0;3.27183;0;0;11.3812;0;0;0;0;0;0;11.4414;3.25391;0;0;8.68219;0;0;0;8.856;6.94703;8.84385;0;0;0;0;0;83.08939\nFeb;0;3.28186;0;0;1.95962;9.02705;0;3.76342;0;0;0;0;11.3105;0;3.22625;6.82975;0;10.275;0;8.98449;3.29823;0;3.27512;9.02059;0;0;11.0918;1.5725;;;;86.91618\nMar;0;11.0143;0;0;0.652024;0;0;0;10.946;0;0;0;0;0;0;0;0;0;0;9.20059;0;9.01739;0;0;0;0;0;0;0;0;8.108443;48.938747\nApr;0;0;11.4071;3.26754;11.3776;3.26022;0;0;11.0279;0;3.30265;11.4222;3.23818;0;0;0;11.4891;0;3.28784;3.21934;8.38231;0;0;3.22693;12.2812;3.25554;11.4297;0;0;8.43466;;123.31001\nMay;0;0;0;0;0;0;0;3.25112;0;8.50924;0;0;0;0;3.22365;11.5372;0;11.1074;3.23684;0;0;6.28331;3.22641;10.7809;0;10.0463;0;0;6.2834;3.23772;12.3281;93.05159\nJun;3.26942;0;8.37743;0;8.95325;3.11595;9.64427;1.62922;0;0;0;9.66021;3.16484;10.8599;3.35899;0;0;0;11.3595;0;7.12439;3.26202;0;0;0;11.7673;3.27359;10.887;0;0;;109.70728\nJul;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;3.22861;0;0;0;0;0;0;8.59201;0;9.99067;0;1.44616;0;10.6571;33.91455\nAug;0;8.62979;0;0;0;5.84533;3.24229;11.3669;2.533678;0;0;0;0;10.0407;1.61239;11.3725;3.27202;0;0;0;0;1.63233;11.3997;2.66838;8.7393;0;0;3.33206;0;9.08215;3.19331;97.962828\nSep;0;9.94469;0;0;11.4099;3.2311;5.97984;0;5.2042;0;3.20795;11.398;0;3.18212;0;0;6.84138;3.25875;11.4315;5.4527;1.63189;0;0;0;3.25765;10.0359;2.75608;7.34226;0;0;;105.56591\nOct;0;0;6.08235;0;0;11.3619;0;0;0;0;9.00029;1.727615;0;0;0;0;8.95121;3.06794;0;0;0;0;11.3065;0;9.78741;0;0;0;0;10.8125;1.70227;73.799985\nNov;6.30596;0;0;1.59814;0;0;0;0;0;0;0;0;0;6.93924;3.21329;8.98435;0;0;8.99602;0;11.3791;0;3.21742;0;0;11.5049;0;0;11.3984;0;;73.53682\nDec;0;0;0;8.99903;0;9.08347;0;3.21382;0;0;0;0;0;0;;;;;;;;;;;;;;;;;;21.29632\n"
+}

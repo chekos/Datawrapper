@@ -53,6 +53,7 @@ from datawrapper.charts.split_bar import (
     SplitBarRangeAnnotation,
     SplitBarTextAnnotation,
 )
+from datawrapper.charts.table import TableHeader, TableTextStyle
 from tests.registry import CLASSES
 
 CHART_CLASSES: list[type[BaseChart]] = CLASSES
@@ -115,6 +116,20 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
         MultipleColumnRangeAnnotation(id="temp-0", type="x", x0="2019", x1="2020")
     ],
 }
+CLASS_VALUE_OVERRIDES[("TableChart", "header")] = TableHeader(
+    style=TableTextStyle(
+        bold=False,
+        italic=True,
+        underline=True,
+        color="#123456",
+        background=2,
+        font_size=1.5,
+    ),
+    border_top="1px",
+    border_top_color="#654321",
+    border_bottom="3px",
+    border_bottom_color=1,
+)
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "panel_sort_indexes")] = {"b": 1, "c": 0}
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "area_fill")] = MultipleLineAreaFill(
     enabled=True, to="c", color="#123456", opacity=0.5

@@ -21,6 +21,7 @@ from datawrapper.charts import (
     ScatterPlot,
     SplitBarChart,
     StackedBarChart,
+    TableChart,
     WaterfallChart,
 )
 from datawrapper.charts.base import BaseChart
@@ -38,6 +39,7 @@ from datawrapper.charts.base import BaseChart
         ArrowChart,
         DotPlot,
         ElectionDonutChart,
+        TableChart,
     ],
 )
 def test_self_sizing_charts(chart_class):

@@ -84,6 +84,11 @@ V = "metadata.visualize."
 # series, column or panel, not a different setting, so the keys fold to ``*``.
 DYNAMIC_MAPS: dict[str, str] = {
     V + "lines": "one entry per series name",
+    V + "columns": "one entry per table column name",
+    V + "rows": "one entry per table row",
+    V + "columns.*.customColorBackground": "one color per category value",
+    V + "columns.*.customColorText": "one color per category value",
+    V + "columns.*.customColorBarBackground": "one color per category value",
     V + "color-category.map": "one color per category value",
     V + "color-category.categoryLabels": "one label per category value",
     V + "color-key": "one legend entry per series name",

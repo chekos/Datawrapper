@@ -1,0 +1,1285 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "mHH4XrEwD8",
+                "row": 0,
+                "time": 1558018246978,
+                "value": "yaya",
+                "column": 8,
+                "ignored": false
+              },
+              {
+                "id": "PXWebdWZ_W",
+                "row": 0,
+                "time": 1558019288929,
+                "value": "German party",
+                "column": 2,
+                "ignored": false
+              },
+              {
+                "id": "16clyvkauu",
+                "row": 0,
+                "time": 1558019294568,
+                "value": "latest poll result",
+                "column": 5,
+                "ignored": false
+              },
+              {
+                "id": "7Z23YH3y9U",
+                "row": 0,
+                "time": 1558019305124,
+                "value": "Elected MEPs 2014",
+                "column": 6,
+                "ignored": false
+              },
+              {
+                "id": "BmQaIxxHcu",
+                "row": 1,
+                "time": 1631727339697,
+                "value": "![](https://upload.wikimedia.org/wikipedia/commons/c/cb/Amsterdam_%28NL%29%2C_Anne-Frank-Huis_--_2015_--_7185.jpg)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/sDwWXRU.png)"
+              },
+              {
+                "id": "3HvoMib27b",
+                "row": 1,
+                "time": 1631727353264,
+                "value": "![](https://i.imgur.com/sDwWXRU.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://upload.wikimedia.org/wikipedia/commons/c/cb/Amsterdam_%28NL%29%2C_Anne-Frank-Huis_--_2015_--_7185.jpg)"
+              },
+              {
+                "id": "6m2FwsJzxq",
+                "row": 5,
+                "time": 1727161434177,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/afd.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/t8mMidj.png)"
+              },
+              {
+                "id": "CGHztUgM0z",
+                "row": 1,
+                "time": 1727161447791,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/cdu.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/sDwWXRU.png)"
+              },
+              {
+                "id": "xHt-Pb2w5W",
+                "row": 13,
+                "time": 1727161472281,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/die-partei.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/VvRDtac.png)"
+              },
+              {
+                "id": "qr0XOz5DaM",
+                "row": 11,
+                "time": 1727161482042,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/familien.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/7wAwFSL.png)"
+              },
+              {
+                "id": "Cbtz55YyB0",
+                "row": 6,
+                "time": 1727161494573,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/fdp.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/P6QhIg5.png)"
+              },
+              {
+                "id": "icKeuAicyo",
+                "row": 7,
+                "time": 1727161505269,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/freie-waehler.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/Tfi9G31.png)"
+              },
+              {
+                "id": "JYb1SIwSxl",
+                "row": 3,
+                "time": 1727161517144,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/gruene.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/0yFtw18.png)"
+              },
+              {
+                "id": "yRExRry7zI",
+                "row": 4,
+                "time": 1727161527992,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/linke.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/E1xADYc.png)"
+              },
+              {
+                "id": "GeZOhzgb-l",
+                "row": 10,
+                "time": 1727161537812,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/npd.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/kGYhUxd.png)"
+              },
+              {
+                "id": "gDxqiiQDy0",
+                "row": 12,
+                "time": 1727161547722,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/odp.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/6AutXZE.png)"
+              },
+              {
+                "id": "RE0IUuY0_Z",
+                "row": 8,
+                "time": 1727161558664,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/piraten.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/4PicFCJ.png)"
+              },
+              {
+                "id": "f18cdrSJRN",
+                "row": 2,
+                "time": 1727161567360,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/spd.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/N5NQsXz.png)"
+              },
+              {
+                "id": "FMNXjJ9kGZ",
+                "row": 9,
+                "time": 1728557972641,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/tierschutzpartei.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://i.imgur.com/kec05D3.png)"
+              },
+              {
+                "id": "2BWnZ-sXTe",
+                "row": 9,
+                "time": 1728557983653,
+                "value": "![](https://cdn.datawrapper.de/charts/EGg61/tierschutz.png)",
+                "column": 2,
+                "ignored": false,
+                "previous": "![](https://cdn.datawrapper.de/charts/EGg61/tierschutzpartei.png)"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              5,
+              0,
+              3,
+              2,
+              1,
+              4
+            ],
+            "column-format": {
+              "EU party": {
+                "type": "auto",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "auto",
+                "number-prepend": ""
+              },
+              "Latest poll result": {
+                "type": "number",
+                "ignore": false,
+                "number-append": "",
+                "number-format": "n0",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "europarl.europa.eu",
+            "source-url": "http://www.europarl.europa.eu/elections2014-results/en/country-results-de-2014.html",
+            "intro": "German parties, their 2014 election result for the EU parliament and latest poll results (INSA, May 10th), elected members of the parliament and to which political party they belong. <b>No poll results for NPD, Familien-Partei and ödp available</b>.",
+            "byline": "Lisa Charlotte Muth, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false,
+            "computed-columns": {
+              "Column 1": " "
+            }
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "rows": {
+              "row-1": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-2": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false,
+                  "background": "#e4ff00"
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-3": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false,
+                  "background": "#e4ff00"
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-4": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false,
+                  "background": "#e4ff00"
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-5": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false,
+                  "background": "#e4ff00"
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-6": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false,
+                  "background": "#e4ff00"
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-7": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-8": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-9": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row--1": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "format": "0,0.[00]",
+                "moveTo": "top",
+                "sticky": false,
+                "moveRow": false,
+                "stickTo": "top",
+                "borderTop": "none",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "overrideFormat": false,
+                "borderBottomColor": "#333333"
+              },
+              "row-10": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-11": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "none",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              },
+              "row-12": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false,
+                  "background": "#e4ff00"
+                },
+                "sticky": false,
+                "stickTo": "top",
+                "borderTop": "2px",
+                "borderBottom": "2px",
+                "borderTopColor": "#333333",
+                "borderBottomColor": "#333333"
+              }
+            },
+            "header": {
+              "style": {
+                "bold": true,
+                "color": "#f0f0f0",
+                "italic": false,
+                "fontSize": 1,
+                "background": "#000000"
+              },
+              "borderTop": "2px",
+              "borderBottom": "2px",
+              "borderTopColor": "#000000",
+              "borderBottomColor": "#333333"
+            },
+            "legend": {
+              "size": 170,
+              "title": "",
+              "labels": "ranges",
+              "enabled": false,
+              "reverse": false,
+              "labelMax": "high",
+              "labelMin": "low",
+              "position": "above",
+              "hideItems": [],
+              "interactive": false,
+              "labelCenter": "medium",
+              "customLabels": []
+            },
+            "sortBy": "Institute",
+            "columns": {
+              "code": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1.3,
+                  "underline": false
+                },
+                "width": 0.06,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "auto",
+                "flagStyle": "circle",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": true,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": false,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "image": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1.7,
+                  "underline": false
+                },
+                "width": 0.03,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "center",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "party": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 2,
+                  "underline": false
+                },
+                "width": 0.06,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "center",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "country": {
+                "style": {
+                  "bold": false,
+                  "color": "#ffffff",
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "auto",
+                "flagStyle": "circle",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": true,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": false,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "Column 1": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "2px",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": false,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "EU party": {
+                "style": {
+                  "bold": true,
+                  "italic": false,
+                  "fontSize": 1.21,
+                  "underline": false
+                },
+                "width": 0.14,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "2px",
+                "fixedWidth": true,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": true,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "polical party": {
+                "style": {
+                  "bold": true,
+                  "color": "#2e2e2e",
+                  "italic": false,
+                  "fontSize": 0.9,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": true,
+                "alignment": "left",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "2px",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": "polical party",
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "NI": "#bcbcbc",
+                  "ECR": "#79d5ee",
+                  "EPP": "#0878b2",
+                  "S&D": "#e15944",
+                  "ALDE": "#fcd56b",
+                  "EFDD": "#12b7c3",
+                  "null": "#f0f0f0",
+                  "GUE/NGL": "#b71453",
+                  "__object": true,
+                  "Greens/EFA": "#c1da4f"
+                },
+                "customColorBarBackground": {}
+              },
+              "selected MEPs": {
+                "style": {
+                  "bold": true,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#000000",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": true,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "2px",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": 0,
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": true,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "national party": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.2,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": 0,
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.[0]a",
+                  "height": 20,
+                  "stroke": 2,
+                  "dotLast": true,
+                  "enabled": false,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "",
+                  "rangeMin": "",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "none",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": false,
+                "customColorBy": 0,
+                "showOnDesktop": false,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "Latest poll result": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.56,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": "#000000",
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.0%",
+                  "height": 50,
+                  "stroke": 3,
+                  "dotLast": true,
+                  "enabled": true,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "40",
+                  "rangeMin": "0",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "2px",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": "code",
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              },
+              "2014 EU election results": {
+                "style": {
+                  "bold": false,
+                  "italic": false,
+                  "fontSize": 1,
+                  "underline": false
+                },
+                "width": 0.56,
+                "append": "",
+                "format": "0,0",
+                "heatmap": {
+                  "enabled": false
+                },
+                "prepend": "",
+                "barColor": "#18a1cd",
+                "barStyle": "normal",
+                "minWidth": 30,
+                "sortable": false,
+                "alignment": "auto",
+                "flagStyle": "1x1",
+                "showAsBar": false,
+                "sparkline": {
+                  "area": false,
+                  "type": "line",
+                  "color": "#000000",
+                  "title": "",
+                  "dotMax": false,
+                  "dotMin": false,
+                  "format": "0.0%",
+                  "height": 50,
+                  "stroke": 3,
+                  "dotLast": true,
+                  "enabled": true,
+                  "baseline": false,
+                  "colorNeg": 0,
+                  "dotFirst": true,
+                  "rangeMax": "40",
+                  "rangeMin": "0",
+                  "labelDiff": false,
+                  "baselineAt": 0
+                },
+                "borderLeft": "2px",
+                "fixedWidth": false,
+                "barRangeMax": "",
+                "barRangeMin": "",
+                "borderRight": "none",
+                "compactMode": false,
+                "customColor": false,
+                "replaceFlags": false,
+                "showOnMobile": true,
+                "customColorBy": "code",
+                "showOnDesktop": true,
+                "customBarColor": false,
+                "barNoBackground": false,
+                "borderLeftColor": "#333333",
+                "customColorText": {
+                  "__object": true
+                },
+                "alignmentVertical": "middle",
+                "customColorBackground": {
+                  "__object": true
+                },
+                "customColorBarBackground": {}
+              }
+            },
+            "heatmap": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "hideValues": false,
+              "customStops": [],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "perPage": 20,
+            "striped": false,
+            "markdown": true,
+            "noHeader": false,
+            "overlays": [],
+            "showRank": false,
+            "sortTable": false,
+            "pagination": {
+              "enabled": true,
+              "position": "top"
+            },
+            "searchable": false,
+            "showHeader": true,
+            "compactMode": false,
+            "sortDirection": "desc",
+            "chart-type-set": true,
+            "mobileFallback": false,
+            "mergeEmptyCells": false,
+            "firstRowIsHeader": false,
+            "text-annotations": [],
+            "custom-area-fills": [],
+            "range-annotations": [],
+            "firstColumnIsSticky": false
+          },
+          "axes": [],
+          "publish": {
+            "embed-width": 636,
+            "embed-height": 1164,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": false,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 159,
+              "height": 315,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 600,
+              "height": 1188,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"EU Election 2019: Current poll results suggest that six German parties have a chance to gain more votes than in 2014\" aria-label=\"Table\" id=\"datawrapper-chart-EGg61\" src=\"https://datawrapper.dwcdn.net/EGg61/10/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"1164\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"EU Election 2019: Current poll results suggest that six German parties have a chance to gain more votes than in 2014\" aria-label=\"Table\" id=\"datawrapper-chart-EGg61\" src=\"https://datawrapper.dwcdn.net/EGg61/10/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"636\" height=\"1164\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:1164px\" id=\"datawrapper-vis-EGg61\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/EGg61/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-EGg61\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/EGg61/full.png\" alt=\"EU Election 2019: Current poll results suggest that six German parties have a chance to gain more votes than in 2014 (Table)\" /></noscript></div>"
+            },
+            "chart-height": 999
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "webToPrint": {
+              "mode": "web",
+              "printChartId": "YFy4q"
+            },
+            "archive-note": ""
+          }
+        },
+        "title": "<b style=\"line-height: 30px\">EU Election 2019: Current poll results suggest that <b style=\"background:#e4ff00; padding:1px 6px; border-bottom:3px solid black\">six German parties have a chance to gain more votes than in 2014</b> </b>",
+        "publicId": "EGg61",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "EGg61",
+        "type": "tables",
+        "lastEditStep": 5,
+        "publishedAt": "2026-06-05T05:44:40.000Z",
+        "publicVersion": 10,
+        "forkable": true,
+        "isFork": false,
+        "createdAt": "2019-05-16T09:19:49.000Z",
+        "lastModifiedAt": "2026-07-02T08:54:48.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "code\tcountry\tparty\tnational party\t2014 EU election results\tLatest poll result\tselected MEPs\tEU party\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/2d8be6a537-1782982014/sdwwxru.png)\tCDU / CSU\t35.30\t28.00\t34\tEPP\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/89e4fc3a92-1782982013/n5nqsxz.png)\tSPD\t27.30\t15.00\t27\tS&D\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/c9c63fff7b-1782982014/0yftw18.png)\tGRÜNE\t10.70\t19.00\t11\tGreens/EFA\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/eeaf4329c4-1782982013/e1xadyc.png)\tDIE LINKE\t7.04\t8.00\t7\tGUE-NGL\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/b120cb0e38-1782982014/t8mmidj.png)\tAfD\t7.01\t13.00\t7\tECR\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/8c9115d2ce-1782982013/p6qhig5.png)\tFDP\t3.40\t7.00\t3\tALDE\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/d1ee3c501e-1782982014/tfi9g31.png)\tFREIE WÄHLER\t1.50\t2.50\t1\tALDE\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/dc53f838ea-1782982013/4picfcj.png)\tPIRATEN\t1.40\t1.00\t1\tGreens/EFA\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/7c07c96906-1782982014/kec05d3.png)\tTierschutzpartei\t1.20\t1.00\t1\tGUE-NGL\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/f77ccd8c80-1782982013/kgyhuxd.png)\tNPD\t1.00\t--\t1\tNI\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/cc609732cc-1782982013/7wawfsl.png)\tFAMILIE\t0.70\t--\t1\tECR\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/34b462a692-1782982013/6autxze.png)\tÖDP\t0.60\t--\t1\tGreens/EFA\n:de:\tGermany\t![](https://kirby.datawrapper.de/media/pages/docs/examples-of-datawrapper-tables/ef0e863b97-1782982013/vvrdtac.png)\tPARTEI\t0.60\t1.50\t1\tNI\n"
+}
