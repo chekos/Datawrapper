@@ -190,7 +190,7 @@ chart = dw.TableChart(
 )
 ```
 
-Datawrapper joins mini chart columns that are next to each other, lines and columns alike, and draws the joined chart with the settings of its **first** column, `title` included. A column hidden on both phones and wide screens does not separate them. To draw two charts, put a column that is shown between them.
+Datawrapper joins mini chart columns that are next to each other, lines and columns alike, and draws the joined chart with the settings of its **first** column, `title` included. The first column's `show_on_mobile` setting controls the whole joined chart. A column hidden on both phones and wide screens does not separate them. To draw two charts, put a column that is shown between them.
 
 `create()` and `update()` give a warning when a column's mini chart settings differ from those of the first column of its chart. Differences already saved on a chart you loaded are not reported.
 
@@ -199,13 +199,17 @@ Datawrapper joins mini chart columns that are next to each other, lines and colu
 | `title` | Both | The heading of the chart's column. Without one it reads `first — last`, from the column names. |
 | `height` | Both | The height of the chart in pixels. |
 | `color` | Both | The color of the line or columns. |
-| `range_min`, `range_max` | Both | Widen the scale. A number inside the row's own values changes nothing. A column chart's scale always includes zero. |
+| `range_min`, `range_max` | Both | How far the scale reaches, in the data's own units. A column chart's scale always includes zero, so they can only widen it. For line charts, see below. |
 | `negative_color` | `MiniColumn` | The color of the columns for numbers below zero. |
 | `line_width` | `MiniLine` | The thickness of the line in pixels. |
 | `area` | `MiniLine` | Shades the area under the line. |
 | `first_dot`, `last_dot` | `MiniLine` | Mark and label the first and last values. Both on by default. |
 | `label_difference` | `MiniLine` | The last label shows the change from the first value. Needs `first_dot=False`. |
 | `format` | `MiniLine` | The number format of the labels, such as `"0.0"`. |
+
+Without a range, an area chart's scale includes zero, and so does the top of a line chart whose values are all negative. Giving `range_min` or `range_max` replaces that zero, so an area may no longer start at zero.
+
+Mini charts ignore a column's number divisor, for both `MiniLine` and `MiniColumn`, so give ranges in the data's own units. Text added before or after the number still shows on the labels, so a divisor with 'k' gives wrong labels; use a format such as `0a` instead.
 
 Mini charts are for number columns. Set `mini_chart` to `None` to remove a column from its chart.
 
