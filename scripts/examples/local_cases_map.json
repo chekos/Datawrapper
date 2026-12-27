@@ -1,0 +1,36 @@
+{
+  "chart_type": "d3-maps-choropleth",
+  "csv": "State,Rate\nWashington,16.3\nOregon,14.2\nCalifornia,16\nNevada,11.2\nArizona,14.4\nIdaho,7.3\nUtah,7.3\nColorado,12.5\n",
+  "axes": {"keys": "State", "values": "Rate"},
+  "column_format": {"State": {"type": "text"}, "Rate": {"type": "number"}},
+  "baseline": {
+    "basemap": "us-states",
+    "map-key-attr": "NAME",
+    "mapView": "full",
+    "colorscale": {
+      "mode": "continuous",
+      "colors": [
+        {"color": "#f9ddda", "position": 0},
+        {"color": "#573b88", "position": 1}
+      ]
+    }
+  },
+  "cases": {
+    "no colors": {"colorscale": {"colors": []}},
+    "no region borders": {"hide-region-borders": true},
+    "hide empty regions": {"hide-empty-regions": true},
+    "crop": {"mapView": "crop"},
+    "crop, hide empty": {"mapView": "crop", "hide-empty-regions": true},
+    "mini map": {"miniMap": {"enabled": true}},
+    "steps, open ends": {
+      "colorscale": {"mode": "discrete", "stops": "custom", "stopCount": 5, "customStops": [null, 7, 10, 13, 16, null]}
+    },
+    "steps, no open ends": {
+      "colorscale": {"mode": "discrete", "stops": "custom", "stopCount": 5, "customStops": [7, 10, 13, 16]}
+    }
+  },
+  "compare_with": {
+    "crop, hide empty": "crop",
+    "steps, no open ends": "steps, open ends"
+  }
+}
