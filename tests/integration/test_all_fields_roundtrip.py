@@ -53,7 +53,7 @@ from datawrapper.charts.split_bar import (
     SplitBarRangeAnnotation,
     SplitBarTextAnnotation,
 )
-from datawrapper.charts.table import TableHeader, TableTextStyle
+from datawrapper.charts.table import TableColumn, TableHeader, TableTextStyle
 from tests.registry import CLASSES
 
 CHART_CLASSES: list[type[BaseChart]] = CLASSES
@@ -118,19 +118,22 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
 }
 # The sort column has to be one of DATA's columns.
 CLASS_VALUE_OVERRIDES[("TableChart", "sort_by")] = "b"
+CLASS_VALUE_OVERRIDES[("TableChart", "columns")] = [
+    TableColumn(column="b", width=0.3, format="0.0", background_colors={"1": 2})
+]
 CLASS_VALUE_OVERRIDES[("TableChart", "header")] = TableHeader(
     style=TableTextStyle(
         bold=False,
         italic=True,
         underline=True,
         color="#123456",
-        background=2,
+        background="#eeeeee",
         font_size=1.5,
     ),
     border_top="1px",
     border_top_color="#654321",
     border_bottom="3px",
-    border_bottom_color=1,
+    border_bottom_color="#111111",
 )
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "panel_sort_indexes")] = {"b": 1, "c": 0}
 CLASS_VALUE_OVERRIDES[("MultipleLineChart", "area_fill")] = MultipleLineAreaFill(

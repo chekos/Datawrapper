@@ -244,6 +244,17 @@ loading. It is meant for people adding or changing chart classes.
    :members:
    :show-inheritance:
 
+Table Column
+------------
+.. currentmodule:: datawrapper.charts
+
+This sets one column of a :class:`TableChart`.
+
+.. autoclass:: TableColumn
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Table Header
 ------------
 .. currentmodule:: datawrapper.charts
