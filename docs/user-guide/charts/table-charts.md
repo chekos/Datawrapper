@@ -32,7 +32,7 @@ A table loaded with `get_chart()` keeps every row, blank ones too, and the text 
 
 `sort_by` must name a column of your data.
 
-Names are checked against the table Datawrapper draws. Computed columns and header cells retyped in Datawrapper count as columns too. When the chart swaps rows and columns (`transpose`), column names, row numbers and `sort_by` are not checked.
+Names are checked against the table Datawrapper draws. Computed columns and header cells retyped in Datawrapper count as columns too. When the chart swaps rows and columns (`transpose`), or does not read the first row as column names (the `horizontal-header` data setting is off, so Datawrapper names the columns `X.1`, `X.2`), column names, row numbers and `sort_by` are not checked.
 
 Set `first_row_is_header` when the first row of the data is a second row of column names.
 
@@ -60,7 +60,7 @@ Set `first_row_is_header` when the first row of the data is a second row of colu
 
 The header's text style is a `TableTextStyle`: `bold`, `italic`, `underline`, `color`, `background` and `font_size` (a multiple of the table's text size, so `1.1` is 110 percent). Settings you leave out keep Datawrapper's defaults for headers: bold, not italic, at 110 percent.
 
-Text colors, background colors and line colors are text, such as `"#c71e1d"`. Datawrapper does not look palette numbers up there, so a number raises an error. Palette numbers work for category colors (`background_colors` and `text_colors`). A number already saved on a chart is kept as it is.
+Text colors, background colors and line colors are text, such as `"#c71e1d"`. Datawrapper does not look palette numbers up there, so a number raises an error. Palette numbers work for category colors (`background_colors` and `text_colors`) and for bar colors. A number already saved on a chart is kept as it is.
 
 ```python
 chart = dw.TableChart(
@@ -112,12 +112,55 @@ chart = dw.TableChart(
 | `sortable` | Whether readers can sort by this column. |
 | `replace_flags`, `flag_style` | Draw country codes such as `:fr:` as flags: `"1x1"`, `"4x3"` or `"circle"`. Text columns only. |
 | `use_category_colors`, `color_by`, `background_colors`, `text_colors` | Color cells by category. |
+| `bar` | A `TableBar`, to draw the column's numbers as bars. See [Bars in cells](#bars-in-cells). |
 
 Some settings only work when a switch is on, so giving them turns the switch on: `width` turns on `fixed_width`, `flag_style` turns on `replace_flags`, and `color_by`, `background_colors` and `text_colors` turn on `use_category_colors`. A switch you give yourself is left as you gave it. Colors with no `color_by` follow the column's own values. Adding the first color to an empty color map in place also turns the switch on, unless you set the switch. `min_width` turns nothing on.
 
 A `format` changes number and date columns, not text. With no format, numbers are drawn with no decimal places. A format with `%` reads the number as already a percentage, so `12` is drawn as `12%`.
 
 Datawrapper trims the spaces around the names in your data's header, so give names without them: `"Loans"` for a column named `" Loans"`. A column name that is not in your data, or listed twice, raises an error, when you set it or when you save. A table read from Datawrapper loads even when it holds settings for a column that is no longer there, and `sort_by` may name it.
+
+## Bars in cells
+
+Give a number column a `TableBar` to draw its numbers as bars. `TableBar()` with nothing set draws Datawrapper's default bars.
+
+```python
+chart = dw.TableChart(
+    data=pd.DataFrame(
+        {
+            "Library": ["Harbor", "Central", "Hillside"],
+            "Loans": [41200, 98700, 23500],
+            "Change": [1200, -3400, 800],
+        }
+    ),
+    columns=[
+        dw.TableColumn(
+            column="Loans",
+            bar=dw.TableBar(
+                style="slim",
+                category_colors={"Central": "#c71e1d"},
+                color_by="Library",
+            ),
+        ),
+        dw.TableColumn(column="Change", bar=dw.TableBar(negative_color="#c71e1d")),
+    ],
+)
+```
+
+| Setting | What it does |
+| --- | --- |
+| `color` | The color of the bars. |
+| `negative_color` | The color of the bars for numbers below zero. |
+| `style` | `"normal"` puts the number on the bar; `"slim"` puts it above a thin bar. |
+| `range_min`, `range_max` | Widen the scale of the bars. A bar always starts at zero, so a number inside the column's own values changes nothing. With a number divisor format, give them in the units shown. |
+| `show_background` | Shades the space behind normal bars. It has no effect on slim ones. On by default. |
+| `use_category_colors`, `color_by`, `category_colors` | Color bars by category. A category color wins over `negative_color`. |
+
+Bar colors are text, such as `"#c71e1d"`, or a number from the theme's palette. `color_by` and `category_colors` turn on `use_category_colors`, and colors with no `color_by` follow the column's own values.
+
+The column's text style (bold, italic, underline, color and size) has no visible effect on normal bars, only on slim ones. The color behind the cell (`background`) works with both.
+
+Bars are for number columns. A text column ignores them, and so does a column that shows a mini chart. Set `bar` to `None` to remove the bars and their settings.
 
 ## Row settings
 
@@ -160,7 +203,7 @@ Line colors and text colors are text, such as `"#c71e1d"`; a palette number rais
 
 ### Saving changes
 
-To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for, such as bars, mini charts and heatmaps, stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
+To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for, such as mini charts and heatmaps, stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
 
 Renaming an entry, by changing a column's `column` or a row's `row`, drops the settings saved under the old name or number that this library has no field for.
 
@@ -168,7 +211,7 @@ Datawrapper keeps whatever a save leaves out. So when something saved is no long
 
 A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones. `update()` first reads the saved settings, so it can send them back if the save fails. Changing the `chart_id` of a loaded table works the same way.
 
-Settings for bars and mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
+Settings for mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
 
 A table sizes its own height from its rows, so export it with `height="auto"`. See [Exporting](../exporting.md).
 

@@ -18,8 +18,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   visibility, sorting, flags and category colors. `rows` does the same with a `TableRow` for
   each row to set: text style, top and bottom borders, number format, pinning, and moving to the
   top or bottom. When something saved was removed, `update()` clears the saved column or row
-  settings and then sends them whole, so that it goes away. Settings for bars and mini charts,
-  heatmaps and legends have no fields yet; a loaded table keeps them (#747).
+  settings and then sends them whole, so that it goes away. A column's `bar` takes a
+  `TableBar` to draw its numbers as bars: color, negative color, slim style, range, background
+  and color by category. Settings for mini charts, heatmaps and legends have no fields yet; a
+  loaded table keeps them (#747).
 
 - Column charts, multiple column charts and bar charts: overlays take `invisible`. When true the overlay
   is hidden. It is left out unless you set it. A live check on a column chart showed that it changes

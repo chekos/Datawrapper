@@ -54,6 +54,7 @@ from datawrapper.charts.split_bar import (
     SplitBarTextAnnotation,
 )
 from datawrapper.charts.table import (
+    TableBar,
     TableColumn,
     TableHeader,
     TableRow,
@@ -124,7 +125,22 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
 # The sort column has to be one of DATA's columns.
 CLASS_VALUE_OVERRIDES[("TableChart", "sort_by")] = "b"
 CLASS_VALUE_OVERRIDES[("TableChart", "columns")] = [
-    TableColumn(column="b", width=0.3, format="0.0", background_colors={"1": 2})
+    TableColumn(
+        column="b",
+        width=0.3,
+        format="0.0",
+        background_colors={"1": 2},
+        bar=TableBar(
+            color=1,
+            negative_color="#c71e1d",
+            style="slim",
+            range_min=-5.0,
+            range_max=10.5,
+            show_background=False,
+            color_by="a",
+            category_colors={"x": "#000000"},
+        ),
+    )
 ]
 CLASS_VALUE_OVERRIDES[("TableChart", "rows")] = [
     TableRow(row=0, format="0.0", move_to="bottom", border_top="1px", sticky=True)
