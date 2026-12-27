@@ -1812,3 +1812,25 @@ def test_names_of_older_computed_columns_and_headerless_data_are_accepted(extra)
         **extra,
     )
     assert list(columns_saved(chart)) == [name]
+
+
+@pytest.mark.parametrize("color_map", ["background_colors", "text_colors"])
+@responses.activate
+def test_colors_filled_in_place_stay_on_at_the_next_save(color_map):
+    """A later save, even of the title only, does not switch the colors off."""
+    entry = {
+        "customColor": False,
+        "customColorBackground": {},
+        "customColorText": {},
+    }
+    serve({"columns": {"a": entry}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    column = chart.columns[0]
+    getattr(column, color_map)["x"] = "#000000"
+    chart.update()
+    first = last_sent()["columns"]["a"]
+    assert (first["customColor"], first["customColorBy"]) == (True, "a")
+    assert (column.use_category_colors, column.color_by) == (True, "a")
+    chart.title = "New title"
+    chart.update()
+    assert last_sent()["columns"]["a"] == first

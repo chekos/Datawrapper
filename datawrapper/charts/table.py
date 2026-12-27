@@ -1389,6 +1389,36 @@ class TableColumn(BaseModel):
             and bool(self.background_colors or self.text_colors),
         )
 
+    def _take_on_category_colors(self, entry: JsonObject) -> None:
+        """Match the category color settings to the ones just saved.
+
+        Saving can turn the switch on and name the column to follow. The next
+        save would undo that if this column did not say the same. A switch set
+        here does not count as one the user gave.
+
+        Args:
+            entry: The column's entry as it was sent.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> column = TableColumn(column="a")
+            >>> column._take_on_category_colors(
+            ...     {"customColor": True, "customColorBy": "a"}
+            ... )
+            >>> column.use_category_colors, column.color_by
+            (True, 'a')
+        """
+        sent = SettingsReader(entry)
+        for name, value in (
+            ("use_category_colors", sent.get_bool("customColor")),
+            ("color_by", sent.get_str("customColorBy")),
+        ):
+            if value is not None and value != getattr(self, name):
+                # Not self.__setattr__, which would mark the switch as given.
+                super().__setattr__(name, value)
+
     @classmethod
     def deserialize_model(cls, column: str, data: JsonObject) -> InitData:
         """Read the saved settings of one column.
@@ -2405,6 +2435,9 @@ class TableChart(BaseChart):
         sent = SettingsReader(self.serialize_model())
         self.raw_metadata = sent.section("metadata").as_dict()
         self._saved_chart_id = self.chart_id
+        saved = sent.section("metadata").section("visualize").section("columns")
+        for column in self.columns:
+            column._take_on_category_colors(saved.section(column.column).as_dict())
 
     def __setattr__(self, name: str, value: object) -> None:
         """Set a field, turning on ``sort_table`` when ``sort_by`` is given.
