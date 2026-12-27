@@ -1,10 +1,12 @@
 """Datawrapper's table: the chart type ``tables``.
 
 This module holds :class:`TableChart` and the small models it is built from:
-:class:`TableColumn`, :class:`TableHeader` and :class:`TableTextStyle`.
+:class:`TableColumn`, :class:`TableRow`, :class:`TableHeader` and
+:class:`TableTextStyle`.
 """
 
 import logging
+import re
 from copy import deepcopy
 from typing import ClassVar, Literal, get_args
 
@@ -73,6 +75,28 @@ _COLUMN_KEYS = {
     "text_colors": "customColorText",
 }
 
+#: Where a moved row goes.
+RowPosition = Literal["top", "bottom"]
+
+#: A row's settings: each field of ``TableRow`` and its name in Datawrapper.
+_ROW_KEYS = {
+    "border_top": "borderTop",
+    "border_top_color": "borderTopColor",
+    "border_bottom": "borderBottom",
+    "border_bottom_color": "borderBottomColor",
+    "format": "format",
+    "override_format": "overrideFormat",
+    "sticky": "sticky",
+    "move_row": "moveRow",
+    "move_to": "moveTo",
+}
+
+#: The line color given to a row border that has none, which would not be drawn.
+_ROW_BORDER_COLOR = "#333333"
+
+#: The name Datawrapper saves a data row's settings under: ``row-0`` is the first.
+_ROW_NAME = re.compile(r"row-(0|[1-9][0-9]*)")
+
 #: A text style's settings: each field and its name in Datawrapper.
 _STYLE_KEYS = {
     "bold": "bold",
@@ -84,7 +108,7 @@ _STYLE_KEYS = {
 }
 
 #: Settings that are cleared before an update, so that what was removed goes away.
-_REPLACED_WHOLE = ("columns",)
+_REPLACED_WHOLE = ("columns", "rows")
 
 
 def _read_color(reader: SettingsReader, key: str) -> ColorValue | None:
@@ -209,6 +233,52 @@ def _write_changed(entry: JsonObject, key: str, value: object, before: object) -
         entry[key] = JsonObject(value)
     elif isinstance(value, str | int | float):
         entry[key] = value
+
+
+def _write_style(entry: JsonObject, style: "TableTextStyle") -> None:
+    """Write the text style of a column or a row into its saved settings.
+
+    Only settings that changed are written. No ``style`` is added to an entry
+    that had none and needs none.
+
+    Args:
+        entry: The saved column or row. It is changed in place.
+        style: The text style the model holds now.
+
+    Returns:
+        None.
+
+    Examples:
+        >>> entry = {}
+        >>> _write_style(entry, TableTextStyle(bold=True))
+        >>> entry
+        {'style': {'bold': True}}
+    """
+    saved = SettingsReader(entry).section("style").as_dict()
+    before = TableTextStyle.deserialize_model(saved)
+    for name, key in _STYLE_KEYS.items():
+        _write_changed(saved, key, getattr(style, name), before.get(name))
+    if saved or isinstance(entry.get("style"), dict):
+        entry["style"] = saved
+
+
+def _row_number(name: str, entry: object) -> int | None:
+    """Give the row a saved entry of ``rows`` belongs to.
+
+    Args:
+        name: The entry's name in ``rows``.
+        entry: The saved entry.
+
+    Returns:
+        The row number, or ``None`` when the entry is not the settings of a data
+        row, such as the ``row--1`` the editor saves.
+
+    Examples:
+        >>> _row_number("row-12", {}), _row_number("row--1", {})
+        (12, None)
+    """
+    match = _ROW_NAME.fullmatch(name)
+    return int(match[1]) if match and isinstance(entry, dict) else None
 
 
 def _column_names(data: object) -> list[str]:
@@ -714,14 +784,7 @@ class TableColumn(BaseModel):
         for name, key in _COLUMN_KEYS.items():
             _write_changed(entry, key, getattr(self, name), before[name])
 
-        style = SettingsReader(entry).section("style").as_dict()
-        style_before = TableTextStyle.deserialize_model(style)
-        for name, key in _STYLE_KEYS.items():
-            _write_changed(
-                style, key, getattr(self.style, name), style_before.get(name)
-            )
-        if style or isinstance(entry.get("style"), dict):
-            entry["style"] = style
+        _write_style(entry, self.style)
         return entry
 
     @classmethod
@@ -772,11 +835,227 @@ class TableColumn(BaseModel):
         }
 
 
+class TableRow(BaseModel):
+    """The settings of one row of a table.
+
+    ``row`` is the row's position in the data, counting from 0, however the table
+    is sorted. With ``first_row_is_header``, row 0 is that header row.
+
+    Every other setting is optional. One that is left as ``None`` is not saved,
+    so Datawrapper's own default applies.
+
+    Some settings only work together with another, so giving them fills it in,
+    unless you give that one yourself: ``format`` turns on ``override_format``,
+    ``move_to`` turns on ``move_row``, and ``border_top`` and ``border_bottom``
+    set their color to ``#333333``.
+
+    Examples:
+        >>> TableRow(row=0, border_top="1px").serialize_model()
+        {'borderTop': '1px', 'borderTopColor': '#333333'}
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: The position of the row in the data, counting from 0
+    row: int = Field(ge=0, description="The row's position in the data, from 0")
+
+    #: How the text in the row looks
+    style: TableTextStyle = Field(
+        default_factory=TableTextStyle, description="How the text in the row looks"
+    )
+
+    #: The width of the line above the row
+    border_top: BorderWidth | None = Field(
+        default=None, description="The width of the line above the row"
+    )
+
+    #: The color of the line above the row
+    border_top_color: ColorValue | None = Field(
+        default=None, description="The color of the line above the row"
+    )
+
+    #: The width of the line below the row
+    border_bottom: BorderWidth | None = Field(
+        default=None, description="The width of the line below the row"
+    )
+
+    #: The color of the line below the row
+    border_bottom_color: ColorValue | None = Field(
+        default=None, description="The color of the line below the row"
+    )
+
+    #: The number format of the row, used in place of each column's own
+    format: str | None = Field(
+        default=None,
+        description="The number format of the row, used in place of each column's",
+    )
+
+    #: Whether the row uses ``format``
+    override_format: bool | None = Field(
+        default=None, description="Whether the row uses its own number format"
+    )
+
+    #: Whether the row is shown on every page of the table
+    sticky: bool | None = Field(
+        default=None, description="Whether the row is shown on every page of the table"
+    )
+
+    #: Whether to move the row out of its sorted place
+    move_row: bool | None = Field(
+        default=None, description="Whether to move the row out of its sorted place"
+    )
+
+    #: Where a moved row goes
+    move_to: RowPosition | None = Field(
+        default=None, description="Where a moved row goes: top or bottom"
+    )
+
+    @field_validator("border_top_color", "border_bottom_color", mode="before")
+    @classmethod
+    def _false_is_no_color(cls, value: object) -> object:
+        """Read ``False``, the old way of saying "no color", as ``None``.
+
+        Args:
+            value: The color as given.
+
+        Returns:
+            ``None`` in place of ``False``, and anything else unchanged.
+
+        Examples:
+            >>> TableRow(row=0, border_top_color=False).border_top_color
+        """
+        return None if value is False else value
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_in_partners(cls, data: object) -> object:
+        """Fill in the settings that the given ones need.
+
+        A setting that is given, even as ``None``, is left as it is.
+
+        Args:
+            data: The values the row is built from.
+
+        Returns:
+            The values, with the needed settings added.
+
+        Examples:
+            >>> TableRow(row=0, move_to="bottom").move_row
+            True
+        """
+        if not isinstance(data, dict):
+            return data
+        added: InitData = {}
+        if data.get("format") is not None:
+            added["override_format"] = True
+        if data.get("move_to") is not None:
+            added["move_row"] = True
+        for border in ("border_top", "border_bottom"):
+            if data.get(border) not in (None, "none"):
+                added[f"{border}_color"] = _ROW_BORDER_COLOR
+        return {**added, **data}
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, filling in the setting it needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> row = TableRow(row=0)
+            >>> row.format = "0%"
+            >>> row.override_format
+            True
+        """
+        super().__setattr__(name, value)
+        if value is None:
+            return
+        if name == "format":
+            super().__setattr__("override_format", True)
+        elif name == "move_to":
+            super().__setattr__("move_row", True)
+        elif (
+            name in ("border_top", "border_bottom")
+            and value != "none"
+            and getattr(self, f"{name}_color") is None
+        ):
+            super().__setattr__(f"{name}_color", _ROW_BORDER_COLOR)
+
+    def serialize_model(self, saved: JsonObject | None = None) -> JsonObject:
+        """Give the row's settings under Datawrapper's names.
+
+        Args:
+            saved: The settings Datawrapper already holds for this row. Keys this
+                class has no field for are kept, and a setting that was not
+                changed stays as it was saved. A setting that is now ``None`` is
+                left out.
+
+        Returns:
+            The row's entry in ``rows``.
+
+        Examples:
+            >>> TableRow(row=0, sticky=True).serialize_model({"stickTo": "top"})
+            {'stickTo': 'top', 'sticky': True}
+        """
+        entry: JsonObject = deepcopy(saved) if saved else JsonObject()
+        before = self.deserialize_model(self.row, entry)
+        for name, key in _ROW_KEYS.items():
+            _write_changed(entry, key, getattr(self, name), before[name])
+        _write_style(entry, self.style)
+        return entry
+
+    @classmethod
+    def deserialize_model(cls, row: int, data: JsonObject) -> InitData:
+        """Read the saved settings of one row.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a chart fills nothing in.
+
+        Args:
+            row: The position of the row in the data.
+            data: The row's entry in ``rows``.
+
+        Returns:
+            The values to build a :class:`TableRow` from.
+
+        Examples:
+            >>> read = TableRow.deserialize_model(3, {"format": "0%"})
+            >>> read["format"], read["override_format"]
+            ('0%', None)
+        """
+        entry = SettingsReader(data)
+        style = entry.section("style").as_dict()
+        return {
+            "row": row,
+            "style": TableTextStyle.model_validate(
+                TableTextStyle.deserialize_model(style)
+            ),
+            "border_top": _read_border(entry, "borderTop"),
+            "border_top_color": _read_color(entry, "borderTopColor"),
+            "border_bottom": _read_border(entry, "borderBottom"),
+            "border_bottom_color": _read_color(entry, "borderBottomColor"),
+            "format": entry.get_str("format"),
+            "override_format": entry.get_bool("overrideFormat"),
+            "sticky": entry.get_bool("sticky"),
+            "move_row": entry.get_bool("moveRow"),
+            "move_to": _read_choice(entry, "moveTo", get_args(RowPosition)),
+        }
+
+
 class TableChart(BaseChart):
     """A table: the rows of your data, which readers can search, sort and page through.
 
-    Settings for single rows, bars and mini charts in cells, heatmaps and legends
-    do not have fields yet. A chart read from Datawrapper keeps them when it is
+    Settings for bars and mini charts in cells, heatmaps and legends do not have
+    fields yet. A chart read from Datawrapper keeps them when it is
     saved again. Datawrapper's table has no annotations.
 
     Examples:
@@ -924,6 +1203,19 @@ class TableChart(BaseChart):
     )
 
     #
+    # Rows
+    #
+
+    #: The settings of single rows
+    rows: list[TableRow] = Field(
+        default_factory=list,
+        description=(
+            "The settings of single rows, counted from 0 in the order of the data. "
+            "Rows with no entry keep Datawrapper's defaults."
+        ),
+    )
+
+    #
     # Header
     #
 
@@ -971,9 +1263,9 @@ class TableChart(BaseChart):
 
     # pydantic accepts any field as a keyword, so the keywords are passed on as is.
     def __init__(self, **data: object) -> None:
-        """Build a table, checking the column names given against the data.
+        """Build a table, checking the columns and rows given against the data.
 
-        A name that matches the chart's saved settings is not checked, so a
+        A name or row number that matches the chart's saved settings is not checked, so a
         chart read from Datawrapper always loads.
 
         Args:
@@ -984,8 +1276,8 @@ class TableChart(BaseChart):
 
         Raises:
             ValueError: If ``sort_by``, a column setting or its ``color_by``
-                names a column that ``data`` does not have, or a column is
-                listed twice.
+                names a column that ``data`` does not have, a row setting is
+                past the end of ``data``, or a column or row is listed twice.
 
         Examples:
             >>> TableChart(data=[{"a": 1}], sort_by="b")
@@ -998,6 +1290,7 @@ class TableChart(BaseChart):
         if self.sort_by != saved.get_str("sortBy"):
             self._check_sort_column(self.sort_by, self.data)
         self._check_columns(self.columns, self.data)
+        self._check_rows(self.rows, self.data)
 
     def _saved_columns(self) -> JsonObject | None:
         """Give the column settings Datawrapper holds, as far as this chart knows.
@@ -1050,10 +1343,56 @@ class TableChart(BaseChart):
             ):
                 raise ValueError(_unknown_column("color_by", color_by, names))
 
-    def _check_new_data(self, data: object) -> None:
-        """Raise when new data drops a column that has settings.
+    def _saved_rows(self) -> JsonObject | None:
+        """Give the row settings Datawrapper holds, as far as this chart knows.
 
-        A saved setting for a column the old data did not have either is left
+        Returns:
+            The saved ``rows`` dictionary, or ``None`` when there is none.
+
+        Examples:
+            >>> TableChart()._saved_rows() is None
+            True
+        """
+        saved = SettingsReader(self.raw_metadata).section("visualize")
+        return saved.get_dict("rows")
+
+    def _check_rows(self, rows: list[TableRow], data: object) -> None:
+        """Raise when row settings given by the user cannot work.
+
+        Rows that have saved settings are not compared with the data, and nothing
+        is compared with it until it has columns.
+
+        Args:
+            rows: The row settings.
+            data: The chart's data, as a DataFrame or a list of rows.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If a row is listed twice or is past the end of the data.
+
+        Examples:
+            >>> TableChart()._check_rows([TableRow(row=0)], [{"a": 1}])
+        """
+        listed = [entry.row for entry in rows]
+        twice = next((row for row in listed if listed.count(row) > 1), None)
+        if twice is not None:
+            raise ValueError(f"rows lists row {twice} more than once.")
+        if not isinstance(data, pd.DataFrame | list) or not _column_names(data):
+            return
+        saved = SettingsReader(self._saved_rows())
+        for row in listed:
+            if row >= len(data) and not saved.has(f"row-{row}"):
+                raise ValueError(
+                    f"rows lists row {row}, but the data has {len(data)} rows, "
+                    "counted from 0."
+                )
+
+    def _check_new_data(self, data: object) -> None:
+        """Raise when new data drops a column or row that has settings.
+
+        A setting for a column or row the old data did not have either is left
         alone, so it never stops new data from going in.
 
         Args:
@@ -1063,7 +1402,8 @@ class TableChart(BaseChart):
             None.
 
         Raises:
-            ValueError: If a column with settings is missing from the new data.
+            ValueError: If a column or row with settings is missing from the new
+                data.
 
         Examples:
             >>> TableChart(data=[{"a": 1}])._check_new_data([{"a": 2}])
@@ -1075,6 +1415,10 @@ class TableChart(BaseChart):
             )
         else:
             self._check_columns(self.columns, data)
+        rows = self.rows
+        if old and isinstance(self.data, pd.DataFrame | list):
+            rows = [entry for entry in rows if entry.row < len(self.data)]
+        self._check_rows(rows, data)
 
     @staticmethod
     def _check_sort_column(sort_by: object, data: object) -> None:
@@ -1125,12 +1469,13 @@ class TableChart(BaseChart):
     def update(self, access_token: str | None = None) -> "TableChart":
         """Update the table in Datawrapper and remember what was saved there.
 
-        Datawrapper keeps any setting a save leaves out, so a removed column
-        setting would stay. To prevent that, ``columns`` is first cleared and
-        then sent whole, in two requests. This happens for a chart that was read
-        from Datawrapper or saved by this object, or when ``columns`` was given.
-        If the second request fails, the chart has no column settings until
-        ``update()`` succeeds; this object still holds them, so call it again.
+        Datawrapper keeps any setting a save leaves out, so a removed column or
+        row setting would stay. To prevent that, ``columns`` and ``rows`` are
+        first cleared and then sent whole, in two requests. This happens to each
+        for a chart that was read from Datawrapper or saved by this object, or
+        when it was given. If the second request fails, the chart is without
+        what was cleared until ``update()`` succeeds; this object still holds it,
+        so call it again.
 
         Args:
             access_token: Optional Datawrapper API access token.
@@ -1222,8 +1567,8 @@ class TableChart(BaseChart):
             None.
 
         Raises:
-            ValueError: If the new ``sort_by``, ``columns`` or ``data`` names a
-                column that is not in the data.
+            ValueError: If the new ``sort_by``, ``columns``, ``rows`` or ``data``
+                names a column or row that is not in the data.
 
         Examples:
             >>> chart = TableChart()
@@ -1236,6 +1581,9 @@ class TableChart(BaseChart):
         elif name == "columns" and isinstance(value, list):
             value = [TableColumn.model_validate(entry) for entry in value]
             self._check_columns(value, self.data)
+        elif name == "rows" and isinstance(value, list):
+            value = [TableRow.model_validate(entry) for entry in value]
+            self._check_rows(value, self.data)
         elif name == "data":
             self._check_sort_column(self.sort_by, value)
             self._check_new_data(value)
@@ -1285,6 +1633,7 @@ class TableChart(BaseChart):
             visualize["sortBy"] = None
 
         self._write_columns(visualize)
+        self._write_rows(visualize)
         self._write_show_header(visualize)
         self.header.write(writable_section(visualize, "header"))
 
@@ -1322,6 +1671,41 @@ class TableChart(BaseChart):
             for entry in self.columns
         }
         visualize["columns"] = entries
+
+    def _write_rows(self, visualize: JsonObject) -> None:
+        """Write the row settings, replacing the saved ones whole.
+
+        Saved entries that are not the settings of a data row are written back as
+        they are. Nothing is written for a chart that has no row settings, was
+        not given any and holds none from Datawrapper.
+
+        Args:
+            visualize: The ``visualize`` settings being written. Changed in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> visualize = {}
+            >>> TableChart(rows=[TableRow(row=0, sticky=True)])._write_rows(visualize)
+            >>> visualize
+            {'rows': {'row-0': {'sticky': True}}}
+        """
+        saved = self._saved_rows()
+        if not (self.rows or saved is not None or "rows" in self.model_fields_set):
+            return
+        previous = SettingsReader(saved)
+        entries: JsonObject = JsonObject(
+            {
+                name: deepcopy(entry)
+                for name, entry in (saved or {}).items()
+                if _row_number(name, entry) is None
+            }
+        )
+        for row in self.rows:
+            name = f"row-{row.row}"
+            entries[name] = row.serialize_model(previous.section(name).as_dict())
+        visualize["rows"] = entries
 
     def _write_show_header(self, visualize: JsonObject) -> None:
         """Write the two settings that show or hide the header.
@@ -1437,6 +1821,14 @@ class TableChart(BaseChart):
                 TableColumn.model_validate(TableColumn.deserialize_model(name, entry))
                 for name, entry in columns.items()
                 if isinstance(entry, dict)
+            ]
+        rows = visualize.get_dict("rows")
+        if rows is not None:
+            init_data["rows"] = [
+                TableRow.model_validate(TableRow.deserialize_model(number, entry))
+                for name, entry in rows.items()
+                if (number := _row_number(name, entry)) is not None
+                and isinstance(entry, dict)
             ]
         header = visualize.section("header").as_dict()
         init_data["header"] = TableHeader.model_validate(

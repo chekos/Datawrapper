@@ -115,13 +115,52 @@ A `format` changes number and date columns, not text. With no format, numbers ar
 
 A column name that is not in your data raises an error. A table read from Datawrapper loads even when it holds settings for a column that is no longer there.
 
+## Row settings
+
+Give `rows` a list of `TableRow` objects, one for each row you want to change. `row` is the row's position in your data, counting from 0, so the first row of your DataFrame is row 0 however the table is sorted. With `first_row_is_header`, row 0 is that header row.
+
+```python
+chart = dw.TableChart(
+    data=pd.DataFrame(
+        {
+            "Library": ["All libraries", "Harbor", "Central"],
+            "Loans": [139900, 41200, 98700],
+        }
+    ),
+    sort_by="Loans",
+    rows=[
+        dw.TableRow(
+            row=0,
+            style=dw.TableTextStyle(bold=True),
+            border_bottom="2px",
+            sticky=True,
+            move_to="bottom",
+        ),
+    ],
+)
+```
+
+| Setting | What it does |
+| --- | --- |
+| `row` | The row's position in the data, from 0. Required. |
+| `style` | A `TableTextStyle` for the row's text. |
+| `border_top`, `border_top_color` | A line above the row: `"none"`, `"1px"`, `"2px"` or `"3px"`. |
+| `border_bottom`, `border_bottom_color` | A line below the row. |
+| `format`, `override_format` | A number format used for the row in place of each column's own. |
+| `sticky` | Shows the row on every page. |
+| `move_row`, `move_to` | Takes the row out of its sorted place and puts it at the `"top"` or `"bottom"`. |
+
+As with columns, some settings need a partner, so giving them fills it in unless you give it yourself: `format` turns on `override_format`, `move_to` turns on `move_row`, and a border gets the color `#333333`, because a border with no color is not drawn. Borders are not drawn in the phone card layout.
+
+A row number past the end of your data raises an error. A table read from Datawrapper loads even when it holds settings for such a row. Settings follow the position, not the contents: if you reorder or filter your data, change the row numbers to match.
+
 ### Saving changes
 
-To remove a column's settings, take its entry out of `columns`; to remove one setting, set it to `None`. Settings this library has no field for, such as bars, mini charts and heatmaps, stay with an entry as long as its column name is listed.
+To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for, such as bars, mini charts and heatmaps, stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
 
-Datawrapper keeps whatever a save leaves out, so `update()` makes two requests: the first clears the column settings and the second sends them all. If the second one fails, the table has no column settings until `update()` succeeds, so call it again. A new `TableChart` object given a `chart_id` leaves the saved column settings alone unless you give it `columns`; if you do, they replace the saved ones.
+Datawrapper keeps whatever a save leaves out, so `update()` makes two requests: the first clears the column and row settings and the second sends them all. If the second one fails, the table is without them until `update()` succeeds, so call it again. A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones.
 
-Settings for single rows, bars and mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
+Settings for bars and mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
 
 A table sizes its own height from its rows, so export it with `height="auto"`. See [Exporting](../exporting.md).
 

@@ -17,6 +17,7 @@ from datawrapper.charts import (
     TableChart,
     TableColumn,
     TableHeader,
+    TableRow,
     TableTextStyle,
 )
 from datawrapper.charts.base import JsonObject
@@ -652,6 +653,8 @@ def test_changing_one_column_leaves_every_other_setting(name):
 
 
 CLEAR: JsonObject = {"metadata": {"visualize": {"columns": None}}}
+CLEAR_ROWS: JsonObject = {"metadata": {"visualize": {"rows": None}}}
+CLEAR_BOTH: JsonObject = {"metadata": {"visualize": {"columns": None, "rows": None}}}
 
 
 def sent_requests() -> list[tuple[str, object]]:
@@ -789,3 +792,260 @@ def test_a_saved_entry_that_is_not_a_dictionary_still_loads():
     chart = loaded({"columns": {"a": None, "b": {"width": "wide"}}})
     assert columns_saved(chart) == {"b": {"width": "wide"}}
     assert loaded({"columns": []}).columns == []
+
+
+def rows_saved(chart: TableChart) -> JsonObject:
+    """Give the ``rows`` settings a chart saves.
+
+    Args:
+        chart: The chart to write out.
+
+    Returns:
+        The ``metadata.visualize.rows`` dictionary.
+
+    Examples:
+        ``rows_saved(loaded({"rows": {}}))`` is ``{}``.
+    """
+    return saved(chart)["rows"]
+
+
+def written_rows() -> list[object]:
+    """Give the settings sent by each writing request about rows, in order.
+
+    Returns:
+        For each, its method and, for an update of settings, the whole body when
+        it only clears them, or else the saved rows.
+
+    Examples:
+        ``written_rows()[0]`` is ``("PATCH", CLEAR_ROWS)`` after clearing.
+    """
+    sent: list[object] = []
+    for call in responses.calls:
+        method = str(call.request.method)
+        if method == "PATCH":
+            body = json.loads(call.request.body)
+            if body not in (CLEAR_ROWS, CLEAR_BOTH):
+                body = body["metadata"]["visualize"].get("rows", "no rows")
+            sent.append((method, body))
+        elif method != "GET":
+            sent.append((method, None))
+    return sent
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "key"),
+    [
+        ("border_top_color", "#ff0000", "borderTopColor"),
+        ("border_bottom_color", 2, "borderBottomColor"),
+        ("override_format", True, "overrideFormat"),
+        ("sticky", True, "sticky"),
+        ("move_row", True, "moveRow"),
+    ],
+)
+def test_row_setting_is_saved_and_read(field, value, key):
+    """Only the one setting is written, under Datawrapper's name, and read back."""
+    chart = TableChart(rows=[TableRow(row=2, **{field: value})])
+    assert rows_saved(chart) == {"row-2": {key: value}}
+    assert getattr(loaded(saved(chart)).rows[0], field) == value
+
+
+@pytest.mark.parametrize(
+    ("given", "written"),
+    [
+        ({"format": "0%"}, {"format": "0%", "overrideFormat": True}),
+        (
+            {"format": "0%", "override_format": False},
+            {"format": "0%", "overrideFormat": False},
+        ),
+        ({"move_to": "bottom"}, {"moveTo": "bottom", "moveRow": True}),
+        ({"border_top": "1px"}, {"borderTop": "1px", "borderTopColor": "#333333"}),
+        (
+            {"border_bottom": "3px"},
+            {"borderBottom": "3px", "borderBottomColor": "#333333"},
+        ),
+        (
+            {"border_top": "1px", "border_top_color": "#ff0000"},
+            {"borderTop": "1px", "borderTopColor": "#ff0000"},
+        ),
+        ({"border_top": "none"}, {"borderTop": "none"}),
+    ],
+)
+def test_row_settings_fill_in_what_they_need(given, written):
+    """Building or assigning a setting adds what makes it show."""
+    assert TableRow(row=0, **given).serialize_model() == written
+    if "override_format" not in given:
+        row = TableRow(row=0)
+        for name, value in sorted(given.items(), reverse=True):
+            setattr(row, name, value)
+        assert row.serialize_model() == written
+
+
+def test_row_text_style_writes_only_what_is_set():
+    """A row style is not filled out with defaults."""
+    style = TableTextStyle(bold=True, underline=True, background=2)
+    chart = TableChart(rows=[TableRow(row=0, style=style)])
+    assert rows_saved(chart) == {
+        "row-0": {"style": {"bold": True, "underline": True, "background": 2}}
+    }
+    assert loaded(saved(chart)).rows[0].style == style
+
+
+def test_loading_a_row_fills_nothing_in():
+    """The editor saves a format with the switch off; it stays off."""
+    entry = {"format": "0,0.[00]", "moveTo": "top", "borderTop": "1px"}
+    chart = loaded({"rows": {"row-0": dict(entry)}})
+    row = chart.rows[0]
+    assert (row.override_format, row.move_row, row.border_top_color) == (
+        None,
+        None,
+        None,
+    )
+    assert rows_saved(chart) == {"row-0": entry}
+    row.format = "0,0.[00]"
+    assert rows_saved(chart) == {"row-0": {**entry, "overrideFormat": True}}
+
+
+def test_unchanged_old_row_spellings_load_and_stay_as_saved():
+    """``false`` colors and ``0px`` borders load and are not rewritten."""
+    entry = {
+        "borderTop": "0px",
+        "borderTopColor": False,
+        "style": {"color": False, "background": False},
+        "stickTo": "top",
+    }
+    chart = loaded({"rows": {"row-0": deepcopy(entry)}})
+    row = chart.rows[0]
+    assert (row.border_top, row.border_top_color, row.style.color) == (
+        "none",
+        None,
+        None,
+    )
+    assert rows_saved(chart) == {"row-0": entry}
+
+
+ODD_ROWS: JsonObject = {
+    "row--1": {"sticky": True, "stickTo": "top"},
+    "row-01": {"sticky": True},
+    "row-3": None,
+}
+
+
+def test_entries_that_are_not_data_rows_are_kept():
+    """The editor's ``row--1`` and other odd entries are written back."""
+    chart = loaded({"rows": {**deepcopy(ODD_ROWS), "row-0": {"sticky": True}}})
+    assert [row.row for row in chart.rows] == [0]
+    chart.rows.clear()
+    assert rows_saved(chart) == ODD_ROWS
+
+
+@pytest.mark.parametrize("change", ["assign", "in place"])
+def test_removing_a_row_entry_removes_it(change):
+    """Both assigning a new list and editing the list drop the entry."""
+    chart = loaded({"rows": {"row-0": {"sticky": True}, "row-1": {"sticky": True}}})
+    if change == "assign":
+        chart.rows = chart.rows[1:]
+    else:
+        del chart.rows[0]
+    assert rows_saved(chart) == {"row-1": {"sticky": True}}
+
+
+@pytest.mark.parametrize("name", sample_names("table"))
+def test_changing_one_row_leaves_every_other_setting(name):
+    """On a real table, one change to one row changes only that."""
+    metadata, csv = load_sample("table", name)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        chart = build_chart(TableChart, metadata, csv)
+    assert isinstance(chart, TableChart)
+    original = metadata["metadata"]["visualize"]["rows"]
+    assert rows_saved(chart) == original
+    if not chart.rows:
+        return
+    row = chart.rows[0]
+    row.sticky = not row.sticky
+    expected = deepcopy(original)
+    expected[f"row-{row.row}"]["sticky"] = row.sticky
+    assert rows_saved(chart) == expected
+
+
+@pytest.mark.parametrize("data", [pd.DataFrame({"a": [1, 2]}), [{"a": 1}, {"a": 2}]])
+def test_a_row_past_the_end_is_rejected(data):
+    """A wrong row number raises when building, assigning and replacing data."""
+    message = "row 2, but the data has 2 rows"
+    with pytest.raises(ValueError, match=message):
+        TableChart(data=data, rows=[TableRow(row=2)])
+    chart = TableChart(data=data)
+    with pytest.raises(ValueError, match=message):
+        chart.rows = [TableRow(row=2)]
+    assert chart.rows == []
+    chart.rows = [TableRow(row=1)]
+    with pytest.raises(ValueError, match="row 1, but the data has 1 rows"):
+        chart.data = pd.DataFrame({"a": [1]})
+    with pytest.raises(ValueError, match=message):
+        TableChart(rows=[TableRow(row=2)]).data = data
+
+
+def test_a_negative_row_is_rejected():
+    """Rows count from 0."""
+    with pytest.raises(ValidationError):
+        TableRow(row=-1)
+
+
+def test_a_row_listed_twice_is_rejected():
+    """One entry would silently win over the other."""
+    with pytest.raises(ValueError, match="row 0 more than once"):
+        TableChart(rows=[TableRow(row=0), TableRow(row=0)])
+
+
+@responses.activate
+def test_a_saved_row_past_the_end_never_blocks():
+    """Loading, replacing the data and reassigning the list all work."""
+    serve({"rows": {"row-9": {"sticky": True}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.data = pd.DataFrame({"a": [2]})
+    chart.rows = list(chart.rows)
+    assert chart.rows[0].row == 9
+
+
+@responses.activate
+def test_updating_a_loaded_table_clears_rows_first():
+    """Clear, send the rows whole, then upload the data."""
+    rows = {"row--1": {"sticky": False}, "row-0": {"sticky": True}}
+    serve({"rows": {**rows, "row-1": {"sticky": True}}}, "a\n1\n2\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    del chart.rows[1]
+    chart.update()
+    assert written_rows() == [("PATCH", CLEAR_ROWS), ("PATCH", rows), ("PUT", None)]
+
+
+@responses.activate
+def test_columns_and_rows_are_cleared_in_one_request():
+    """Both lists are cleared together, then sent together."""
+    serve({"columns": {"a": {}}, "rows": {"row-0": {}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.rows.clear()
+    chart.update()
+    assert written_rows() == [("PATCH", CLEAR_BOTH), ("PATCH", {}), ("PUT", None)]
+    assert last_sent()["columns"] == {"a": {}}
+
+
+@responses.activate
+def test_a_hand_set_chart_id_without_rows_keeps_the_saved_ones():
+    """A fresh object must not wipe row settings made in the editor."""
+    serve({}, "a\n1\n")
+    chart = TableChart(title="t")
+    chart.chart_id = "abc12"
+    chart.update(access_token="test-token")
+    assert written_rows() == [("PATCH", "no rows")]
+
+
+@responses.activate
+def test_rows_saved_by_create_can_be_removed():
+    """The object remembers what it saved."""
+    serve({}, "a\n1\n")
+    responses.add(responses.POST, CHART_URL.rsplit("/", 1)[0], json={"id": "abc12"})
+    chart = TableChart(rows=[TableRow(row=0, sticky=True)])
+    chart.create(access_token="test-token")
+    chart.rows.clear()
+    chart.update()
+    assert written_rows()[-2:] == [("PATCH", CLEAR_ROWS), ("PATCH", {})]

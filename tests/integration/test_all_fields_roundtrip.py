@@ -53,7 +53,12 @@ from datawrapper.charts.split_bar import (
     SplitBarRangeAnnotation,
     SplitBarTextAnnotation,
 )
-from datawrapper.charts.table import TableColumn, TableHeader, TableTextStyle
+from datawrapper.charts.table import (
+    TableColumn,
+    TableHeader,
+    TableRow,
+    TableTextStyle,
+)
 from tests.registry import CLASSES
 
 CHART_CLASSES: list[type[BaseChart]] = CLASSES
@@ -120,6 +125,9 @@ CLASS_VALUE_OVERRIDES: dict[tuple[str, str], Any] = {
 CLASS_VALUE_OVERRIDES[("TableChart", "sort_by")] = "b"
 CLASS_VALUE_OVERRIDES[("TableChart", "columns")] = [
     TableColumn(column="b", width=0.3, format="0.0", background_colors={"1": 2})
+]
+CLASS_VALUE_OVERRIDES[("TableChart", "rows")] = [
+    TableRow(row=0, format="0.0", move_to="bottom", border_top="1px", sticky=True)
 ]
 CLASS_VALUE_OVERRIDES[("TableChart", "header")] = TableHeader(
     style=TableTextStyle(

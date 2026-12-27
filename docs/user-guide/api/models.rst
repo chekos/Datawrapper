@@ -255,6 +255,17 @@ This sets one column of a :class:`TableChart`.
    :show-inheritance:
    :member-order: bysource
 
+Table Row
+---------
+.. currentmodule:: datawrapper.charts
+
+This sets one row of a :class:`TableChart`.
+
+.. autoclass:: TableRow
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Table Header
 ------------
 .. currentmodule:: datawrapper.charts
