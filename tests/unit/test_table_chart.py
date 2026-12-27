@@ -2054,3 +2054,83 @@ def test_a_dictionary_with_no_type_is_a_mini_line():
     """Datawrapper draws a mini chart with no type as a line."""
     column = TableColumn.model_validate({"column": "a", "mini_chart": {}})
     assert type(column.mini_chart) is MiniLine
+
+
+@pytest.mark.parametrize("colors", [{"x": "#000000"}, {}])
+def test_a_switch_given_to_a_replacement_column_is_honoured(colors):
+    """A new entry for a saved column keeps the switch the user turned off."""
+    chart = loaded({"columns": {"a": {"width": 0.3}}})
+    chart.columns = [
+        TableColumn(column="a", background_colors=colors, use_category_colors=False)
+    ]
+    assert columns_saved(chart)["a"]["customColor"] is False
+
+
+def test_a_switch_given_to_a_replacement_bar_is_honoured():
+    """A new bar for a saved one keeps the switch the user turned off."""
+    chart = loaded({"columns": {"a": {"showAsBar": True}}})
+    bar = TableBar(category_colors={"x": "#000000"}, use_category_colors=False)
+    chart.columns = [TableColumn(column="a", bar=bar)]
+    assert columns_saved(chart)["a"]["customBarColor"] is False
+
+
+def test_changing_a_loaded_column_does_not_count_as_giving_the_switch():
+    """Colors added to a loaded column and bar still turn colors on."""
+    chart = loaded({"columns": {"a": {"showAsBar": True, "customColor": False}}})
+    column = chart.columns[0]
+    assert column.bar is not None
+    column.width = 0.5
+    column.bar.color = "#000000"
+    column.background_colors = {}
+    column.background_colors["x"] = "#000000"
+    column.bar.category_colors = {}
+    column.bar.category_colors["x"] = "#000000"
+    entry = columns_saved(chart)["a"]
+    assert (entry["customColor"], entry["customBarColor"]) == (True, True)
+
+
+@pytest.mark.parametrize("given_to", ["constructor", "assignment"])
+@responses.activate
+def test_a_table_built_from_saved_json_reads_the_chart_it_is_pointed_at(given_to):
+    """The first chart id given to it is not taken as where its settings came from."""
+    serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
+    response: JsonObject = {
+        "type": "tables",
+        "metadata": {"visualize": {"columns": {"a": {"width": 0.5}}}},
+    }
+    settings = TableChart.deserialize_model(response)
+    if given_to == "constructor":
+        chart = TableChart(**settings, chart_id="abc12")
+    else:
+        chart = TableChart(**settings)
+        chart.chart_id = "abc12"
+    chart.update(access_token="test-token")
+    assert responses.calls[0].request.method == "GET"
+    assert patched()[0] == {"columns": None}
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"raw_metadata": {"describe": {"computed-columns": {"Column 1": " "}}}},
+        {"transformations": {"horizontal-header": False}},
+    ],
+)
+def test_names_of_older_computed_columns_and_headerless_data_are_accepted(extra):
+    """These columns are drawn under names the data does not have."""
+    name = "Column 1" if "raw_metadata" in extra else "X.1"
+    chart = TableChart(
+        data=[{"a": 1}],
+        columns=[TableColumn(column=name)],
+        sort_by=name,
+        **extra,
+    )
+    assert list(columns_saved(chart)) == [name]
+
+
+def test_the_column_order_is_unknown_when_the_first_row_is_not_names():
+    """Mini chart neighbors cannot be told from the names in the data."""
+    chart = TableChart(
+        data=[{"a": 1, "b": 2}], transformations={"horizontal-header": False}
+    )
+    assert chart._drawn_order({}) == []

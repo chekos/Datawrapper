@@ -11,7 +11,7 @@ import operator
 import re
 import warnings
 from copy import deepcopy
-from typing import ClassVar, Literal, SupportsIndex, get_args
+from typing import ClassVar, Literal, SupportsIndex, TypeVar, get_args
 
 import pandas as pd
 from pydantic import (
@@ -34,6 +34,10 @@ from .models.settings import InitData, SettingsReader, drop_none, writable_secti
 from .models.transforms import Transform
 
 logger = logging.getLogger(__name__)
+
+#: Stands for the table class ``get()`` is called on. Python 3.10 has no
+#: ``typing.Self``.
+_TableT = TypeVar("_TableT", bound="TableChart")
 
 #: A color as Datawrapper saves it: a hex string or a number from the theme's palette.
 ColorValue = str | int
@@ -860,7 +864,14 @@ class TableBar(BaseModel):
     a number from the theme's palette.
 
     A bar always starts at zero. ``range_min`` and ``range_max`` can only widen
-    the scale: a number inside the column's own values changes nothing.
+    the scale: a number inside the column's own values changes nothing. With a
+    number format that has a divisor, such as one that shows thousands, give
+    them in the units shown.
+
+    On a column with normal bars, the column's text style (bold, italic,
+    underline, color and size) has no visible effect; it does on slim bars. The
+    color behind the cell works with both. ``show_background`` only affects
+    normal bars.
 
     Giving ``color_by`` or ``category_colors`` turns on ``use_category_colors``,
     unless you give that yourself. Category colors with no ``color_by`` follow
@@ -906,9 +917,9 @@ class TableBar(BaseModel):
         description="A number the bars' scale reaches up to, when above the data",
     )
 
-    #: Whether to shade the space behind the bars
+    #: Whether to shade the space behind normal bars
     show_background: bool | None = Field(
-        default=None, description="Whether to shade the space behind the bars"
+        default=None, description="Whether to shade the space behind normal bars"
     )
 
     #: Whether to color bars by category
@@ -926,8 +937,28 @@ class TableBar(BaseModel):
         default=None, description="The bar color for each category"
     )
 
-    #: Whether the user assigned ``use_category_colors``, which is then left alone
+    #: Whether the user gave ``use_category_colors``, which is then left alone
     _switch_assigned: bool = PrivateAttr(default=False)
+
+    def model_post_init(self, context: object) -> None:
+        """Remember a switch the user gave, so that it is left alone.
+
+        A switch read from Datawrapper was not given by the user.
+
+        Args:
+            context: The check's context, which marks values from Datawrapper.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> TableBar(use_category_colors=False)._switch_assigned
+            True
+        """
+        if context != _FROM_DATAWRAPPER and "use_category_colors" in (
+            self.model_fields_set
+        ):
+            self._switch_assigned = True
 
     @field_validator("color", "negative_color", mode="before")
     @classmethod
@@ -1609,8 +1640,28 @@ class TableColumn(BaseModel):
         ),
     )
 
-    #: Whether the user assigned ``use_category_colors``, which is then left alone
+    #: Whether the user gave ``use_category_colors``, which is then left alone
     _switch_assigned: bool = PrivateAttr(default=False)
+
+    def model_post_init(self, context: object) -> None:
+        """Remember a switch the user gave, so that it is left alone.
+
+        A switch read from Datawrapper was not given by the user.
+
+        Args:
+            context: The check's context, which marks values from Datawrapper.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> TableColumn(column="a", use_category_colors=False)._switch_assigned
+            True
+        """
+        if context != _FROM_DATAWRAPPER and "use_category_colors" in (
+            self.model_fields_set
+        ):
+            self._switch_assigned = True
 
     @field_validator("border_left_color", mode="before")
     @classmethod
@@ -2322,7 +2373,7 @@ class TableChart(BaseChart):
     #: The row settings the chart was built with from Datawrapper, if any
     _loaded_rows: JsonObject = PrivateAttr(default_factory=JsonObject)
 
-    #: The chart the saved settings in ``raw_metadata`` belong to
+    #: The chart ``raw_metadata`` was read from or saved to, if any
     _saved_chart_id: str | None = PrivateAttr(default=None)
 
     # pydantic accepts any field as a keyword, so the keywords are passed on as is.
@@ -2352,7 +2403,6 @@ class TableChart(BaseChart):
         super().__init__(**data)
         self._loaded_columns = deepcopy(self._saved_columns() or JsonObject())
         self._loaded_rows = deepcopy(self._saved_rows() or JsonObject())
-        self._saved_chart_id = self.chart_id
         saved = SettingsReader(self.raw_metadata).section("visualize")
         if self.sort_by != saved.get_str("sortBy"):
             self._check_sort_column(self.sort_by, self.data)
@@ -2391,6 +2441,8 @@ class TableChart(BaseChart):
     def _computed_names(self) -> list[str]:
         """Give the names of the columns Datawrapper computes.
 
+        Older charts save computed columns as a dictionary, keyed by name.
+
         Returns:
             The names, in the order they are saved.
 
@@ -2399,11 +2451,13 @@ class TableChart(BaseChart):
             []
         """
         describe = SettingsReader(self.raw_metadata).section("describe")
-        return [
+        names = [
             str(computed["name"]).strip()
             for computed in describe.get_list("computed-columns") or []
             if isinstance(computed, dict) and isinstance(computed.get("name"), str)
         ]
+        older = describe.get_dict("computed-columns") or {}
+        return names + [name.strip() for name in older]
 
     def _drawn_order(self, entries: JsonObject) -> list[str]:
         """Give the columns Datawrapper draws, in the order it draws them.
@@ -2413,8 +2467,9 @@ class TableChart(BaseChart):
                 its name in the data or one typed into its header cell.
 
         Returns:
-            The names, without ignored columns. Empty when there is no data or
-            Datawrapper swaps the data's rows and columns.
+            The names, without ignored columns. Empty when there is no data,
+            Datawrapper swaps the data's rows and columns, or it does not read
+            the first row as column names.
 
         Examples:
             >>> chart = TableChart(
@@ -2425,7 +2480,7 @@ class TableChart(BaseChart):
         """
         transforms = self._data_settings()
         names = _column_names(self.data)
-        if transforms.transpose or not names:
+        if transforms.transpose or not transforms.horizontal_header or not names:
             return []
         for change in transforms.changes:
             if (
@@ -2488,21 +2543,23 @@ class TableChart(BaseChart):
         """Give the column names of the table Datawrapper draws.
 
         These are the data's columns, the chart's computed columns and the names
-        typed into header cells in Datawrapper.
+        typed into header cells in Datawrapper. Older charts save computed
+        columns as a dictionary, keyed by name.
 
         Args:
             data: The chart's data, as a DataFrame or a list of rows.
 
         Returns:
             The names, an empty list when the data has no columns yet, or
-            ``None`` when Datawrapper swaps the data's rows and columns, so the
-            data does not tell what the table holds.
+            ``None`` when the data does not tell what the table holds:
+            Datawrapper swaps its rows and columns, or does not read its first
+            row as column names and numbers the columns ``X.1``, ``X.2``.
 
         Examples:
             >>> TableChart(transformations={"transpose": True})._drawn_names([])
         """
         transforms = self._data_settings()
-        if transforms.transpose:
+        if transforms.transpose or not transforms.horizontal_header:
             return None
         names = _column_names(data)
         if not names:
@@ -2666,6 +2723,33 @@ class TableChart(BaseChart):
         ):
             raise ValueError(_unknown_column("sort_by", sort_by, names))
 
+    @classmethod
+    def get(
+        cls: type[_TableT], chart_id: str, access_token: str | None = None
+    ) -> _TableT:
+        """Fetch a table and remember which chart its settings came from.
+
+        Args:
+            chart_id: The ID of the chart to fetch.
+            access_token: Optional Datawrapper API access token.
+
+        Returns:
+            The table.
+
+        Raises:
+            ValueError: If no access token is available or the chart is not a
+                table.
+            FailedRequestError: If Datawrapper answers the request with an error.
+            InvalidRequestError: If the request cannot be made or the answer is
+                not usable.
+
+        Examples:
+            >>> TableChart.get("abc12")  # doctest: +SKIP
+        """
+        chart = super().get(chart_id, access_token=access_token)
+        chart._saved_chart_id = chart_id
+        return chart
+
     def create(
         self, access_token: str | None = None, folder_id: int | None = None
     ) -> "TableChart":
@@ -2779,8 +2863,8 @@ class TableChart(BaseChart):
         """Say whether this object holds the settings of the chart it updates.
 
         Returns:
-            ``False`` for a chart this object never read or saved, and after its
-            ``chart_id`` was changed.
+            ``False`` for a chart this object never read with ``get()`` or saved,
+            and after its ``chart_id`` was changed.
 
         Examples:
             >>> TableChart()._has_saved_copy()
@@ -2931,9 +3015,6 @@ class TableChart(BaseChart):
         elif name == "data":
             self._check_sort_column(self.sort_by, value)
             self._check_new_data(value)
-        elif name == "chart_id" and self._saved_chart_id is None and self.raw_metadata:
-            # get() sets the chart_id of the settings it read after building.
-            self._saved_chart_id = value if isinstance(value, str) else None
         super().__setattr__(name, value)
         if name == "sort_by" and value is not None:
             super().__setattr__("sort_table", True)

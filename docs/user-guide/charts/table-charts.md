@@ -32,7 +32,7 @@ A table loaded with `get_chart()` keeps every row, blank ones too, and the text 
 
 `sort_by` must name a column of your data.
 
-Names are checked against the table Datawrapper draws. Computed columns and header cells retyped in Datawrapper count as columns too. When the chart swaps rows and columns (`transpose`), column names, row numbers and `sort_by` are not checked.
+Names are checked against the table Datawrapper draws. Computed columns and header cells retyped in Datawrapper count as columns too. When the chart swaps rows and columns (`transpose`), or does not read the first row as column names (the `horizontal-header` data setting is off, so Datawrapper names the columns `X.1`, `X.2`), column names, row numbers and `sort_by` are not checked.
 
 Set `first_row_is_header` when the first row of the data is a second row of column names.
 
@@ -153,11 +153,13 @@ chart = dw.TableChart(
 | `color` | The color of the bars. |
 | `negative_color` | The color of the bars for numbers below zero. |
 | `style` | `"normal"` puts the number on the bar; `"slim"` puts it above a thin bar. |
-| `range_min`, `range_max` | Widen the scale of the bars. A bar always starts at zero, so a number inside the column's own values changes nothing. |
-| `show_background` | Shades the space behind the bars. On by default. |
+| `range_min`, `range_max` | Widen the scale of the bars. A bar always starts at zero, so a number inside the column's own values changes nothing. With a number divisor format, give them in the units shown. |
+| `show_background` | Shades the space behind normal bars. It has no effect on slim ones. On by default. |
 | `use_category_colors`, `color_by`, `category_colors` | Color bars by category. A category color wins over `negative_color`. |
 
 Bar colors are text, such as `"#c71e1d"`, or a number from the theme's palette. `color_by` and `category_colors` turn on `use_category_colors`, and colors with no `color_by` follow the column's own values.
+
+The column's text style (bold, italic, underline, color and size) has no visible effect on normal bars, only on slim ones. The color behind the cell (`background`) works with both.
 
 Bars are for number columns. A text column ignores them, and so does a column that shows a mini chart. Set `bar` to `None` to remove the bars and their settings.
 
