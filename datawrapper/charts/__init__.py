@@ -108,6 +108,8 @@ from .stacked_column import (
     StackedColumnChart,
 )
 from .table import (
+    MiniColumn,
+    MiniLine,
     TableBar,
     TableChart,
     TableColumn,
@@ -161,6 +163,8 @@ __all__ = (
     "LineValueLabel",
     "LineWidth",
     "Logo",
+    "MiniColumn",
+    "MiniLine",
     "MultipleColumnChart",
     "MultipleColumnPanel",
     "MultipleColumnRangeAnnotation",

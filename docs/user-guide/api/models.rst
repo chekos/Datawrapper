@@ -266,6 +266,30 @@ This draws the numbers of a :class:`TableColumn` as bars.
    :show-inheritance:
    :member-order: bysource
 
+Mini Line
+---------
+.. currentmodule:: datawrapper.charts
+
+This makes a :class:`TableColumn` part of a small line chart.
+
+.. autoclass:: MiniLine
+   :members:
+   :inherited-members: BaseModel
+   :show-inheritance:
+   :member-order: bysource
+
+Mini Column
+-----------
+.. currentmodule:: datawrapper.charts
+
+This makes a :class:`TableColumn` part of a small column chart.
+
+.. autoclass:: MiniColumn
+   :members:
+   :inherited-members: BaseModel
+   :show-inheritance:
+   :member-order: bysource
+
 Table Row
 ---------
 .. currentmodule:: datawrapper.charts

@@ -15,6 +15,8 @@ from pydantic import ValidationError
 
 from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts import (
+    MiniColumn,
+    MiniLine,
     TableBar,
     TableChart,
     TableColumn,
@@ -571,7 +573,7 @@ def test_replacing_a_column_entry_drops_what_it_does_not_set():
     assert entry["format"] == "0%"
     assert "width" not in entry
     assert entry["style"] == {"new-style": 1}
-    assert entry["sparkline"] == KEPT["sparkline"]
+    assert "sparkline" not in entry
     assert "showAsBar" not in entry and "barColor" not in entry
 
 
@@ -1740,3 +1742,315 @@ def test_a_bar_colored_by_a_computed_column_is_accepted():
         raw_metadata={"describe": {"computed-columns": [{"name": "total"}]}},
     )
     assert columns_saved(chart)["a"]["customBarColorBy"] == "total"
+
+
+@pytest.mark.parametrize(
+    ("kind", "field", "value", "key", "written"),
+    [
+        (MiniLine, "title", "Trend", "title", "Trend"),
+        (MiniLine, "height", 30, "height", 30),
+        (MiniLine, "height", 22.5, "height", 22.5),
+        (MiniLine, "color", "#c71e1d", "color", "#c71e1d"),
+        (MiniColumn, "color", 3, "color", 3),
+        (MiniLine, "range_min", -10, "rangeMin", "-10"),
+        (MiniColumn, "range_max", 2.5, "rangeMax", "2.5"),
+        (MiniLine, "line_width", 1.5, "stroke", 1.5),
+        (MiniLine, "area", True, "area", True),
+        (MiniLine, "first_dot", False, "dotFirst", False),
+        (MiniLine, "last_dot", False, "dotLast", False),
+        (MiniLine, "label_difference", True, "labelDiff", True),
+        (MiniLine, "format", "0.0", "format", "0.0"),
+        (MiniColumn, "negative_color", "#18a1cd", "colorNeg", "#18a1cd"),
+    ],
+)
+def test_mini_chart_setting_is_saved_and_read(kind, field, value, key, written):
+    """A mini chart writes its type, turns on and writes only what was set."""
+    chart = TableChart(
+        columns=[TableColumn(column="a", mini_chart=kind(**{field: value}))]
+    )
+    spark = {key: written, "type": kind().type, "enabled": True}
+    assert columns_saved(chart) == {"a": {"sparkline": spark}}
+    read = loaded(saved(chart)).columns[0].mini_chart
+    assert type(read) is kind
+    assert getattr(read, field) == value
+
+
+OLD_MINI: JsonObject = {
+    "sparkline": {
+        "enabled": True,
+        "color": 0,
+        "colorNeg": False,
+        "height": 30,
+        "stroke": "2",
+        "rangeMin": "",
+        "rangeMax": "9",
+        "title": "",
+        "dotMax": False,
+        "baseline": False,
+    },
+    "width": 0.3,
+}
+
+
+def test_an_old_mini_chart_with_no_type_is_a_line_and_stays_as_saved():
+    """Nothing is added to or rewritten in an unchanged column."""
+    chart = loaded({"columns": {"a": deepcopy(OLD_MINI)}})
+    mini = chart.columns[0].mini_chart
+    assert isinstance(mini, MiniLine)
+    assert (mini.height, mini.line_width, mini.range_min, mini.range_max) == (
+        30,
+        2,
+        None,
+        9,
+    )
+    assert columns_saved(chart) == {"a": OLD_MINI}
+
+
+def test_changing_and_clearing_a_loaded_mini_chart_setting():
+    """Only what changed is touched, and no type is added."""
+    chart = loaded({"columns": {"a": deepcopy(OLD_MINI)}})
+    mini = chart.columns[0].mini_chart
+    assert mini is not None
+    mini.range_max = None
+    mini.height = 40
+    expected = deepcopy(OLD_MINI)
+    spark = expected["sparkline"]
+    assert isinstance(spark, dict)
+    del spark["rangeMax"]
+    spark["height"] = 40
+    assert columns_saved(chart) == {"a": expected}
+
+
+def test_changing_the_kind_drops_the_settings_of_the_old_kind():
+    """Unknown keys stay; line settings do not linger under a column chart."""
+    line: JsonObject = {
+        "sparkline": {"enabled": True, "type": "line", "area": True, "new-setting": 1}
+    }
+    chart = loaded({"columns": {"a": line}})
+    chart.columns[0].mini_chart = MiniColumn()
+    assert columns_saved(chart) == {
+        "a": {"sparkline": {"enabled": True, "type": "columns", "new-setting": 1}}
+    }
+
+
+def test_removing_a_mini_chart_removes_its_settings_and_nothing_else():
+    """``mini_chart = None`` turns the mini chart off."""
+    chart = loaded({"columns": {"a": deepcopy(OLD_MINI)}})
+    chart.columns[0].mini_chart = None
+    assert columns_saved(chart) == {"a": {"width": 0.3}}
+
+
+def test_mini_chart_settings_of_a_column_without_one_stay():
+    """The editor saves them on every column; they are left alone."""
+    off: JsonObject = {"sparkline": {"enabled": False, "height": 20}}
+    chart = loaded({"columns": {"a": deepcopy(off)}})
+    assert chart.columns[0].mini_chart is None
+    assert columns_saved(chart) == {"a": off}
+
+
+@responses.activate
+def test_removing_a_mini_chart_clears_columns_first():
+    """Leaving the settings out alone would keep the mini chart."""
+    serve({"columns": {"a": deepcopy(OLD_MINI)}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.columns[0].mini_chart = None
+    chart.update()
+    assert sent_requests() == [
+        ("PATCH", CLEAR),
+        ("PATCH", {"a": {"width": 0.3}}),
+        ("PUT", None),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("kind", "bad"),
+    [
+        (MiniLine, {"height": 0}),
+        (MiniLine, {"line_width": -1}),
+        (MiniLine, {"range_min": "0"}),
+        (MiniColumn, {"range_max": float("nan")}),
+        (MiniColumn, {"color": True}),
+        (MiniColumn, {"area": True}),
+        (MiniLine, {"negative_color": "#000000"}),
+    ],
+)
+def test_wrong_mini_chart_values_are_rejected(kind, bad):
+    """Mistakes in what the user gives raise."""
+    with pytest.raises(ValidationError):
+        kind(**bad)
+
+
+def test_unreadable_saved_mini_chart_values_load_and_stay():
+    """A chart being loaded never raises."""
+    odd: JsonObject = {
+        "sparkline": {
+            "enabled": True,
+            "type": "area",
+            "height": 0,
+            "stroke": "thick",
+            "rangeMin": "abc",
+        }
+    }
+    chart = loaded({"columns": {"a": deepcopy(odd)}})
+    mini = chart.columns[0].mini_chart
+    assert isinstance(mini, MiniLine)
+    assert (mini.height, mini.line_width, mini.range_min) == (None, None, None)
+    assert columns_saved(chart) == {"a": odd}
+
+
+def mini_table(*columns: TableColumn, **settings: object) -> TableChart:
+    """Build a table with data for the columns ``a``, ``b`` and ``c``.
+
+    Args:
+        *columns: The column settings.
+        **settings: More fields of the chart.
+
+    Returns:
+        The table.
+
+    Examples:
+        >>> mini_table().columns
+        []
+    """
+    return TableChart(
+        data=[{"a": 1, "b": 2, "c": 3}], columns=list(columns), **settings
+    )
+
+
+def mini(column: str, **settings: object) -> TableColumn:
+    """Give a column that shows a mini line chart.
+
+    Args:
+        column: The name of the column.
+        **settings: The mini line chart's settings.
+
+    Returns:
+        The column.
+
+    Examples:
+        >>> mini("a").column
+        'a'
+    """
+    return TableColumn(column=column, mini_chart=MiniLine.model_validate(settings))
+
+
+def test_neighbors_with_different_settings_warn():
+    """The warning names the columns and the settings that will not be used."""
+    chart = mini_table(
+        mini("a", title="Trend"),
+        mini("b", title="Trend", height=40),
+        TableColumn(column="c", mini_chart=MiniColumn(title="Trend")),
+    )
+    with pytest.warns(UserWarning) as caught:
+        chart._warn_about_mini_charts()
+    message = str(caught[0].message)
+    assert "'b' differs from 'a' in height;" in message
+    assert "'c' differs from 'a' in type." in message
+
+
+@pytest.mark.parametrize(
+    "chart",
+    [
+        # The same settings, one of them spelled out.
+        mini_table(mini("a"), mini("b", height=20, color=0, area=False)),
+        # A column between them.
+        mini_table(mini("a"), mini("c", height=40)),
+        # Hidden columns.
+        mini_table(
+            mini("a"),
+            TableColumn(
+                column="b",
+                show_on_mobile=False,
+                show_on_desktop=False,
+                mini_chart=MiniLine(height=40),
+            ),
+            mini("c"),
+        ),
+        # Another column moved between them.
+        mini_table(
+            mini("a"),
+            mini("b", height=40),
+            transformations={"column-order": [0, 2, 1]},
+        ),
+        # Swapped rows and columns, so the neighbors are not known.
+        mini_table(
+            mini("a"), mini("b", height=40), transformations={"transpose": True}
+        ),
+    ],
+)
+def test_columns_that_datawrapper_does_not_join_do_not_warn(chart):
+    """Warnings are errors in tests, so this fails on any warning."""
+    chart._warn_about_mini_charts()
+
+
+@pytest.mark.parametrize(
+    "chart",
+    [
+        # A column hidden on both does not separate its neighbors.
+        mini_table(
+            mini("a"),
+            TableColumn(column="b", show_on_mobile=False, show_on_desktop=False),
+            mini("c", height=40),
+        ),
+        # Nor does an ignored column.
+        mini_table(
+            mini("a"),
+            mini("c", height=40),
+            transformations={"column-format": [{"column": "b", "ignore": True}]},
+        ),
+        # Columns moved next to each other are joined.
+        mini_table(
+            mini("a"),
+            mini("c", height=40),
+            transformations={"column-order": [0, 2, 1]},
+        ),
+    ],
+)
+def test_columns_that_datawrapper_joins_warn(chart):
+    """Neighbors are taken in the order Datawrapper draws them."""
+    with pytest.warns(UserWarning, match="'c' differs from 'a' in height"):
+        chart._warn_about_mini_charts()
+
+
+@responses.activate
+def test_create_warns_once_and_an_unchanged_update_is_quiet():
+    """What is already saved is not reported again."""
+    serve({}, "a\n1\n")
+    responses.add(responses.POST, CHART_URL.rsplit("/", 1)[0], json={"id": "abc12"})
+    chart = mini_table(mini("a"), mini("b", height=40))
+    with pytest.warns(UserWarning, match="'b' differs from 'a' in height") as caught:
+        chart.create(access_token="test-token")
+    ours = [warning for warning in caught if warning.category is UserWarning]
+    assert [warning.filename for warning in ours] == [__file__]
+    chart.update(access_token="test-token")
+
+
+@responses.activate
+def test_a_loaded_table_warns_only_for_a_new_difference():
+    """Loading and saving saved differences is quiet; changing one warns."""
+    columns: JsonObject = {
+        "a": {"sparkline": {"enabled": True}},
+        "b": {"sparkline": {"enabled": True, "height": 40}},
+    }
+    serve({"columns": columns}, "a,b\n1,2\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.update()
+    second = chart.columns[1].mini_chart
+    assert second is not None
+    second.height = 50
+    with pytest.warns(UserWarning, match="'b' differs from 'a' in height"):
+        chart.update()
+
+
+@pytest.mark.parametrize("chart", [MiniLine(height=30), MiniColumn(height=30)])
+def test_a_mini_chart_survives_being_written_as_plain_values(chart):
+    """``type`` says which kind a dictionary is for."""
+    column = TableColumn(column="a", mini_chart=chart)
+    again = TableColumn.model_validate(column.model_dump())
+    assert type(again.mini_chart) is type(chart)
+
+
+def test_a_dictionary_with_no_type_is_a_mini_line():
+    """Datawrapper draws a mini chart with no type as a line."""
+    column = TableColumn.model_validate({"column": "a", "mini_chart": {}})
+    assert type(column.mini_chart) is MiniLine
