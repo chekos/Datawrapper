@@ -61,6 +61,7 @@ import argparse
 import json
 import sys
 import warnings
+from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -134,6 +135,7 @@ NO_SAMPLE_STORES_IT = "no sample stores it, so by the evidence rule it is not mo
 NO_ANNOTATION_COLUMN = (
     "no sample stores it; only SplitBarChart models annotation column"
 )
+NO_EFFECT_ON_TABLE = "drawing it locally showed no effect on a table (#747)"
 DECIDED: dict[tuple[str, str], str] = (
     {
         (
@@ -189,6 +191,22 @@ DECIDED: dict[tuple[str, str], str] = (
         ): "live check: no effect; kept per maintainer decision",
         ("DualAxisChart", "y-grid-label-align"): STORED_BY_SAMPLES,
         ("WaterfallChart", "highlighted-series"): STORED_BY_SAMPLES,
+        ("TableChart", "heatmap.palette"): NO_EFFECT_ON_TABLE,
+        ("TableChart", "heatmap.map.probe-key"): NO_EFFECT_ON_TABLE,
+        ("TableChart", "heatmap.categoryOrder[0]"): NO_EFFECT_ON_TABLE,
+        ("TableChart", "heatmap.categoryLabels.probe-key"): NO_EFFECT_ON_TABLE,
+        ("TableChart", "legend.interactive"): NO_EFFECT_ON_TABLE,
+        ("TableChart", "legend.labelFormat"): (
+            "drawing it locally showed it formats the labels; the schema leaves it out"
+        ),
+        ("TableChart", "heatmap.customStops[0]"): (
+            "the first item is always saved blank; TableHeatmap.custom_stops "
+            "holds the rest"
+        ),
+        ("TableChart", "columns.probe-key.sparkline.colorNeg"): (
+            "the probe is a line chart; only a column mini chart has it "
+            "(MiniColumn.negative_color)"
+        ),
         ("ArrowChart", "text-annotations[0].showInAllPlots"): "live check: no effect",
         (
             "DotPlot",
@@ -238,6 +256,37 @@ PROBE_TEXT = "probe-value"
 
 # Any value JSON can hold.
 Json = dict[str, Any] | list[Any] | str | int | float | bool | None
+
+# Where the made-up value is too crude for a class to read it, this gives a better
+# one. The key is (class name, setting) and each entry is (path inside the setting,
+# value). Without these the report would call settings the class does have "missing".
+PROBE_FIELDS: dict[tuple[str, str], tuple[tuple[tuple[str, ...], Json], ...]] = {
+    # Table ranges are numbers saved as text, and only a line mini chart has
+    # line settings.
+    ("TableChart", "columns"): (
+        ((PROBE_KEY, "barRangeMin"), "1"),
+        ((PROBE_KEY, "barRangeMax"), "2"),
+        ((PROBE_KEY, "sparkline", "type"), "line"),
+        ((PROBE_KEY, "sparkline", "rangeMin"), "1"),
+        ((PROBE_KEY, "sparkline", "rangeMax"), "2"),
+    ),
+    # Own class boundaries count only with "custom" stops, and are saved after
+    # an empty first item.
+    ("TableChart", "heatmap"): (
+        (("stops",), "custom"),
+        (("stopCount",), 2),
+        (("customStops",), ["", 1]),
+        (("rangeMin",), "1"),
+        (("rangeMax",), "2"),
+        (("rangeCenter",), "3"),
+    ),
+    # Hidden legend items are saved as whole numbers, not the text the schema says.
+    ("TableChart", "legend"): ((("hideItems",), [1]),),
+}
+
+# Free-form maps whose entry names have a fixed shape, so PROBE_KEY would not be read.
+# Table rows are named "row-0", "row-1" and so on.
+PROBE_ENTRY_NAMES: dict[tuple[str, str], str] = {("TableChart", "rows"): "row-0"}
 
 
 class _Nothing:
@@ -369,6 +418,37 @@ def _build_object(spec: dict[str, Any]) -> Json | _Nothing:
         return NOTHING if value is NOTHING else {PROBE_KEY: value}
     # A free-form map: any keys and values are allowed.
     return {PROBE_KEY: PROBE_TEXT}
+
+
+def adjust_probe(class_name: str, key: str, value: Json) -> Json:
+    """Make a made-up value one the class can read.
+
+    Args:
+        class_name: The chart class being checked.
+        key: The setting's name.
+        value: The value built from the schema. It is not changed.
+
+    Returns:
+        The value with ``PROBE_ENTRY_NAMES`` and ``PROBE_FIELDS`` applied.
+
+    Example:
+        >>> adjust_probe("TableChart", "rows", {"probe-key": {"sticky": True}})
+        {'row-0': {'sticky': True}}
+        >>> adjust_probe("BarChart", "rows", {"probe-key": 1})
+        {'probe-key': 1}
+    """
+    adjusted = deepcopy(value)
+    name = PROBE_ENTRY_NAMES.get((class_name, key))
+    if name and isinstance(adjusted, dict) and PROBE_KEY in adjusted:
+        adjusted[name] = adjusted.pop(PROBE_KEY)
+    for path, better in PROBE_FIELDS.get((class_name, key), ()):
+        target = adjusted
+        for step in path[:-1]:
+            target = target.get(step) if isinstance(target, dict) else None
+        # Only fields the schema still lists are replaced.
+        if isinstance(target, dict) and path[-1] in target:
+            target[path[-1]] = deepcopy(better)
+    return adjusted
 
 
 def leaf_differences(
@@ -651,6 +731,7 @@ class DriftChecker:
                 else "not written unless the class is given it"
             )
             return SettingResult(key, NOT_PROBED, note=note), []
+        sent = adjust_probe(self.chart_class.__name__, key, sent)
         try:
             got = self.written({key: sent}).get(key)
         except Exception as error:  # noqa: BLE001 - report, never stop the sweep

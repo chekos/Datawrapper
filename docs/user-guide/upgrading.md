@@ -156,6 +156,40 @@ that says so, and `FailedRequestError` has a `status_code`. Nothing you could do
 API token worked before, so there is nothing to change except any `except` clause that
 relied on the old error type.
 
+### `get_chart()` returns `TableChart` for tables
+
+A table used to load as a plain `BaseChart`, with a warning. It now loads as a
+[TableChart](charts/table-charts.md). Code that tests `type(chart) is BaseChart` will no
+longer see tables, and settings the class has fields for, such as search, sorting and
+column settings, are written from those fields. A change you make to them in
+`raw_metadata` is now ignored.
+
+A table also reads its data more carefully. A column is read as numbers only when they
+write back as the same text, so a column holding `20.50` and `3.00` is now text:
+convert it with `pd.to_numeric` before doing math. New data must still contain the
+`sort_by` column. To rename it, set `sort_by = None`, then the data, then `sort_by`.
+
+```python
+chart = dw.get_chart("abc12")
+
+# Before: edit the saved settings
+chart.raw_metadata["visualize"]["searchable"] = True
+
+# Now: set the field
+chart.searchable = True
+```
+
+### Saving a table can clear its column and row settings first
+
+Datawrapper keeps whatever a save leaves out. So when a column or row setting that was
+saved is gone, or when you give `columns` or `rows` to a table you did not load,
+`TableChart.update()` makes two requests: the first clears the saved column or row
+settings and the second sends them all. If the second one fails, the earlier settings
+are sent back once, and a warning says whether that worked.
+
+**What to do:** if `update()` raises, read the warning, check the table and call
+`update()` again.
+
 ### `custom`, `raw_metadata` and `transformations` must hold plain JSON
 
 These three settings are now checked when you build the chart, and again when you set
@@ -353,7 +387,7 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   `d3-bars-grouped` (`GroupedBarChart`), `multiple-lines`, `d3-dot-plot`,
   `stacked-column-chart`, `d3-bars-split`, `grouped-column-chart`, `d3-bars-bullet`,
   `d3-range-plot`, `d3-pies`, `d3-donuts`, `d3-multiple-pies`, `d3-multiple-donuts`,
-  `election-donut-chart`, `dual-axis` and `waterfall`. Their settings are fields you can
+  `election-donut-chart`, `dual-axis`, `waterfall` and `tables`. Their settings are fields you can
   read and change. Code that tests `type(chart) is BaseChart` to spot an unsupported type
   will no longer see these charts; `isinstance(chart, BaseChart)` still works, because
   every class builds on it.
@@ -408,6 +442,9 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   charts, panel settings on multiple column charts, and axis, label and total settings
   on stacked bar charts. A chart that does not set them looks the same as before. The
   [changelog](../changelog.md) lists each one.
+- **Tables:** the new `TableChart` class builds and edits Datawrapper tables, with
+  column and row settings, bars, mini charts and heatmaps. See
+  [TableChart](charts/table-charts.md).
 - **Grouped bar charts:** the new `GroupedBarChart` class is for Datawrapper's
   `d3-bars-grouped` type. It adds `value_label_visibility` and
   `RowTextAnnotation` notes, placed by `row_index` and `row_offset`. See

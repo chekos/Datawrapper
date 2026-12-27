@@ -41,9 +41,12 @@ chart.update()
 chained. The chart classes call the older client methods inside, and they hide
 those methods' warnings so people using the chart classes never see them.
 
-The nine chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `ColumnChart`,
-`GroupedBarChart`, `LineChart`, `MultipleColumnChart`, `ScatterPlot` and
-`StackedBarChart`.
+The chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `BulletBarChart`,
+`ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
+`GroupedBarChart`, `GroupedColumnChart`, `LineChart`, `MultipleColumnChart`,
+`MultipleDonutChart`, `MultipleLineChart`, `MultiplePieChart`, `PieChart`,
+`RangePlot`, `ScatterPlot`, `SplitBarChart`, `StackedBarChart`,
+`StackedColumnChart`, `TableChart` and `WaterfallChart`.
 
 ## Where things live
 
@@ -167,7 +170,8 @@ def deserialize_model(cls, api_response: JsonObject) -> InitData:
 
 ## Annotations
 
-All nine chart classes share `AnnotationsMixin`. It provides two fields,
+Every chart class except the pie and donut classes, `ElectionDonutChart` and
+`TableChart` shares `AnnotationsMixin`. It provides two fields,
 `text_annotations` and `range_annotations`, and two helpers:
 
 - `_serialize_annotations()` returns `text-annotations` and `range-annotations` for

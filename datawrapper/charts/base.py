@@ -125,7 +125,7 @@ class BaseChart(BaseModel):
 
     #: The Datawrapper visualization type to create. Typed subclasses narrow this
     #: field to the chart types they fully model, while BaseChart intentionally
-    #: accepts any non-empty type supported by the Datawrapper API so maps, tables
+    #: accepts any non-empty type supported by the Datawrapper API so maps
     #: and newly added visualization types still have an object-oriented path.
     #: Each subclass narrows this to one fixed value, which ty reports as an unsafe
     #: override of a writable field (``incompatible-mutable-override``). The narrowing

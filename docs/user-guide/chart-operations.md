@@ -214,14 +214,14 @@ png_url = chart.get_png_url()
 html = f'<noscript><img src="{png_url}" alt="Chart" /></noscript>'
 ```
 
-## Compatibility for maps, tables and newer Datawrapper types
+## Compatibility for maps and newer Datawrapper types
 
 The object-oriented API is the preferred path for chart types that have dedicated
-classes, such as `BarChart`, `LineChart`, `ColumnChart` and `ScatterPlot`. The
+classes, such as `BarChart`, `LineChart`, `ScatterPlot` and `TableChart`. The
 older `Datawrapper.create_chart()`, `Datawrapper.update_chart()`,
 `Datawrapper.add_data()` and `Datawrapper.publish_chart()` methods are deprecated
 for those supported chart classes, but they are not scheduled for removal for
-maps, tables or other Datawrapper visualization types until equivalent
+maps or other Datawrapper visualization types until equivalent
 object-oriented classes exist.
 
 For unsupported types, use one of these compatible migration paths:
@@ -268,7 +268,7 @@ until a dedicated class is added.
 ### Deprecation timeline
 
 - Dedicated chart classes are the future-facing API for supported types.
-- Legacy client methods remain available for unsupported maps, tables and new
+- Legacy client methods remain available for unsupported maps and new
   visualization types until a dedicated replacement exists.
 - After a dedicated class lands for a type, the corresponding legacy-method use
   for that type should go through at least one minor release with clear warnings
