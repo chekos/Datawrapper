@@ -1,11 +1,12 @@
 """Datawrapper's table: the chart type ``tables``.
 
 This module holds :class:`TableChart` and the small models it is built from:
-:class:`TableColumn`, :class:`TableRow`, :class:`TableHeader` and
-:class:`TableTextStyle`.
+:class:`TableColumn`, :class:`TableBar`, :class:`TableRow`,
+:class:`TableHeader` and :class:`TableTextStyle`.
 """
 
 import logging
+import math
 import re
 import warnings
 from copy import deepcopy
@@ -79,6 +80,25 @@ _COLUMN_KEYS = {
     "background_colors": "customColorBackground",
     "text_colors": "customColorText",
 }
+
+#: How thick a bar in a cell is.
+BarStyle = Literal["normal", "slim"]
+
+#: A bar's settings: each field of ``TableBar`` and its name in Datawrapper.
+_BAR_KEYS = {
+    "color": "barColor",
+    "negative_color": "barColorNegative",
+    "style": "barStyle",
+    "range_min": "barRangeMin",
+    "range_max": "barRangeMax",
+    "show_background": "barNoBackground",
+    "use_category_colors": "customBarColor",
+    "color_by": "customBarColorBy",
+    "category_colors": "customColorBarBackground",
+}
+
+#: The switch that draws a column's numbers as bars.
+_BAR_SWITCH = "showAsBar"
 
 #: Where a moved row goes.
 RowPosition = Literal["top", "bottom"]
@@ -320,6 +340,91 @@ def _write_changed(entry: JsonObject, key: str, value: object, before: object) -
         entry[key] = JsonObject(value)
     elif isinstance(value, str | int | float):
         entry[key] = value
+
+
+def _read_number(reader: SettingsReader, key: str) -> float | None:
+    """Read a saved number, which Datawrapper may hold as text.
+
+    Args:
+        reader: The settings that hold the number.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The number, or ``None`` when there is none, such as blank text.
+
+    Examples:
+        >>> reader = SettingsReader({"a": "45", "b": ""})
+        >>> _read_number(reader, "a"), _read_number(reader, "b")
+        (45.0, None)
+    """
+    number = reader.get_float(key)
+    if number is None:
+        try:
+            number = float(reader.get_str(key, ""))
+        except ValueError:
+            return None
+    return number if math.isfinite(number) else None
+
+
+def _bar_value(name: str, value: object) -> object:
+    """Put one bar setting into the form Datawrapper saves it in.
+
+    Ranges are saved as text, as the editor does, and ``show_background`` is
+    saved the other way round, as ``barNoBackground``.
+
+    Args:
+        name: The field of :class:`TableBar`.
+        value: The field's value.
+
+    Returns:
+        The value to save, or ``None`` when the field is not set.
+
+    Examples:
+        >>> _bar_value("range_max", 90000.0), _bar_value("show_background", False)
+        ('90000', True)
+    """
+    if name == "show_background" and isinstance(value, bool):
+        return not value
+    if name in ("range_min", "range_max") and isinstance(value, float):
+        return str(int(value)) if value.is_integer() else str(value)
+    return value
+
+
+def _complete_category_colors(
+    entry: JsonObject,
+    column: str,
+    switch_key: str,
+    by_key: str,
+    *,
+    switch_on: bool,
+    name_column: bool,
+) -> None:
+    """Add what category colors need in order to be drawn.
+
+    Args:
+        entry: The column's entry being written. It is changed in place.
+        column: The name of the column.
+        switch_key: The name of the setting that turns category colors on.
+        by_key: The name of the setting that says which column picks the color.
+        switch_on: Whether to turn the switch on.
+        name_column: Whether to fill in the column's own name when the switch is
+            on.
+
+    Returns:
+        None.
+
+    Examples:
+        >>> entry = {}
+        >>> _complete_category_colors(
+        ...     entry, "a", "on", "by", switch_on=True, name_column=True
+        ... )
+        >>> entry
+        {'on': True, 'by': 'a'}
+    """
+    if switch_on:
+        entry[switch_key] = True
+    if name_column and entry.get(switch_key) is True:
+        entry[by_key] = column
 
 
 def _write_style(entry: JsonObject, style: "TableTextStyle") -> None:
@@ -682,6 +787,235 @@ class TableHeader(BaseModel):
         )
 
 
+class TableBar(BaseModel):
+    """Bars in the cells of a number column.
+
+    Give one to ``TableColumn(bar=...)`` to draw the column's numbers as bars.
+    Text columns ignore it, and so does a column that shows a mini chart.
+
+    Every setting is optional. One that is left as ``None`` is not saved, so
+    Datawrapper's own default applies. Colors are text, such as ``#c71e1d``, or
+    a number from the theme's palette.
+
+    A bar always starts at zero. ``range_min`` and ``range_max`` can only widen
+    the scale: a number inside the column's own values changes nothing.
+
+    Giving ``color_by`` or ``category_colors`` turns on ``use_category_colors``,
+    unless you give that yourself. Category colors with no ``color_by`` follow
+    the column's own values.
+
+    Examples:
+        >>> TableColumn(column="a", bar=TableBar(style="slim")).serialize_model()
+        {'barStyle': 'slim', 'showAsBar': True}
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: The color of the bars
+    color: ColorValue | None = Field(
+        default=None,
+        description="The color of the bars: text such as #c71e1d, or a palette number",
+    )
+
+    #: The color of the bars for numbers below zero
+    negative_color: ColorValue | None = Field(
+        default=None, description="The color of the bars for numbers below zero"
+    )
+
+    #: Whether the bar is normal or slim
+    style: BarStyle | None = Field(
+        default=None,
+        description="normal (the number sits on the bar) or slim (above a thin bar)",
+    )
+
+    #: A number the bars' scale reaches down to
+    range_min: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="A number the bars' scale reaches down to, when below the data",
+    )
+
+    #: A number the bars' scale reaches up to
+    range_max: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="A number the bars' scale reaches up to, when above the data",
+    )
+
+    #: Whether to shade the space behind the bars
+    show_background: bool | None = Field(
+        default=None, description="Whether to shade the space behind the bars"
+    )
+
+    #: Whether to color bars by category
+    use_category_colors: bool | None = Field(
+        default=None, description="Whether to color bars by category"
+    )
+
+    #: The column whose values choose each bar's color
+    color_by: str | None = Field(
+        default=None, description="The column whose values choose each bar's color"
+    )
+
+    #: The bar color for each category
+    category_colors: dict[str, ColorValue] | None = Field(
+        default=None, description="The bar color for each category"
+    )
+
+    #: Whether the user assigned ``use_category_colors``, which is then left alone
+    _switch_assigned: bool = PrivateAttr(default=False)
+
+    @field_validator("color", "negative_color", mode="before")
+    @classmethod
+    def _false_is_no_color(cls, value: object) -> object:
+        """Read ``False``, the old way of saying "no color", as ``None``.
+
+        Args:
+            value: The color as given.
+
+        Returns:
+            The color.
+
+        Examples:
+            >>> TableBar(negative_color=False).negative_color is None
+            True
+        """
+        return None if value is False else value
+
+    @model_validator(mode="before")
+    @classmethod
+    def _turn_on_category_colors(cls, data: object) -> object:
+        """Turn on ``use_category_colors`` when category settings are given.
+
+        A switch that is given, even as ``None``, is left as it is.
+
+        Args:
+            data: The values the bar is built from.
+
+        Returns:
+            The values, with the switch added.
+
+        Examples:
+            >>> TableBar(color_by="Region").use_category_colors
+            True
+        """
+        if not isinstance(data, dict):
+            return data
+        if data.get("category_colors") or data.get("color_by") is not None:
+            return {"use_category_colors": True, **data}
+        return data
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, turning on the switch it needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> bar = TableBar()
+            >>> bar.category_colors = {"Asia": 1}
+            >>> bar.use_category_colors
+            True
+        """
+        super().__setattr__(name, value)
+        if name == "use_category_colors":
+            self._switch_assigned = True
+        elif (name == "color_by" and value is not None) or (
+            name == "category_colors" and value
+        ):
+            super().__setattr__("use_category_colors", True)
+
+    def write(self, entry: JsonObject, column: str) -> None:
+        """Write the bar into a column's entry, keeping what is not modelled.
+
+        A setting that was not changed stays as it was saved. A setting that is
+        now ``None`` is left out.
+
+        Args:
+            entry: The column's saved settings. It is changed in place.
+            column: The name of the column.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> entry = {}
+            >>> TableBar(category_colors={"2": "#000000"}).write(entry, "a")
+            >>> entry["customBarColorBy"], entry["showAsBar"]
+            ('a', True)
+        """
+        is_new = entry.get(_BAR_SWITCH) is not True
+        before = self.deserialize_model(entry)
+        for name, key in _BAR_KEYS.items():
+            _write_changed(
+                entry,
+                key,
+                _bar_value(name, getattr(self, name)),
+                _bar_value(name, before[name]),
+            )
+        filled = bool(self.category_colors) and not before["category_colors"]
+        switch_given = self._switch_assigned or (
+            is_new and "use_category_colors" in self.model_fields_set
+        )
+        changed = any(
+            getattr(self, name) != before[name]
+            for name in ("category_colors", "color_by", "use_category_colors")
+        )
+        _complete_category_colors(
+            entry,
+            column,
+            "customBarColor",
+            "customBarColorBy",
+            switch_on=filled and not switch_given,
+            name_column=changed
+            and self.color_by is None
+            and bool(self.category_colors),
+        )
+        entry[_BAR_SWITCH] = True
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read the saved bar settings of one column.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a chart turns no switches on. Whether the
+        column shows bars at all is not read here.
+
+        Args:
+            data: The column's entry in ``columns``.
+
+        Returns:
+            The values to build a :class:`TableBar` from.
+
+        Examples:
+            >>> read = TableBar.deserialize_model({"barRangeMax": "45"})
+            >>> read["range_max"], read["color"]
+            (45.0, None)
+        """
+        entry = SettingsReader(data)
+        no_background = entry.get_bool("barNoBackground")
+        return {
+            "color": _read_color(entry, "barColor"),
+            "negative_color": _read_color(entry, "barColorNegative"),
+            "style": _read_choice(entry, "barStyle", get_args(BarStyle)),
+            "range_min": _read_number(entry, "barRangeMin"),
+            "range_max": _read_number(entry, "barRangeMax"),
+            "show_background": None if no_background is None else not no_background,
+            "use_category_colors": entry.get_bool("customBarColor"),
+            "color_by": entry.get_str("customBarColorBy"),
+            "category_colors": _read_color_map(entry, "customColorBarBackground"),
+        }
+
+
 class TableColumn(BaseModel):
     """The settings of one column of a table.
 
@@ -802,6 +1136,12 @@ class TableColumn(BaseModel):
     #: The text color for each category
     text_colors: dict[str, ColorValue] | None = Field(
         default=None, description="The text color for each category"
+    )
+
+    #: Bars in the column's cells
+    bar: TableBar | None = Field(
+        default=None,
+        description="Bars in the column's cells. None shows plain numbers.",
     )
 
     #: Whether the user assigned ``use_category_colors``, which is then left alone
@@ -936,8 +1276,8 @@ class TableColumn(BaseModel):
 
         Examples:
             >>> column = TableColumn(column="a", sortable=False)
-            >>> column.serialize_model({"showAsBar": True, "format": "0.0"})
-            {'showAsBar': True, 'sortable': False}
+            >>> column.serialize_model({"compactMode": True, "format": "0.0"})
+            {'compactMode': True, 'sortable': False}
         """
         entry: JsonObject = deepcopy(saved) if saved else JsonObject()
         before = self.deserialize_model(self.column, entry)
@@ -946,6 +1286,11 @@ class TableColumn(BaseModel):
         self._write_category_colors(entry, before, is_new=not saved)
 
         _write_style(entry, self.style)
+        if self.bar is not None:
+            self.bar.write(entry, self.column)
+        elif entry.get(_BAR_SWITCH) is True:
+            for key in (_BAR_SWITCH, *_BAR_KEYS.values()):
+                entry.pop(key, None)
         return entry
 
     def _write_category_colors(
@@ -976,19 +1321,20 @@ class TableColumn(BaseModel):
         switch_given = self._switch_assigned or (
             is_new and "use_category_colors" in self.model_fields_set
         )
-        if filled and not switch_given:
-            entry["customColor"] = True
         changed = any(
             getattr(self, name) != before[name]
             for name in (*_COLOR_MAPS, "color_by", "use_category_colors")
         )
-        if (
-            changed
+        _complete_category_colors(
+            entry,
+            self.column,
+            "customColor",
+            "customColorBy",
+            switch_on=filled and not switch_given,
+            name_column=changed
             and self.color_by is None
-            and entry.get("customColor") is True
-            and (self.background_colors or self.text_colors)
-        ):
-            entry["customColorBy"] = self.column
+            and bool(self.background_colors or self.text_colors),
+        )
 
     @classmethod
     def deserialize_model(cls, column: str, data: JsonObject) -> InitData:
@@ -1035,6 +1381,11 @@ class TableColumn(BaseModel):
             "color_by": entry.get_str("customColorBy"),
             "background_colors": _read_color_map(entry, "customColorBackground"),
             "text_colors": _read_color_map(entry, "customColorText"),
+            "bar": TableBar.model_validate(
+                TableBar.deserialize_model(data), context=_FROM_DATAWRAPPER
+            )
+            if entry.get_bool(_BAR_SWITCH)
+            else None,
         }
 
 
@@ -1263,8 +1614,8 @@ class TableRow(BaseModel):
 class TableChart(BaseChart):
     """A table: the rows of your data, which readers can search, sort and page through.
 
-    Settings for bars and mini charts in cells, heatmaps and legends do not have
-    fields yet. A chart read from Datawrapper keeps them when it is
+    Settings for mini charts in cells, heatmaps and legends do not have fields
+    yet. A chart read from Datawrapper keeps them when it is
     saved again. Datawrapper's table has no annotations.
 
     Examples:
@@ -1557,15 +1908,19 @@ class TableChart(BaseChart):
             known = saved.has(entry.column) or loaded.has(entry.column)
             if not known and entry.column not in names:
                 raise ValueError(_unknown_column("columns", entry.column, names))
-            color_by = entry.color_by
-            if (
-                color_by is not None
-                and color_by != entry.column
-                and color_by != saved.section(entry.column).get_str("customColorBy")
-                and color_by != loaded.section(entry.column).get_str("customColorBy")
-                and color_by not in names
+            bar_color_by = None if entry.bar is None else entry.bar.color_by
+            for color_by, key in (
+                (entry.color_by, "customColorBy"),
+                (bar_color_by, "customBarColorBy"),
             ):
-                raise ValueError(_unknown_column("color_by", color_by, names))
+                if (
+                    color_by is not None
+                    and color_by != entry.column
+                    and color_by != saved.section(entry.column).get_str(key)
+                    and color_by != loaded.section(entry.column).get_str(key)
+                    and color_by not in names
+                ):
+                    raise ValueError(_unknown_column("color_by", color_by, names))
 
     def _saved_rows(self) -> JsonObject | None:
         """Give the row settings Datawrapper holds, as far as this chart knows.

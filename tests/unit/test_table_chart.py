@@ -14,6 +14,7 @@ from pydantic import ValidationError
 
 from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts import (
+    TableBar,
     TableChart,
     TableColumn,
     TableHeader,
@@ -570,6 +571,7 @@ def test_replacing_a_column_entry_drops_what_it_does_not_set():
     assert "width" not in entry
     assert entry["style"] == {"new-style": 1}
     assert entry["sparkline"] == KEPT["sparkline"]
+    assert "showAsBar" not in entry and "barColor" not in entry
 
 
 @pytest.mark.parametrize("change", ["assign", "in place"])
@@ -1414,3 +1416,193 @@ def test_saved_palette_numbers_on_a_row_load_and_stay():
     chart = loaded({"rows": {"row-0": deepcopy(entry)}})
     chart.rows[0].sticky = True
     assert rows_saved(chart) == {"row-0": {**entry, "sticky": True}}
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "key", "written"),
+    [
+        ("color", "#cf0048", "barColor", "#cf0048"),
+        ("color", 0, "barColor", 0),
+        ("negative_color", "#c71e1d", "barColorNegative", "#c71e1d"),
+        ("negative_color", 2, "barColorNegative", 2),
+        ("style", "slim", "barStyle", "slim"),
+        ("range_min", -10, "barRangeMin", "-10"),
+        ("range_max", 90000.0, "barRangeMax", "90000"),
+        ("range_max", 2.5, "barRangeMax", "2.5"),
+        ("show_background", False, "barNoBackground", True),
+        ("show_background", True, "barNoBackground", False),
+        ("use_category_colors", True, "customBarColor", True),
+    ],
+)
+def test_bar_setting_is_saved_and_read(field, value, key, written):
+    """A bar turns the switch on and writes only what was set."""
+    bar = TableBar(**{field: value})
+    chart = TableChart(columns=[TableColumn(column="a", bar=bar)])
+    assert columns_saved(chart) == {"a": {key: written, "showAsBar": True}}
+    read = loaded(saved(chart)).columns[0].bar
+    assert read is not None
+    assert getattr(read, field) == value
+
+
+def test_a_bar_with_nothing_set_only_turns_bars_on():
+    """Datawrapper draws its default bar."""
+    chart = TableChart(columns=[TableColumn(column="a", bar=TableBar())])
+    assert columns_saved(chart) == {"a": {"showAsBar": True}}
+
+
+@pytest.mark.parametrize(
+    ("given", "written"),
+    [
+        (
+            {"category_colors": {"x": "#000000"}},
+            {
+                "customBarColor": True,
+                "customBarColorBy": "a",
+                "customColorBarBackground": {"x": "#000000"},
+            },
+        ),
+        (
+            {"category_colors": {"x": 8}, "color_by": "b"},
+            {
+                "customBarColor": True,
+                "customBarColorBy": "b",
+                "customColorBarBackground": {"x": 8},
+            },
+        ),
+        (
+            {"category_colors": {"x": 8}, "use_category_colors": False},
+            {"customBarColor": False, "customColorBarBackground": {"x": 8}},
+        ),
+    ],
+)
+def test_bar_category_colors_turn_on_what_they_need(given, written):
+    """Colors turn the switch on and follow the column when none is named."""
+    chart = TableChart(columns=[TableColumn(column="a", bar=TableBar(**given))])
+    assert columns_saved(chart)["a"] == {**written, "showAsBar": True}
+
+
+def test_one_bar_can_be_shared_by_columns():
+    """Writing a column does not change the bar it was given."""
+    bar = TableBar(category_colors={"x": "#000000"})
+    chart = TableChart(
+        columns=[TableColumn(column="a", bar=bar), TableColumn(column="b", bar=bar)]
+    )
+    entries = columns_saved(chart)
+    assert [entries[name]["customBarColorBy"] for name in "ab"] == ["a", "b"]
+    assert bar.color_by is None
+
+
+def test_filling_an_empty_bar_color_map_in_place_turns_colors_on():
+    """The switch follows colors added after the column was built."""
+    chart = TableChart(
+        columns=[TableColumn(column="a", bar=TableBar(category_colors={}))]
+    )
+    bar = chart.columns[0].bar
+    assert bar is not None and bar.category_colors is not None
+    bar.category_colors["x"] = "#000000"
+    entry = columns_saved(chart)["a"]
+    assert (entry["customBarColor"], entry["customBarColorBy"]) == (True, "a")
+
+
+SAVED_BAR: JsonObject = {
+    "showAsBar": True,
+    "barColor": 0,
+    "barColorNegative": False,
+    "barStyle": "normal",
+    "barRangeMin": "",
+    "barRangeMax": "45",
+    "barNoBackground": False,
+    "customBarColor": False,
+    "customBarColorBy": 0,
+    "customColorBarBackground": {"__object": True},
+    "width": 0.3,
+}
+
+
+def test_an_unchanged_loaded_bar_stays_as_saved():
+    """Blank ranges, ``false`` colors and markers are not rewritten."""
+    chart = loaded({"columns": {"a": deepcopy(SAVED_BAR)}})
+    bar = chart.columns[0].bar
+    assert bar is not None
+    assert (bar.color, bar.negative_color, bar.range_min) == (0, None, None)
+    assert (bar.range_max, bar.color_by, bar.category_colors) == (45.0, None, {})
+    assert columns_saved(chart) == {"a": SAVED_BAR}
+
+
+def test_changing_and_clearing_a_loaded_bar_setting():
+    """Only the setting that changed is touched."""
+    chart = loaded({"columns": {"a": deepcopy(SAVED_BAR)}})
+    bar = chart.columns[0].bar
+    assert bar is not None
+    bar.range_max = None
+    bar.color = "#000000"
+    expected = {**deepcopy(SAVED_BAR), "barColor": "#000000"}
+    del expected["barRangeMax"]
+    assert columns_saved(chart) == {"a": expected}
+
+
+def test_removing_a_bar_removes_its_settings_and_nothing_else():
+    """``bar = None`` turns the bars off."""
+    chart = loaded({"columns": {"a": {**deepcopy(SAVED_BAR), "new-setting": 1}}})
+    chart.columns[0].bar = None
+    assert columns_saved(chart) == {"a": {"width": 0.3, "new-setting": 1}}
+
+
+def test_bar_settings_of_a_column_without_bars_stay():
+    """The editor saves bar settings on every column; they are left alone."""
+    off: JsonObject = {**deepcopy(SAVED_BAR), "showAsBar": False}
+    chart = loaded({"columns": {"a": deepcopy(off)}})
+    assert chart.columns[0].bar is None
+    assert columns_saved(chart) == {"a": off}
+
+
+@responses.activate
+def test_removing_a_bar_clears_columns_first():
+    """Leaving the settings out alone would keep the bars."""
+    serve({"columns": {"a": {"showAsBar": True, "width": 0.3}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.columns[0].bar = None
+    chart.update()
+    assert sent_requests() == [
+        ("PATCH", CLEAR),
+        ("PATCH", {"a": {"width": 0.3}}),
+        ("PUT", None),
+    ]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"range_min": "0"},
+        {"range_max": float("inf")},
+        {"style": "thick"},
+        {"color": True},
+        {"unknown": 1},
+    ],
+)
+def test_wrong_bar_values_are_rejected(bad):
+    """Mistakes in what the user gives raise."""
+    with pytest.raises(ValidationError):
+        TableBar(**bad)
+
+
+def test_unreadable_saved_bar_values_load_and_stay():
+    """A chart being loaded never raises."""
+    odd: JsonObject = {
+        "showAsBar": True,
+        "barStyle": "other",
+        "barRangeMin": "abc",
+        "barRangeMax": "inf",
+    }
+    chart = loaded({"columns": {"a": deepcopy(odd)}})
+    bar = chart.columns[0].bar
+    assert bar is not None
+    assert (bar.style, bar.range_min, bar.range_max) == (None, None, None)
+    assert columns_saved(chart) == {"a": odd}
+
+
+def test_an_unknown_bar_color_by_column_is_rejected():
+    """The column that picks bar colors has to be in the data."""
+    column = TableColumn(column="a", bar=TableBar(color_by="Typo"))
+    with pytest.raises(ValueError, match="color_by column 'Typo' is not in the data"):
+        TableChart(data=[{"a": 1}], columns=[column])
