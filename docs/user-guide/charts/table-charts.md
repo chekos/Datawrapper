@@ -60,7 +60,7 @@ Set `first_row_is_header` when the first row of the data is a second row of colu
 
 The header's text style is a `TableTextStyle`: `bold`, `italic`, `underline`, `color`, `background` and `font_size` (a multiple of the table's text size, so `1.1` is 110 percent). Settings you leave out keep Datawrapper's defaults for headers: bold, not italic, at 110 percent.
 
-Text colors, background colors and line colors are text, such as `"#c71e1d"`. Datawrapper does not look palette numbers up there, so a number raises an error. Palette numbers work for category colors (`background_colors` and `text_colors`) and for bar colors. A number already saved on a chart is kept as it is.
+Text colors, background colors and line colors are text, such as `"#c71e1d"`. Datawrapper does not look palette numbers up there, so a number raises an error. Palette numbers work for category colors (`background_colors` and `text_colors`), bar colors and mini chart colors. A number already saved on a chart is kept as it is.
 
 ```python
 chart = dw.TableChart(
@@ -113,6 +113,7 @@ chart = dw.TableChart(
 | `replace_flags`, `flag_style` | Draw country codes such as `:fr:` as flags: `"1x1"`, `"4x3"` or `"circle"`. Text columns only. |
 | `use_category_colors`, `color_by`, `background_colors`, `text_colors` | Color cells by category. |
 | `bar` | A `TableBar`, to draw the column's numbers as bars. See [Bars in cells](#bars-in-cells). |
+| `mini_chart` | A `MiniLine` or `MiniColumn`, to draw several columns of numbers as one small chart. See [Mini charts](#mini-charts). |
 
 Some settings only work when a switch is on, so giving them turns the switch on: `width` turns on `fixed_width`, `flag_style` turns on `replace_flags`, and `color_by`, `background_colors` and `text_colors` turn on `use_category_colors`. A switch you give yourself is left as you gave it. Colors with no `color_by` follow the column's own values. Adding the first color to an empty color map in place also turns the switch on, unless you set the switch. `min_width` turns nothing on.
 
@@ -162,6 +163,56 @@ The column's text style (bold, italic, underline, color and size) has no visible
 
 Bars are for number columns. A text column ignores them, and so does a column that shows a mini chart. Set `bar` to `None` to remove the bars and their settings.
 
+## Mini charts
+
+A mini chart draws the numbers of several neighboring columns as one small line or column chart in each row. Give every one of those columns the same `MiniLine` or `MiniColumn`.
+
+```python
+years = ["2021", "2022", "2023", "2024"]
+
+chart = dw.TableChart(
+    data=pd.DataFrame(
+        {
+            "Library": ["Harbor", "Central"],
+            "2021": [31, 72],
+            "2022": [35, 68],
+            "2023": [38, 81],
+            "2024": [41, 98],
+        }
+    ),
+    columns=[
+        dw.TableColumn(
+            column=year,
+            mini_chart=dw.MiniLine(title="Loans, 2021-2024", height=30),
+        )
+        for year in years
+    ],
+)
+```
+
+Datawrapper joins mini chart columns that are next to each other, lines and columns alike, and draws the joined chart with the settings of its **first** column, `title` included. The first column's `show_on_mobile` setting controls the whole joined chart. A column hidden on both phones and wide screens does not separate them. To draw two charts, put a column that is shown between them.
+
+`create()` and `update()` give a warning when a column's mini chart settings differ from those of the first column of its chart. Differences already saved on a chart you loaded are not reported.
+
+| Setting | Kind | What it does |
+| --- | --- | --- |
+| `title` | Both | The heading of the chart's column. Without one it reads `first — last`, from the column names. |
+| `height` | Both | The height of the chart in pixels. |
+| `color` | Both | The color of the line or columns. |
+| `range_min`, `range_max` | Both | How far the scale reaches, in the data's own units. A column chart's scale always includes zero, so they can only widen it. For line charts, see below. |
+| `negative_color` | `MiniColumn` | The color of the columns for numbers below zero. |
+| `line_width` | `MiniLine` | The thickness of the line in pixels. |
+| `area` | `MiniLine` | Shades the area under the line. |
+| `first_dot`, `last_dot` | `MiniLine` | Mark and label the first and last values. Both on by default. |
+| `label_difference` | `MiniLine` | The last label shows the change from the first value. Needs `first_dot=False`. |
+| `format` | `MiniLine` | The number format of the labels, such as `"0.0"`. |
+
+Without a range, an area chart's scale includes zero, and so does the top of a line chart whose values are all negative. Giving `range_min` or `range_max` replaces that zero, so an area may no longer start at zero.
+
+Mini charts ignore a column's number divisor, for both `MiniLine` and `MiniColumn`, so give ranges in the data's own units. Text added before or after the number still shows on the labels, so a divisor with 'k' gives wrong labels; use a format such as `0a` instead.
+
+Mini charts are for number columns. Set `mini_chart` to `None` to remove a column from its chart.
+
 ## Row settings
 
 Give `rows` a list of `TableRow` objects, one for each row you want to change. `row` is the row's position in your data, counting from 0, so the first row of your DataFrame is row 0 however the table is sorted. With `first_row_is_header`, row 0 is that header row.
@@ -203,7 +254,7 @@ Line colors and text colors are text, such as `"#c71e1d"`; a palette number rais
 
 ### Saving changes
 
-To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for, such as mini charts and heatmaps, stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
+To remove a column's or row's settings, take its entry out of `columns` or `rows`; to remove one setting, set it to `None`. Settings this library has no field for, such as heatmaps, stay with an entry as long as its column name or row number is listed. The editor also saves an entry named `row--1`, which belongs to no row of your data; it is kept as it is.
 
 Renaming an entry, by changing a column's `column` or a row's `row`, drops the settings saved under the old name or number that this library has no field for.
 
@@ -211,7 +262,7 @@ Datawrapper keeps whatever a save leaves out. So when something saved is no long
 
 A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones. `update()` first reads the saved settings, so it can send them back if the save fails. Changing the `chart_id` of a loaded table works the same way.
 
-Settings for mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
+Settings for heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
 
 A table sizes its own height from its rows, so export it with `height="auto"`. See [Exporting](../exporting.md).
 

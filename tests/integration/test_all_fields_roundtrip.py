@@ -54,6 +54,8 @@ from datawrapper.charts.split_bar import (
     SplitBarTextAnnotation,
 )
 from datawrapper.charts.table import (
+    MiniColumn,
+    MiniLine,
     TableBar,
     TableColumn,
     TableHeader,
@@ -140,7 +142,21 @@ CLASS_VALUE_OVERRIDES[("TableChart", "columns")] = [
             color_by="a",
             category_colors={"x": "#000000"},
         ),
-    )
+        mini_chart=MiniLine(
+            title="Trend",
+            height=30,
+            color=2,
+            range_min=-5.0,
+            range_max=10.5,
+            line_width=1.5,
+            area=True,
+            first_dot=False,
+            last_dot=False,
+            label_difference=True,
+            format="0.0",
+        ),
+    ),
+    TableColumn(column="c", mini_chart=MiniColumn(negative_color="#c71e1d")),
 ]
 CLASS_VALUE_OVERRIDES[("TableChart", "rows")] = [
     TableRow(row=0, format="0.0", move_to="bottom", border_top="1px", sticky=True)

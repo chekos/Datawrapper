@@ -1,8 +1,8 @@
 """Datawrapper's table: the chart type ``tables``.
 
 This module holds :class:`TableChart` and the small models it is built from:
-:class:`TableColumn`, :class:`TableBar`, :class:`TableRow`,
-:class:`TableHeader` and :class:`TableTextStyle`.
+:class:`TableColumn`, :class:`TableBar`, :class:`MiniLine`, :class:`MiniColumn`,
+:class:`TableRow`, :class:`TableHeader` and :class:`TableTextStyle`.
 """
 
 import logging
@@ -106,6 +106,44 @@ _BAR_KEYS = {
 #: The switch that draws a column's numbers as bars.
 _BAR_SWITCH = "showAsBar"
 
+#: The settings both kinds of mini chart have, and their names in Datawrapper.
+_MINI_KEYS = {
+    "title": "title",
+    "height": "height",
+    "color": "color",
+    "range_min": "rangeMin",
+    "range_max": "rangeMax",
+}
+
+#: The settings only a mini line chart has.
+_MINI_LINE_KEYS = {
+    "line_width": "stroke",
+    "area": "area",
+    "first_dot": "dotFirst",
+    "last_dot": "dotLast",
+    "label_difference": "labelDiff",
+    "format": "format",
+}
+
+#: The settings only a mini column chart has.
+_MINI_COLUMN_KEYS = {"negative_color": "colorNeg"}
+
+#: What Datawrapper draws for a mini chart setting that is not saved.
+#: ``negative_color`` is not here: it is drawn in the same color as the rest.
+_MINI_DEFAULTS: dict[str, object] = {
+    "title": "",
+    "height": 20,
+    "color": 0,
+    "range_min": None,
+    "range_max": None,
+    "line_width": 2,
+    "area": False,
+    "first_dot": True,
+    "last_dot": True,
+    "label_difference": False,
+    "format": "0.[0]a",
+}
+
 #: Where a moved row goes.
 RowPosition = Literal["top", "bottom"]
 
@@ -192,7 +230,7 @@ def _text_color(value: object, info: ValidationInfo) -> object:
     if isinstance(value, int) and not _is_saved(info):
         raise ValueError(
             "Datawrapper draws only a text color here, such as '#c71e1d'. "
-            "Palette numbers work for category colors and bar colors."
+            "Palette numbers work for category, bar and mini chart colors."
         )
     return value
 
@@ -372,28 +410,50 @@ def _read_number(reader: SettingsReader, key: str) -> float | None:
     return number if math.isfinite(number) else None
 
 
-def _bar_value(name: str, value: object) -> object:
-    """Put one bar setting into the form Datawrapper saves it in.
+def _saved_form(name: str, value: object) -> object:
+    """Put one bar or mini chart setting into the form Datawrapper saves it in.
 
-    Ranges are saved as text, as the editor does, and ``show_background`` is
-    saved the other way round, as ``barNoBackground``.
+    Ranges are saved as text, as the editor does, sizes without a needless
+    ``.0``, and ``show_background`` is saved the other way round, as
+    ``barNoBackground``.
 
     Args:
-        name: The field of :class:`TableBar`.
+        name: The field of the bar or mini chart.
         value: The field's value.
 
     Returns:
         The value to save, or ``None`` when the field is not set.
 
     Examples:
-        >>> _bar_value("range_max", 90000.0), _bar_value("show_background", False)
+        >>> _saved_form("range_max", 90000.0), _saved_form("show_background", False)
         ('90000', True)
     """
     if name == "show_background" and isinstance(value, bool):
         return not value
     if name in ("range_min", "range_max") and isinstance(value, float):
         return str(int(value)) if value.is_integer() else str(value)
+    if name in ("height", "line_width") and isinstance(value, float):
+        return int(value) if value.is_integer() else value
     return value
+
+
+def _read_size(reader: SettingsReader, key: str) -> float | None:
+    """Read a saved size, which has to be above zero.
+
+    Args:
+        reader: The settings that hold the size.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The size, or ``None`` when the saved value is not a number above zero.
+
+    Examples:
+        >>> reader = SettingsReader({"a": "2", "b": 0})
+        >>> _read_size(reader, "a"), _read_size(reader, "b")
+        (2.0, None)
+    """
+    number = _read_number(reader, key)
+    return number if number is not None and number > 0 else None
 
 
 def _complete_category_colors(
@@ -1014,8 +1074,8 @@ class TableBar(BaseModel):
             _write_changed(
                 entry,
                 key,
-                _bar_value(name, getattr(self, name)),
-                _bar_value(name, before[name]),
+                _saved_form(name, getattr(self, name)),
+                _saved_form(name, before[name]),
             )
         filled = bool(self.category_colors) and not before["category_colors"]
         switch_given = self._switch_assigned or (
@@ -1069,6 +1129,415 @@ class TableBar(BaseModel):
             "color_by": entry.get_str("customBarColorBy"),
             "category_colors": _read_color_map(entry, "customColorBarBackground"),
         }
+
+
+class _MiniChart(BaseModel):
+    """What the two kinds of mini chart share.
+
+    Use :class:`MiniLine` or :class:`MiniColumn`.
+
+    Examples:
+        >>> MiniLine(height=30).height
+        30.0
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: The fields only this kind has, and their names in Datawrapper
+    _own_keys: ClassVar[dict[str, str]]
+
+    #: The heading of the chart's column
+    title: str | None = Field(
+        default=None, description="The heading of the chart's column"
+    )
+
+    #: The height of the chart in pixels
+    height: float | None = Field(
+        default=None,
+        gt=0,
+        allow_inf_nan=False,
+        description="The height of the chart in pixels",
+    )
+
+    #: The color of the line or columns
+    color: ColorValue | None = Field(
+        default=None,
+        description="The color: text such as #c71e1d, or a palette number",
+    )
+
+    #: A number the chart's scale reaches down to
+    range_min: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description=(
+            "A number the chart's scale reaches down to, when below the data, in "
+            "the data's own units"
+        ),
+    )
+
+    #: A number the chart's scale reaches up to
+    range_max: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description=(
+            "A number the chart's scale reaches up to, when above the data, in "
+            "the data's own units"
+        ),
+    )
+
+    @field_validator("color", mode="before")
+    @classmethod
+    def _false_is_no_color(cls, value: object) -> object:
+        """Read ``False``, the old way of saying "no color", as ``None``.
+
+        Args:
+            value: The color as given.
+
+        Returns:
+            The color.
+
+        Examples:
+            >>> MiniLine(color=False).color is None
+            True
+        """
+        return None if value is False else value
+
+    def write(self, entry: JsonObject) -> None:
+        """Write the mini chart into a column's entry, keeping what is not modelled.
+
+        A setting that was not changed stays as it was saved. A setting that is
+        now ``None`` is left out. Changing a line chart into a column chart, or
+        back, drops the settings only the old kind has.
+
+        Args:
+            entry: The column's saved settings. It is changed in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> entry = {}
+            >>> MiniColumn(height=30).write(entry)
+            >>> entry
+            {'sparkline': {'height': 30, 'type': 'columns', 'enabled': True}}
+        """
+        saved = writable_section(entry, "sparkline")
+        is_on = SettingsReader(saved).get_bool("enabled") is True
+        old_kind = _mini_kind(saved)
+        if is_on and old_kind is not type(self):
+            for key in old_kind._own_keys.values():
+                saved.pop(key, None)
+        before = self.deserialize_model(saved)
+        for name, key in {**_MINI_KEYS, **self._own_keys}.items():
+            _write_changed(
+                saved,
+                key,
+                _saved_form(name, getattr(self, name)),
+                _saved_form(name, before[name]),
+            )
+        # An old mini line chart with no type is left without one.
+        if not is_on or old_kind is not type(self):
+            saved["type"] = SettingsReader(self.model_dump()).get_str("type")
+        saved["enabled"] = True
+
+    def _drawn(self) -> dict[str, object]:
+        """Give what Datawrapper draws, with its defaults filled in.
+
+        Returns:
+            The kind of chart and the value of each setting that kind draws.
+
+        Examples:
+            >>> MiniColumn(color=2)._drawn()["negative_color"]
+            2
+        """
+        values: dict[str, object] = self.model_dump(include={"type"})
+        for name in (*_MINI_KEYS, *self._own_keys):
+            value = getattr(self, name)
+            default = _MINI_DEFAULTS.get(name, self.color or 0)
+            values[name] = default if value is None or value == "" else value
+        return values
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read the saved settings both kinds of mini chart have.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read.
+
+        Args:
+            data: The column's ``sparkline`` dictionary.
+
+        Returns:
+            The values to build a mini chart from.
+
+        Examples:
+            >>> MiniLine.deserialize_model({"rangeMax": "9"})["range_max"]
+            9.0
+        """
+        chart = SettingsReader(data)
+        return {
+            "title": chart.get_str("title"),
+            "height": _read_size(chart, "height"),
+            "color": _read_color(chart, "color"),
+            "range_min": _read_number(chart, "rangeMin"),
+            "range_max": _read_number(chart, "rangeMax"),
+        }
+
+
+class MiniLine(_MiniChart):
+    """A small line chart in a table's cells.
+
+    Give one to ``TableColumn(mini_chart=...)`` on each column whose numbers make
+    up the line. Datawrapper joins neighboring mini chart columns, of either
+    kind, into one chart and draws it with the settings of the first one. Saving
+    warns when a neighbor's settings differ.
+
+    Every setting is optional. One that is left as ``None`` is not saved, so
+    Datawrapper's own default applies. Colors are text, such as ``#c71e1d``, or
+    a number from the theme's palette.
+
+    Without a range, an area chart's scale includes zero, and so does the top of
+    a line chart whose values are all negative. Giving ``range_min`` or
+    ``range_max`` replaces that zero, so an area may no longer start at zero.
+
+    Mini charts ignore a column's number divisor, so give ranges in the data's
+    own units. Text added before or after the number still shows on the labels,
+    so a divisor with 'k' gives wrong labels; use a format such as ``0a`` instead.
+
+    Examples:
+        >>> column = TableColumn(column="2020", mini_chart=MiniLine(area=True))
+        >>> column.serialize_model()
+        {'sparkline': {'area': True, 'type': 'line', 'enabled': True}}
+    """
+
+    _own_keys: ClassVar[dict[str, str]] = _MINI_LINE_KEYS
+
+    #: The kind of mini chart, which tells the two apart in plain dictionaries
+    type: Literal["line"] = Field(default="line", description="line")
+
+    #: The thickness of the line in pixels
+    line_width: float | None = Field(
+        default=None,
+        gt=0,
+        allow_inf_nan=False,
+        description="The thickness of the line in pixels",
+    )
+
+    #: Whether to shade the area under the line
+    area: bool | None = Field(
+        default=None, description="Whether to shade the area under the line"
+    )
+
+    #: Whether to mark and label the first value
+    first_dot: bool | None = Field(
+        default=None, description="Whether to mark and label the first value"
+    )
+
+    #: Whether to mark and label the last value
+    last_dot: bool | None = Field(
+        default=None, description="Whether to mark and label the last value"
+    )
+
+    #: Whether the last label shows the change from the first value
+    label_difference: bool | None = Field(
+        default=None,
+        description=(
+            "Whether the last label shows the change from the first value. Only "
+            "works when first_dot is False."
+        ),
+    )
+
+    #: The number format of the labels
+    format: str | None = Field(
+        default=None, description="The number format of the labels, such as 0.0"
+    )
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved mini line chart.
+
+        Args:
+            data: The column's ``sparkline`` dictionary.
+
+        Returns:
+            The values to build a :class:`MiniLine` from.
+
+        Examples:
+            >>> MiniLine.deserialize_model({"stroke": "2"})["line_width"]
+            2.0
+        """
+        chart = SettingsReader(data)
+        return {
+            **super().deserialize_model(data),
+            "line_width": _read_size(chart, "stroke"),
+            "area": chart.get_bool("area"),
+            "first_dot": chart.get_bool("dotFirst"),
+            "last_dot": chart.get_bool("dotLast"),
+            "label_difference": chart.get_bool("labelDiff"),
+            "format": chart.get_str("format"),
+        }
+
+
+class MiniColumn(_MiniChart):
+    """A small column chart in a table's cells.
+
+    Give one to ``TableColumn(mini_chart=...)`` on each column whose numbers make
+    up the columns. Datawrapper joins neighboring mini chart columns, of either
+    kind, into one chart and draws it with the settings of the first one. Saving
+    warns when a neighbor's settings differ.
+
+    Every setting is optional. One that is left as ``None`` is not saved, so
+    Datawrapper's own default applies. Colors are text, such as ``#c71e1d``, or
+    a number from the theme's palette.
+
+    The scale always includes zero. ``range_min`` and ``range_max`` can only
+    widen it.
+
+    Mini charts ignore a column's number divisor, so give ranges in the data's
+    own units. Text added before or after the number still shows on the labels,
+    so a divisor with 'k' gives wrong labels; use a format such as ``0a`` instead.
+
+    Examples:
+        >>> MiniColumn(negative_color="#c71e1d").negative_color
+        '#c71e1d'
+    """
+
+    _own_keys: ClassVar[dict[str, str]] = _MINI_COLUMN_KEYS
+
+    #: The kind of mini chart, which tells the two apart in plain dictionaries
+    type: Literal["columns"] = Field(default="columns", description="columns")
+
+    #: The color of the columns for numbers below zero
+    negative_color: ColorValue | None = Field(
+        default=None, description="The color of the columns for numbers below zero"
+    )
+
+    @field_validator("negative_color", mode="before")
+    @classmethod
+    def _false_is_no_negative_color(cls, value: object) -> object:
+        """Read ``False``, the old way of saying "no color", as ``None``.
+
+        Args:
+            value: The color as given.
+
+        Returns:
+            The color.
+
+        Examples:
+            >>> MiniColumn(negative_color=False).negative_color is None
+            True
+        """
+        return None if value is False else value
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved mini column chart.
+
+        Args:
+            data: The column's ``sparkline`` dictionary.
+
+        Returns:
+            The values to build a :class:`MiniColumn` from.
+
+        Examples:
+            >>> MiniColumn.deserialize_model({"colorNeg": 0})["negative_color"]
+            0
+        """
+        return {
+            **super().deserialize_model(data),
+            "negative_color": _read_color(SettingsReader(data), "colorNeg"),
+        }
+
+
+def _mini_kind(data: JsonObject) -> type[MiniLine] | type[MiniColumn]:
+    """Say which kind of mini chart saved settings describe.
+
+    Old charts save no type, which Datawrapper draws as a line.
+
+    Args:
+        data: The column's ``sparkline`` dictionary.
+
+    Returns:
+        :class:`MiniColumn` for ``"columns"``, otherwise :class:`MiniLine`.
+
+    Examples:
+        >>> _mini_kind({}).__name__
+        'MiniLine'
+    """
+    return MiniColumn if SettingsReader(data).get_str("type") == "columns" else MiniLine
+
+
+def _read_mini_chart(entry: JsonObject) -> MiniLine | MiniColumn | None:
+    """Read the mini chart of one saved column.
+
+    Args:
+        entry: The column's entry in ``columns``.
+
+    Returns:
+        The mini chart, or ``None`` when the column does not show one.
+
+    Examples:
+        >>> _read_mini_chart({"sparkline": {"enabled": False}}) is None
+        True
+    """
+    saved = SettingsReader(entry).section("sparkline")
+    if not saved.get_bool("enabled"):
+        return None
+    data = saved.as_dict()
+    kind = _mini_kind(data)
+    return kind.model_validate(kind.deserialize_model(data), context=_FROM_DATAWRAPPER)
+
+
+def _mini_chart_mismatches(
+    names: list[str], entries: JsonObject
+) -> dict[str, tuple[str, dict[str, tuple[object, object]]]]:
+    """Find mini chart columns whose settings Datawrapper will not use.
+
+    Datawrapper joins neighboring mini chart columns into one chart with the
+    first column's settings. A column hidden on both phones and wide screens is
+    passed over, so it does not separate its neighbors.
+
+    Args:
+        names: The columns Datawrapper draws, in the order it draws them.
+        entries: The ``columns`` settings.
+
+    Returns:
+        For each column that differs, the first column of its chart and, for
+        each setting that differs, the first column's value and its own.
+
+    Examples:
+        >>> on = {"sparkline": {"enabled": True}}
+        >>> tall = {"sparkline": {"enabled": True, "height": 40}}
+        >>> _mini_chart_mismatches(["a", "b"], {"a": on, "b": tall})
+        {'b': ('a', {'height': (20, 40.0)})}
+    """
+    found: dict[str, tuple[str, dict[str, tuple[object, object]]]] = {}
+    first: tuple[str, dict[str, object]] | None = None
+    for name in names:
+        entry = SettingsReader(entries).section(name)
+        if (
+            entry.get_bool("showOnMobile") is False
+            and entry.get_bool("showOnDesktop") is False
+        ):
+            continue
+        chart = _read_mini_chart(entry.as_dict())
+        if chart is None:
+            first = None
+            continue
+        settings = chart._drawn()
+        if first is None:
+            first = (name, settings)
+            continue
+        differing = {
+            setting: (value, settings[setting])
+            for setting, value in first[1].items()
+            if setting in settings and settings[setting] != value
+        }
+        if differing:
+            found[name] = (first[0], differing)
+    return found
 
 
 class TableColumn(BaseModel):
@@ -1197,6 +1666,15 @@ class TableColumn(BaseModel):
     bar: TableBar | None = Field(
         default=None,
         description="Bars in the column's cells. None shows plain numbers.",
+    )
+
+    #: The mini chart this column is part of
+    mini_chart: MiniLine | MiniColumn | None = Field(
+        default=None,
+        description=(
+            "The mini chart this column's numbers are part of. Neighboring mini "
+            "chart columns become one chart with the first one's settings."
+        ),
     )
 
     #: Whether the user gave ``use_category_colors``, which is then left alone
@@ -1366,6 +1844,10 @@ class TableColumn(BaseModel):
         elif entry.get(_BAR_SWITCH) is True:
             for key in (_BAR_SWITCH, *_BAR_KEYS.values()):
                 entry.pop(key, None)
+        if self.mini_chart is not None:
+            self.mini_chart.write(entry)
+        elif SettingsReader(entry).section("sparkline").get_bool("enabled"):
+            del entry["sparkline"]
         return entry
 
     def _write_category_colors(
@@ -1493,6 +1975,7 @@ class TableColumn(BaseModel):
             )
             if entry.get_bool(_BAR_SWITCH)
             else None,
+            "mini_chart": _read_mini_chart(data),
         }
 
 
@@ -1743,9 +2226,9 @@ class TableRow(BaseModel):
 class TableChart(BaseChart):
     """A table: the rows of your data, which readers can search, sort and page through.
 
-    Settings for mini charts in cells, heatmaps and legends do not have fields
-    yet. A chart read from Datawrapper keeps them when it is
-    saved again. Datawrapper's table has no annotations.
+    Settings for heatmaps and legends do not have fields yet. A chart read from
+    Datawrapper keeps them when it is saved again. Datawrapper's table has no
+    annotations.
 
     Examples:
         >>> chart = TableChart(title="Museum visitors", sort_by="Visitors")
@@ -2008,6 +2491,123 @@ class TableChart(BaseChart):
         saved = SettingsReader(self.raw_metadata).section("visualize")
         return saved.get_dict("columns")
 
+    def _data_settings(self) -> Transform:
+        """Give the chart's data settings as a model.
+
+        Returns:
+            The ``transformations`` of the chart.
+
+        Examples:
+            >>> TableChart(
+            ...     transformations={"transpose": True}
+            ... )._data_settings().transpose
+            True
+        """
+        if isinstance(self.transformations, Transform):
+            return self.transformations
+        return Transform.model_validate(self.transformations)
+
+    def _computed_names(self) -> list[str]:
+        """Give the names of the columns Datawrapper computes.
+
+        Older charts save computed columns as a dictionary, keyed by name.
+
+        Returns:
+            The names, in the order they are saved.
+
+        Examples:
+            >>> TableChart()._computed_names()
+            []
+        """
+        describe = SettingsReader(self.raw_metadata).section("describe")
+        names = [
+            str(computed["name"]).strip()
+            for computed in describe.get_list("computed-columns") or []
+            if isinstance(computed, dict) and isinstance(computed.get("name"), str)
+        ]
+        older = describe.get_dict("computed-columns") or {}
+        return names + [name.strip() for name in older]
+
+    def _drawn_order(self, entries: JsonObject) -> list[str]:
+        """Give the columns Datawrapper draws, in the order it draws them.
+
+        Args:
+            entries: The ``columns`` settings, which say whether a column goes by
+                its name in the data or one typed into its header cell.
+
+        Returns:
+            The names, without ignored columns. Empty when there is no data,
+            Datawrapper swaps the data's rows and columns, or it does not read
+            the first row as column names.
+
+        Examples:
+            >>> chart = TableChart(
+            ...     data=[{"a": 1, "b": 2}], transformations={"column-order": [1, 0]}
+            ... )
+            >>> chart._drawn_order({})
+            ['b', 'a']
+        """
+        transforms = self._data_settings()
+        names = _column_names(self.data)
+        if transforms.transpose or not transforms.horizontal_header or not names:
+            return []
+        for change in transforms.changes:
+            if (
+                change.row == 0
+                and not change.ignored
+                and 0 <= change.column < len(names)
+                and change.value.strip() in entries
+            ):
+                names[change.column] = change.value.strip()
+        names += self._computed_names()
+        order = [i for i in transforms.column_order if 0 <= i < len(names)]
+        order += [i for i in range(len(names)) if i not in order]
+        ignored = {entry.column for entry in transforms.column_format if entry.ignore}
+        return [names[i] for i in order if names[i] not in ignored]
+
+    def _warn_about_mini_charts(self) -> None:
+        """Warn when a save leaves mini chart settings that will not be used.
+
+        Only differences that are not already saved are reported, so saving a
+        chart read from Datawrapper without changing its mini charts is quiet.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If a column or row setting cannot work.
+
+        Warns:
+            UserWarning: If neighboring mini chart columns have different
+                settings.
+
+        Examples:
+            >>> TableChart()._warn_about_mini_charts()
+        """
+        sent = SettingsReader(self.serialize_model())
+        columns = sent.section("metadata").section("visualize").section("columns")
+        entries = columns.as_dict()
+        saved = self._saved_columns() or JsonObject()
+        old = _mini_chart_mismatches(self._drawn_order(saved), saved)
+        new = [
+            f"{name!r} differs from {first!r} in {', '.join(settings)}"
+            for name, (first, settings) in _mini_chart_mismatches(
+                self._drawn_order(entries), entries
+            ).items()
+            if old.get(name) != (first, settings)
+        ]
+        if not new:
+            return
+        more = f"; and {len(new) - 3} more columns" if len(new) > 3 else ""
+        warnings.warn(
+            "Datawrapper joins neighboring mini chart columns into one chart and "
+            "draws it with the settings of its first column: "
+            f"{'; '.join(new[:3])}{more}. Give these columns the same mini chart "
+            "settings, or put another column between them to draw two charts.",
+            UserWarning,
+            stacklevel=3,
+        )
+
     def _drawn_names(self, data: object) -> list[str] | None:
         """Give the column names of the table Datawrapper draws.
 
@@ -2027,22 +2627,13 @@ class TableChart(BaseChart):
         Examples:
             >>> TableChart(transformations={"transpose": True})._drawn_names([])
         """
-        transforms = (
-            self.transformations
-            if isinstance(self.transformations, Transform)
-            else Transform.model_validate(self.transformations)
-        )
+        transforms = self._data_settings()
         if transforms.transpose or not transforms.horizontal_header:
             return None
         names = _column_names(data)
         if not names:
             return names
-        describe = SettingsReader(self.raw_metadata).section("describe")
-        for computed in describe.get_list("computed-columns") or []:
-            if isinstance(computed, dict) and isinstance(computed.get("name"), str):
-                names.append(str(computed["name"]).strip())
-        older = describe.get_dict("computed-columns") or {}
-        names.extend(name.strip() for name in older)
+        names.extend(self._computed_names())
         names.extend(
             change.value.strip()
             for change in transforms.changes
@@ -2247,6 +2838,7 @@ class TableChart(BaseChart):
         Examples:
             >>> TableChart(title="Visitors").create()  # doctest: +SKIP
         """
+        self._warn_about_mini_charts()
         super().create(access_token=access_token, folder_id=folder_id)
         self._remember_saved()
         return self
@@ -2289,6 +2881,7 @@ class TableChart(BaseChart):
         url = f"{client._CHARTS_URL}/{chart_id}"
         # Both are prepared first, so a mistake raises before anything is sent.
         data = self.serialize_data()
+        self._warn_about_mini_charts()
         cleared = self._settings_to_clear()
         before: JsonObject = JsonObject()
         if cleared:
