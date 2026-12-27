@@ -68,7 +68,60 @@ chart = dw.TableChart(
 )
 ```
 
-Settings for single columns and rows, bars and mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
+## Column settings
+
+Give `columns` a list of `TableColumn` objects, one for each column you want to change. Columns you leave out look as Datawrapper draws them on its own, and so does every setting you leave out of an entry.
+
+```python
+chart = dw.TableChart(
+    data=pd.DataFrame(
+        {
+            "Country": [":fr: France", ":jp: Japan"],
+            "Region": ["Europe", "Asia"],
+            "Change": [1.25, -0.5],
+        }
+    ),
+    columns=[
+        dw.TableColumn(column="Country", flag_style="circle", width=0.4),
+        dw.TableColumn(column="Region", background_colors={"Asia": "#ffcf90"}),
+        dw.TableColumn(
+            column="Change",
+            format="+0.0",
+            style=dw.TableTextStyle(bold=True),
+            sortable=False,
+        ),
+    ],
+)
+```
+
+| Setting | What it does |
+| --- | --- |
+| `column` | The name of the column in the data. Required. |
+| `style` | A `TableTextStyle` for the column's text. |
+| `alignment` | `"auto"`, `"left"`, `"center"` or `"right"`. |
+| `alignment_vertical` | `"top"`, `"middle"` or `"bottom"`. |
+| `format` | A [number or date format](https://www.datawrapper.de/docs/custom-number-formats-that-you-can-display-in-datawrapper). |
+| `width`, `fixed_width` | The column's share of the table's width, from 0 to 1. |
+| `min_width` | The narrowest the column can be, in pixels. Counts only with a fixed width. |
+| `border_left`, `border_left_color` | A line left of the column: `"none"`, `"1px"`, `"2px"` or `"3px"`. The color alone draws nothing. |
+| `show_on_mobile`, `show_on_desktop` | Hide the column on phones or wide screens. |
+| `sortable` | Whether readers can sort by this column. |
+| `replace_flags`, `flag_style` | Draw country codes such as `:fr:` as flags: `"1x1"`, `"4x3"` or `"circle"`. Text columns only. |
+| `use_category_colors`, `color_by`, `background_colors`, `text_colors` | Color cells by category. |
+
+Some settings only work when a switch is on, so giving them turns the switch on: `width` turns on `fixed_width`, `flag_style` turns on `replace_flags`, and `color_by`, `background_colors` and `text_colors` turn on `use_category_colors`. A switch you give yourself is left as you gave it. Colors with no `color_by` follow the column's own values. `min_width` turns nothing on.
+
+A `format` changes number and date columns, not text. With no format, numbers are drawn with no decimal places. A format with `%` reads the number as already a percentage, so `12` is drawn as `12%`.
+
+A column name that is not in your data raises an error. A table read from Datawrapper loads even when it holds settings for a column that is no longer there.
+
+### Saving changes
+
+To remove a column's settings, take its entry out of `columns`; to remove one setting, set it to `None`. Settings this library has no field for, such as bars, mini charts and heatmaps, stay with an entry as long as its column name is listed.
+
+Datawrapper keeps whatever a save leaves out, so `update()` makes two requests: the first clears the column settings and the second sends them all. If the second one fails, the table has no column settings until `update()` succeeds, so call it again. A new `TableChart` object given a `chart_id` leaves the saved column settings alone unless you give it `columns`; if you do, they replace the saved ones.
+
+Settings for single rows, bars and mini charts in cells, heatmaps and legends do not have fields yet. A table loaded with `get_chart()` keeps all of them when you save it again.
 
 A table sizes its own height from its rows, so export it with `height="auto"`. See [Exporting](../exporting.md).
 

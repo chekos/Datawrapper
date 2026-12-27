@@ -2,7 +2,9 @@
 
 import csv as csv_module
 import json
+import logging
 import warnings
+from copy import deepcopy
 from io import StringIO
 
 import pandas as pd
@@ -11,8 +13,14 @@ import responses
 from pydantic import ValidationError
 
 from datawrapper.chart_data import ChartDataReader
-from datawrapper.charts import TableChart, TableHeader, TableTextStyle
+from datawrapper.charts import (
+    TableChart,
+    TableColumn,
+    TableHeader,
+    TableTextStyle,
+)
 from datawrapper.charts.base import JsonObject
+from datawrapper.exceptions import FailedRequestError
 from tests.utils.roundtrip import build_chart, load_sample, sample_names
 
 
@@ -396,3 +404,388 @@ def test_wrong_saved_words_are_left_out(visualize, field, value):
 def test_wrong_saved_border_widths_load(width, read):
     """``"0px"`` is no line, and an unknown width gives the default."""
     assert loaded({"header": {"borderBottom": width}}).header.border_bottom == read
+
+
+def columns_saved(chart: TableChart) -> JsonObject:
+    """Give the ``columns`` settings a chart saves.
+
+    Args:
+        chart: The chart to write out.
+
+    Returns:
+        The ``metadata.visualize.columns`` dictionary.
+
+    Examples:
+        ``columns_saved(loaded({"columns": {}}))`` is ``{}``.
+    """
+    return saved(chart)["columns"]
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "key"),
+    [
+        ("alignment", "right", "alignment"),
+        ("alignment_vertical", "top", "alignmentVertical"),
+        ("format", "0.0", "format"),
+        ("fixed_width", True, "fixedWidth"),
+        ("min_width", 80, "minWidth"),
+        ("border_left", "2px", "borderLeft"),
+        ("border_left_color", "#ff0000", "borderLeftColor"),
+        ("show_on_mobile", False, "showOnMobile"),
+        ("show_on_desktop", False, "showOnDesktop"),
+        ("sortable", False, "sortable"),
+        ("replace_flags", True, "replaceFlags"),
+        ("use_category_colors", True, "customColor"),
+    ],
+)
+def test_column_setting_is_saved_and_read(field, value, key):
+    """Only the one setting is written, under Datawrapper's name, and read back."""
+    chart = TableChart(columns=[TableColumn(column="a", **{field: value})])
+    assert columns_saved(chart) == {"a": {key: value}}
+    assert getattr(loaded(saved(chart)).columns[0], field) == value
+
+
+def test_a_column_with_nothing_set_is_an_empty_entry():
+    """Datawrapper fills in what a column does not set."""
+    assert columns_saved(TableChart(columns=[TableColumn(column="a")])) == {"a": {}}
+    assert "columns" not in saved(TableChart())
+
+
+def test_column_text_style_writes_only_what_is_set():
+    """A column style is not filled out with defaults."""
+    style = TableTextStyle(bold=True, color=2, font_size=0.9)
+    chart = TableChart(columns=[TableColumn(column="a", style=style)])
+    assert columns_saved(chart) == {
+        "a": {"style": {"bold": True, "color": 2, "fontSize": 0.9}}
+    }
+    assert loaded(saved(chart)).columns[0].style == style
+
+
+@pytest.mark.parametrize(
+    ("given", "written"),
+    [
+        ({"width": 0.25}, {"width": 0.25, "fixedWidth": True}),
+        ({"width": 0.25, "fixed_width": False}, {"width": 0.25, "fixedWidth": False}),
+        ({"flag_style": "circle"}, {"flagStyle": "circle", "replaceFlags": True}),
+        ({"color_by": "b"}, {"customColorBy": "b", "customColor": True}),
+        (
+            {"background_colors": {"x": "#000000"}},
+            {
+                "customColorBackground": {"x": "#000000"},
+                "customColor": True,
+                "customColorBy": "a",
+            },
+        ),
+        (
+            {"text_colors": {"x": 1}, "color_by": "b"},
+            {"customColorText": {"x": 1}, "customColor": True, "customColorBy": "b"},
+        ),
+    ],
+)
+def test_settings_turn_on_the_switch_they_need(given, written):
+    """Building or assigning a setting turns on what makes it show."""
+    assert TableColumn(column="a", **given).serialize_model() == written
+    if "fixed_width" not in given:
+        column = TableColumn(column="a")
+        for name, value in sorted(given.items()):
+            setattr(column, name, value)
+        assert column.serialize_model() == written
+
+
+def test_loading_turns_no_switch_on():
+    """Real tables often hold a width or a color column with the switch off."""
+    entry = {"width": 0.4, "flagStyle": "circle", "customColorBy": "b"}
+    chart = loaded({"columns": {"a": dict(entry)}})
+    column = chart.columns[0]
+    assert (column.fixed_width, column.replace_flags) == (None, None)
+    assert column.use_category_colors is None
+    assert columns_saved(chart) == {"a": entry}
+
+
+def test_colors_added_to_a_loaded_column_follow_that_column():
+    """A saved ``customColorBy`` of ``0`` means no column, so the name is filled in."""
+    chart = loaded({"columns": {"a": {"customColorBy": 0, "customColor": False}}})
+    chart.columns[0].background_colors = {"x": "#000000"}
+    assert columns_saved(chart)["a"]["customColor"] is True
+    assert columns_saved(chart)["a"]["customColorBy"] == "a"
+
+
+def test_unchanged_old_spellings_load_and_stay_as_saved():
+    """Markers, empty lists and ``false`` colors load and are not rewritten."""
+    entry = {
+        "borderLeft": "0px",
+        "borderLeftColor": False,
+        "customColorBy": 0,
+        "customColorText": [],
+        "customColorBackground": {"__object": True},
+        "style": {"color": False, "background": False},
+    }
+    chart = loaded({"columns": {"a": deepcopy(entry)}})
+    column = chart.columns[0]
+    assert column.border_left == "none"
+    assert column.border_left_color is None
+    assert column.style.color is None
+    assert column.background_colors == {}
+    assert column.text_colors == {}
+    assert columns_saved(chart) == {"a": entry}
+
+
+def test_a_changed_color_map_is_saved_without_the_marker():
+    """Writing a map writes the current form."""
+    chart = loaded({"columns": {"a": {"customColorBackground": {"__object": True}}}})
+    chart.columns[0].background_colors = {"x": "#000000"}
+    assert columns_saved(chart)["a"]["customColorBackground"] == {"x": "#000000"}
+
+
+KEPT: JsonObject = {
+    "showAsBar": True,
+    "barColor": 0,
+    "sparkline": {"enabled": True, "new-setting": 1},
+    "heatmap": {"enabled": True},
+    "append": "",
+    "style": {"bold": True, "italic": True, "new-style": 1},
+    "width": 0.3,
+    "sortable": False,
+}
+
+
+def test_removing_a_sub_setting_removes_it_and_keeps_the_rest():
+    """Bars, mini charts, heatmaps and unknown keys come back unchanged."""
+    chart = loaded({"columns": {"a": deepcopy(KEPT)}})
+    chart.columns[0].sortable = None
+    chart.columns[0].style.italic = None
+    expected = deepcopy(KEPT)
+    del expected["sortable"]
+    del expected["style"]["italic"]
+    assert columns_saved(chart) == {"a": expected}
+
+
+def test_replacing_a_column_entry_drops_what_it_does_not_set():
+    """A new entry replaces the settings this class has fields for, not the others."""
+    chart = loaded({"columns": {"a": deepcopy(KEPT)}})
+    chart.columns = [TableColumn(column="a", format="0%")]
+    entry = columns_saved(chart)["a"]
+    assert entry["format"] == "0%"
+    assert "width" not in entry
+    assert entry["style"] == {"new-style": 1}
+    assert entry["sparkline"] == KEPT["sparkline"]
+
+
+@pytest.mark.parametrize("change", ["assign", "in place"])
+def test_removing_a_column_entry_removes_it(change):
+    """Both assigning a new list and editing the list drop the entry."""
+    chart = loaded({"columns": {"a": {"width": 0.3}, "b": {"width": 0.4}}})
+    if change == "assign":
+        chart.columns = chart.columns[1:]
+    else:
+        del chart.columns[0]
+    assert columns_saved(chart) == {"b": {"width": 0.4}}
+
+
+def test_column_names_with_dots_commas_and_spaces():
+    """Names are used as they are."""
+    names = ["a.b", "c, d", "e f"]
+    chart = TableChart(
+        data=pd.DataFrame({name: [1] for name in names}),
+        columns=[TableColumn(column=name, sortable=False) for name in names],
+    )
+    assert list(columns_saved(chart)) == names
+    assert [column.column for column in loaded(saved(chart)).columns] == names
+
+
+@pytest.mark.parametrize(
+    "column",
+    [TableColumn(column="Typo"), TableColumn(column="a", color_by="Typo")],
+)
+def test_unknown_column_is_rejected(column):
+    """A typo raises when building and when assigning."""
+    message = "'Typo' is not in the data. Available columns: 'a'"
+    data = pd.DataFrame({"a": [1]})
+    with pytest.raises(ValueError, match=message):
+        TableChart(data=data, columns=[column])
+    chart = TableChart(data=data)
+    with pytest.raises(ValueError, match=message):
+        chart.columns = [column]
+    assert chart.columns == []
+    with pytest.raises(ValueError, match=message):
+        TableChart(columns=[column]).data = data
+
+
+def test_new_data_that_drops_a_column_with_settings_is_rejected():
+    """Settings the user still holds must have a column."""
+    chart = TableChart(data=[{"a": 1}], columns=[TableColumn(column="a")])
+    with pytest.raises(ValueError, match="'a' is not in the data"):
+        chart.data = pd.DataFrame({"b": [1]})
+
+
+def test_a_column_listed_twice_is_rejected():
+    """One entry would silently win over the other."""
+    with pytest.raises(ValueError, match="'a' more than once"):
+        TableChart(columns=[TableColumn(column="a"), TableColumn(column="a")])
+
+
+@responses.activate
+def test_a_saved_column_missing_from_the_data_never_blocks():
+    """Loading, replacing the data and reassigning the list all work."""
+    serve({"columns": {"gone": {"customColorBy": "gone too"}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.data = pd.DataFrame({"b": [2]})
+    chart.columns = list(chart.columns)
+    assert chart.columns[0].column == "gone"
+
+
+@pytest.mark.parametrize("name", sample_names("table"))
+def test_changing_one_column_leaves_every_other_setting(name):
+    """On a real table, one change to one column changes only that."""
+    metadata, csv = load_sample("table", name)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        chart = build_chart(TableChart, metadata, csv)
+    assert isinstance(chart, TableChart)
+    original = metadata["metadata"]["visualize"]["columns"]
+    assert columns_saved(chart) == original
+    column = chart.columns[0]
+    column.sortable = not column.sortable
+    expected = deepcopy(original)
+    expected[column.column]["sortable"] = column.sortable
+    assert columns_saved(chart) == expected
+
+
+CLEAR: JsonObject = {"metadata": {"visualize": {"columns": None}}}
+
+
+def sent_requests() -> list[tuple[str, object]]:
+    """Give the writing requests made, in order.
+
+    Returns:
+        For each, its method and, for an update of settings, the saved columns
+        or the whole body when it only clears them.
+
+    Examples:
+        ``sent_requests()[0]`` is ``("PATCH", CLEAR)`` after clearing.
+    """
+    sent: list[tuple[str, object]] = []
+    for call in responses.calls:
+        method = str(call.request.method)
+        if method == "PATCH":
+            body = json.loads(call.request.body)
+            if body != CLEAR:
+                body = body["metadata"]["visualize"].get("columns", "no columns")
+            sent.append((method, body))
+        elif method != "GET":
+            sent.append((method, None))
+    return sent
+
+
+@responses.activate
+def test_updating_a_loaded_table_clears_columns_first():
+    """Clear, send the columns whole, then upload the data."""
+    serve({"columns": {"a": {"width": 0.3}, "b": {"width": 0.4}}}, "a,b\n1,2\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    del chart.columns[0]
+    chart.update()
+    assert sent_requests() == [
+        ("PATCH", CLEAR),
+        ("PATCH", {"b": {"width": 0.4}}),
+        ("PUT", None),
+    ]
+
+
+@responses.activate
+def test_removing_every_column_entry_clears_them():
+    """An empty list still clears what was saved."""
+    serve({"columns": {"a": {"width": 0.3}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    chart.columns.clear()
+    chart.update()
+    assert sent_requests()[:2] == [("PATCH", CLEAR), ("PATCH", {})]
+
+
+@responses.activate
+def test_loaded_table_without_columns_clears_nothing():
+    """There is nothing to replace."""
+    serve({}, "a\n1\n")
+    TableChart.get("abc12", access_token="test-token").update()
+    assert sent_requests() == [("PATCH", "no columns"), ("PUT", None)]
+
+
+@responses.activate
+def test_a_hand_set_chart_id_without_columns_keeps_the_saved_ones():
+    """A fresh object must not wipe settings made in the editor."""
+    serve({}, "a\n1\n")
+    chart = TableChart(title="t")
+    chart.chart_id = "abc12"
+    chart.update(access_token="test-token")
+    assert sent_requests() == [("PATCH", "no columns")]
+
+
+@pytest.mark.parametrize("columns", [[], [TableColumn(column="a", sortable=False)]])
+@responses.activate
+def test_a_hand_set_chart_id_with_columns_given_replaces_them(columns):
+    """Giving the list, even an empty one, replaces what is saved."""
+    serve({}, "a\n1\n")
+    chart = TableChart(columns=columns)
+    chart.chart_id = "abc12"
+    chart.update(access_token="test-token")
+    assert sent_requests()[0] == ("PATCH", CLEAR)
+    assert len(sent_requests()) == 2
+
+
+@responses.activate
+def test_columns_saved_by_create_can_be_removed():
+    """The object remembers what it saved."""
+    serve({}, "a\n1\n")
+    responses.add(responses.POST, CHART_URL.rsplit("/", 1)[0], json={"id": "abc12"})
+    chart = TableChart()
+    chart.columns.append(TableColumn(column="a", sortable=False))
+    chart.create(access_token="test-token")
+    chart.columns.clear()
+    chart.update()
+    assert sent_requests()[-2:] == [("PATCH", CLEAR), ("PATCH", {})]
+
+
+@responses.activate
+def test_a_mistake_in_the_data_is_raised_before_anything_is_cleared(mocker):
+    """Nothing is sent when the data cannot be written out."""
+    serve({"columns": {"a": {}}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    mocker.patch.object(TableChart, "serialize_data", side_effect=TypeError("bad"))
+    with pytest.raises(TypeError, match="bad"):
+        chart.update()
+    assert sent_requests() == []
+
+
+@responses.activate
+def test_a_failed_second_request_warns_and_can_be_run_again(caplog):
+    """The object keeps the columns, so calling ``update()`` again restores them."""
+    chart = TableChart(columns=[TableColumn(column="a", sortable=False)])
+    chart.chart_id = "abc12"
+    responses.add(responses.PATCH, CHART_URL, json={"id": "abc12"})
+    responses.add(responses.PATCH, CHART_URL, status=500)
+    responses.add(responses.PATCH, CHART_URL, json={"id": "abc12"})
+    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
+        chart.update(access_token="test-token")
+    assert "columns settings were cleared" in caplog.text
+    chart.update()
+    assert sent_requests()[-2:] == [
+        ("PATCH", CLEAR),
+        ("PATCH", {"a": {"sortable": False}}),
+    ]
+
+
+@responses.activate
+def test_a_failed_clear_sends_nothing_more():
+    """When clearing fails, the chart is untouched and the update stops."""
+    chart = TableChart(columns=[TableColumn(column="a")])
+    chart.chart_id = "abc12"
+    responses.add(responses.PATCH, CHART_URL, status=500)
+    with pytest.raises(FailedRequestError):
+        chart.update(access_token="test-token")
+    assert sent_requests() == [("PATCH", CLEAR)]
+
+
+def test_a_saved_entry_that_is_not_a_dictionary_still_loads():
+    """One odd entry never stops a chart from loading."""
+    chart = loaded({"columns": {"a": None, "b": {"width": "wide"}}})
+    assert columns_saved(chart) == {"b": {"width": "wide"}}
+    assert loaded({"columns": []}).columns == []
