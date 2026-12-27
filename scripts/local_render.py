@@ -3,12 +3,15 @@
 It downloads the public embed page of a published chart, puts your data and
 ``visualize`` settings in place of the chart's own, and draws each case in a
 headless Chrome. No Datawrapper account, token or credits are needed. For each
-case it says whether the HTML of the drawn chart is the ``SAME`` as, or
-``CHANGES`` from, the baseline.
+case it says whether the drawn chart is the ``SAME`` as, or ``CHANGES`` from,
+the baseline. For most types this compares the drawn HTML. Maps are painted on a
+canvas, where HTML cannot show a change of color, so for maps a screenshot of
+each case is compared as well.
 
 Usage::
 
     uv run python scripts/local_render.py scripts/examples/local_cases_table.json
+    uv run python scripts/local_render.py scripts/examples/local_cases_map.json
     uv run python scripts/local_render.py CASES.json --png-dir /tmp/pngs --width 900
 
 It needs Google Chrome or Chromium and the network (to download the public
@@ -19,7 +22,8 @@ real service.
 The case file is JSON in the style of ``live_check_settings.py``. A case file
 written for that script works here, but not always the other way round: the live
 script needs a ``baseline`` value for every key a case sets, and it ignores
-``compare_with``. The keys are:
+``compare_with``, ``axes`` and ``column_format``. So a map case file that relies
+on ``axes`` will not give the same picture there. The keys are:
 
 ``chart_type``
     A Datawrapper type, such as ``"tables"``.
@@ -35,10 +39,23 @@ script needs a ``baseline`` value for every key a case sets, and it ignores
 ``compare_with`` (optional)
     A dict of case name to the name of another case to compare it with, instead
     of the baseline.
+``axes`` (optional)
+    Which data column plays which part, such as
+    ``{"keys": "State", "values": "Rate"}`` for a map. Used for every case.
+``column_format`` (optional)
+    A dict of column name to its format, such as ``{"type": "number"}``. Used
+    for every case.
 
-A setting whose only effect is outside the drawn HTML (for example a purely
-visual change made by a style sheet) reads as ``SAME``, so look at the PNGs when
-in doubt.
+For tables and other non-map types, a setting whose only effect is outside the
+drawn HTML (for example a purely visual change made by a style sheet) reads as
+``SAME``, so look at the PNGs when in doubt. A map screenshot covers only the
+window (``--width`` by 900 pixels), so a change below that is missed unless it
+also changes the HTML.
+
+A map (``"d3-maps-choropleth"``) can only use the base map of the borrowed
+chart. A case file that names no ``basemap`` gets that one. To use another, pass
+``--embed-chart`` with a published map that uses it. Uploaded base maps are not
+supported.
 
 The downloaded page and code are untrusted. They are kept in a temporary folder
 and only ever run inside Chrome, with these limits:
@@ -73,14 +90,14 @@ import urllib.request
 from collections.abc import Callable, Generator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from html.parser import HTMLParser
 from pathlib import Path
 
 CDN = "https://datawrapper.dwcdn.net"
 
 # A public published chart of each type, used when --embed-chart is not given.
-DEFAULT_EMBED_CHARTS = {"tables": "uFSM1"}
+DEFAULT_EMBED_CHARTS = {"tables": "uFSM1", "d3-maps-choropleth": "hCywk"}
 
 MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -97,6 +114,22 @@ CONTENT_POLICY = (
     "img-src 'self' data: static.dwcdn.net; "
     "connect-src 'self'; base-uri 'none'; form-action 'none'"
 )
+
+
+def is_map(chart_type: str) -> bool:
+    """Say whether a chart type is a map drawn from a base map.
+
+    Args:
+        chart_type: A Datawrapper type.
+
+    Returns:
+        True for the ``d3-maps-`` types.
+
+    Example:
+        >>> is_map("d3-maps-choropleth"), is_map("tables")
+        (True, False)
+    """
+    return chart_type.startswith("d3-maps-")
 
 
 class RenderError(Exception):
@@ -143,6 +176,8 @@ class CaseFile:
         cases: Case name to the settings that case adds to the baseline.
         compare_with: Case name to the case it is compared with, when not the
             baseline.
+        axes: Which data column plays which part, for every case.
+        column_format: Column name to its format, for every case.
 
     Example:
         >>> CaseFile("tables", "a", {"k": 1}, {"one": {"k": 2}}).settings("one")
@@ -154,6 +189,8 @@ class CaseFile:
     baseline: Settings = field(default_factory=dict)
     cases: dict[str, Settings] = field(default_factory=dict)
     compare_with: dict[str, str] = field(default_factory=dict)
+    axes: Settings = field(default_factory=dict)
+    column_format: Settings = field(default_factory=dict)
 
     @classmethod
     def from_path(cls, path: Path) -> CaseFile:
@@ -213,7 +250,23 @@ class CaseFile:
                 raise RenderError(
                     f"'compare_with' names a case that does not exist: {name} -> {other}"
                 )
-        return cls(str(raw["chart_type"]), csv, baseline, cases, compare_with)
+        axes = raw.get("axes") or {}
+        column_format = raw.get("column_format") or {}
+        if not isinstance(axes, dict):
+            raise RenderError("'axes' must be a JSON object.")
+        if not isinstance(column_format, dict) or not all(
+            isinstance(entry, dict) for entry in column_format.values()
+        ):
+            raise RenderError("'column_format' must be a JSON object of objects.")
+        return cls(
+            str(raw["chart_type"]),
+            csv,
+            baseline,
+            cases,
+            compare_with,
+            axes,
+            column_format,
+        )
 
     def settings(self, name: str) -> Settings:
         """Give the full settings to draw for a case.
@@ -285,27 +338,84 @@ class EmbedPage:
             >>> EmbedPage('"../../lib/a.css" "../../lib/../x.js"').libraries()
             ['lib/a.css']
         """
-        found = re.findall(r"\.\./\.\./(lib/[A-Za-z0-9_./-]+\.(?:js|css))", self.html)
+        found = re.findall(
+            r"\.\./\.\./(lib/[A-Za-z0-9_./-]+\.(?:js|css))(?![A-Za-z0-9_])", self.html
+        )
         return sorted({path for path in found if ".." not in path.split("/")})
 
-    def rewrite(self, chart_type: str, csv: str, visualize: Settings) -> str:
+    def basemap(self) -> tuple[str, str | None] | None:
+        r"""Find the base map of a map page.
+
+        Returns:
+            The base map's name and the path of its file under ``lib/`` (None
+            if the page lists no file for it). None if the page has no base map,
+            as for a table, or has no readable settings.
+
+        Raises:
+            RenderError: If the file's address is not a plain path under
+                ``lib/``. The page is untrusted.
+
+        Example:
+            >>> import json
+            >>> props = {
+            ...     "chart": {"metadata": {"visualize": {"basemap": "x"}}},
+            ...     "assets": {"x.json": {"url": "../../lib/basemaps/x.1.json"}},
+            ... }
+            >>> text = json.dumps(json.dumps(props))
+            >>> EmbedPage(
+            ...     f"window.__DW_SVELTE_PROPS__ = JSON.parse({text});\n"
+            ... ).basemap()
+            ('x', 'lib/basemaps/x.1.json')
+        """
+        found = self.PROPS.search(self.html)
+        if not found:
+            return None
+        try:
+            props = json.loads(json.loads(found.group(2)))
+            name = props["chart"]["metadata"]["visualize"]["basemap"]
+        except (ValueError, KeyError, TypeError):
+            return None
+        if not isinstance(name, str) or not name:
+            return None
+        assets = props.get("assets")
+        entry = assets.get(f"{name}.json") if isinstance(assets, dict) else None
+        if entry is None:
+            return name, None
+        url = entry.get("url") if isinstance(entry, dict) else None
+        safe = re.fullmatch(r"\.\./\.\./(lib/[A-Za-z0-9_./-]+\.json)", str(url))
+        if not safe or ".." in safe.group(1).split("/"):
+            raise RenderError(f"Refusing the embed page's base map address: {url}")
+        return name, safe.group(1)
+
+    def rewrite(
+        self,
+        chart_type: str,
+        csv: str,
+        visualize: Settings,
+        axes: Settings | None = None,
+        column_format: Settings | None = None,
+    ) -> str:
         r"""Swap the chart's data and settings for new ones.
 
         A content policy is added at the top of the page. The title is fixed and the description, source, byline and notes are
-        emptied, so that every case differs only in its settings.
+        emptied, so that every case differs only in its settings. A map keeps the
+        borrowed chart's base map and its file.
 
         Args:
             chart_type: The type the page's chart must have.
             csv: The data as CSV text. The page reads it from ``dataset.csv``,
                 which the caller writes next to the page.
             visualize: The ``visualize`` settings.
+            axes: Which data column plays which part. Empty if not given.
+            column_format: Column name to its format. Empty if not given.
 
         Returns:
             The new page source.
 
         Raises:
-            RenderError: If the page has no readable chart settings, or the chart
-                is of another type.
+            RenderError: If the page has no readable chart settings, the chart
+                is of another type, ``visualize`` asks for another base map, or
+                the base map's address is unsafe.
 
         Example:
             >>> import json
@@ -336,6 +446,16 @@ class EmbedPage:
                 f"The embed chart is of type '{chart.get('type')}' but the case file "
                 f"wants '{chart_type}'. Pass --embed-chart with a chart of that type."
             )
+        basemap = self.basemap()
+        if basemap:
+            wanted = visualize.get("basemap") or basemap[0]
+            if wanted != basemap[0]:
+                raise RenderError(
+                    f"A case wants the base map '{wanted}' but the embed chart "
+                    f"uses '{basemap[0]}'. Pass --embed-chart with a published map "
+                    f"that uses '{wanted}'."
+                )
+            visualize = {**visualize, "basemap": basemap[0]}
         metadata["visualize"] = {
             "dark-mode-invert": True,
             "sharing": {"enabled": False},
@@ -345,11 +465,11 @@ class EmbedPage:
             "transpose": False,
             "vertical-header": True,
             "horizontal-header": True,
-            "column-format": {},
+            "column-format": column_format or {},
             "changes": [],
             "column-order": [],
         }
-        metadata["axes"] = {}
+        metadata["axes"] = axes or {}
         metadata.setdefault("describe", {}).update(
             {"intro": "", "source-name": "", "source-url": "", "byline": ""}
         )
@@ -357,6 +477,11 @@ class EmbedPage:
         chart["title"] = "Local render"
         chart["externalData"] = None
         props["assets"] = {"dataset.csv": {"load": True, "url": "dataset.csv"}}
+        if basemap and basemap[1]:
+            props["assets"][f"{basemap[0]}.json"] = {
+                "load": True,
+                "url": f"../../{basemap[1]}",
+            }
         # "</" would end the surrounding <script> element early.
         text = json.dumps(json.dumps(props)).replace("</", "<\\/")
         html = self.html[: found.start(2)] + text + self.html[found.end(2) :]
@@ -531,6 +656,8 @@ class Drawing:
     Attributes:
         html: The chart's HTML without generated ids, scripts or styles.
         drawn: Whether anything appeared in the chart's body.
+        picture: The PNG screenshot, for chart types whose pictures are
+            compared (maps). Otherwise None.
 
     Example:
         >>> a = Drawing.from_dom('<div class="dw-chart"><p id="a">1</p></div>', "x")
@@ -541,6 +668,7 @@ class Drawing:
 
     html: str
     drawn: bool
+    picture: bytes | None = None
 
     @classmethod
     def from_dom(cls, dom: str, chart_type: str) -> Drawing:
@@ -691,10 +819,12 @@ class Site:
             chart_id: The five-character chart id.
 
         Returns:
-            The embed page. Its code files are saved under ``root/lib``.
+            The embed page. Its code files, and a map's base map file, are
+            saved under ``root/lib``.
 
         Raises:
-            RenderError: If the id is malformed or a download fails.
+            RenderError: If the id is malformed, the base map's address is
+                unsafe or a download fails.
         """
         if not re.fullmatch(r"[A-Za-z0-9]{5}", chart_id):
             raise RenderError(f"'{chart_id}' is not a five-character chart id.")
@@ -703,7 +833,11 @@ class Site:
         if target:
             html = self.fetch(target).decode("utf-8", "replace")
         page = EmbedPage(html)
-        for library in page.libraries():
+        files = page.libraries()
+        basemap = page.basemap()
+        if basemap and basemap[1]:
+            files.append(basemap[1])
+        for library in files:
             path = self.root / library
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(self.fetch(f"{CDN}/{library}"))
@@ -905,6 +1039,9 @@ def render(
 ) -> list[Result]:
     """Draw the baseline and every case, and compare them.
 
+    Maps are compared by screenshot as well as by HTML, so every case of a map
+    is screenshotted even without ``png_dir``.
+
     Args:
         spec: The case file.
         chrome: The browser to draw with.
@@ -922,7 +1059,13 @@ def render(
         paths = {
             name: site.add(
                 str(index),
-                page.rewrite(spec.chart_type, spec.csv, spec.settings(name)),
+                page.rewrite(
+                    spec.chart_type,
+                    spec.csv,
+                    spec.settings(name),
+                    spec.axes,
+                    spec.column_format,
+                ),
                 spec.csv,
             )
             for index, name in enumerate(names)
@@ -933,17 +1076,26 @@ def render(
                 name: Drawing.from_dom(dom, spec.chart_type)
                 for name, dom in zip(names, doms, strict=True)
             }
-            if png_dir:
-                png_dir.mkdir(parents=True, exist_ok=True)
+            compare_pictures = is_map(spec.chart_type)
+            if png_dir or compare_pictures:
+                # One screenshot per case serves both saving and comparing.
+                shots = png_dir or Path(folder) / "png"
+                shots.mkdir(parents=True, exist_ok=True)
+                pictures = {
+                    name: shots / png_name(index, name)
+                    for index, name in enumerate(names)
+                }
                 list(
                     pool.map(
-                        lambda item: chrome.screenshot(
-                            address + paths[item[1]],
-                            png_dir / png_name(item[0], item[1]),
-                        ),
-                        enumerate(names),
+                        lambda n: chrome.screenshot(address + paths[n], pictures[n]),
+                        names,
                     )
                 )
+                if compare_pictures:
+                    drawings = {
+                        name: replace(drawing, picture=pictures[name].read_bytes())
+                        for name, drawing in drawings.items()
+                    }
     return compare(spec, drawings)
 
 
