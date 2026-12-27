@@ -1834,3 +1834,21 @@ def test_colors_filled_in_place_stay_on_at_the_next_save(color_map):
     chart.title = "New title"
     chart.update()
     assert last_sent()["columns"]["a"] == first
+
+
+@responses.activate
+def test_bar_colors_filled_in_place_stay_on_at_the_next_save():
+    """A later save, even of the title only, does not switch the colors off."""
+    entry = {"showAsBar": True, "customBarColor": False, "customColorBarBackground": {}}
+    serve({"columns": {"a": entry}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    bar = chart.columns[0].bar
+    assert bar is not None and bar.category_colors is not None
+    bar.category_colors["x"] = "#000000"
+    chart.update()
+    first = last_sent()["columns"]["a"]
+    assert (first["customBarColor"], first["customBarColorBy"]) == (True, "a")
+    assert bar.use_category_colors is True
+    chart.title = "New title"
+    chart.update()
+    assert last_sent()["columns"]["a"] == first

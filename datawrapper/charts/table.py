@@ -967,6 +967,28 @@ class TableBar(BaseModel):
         ):
             super().__setattr__("use_category_colors", True)
 
+    def _take_on_category_colors(self, entry: JsonObject) -> None:
+        """Turn the switch on here when the save just made turned it on.
+
+        Only the switch is taken on. A bar can be shared by columns, so
+        ``color_by`` stays empty to keep meaning each column's own values.
+
+        Args:
+            entry: The column's entry as it was sent.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> bar = TableBar()
+            >>> bar._take_on_category_colors({"customBarColor": True})
+            >>> bar.use_category_colors
+            True
+        """
+        if SettingsReader(entry).get_bool("customBarColor"):
+            # Not self.__setattr__, which would mark the switch as given.
+            super().__setattr__("use_category_colors", True)
+
     def write(self, entry: JsonObject, column: str) -> None:
         """Write the bar into a column's entry, keeping what is not modelled.
 
@@ -1418,6 +1440,8 @@ class TableColumn(BaseModel):
             if value is not None and value != getattr(self, name):
                 # Not self.__setattr__, which would mark the switch as given.
                 super().__setattr__(name, value)
+        if self.bar is not None:
+            self.bar._take_on_category_colors(entry)
 
     @classmethod
     def deserialize_model(cls, column: str, data: JsonObject) -> InitData:
