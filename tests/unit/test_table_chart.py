@@ -1078,3 +1078,25 @@ def test_a_switch_set_by_the_user_is_left_alone(when):
     assert column.text_colors is not None
     column.text_colors["x"] = "#000000"
     assert column.serialize_model()["customColor"] is False
+
+
+@pytest.mark.parametrize("color_map", ["background_colors", "text_colors"])
+@responses.activate
+def test_colors_filled_in_place_stay_on_at_the_next_save(color_map):
+    """A later save, even of the title only, does not switch the colors off."""
+    entry = {
+        "customColor": False,
+        "customColorBackground": {},
+        "customColorText": {},
+    }
+    serve({"columns": {"a": entry}}, "a\n1\n")
+    chart = TableChart.get("abc12", access_token="test-token")
+    column = chart.columns[0]
+    getattr(column, color_map)["x"] = "#000000"
+    chart.update()
+    first = last_sent()["columns"]["a"]
+    assert (first["customColor"], first["customColorBy"]) == (True, "a")
+    assert (column.use_category_colors, column.color_by) == (True, "a")
+    chart.title = "New title"
+    chart.update()
+    assert last_sent()["columns"]["a"] == first
