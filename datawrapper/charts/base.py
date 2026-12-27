@@ -3,7 +3,7 @@ import warnings
 from collections.abc import Mapping
 from copy import deepcopy
 from functools import reduce
-from typing import Any, ClassVar, Literal, TypeVar
+from typing import Any, ClassVar, Literal, TypeVar, get_args
 
 import pandas as pd
 from IPython.display import IFrame
@@ -783,14 +783,12 @@ class BaseChart(BaseModel):
         """
         if hasattr(cls, "model_fields") and "chart_type" in cls.model_fields:
             field_info = cls.model_fields["chart_type"]
-            if hasattr(field_info.annotation, "__args__"):
-                assert field_info.annotation
-                allowed_types = field_info.annotation.__args__
-                if chart_type not in allowed_types:
-                    raise ValueError(
-                        f"Chart type mismatch: expected one of {allowed_types}, "
-                        f"got '{chart_type}'. Use BaseChart.get() or the correct chart class."
-                    )
+            allowed_types = get_args(field_info.annotation)
+            if allowed_types and chart_type not in allowed_types:
+                raise ValueError(
+                    f"Chart type mismatch: expected one of {allowed_types}, "
+                    f"got '{chart_type}'. Use BaseChart.get() or the correct chart class."
+                )
 
     @classmethod
     def get(

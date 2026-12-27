@@ -193,12 +193,12 @@ class TestTransformationsUnknownKeys:
 
     def test_unknown_key_holding_non_json_still_warns(self):
         """A value that is not JSON under an unknown key is dropped with a warning."""
-        import datetime
+        import datetime as dt
 
         with pytest.warns(UserWarning, match="unrecognized transformations"):
             BaseChart(
                 chart_type="d3-lines",
-                transformations={"when": datetime.date(2024, 1, 1)},
+                transformations={"when": dt.date(2024, 1, 1)},
             )
 
     def test_known_keys_do_not_warn(self):
