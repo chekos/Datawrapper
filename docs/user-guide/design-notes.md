@@ -41,9 +41,12 @@ chart.update()
 chained. The chart classes call the older client methods inside, and they hide
 those methods' warnings so people using the chart classes never see them.
 
-The nine chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `ColumnChart`,
-`GroupedBarChart`, `LineChart`, `MultipleColumnChart`, `ScatterPlot` and
-`StackedBarChart`.
+The chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `BulletBarChart`,
+`ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
+`GroupedBarChart`, `GroupedColumnChart`, `LineChart`, `MultipleColumnChart`,
+`MultipleDonutChart`, `MultipleLineChart`, `MultiplePieChart`, `PieChart`,
+`RangePlot`, `ScatterPlot`, `SplitBarChart`, `StackedBarChart`,
+`StackedColumnChart`, `TableChart` and `WaterfallChart`.
 
 ## Where things live
 

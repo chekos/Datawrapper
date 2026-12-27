@@ -7,7 +7,7 @@ A lightweight Python wrapper for the Datawrapper API
 * A class for each chart type (bar, bullet bar, dual axis, election donut, grouped bar, split bar, stacked bar, arrow, dot plot, range plot, stacked column, grouped column, column, line, area, multiple column, multiple line, scatter, pie, donut, multiple pie, multiple donut, waterfall and table) that builds a chart from a `pandas.DataFrame`, then creates, updates, publishes and deletes it
 * Fetch an existing chart with `get_chart()`, change it and save it
 * Export charts as PNG, SVG or PDF, with another theme if you like, and in several sizes at once
-* Work with maps, tables and newer chart types through `BaseChart` and the client methods
+* Work with maps and newer chart types through `BaseChart` and the client methods
 * Manage folders, workspaces and teams, and get and update users
 * List your recently edited and published charts
 * Get details about your account

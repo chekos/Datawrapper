@@ -364,6 +364,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `get_chart()` now returns a `TableChart` for tables. It used to return a plain `BaseChart`
+  with a warning. A setting that `TableChart` has a field for is now changed through that
+  field, not through `raw_metadata` (#747).
+
+- Saving a table with `update()` can take two requests. When a column or row setting that
+  was saved is gone, or when you give `columns` or `rows` to a table you did not load, the
+  first request clears the saved column or row settings and the second sends them all. If
+  the second fails, the earlier settings are sent back once and a warning says whether that
+  worked (#747).
+
 - Line charts now save the label margin as Datawrapper's `labelMargin` object (`custom`,
   `autoMobile` and `size`) and no longer write the deprecated `label-margin` number, which
   Datawrapper removes when it loads a chart. `label_margin` keeps its meaning: a number sets

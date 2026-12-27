@@ -24,6 +24,85 @@ chart = dw.TableChart(
 chart.create()
 ```
 
+## A detailed example
+
+This table compares five branches of a made-up library system with the citywide average. It draws loans as bars, joins three years of visits into one small line chart, colors the change in visits with a heatmap and keeps the average at the bottom.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+data = pd.DataFrame(
+    {
+        "Branch": [
+            "Central",
+            "Harbor",
+            "Eastgate",
+            "Riverside",
+            "Hillside",
+            "Citywide average",
+        ],
+        "Area": ["Downtown", "Waterfront", "East", "Waterfront", "North", ""],
+        "Loans": [98700, 41200, 35100, 30500, 23500, 45800],
+        "2022": [210, 88, 70, 74, 61, 101],
+        "2023": [228, 90, 79, 72, 57, 105],
+        "2024": [241, 97, 86, 73, 52, 110],
+    }
+)
+data["Change (%)"] = (data["2024"] / data["2022"] - 1) * 100
+
+chart = dw.TableChart(
+    title="How the library branches compare",
+    intro="Loans in 2024, visits in thousands and the change in visits since 2022",
+    source_name="Made-up data for this example",
+    data=data,
+    sort_by="Loans",
+    searchable=True,
+    first_column_is_sticky=True,
+    header=dw.TableHeader(
+        style=dw.TableTextStyle(color="#333333", background="#f2f2f2"),
+    ),
+    columns=[
+        dw.TableColumn(column="Area", background_colors={"Waterfront": "#d9edf7"}),
+        dw.TableColumn(
+            column="Loans",
+            format="0,0",
+            bar=dw.TableBar(
+                color="#1d81a2",
+                color_by="Branch",
+                category_colors={"Citywide average": "#999999"},
+            ),
+        ),
+        *[
+            dw.TableColumn(
+                column=year,
+                mini_chart=dw.MiniLine(title="Visits, 2022-2024", height=30),
+            )
+            for year in ["2022", "2023", "2024"]
+        ],
+        dw.TableColumn(column="Change (%)", format="+0.0", heatmap=True),
+    ],
+    rows=[
+        dw.TableRow(
+            row=5,
+            style=dw.TableTextStyle(bold=True),
+            border_top="2px",
+            move_to="bottom",
+        ),
+    ],
+    heatmap=dw.TableHeatmap(colors=["#f4a582", "#f7f7f7", "#92c5de"], range_center=0),
+    legend=dw.TableLegend(title="Change in visits (%)", format="+0"),
+)
+chart.create()
+```
+
+The parts that work together:
+
+- `sort_by` puts the branch with the most loans first, and `move_to="bottom"` takes the average out of that order. `row=5` is its position in the data, counting from 0.
+- The bar colors follow the `Branch` column, so only the average's bar is gray.
+- All three year columns get the same `MiniLine`, so Datawrapper joins them into one chart.
+- `range_center=0` gives the middle color to no change, so falls and rises get different colors.
+
 ## The data
 
 A table takes any set of columns. Each column of your data is a column of the table, and each row is a row, in the order you give them until the table is sorted. The column names become the header.

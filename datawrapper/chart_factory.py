@@ -24,7 +24,7 @@ def get_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
 
     Returns:
         BaseChart: A typed chart instance when the chart type is supported, or a
-        BaseChart compatibility instance for maps, tables and other Datawrapper
+        BaseChart compatibility instance for maps and other Datawrapper
         visualization types that do not yet have a dedicated class.
 
     Raises:

@@ -22,7 +22,7 @@ def test_update_chart_warning_documents_compatibility_for_maps():
 
     message = str(warnings_record[0].message)
     assert "deprecated for chart types with object-oriented classes" in message
-    assert "maps, tables and other unsupported visualization types" in message
+    assert "maps and other unsupported visualization types" in message
     assert "supported compatibility path" in message
 
 

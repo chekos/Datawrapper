@@ -636,7 +636,7 @@ class Datawrapper:
 
         .. deprecated::
             Prefer the object-oriented chart classes for supported chart types.
-            For maps, tables and other visualization types without a dedicated class,
+            For maps and other visualization types without a dedicated class,
             this method remains a supported compatibility path until an
             object-oriented replacement exists.
 
@@ -660,7 +660,7 @@ class Datawrapper:
         """
         warnings.warn(
             "create_chart() is deprecated for chart types with object-oriented classes. "
-            "For maps, tables and other unsupported visualization types it remains a "
+            "For maps and other unsupported visualization types it remains a "
             "supported compatibility path until a dedicated class is available. "
             "Example for supported charts: chart = BarChart(title='My Chart', data=df).create()",
             DeprecationWarning,
@@ -717,7 +717,7 @@ class Datawrapper:
 
         .. deprecated::
             Prefer the object-oriented chart classes for supported chart types.
-            For maps, tables and other visualization types without a dedicated class,
+            For maps and other visualization types without a dedicated class,
             this method remains a supported compatibility path until an
             object-oriented replacement exists.
 
@@ -746,7 +746,7 @@ class Datawrapper:
         """
         warnings.warn(
             "update_chart() is deprecated for chart types with object-oriented classes. "
-            "For maps, tables and other unsupported visualization types it remains a "
+            "For maps and other unsupported visualization types it remains a "
             "supported compatibility path until a dedicated class is available. "
             "Example for supported charts: chart = BarChart.get(chart_id='abc123'); chart.title = 'New Title'; chart.update()",
             DeprecationWarning,
@@ -991,7 +991,7 @@ class Datawrapper:
 
         .. deprecated::
             Prefer the object-oriented chart classes for supported chart types.
-            For maps, tables and other visualization types without a dedicated class,
+            For maps and other visualization types without a dedicated class,
             this method remains a supported compatibility path until an
             object-oriented replacement exists.
 
@@ -1005,7 +1005,7 @@ class Datawrapper:
         """
         warnings.warn(
             "publish_chart() is deprecated for chart types with object-oriented classes. "
-            "For maps, tables and other unsupported visualization types it remains a "
+            "For maps and other unsupported visualization types it remains a "
             "supported compatibility path until a dedicated class is available. "
             "Example for supported charts: chart = BarChart.get(chart_id='abc123'); chart.publish()",
             DeprecationWarning,
@@ -1196,7 +1196,7 @@ class Datawrapper:
 
         .. deprecated::
             Prefer the object-oriented chart classes for supported chart types.
-            For maps, tables and other visualization types without a dedicated class,
+            For maps and other visualization types without a dedicated class,
             this method remains a supported compatibility path until an
             object-oriented replacement exists.
 
@@ -1210,7 +1210,7 @@ class Datawrapper:
         """
         warnings.warn(
             "add_data() is deprecated for chart types with object-oriented classes. "
-            "For maps, tables and other unsupported visualization types it remains a "
+            "For maps and other unsupported visualization types it remains a "
             "supported compatibility path until a dedicated class is available. "
             "Example for supported charts: chart = BarChart(title='My Chart', data=df).create() or chart.data = df; chart.update()",
             DeprecationWarning,

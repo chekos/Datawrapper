@@ -13,6 +13,7 @@ import check_schema_drift as drift
 
 from datawrapper.charts.bar import BarChart
 from datawrapper.charts.column import ColumnChart
+from datawrapper.charts.table import TableChart
 
 
 def schema_with(**settings: dict) -> dict:
@@ -313,6 +314,31 @@ class TestDriftChecker:
         # The class keeps raw metadata for round trips; the check must not be fooled.
         checker = drift.DriftChecker(BarChart, "d3-bars")
         assert "not-a-setting" not in checker.written({"not-a-setting": 1})
+
+
+class TestTableProbes:
+    def test_row_settings_are_probed_under_a_row_name(self):
+        rows = {"type": "object", "additionalProperties": {"properties": {}}}
+        rows["additionalProperties"]["properties"] = {"sticky": {"type": "boolean"}}
+        report = drift.DriftChecker(TableChart, "tables").check(schema_with(rows=rows))
+        assert report.keys_in(drift.KEPT) == ["rows"]
+
+    def test_ranges_are_probed_with_numbers(self):
+        entry = {
+            "properties": {
+                "showAsBar": {"type": "boolean"},
+                "barRangeMax": {"type": "string"},
+            }
+        }
+        columns = {"type": "object", "additionalProperties": entry}
+        checker = drift.DriftChecker(TableChart, "tables")
+        report = checker.check(schema_with(columns=columns))
+        assert report.keys_in(drift.KEPT) == ["columns"]
+
+    def test_the_value_built_from_the_schema_is_not_changed(self):
+        sent = {"probe-key": {"sticky": True}}
+        drift.adjust_probe("TableChart", "rows", sent)
+        assert sent == {"probe-key": {"sticky": True}}
 
 
 class TestMain:
