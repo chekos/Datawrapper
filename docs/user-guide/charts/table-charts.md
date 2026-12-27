@@ -282,7 +282,7 @@ Saving also raises an error when labels would be ignored or would hide the legen
 
 ### Saving a heatmap to another chart
 
-When you give a new object a `chart_id` but no `heatmap`, `update()` keeps that chart's saved heatmap, and only the values you set on `chart.heatmap` change it. A `heatmap` or `legend` you give replaces the saved one. A loaded table whose `chart_id` you change sends its own heatmap and legend, with Datawrapper's defaults for anything it did not have.
+When you give a new object a `chart_id` but no `heatmap`, `update()` keeps that chart's saved heatmap, and only the values you set on `chart.heatmap` change it. A `heatmap` or `legend` you give replaces the saved one, and a legend with `custom_labels` is checked against the chart's saved heatmap before anything is sent. A loaded table whose `chart_id` you change sends its own heatmap and legend, with Datawrapper's defaults for anything it did not have.
 
 ## Row settings
 

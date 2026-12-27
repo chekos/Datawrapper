@@ -2767,3 +2767,20 @@ def test_a_given_heatmap_is_sent_in_full_with_no_columns():
     chart.update(access_token="t")
     for visualize in sent_settings()[-2:]:
         assert visualize["heatmap"] == TableHeatmap._defaults()
+
+
+@responses.activate
+def test_a_legend_alone_is_checked_against_the_saved_heatmap():
+    """Too few labels would leave the table with no rows."""
+    serve(deepcopy(TARGET), "a\n1\n")
+    chart = TableChart(chart_id="abc12", legend=TableLegend(custom_labels=["x"]))
+    with pytest.raises(ValueError, match="2 steps"):
+        chart.update(access_token="t")
+    assert sent_settings() == []
+    chart.legend = TableLegend(custom_labels=["x", "y"])
+    chart.update(access_token="t")
+    chart.update(access_token="t")
+    for visualize in sent_settings()[-2:]:
+        assert visualize["legend"]["customLabels"] == ["x", "y"]
+        heatmap = visualize["heatmap"]
+        assert {key: heatmap[key] for key in TARGET["heatmap"]} == TARGET["heatmap"]

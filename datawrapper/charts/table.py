@@ -3884,7 +3884,8 @@ class TableChart(BaseChart):
         whose ``chart_id`` was changed), its settings are read, so that they can
         be sent back if the second request fails.
         For such a chart, a ``heatmap`` that was not given keeps the saved one,
-        with any value set on it in place laid on top.
+        with any value set on it in place laid on top. A legend with custom labels
+        is checked against it before anything is sent.
 
         If the second request fails after a clear, the settings saved before are
         sent back once. A warning says whether that worked. Call ``update()``
@@ -3915,7 +3916,7 @@ class TableChart(BaseChart):
         self._warn_about_mini_charts()
         cleared = self._settings_to_clear()
         before: JsonObject = JsonObject()
-        if cleared or self._edits_unread_heatmap():
+        if cleared or self._needs_saved_heatmap():
             before = self._settings_before(client, url)
             if not self._has_saved_copy():
                 self._target_settings = before
@@ -3952,26 +3953,29 @@ class TableChart(BaseChart):
                 client.add_data(chart_id=chart_id, data=data)
         return self
 
-    def _edits_unread_heatmap(self) -> bool:
-        """Say whether single heatmap settings were set on a chart not yet read.
+    def _needs_saved_heatmap(self) -> bool:
+        """Say whether a save has to read the heatmap of a chart not yet read.
 
         Returns:
             ``True`` when this object holds no copy of the chart's settings, was
-            given no ``heatmap``, and one of its values was set in place.
+            given no ``heatmap``, and either one of its values was set in place
+            or a legend with custom labels has to be checked against it.
 
         Examples:
             >>> chart = TableChart()
             >>> chart.heatmap.range_max = 5.0
-            >>> chart._edits_unread_heatmap()
+            >>> chart._needs_saved_heatmap()
+            True
+            >>> TableChart(
+            ...     legend=TableLegend(custom_labels=["a"])
+            ... )._needs_saved_heatmap()
             True
         """
-        return (
-            not self._has_saved_copy()
-            and "heatmap" not in self.model_fields_set
-            and any(
-                value is not None for value in self.heatmap._saved_values().values()
-            )
-        )
+        if self._has_saved_copy() or "heatmap" in self.model_fields_set:
+            return False
+        if self.legend is not None and self.legend.labels == "custom":
+            return True
+        return any(value is not None for value in self.heatmap._saved_values().values())
 
     def _take_on_saved_heatmap(self) -> None:
         """Make ``heatmap`` match the one just saved, so the next save keeps it.
