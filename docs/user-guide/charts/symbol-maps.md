@@ -55,6 +55,20 @@ Publishing a map publishes its points and its data table, so check that the plac
 
 A setting left as `None` is not saved, so Datawrapper uses its own default. A new map made with this class may therefore look plainer than one made in Datawrapper's editor, which switches some things on for you. Settings the class has no field for are kept as they are when a map is loaded and saved.
 
+## Maps made by older versions of Datawrapper
+
+A map saved long ago can still use settings Datawrapper has since renamed. It
+converts them each time it draws the map, and while an old setting is saved it
+wins over the current one. `get_chart` converts them the same way, so the map
+looks as it did and your changes take effect. The next `update()` saves the
+current settings and removes the old ones:
+
+- `max-radius` and `fixed-radius` become `max-size` and `fixed-size`, twice as
+  large (one and a half times for the `marker` shape).
+- The old `cluster-...` settings become `clustering` and `clusterTooltip`.
+- The old color key settings and tooltip format are converted as for
+  [choropleth maps](choropleth-maps.md).
+
 ## Reference
 
 See the [API reference](../api/chart-classes.rst) for every field.

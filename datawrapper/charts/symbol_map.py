@@ -9,6 +9,8 @@ from typing import ClassVar, Literal
 from pydantic import ConfigDict, Field
 
 from .map_base import MapBase
+from .models.settings import JsonObject
+from .models.symbols import convert_old_symbol_settings
 
 
 class SymbolMap(MapBase):
@@ -26,6 +28,9 @@ class SymbolMap(MapBase):
     A row with a blank latitude or longitude, or a place outside the base map, is
     left out without any message. So is a row whose size is 0, blank or negative.
     Swapping latitude and longitude does the same.
+
+    A map that still uses one of Datawrapper's old settings has it turned into the
+    current one when it is loaded, as Datawrapper does when it draws it.
 
     The data of a loaded map is kept as written, row by row and cell by cell, so
     a column of numbers such as ``"20.50"`` is read as text.
@@ -136,3 +141,20 @@ class SymbolMap(MapBase):
             "use color_column"
         ),
     )
+
+    @classmethod
+    def _convert_old_settings(cls, visualize: JsonObject) -> JsonObject:
+        """Turn old symbol map settings into current ones.
+
+        Args:
+            visualize: The map's ``visualize`` settings. They are not changed.
+
+        Returns:
+            New settings, or ``visualize`` itself when there is nothing to
+            convert.
+
+        Examples:
+            >>> SymbolMap._convert_old_settings({"fixed-radius": "5"})
+            {'fixed-size': 10}
+        """
+        return convert_old_symbol_settings(visualize)

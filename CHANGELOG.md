@@ -43,6 +43,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   longitude, size, color and address columns, tooltips, cropping, zoom, size, alignment,
   borders and text annotations.
 
+  A symbol map saved with Datawrapper's older settings (radii, cluster settings,
+  color key) has them converted when it is loaded, as Datawrapper does when it
+  draws it.
 - Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,
   sorting, row numbers, stripes, the compact and phone card layouts, Markdown, merged empty cells,
   a pinned first column and the header row, with `TableHeader` and `TableTextStyle` for the
