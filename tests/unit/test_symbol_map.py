@@ -7,7 +7,12 @@ from unittest.mock import Mock
 
 import pytest
 
-from datawrapper.charts import MapColorScale, MapSymbolStroke, SymbolMap
+from datawrapper.charts import (
+    MapColorScale,
+    MapSizeLegend,
+    MapSymbolStroke,
+    SymbolMap,
+)
 from datawrapper.charts.models.symbols import convert_old_symbol_settings
 
 SAMPLES = Path(__file__).parent.parent / "samples" / "symbol"
@@ -360,3 +365,67 @@ def test_categories_can_be_left_out_of_the_legend() -> None:
 
     assert scale["excludeFromKey"] == ["a", "b"]
     assert scale["palette"] == 0
+
+
+def test_a_size_legend_is_saved_and_fills_in_what_it_needs() -> None:
+    """A title turns on the title, and values make the choice custom."""
+    chart = SymbolMap(size_legend=MapSizeLegend(title="People", values=[1, 5.5]))
+
+    legends = chart.serialize_model()["metadata"]["visualize"]["legends"]
+
+    assert legends == {
+        "size": {
+            "enabled": True,
+            "title": "People",
+            "titleEnabled": True,
+            "values": [1, 5.5],
+            "valuesSetting": "custom",
+        }
+    }
+
+
+def test_a_loaded_size_legend_is_not_filled_in() -> None:
+    """A saved legend with a hidden title and no ``valuesSetting`` stays so."""
+    saved = {"legends": {"size": {"title": "A", "titleEnabled": False, "values": [1]}}}
+
+    chart = loaded_from(saved)
+
+    assert (
+        chart.serialize_model()["metadata"]["visualize"]["legends"] == saved["legends"]
+    )
+
+
+def test_saved_values_outside_the_usual_limits_are_kept() -> None:
+    """A title width of 2000 is in the samples."""
+    saved = {"legends": {"size": {"titleWidth": 2000}}}
+    chart = loaded_from(saved)
+    assert chart.size_legend is not None
+    chart.size_legend.position = "above"
+
+    size = sent_by_update(chart)["legends"]["size"]
+
+    assert size == {"titleWidth": 2000, "position": "above"}
+
+
+def test_removing_custom_values_removes_them() -> None:
+    """The values are sent as removed and the choice goes back to automatic."""
+    chart = loaded_from(
+        {"legends": {"size": {"values": [1, 2], "valuesSetting": "custom"}}}
+    )
+    assert chart.size_legend is not None
+    chart.size_legend.values = None
+
+    size = sent_by_update(chart)["legends"]["size"]
+
+    assert size == {"values": None, "valuesSetting": "auto"}
+
+
+def test_adding_a_size_legend_keeps_an_old_color_legend() -> None:
+    """The old ``legend`` is converted first, so writing ``legends`` keeps it."""
+    chart = loaded_from({"legend": {"position": "br", "title": "Rate"}})
+    chart.size_legend = MapSizeLegend(position="below")
+
+    legends = sent_by_update(chart)["legends"]
+
+    assert legends["color"]["title"] == "Rate"
+    assert legends["size"] == {"enabled": True, "position": "below"}

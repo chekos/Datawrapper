@@ -88,6 +88,7 @@ from .models.range_annotations import (
 )
 from .models.regions import RegionReport
 from .models.symbols import (
+    MapSizeLegend,
     MapSymbolStroke,
 )
 from .models.text_annotations import (
@@ -191,6 +192,7 @@ __all__ = (
     "MapPatternLegend",
     "MapPatterns",
     "MapPlaceLabel",
+    "MapSizeLegend",
     "MapSymbolStroke",
     "MiniColumn",
     "MiniLine",

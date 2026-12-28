@@ -9,7 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import ClassVar, Self, cast, get_args
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 from .colors import FROM_DATAWRAPPER, read_choice, read_number, whole
 from .settings import (
@@ -248,6 +248,64 @@ class SavedSection(BaseModel):
     #: Where each field is saved, and how it is read
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {}
 
+    #: The settings that giving a field fills in: field, then the other field and
+    #: the value it needs
+    _PARTNERS: ClassVar[dict[str, tuple[str, object]]] = {}
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_in_partners(cls, data: object) -> object:
+        """Fill in the settings that the given ones need.
+
+        A setting that is given, even as ``None``, is left as it is, so a saved
+        map is never filled in.
+
+        Args:
+            data: The values the group is built from.
+
+        Returns:
+            The values, with the needed settings added.
+
+        Examples:
+            >>> SavedSection._fill_in_partners({"a": 1})
+            {'a': 1}
+        """
+        if not isinstance(data, dict):
+            return data
+        added = {
+            partner: value
+            for name, (partner, value) in cls._PARTNERS.items()
+            if data.get(name) not in (None, [])
+        }
+        return {**added, **data}
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, filling in the setting it needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> class Legend(SavedSection):
+            ...     _PARTNERS = {"title": ("show_title", True)}
+            ...     title: str | None = None
+            ...     show_title: bool | None = None
+            >>> legend = Legend()
+            >>> legend.title = "People"
+            >>> legend.show_title
+            True
+        """
+        super().__setattr__(name, value)
+        if name in self._PARTNERS and value not in (None, []):
+            super().__setattr__(*self._PARTNERS[name])
+
     def write(self, section: JsonObject) -> None:
         """Write the settings into the saved dictionary.
 
@@ -303,3 +361,25 @@ class SavedSection(BaseModel):
             SavedSection()
         """
         return cls.model_validate(cls.deserialize_model(data), context=FROM_DATAWRAPPER)
+
+
+def read_numbers(reader: SettingsReader, key: str) -> list[int | float] | None:
+    """Read a saved list of numbers, which may be held as text.
+
+    Args:
+        reader: The settings that hold the list.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The numbers, or ``None`` when the value is not a list of numbers.
+
+    Examples:
+        >>> read_numbers(SettingsReader({"a": [1, "2.5"]}), "a")
+        [1, 2.5]
+    """
+    items = reader.get_list(key)
+    if items is None:
+        return None
+    numbers = [read_amount(SettingsReader({"item": item}), "item") for item in items]
+    found = [number for number in numbers if number is not None]
+    return found if len(found) == len(items) else None

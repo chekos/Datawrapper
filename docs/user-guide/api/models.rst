@@ -394,6 +394,17 @@ This is the outline around the symbols of a :class:`SymbolMap`.
    :show-inheritance:
    :member-order: bysource
 
+Map Size Legend
+---------------
+.. currentmodule:: datawrapper.charts
+
+This is the legend that explains the symbol sizes of a :class:`SymbolMap`.
+
+.. autoclass:: MapSizeLegend
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Map Patterns
 ------------
 .. currentmodule:: datawrapper.charts
