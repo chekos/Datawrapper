@@ -243,7 +243,6 @@ object-oriented classes exist.
 For unsupported types, use one of these compatible migration paths:
 
 ```python
-import pandas as pd
 import datawrapper as dw
 
 # Forward-compatible object-oriented shim. This works for any non-empty
@@ -251,8 +250,8 @@ import datawrapper as dw
 # dedicated Python class.
 chart = dw.BaseChart(
     chart_type="locator-map",
-    title="Population by region",
-    data=pd.DataFrame({"region": ["CA", "NY"], "value": [39.0, 19.6]}),
+    title="Where we are",
+    data='{"markers": []}',  # a locator map's data is JSON text
 )
 chart.create()
 chart.publish()
@@ -264,7 +263,7 @@ need to pass raw Datawrapper metadata:
 ```python
 client = dw.Datawrapper()
 chart = client.create_chart(
-    title="Population by region",
+    title="Where we are",
     chart_type="locator-map",
 )
 client.update_chart(
