@@ -255,3 +255,16 @@ def test_settings_of_a_point_and_a_key_survive_a_save():
     )
     assert inset.label == "Somewhere"
     assert inset.bounds == InsetBoundary.read_json({"name": "A", "children": "2,3"})
+
+
+def test_a_cleared_id_on_a_new_unknown_marker_is_not_restored():
+    marker = OtherMarker(settings={"type": "x", "id": "a"})
+    twin = marker.model_copy(deep=True)
+    twin.id = None
+    assert twin.id is None
+
+    chart = LocatorMap(title="t", markers=[marker, twin])
+    saved = json.loads(chart.serialize_data())["markers"]
+
+    assert saved[0]["id"] == "a"
+    assert saved[1]["id"] != "a"

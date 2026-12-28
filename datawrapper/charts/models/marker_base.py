@@ -10,7 +10,7 @@ from collections.abc import Callable
 from copy import deepcopy
 from typing import Any, ClassVar, Literal, Self, cast
 
-from pydantic import BaseModel, ConfigDict, PrivateAttr, model_validator
+from pydantic import BaseModel, ConfigDict, PrivateAttr
 
 from .kept_settings import (
     KeptSetting,
@@ -544,23 +544,31 @@ class OtherMarker(Marker):
     #: The whole marker, as it is saved
     settings: JsonObject
 
-    @model_validator(mode="after")
-    def _take_the_given_id(self) -> Self:
+    def model_post_init(self, context: object) -> None:
         """Use the ``id`` in ``settings`` for a new marker given no other.
 
-        Without this a made up name would be written over it.
+        Without this a made up name would be written over it. It runs only when
+        the marker is built, so setting ``id`` to ``None`` later asks for a new
+        name.
+
+        Args:
+            context: Pydantic's validation context.
 
         Returns:
-            The marker.
+            None.
 
         Examples:
-            >>> OtherMarker(settings={"type": "x", "id": "a"}).id
+            >>> marker = OtherMarker(settings={"type": "x", "id": "a"})
+            >>> marker.id
             'a'
+            >>> marker.id = None
+            >>> marker.id is None
+            True
         """
+        super().model_post_init(context)
         given = self.settings.get("id")
-        if self._saved is None and self.id is None and isinstance(given, str):
+        if self.id is None and isinstance(given, str):
             self.__dict__["id"] = given
-        return self
 
     @property
     def type(self) -> str:
