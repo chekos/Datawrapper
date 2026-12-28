@@ -4,6 +4,8 @@ This module holds :class:`SymbolMap`, which draws a symbol at each latitude and
 longitude in a table, on one of Datawrapper's base maps.
 """
 
+import os
+from dataclasses import replace
 from typing import ClassVar, Literal
 
 from pydantic import ConfigDict, Field, PrivateAttr
@@ -20,6 +22,7 @@ from .models.kept_settings import (
     read_one_of,
     read_share,
 )
+from .models.points import PointCheck, PointReport
 from .models.settings import (
     InitData,
     JsonObject,
@@ -36,6 +39,7 @@ from .models.symbols import (
     MapSymbolStroke,
     convert_old_symbol_settings,
 )
+from .models.transforms import Transform
 
 #: Where the two headings of an arrow size legend are saved, in ``metadata``
 _ARROW_TITLES = ("visualize", "legends", "size", "divergingTitle")
@@ -491,6 +495,98 @@ class SymbolMap(MapBase):
             titles = writable_section(self.raw_metadata, *_ARROW_TITLES)
             for name in emptied:
                 titles[name] = ""
+
+    def check_points(
+        self, check_bounds: bool = False, access_token: str | None = None
+    ) -> PointReport:
+        """List the rows of the data that will not be drawn.
+
+        Datawrapper leaves them out without any message. Corrections made to
+        cells in Datawrapper's editor are applied. Nothing uses the network
+        unless ``check_bounds`` is set.
+
+        Args:
+            check_bounds: Whether to also ask Datawrapper for the rectangle around
+                the base map and list the rows outside it. This is a hint only.
+            access_token: Optional Datawrapper API access token for
+                ``check_bounds``. If not given, the token the map was loaded or
+                saved with is used, or else ``DATAWRAPPER_ACCESS_TOKEN`` when it
+                is set. Datawrapper's own base maps need none.
+
+        Returns:
+            The rows with blank, unreadable or impossible coordinates, hidden
+            sizes or places outside the base map, counted from 1.
+
+        Raises:
+            ValueError: If ``latitude_column`` or ``longitude_column`` is not
+                set, the data has no such column, or ``check_bounds`` is set
+                with no ``basemap``.
+            FailedRequestError: If Datawrapper answers with an error other than
+                not found.
+
+        Examples:
+            >>> chart = SymbolMap(
+            ...     data=[{"lat": 59.9, "lon": 10.7}, {"lat": None, "lon": 5.3}],
+            ...     latitude_column="lat",
+            ...     longitude_column="lon",
+            ... )
+            >>> chart.check_points().unreadable_coordinates
+            [2]
+        """
+        if not self.latitude_column or not self.longitude_column:
+            raise ValueError(
+                "Set latitude_column and longitude_column to check the points of a map."
+            )
+        if check_bounds and not self.basemap:
+            raise ValueError("Set basemap to compare the points with its edges.")
+        if not self._first_row_names_columns():
+            return PointReport(
+                cannot_check=(
+                    "The column names of this map are not the first row of its data: "
+                    "rows and columns are swapped, or the first row is not read as "
+                    "names (the transpose and horizontal-header data settings)."
+                )
+            )
+        header, *rows = self._drawn_table()
+        for column in (self.latitude_column, self.longitude_column, self.size_column):
+            if column and column not in header:
+                raise ValueError(f"The data has no column {column!r}.")
+        latitude = header.index(self.latitude_column)
+        longitude = header.index(self.longitude_column)
+        size = None
+        formats = Transform.model_validate(self.transformations).column_format
+        text_sizes = any(
+            entry.column == self.size_column and entry.type == "text"
+            for entry in formats
+        )
+        if self.size_column and not text_sizes:
+            size = header.index(self.size_column)
+        check = PointCheck(
+            [
+                (row[latitude], row[longitude], None if size is None else row[size])
+                for row in rows
+            ],
+            negatives_drawn=self.symbol_shape == "arrow",
+            sizes_are_numbers=any(
+                entry.column == self.size_column and entry.type == "number"
+                for entry in formats
+            ),
+        )
+        if not check_bounds:
+            report = check.run()
+        else:
+            kept = self._client._access_token if self._client else None
+            token = access_token or kept or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
+            report = check.run(Datawrapper(access_token=token), self.basemap)
+        if text_sizes:
+            return replace(
+                report,
+                cannot_check_sizes=(
+                    "the size column is set to be read as text, so every row is "
+                    "drawn at the same size"
+                ),
+            )
+        return report
 
     def _write_layers(self, visualize: JsonObject) -> None:
         """Write the groups of settings that have a class of their own.

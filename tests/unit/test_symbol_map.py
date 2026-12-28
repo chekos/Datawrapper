@@ -7,6 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 
+from datawrapper import Datawrapper
 from datawrapper.charts import (
     MapClusterTooltip,
     MapColorScale,
@@ -614,3 +615,74 @@ def test_a_flat_inset_that_cannot_show_is_refused_only_when_changed() -> None:
     new = SymbolMap(inset_map=MapInset(), map_view="full")
     with pytest.raises(ValueError, match="flat inset"):
         new.serialize_model()
+
+
+POINTS = [
+    {"lat": "59.9", "lon": "10.7", "size": "1,200"},
+    {"lat": "", "lon": "5.3", "size": "3"},
+    {"lat": "151.2", "lon": "-33.9", "size": "0"},
+    {"lat": "40.7", "lon": "-74.0", "size": "-2"},
+]
+
+
+def point_map(**settings: object) -> SymbolMap:
+    """Build a map of the test points."""
+    return SymbolMap(
+        data=POINTS, latitude_column="lat", longitude_column="lon", **settings
+    )
+
+
+def test_check_points_lists_the_rows_that_will_not_draw() -> None:
+    """Rows are counted from 1."""
+    report = point_map(size_column="size").check_points()
+
+    assert report.unreadable_coordinates == [2]
+    assert report.impossible_coordinates == [3]
+    assert report.hidden_sizes == [3, 4]
+    assert report.outside_basemap == []
+
+
+def test_check_points_keeps_negative_numbers_of_arrows() -> None:
+    """Arrow maps draw them, but not 0, as other maps do not."""
+    report = point_map(size_column="size", symbol_shape="arrow").check_points()
+
+    assert report.hidden_sizes == [3]
+
+
+@pytest.mark.parametrize(
+    ("bounds", "outside"),
+    [
+        ([[4, 57], [32, 72]], [4]),
+        # A rectangle that runs across the line where longitude wraps.
+        ([[170, 30], [-60, 72]], [1]),
+    ],
+)
+def test_check_points_compares_with_the_base_map(
+    bounds: list, outside: list, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The edges come from Datawrapper's answer about the base map."""
+    get_basemap = Mock(return_value={"meta": {"bounds": bounds}})
+    monkeypatch.setattr(Datawrapper, "get_basemap", get_basemap)
+
+    report = point_map(basemap="norway").check_points(check_bounds=True)
+
+    assert report.outside_basemap == outside
+    get_basemap.assert_called_once_with("norway")
+
+
+def test_check_points_cannot_compare_with_an_uploaded_base_map() -> None:
+    """No row is flagged."""
+    report = point_map(basemap="custom_upload").check_points(check_bounds=True)
+
+    assert report.outside_basemap == []
+    assert report.cannot_check_bounds
+
+
+@pytest.mark.parametrize(
+    "chart",
+    [SymbolMap(), SymbolMap(latitude_column="a", longitude_column="b", data=POINTS)],
+)
+def test_check_points_needs_the_columns(chart: SymbolMap) -> None:
+    """Both columns have to be named and in the data."""
+    with pytest.raises(ValueError, match="column"):
+        chart.check_points()

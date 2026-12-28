@@ -77,6 +77,7 @@ from .models.maps import (
     MapPatterns,
     MapPlaceLabel,
 )
+from .models.points import PointReport
 from .models.range_annotations import (
     RangeAnnotation,
     RangePattern,
@@ -221,6 +222,7 @@ __all__ = (
     "NumberFormat",
     "PieChart",
     "PlotHeightMode",
+    "PointReport",
     "Publish",
     "PublishBlocks",
     "RangeAnnotation",

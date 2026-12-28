@@ -4,8 +4,6 @@ This module holds :class:`ChoroplethMap`, which colors the regions of a
 Datawrapper base map from a table.
 """
 
-import csv
-import io
 import os
 from collections.abc import Sequence
 from typing import ClassVar, Literal, get_args
@@ -596,24 +594,6 @@ class ChoroplethMap(MapBase):
         token = access_token or kept or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
         return check.run(Datawrapper(access_token=token))
 
-    def _first_row_names_columns(self) -> bool:
-        """Say whether the data's column names are the ones Datawrapper will use.
-
-        Returns:
-            ``False`` when rows and columns are swapped, or the first row is not
-            read as column names.
-
-        Examples:
-            >>> ChoroplethMap()._first_row_names_columns()
-            True
-            >>> ChoroplethMap(
-            ...     transformations={"transpose": True}
-            ... )._first_row_names_columns()
-            False
-        """
-        transforms = Transform.model_validate(self.transformations)
-        return not transforms.transpose and transforms.horizontal_header
-
     def _region_rows(self) -> list[tuple[str, str | None]]:
         """Give each row's key and value, as Datawrapper receives them.
 
@@ -630,16 +610,7 @@ class ChoroplethMap(MapBase):
             >>> ChoroplethMap(key_column="a", data=[{"a": "x"}])._region_rows()
             [('x', None)]
         """
-        table = list(csv.reader(io.StringIO(self.serialize_data() or ""))) or [[]]
-        # A correction names a cell of this table. Row 0 holds the column names.
-        for change in Transform.model_validate(self.transformations).changes:
-            if change.ignored:
-                continue
-            if change.row < len(table) and change.column < len(table[change.row]):
-                row = table[change.row]
-                if change.previous in (None, "", "undefined", row[change.column]):
-                    row[change.column] = change.value
-        header, *rows = table
+        header, *rows = self._drawn_table()
         if self.key_column not in header:
             raise ValueError(
                 f"The key_column {self.key_column!r} is not a column of the data."
