@@ -6,6 +6,7 @@ import pytest
 import requests
 
 import datawrapper.__main__ as client_module
+from datawrapper.exceptions import FailedRequestError
 from tests.unit.live_fakes import FakeRequests, FakeTransport, publish_gallery
 
 gallery = publish_gallery.gallery
@@ -119,6 +120,51 @@ def test_settings_the_example_no_longer_has_are_cleared(folder, fake):
     assert run(folder, fake) == 0
     assert fake.charts["c0001"]["visualize"]["left-over"] is None
     assert fake.charts["c0001"]["visualize"]["base-color"] == "#336699"
+
+
+@pytest.mark.parametrize(
+    "edits",
+    [
+        [{"row": 1, "column": 0, "value": "C"}],
+        {"abc": {"row": 1, "column": 0, "value": "C"}},
+    ],
+    ids=["list", "by id"],
+)
+def test_cell_edits_the_example_no_longer_has_are_cleared(folder, fake, edits):
+    run(folder, fake, "--new")
+    fake.charts["c0001"]["data"]["changes"] = edits
+    assert run(folder, fake) == 0
+    assert fake.charts["c0001"]["data"]["changes"] is None
+
+
+def test_custom_values_the_example_no_longer_has_are_cleared(folder, fake):
+    run(folder, fake, "--new")
+    fake.charts["c0001"]["custom"] = {"left-over": True}
+    assert run(folder, fake) == 0
+    assert fake.charts["c0001"]["custom"] == {"left-over": None}
+
+
+def test_a_new_chart_is_recorded_even_if_its_thumbnail_fails(folder, fake, monkeypatch):
+    def no_picture(self, **options):
+        response = requests.Response()
+        response.status_code = 500
+        raise FailedRequestError(response)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(publish_gallery.BaseChart, "export_png", no_picture)
+        assert run(folder, fake, "--new") == 1
+    assert published(folder)["bar/tiny"] == {
+        "id": "c0001",
+        "version": 0,
+        "fingerprint": None,
+        "out_of_date": True,
+    }
+
+    # Trying again finishes the same chart instead of making a second one.
+    assert run(folder, fake, "--new") == 0
+    assert creates(fake) == 1
+    assert published(folder)["bar/tiny"]["id"] == "c0001"
+    assert published(folder)["bar/tiny"]["out_of_date"] is False
 
 
 def test_the_old_chart_is_saved_before_it_is_changed(folder, fake):

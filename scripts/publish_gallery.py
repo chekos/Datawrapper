@@ -132,12 +132,14 @@ def replace_chart(chart: BaseChart, chart_id: str, metadata: dict[str, object]) 
     """
     before = {
         section: metadata[section]
-        for section in ("visualize", "axes")
+        for section in ("visualize", "axes", "custom")
         if isinstance(metadata.get(section), dict)
     }
     data = metadata.get("data")
-    if isinstance(data, dict) and isinstance(data.get("column-format"), dict):
-        before["data"] = {"column-format": data["column-format"]}
+    if isinstance(data, dict):
+        before["data"] = {
+            name: data[name] for name in ("column-format", "changes") if data.get(name)
+        }
     chart.chart_id = chart_id
     # The library clears settings it knows were saved before. Tell it what was.
     chart._saved_settings = SavedSettings(chart_id, before)
@@ -182,6 +184,10 @@ def publish(
         chart.create(folder_id=folder_id)
         chart_id = str(chart.chart_id)
         print(f"{example.key}: made {chart_id}")
+        # Record it now. If a later step fails, trying again updates this chart
+        # instead of paying for another one.
+        started = gallery.PublishedChart(chart_id, 0, None, True)
+        record(example.key, started, gallery.PUBLISHED)
     chart.publish()
     now = client.get(f"{client._CHARTS_URL}/{chart_id}")
     version = now.get("publicVersion") if isinstance(now, dict) else None

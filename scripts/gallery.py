@@ -114,7 +114,7 @@ class PublishedChart:
 
     Attributes:
         id: The Datawrapper chart id.
-        version: The published version number.
+        version: The published version number, or 0 if a run stopped before publishing.
         fingerprint: The fingerprint of the code that made it, or ``None``.
         out_of_date: True if the code has changed since the chart was published.
 
