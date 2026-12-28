@@ -108,6 +108,22 @@ chart.data = new_data
 chart.update()
 ```
 
+### Removing a setting
+
+To remove something, take it out of the chart object and call `update()`:
+
+```python
+chart = dw.get_chart("abc12")
+del chart.color_category["Java"]  # one color
+chart.custom_range_y = None  # back to the automatic range
+chart.update()
+```
+
+This works for a chart you read with `get()` or saved with `create()` or `update()`.
+Datawrapper keeps any setting a save leaves out, so a chart object that only has a
+`chart_id` typed in does not know what is saved there and removes nothing. Settings
+the library has no field for are left alone.
+
 ## Publishing a chart
 
 Once your chart is ready, publish it to make it publicly accessible:

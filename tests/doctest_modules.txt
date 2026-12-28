@@ -15,6 +15,7 @@ datawrapper/charts/enums/scatter_shape.py
 datawrapper/charts/enums/symbol_shape.py
 datawrapper/charts/enums/text_align.py
 datawrapper/charts/enums/value_label.py
+datawrapper/charts/removals.py
 datawrapper/charts/serializers/base.py
 datawrapper/charts/serializers/color_category.py
 datawrapper/charts/serializers/custom_range.py

@@ -12,6 +12,7 @@ from pydantic import (
     ConfigDict,
     Field,
     JsonValue,
+    PrivateAttr,
     field_validator,
     model_validator,
 )
@@ -26,6 +27,7 @@ from datawrapper.charts.models.settings import (
     drop_none,
     writable_section,
 )
+from datawrapper.charts.removals import SavedSettings
 from datawrapper.exceptions import FailedRequestError, InvalidRequestError
 
 
@@ -64,6 +66,10 @@ class BaseChart(BaseModel):
     #: Reads the data of a chart loaded from Datawrapper. The text of the cells
     #: is kept, because ``update()`` uploads that data again.
     data_reader: ClassVar[ChartDataReader] = ChartDataReader(keep_text=True)
+
+    #: What the fields held when this chart was last read or saved, so update()
+    #: can tell what has been removed since.
+    _saved_settings: SavedSettings | None = PrivateAttr(default=None)
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -861,6 +867,7 @@ class BaseChart(BaseModel):
         instance = cls(**parsed_data)
         instance.chart_id = chart_id
         instance._client = client
+        instance._note_written_settings()
 
         # Return the instance
         return instance
@@ -916,6 +923,7 @@ class BaseChart(BaseModel):
 
         # Store the chart ID and return self for chaining
         self.chart_id = chart_id
+        self._note_written_settings()
         return self
 
     def update(self, access_token: str | None = None) -> Self:
@@ -925,6 +933,11 @@ class BaseChart(BaseModel):
         not send ``forkable``: Datawrapper refuses it on an existing chart
         (HTTP 400, ``"forkable" is not allowed``), so it can only be set by
         :meth:`create`.
+
+        Datawrapper keeps any setting a save leaves out. So when a setting this
+        object read or saved has since been removed (an entry taken out of a
+        dictionary, or a field set back to ``None``), ``null`` is sent for it.
+        An object that never read or saved the chart removes nothing.
 
         Args:
             access_token: Optional Datawrapper API access token.
@@ -971,6 +984,9 @@ class BaseChart(BaseModel):
         """
         # Get the serialized chart metadata
         payload = SettingsReader(self.serialize_model())
+        metadata = payload.section("metadata").as_dict()
+        removed = self._removed_settings()
+        SavedSettings.send_as_null(metadata, removed)
 
         # Use the compatibility client method without surfacing its legacy-method
         # deprecation warning to users already using the object-oriented API.
@@ -987,8 +1003,67 @@ class BaseChart(BaseModel):
                 theme=payload.get_str("theme") or None,
                 data=data,
                 language=payload.get_str("language"),
-                metadata=payload.section("metadata").as_dict(),
+                metadata=metadata,
             )
+
+        if removed:
+            self.raw_metadata = SavedSettings.forget(self.raw_metadata, removed)
+        self._note_written_settings()
+
+    def _written_by_fields(self) -> JsonObject:
+        """Give the ``metadata`` this chart's fields write on their own.
+
+        Returns:
+            A copy of the settings, without anything from ``raw_metadata``.
+
+        Raises:
+            ValueError: If a field holds a value that cannot be saved.
+
+        Examples:
+            >>> chart._written_by_fields()  # doctest: +SKIP
+        """
+        bare = self.model_copy(update={"raw_metadata": {}})
+        with warnings.catch_warnings():
+            # Any warning is given by the serialization that is actually sent.
+            warnings.simplefilter("ignore")
+            model = SettingsReader(bare.serialize_model())
+        return deepcopy(model.section("metadata").as_dict())
+
+    def _note_written_settings(self) -> None:
+        """Note what the fields hold now, as what Datawrapper has saved.
+
+        A chart read with a value that cannot be saved gets no note, so reading it
+        still works and ``update()`` reports the problem.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart._note_written_settings()  # doctest: +SKIP
+        """
+        self._saved_settings = None
+        if not self.chart_id:
+            return
+        try:
+            written = self._written_by_fields()
+        except ValueError:
+            return
+        self._saved_settings = SavedSettings(self.chart_id, written)
+
+    def _removed_settings(self) -> list[tuple[str, ...]]:
+        """Name the saved settings the user has removed since the last read or save.
+
+        Returns:
+            Their paths inside ``metadata``. Empty when this object never read or
+            saved the chart it is about to update.
+
+        Examples:
+            >>> chart._removed_settings()  # doctest: +SKIP
+        """
+        saved = self._saved_settings
+        if saved is None or saved.chart_id != self.chart_id:
+            return []
+        return saved.removed_from(self._written_by_fields(), self.raw_metadata)
 
     def publish(
         self,
