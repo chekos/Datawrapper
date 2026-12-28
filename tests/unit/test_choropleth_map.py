@@ -1789,3 +1789,26 @@ def test_switching_patterns_off_and_dropping_the_column_is_saved() -> None:
     metadata = mocked_update(chart)
     assert metadata["visualize"]["patterns"]["enabled"] is None
     assert metadata["axes"]["pattern"] is None
+
+
+@pytest.mark.parametrize(
+    ("layout", "table"),
+    [
+        ({"transpose": True}, {"state": ["rate"], "Ohio": [1], "Iowa": [2]}),
+        ({"horizontal-header": False}, {"a": ["state", "Ohio"], "b": ["rate", 1]}),
+    ],
+)
+def test_check_regions_says_it_cannot_read_a_rearranged_table(
+    layout: JsonObject, table: dict[str, list[object]]
+) -> None:
+    """The column names are not in the CSV's first row, so nothing is compared."""
+    chart = dw.ChoroplethMap(
+        basemap="us-states",
+        key_column="state",
+        data=pd.DataFrame(table),
+        transformations=layout,
+    )
+    report = chart.check_regions()
+    assert report.cannot_check is not None
+    assert "first row" in report.cannot_check
+    assert (report.unmatched_rows, report.empty_regions) == ([], [])

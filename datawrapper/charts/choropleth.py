@@ -721,7 +721,9 @@ class ChoroplethMap(BaseChart):
         Returns:
             The rows that are not on the map, the regions with no data and the
             repeated keys. ``cannot_check`` says why when the keys could not be
-            compared, as for an uploaded base map.
+            compared, as for an uploaded base map. It also does, without asking
+            Datawrapper, when the chart swaps the data's rows and columns or does
+            not read its first row as column names.
 
         Raises:
             ValueError: If ``basemap`` or ``key_column`` is not set, or the data
@@ -738,6 +740,17 @@ class ChoroplethMap(BaseChart):
             raise ValueError("Set basemap to check the regions of a map.")
         if not self.key_column:
             raise ValueError("Set key_column to check the regions of a map.")
+        transforms = Transform.model_validate(self.transformations)
+        if transforms.transpose or not transforms.horizontal_header:
+            return RegionReport(
+                basemap=self.basemap,
+                basemap_key=None,
+                cannot_check=(
+                    "The column names of this map are not the first row of its data: "
+                    "rows and columns are swapped, or the first row is not read as "
+                    "names (the transpose and horizontal-header data settings)."
+                ),
+            )
         check = RegionCheck(
             basemap=self.basemap,
             basemap_key=self.basemap_key,
