@@ -145,8 +145,9 @@ chart.update()
 
 `update()` uploads the markers only if `chart.data` changed. To remove all of them,
 set it to `'{"markers": []}'`. A map with no markers yet may load with empty text.
-Keep `chart.data` as JSON text: a DataFrame would be uploaded as CSV, which is not a
-marker file.
+A table is refused, because it is not a marker file. The older
+`Datawrapper().get_data()` method still tries to read some answers as a table, so
+use `get_chart()` for locator maps.
 
 ## Reading data yourself
 

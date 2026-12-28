@@ -390,7 +390,7 @@ class BaseChart(BaseModel):
     @field_validator("data")
     @classmethod
     def validate_data_kind(cls, value: object, info: ValidationInfo) -> object:
-        """Accept text only for chart types whose data is not a table.
+        """Match the kind of data to the kind of chart: a table or text.
 
         Args:
             value: The data being set.
@@ -400,7 +400,8 @@ class BaseChart(BaseModel):
             The data, unchanged.
 
         Raises:
-            ValueError: If text is given to a chart type that takes a table.
+            ValueError: If text is given to a chart type that takes a table, or
+                a table with rows to one that takes text.
 
         Examples:
             >>> BaseChart(chart_type="locator-map", data='{"markers": []}').data
@@ -409,6 +410,9 @@ class BaseChart(BaseModel):
         chart_type = info.data.get("chart_type")
         if isinstance(value, str) and chart_type not in cls.text_data_chart_types:
             raise ValueError("data must be a DataFrame or a list of dictionaries")
+        is_table = isinstance(value, pd.DataFrame | list) and len(value) > 0
+        if is_table and chart_type in cls.text_data_chart_types:
+            raise ValueError(f"data for a {chart_type} chart must be JSON text")
         return value
 
     #
@@ -538,6 +542,9 @@ class BaseChart(BaseModel):
             if isinstance(existing_data, dict)
             else data_section
         )
+        if self.chart_type in self.text_data_chart_types:
+            # Tells Datawrapper the data is a JSON file, as add_json() does.
+            metadata["data"]["json"] = True
         # Layer each section as model defaults, then the raw API metadata, then
         # the values set from this chart's fields. Merging deeply keeps settings
         # the models do not cover, such as describe's number formatting,
