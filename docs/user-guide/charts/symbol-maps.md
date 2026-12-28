@@ -92,6 +92,28 @@ A map with no saved outline has none. `MapSymbolStroke` shows one; its `mode` is
 `same` (a shade of the symbol's color) or `fixed`, which giving a `color` chooses.
 `enabled=False` turns the outline off.
 
+## Coloring symbols by data
+
+With a `color_column`, `color_scale` says how its values become colors and
+`color_legend` sets up the key that explains them. They work as on
+[choropleth maps](choropleth-maps.md): smooth or stepped colors for numbers, and
+`category_colors`, `category_order`, `category_labels` and `exclude_from_key`
+for text. Arrows use neither setting: they take only `symbol_color` and
+`symbol_color_negative`.
+
+```python
+from datawrapper import MapColorLegend, MapColorScale, SymbolMap
+
+chart = SymbolMap(
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    color_column="change",
+    color_scale=MapColorScale(colors=["#f0f9e8", "#254b8c"]),
+    color_legend=MapColorLegend(title="Change", format="0%"),
+)
+```
+
 ## Maps made by older versions of Datawrapper
 
 A map saved long ago can still use settings Datawrapper has since renamed. It

@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from datawrapper.charts import MapSymbolStroke, SymbolMap
+from datawrapper.charts import MapColorScale, MapSymbolStroke, SymbolMap
 from datawrapper.charts.models.symbols import convert_old_symbol_settings
 
 SAMPLES = Path(__file__).parent.parent / "samples" / "symbol"
@@ -322,3 +322,41 @@ def test_a_saved_value_outside_the_limits_is_kept() -> None:
     assert chart.max_size == 20
     assert sent_by_update(chart)["symbol-opacity"] == 3
     assert chart.serialize_model()["metadata"]["visualize"]["max-size"] == "20"
+
+
+def test_a_category_color_can_be_removed() -> None:
+    """Category colors are replaced whole, so a removed one is gone."""
+    saved = sample_metadata("polling-stations")["visualize"]
+    chart = loaded_from(saved)
+    assert chart.color_scale is not None
+    assert chart.color_scale.category_colors
+    name, *_ = chart.color_scale.category_colors
+    del chart.color_scale.category_colors[name]
+
+    scale = sent_by_update(chart)["colorscale"]
+
+    # ``null`` is how update() tells Datawrapper to drop one.
+    assert scale["map"][name] is None
+    assert scale["mode"] == saved["colorscale"]["mode"]
+
+
+def test_an_emptied_color_list_is_not_written() -> None:
+    """Datawrapper draws an empty list from white to black."""
+    chart = SymbolMap(color_scale=MapColorScale(colors=["#000000", "#ffffff"]))
+    assert chart.color_scale is not None and chart.color_scale.colors
+    chart.color_scale.colors.clear()
+
+    assert "colorscale" not in chart.serialize_model()["metadata"]["visualize"]
+
+
+def test_categories_can_be_left_out_of_the_legend() -> None:
+    """``exclude_from_key`` is saved, read back and removed."""
+    chart = loaded_from({"colorscale": {"excludeFromKey": ["a"], "palette": 0}})
+    assert chart.color_scale is not None
+    assert chart.color_scale.exclude_from_key == ["a"]
+    chart.color_scale.exclude_from_key = ["a", "b"]
+
+    scale = sent_by_update(chart)["colorscale"]
+
+    assert scale["excludeFromKey"] == ["a", "b"]
+    assert scale["palette"] == 0
