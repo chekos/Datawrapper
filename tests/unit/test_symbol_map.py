@@ -8,6 +8,7 @@ from unittest.mock import Mock
 import pytest
 
 from datawrapper.charts import (
+    MapClusterTooltip,
     MapColorScale,
     MapSizeLegend,
     MapSymbolStroke,
@@ -531,3 +532,42 @@ def test_turning_a_loaded_map_into_arrows_needs_a_size_column() -> None:
 
     with pytest.raises(ValueError, match="size_column"):
         chart.serialize_model()
+
+
+@pytest.mark.parametrize("name", ["polling-stations", "marriage-age"])
+def test_changing_clustering_keeps_the_rest_of_it(name: str) -> None:
+    """Numbers saved as text stay as they were unless changed."""
+    saved = sample_metadata(name)["visualize"]
+    chart = loaded_from(saved)
+    assert chart.clustering is not None
+    chart.clustering.size = 55
+
+    clustering = chart.serialize_model()["metadata"]["visualize"]["clustering"]
+
+    assert clustering == {**saved["clustering"], "size": 55}
+
+
+def test_removing_a_cluster_setting_sends_it_as_removed() -> None:
+    """A field set back to ``None`` is sent as ``null``."""
+    chart = loaded_from({"clustering": {"size": "30", "color": 0, "other": 1}})
+    assert chart.clustering is not None
+    chart.clustering.color = None
+
+    assert sent_by_update(chart)["clustering"] == {
+        "size": "30",
+        "color": None,
+        "other": 1,
+    }
+
+
+def test_a_cluster_tooltip_is_saved() -> None:
+    """The tooltip goes under ``clusterTooltip``."""
+    chart = SymbolMap(cluster_tooltip=MapClusterTooltip(body="x", sticky=False))
+
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+
+    assert visualize["clusterTooltip"] == {
+        "enabled": True,
+        "sticky": False,
+        "body": "x",
+    }

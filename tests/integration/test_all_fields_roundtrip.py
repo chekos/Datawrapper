@@ -26,6 +26,8 @@ from pydantic import BaseModel
 
 from datawrapper import (
     MapArrowStyle,
+    MapClustering,
+    MapClusterTooltip,
     MapColorLegend,
     MapColorScale,
     MapInset,
@@ -278,6 +280,21 @@ CLASS_VALUE_OVERRIDES[("SymbolMap", "size_legend")] = MapSizeLegend(
 )
 CLASS_VALUE_OVERRIDES[("SymbolMap", "arrows")] = MapArrowStyle(
     angle_type="opposite", opposed_angle=25.0, symmetric_angle=40.0
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "clustering")] = MapClustering(
+    enabled=False,
+    kind="hexbin",
+    aggregation="sum",
+    color_aggregation="first",
+    color="#c71e1d",
+    size=30.0,
+    grid_size=20.0,
+    iterations=2.0,
+    tolerance=-0.5,
+    show_count=True,
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "cluster_tooltip")] = MapClusterTooltip(
+    sticky=True, title="A", body="B", migrated=True
 )
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",

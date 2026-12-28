@@ -167,6 +167,25 @@ The newest Datawrapper maps draw an arrow size legend and no arrows unless the
 legend holds both headings, so the library saves both, as empty text where you
 give none.
 
+## Clustering
+
+Where many symbols sit close together, `MapClustering` gathers them into one.
+`MapClusterTooltip` sets the text that shows over a cluster. Spikes and arrows
+are not clustered, and clustering stops once a reader zooms all the way in.
+
+```python
+from datawrapper import MapClustering, MapClusterTooltip, SymbolMap
+
+chart = SymbolMap(
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    zoomable=True,
+    clustering=MapClustering(kind="noverlap", show_count=True),
+    cluster_tooltip=MapClusterTooltip(body="{{ LENGTH(symbols) }} stations here"),
+)
+```
+
 ## Maps made by older versions of Datawrapper
 
 A map saved long ago can still use settings Datawrapper has since renamed. It

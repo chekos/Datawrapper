@@ -28,6 +28,8 @@ from .models.settings import (
 )
 from .models.symbols import (
     MapArrowStyle,
+    MapClustering,
+    MapClusterTooltip,
     MapSizeLegend,
     MapSymbolShape,
     MapSymbolStroke,
@@ -124,6 +126,8 @@ class SymbolMap(MapBase):
         "symbol_stroke": (MapSymbolStroke, ("symbol-stroke",)),
         "size_legend": (MapSizeLegend, ("legends", "size")),
         "arrows": (MapArrowStyle, ()),
+        "clustering": (MapClustering, ("clustering",)),
+        "cluster_tooltip": (MapClusterTooltip, ("clusterTooltip",)),
     }
 
     #: The shape and size column of a loaded map, as they were read
@@ -304,6 +308,24 @@ class SymbolMap(MapBase):
     arrows: MapArrowStyle | None = Field(
         default=None,
         description="How arrows lean. None leaves what the map already has",
+    )
+
+    #: How symbols that are close together are gathered
+    clustering: MapClustering | None = Field(
+        default=None,
+        description=(
+            "How close symbols are gathered into one. None leaves what the map "
+            "already has"
+        ),
+    )
+
+    #: The box of details that shows over a cluster
+    cluster_tooltip: MapClusterTooltip | None = Field(
+        default=None,
+        alias="cluster-tooltip",
+        description=(
+            "The box of details over a cluster. None leaves what the map already has"
+        ),
     )
 
     def _note_loaded(self, visualize: JsonObject) -> None:

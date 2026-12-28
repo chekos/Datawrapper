@@ -100,6 +100,142 @@ class MapArrowStyle(SavedSection):
     )
 
 
+#: How a symbol map gathers symbols that are close together
+MapClusterKind = Literal["noverlap", "hexbin"]
+
+#: How the sizes of the symbols in a cluster are combined
+MapClusterAggregation = Literal["none", "sum", "mean", "median", "max"]
+
+#: How the colors of the symbols in a cluster are combined
+MapClusterColorAggregation = Literal["none", "sum", "mean", "median", "max", "first"]
+
+
+class MapClustering(SavedSection):
+    """How a symbol map gathers symbols that are close together into one.
+
+    Give one to ``SymbolMap(clustering=...)``. Clustering is on unless you set
+    ``enabled=False``. Spikes and arrows are never clustered, and clustering
+    stops once a reader zooms all the way in.
+
+    ``kind`` is ``noverlap`` (gather symbols that would overlap) or ``hexbin``
+    (gather them by hexagon). ``aggregation`` sizes a cluster from the size
+    column, and ``color_aggregation`` colors it from the color column. ``size``
+    is the size of a cluster, ``grid_size`` the size of the hexagons and
+    ``color`` the color of a cluster. ``show_count`` writes the number of
+    symbols on each. No effect was seen of ``iterations`` and ``tolerance``.
+
+    Examples:
+        >>> clustering = MapClustering(aggregation="sum", show_count=True)
+        >>> clustering.enabled
+        True
+    """
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "enabled": KeptSetting(read_flag, ("enabled",)),
+        "kind": KeptSetting(read_one_of(MapClusterKind), ("type",)),
+        "aggregation": KeptSetting(
+            read_one_of(MapClusterAggregation), ("aggregation",)
+        ),
+        "color_aggregation": KeptSetting(
+            read_one_of(MapClusterColorAggregation), ("aggregationColor",)
+        ),
+        "color": KeptSetting(read_color, ("color",)),
+        "size": KeptSetting(read_length, ("size",)),
+        "grid_size": KeptSetting(read_length, ("gridSize",)),
+        "iterations": KeptSetting(read_length, ("iterations",)),
+        "tolerance": KeptSetting(read_amount, ("tolerance",)),
+        "show_count": KeptSetting(read_flag, ("showCount",)),
+    }
+
+    #: Whether to gather symbols
+    enabled: bool | None = Field(default=True, description="Whether to cluster")
+
+    #: noverlap or hexbin
+    kind: MapClusterKind | None = Field(default=None, description="noverlap or hexbin")
+
+    #: How a cluster is sized: none, sum, mean, median or max
+    aggregation: MapClusterAggregation | None = Field(
+        default=None,
+        description="How a cluster is sized: none, sum, mean, median or max",
+    )
+
+    #: How a cluster is colored: none, sum, mean, median, max or first
+    color_aggregation: MapClusterColorAggregation | None = Field(
+        default=None,
+        description="How a cluster is colored: none, sum, mean, median, max or first",
+    )
+
+    #: The color of a cluster
+    color: ColorValue | None = Field(default=None, description="The color of a cluster")
+
+    #: The size of a cluster
+    size: float | None = Field(
+        default=None, ge=0, allow_inf_nan=False, description="The size of a cluster"
+    )
+
+    #: The size of the hexagons
+    grid_size: float | None = Field(
+        default=None, ge=0, allow_inf_nan=False, description="The size of the hexagons"
+    )
+
+    #: No effect was seen
+    iterations: float | None = Field(
+        default=None, ge=0, allow_inf_nan=False, description="No effect was seen"
+    )
+
+    #: No effect was seen
+    tolerance: float | None = Field(
+        default=None, allow_inf_nan=False, description="No effect was seen"
+    )
+
+    #: Whether to write the number of symbols on each cluster
+    show_count: bool | None = Field(
+        default=None,
+        description="Whether to write the number of symbols on each cluster",
+    )
+
+
+class MapClusterTooltip(SavedSection):
+    """The box of details that shows over a cluster of a symbol map.
+
+    Give one to ``SymbolMap(cluster_tooltip=...)``. It is shown unless you set
+    ``enabled=False``. The text can use ``{{ LENGTH(symbols) }}``, the number of
+    symbols in the cluster, and ``{{ first.column }}``, a value of its first one.
+
+    Examples:
+        >>> MapClusterTooltip(body="{{ LENGTH(symbols) }} stations").enabled
+        True
+    """
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "enabled": KeptSetting(read_flag, ("enabled",)),
+        "sticky": KeptSetting(read_flag, ("sticky",)),
+        "title": KeptSetting(read_text, ("title",)),
+        "body": KeptSetting(read_text, ("body",)),
+        "migrated": KeptSetting(read_flag, ("migrated",)),
+    }
+
+    #: Whether to show the tooltip
+    enabled: bool | None = Field(default=True, description="Whether to show it")
+
+    #: Whether it stays open after a click
+    sticky: bool | None = Field(
+        default=None, description="Whether it stays open after a click"
+    )
+
+    #: Its title
+    title: str | None = Field(default=None, description="Its title")
+
+    #: Its text
+    body: str | None = Field(default=None, description="Its text")
+
+    #: Saved on one converted from an older form. No effect is known
+    migrated: bool | None = Field(
+        default=None,
+        description="Saved on one converted from an older form. No effect is known",
+    )
+
+
 class MapSymbolStroke(SavedSection):
     """The outline around each symbol of a symbol map.
 

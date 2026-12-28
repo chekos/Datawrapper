@@ -47,6 +47,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   has a new `exclude_from_key` setting.
   `MapSizeLegend` sets up the size legend.
   `MapArrowStyle` sets how arrows lean.
+  `MapClustering` and `MapClusterTooltip` set up clustering.
 
   A symbol map saved with Datawrapper's older settings (radii, cluster settings,
   color key) has them converted when it is loaded, as Datawrapper does when it
