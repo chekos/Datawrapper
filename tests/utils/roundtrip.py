@@ -32,6 +32,7 @@ from unittest.mock import Mock, patch
 
 from datawrapper.charts.base import BaseChart
 from datawrapper.charts.models.maps import convert_old_map_settings
+from datawrapper.charts.models.symbols import convert_old_symbol_settings
 
 SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 
@@ -257,14 +258,12 @@ def fold_map_spellings(value: Any) -> Any:
     """
     try:
         visualize = value["metadata"]["visualize"]
-        kind = "d3-maps-choropleth"
-        if "symbol-shape" in visualize:
-            kind = "d3-maps-symbols"
-        converted = (
-            convert_old_map_settings(visualize, kind)
-            if "basemap" in visualize
-            else None
-        )
+        if "basemap" not in visualize:
+            converted = None
+        elif value.get("type") == "d3-maps-symbols" or "symbol-shape" in visualize:
+            converted = convert_old_symbol_settings(visualize)
+        else:
+            converted = convert_old_map_settings(visualize, "d3-maps-choropleth")
     except (KeyError, TypeError):
         return value
     if converted is None or converted is visualize:

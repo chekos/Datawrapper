@@ -673,8 +673,17 @@ OLD_SETTINGS = {
     ("choropleth", "thuringia-unemployment"): [("visualize", "legend")],
     ("symbol", "farmers-markets"): [
         ("visualize", "tooltip", "fields"),
+        ("visualize", "tolerance"),
+        ("visualize", "iterations"),
+        ("visualize", "max-radius"),
+        ("visualize", "fixed-radius"),
+        ("visualize", "cluster-count"),
+        ("visualize", "cluster-radius"),
         ("visualize", "map-key-format"),
+        ("visualize", "cluster-symbols"),
+        ("visualize", "hexbin-gridsize"),
         ("visualize", "map-key-position"),
+        ("visualize", "cluster-aggregation"),
     ],
 }
 
