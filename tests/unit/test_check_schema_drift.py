@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"
 import check_schema_drift as drift
 
 from datawrapper.charts.bar import BarChart
+from datawrapper.charts.choropleth import ChoroplethMap
 from datawrapper.charts.column import ColumnChart
 from datawrapper.charts.table import TableChart
 
@@ -334,6 +335,23 @@ class TestTableProbes:
         checker = drift.DriftChecker(TableChart, "tables")
         report = checker.check(schema_with(columns=columns))
         assert report.keys_in(drift.KEPT) == ["columns"]
+
+    def test_map_patterns_are_probed_with_a_pattern_column(self):
+        patterns = {
+            "type": "object",
+            "properties": {
+                "enabled": {"type": "boolean", "default": False},
+                "map": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "properties": {"gap": {"type": "number", "default": 3}}
+                    },
+                },
+            },
+        }
+        checker = drift.DriftChecker(ChoroplethMap, "d3-maps-choropleth")
+        report = checker.check(schema_with(patterns=patterns))
+        assert report.keys_in(drift.KEPT) == ["patterns"]
 
     def test_the_value_built_from_the_schema_is_not_changed(self):
         sent = {"probe-key": {"sticky": True}}

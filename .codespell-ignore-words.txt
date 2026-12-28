@@ -7,6 +7,9 @@ uv
 __pycache__
 .pytest_cache
 
+# Names of people
+claus
+
 # Country/locale codes and ordinal-suffix examples that look like typos
 fo
 januar

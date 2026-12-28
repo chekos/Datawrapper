@@ -136,6 +136,21 @@ NO_ANNOTATION_COLUMN = (
     "no sample stores it; only SplitBarChart models annotation column"
 )
 NO_EFFECT_ON_TABLE = "drawing it locally showed no effect on a table (#747)"
+NO_EFFECT_ON_MAP = "drawing it locally showed no effect on a choropleth map (#744)"
+# These change the picture, so they are candidates for a field in a later release.
+NO_MAP_FIELD_YET = (
+    "drawing it locally showed it changes the map; no field in 3.0.0, and a loaded "
+    "map keeps it (raw_metadata sets it)"
+)
+# The local drawing script draws no legends, so these rest on reading the code.
+NO_MAP_LEGEND_FIELD_YET = (
+    "Datawrapper's drawing code reads it to place the legend; no field in 3.0.0, "
+    "and a loaded map keeps it (raw_metadata sets it)"
+)
+HOVER_ONLY = (
+    "it acts when a reader points at the legend, which a still picture cannot show; "
+    "no field in 3.0.0, and a loaded map keeps it"
+)
 DECIDED: dict[tuple[str, str], str] = (
     {
         (
@@ -191,6 +206,22 @@ DECIDED: dict[tuple[str, str], str] = (
         ): "live check: no effect; kept per maintainer decision",
         ("DualAxisChart", "y-grid-label-align"): STORED_BY_SAMPLES,
         ("WaterfallChart", "highlighted-series"): STORED_BY_SAMPLES,
+        ("ChoroplethMap", "map-label-format"): NO_MAP_FIELD_YET,
+        ("ChoroplethMap", "avoid-label-overlap"): NO_MAP_FIELD_YET,
+        ("ChoroplethMap", "min-label-zoom"): NO_MAP_FIELD_YET,
+        ("ChoroplethMap", "legends.color.offsetX"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.color.offsetY"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.pattern.offsetX"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.pattern.offsetY"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.combined.orientation"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.color.interactive"): HOVER_ONLY,
+        ("ChoroplethMap", "legends.pattern.interactive"): HOVER_ONLY,
+        ("ChoroplethMap", "colorscale.palette"): NO_EFFECT_ON_MAP,
+        ("ChoroplethMap", "labels.max"): NO_EFFECT_ON_MAP,
+        ("ChoroplethMap", "colorscale.customStops[0]"): (
+            "the first item is always saved blank; MapColorScale.custom_stops "
+            "holds the rest"
+        ),
         ("TableChart", "heatmap.palette"): NO_EFFECT_ON_TABLE,
         ("TableChart", "heatmap.map.probe-key"): NO_EFFECT_ON_TABLE,
         ("TableChart", "heatmap.categoryOrder[0]"): NO_EFFECT_ON_TABLE,
@@ -282,6 +313,28 @@ PROBE_FIELDS: dict[tuple[str, str], tuple[tuple[tuple[str, ...], Json], ...]] = 
     ),
     # Hidden legend items are saved as whole numbers, not the text the schema says.
     ("TableChart", "legend"): ((("hideItems",), [1]),),
+    # A map's color scale is saved the same way as a table's.
+    ("ChoroplethMap", "colorscale"): (
+        (("stops",), "custom"),
+        (("stopCount",), 2),
+        (("customStops",), ["", 1]),
+        (("rangeMin",), "1"),
+        (("rangeMax",), "2"),
+        (("rangeCenter",), "3"),
+    ),
+    ("ChoroplethMap", "legends"): ((("color", "hideItems"), [1]),),
+    # A map draws place names or column labels, never both.
+    # Only a place that shows turns the labels on.
+    ("ChoroplethMap", "labels"): (
+        (("type",), "places"),
+        (("places",), [{"text": PROBE_TEXT, "x": 1, "y": 1, "visible": True}]),
+    ),
+}
+
+# Settings a class accepts only when a data column is chosen too. The key is
+# (class name, setting) and the value is the ``axes`` object to load with it.
+PROBE_AXES: dict[tuple[str, str], dict[str, str]] = {
+    ("ChoroplethMap", "patterns"): {"pattern": PROBE_TEXT},
 }
 
 # Free-form maps whose entry names have a fixed shape, so PROBE_KEY would not be read.
@@ -637,7 +690,9 @@ class DriftChecker:
         """
         return DECIDED.get((self.chart_class.__name__, path))
 
-    def written(self, visualize: dict[str, Any]) -> dict[str, Any]:
+    def written(
+        self, visualize: dict[str, Any], axes: dict[str, str] | None = None
+    ) -> dict[str, Any]:
         """Load the given ``visualize`` settings and write the chart back out.
 
         The raw copy of the original metadata is dropped first. Without that, the
@@ -646,6 +701,7 @@ class DriftChecker:
 
         Args:
             visualize: The settings to send in.
+            axes: Which data columns play which part, if the settings need any.
 
         Returns:
             The ``visualize`` object the class writes out.
@@ -653,7 +709,7 @@ class DriftChecker:
         response = {
             "type": self.type_id,
             "title": "probe",
-            "metadata": {"visualize": visualize},
+            "metadata": {"visualize": visualize, "axes": axes or {}},
         }
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -733,7 +789,8 @@ class DriftChecker:
             return SettingResult(key, NOT_PROBED, note=note), []
         sent = adjust_probe(self.chart_class.__name__, key, sent)
         try:
-            got = self.written({key: sent}).get(key)
+            axes = PROBE_AXES.get((self.chart_class.__name__, key))
+            got = self.written({key: sent}, axes).get(key)
         except Exception as error:  # noqa: BLE001 - report, never stop the sweep
             result = SettingResult(
                 key, REJECTED, sent=sent, note=f"{type(error).__name__}"

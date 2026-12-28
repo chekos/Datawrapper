@@ -4,27 +4,101 @@ A choropleth map colors the regions of a map, such as countries or states, by th
 
 ## A simple example
 
-The block below colors four US states by a made-up score. `basemap` picks the map, and `basemap_key="NAME"` says the `State` column holds state names.
+The block below colors three New England states by a made-up score. `basemap` picks the map, and `basemap_key="NAME"` says the `State` column holds state names. `map_view="crop"` cuts the map down to the states in the data.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
 chart = dw.ChoroplethMap(
-    title="Library visits per resident",
+    title="Library visits per resident in northern New England",
+    source_name="Made-up data for this example",
     data=pd.DataFrame(
         {
-            "State": ["Texas", "Ohio", "Maine", "Oregon"],
-            "Visits": [2.6, 5.9, 4.8, 5.1],
+            "State": ["Maine", "New Hampshire", "Vermont"],
+            "Visits": [4.8, 3.6, 5.3],
         }
     ),
     basemap="us-states",
     basemap_key="NAME",
     key_column="State",
     value_column="Visits",
+    map_view="crop",
 )
 chart.create()
 ```
+
+The map this code makes:
+
+<iframe title="Library visits per resident in northern New England" aria-label="Map" id="datawrapper-chart-7xQnE" src="https://datawrapper.dwcdn.net/7xQnE/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="480" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+
+## A detailed example
+
+This map shows where made-up library visits rose or fell in eleven western states. A text value column gives one color to each category, stripes mark the estimated figures, place labels name a few cities and a small map in the corner shows where the states are.
+
+```python
+libraries = pd.DataFrame(
+    [
+        ("Arizona", "Up", 4.2, "Counted"),
+        ("California", "Down", 3.9, "Counted"),
+        ("Colorado", "Up", 6.1, "Counted"),
+        ("Idaho", "Up", 5.4, "Estimated"),
+        ("Montana", "No change", 4.7, "Counted"),
+        ("Nevada", "Down", 3.1, "Estimated"),
+        ("New Mexico", "No change", 3.8, "Counted"),
+        ("Oregon", "Down", 5.1, "Counted"),
+        ("Utah", "Up", 5.8, "Counted"),
+        ("Washington", "No change", 5.6, "Counted"),
+        ("Wyoming", "Down", 4.5, "Estimated"),
+    ],
+    columns=["State", "Change", "Visits", "Figure"],
+)
+
+west = dw.ChoroplethMap(
+    title="Where library visits rose in the West",
+    intro="Change in visits per resident since last year",
+    source_name="Made-up data for this example",
+    data=libraries,
+    basemap="us-states",
+    basemap_key="NAME",
+    key_column="State",
+    value_column="Change",
+    map_view="crop",
+    hide_empty_regions=True,
+    color_scale=dw.MapColorScale(
+        category_colors={"Up": "#15607a", "No change": "#a8c5d1", "Down": "#e07a5f"},
+        category_order=["Up", "No change", "Down"],
+        category_labels={"Up": "More visits", "Down": "Fewer visits"},
+    ),
+    color_legend=dw.MapColorLegend(title="Since last year", position="above"),
+    pattern_column="Figure",
+    patterns=dw.MapPatterns(
+        styles={
+            "Estimated": dw.MapPattern(gap=4, label="Estimated figure"),
+            "Counted": None,
+        },
+    ),
+    pattern_legend=dw.MapPatternLegend(position="below"),
+    place_labels=[
+        dw.MapPlaceLabel(
+            text="Denver", longitude=-104.99, latitude=39.74, kind="capital"
+        ),
+        dw.MapPlaceLabel(
+            text="Phoenix", longitude=-112.07, latitude=33.45, kind="capital"
+        ),
+        dw.MapPlaceLabel(text="Los Angeles", longitude=-118.24, latitude=34.05),
+        dw.MapPlaceLabel(text="Seattle", longitude=-122.33, latitude=47.61),
+    ],
+    inset_map=dw.MapInset(position="bottom-left", size=110),
+    tooltip_title="{{ state }}",
+    tooltip_body="{{ visits }} visits per resident",
+)
+west.create()
+```
+
+The map this code makes:
+
+<iframe title="Where library visits rose in the West" aria-label="Map" id="datawrapper-chart-npXa3" src="https://datawrapper.dwcdn.net/npXa3/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="620" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ## The data
 
@@ -106,10 +180,10 @@ Every setting here is left to Datawrapper unless you set it.
 | `hide_region_borders` | Hide the lines between regions. |
 | `text_annotations` | Text placed on the map. `x` is the longitude and `y` is the latitude. |
 
-For example, this note sits on the map near Austin:
+For example, this note sits on the map near Portland:
 
 ```python
-chart.text_annotations = [dw.TextAnnotation(text="Austin", x=-97.7, y=30.3)]
+chart.text_annotations = [dw.TextAnnotation(text="Portland", x=-70.26, y=43.66)]
 ```
 
 ## Colors
@@ -208,7 +282,7 @@ Older maps save their legend as `legend`. Loading one turns it into the current 
 Patterns are stripes drawn over some regions, to show a second fact, such as which figures are estimates. Name the column that says which regions get them with `pattern_column`, and give a `MapPattern` for each of its values in `patterns`. Name every value: give `None` to the ones that get no stripes. Blank cells need no entry. Datawrapper draws nothing and gives no error when a value or the column is missing, so the library raises an error when you save.
 
 ```python
-chart.data["Figure"] = ["Counted", "Estimated", "Counted", "Estimated"]
+chart.data["Figure"] = ["Counted", "Estimated", "Counted"]
 chart.pattern_column = "Figure"
 chart.patterns = dw.MapPatterns(
     styles={
@@ -267,8 +341,10 @@ To name places, give a `MapPlaceLabel` for each one, with its longitude and lati
 ```python
 chart.label_column = None
 chart.place_labels = [
-    dw.MapPlaceLabel(text="Austin", longitude=-97.7, latitude=30.3, kind="capital"),
-    dw.MapPlaceLabel(text="Houston", longitude=-95.4, latitude=29.8, align="tr"),
+    dw.MapPlaceLabel(
+        text="Montpelier", longitude=-72.58, latitude=44.26, kind="capital"
+    ),
+    dw.MapPlaceLabel(text="Portland", longitude=-70.26, latitude=43.66, align="tr"),
 ]
 ```
 
@@ -311,7 +387,7 @@ A globe (`kind="globe"`) follows another rule. On a map of a small area, such as
 
 ### Settings without a field yet
 
-Some settings have no field, such as where the pattern legend is nudged to. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
+Some settings have no field: the number format of region labels (`map-label-format`), whether overlapping labels are hidden (`avoid-label-overlap`), the zoom level at which they appear (`min-label-zoom`), nudging a legend from its corner, the direction of two legends kept together, and highlighting regions when a reader points at a legend. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
 
 ## Reference
 

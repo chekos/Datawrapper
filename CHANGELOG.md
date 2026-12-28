@@ -6,26 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Added
-
-- Python 3.14 is now tested and listed as supported.
-
-### Removed
-
-- Python 3.10 is no longer supported. The package now needs Python 3.11 or newer. On Python 3.10,
-  `pip` keeps installing 3.0.0.
-
-### Fixed
-
-- `update()` now removes what you take out of a chart you read or saved: an entry in a
-  dictionary (such as one color, label or line), a column choice, or a setting set back to
-  `None`. Before, Datawrapper kept the old value.
-
 ## [3.0.0] - 2026-12-21
 
 ### Added
 
-- Maps: a first `ChoroplethMap` class for Datawrapper choropleth maps (`d3-maps-choropleth`). It
+- Python 3.14 is now tested and listed as supported.
+
+- Maps: a new `ChoroplethMap` class for Datawrapper choropleth maps (`d3-maps-choropleth`),
+  building on ideas from Claus Hesseling in pull request #500. It
   sets the base map and its kind of key, the key, value, label and pattern columns, tooltips,
   cropping, zoom, size, alignment, borders and text annotations. The key column of a new map is
   sent as text, so leading zeros survive. `color_scale` takes a `MapColorScale` for smooth, stepped and
@@ -41,9 +29,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `MapPatternLegend`. Patterns with no pattern column, or a value with no entry, raise an error.
   `check_regions()` returns a `RegionReport` of the rows that are not on the base map, the
   regions with no data and repeated keys. It is the only part that asks Datawrapper about the
-  base map, and only when you call it.
-  `get_chart()` now returns it for choropleth
-  maps (#744).
+  base map, and only when you call it (#744).
 
 - Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,
   sorting, row numbers, stripes, the compact and phone card layouts, Markdown, merged empty cells,
@@ -399,6 +385,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `get_chart()` now returns a `ChoroplethMap` for choropleth maps. It used to return a plain
+  `BaseChart` with a warning. A setting that `ChoroplethMap` has a field for is now changed
+  through that field, not through `raw_metadata` (#744).
+
 - `get_chart()` now returns a `TableChart` for tables. It used to return a plain `BaseChart`
   with a warning. A setting that `TableChart` has a field for is now changed through that
   field, not through `raw_metadata` (#747).
@@ -545,6 +535,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Charts fetched with `get()` are unchanged.
 
 ### Fixed
+
+- `update()` now removes what you take out of a chart you read or saved: an entry in a
+  dictionary (such as one color, label or line), a column choice, or a setting set back to
+  `None`. Before, Datawrapper kept the old value.
 
 - Every chart type: a chart loads when Datawrapper saved a column with no format as an empty list. Before,
   loading it raised "column_format values must be dictionaries". A format saved for a column with a
@@ -743,6 +737,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   limited to the four delimiters Datawrapper accepts.
 
 ### Removed
+
+- **Breaking:** Python 3.10 is no longer supported. The package now needs Python 3.11 or
+  newer. On Python 3.10, `pip` keeps installing 2.1.0.
 
 - Annotation classes that only repeated the shared `id`, `y_axis`, visibility and validity
   settings are gone, and the charts use the shared classes instead: for charts that are not
