@@ -48,7 +48,9 @@ Every setting here is left to Datawrapper unless you set it.
 | `basemap` | Datawrapper's name for the map, such as `"us-states"` or `"world-2019"`. |
 | `basemap_key` | The kind of key your key column holds, such as `"NAME"`. The names differ from one map to the next. Without it, Datawrapper uses the map's first kind of key. |
 | `key_column`, `value_column` | The columns with each region's key and value. |
-| `label_column`, `pattern_column` | The columns for labels and patterns. They only name the columns: the settings that turn labels and patterns on have no fields yet. |
+| `label_column` | The column with the text to label regions with. Giving it turns those labels on. |
+| `pattern_column` | The column for patterns. It only names the column: the settings that turn patterns on have no fields yet. |
+| `place_labels`, `inset_map` | Place names, and the small map in a corner. See below. |
 | `tooltip_title`, `tooltip_body` | The text of the box shown over a region. Put a column name in double braces, in lower case with underscores for spaces: `"{{ state }}"` for a `State` column, `"{{ minimum_wage }}"` for `Minimum wage`. |
 | `tooltip_enabled`, `tooltip_sticky` | Whether the box shows, and whether it stays open after a click. |
 | `map_view`, `crop_padding` | `"crop"` cuts the map to the regions with data; `"full"` shows the whole map. `crop_padding` is the space around a cropped map. |
@@ -155,9 +157,66 @@ Categories take their legend text and order from the color scale's `category_lab
 
 Older maps save their legend as `legend`. Loading one turns it into the current `legends` setting, as Datawrapper does when it draws it, and saving removes the old one.
 
+## Labels
+
+Datawrapper draws one kind of label on a map: text taken from a column, or place names you choose. Asking for both raises an error.
+
+To label regions from your data, name the column:
+
+```python
+chart.label_column = "State"
+```
+
+To name places, give a `MapPlaceLabel` for each one, with its longitude and latitude:
+
+```python
+chart.label_column = None
+chart.place_labels = [
+    dw.MapPlaceLabel(text="Austin", longitude=-97.7, latitude=30.3, kind="capital"),
+    dw.MapPlaceLabel(text="Houston", longitude=-95.4, latitude=29.8, align="tr"),
+]
+```
+
+| Setting | What it does |
+| --- | --- |
+| `text`, `longitude`, `latitude` | The name and where it goes. All three are required. |
+| `kind` | `"point"` (the default), `"capital"`, `"country"` or `"region"`. It sets the symbol and the style of the text. |
+| `align` | Where the text sits: `"t"`, `"m"` or `"b"` (top, middle, bottom) then `"l"`, `"c"` or `"r"` (left, center, right). The default is `"br"`, below and to the right. |
+| `visible` | `False` keeps the label but does not show it. |
+| `inverted` | Use light text, for a dark background. |
+
+On a map you loaded, change the list and save. A label you take out is gone, and `chart.place_labels = []` removes them all:
+
+```python
+del chart.place_labels[0]
+chart.update()
+```
+
+## Inset map
+
+An inset is a small map in a corner that shows where your map is.
+
+```python
+chart.zoomable = True
+chart.inset_map = dw.MapInset(position="top-right", size=100)
+```
+
+A flat inset (`kind="region"`, the default) is drawn only on a map that is cropped (`map_view="crop"`) or that readers can zoom (`zoomable=True`), so the library raises an error without one of these. If the map can only be zoomed, the inset appears once a reader zooms in.
+
+A globe (`kind="globe"`) follows another rule. On a map of a small area, such as one country in Europe, it is always drawn. On a map of a large area, such as the world or the whole United States, it needs cropping or zoom like a flat inset. The library cannot tell which kind of area your base map covers, so check the picture.
+
+| Setting | What it does |
+| --- | --- |
+| `enabled` | `False` hides the inset. It is `True` when you make a `MapInset`. |
+| `kind` | `"region"` or `"globe"`. |
+| `position` | `"top-left"`, `"top-right"`, `"bottom-left"` or `"bottom-right"`. |
+| `size` | Its width in pixels. |
+| `offset_x`, `offset_y` | How far it sits in from the corner, as a percentage of the map. |
+| `inner_borders` | Draw region borders inside a flat inset. |
+
 ### Settings without a field yet
 
-Place labels, the small inset map and pattern styles have no fields yet. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
+Pattern styles have no fields yet. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
 
 ## Reference
 

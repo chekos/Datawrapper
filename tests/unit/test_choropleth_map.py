@@ -914,3 +914,411 @@ def test_saved_step_labels_do_not_block_a_map_turned_smooth() -> None:
     color = mocked_update(chart)["visualize"]["legends"]["color"]
     assert color["labels"] == "custom"
     assert color["labelMax"] == "All"
+
+
+#
+# Place labels and inset map
+#
+
+
+def place(text: str = "Oslo", **settings: object) -> dw.MapPlaceLabel:
+    """Make a place label.
+
+    Args:
+        text: The name shown.
+        **settings: Other fields of the label.
+
+    Returns:
+        The label.
+
+    Examples:
+        >>> place("Bergen").text
+        'Bergen'
+    """
+    return dw.MapPlaceLabel.model_validate(
+        {"text": text, "longitude": 10.75, "latitude": 59.9, **settings}
+    )
+
+
+def test_sample_places_and_inset_are_read() -> None:
+    """The saved labels and inset become objects."""
+    chart, _ = load("australian-ages")
+    first = chart.place_labels[0]
+    assert (first.text, first.kind, first.align) == ("Sydney", "point", "tr")
+    assert chart.inset_map is not None
+    assert (chart.inset_map.enabled, chart.inset_map.position) == (True, "top-right")
+
+
+@pytest.mark.parametrize("name", SAMPLES)
+def test_sample_labels_and_inset_survive_repeated_updates(name: str) -> None:
+    """Two saves of an untouched map send the saved labels and inset."""
+    chart, original = load(name)
+    visualize = original["visualize"]
+    for _ in range(2):
+        sent = mocked_update(chart)["visualize"]
+        assert sent.get("labels") == visualize.get("labels")
+        assert sent.get("miniMap") == visualize.get("miniMap")
+
+
+@pytest.mark.parametrize("name", SAMPLES)
+def test_sample_settings_can_be_copied_into_a_new_map(name: str) -> None:
+    """A real map's own settings pass the checks on a new one."""
+    loaded, _ = load(name)
+    copied = {
+        field: getattr(loaded, field)
+        for field in (
+            "basemap",
+            "label_column",
+            "map_view",
+            "zoomable",
+            "hide_empty_regions",
+            "place_labels",
+            "inset_map",
+        )
+    }
+    new = dw.ChoroplethMap(**copied)
+    sent = saved(new)
+    assert sent.get("labels", {}).get("places", []) == [
+        label.serialize_model() for label in loaded.place_labels
+    ]
+
+
+def test_a_new_place_label_is_saved_and_turned_on() -> None:
+    """A label gets what Datawrapper needs to draw it."""
+    chart = dw.ChoroplethMap(place_labels=[place(kind="capital")])
+    assert saved(chart)["labels"] == {
+        "enabled": True,
+        "type": "places",
+        "places": [
+            {
+                "text": "Oslo",
+                "x": 10.75,
+                "y": 59.9,
+                "type": "capital",
+                "align": "br",
+                "visible": True,
+                "custom": True,
+            }
+        ],
+    }
+
+
+def test_place_labels_can_be_dictionaries() -> None:
+    """Dictionaries use the field names."""
+    chart = dw.ChoroplethMap(
+        place_labels=[{"text": "Oslo", "longitude": 10, "latitude": 59}]
+    )
+    assert chart.place_labels[0].align == "br"
+    chart.place_labels.append({"text": "Bergen", "longitude": 5, "latitude": 60})
+    assert len(saved(chart)["labels"]["places"]) == 2
+
+
+@pytest.mark.parametrize(
+    "settings",
+    [
+        {"text": None},
+        {"longitude": 200},
+        {"latitude": 91},
+        {"longitude": float("nan")},
+        {"align": "br "},
+        {"kind": "village"},
+    ],
+)
+def test_unusable_place_labels_are_refused(settings: dict) -> None:
+    """A wrong value raises."""
+    with pytest.raises(ValidationError):
+        place(**settings)
+
+
+def test_a_saved_label_without_a_name_is_kept() -> None:
+    """Only the user's values are checked."""
+    saved_place: JsonObject = {"x": 1, "y": 2, "extra": True}
+    label = dw.MapPlaceLabel.read(saved_place)
+    assert label.serialize_model() == saved_place
+    label.align = "tl"
+    assert label.serialize_model() == {**saved_place, "align": "tl"}
+
+
+def test_changing_one_place_label_changes_nothing_else() -> None:
+    """Unknown settings and the other labels stay."""
+    chart, original = load("minimum-wage")
+    chart.place_labels[1].text = "Washington"
+    places = mocked_update(chart)["visualize"]["labels"]["places"]
+    expected = deepcopy(original["visualize"]["labels"]["places"])
+    expected[1]["text"] = "Washington"
+    assert places == expected
+
+
+def test_a_removed_place_label_is_gone() -> None:
+    """The list is sent without it, also after a failed save."""
+    chart, original = load("minimum-wage")
+    del chart.place_labels[0]
+    client = Mock()
+    client._access_token = "test-token"
+    client.update_chart.side_effect = [RuntimeError("timeout"), None, None]
+    chart._client = client
+    with pytest.raises(RuntimeError):
+        chart.update()
+    expected = original["visualize"]["labels"]["places"][1:]
+    for _ in range(2):
+        chart.update()
+        sent = client.update_chart.call_args.kwargs["metadata"]["visualize"]
+        assert sent["labels"]["places"] == expected
+
+
+@pytest.mark.parametrize("empty", [[], ()])
+def test_removing_every_place_label_sends_an_empty_list(empty: object) -> None:
+    """The labels are replaced, and the other label settings stay."""
+    chart, original = load("minimum-wage")
+    chart.place_labels = empty  # ty: ignore[invalid-assignment]
+    for _ in range(2):
+        labels = mocked_update(chart)["visualize"]["labels"]
+        assert labels == {**original["visualize"]["labels"], "places": []}
+
+
+def test_a_created_map_can_remove_every_place_label() -> None:
+    """The list this object saved is emptied, even if a save fails."""
+    chart = dw.ChoroplethMap(title="Map", place_labels=[place()])
+    client = Mock()
+    client._access_token = "test-token"
+    client.create_chart.return_value = {"id": "abc12"}
+    client.update_chart.side_effect = [RuntimeError("timeout"), None]
+    chart._client = client
+    chart.create()
+    chart.place_labels = []
+    with pytest.raises(RuntimeError):
+        chart.update()
+    chart.update()
+    sent = client.update_chart.call_args.kwargs["metadata"]["visualize"]
+    assert sent["labels"] == {"places": []}
+
+
+def test_label_column_turns_column_labels_on() -> None:
+    """On a new map, and when newly given to a loaded one."""
+    new = dw.ChoroplethMap(label_column="name")
+    assert saved(new)["labels"] == {"enabled": True, "type": "column"}
+
+    chart, _ = load("thuringia-unemployment")
+    assert "labels" not in saved(chart)
+    chart.label_column = "Kreis"
+    assert mocked_update(chart)["visualize"]["labels"] == {
+        "enabled": True,
+        "type": "column",
+    }
+
+
+def test_an_unchanged_label_column_turns_nothing_on() -> None:
+    """A map with labels switched off stays off."""
+    response, csv_data = load_sample("choropleth", "unemployment")
+    response["metadata"]["visualize"]["labels"]["enabled"] = False
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    assert mocked_update(chart)["visualize"]["labels"]["enabled"] is False
+
+
+def test_clearing_the_label_column_keeps_the_label_settings() -> None:
+    """Only the column choice is removed."""
+    chart, _ = load("unemployment")
+    chart.label_column = None
+    metadata = mocked_update(chart)
+    assert metadata["axes"]["labels"] is None
+    assert metadata["visualize"]["labels"]["type"] == "column"
+
+
+def test_hiding_a_place_label_turns_nothing_on() -> None:
+    """A switched-off label does not count as one asked for."""
+    response, csv_data = load_sample("choropleth", "minimum-wage")
+    response["metadata"]["visualize"]["labels"]["enabled"] = False
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.place_labels[0].visible = False
+    assert saved(chart)["labels"]["enabled"] is False
+    chart.place_labels = [*chart.place_labels, place()]
+    assert saved(chart)["labels"]["enabled"] is True
+
+
+def test_both_kinds_of_label_are_refused() -> None:
+    """Datawrapper would draw only one."""
+    with pytest.raises(ValueError, match="not both"):
+        dw.ChoroplethMap(label_column="name", place_labels=[place()]).serialize_model()
+
+    column, _ = load("unemployment")
+    column.place_labels = [place()]
+    with pytest.raises(ValueError, match="not both"):
+        column.serialize_model()
+
+    places, _ = load("minimum-wage")
+    places.label_column = "State"
+    with pytest.raises(ValueError, match="not both"):
+        places.serialize_model()
+    places.place_labels = []
+    assert saved(places)["labels"]["type"] == "column"
+
+
+def test_editing_a_shown_label_turns_nothing_on() -> None:
+    """A typo fixed on a map with labels off leaves them off."""
+    response, csv_data = load_sample("choropleth", "minimum-wage")
+    response["metadata"]["visualize"]["labels"]["enabled"] = False
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.place_labels[0].text = "Seattle, Wash."
+    assert saved(chart)["labels"]["enabled"] is False
+
+
+def test_editing_a_leftover_label_keeps_column_labels() -> None:
+    """An unused place on a column map can be changed."""
+    response, csv_data = load_sample("choropleth", "unemployment")
+    response["metadata"]["visualize"]["labels"]["places"] = [place().serialize_model()]
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.place_labels[0].text = "Bergen"
+    labels = mocked_update(chart)["visualize"]["labels"]
+    assert (labels["type"], labels["places"][0]["text"]) == ("column", "Bergen")
+
+
+def test_a_leftover_label_column_does_not_block_a_new_place() -> None:
+    """A map that draws places can get another one."""
+    response, csv_data = load_sample("choropleth", "minimum-wage")
+    axes = response["metadata"]["axes"]
+    axes["labels"] = axes["keys"]
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.place_labels = [*chart.place_labels, place()]
+    for _ in range(2):
+        assert mocked_update(chart)["visualize"]["labels"]["type"] == "places"
+
+
+def test_leftover_places_do_not_block_a_column_map() -> None:
+    """A loaded column map with unused places can be saved and changed."""
+    response, csv_data = load_sample("choropleth", "unemployment")
+    response["metadata"]["visualize"]["labels"]["places"] = [place().serialize_model()]
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    mocked_update(chart)
+    chart.label_column = "state"
+    assert mocked_update(chart)["visualize"]["labels"]["type"] == "column"
+
+
+@pytest.mark.parametrize(
+    "view",
+    [{"zoomable": True}, {"map_view": "crop"}, {"hide_empty_regions": True}],
+)
+def test_a_flat_inset_on_a_map_that_shows_it(view: dict) -> None:
+    """Zooming or cropping is enough."""
+    chart = dw.ChoroplethMap(inset_map=dw.MapInset(size=100.0), **view)
+    assert saved(chart)["miniMap"] == {"enabled": True, "size": 100}
+
+
+@pytest.mark.parametrize(
+    "view",
+    [
+        {},
+        {"zoomable": False},
+        {"map_view": "full", "hide_empty_regions": True},
+    ],
+)
+def test_a_flat_inset_that_would_not_show_is_refused(view: dict) -> None:
+    """A clear error, for a new map."""
+    chart = dw.ChoroplethMap(inset_map=dw.MapInset(), **view)
+    with pytest.raises(ValueError, match="cropped or zoomable"):
+        chart.serialize_model()
+
+
+@pytest.mark.parametrize(
+    "inset", [dw.MapInset(kind="globe"), dw.MapInset(enabled=False)]
+)
+def test_other_insets_need_no_zoom_or_cropping(inset: dw.MapInset) -> None:
+    """A globe depends on the base map, and a switched-off inset draws nothing."""
+    assert "miniMap" in saved(dw.ChoroplethMap(inset_map=inset))
+
+
+def test_an_inset_copied_from_a_loaded_map_is_checked() -> None:
+    """The copy does not carry the loaded map's zoom."""
+    loaded, _ = load("australian-ages")
+    with pytest.raises(ValueError, match="cropped or zoomable"):
+        dw.ChoroplethMap(inset_map=loaded.inset_map).serialize_model()
+
+
+def test_turning_zoom_off_under_a_loaded_inset_is_refused() -> None:
+    """The user's change is what stops it showing."""
+    chart, _ = load("australian-ages")
+    chart.zoomable = False
+    with pytest.raises(ValueError, match="cropped or zoomable"):
+        mocked_update(chart)
+    chart.map_view = "crop"
+    assert mocked_update(chart)["visualize"]["miniMap"]["enabled"] is True
+
+
+def test_a_loaded_map_with_a_hidden_inset_can_be_saved_until_changed() -> None:
+    """Saved settings are not checked."""
+    response, csv_data = load_sample("choropleth", "australian-ages")
+    response["metadata"]["visualize"]["zoomable"] = False
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.title = "New"
+    mocked_update(chart)
+    mocked_update(chart)
+    assert chart.inset_map is not None
+    chart.inset_map.position = "top-left"
+    with pytest.raises(ValueError, match="cropped or zoomable"):
+        mocked_update(chart)
+
+
+def test_removing_the_inset_sends_null() -> None:
+    """The setting is dropped in Datawrapper."""
+    chart, _ = load("australian-ages")
+    chart.inset_map = None
+    sent = mocked_update(chart)["visualize"]["miniMap"]
+    assert sent is None or set(sent.values()) == {None}
+    assert "miniMap" not in mocked_update(chart)["visualize"]
+
+
+def test_clearing_an_inset_setting_sends_null() -> None:
+    """The others stay."""
+    chart, _ = load("australian-ages")
+    assert chart.inset_map is not None
+    chart.inset_map.size = None
+    inset = mocked_update(chart)["visualize"]["miniMap"]
+    assert inset["size"] is None
+    assert inset["position"] == "top-right"
+
+
+def zoomable_inset_map() -> dw.ChoroplethMap:
+    """Build a loaded map whose flat inset shows because the map is zoomable.
+
+    Args:
+        None.
+
+    Returns:
+        The map.
+
+    Examples:
+        >>> zoomable_inset_map().zoomable
+        True
+    """
+    response, csv_data = load_sample("choropleth", "australian-ages")
+    visualize = response["metadata"]["visualize"]
+    visualize.pop("hide-empty-regions", None)
+    visualize.update({"mapView": "full", "zoomable": True})
+    visualize["miniMap"] = {**visualize["miniMap"], "enabled": True, "type": "region"}
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    return chart
+
+
+def test_removing_the_inset_and_zoom_together_is_saved() -> None:
+    """The check does not count an inset that this save removes."""
+    chart = zoomable_inset_map()
+    chart.inset_map = None
+    chart.zoomable = False
+    visualize = mocked_update(chart)["visualize"]
+    assert visualize["zoomable"] is False
+    assert not (visualize["miniMap"] or {}).get("enabled")
+
+
+def test_clearing_zoom_under_a_flat_inset_is_refused() -> None:
+    """The check does not count a zoom setting that this save removes."""
+    chart = zoomable_inset_map()
+    chart.zoomable = None
+    with pytest.raises(ValueError, match="flat inset"):
+        mocked_update(chart)

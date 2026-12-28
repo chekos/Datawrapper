@@ -5,6 +5,7 @@ Datawrapper base map from a table.
 """
 
 from collections.abc import Sequence
+from copy import deepcopy
 from typing import ClassVar, Literal, Self, get_args
 
 from pydantic import ConfigDict, Field, PrivateAttr, field_validator
@@ -14,15 +15,24 @@ from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
 from .models.colors import FROM_DATAWRAPPER
-from .models.maps import MapColorLegend, MapColorScale, convert_old_legend
+from .models.maps import (
+    MapColorLegend,
+    MapColorScale,
+    MapInset,
+    MapPlaceLabel,
+    convert_old_legend,
+    inset_is_hidden,
+)
 from .models.settings import (
     InitData,
     JsonObject,
+    JsonValue,
     SettingsReader,
     drop_none,
     writable_section,
 )
 from .models.text_annotations import StoredConnectorTextAnnotation, TextAnnotation
+from .removals import SavedSettings
 from .serializers import ModelListSerializer
 
 #: Whether the map shows the whole base map or is cut to the regions with data.
@@ -76,6 +86,23 @@ _DEFAULT_FORMATS: dict[str, tuple[str | int, ...]] = {
 }
 
 
+def _inset_settings(visualize: JsonObject) -> tuple[object, ...]:
+    """Copy the settings that decide whether an inset map is drawn.
+
+    Args:
+        visualize: The map's ``visualize`` settings.
+
+    Returns:
+        The inset, and the settings for zoom and cropping.
+
+    Examples:
+        >>> _inset_settings({"zoomable": True})
+        (None, True, None, None)
+    """
+    names = ("miniMap", "zoomable", "mapView", "hide-empty-regions")
+    return tuple(deepcopy(visualize.get(name)) for name in names)
+
+
 class ChoroplethMap(BaseChart):
     """Datawrapper's choropleth map.
 
@@ -87,9 +114,14 @@ class ChoroplethMap(BaseChart):
     A setting left as ``None`` is not saved, so Datawrapper uses its own
     default. ``color_scale`` takes a :class:`~datawrapper.MapColorScale` that
     says how values become colors, and ``color_legend`` a
-    :class:`~datawrapper.MapColorLegend` for the key that explains them. Settings
-    the class has no field for, such as place labels, are kept as they are when a
-    map is loaded and saved.
+    :class:`~datawrapper.MapColorLegend` for the key that explains them.
+    ``place_labels`` takes a :class:`~datawrapper.MapPlaceLabel` for each place
+    name, and ``inset_map`` a :class:`~datawrapper.MapInset` for the small map in
+    a corner. Settings the class has no field for, such as pattern styles, are
+    kept as they are when a map is loaded and saved.
+
+    Datawrapper draws one kind of label: text from ``label_column``, or place
+    labels. Giving either one turns it on.
 
     A map that still uses Datawrapper's old ``legend`` setting has it turned into
     ``legends`` when it is loaded, as Datawrapper does when it draws it.
@@ -150,6 +182,12 @@ class ChoroplethMap(BaseChart):
 
     #: Set while Datawrapper still holds the old ``legend`` setting of this map
     _old_legend: bool = PrivateAttr(default=False)
+
+    #: The settings that decide whether the inset draws, as read from Datawrapper
+    _inset_as_read: tuple[object, ...] | None = PrivateAttr(default=None)
+
+    #: Set while noting what the fields write, when nothing is checked
+    _noting: bool = PrivateAttr(default=False)
 
     #: The settings that decide the step labels, as read from Datawrapper
     _labels_as_read: tuple[object, ...] | None = PrivateAttr(default=None)
@@ -230,6 +268,31 @@ class ChoroplethMap(BaseChart):
         description=(
             "The key that explains the colors. None leaves Datawrapper's own, or "
             "the one the map already has"
+        ),
+    )
+
+    #
+    # Place labels and inset map
+    #
+
+    #: Place names drawn on the map
+    # Dictionaries are turned into label objects by the validator below.
+    place_labels: Sequence[MapPlaceLabel] = Field(
+        default_factory=list,
+        alias="place-labels",
+        description=(
+            "Place names drawn on the map. An empty list removes the saved ones. "
+            "Not to be used with label_column"
+        ),
+    )
+
+    #: The small map in a corner that shows where the map is
+    inset_map: MapInset | None = Field(
+        default=None,
+        alias="inset-map",
+        description=(
+            "The small map in a corner. None leaves the one the map already has, "
+            "or none"
         ),
     )
 
@@ -377,6 +440,32 @@ class ChoroplethMap(BaseChart):
             for item in value
         ]
 
+    @field_validator("place_labels", mode="before")
+    @classmethod
+    def convert_place_labels(cls, value: object) -> object:
+        """Turn dictionary place labels into label objects.
+
+        Args:
+            value: A list of labels or dictionaries with their field names.
+
+        Returns:
+            The list with each dictionary turned into a ``MapPlaceLabel``.
+            Anything that is not a list is returned unchanged.
+
+        Examples:
+            >>> [label] = ChoroplethMap.convert_place_labels(
+            ...     [{"text": "Oslo", "longitude": 10.7, "latitude": 59.9}]
+            ... )
+            >>> label.kind
+            'point'
+        """
+        if not isinstance(value, list | tuple):
+            return value
+        return [
+            MapPlaceLabel.model_validate(item) if isinstance(item, dict) else item
+            for item in value
+        ]
+
     def __setattr__(self, name: str, value: object) -> None:
         """Set a value, noting when ``map_view`` is chosen.
 
@@ -412,6 +501,8 @@ class ChoroplethMap(BaseChart):
             ['legends']
         """
         stored = SettingsReader(self.raw_metadata).section("visualize").as_dict()
+        if "miniMap" in stored:
+            self._inset_as_read = _inset_settings(stored)
         visualize = convert_old_legend(stored)
         if visualize is not stored:
             self.raw_metadata = {**self.raw_metadata, "visualize": visualize}
@@ -544,6 +635,16 @@ class ChoroplethMap(BaseChart):
                 legends["color"] = color
                 visualize["legends"] = legends
 
+        if self.inset_map is not None:
+            saved_inset = visualize.get("miniMap")
+            inset = saved_inset if isinstance(saved_inset, dict) else {}
+            self.inset_map.write(inset)
+            if inset:
+                visualize["miniMap"] = inset
+        self._write_labels(visualize, stored)
+        if not self._noting:
+            self._check_inset(self._after_removals(visualize))
+
         tooltip: JsonObject = {
             name: getattr(self, field)
             for field, name in _TOOLTIP_KEYS.items()
@@ -559,6 +660,159 @@ class ChoroplethMap(BaseChart):
             )
 
         return model
+
+    def _written_by_fields(self) -> JsonObject:
+        """Give the ``metadata`` this map's fields write on their own.
+
+        Nothing is checked, and the settings that only turn labels on are left
+        out: they are not a field's, so they are never removed.
+
+        Returns:
+            A copy of the settings, without anything from ``raw_metadata``.
+
+        Raises:
+            ValueError: If a field holds a value that cannot be saved.
+
+        Examples:
+            >>> ChoroplethMap(zoomable=True)._written_by_fields()["visualize"][
+            ...     "zoomable"
+            ... ]
+            True
+        """
+        self._noting = True
+        try:
+            return super()._written_by_fields()
+        finally:
+            self._noting = False
+
+    def _write_labels(self, visualize: JsonObject, stored: SettingsReader) -> None:
+        """Write the place labels, and turn on the kind of label that was asked for.
+
+        Args:
+            visualize: The ``visualize`` settings being built. They are changed in
+                place.
+            stored: The ``visualize`` settings as read from Datawrapper.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If place labels and a label column would both be needed,
+                or a place label is not usable.
+
+        Examples:
+            >>> visualize: JsonObject = {}
+            >>> chart = ChoroplethMap(label_column="name")
+            >>> chart._write_labels(visualize, SettingsReader({}))
+            >>> visualize["labels"]
+            {'enabled': True, 'type': 'column'}
+        """
+        labels_given = [
+            MapPlaceLabel.model_validate(label) if isinstance(label, dict) else label
+            for label in self.place_labels
+        ]
+        places = [label.serialize_model() for label in labels_given]
+        read = stored.section("labels")
+        saved = self._saved_settings
+        noted = SettingsReader({} if saved is None else saved.written)
+        # An emptied list is sent as one, so that the saved labels are replaced.
+        if (
+            places
+            or read.has("places")
+            or noted.section("visualize").section("labels").has("places")
+        ):
+            entries: list[JsonValue] = []
+            entries.extend(places)
+            writable_section(visualize, "labels")["places"] = entries
+        if self._noting:
+            return
+
+        read_places = read.get_list("places") or []
+        was_shown = [
+            place
+            for place in read_places
+            if isinstance(place, dict) and place.get("visible")
+        ]
+        shown = [place for place in places if place.get("visible")]
+        # Editing a label the map already shows does not ask for place labels.
+        new_places = any(
+            entry.get("visible")
+            and entry not in read_places
+            and label._saved not in was_shown
+            for label, entry in zip(labels_given, places, strict=True)
+        )
+        axes = SettingsReader(self.raw_metadata).section("axes")
+        new_column = bool(self.label_column) and self.label_column != (
+            axes.get_str("labels")
+        )
+        drawn = read.get_str("type") if read.get_bool("enabled") else None
+        # A column choice left over on a map that draws places is not asked for.
+        if (
+            self.label_column
+            and shown
+            and (
+                (new_places and (new_column or drawn == "column"))
+                or (new_column and drawn == "places")
+            )
+        ):
+            raise ValueError(
+                "Datawrapper draws labels from label_column or place_labels, not "
+                "both. Set label_column to None, or place_labels to []."
+            )
+        if new_places or new_column:
+            labels = writable_section(visualize, "labels")
+            labels["enabled"] = True
+            labels["type"] = "places" if new_places else "column"
+
+    def _after_removals(self, visualize: JsonObject) -> JsonObject:
+        """Give the settings as they will be once this save's removals are sent.
+
+        ``update()`` sends ``null`` for removed settings after the chart is
+        serialized, so ``visualize`` still holds their old values. Checks have to
+        look past them.
+
+        Args:
+            visualize: The ``visualize`` settings being built. It is not changed.
+
+        Returns:
+            A copy without the settings that are about to be removed.
+
+        Examples:
+            >>> ChoroplethMap()._after_removals({"zoomable": True})
+            {'zoomable': True}
+        """
+        remaining = SavedSettings.forget(
+            {"visualize": visualize}, self._removed_settings()
+        )
+        return SettingsReader(remaining).section("visualize").as_dict()
+
+    def _check_inset(self, visualize: JsonObject) -> None:
+        """Refuse a flat inset map that Datawrapper would not draw.
+
+        A loaded map whose inset, zoom and cropping are unchanged is left alone.
+
+        Args:
+            visualize: The ``visualize`` settings about to be saved.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If the map has a flat inset and is neither cropped nor
+                zoomable.
+
+        Examples:
+            >>> ChoroplethMap()._check_inset({"miniMap": {"enabled": False}})
+        """
+        if (
+            inset_is_hidden(visualize)
+            and _inset_settings(visualize) != self._inset_as_read
+        ):
+            raise ValueError(
+                "A flat inset map only shows on a cropped or zoomable map. Set "
+                'map_view="crop" or zoomable=True, or turn the inset off with '
+                "enabled=False."
+            )
 
     def _label_settings(self) -> tuple[object, ...]:
         """Give the settings that decide which step labels a legend needs.
@@ -771,6 +1025,18 @@ class ChoroplethMap(BaseChart):
             init_data["color_legend"] = MapColorLegend.model_validate(
                 MapColorLegend.deserialize_model(legend), context=FROM_DATAWRAPPER
             )
+
+        inset = visualize.get_dict("miniMap")
+        if inset:
+            init_data["inset_map"] = MapInset.model_validate(
+                MapInset.deserialize_model(inset), context=FROM_DATAWRAPPER
+            )
+
+        places = visualize.section("labels").get_list("places")
+        if places:
+            init_data["place_labels"] = [
+                MapPlaceLabel.read(place) for place in places if isinstance(place, dict)
+            ]
 
         if visualize.has("text-annotations"):
             init_data["text_annotations"] = (

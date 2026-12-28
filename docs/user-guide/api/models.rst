@@ -361,6 +361,28 @@ This is the key that explains the colors of a :class:`ChoroplethMap`.
    :inherited-members: BaseModel
    :member-order: bysource
 
+Map Place Label
+---------------
+.. currentmodule:: datawrapper.charts
+
+This is a place name on a :class:`ChoroplethMap`.
+
+.. autoclass:: MapPlaceLabel
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Map Inset
+---------
+.. currentmodule:: datawrapper.charts
+
+This is the small map in a corner of a :class:`ChoroplethMap`.
+
+.. autoclass:: MapInset
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Table Legend
 ------------
 .. currentmodule:: datawrapper.charts

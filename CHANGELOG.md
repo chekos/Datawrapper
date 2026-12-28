@@ -33,8 +33,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the scale. `color_legend` takes a `MapColorLegend` for the key: position, size, direction,
   title, labels, number format and hidden steps. A stepped scale needs one custom label per step.
   A map that still uses the old `legend` setting has it turned into `legends` when loaded, as
-  Datawrapper does. Place labels, the inset map and pattern styles have no fields yet; a loaded
-  map keeps them. `get_chart()` now returns it for choropleth
+  Datawrapper does. `place_labels` takes a `MapPlaceLabel` for each place name, and `label_column`
+  or place labels turn that kind of label on. `inset_map` takes a `MapInset` for the small map in
+  a corner; a flat one on a map that is neither cropped nor zoomable raises an error. Pattern
+  styles have no fields yet; a loaded map keeps them. `get_chart()` now returns it for choropleth
   maps (#744).
 
 - Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,
