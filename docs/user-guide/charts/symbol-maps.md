@@ -136,7 +136,9 @@ Two settings size the symbols, and they work in opposite cases:
 `responsive_symbol_size=True` shrinks `max_size`, by at most half, on screens
 narrower than 450 pixels. A `color_column` overrides `symbol_color`.
 
-A map with no saved outline has none. `MapSymbolStroke` shows one; its `mode` is
+A new map saves no settings of its own until you set them, so it has no outline
+and no size legend. Datawrapper finds latitude and longitude columns by their
+names when none are chosen. A map with no saved outline has none. `MapSymbolStroke` shows one; its `mode` is
 `same` (a shade of the symbol's color) or `fixed`, which giving a `color` chooses.
 `enabled=False` turns the outline off.
 
