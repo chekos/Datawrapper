@@ -416,6 +416,28 @@ This is how the arrows of a :class:`SymbolMap` lean.
    :show-inheritance:
    :member-order: bysource
 
+Map Clustering
+--------------
+.. currentmodule:: datawrapper.charts
+
+This gathers the close symbols of a :class:`SymbolMap`.
+
+.. autoclass:: MapClustering
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Map Cluster Tooltip
+-------------------
+.. currentmodule:: datawrapper.charts
+
+This is the tooltip of a cluster of a :class:`SymbolMap`.
+
+.. autoclass:: MapClusterTooltip
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Map Patterns
 ------------
 .. currentmodule:: datawrapper.charts
