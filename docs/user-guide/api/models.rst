@@ -449,6 +449,17 @@ This is the reader search box of a :class:`SymbolMap`.
    :show-inheritance:
    :member-order: bysource
 
+Point Report
+------------
+.. currentmodule:: datawrapper.charts
+
+This is what :meth:`SymbolMap.check_points` found.
+
+.. autoclass:: PointReport
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Map Patterns
 ------------
 .. currentmodule:: datawrapper.charts

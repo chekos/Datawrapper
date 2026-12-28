@@ -207,6 +207,29 @@ chart = SymbolMap(
 )
 ```
 
+## Checking the points
+
+Datawrapper leaves a row it cannot place off the map, without any message.
+`check_points()` lists those rows, counted from 1: blank or unreadable
+coordinates, a latitude or longitude that is not possible (often the two are
+swapped), and, except on arrow maps, a size that is blank, 0 or below zero.
+
+```python
+from datawrapper import SymbolMap
+
+chart = SymbolMap(
+    data=[{"lat": 59.9, "lon": 10.7}, {"lat": None, "lon": 5.3}],
+    basemap="norway",
+    latitude_column="lat",
+    longitude_column="lon",
+)
+print(chart.check_points().unreadable_coordinates)
+```
+
+`check_points(check_bounds=True)` also asks Datawrapper for the rectangle around
+the base map and lists the rows outside it. That is a hint only: a map's
+projection can leave out more places, and an uploaded base map cannot be checked.
+
 ## Maps made by older versions of Datawrapper
 
 A map saved long ago can still use settings Datawrapper has since renamed. It
