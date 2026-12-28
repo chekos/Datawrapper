@@ -86,6 +86,7 @@ from .models.range_annotations import (
     YLineAnnotation,
     YRangeAnnotation,
 )
+from .models.regions import RegionReport
 from .models.text_annotations import (
     ConnectorLine,
     RowTextAnnotation,
@@ -210,6 +211,7 @@ __all__ = (
     "RangeAnnotation",
     "RangePattern",
     "RangePlot",
+    "RegionReport",
     "RegressionMethod",
     "ReplaceFlagsType",
     "RowRangeAnnotation",
