@@ -264,16 +264,19 @@ class RegionCheck:
         reason: str,
         unknown: str | None = None,
         available: list[str] | None = None,
+        key: RegionKey | None = None,
     ) -> RegionReport:
         """Report that the keys cannot be compared with the map.
 
-        Repeated keys are still reported, comparing them as text.
+        Repeated keys are still reported, compared as text unless ``key`` says
+        they are numbers.
 
         Args:
             name: The kind of key that was wanted.
             reason: Why the check cannot be made.
             unknown: The key name the base map does not have.
             available: The key names it does have.
+            key: The kind of key, when it could be read.
 
         Returns:
             The report.
@@ -286,7 +289,7 @@ class RegionCheck:
         return RegionReport(
             basemap=self.basemap,
             basemap_key=name,
-            repeated_keys=self._repeated(RegionKey(value=name or "")),
+            repeated_keys=self._repeated(key or RegionKey(value=name or "")),
             unknown_key=unknown,
             available_keys=available or [],
             cannot_check=reason,
@@ -372,6 +375,7 @@ class RegionCheck:
                 f"{self.basemap!r}",
                 unknown,
                 available,
+                key,
             )
         rows = self._keyed_rows(key)
         # A later row with the same key takes the place of an earlier one.

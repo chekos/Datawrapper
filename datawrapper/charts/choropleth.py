@@ -706,7 +706,7 @@ class ChoroplethMap(BaseChart):
         This asks Datawrapper for the keys of this map's base map, so it uses
         the network. Nothing else about a map does so until you create, save or
         load it. No access token is needed for Datawrapper's own base maps; one
-        is sent if you have it.
+        is sent if you have it, the one the map was loaded with first.
 
         Keys are compared the way Datawrapper compares them, with any
         corrections made in its editor applied. A mismatch is not an error:
@@ -714,7 +714,8 @@ class ChoroplethMap(BaseChart):
 
         Args:
             access_token: Optional Datawrapper API access token. If not given,
-                ``DATAWRAPPER_ACCESS_TOKEN`` is used when it is set.
+                the token the map was loaded or saved with is used, or else
+                ``DATAWRAPPER_ACCESS_TOKEN`` when it is set.
 
         Returns:
             The rows that are not on the map, the regions with no data and the
@@ -742,7 +743,8 @@ class ChoroplethMap(BaseChart):
             rows=self._region_rows(),
             numbers=self._key_column_type() != "text",
         )
-        token = access_token or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
+        kept = self._client._access_token if self._client else None
+        token = access_token or kept or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
         return check.run(Datawrapper(access_token=token))
 
     def _region_rows(self) -> list[tuple[str, str | None]]:
@@ -764,6 +766,8 @@ class ChoroplethMap(BaseChart):
         table = list(csv.reader(io.StringIO(self.serialize_data() or ""))) or [[]]
         # A correction names a cell of this table. Row 0 holds the column names.
         for change in Transform.model_validate(self.transformations).changes:
+            if change.ignored:
+                continue
             if change.row < len(table) and change.column < len(table[change.row]):
                 row = table[change.row]
                 if change.previous in (None, "", "undefined", row[change.column]):

@@ -14,6 +14,7 @@ import pytest
 import responses
 
 import datawrapper as dw
+from datawrapper.__main__ import Datawrapper
 from datawrapper.charts.models.regions import RegionKey
 from datawrapper.exceptions import FailedRequestError
 from tests.utils.roundtrip import build_chart, load_sample
@@ -363,3 +364,35 @@ def test_number_keys_of_zero_and_codes_that_are_not_numbers(service):
 
     assert report.unmatched_rows == ["AL"]
     assert report.empty_regions == ["AL"]
+
+
+def test_a_correction_datawrapper_ignores_is_not_applied(service):
+    """An ignored correction leaves the cell as it was."""
+    reply(service, "us-states/NAME", "us-states-NAME")
+    chart = states(
+        ["Ohioo"],
+        transformations={
+            "changes": [{"row": 1, "column": 0, "value": "Ohio", "ignored": True}]
+        },
+    )
+
+    assert chart.check_regions().unmatched_rows == ["Ohioo"]
+
+
+def test_a_loaded_map_asks_with_the_token_it_was_loaded_with(service):
+    """A team's own base map needs the same token as the map that uses it."""
+    reply(service, "us-states/NAME", "us-states-NAME")
+    chart = states(["Ohio"])
+    chart._client = Datawrapper(access_token="team")
+
+    chart.check_regions()
+
+    assert service.calls[0].request.headers["Authorization"] == "Bearer team"
+
+
+def test_repeats_on_a_number_map_without_a_list_are_compared_as_numbers(service):
+    """``01001`` and ``1001`` are one county, list or no list."""
+    reply(service, "us-counties-2018/GEOID", "us-counties-GEOID")
+    chart = states(["01001", "1001"], basemap="us-counties-2018", basemap_key="GEOID")
+
+    assert chart.check_regions().repeated_keys == ["01001"]
