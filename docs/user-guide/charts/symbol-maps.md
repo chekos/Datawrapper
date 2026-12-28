@@ -25,8 +25,6 @@ chart = dw.SymbolMap(
     longitude_column="lon",
     map_view="crop",
     crop_padding=15,
-    tooltip_enabled=True,
-    tooltip_title="{{ Town }}",
 )
 chart.create()
 ```
