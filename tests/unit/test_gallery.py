@@ -81,6 +81,16 @@ class TestExamples:
         assert example.data_path.with_suffix(".json").is_file()
 
     @each_example
+    def test_original_is_the_chart_the_sample_came_from(self, example):
+        path = ROOT / "tests" / "samples" / "manifest.json"
+        samples = json.loads(path.read_text(encoding="utf-8"))["samples"]
+        (sample,) = (s for s in samples if s["path"] == f"{example.key}.json")
+
+        if sample["source_url"]:
+            host_and_id = sample["source_url"].split("/")[2:4]
+            assert example.original.split("/")[2:4] == host_and_id
+
+    @each_example
     def test_runs_offline_and_builds_the_class_of_its_folder(self, example):
         assert type(build(example)) is example.chart.chart_class
 

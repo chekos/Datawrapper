@@ -69,14 +69,10 @@ GRANDFATHERED_SAMPLE_COUNTS: dict[str, tuple[int, str]] = {
 }
 """Existing classes with fewer than ``MIN_SAMPLES`` samples: class name to (count today, reason)."""
 
-GRANDFATHERED_MISSING_CSV: dict[str, str] = {
-    "bar/european-turnout": "The real table was never saved with this capture (see tests/samples/README.md).",
-}
+GRANDFATHERED_MISSING_CSV: dict[str, str] = {}
 """Samples with no ``.csv`` beside them: ``folder/name`` to reason."""
 
-GRANDFATHERED_PLACEHOLDER_TABLE: dict[str, str] = {
-    "bar/european-turnout": "No .csv, and the JSON holds only the placeholder; the real table is not available.",
-}
+GRANDFATHERED_PLACEHOLDER_TABLE: dict[str, str] = {}
 """Samples whose data is still the ``"0-0"`` placeholder: ``folder/name`` to reason."""
 
 GRANDFATHERED_NO_DOCS_SECTIONS: dict[str, tuple[str, ...]] = {}
