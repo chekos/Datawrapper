@@ -142,6 +142,11 @@ NO_MAP_FIELD_YET = (
     "drawing it locally showed it changes the map; no field in 3.0.0, and a loaded "
     "map keeps it (raw_metadata sets it)"
 )
+# The local drawing script draws no legends, so these rest on reading the code.
+NO_MAP_LEGEND_FIELD_YET = (
+    "Datawrapper's drawing code reads it to place the legend; no field in 3.0.0, "
+    "and a loaded map keeps it (raw_metadata sets it)"
+)
 HOVER_ONLY = (
     "it acts when a reader points at the legend, which a still picture cannot show; "
     "no field in 3.0.0, and a loaded map keeps it"
@@ -204,11 +209,11 @@ DECIDED: dict[tuple[str, str], str] = (
         ("ChoroplethMap", "map-label-format"): NO_MAP_FIELD_YET,
         ("ChoroplethMap", "avoid-label-overlap"): NO_MAP_FIELD_YET,
         ("ChoroplethMap", "min-label-zoom"): NO_MAP_FIELD_YET,
-        ("ChoroplethMap", "legends.color.offsetX"): NO_MAP_FIELD_YET,
-        ("ChoroplethMap", "legends.color.offsetY"): NO_MAP_FIELD_YET,
-        ("ChoroplethMap", "legends.pattern.offsetX"): NO_MAP_FIELD_YET,
-        ("ChoroplethMap", "legends.pattern.offsetY"): NO_MAP_FIELD_YET,
-        ("ChoroplethMap", "legends.combined.orientation"): NO_MAP_FIELD_YET,
+        ("ChoroplethMap", "legends.color.offsetX"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.color.offsetY"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.pattern.offsetX"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.pattern.offsetY"): NO_MAP_LEGEND_FIELD_YET,
+        ("ChoroplethMap", "legends.combined.orientation"): NO_MAP_LEGEND_FIELD_YET,
         ("ChoroplethMap", "legends.color.interactive"): HOVER_ONLY,
         ("ChoroplethMap", "legends.pattern.interactive"): HOVER_ONLY,
         ("ChoroplethMap", "colorscale.palette"): NO_EFFECT_ON_MAP,
