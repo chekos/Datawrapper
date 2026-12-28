@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from datawrapper.charts import SymbolMap
+from datawrapper.charts import MapSymbolStroke, SymbolMap
 from datawrapper.charts.models.symbols import convert_old_symbol_settings
 
 SAMPLES = Path(__file__).parent.parent / "samples" / "symbol"
@@ -226,3 +226,99 @@ def test_the_oldest_sample_is_converted_and_the_old_keys_removed() -> None:
     second = sent_by_update(chart)
     assert "max-radius" not in second
     assert "cluster-symbols" not in second
+
+
+def test_nothing_about_symbols_is_written_unless_set() -> None:
+    """A new map carries no symbol setting of its own."""
+    visualize = SymbolMap().serialize_model()["metadata"]["visualize"]
+
+    for key in ("symbol-shape", "max-size", "fixed-size", "symbol-stroke"):
+        assert key not in visualize
+
+
+def test_symbol_settings_are_saved_under_datawrappers_names() -> None:
+    """Each symbol field writes its own setting."""
+    chart = SymbolMap(
+        symbol_shape="spike",
+        symbol_color=0,
+        symbol_color_negative="#c71e1d",
+        symbol_opacity=0.5,
+        blend_multiply=False,
+        max_size=40,
+        fixed_size=8,
+        responsive_symbol_size=True,
+        symbol_stroke=MapSymbolStroke(color="#ffffff", opacity=1),
+    )
+
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+
+    assert {
+        key: visualize[key]
+        for key in (
+            "symbol-shape",
+            "symbol-color",
+            "symbol-color-negative",
+            "symbol-opacity",
+            "blend-multiply",
+            "max-size",
+            "fixed-size",
+            "responsive-symbol-size",
+            "symbol-stroke",
+        )
+    } == {
+        "symbol-shape": "spike",
+        "symbol-color": 0,
+        "symbol-color-negative": "#c71e1d",
+        "symbol-opacity": 0.5,
+        "blend-multiply": False,
+        "max-size": 40,
+        "fixed-size": 8,
+        "responsive-symbol-size": True,
+        "symbol-stroke": {
+            "enabled": True,
+            "mode": "fixed",
+            "color": "#ffffff",
+            "opacity": 1,
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["symbol_shape", "symbol_opacity", "max_size", "fixed_size", "symbol_stroke"],
+)
+def test_removing_a_symbol_setting_sends_it_as_removed(name: str) -> None:
+    """A field set back to ``None`` is sent as ``null``."""
+    chart = loaded_from(sample_metadata("city-growth")["visualize"])
+    setattr(chart, name, None)
+
+    sent = sent_by_update(chart)
+
+    assert sent[name.replace("_", "-")] is None
+
+
+def test_changing_one_symbol_setting_leaves_the_rest() -> None:
+    """Editing the outline's color keeps its other settings."""
+    saved = sample_metadata("city-growth")["visualize"]
+    chart = loaded_from(saved)
+    assert chart.symbol_stroke is not None
+    chart.symbol_stroke.color = "#123456"
+
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+
+    assert visualize["symbol-stroke"] == {
+        **saved["symbol-stroke"],
+        "color": "#123456",
+        "mode": "fixed",
+    }
+    assert visualize["max-size"] == saved["max-size"]
+
+
+def test_a_saved_value_outside_the_limits_is_kept() -> None:
+    """A loaded value the class would refuse stays as it was."""
+    chart = loaded_from({"symbol-opacity": 3, "max-size": "20"})
+
+    assert chart.symbol_opacity is None
+    assert chart.max_size == 20
+    assert sent_by_update(chart)["symbol-opacity"] == 3
+    assert chart.serialize_model()["metadata"]["visualize"]["max-size"] == "20"

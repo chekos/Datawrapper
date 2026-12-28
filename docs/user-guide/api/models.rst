@@ -383,6 +383,17 @@ This is the small map in a corner of a :class:`ChoroplethMap`.
    :show-inheritance:
    :member-order: bysource
 
+Map Symbol Stroke
+-----------------
+.. currentmodule:: datawrapper.charts
+
+This is the outline around the symbols of a :class:`SymbolMap`.
+
+.. autoclass:: MapSymbolStroke
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Map Patterns
 ------------
 .. currentmodule:: datawrapper.charts
