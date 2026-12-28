@@ -43,15 +43,10 @@ Each chart is two files in a folder named for the chart class:
 
 `tests/utils/roundtrip.py` (`sample_names`, `load_sample`) finds samples by looking
 for `*.json` in a folder, and reads `chart.crdt.data` from it. The table comes from
-the `.csv` beside it when there is one, and from the JSON's `data` key otherwise
-(only `bar/european-turnout`, which has just the placeholder). Other tests read the
-`.csv` files directly.
+the `.csv` beside it. Other tests read the `.csv` files directly.
 
-One exception: `bar/european-turnout.json` has no `.csv`. Its tests
-(`tests/integration/test_sample_charts.py`, `test_chart_get_method.py` and the round
-trip test) do not need one: the round trip only checks settings, and the `get()` test
-supplies a two-row table written inside the test. We do not have the real table, so we
-did not invent a file.
+`bar/european-turnout.csv` was not saved with its settings. It was downloaded later from
+the published chart the sample is a copy of.
 
 ## What each folder holds
 
@@ -59,7 +54,7 @@ did not invent a file.
 | --- | --- | --- |
 | `area` (`AreaChart`) | migration, plastic, population, tate | Text annotations on all four (6, 6, 6 and 1). Range annotations on migration (2), plastic (1) and population (1). |
 | `arrow` (`ArrowChart`) | babies, english, ev, inequality | Text annotations on babies (1), english (3) and ev (4); range annotations on english (3). inequality has none. |
-| `bar` (`BarChart`) | european-turnout, happiness-scores | No annotations. happiness-scores has overlays. european-turnout has no `.csv` (see above). |
+| `bar` (`BarChart`) | european-turnout, happiness-scores | No annotations. happiness-scores has overlays. |
 | `bullet_bar` (`BulletBarChart`) | commute-by-travel-mode, olympics-excitement, project-budget-overruns, web-tracking-reach | Text annotations on project-budget-overruns (1) and web-tracking-reach (2). No range annotations or overlays. Sorting on commute-by-travel-mode and project-budget-overruns; project-budget-overruns and web-tracking-reach use thick bars; olympics-excitement groups bars. Captured with `capture_sample.py` from the Datawrapper bullet bar examples and how-to pages; the manifest holds each source link. |
 | `choropleth` (`ChoroplethMap`) | antarctic-claims, australian-ages, books-read, internet-use, italian-density, life-expectancy, minimum-wage, passport-power, swedish-spring, thuringia-unemployment, unemployment, voter-turnout | Text annotations on australian-ages (2), internet-use (4), minimum-wage (1), passport-power (5) and swedish-spring (8). Maps have no range annotations. swedish-spring and life-expectancy use an uploaded base map; thuringia-unemployment keeps the older `legend` setting. passport-power was fed by a Google spreadsheet; its two spreadsheet addresses are replaced by `REMOVED`. Captured with `capture_sample.py` from Datawrapper's choropleth examples and how-to pages; the maintainer approved these chart ids and their reuse, and the manifest holds each source link. |
 | `election_donut` (`ElectionDonutChart`) | european-parliament-seats, us-house-majority | Only two samples: these are the only election donuts Datawrapper publishes on its own help pages, so the usual four (one with annotations, one with non-default key settings) could not be met. No annotations (the chart type has none). european-parliament-seats sets the grouping, sort order and party colors, and carries leftover settings from a conversion from another chart type, which are kept as saved. Captured with `capture_sample.py` from the Academy election donut how-to page and the pie and donut examples page; the manifest holds each source link. |
@@ -123,10 +118,12 @@ be cleaned and added to the manifest by hand, so prefer a published example.
 `manifest.json` has one entry per sample: the path, chart type, source link, published
 version, capture date, number of data rows, and plain facts about what the sample
 exercises (text annotations, range annotations, overlays, how many `visualize` settings
-hold a value, and notable settings such as custom colors or ranges). The 31 samples
-captured before the manifest say `not recorded` and have no link. A test pins that number
-so it can only go down: when you find where one came from, fill it in and lower the
-number in `tests/unit/test_sample_manifest.py`.
+hold a value, and notable settings such as custom colors or ranges). Of the samples
+captured before the manifest, 25 are copies of a published example: they link to it, but
+have no version or date, because we do not know which version was copied or when. Five say
+`not recorded` and have no link. A test pins that number so it can only go down: when you
+find where one came from, fill it in and lower the number in
+`tests/unit/test_sample_manifest.py`.
 
 ## Rules for new samples
 

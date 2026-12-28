@@ -217,6 +217,7 @@ known_first_party = [
     "live_harness",
     "live_check_defaults",
     "gallery",
+    "gallery_differences",
     "compare_gallery",
     "local_render",
     "check_doc_examples",

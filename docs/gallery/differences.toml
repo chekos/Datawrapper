@@ -1,0 +1,104 @@
+# Where a gallery example is meant to differ from the chart it recreates, and why.
+#
+# tests/unit/test_gallery_differences.py compares every example with its original and
+# fails when it finds a difference that is not listed here. Before adding a line, look at
+# both charts side by side:
+#
+#     uv run python scripts/compare_gallery.py area/migration
+#
+# If the difference is a mistake, fix the example. If it is fine, add it below with the
+# reason. The part in square brackets is the example. In a setting, * stands for any
+# text. A line that no longer matches anything also fails the test, so delete it.
+
+["every example"]
+"visualize.stack-color-legend" = "Only changes the layout of a color key, and the pictures are the same without it."
+"visualize.x-grid-format" = "'auto' is what you get without it. The pictures are the same."
+
+["arrow/inequality"]
+"data.column-format.*.number-format" = "The original asks for three decimals here. The example asks for them where the labels and the axis are set."
+"visualize.axis-label-format" = "Three decimals, which the original sets on the columns."
+"visualize.value-label-format" = "Three decimals, which the original sets on the columns."
+
+["bar/happiness-scores"]
+"visualize.color-category.map.*. *" = "Colors for single countries, left over from before the bars were colored by continent."
+"visualize.color-category.categoryLabels.*. *" = "Names for single countries, left over from before the bars were colored by continent."
+
+["column/working-hours"]
+"language" = "The original's English for the Asia-Pacific region writes these numbers the same way."
+"visualize.rotate-labels" = "The labels fit, so they are not rotated either way."
+"visualize.x-grid-format" = "The labels are text, not dates, so the date format does nothing."
+"data" = "A column chart draws the first column after the labels, so the example skips the unused one."
+
+["dual_axis/perth-rainfall-temperature"]
+"visualize.area-separator-color" = "The chart has no stacked areas to separate."
+"visualize.base-color-y2" = "Every line and column has its own color."
+"visualize.proportionalYDomains" = "The pictures are the same without it."
+"visualize.text-annotations[0].useAxisColor" = "Off is what you get without it."
+"visualize.y2-grid-format" = "'auto' is what you get without it."
+"cell[0][0]" = "The first column has no name in the file. It is never shown."
+
+["election_donut/european-parliament-seats"]
+"visualize.base-color" = "Every party has its own color, so the base color is not used."
+
+["line/land-temps"]
+"visualize.*interpolation" = "The original sets one curve for the whole chart. The library saves one for each line, so the example names the same curve there."
+"visualize.custom-area-fills[0].colorNegative" = "Only used when a shaded area has two colors. This one has one."
+"visualize.lines.LandAverageTemperature.width" = "The original leaves the width out, which draws a thin line. The example says so."
+"visualize.value-label*" = "The chart has no value labels."
+
+["multiple_column/population"]
+"visualize.color-category.categoryLabels.2025" = "A name for the color key, which is switched off."
+"visualize.color-category.excludeFromKey" = "A list for the color key, which is switched off."
+"visualize.text-annotations[*].width" = "Rounded."
+"visualize.text-annotations[0].connectorLine.*" = "No line can be seen in the original."
+"visualize.xGridAlignment" = "The pictures are the same without it."
+
+["multiple_line/bike-sales"]
+"visualize.color-category.categoryLabels.*" = "All the lines are named by their panels, so no color key is drawn."
+"visualize.gridRowHeightFixed" = "The panels' height follows their width, so the fixed height is not used."
+"visualize.lines.Sales value bikes and e-bikes.valueLabels.*" = "The pictures are the same without it."
+"data" = "The original adds up the total in Datawrapper. The example does it with pandas."
+
+["pie/land-use-germany"]
+"visualize.base-color" = "Every slice has its own color, so the base color is not used."
+"visualize.color-by-column" = "Pie charts always color by slice."
+"visualize.group.text" = "No slices are grouped, so the name of the group is not shown."
+
+["range/pay-gap-custom-axis"]
+"visualize.range-annotations[0].show*" = "Shown on every screen is what you get without it."
+"visualize.valueLabelFormatPercentage" = "The labels show dollars, not percentages."
+
+["scatter/life-expectancy"]
+"visualize.color-category.map.*" = "Only four countries stand out. The example makes all the others grey with one setting."
+"visualize.custom-lines" = "The same lines in another order. The example writes them from the data."
+"visualize.fixed-size" = "The circles are sized by population, so the fixed size is not used."
+"visualize.hover-highlight" = "On is what you get without it."
+"visualize.label-format" = "The labels are country names, not dates."
+"visualize.size-legend-label-format" = "'auto' is what you get without it."
+"visualize.tooltip.body" = "The original has a stray </b>, which the example leaves out."
+"visualize.tooltip.legacy.*" = "A copy of the tooltip that Datawrapper kept when it changed how tooltips are saved."
+
+["split_bar/ai-gender-gap"]
+"visualize.show-category-labels" = "On is what you get without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["stacked_bar/media-trust"]
+"visualize.base-color" = "Every series has its own color, so the base color is not used."
+"visualize.date-label-format" = "The labels are text, not dates."
+
+["stacked_column/government-spending"]
+"visualize.base-color" = "Every series has its own color, so the base color is not used."
+
+["waterfall/german-population"]
+"axes.groups" = "The pictures are the same without it."
+"visualize.base-color" = "Rises, falls and totals each have their own color, so the base color is not used."
+"visualize.plotHeight*" = "A fixed height is what you get without it."
+"visualize.rotate-labels" = "The labels fit, so they are not rotated either way."
+"visualize.sort.by" = "Sorting is switched off."
+"visualize.startValueColumn.enabled" = "On is what you get without it."
+"visualize.subtotals" = "The pictures are the same without it."
+"visualize.tooltips*" = "On for every column is what you get without it."
+"visualize.valueLabels.*" = "On, without overlaps, is what you get without it."
+"visualize.valueLabelsDifferences.*" = "The labels show people, not percentages, which is what you get without it."
+"visualize.waterfall-color-category.*" = "A setting for the color key, which is switched off."
+"visualize.y-grid-*" = "The grid lines are switched off."

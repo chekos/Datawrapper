@@ -24,7 +24,11 @@ EXERCISES = (
 
 # How many samples have no recorded source. This number may only go DOWN:
 # when you find where a sample came from, fill in its source and lower it.
-NOT_RECORDED_COUNT = 30
+NOT_RECORDED_COUNT = 5
+
+# Samples saved from someone's own copy of a published chart. The link goes to the
+# published chart, but we do not know which version was copied, or when.
+COPY = "Copy of a Datawrapper published example"
 
 entries = json.loads((SAMPLES / "manifest.json").read_text(encoding="utf-8"))["samples"]
 
@@ -51,10 +55,20 @@ def test_entry_type_matches_the_sample_file():
 
 def test_new_samples_record_their_version_and_capture_date():
     for entry in entries:
-        if entry["source_url"] is not None:
+        if entry["source_url"] is not None and entry["source"] != COPY:
             assert entry["version"], f"{entry['path']} needs its version"
             assert entry["captured"], f"{entry['path']} needs its capture date"
             assert entry["source_url"].startswith("https://"), entry["path"]
+
+
+def test_copies_link_to_the_chart_they_were_copied_from():
+    copies = [entry for entry in entries if entry["source"] == COPY]
+    for entry in copies:
+        raw = json.loads((SAMPLES / entry["path"]).read_text(encoding="utf-8"))
+        copied_from = raw["chart"]["crdt"]["data"]["forkedFrom"]
+        link = f"https://datawrapper.dwcdn.net/{copied_from}/"
+        assert entry["source_url"] == link, entry["path"]
+    assert len(copies) == 25
 
 
 def test_unrecorded_sources_only_go_down():
