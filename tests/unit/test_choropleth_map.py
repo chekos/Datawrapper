@@ -1738,3 +1738,54 @@ def test_patterns_passed_with_saved_settings_are_left_alone() -> None:
     assert list(patterns.styles) == ["a"]
     with pytest.raises(ValueError, match="'b'"):
         chart.serialize_model()
+
+
+def zoomable_inset_map() -> dw.ChoroplethMap:
+    """Build a loaded map whose flat inset shows because the map is zoomable.
+
+    Args:
+        None.
+
+    Returns:
+        The map.
+
+    Examples:
+        >>> zoomable_inset_map().zoomable
+        True
+    """
+    response, csv_data = load_sample("choropleth", "australian-ages")
+    visualize = response["metadata"]["visualize"]
+    visualize.pop("hide-empty-regions", None)
+    visualize.update({"mapView": "full", "zoomable": True})
+    visualize["miniMap"] = {**visualize["miniMap"], "enabled": True, "type": "region"}
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    return chart
+
+
+def test_removing_the_inset_and_zoom_together_is_saved() -> None:
+    """The check does not count an inset that this save removes."""
+    chart = zoomable_inset_map()
+    chart.inset_map = None
+    chart.zoomable = False
+    visualize = mocked_update(chart)["visualize"]
+    assert visualize["zoomable"] is False
+    assert not (visualize["miniMap"] or {}).get("enabled")
+
+
+def test_clearing_zoom_under_a_flat_inset_is_refused() -> None:
+    """The check does not count a zoom setting that this save removes."""
+    chart = zoomable_inset_map()
+    chart.zoomable = None
+    with pytest.raises(ValueError, match="flat inset"):
+        mocked_update(chart)
+
+
+def test_switching_patterns_off_and_dropping_the_column_is_saved() -> None:
+    """The check does not count an "enabled" that this save removes."""
+    chart, _ = load("passport-power")
+    patterns_of(chart).enabled = None
+    chart.pattern_column = None
+    metadata = mocked_update(chart)
+    assert metadata["visualize"]["patterns"]["enabled"] is None
+    assert metadata["axes"]["pattern"] is None
