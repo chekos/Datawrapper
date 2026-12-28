@@ -3,7 +3,7 @@
 from pydantic import JsonValue
 
 from .colors import read_number, whole
-from .maps import convert_old_map_settings, rename_tooltip_text
+from .maps import convert_old_map_settings, is_set, rename_tooltip_text
 from .settings import JsonObject, SettingsReader
 
 #: The old top-level settings that ``cluster-symbols`` brings with it
@@ -153,6 +153,6 @@ def convert_old_symbol_settings(visualize: JsonObject) -> JsonObject:
         new["clustering"] = _old_clustering(new)
         for key in _OLD_CLUSTER_KEYS:
             new.pop(key, None)
-    if new.get("cluster-tooltip"):
+    if is_set(new.get("cluster-tooltip")):
         new["clusterTooltip"] = _old_cluster_tooltip(new.pop("cluster-tooltip"))
     return visualize if new == visualize else new

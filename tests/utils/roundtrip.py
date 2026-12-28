@@ -260,7 +260,7 @@ def fold_map_spellings(value: Any) -> Any:
         visualize = value["metadata"]["visualize"]
         if "basemap" not in visualize:
             converted = None
-        elif "symbol-shape" in visualize:
+        elif value.get("type") == "d3-maps-symbols" or "symbol-shape" in visualize:
             converted = convert_old_symbol_settings(visualize)
         else:
             converted = convert_old_map_settings(visualize, "d3-maps-choropleth")
