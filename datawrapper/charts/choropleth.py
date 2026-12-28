@@ -416,7 +416,11 @@ class ChoroplethMap(BaseChart):
         if visualize is not stored:
             self.raw_metadata = {**self.raw_metadata, "visualize": visualize}
             self._old_legend = True
-        if self.color_legend is not None and self.color_legend._from_datawrapper:
+        # A legend borrowed from another map is not this map's own, so check it.
+        legends = SettingsReader(visualize).section("legends")
+        if legends.has("color") and getattr(
+            self.color_legend, "_from_datawrapper", False
+        ):
             self._labels_as_read = self._label_settings()
 
     def _removed_settings(self) -> list[tuple[str, ...]]:
@@ -579,7 +583,8 @@ class ChoroplethMap(BaseChart):
     def _check_step_labels(self) -> None:
         """Refuse custom labels that would hide the legend or go unused.
 
-        A loaded map whose labels and steps have not changed is left alone.
+        A loaded map whose labels and steps have not changed is left alone, and so
+        are step labels it saved, when the scale is smooth.
 
         Returns:
             None.
@@ -604,7 +609,9 @@ class ChoroplethMap(BaseChart):
             return
         texts = legend.custom_labels or []
         if scale is None or scale.mode != "discrete":
-            if texts:
+            # Datawrapper keeps old step labels on a smooth scale, unused.
+            read = None if self._labels_as_read is None else self._labels_as_read[1]
+            if texts and tuple(texts) != read:
                 raise ValueError(
                     "color_legend custom_labels are only for a stepped color_scale. "
                     "On a smooth one use label_min, label_center and label_max."

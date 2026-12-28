@@ -893,3 +893,24 @@ def test_replacing_the_legend_removes_what_is_left_out(
     assert legends["color"]["position"] == (None if new is None else "below")
     assert legends["color"]["offsetX"] == 10
     assert legends["combined"] == {"orientation": "horizontal"}
+
+
+def test_a_legend_taken_from_a_loaded_map_is_checked_on_a_new_one() -> None:
+    """Only a map's own saved labels are left unchecked."""
+    loaded, _ = load("swedish-spring")
+    chart = dw.ChoroplethMap(
+        color_scale=dw.MapColorScale(mode="discrete"),
+        color_legend=legend_of(loaded),
+    )
+    with pytest.raises(ValueError, match="5 steps"):
+        chart.serialize_model()
+
+
+def test_saved_step_labels_do_not_block_a_map_turned_smooth() -> None:
+    """Datawrapper keeps step labels on a smooth scale, where they go unused."""
+    chart, _ = load("internet-use")
+    scale_of(chart).mode = "continuous"
+    legend_of(chart).label_max = "All"
+    color = mocked_update(chart)["visualize"]["legends"]["color"]
+    assert color["labels"] == "custom"
+    assert color["labelMax"] == "All"
