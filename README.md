@@ -1,6 +1,6 @@
 # datawrapper
 
-A lightweight Python wrapper for the Datawrapper API
+A Python library for building, publishing and managing Datawrapper charts
 
 ## Features
 
@@ -9,7 +9,7 @@ A lightweight Python wrapper for the Datawrapper API
 * [Symbol maps](https://datawrapper.readthedocs.io/en/latest/user-guide/charts/symbol-maps.html) that put symbols, spikes or arrows at latitudes and longitudes, with a check for rows that will not be drawn
 * Fetch an existing chart with `get_chart()`, change it and save it
 * Export charts as PNG, SVG or PDF, with another theme if you like, and in several sizes at once
-* Work with symbol maps, locator maps and newer chart types through `BaseChart` and the client methods
+* Work with locator maps and newer chart types through `BaseChart` and the client methods
 * Manage folders, workspaces and teams, and get and update users
 * List your recently edited and published charts
 * Get details about your account

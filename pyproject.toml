@@ -19,7 +19,7 @@ authors = [
   { name="checkos", email="chekos@tacosdedatos.com" },
   { name="Ben Welsh", email="b@palewi.re"}
 ]
-description = "A lightweight Python wrapper for the Datawrapper API"
+description = "A Python library for building, publishing and managing Datawrapper charts"
 license = {text = "MIT"}
 readme = "README.md"
 classifiers = [
