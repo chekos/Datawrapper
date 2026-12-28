@@ -395,8 +395,8 @@ def _plain(value: object) -> str:
     if isinstance(value, str) and re.fullmatch(r"-?\d+\.0+", value):
         value = value.split(".")[0]
     text = re.sub(r"\s+", " ", html.unescape(str(value)).replace("\xa0", " "))
-    text = re.sub(r"(\s*<br\s*/?>\s*)+$", "", text)
-    return re.sub(r"\s*(<[^>]+>)\s*", r"\1", text).strip()
+    text = re.sub(r" ?<br ?/?> ?", "\n", text)
+    return re.sub(r" ?(<[^<>]+>) ?", r"\1", text).strip()
 
 
 def _table(chart: BaseChart, settings: dict[str, Any]) -> list[list[object]]:
