@@ -24,7 +24,7 @@ import pandas as pd
 import pytest
 from pydantic import BaseModel
 
-from datawrapper import MapColorLegend, MapColorScale
+from datawrapper import MapColorLegend, MapColorScale, MapInset, MapPlaceLabel
 from datawrapper.charts import AreaChart, ScatterCustomLine
 from datawrapper.charts.arrow import (
     ArrowRangeAnnotation,
@@ -201,6 +201,26 @@ CLASS_VALUE_OVERRIDES[("ChoroplethMap", "color_legend")] = MapColorLegend(
     reverse=True,
     format="0.0",
     hide_items=[1],
+)
+CLASS_VALUE_OVERRIDES[("ChoroplethMap", "place_labels")] = [
+    MapPlaceLabel(
+        text="Oslo",
+        longitude=10.5,
+        latitude=59.5,
+        kind="capital",
+        align="tl",
+        visible=False,
+        inverted=True,
+    )
+]
+# A globe is not checked for zoom or cropping.
+CLASS_VALUE_OVERRIDES[("ChoroplethMap", "inset_map")] = MapInset(
+    kind="globe",
+    position="top-right",
+    size=90.0,
+    offset_x=2.0,
+    offset_y=3.5,
+    inner_borders=True,
 )
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",

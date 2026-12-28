@@ -1,12 +1,23 @@
 """The settings that Datawrapper's maps are built from.
 
 This module holds :class:`MapColorScale`, which controls how the values of a map
-become colors, and :class:`MapColorLegend`, the key that explains them.
+become colors, :class:`MapColorLegend`, the key that explains them,
+:class:`MapPlaceLabel`, a place name on the map, and :class:`MapInset`, the small
+map in a corner that shows where the map is.
 """
 
 from typing import ClassVar, Literal, Self, get_args
 
-from pydantic import Field, JsonValue, PrivateAttr, ValidationInfo, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    PrivateAttr,
+    ValidationInfo,
+    field_validator,
+    model_validator,
+)
 
 from .colors import (
     FROM_DATAWRAPPER,
@@ -17,6 +28,9 @@ from .colors import (
     is_saved,
     read_choice,
     read_color_map,
+    read_number,
+    read_size,
+    whole,
 )
 from .settings import InitData, JsonObject, SettingsReader
 
@@ -38,6 +52,19 @@ MapLegendPosition = Literal[
 
 #: Which way a map's legend runs
 MapLegendOrientation = Literal["horizontal", "vertical"]
+
+#: The kind of place a label names, which sets its symbol and text style
+MapPlaceKind = Literal["point", "capital", "country", "region"]
+
+#: Where a place label's text sits, seen from the place: top, middle or bottom,
+#: then left, center or right.
+MapPlaceAlignment = Literal["tl", "tc", "tr", "ml", "mc", "mr", "bl", "bc", "br"]
+
+#: A flat inset map of the area around the map, or a globe
+MapInsetKind = Literal["region", "globe"]
+
+#: The corner of the map an inset sits in
+MapInsetPosition = Literal["top-left", "top-right", "bottom-left", "bottom-right"]
 
 #: The positions of the old ``legend`` setting, by their names in ``legends``.
 _OLD_MAP_POSITIONS = {
@@ -448,3 +475,360 @@ class MapColorLegend(ColorLegend):
                 legend, "orientation", get_args(MapLegendOrientation)
             ),
         }
+
+
+class MapPlaceLabel(BaseModel):
+    """A place name on a map, such as a city, with a symbol at its location.
+
+    Give a list of them to ``ChoroplethMap(place_labels=...)``. ``text``,
+    ``longitude`` and ``latitude`` are required. A new label is a ``point`` with
+    its text below and to the right of it. ``kind`` can also be ``capital``,
+    ``country`` or ``region``. ``align`` says where the text sits: ``t``, ``m``
+    or ``b`` for top, middle or bottom, then ``l``, ``c`` or ``r`` for left,
+    center or right. Datawrapper draws a label only when ``visible`` is true and
+    ``align`` is set. ``inverted`` asks for light text, for a dark background.
+
+    Examples:
+        >>> label = MapPlaceLabel(text="Oslo", longitude=10.75, latitude=59.91)
+        >>> label.kind, label.align
+        ('point', 'br')
+    """
+
+    model_config = ConfigDict(strict=True, validate_assignment=True, extra="forbid")
+
+    #: The name to show. ``None`` only on a saved label that has none.
+    text: str | None = Field(description="The name to show")
+
+    #: The longitude of the place, from -180 to 180
+    longitude: float | None = Field(
+        ge=-180, le=180, allow_inf_nan=False, description="The place's longitude"
+    )
+
+    #: The latitude of the place, from -90 to 90
+    latitude: float | None = Field(
+        ge=-90, le=90, allow_inf_nan=False, description="The place's latitude"
+    )
+
+    #: The kind of place
+    kind: MapPlaceKind | None = Field(
+        default="point", description="point, capital, country or region"
+    )
+
+    #: Where the text sits, seen from the place
+    align: MapPlaceAlignment | None = Field(
+        default="br",
+        description="Where the text sits, such as tr (top right) or mc (centered)",
+    )
+
+    #: Whether to show the label
+    visible: bool | None = Field(default=True, description="Whether to show it")
+
+    #: Whether to draw the text in a light color
+    inverted: bool | None = Field(
+        default=None, description="Whether to use light text, for dark backgrounds"
+    )
+
+    #: The label as Datawrapper saved it, or ``None`` for a new one
+    _saved: JsonObject | None = PrivateAttr(default=None)
+
+    @field_validator("text", "longitude", "latitude")
+    @classmethod
+    def _require(cls, value: object, info: ValidationInfo) -> object:
+        """Refuse a missing name or location, except on a saved label.
+
+        Args:
+            value: The value being checked.
+            info: What pydantic knows about the check.
+
+        Returns:
+            The value.
+
+        Raises:
+            ValueError: If the user gives ``None``.
+
+        Examples:
+            >>> MapPlaceLabel(text=None, longitude=0, latitude=0)
+            Traceback (most recent call last):
+            ...
+            pydantic_core._pydantic_core.ValidationError: 1 validation error for MapPlaceLabel
+            text
+              Value error, a place label needs text, longitude and latitude ...
+        """
+        if value is None and not is_saved(info):
+            raise ValueError("a place label needs text, longitude and latitude")
+        return value
+
+    @classmethod
+    def read(cls, data: JsonObject) -> Self:
+        """Build a label from the way Datawrapper saves it, keeping every setting.
+
+        Args:
+            data: One entry of ``labels.places``.
+
+        Returns:
+            The label.
+
+        Examples:
+            >>> MapPlaceLabel.read({"text": "Oslo", "x": 10.75, "y": 59.91}).kind
+        """
+        label = cls.model_validate(
+            cls.deserialize_model(data), context=FROM_DATAWRAPPER
+        )
+        label._saved = dict(data)
+        return label
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved place label.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a map fills nothing in.
+
+        Args:
+            data: One entry of ``labels.places``.
+
+        Returns:
+            The values to build a :class:`MapPlaceLabel` from.
+
+        Examples:
+            >>> read = MapPlaceLabel.deserialize_model({"x": 10.75, "align": "tr"})
+            >>> read["longitude"], read["align"], read["kind"]
+            (10.75, 'tr', None)
+        """
+        place = SettingsReader(data)
+        longitude, latitude = read_number(place, "x"), read_number(place, "y")
+        return {
+            "text": place.get_str("text"),
+            "longitude": longitude
+            if longitude is not None and -180 <= longitude <= 180
+            else None,
+            "latitude": latitude
+            if latitude is not None and -90 <= latitude <= 90
+            else None,
+            "kind": read_choice(place, "type", get_args(MapPlaceKind)),
+            "align": read_choice(place, "align", get_args(MapPlaceAlignment)),
+            "visible": place.get_bool("visible"),
+            "inverted": place.get_bool("inverted"),
+        }
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set.
+
+        Examples:
+            >>> label = MapPlaceLabel(text="Oslo", longitude=10, latitude=59.5)
+            >>> label._saved_values()["x"], label._saved_values()["y"]
+            (10, 59.5)
+        """
+        return {
+            "text": self.text,
+            "x": None if self.longitude is None else whole(self.longitude),
+            "y": None if self.latitude is None else whole(self.latitude),
+            "type": self.kind,
+            "align": self.align,
+            "visible": self.visible,
+            "inverted": self.inverted,
+        }
+
+    def serialize_model(self) -> JsonObject:
+        """Give the label as Datawrapper saves it.
+
+        A loaded label keeps what was not changed, including settings this class
+        has no field for. A new one is marked as added by hand (``custom``).
+
+        Returns:
+            One entry of ``labels.places``.
+
+        Examples:
+            >>> MapPlaceLabel(text="Oslo", longitude=10, latitude=59).serialize_model()
+            {'text': 'Oslo', 'x': 10, 'y': 59, 'type': 'point', 'align': 'br', 'visible': True, 'custom': True}
+        """
+        values = self._saved_values()
+        if self._saved is None:
+            new = {key: value for key, value in values.items() if value is not None}
+            return {**new, "custom": True}
+        entry = dict(self._saved)
+        old = self.read(self._saved)._saved_values()
+        for key, value in values.items():
+            if value == old[key]:
+                continue
+            if value is None:
+                entry.pop(key, None)
+            else:
+                entry[key] = value
+        return entry
+
+
+class MapInset(BaseModel):
+    """The small map in a corner that shows where the main map is.
+
+    Give one to ``ChoroplethMap(inset_map=...)``. It is shown unless you set
+    ``enabled=False``. A setting left as ``None`` is not saved, so Datawrapper
+    uses its own default: a flat (``region``) inset at the bottom left.
+
+    ``kind`` is ``region`` (a flat map of the area) or ``globe``. ``position`` is
+    the corner, ``size`` its width in pixels, and ``offset_x`` and ``offset_y``
+    move it in from that corner, as a percentage of the map. ``inner_borders``
+    draws the region borders inside a flat inset.
+
+    A flat inset is drawn only on a map that is cropped (``map_view="crop"``) or
+    that readers can zoom (``zoomable=True``). If it can only be zoomed, the inset
+    appears once a reader zooms in. A globe on a map that covers a small area is
+    always drawn; on one covering a large area, such as the world or the United
+    States, it follows the same rule as a flat inset.
+
+    Examples:
+        >>> inset = MapInset(kind="globe", position="top-right")
+        >>> inset.enabled
+        True
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: Whether to show the inset
+    enabled: bool | None = Field(default=True, description="Whether to show it")
+
+    #: A flat map or a globe
+    kind: MapInsetKind | None = Field(default=None, description="region or globe")
+
+    #: The corner it sits in
+    position: MapInsetPosition | None = Field(
+        default=None,
+        description="top-left, top-right, bottom-left or bottom-right",
+    )
+
+    #: Its width in pixels
+    size: float | None = Field(
+        default=None, gt=0, allow_inf_nan=False, description="Its width in pixels"
+    )
+
+    #: How far it sits from the side, as a percentage of the map
+    offset_x: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The distance from the side, as a percentage of the map",
+    )
+
+    #: How far it sits from the top or bottom, as a percentage of the map
+    offset_y: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The distance from the top or bottom, as a percentage of the map",
+    )
+
+    #: Whether a flat inset draws the borders between regions
+    inner_borders: bool | None = Field(
+        default=None, description="Whether a flat inset draws region borders"
+    )
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set.
+
+        Examples:
+            >>> MapInset(size=100.0)._saved_values()["size"]
+            100
+        """
+        return {
+            "enabled": self.enabled,
+            "type": self.kind,
+            "position": self.position,
+            "size": None if self.size is None else whole(self.size),
+            "offsetX": None if self.offset_x is None else whole(self.offset_x),
+            "offsetY": None if self.offset_y is None else whole(self.offset_y),
+            "innerBorders": self.inner_borders,
+        }
+
+    def write(self, section: JsonObject) -> None:
+        """Write the inset into the saved settings, keeping what is not modelled.
+
+        A setting that was not changed stays as it was saved. One that is
+        ``None`` is left alone; ``update()`` removes it if it was saved before.
+
+        Args:
+            section: The map's saved ``miniMap`` dictionary. It is changed in
+                place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> section = {"enabled": False, "size": "120"}
+            >>> MapInset(size=120).write(section)
+            >>> section
+            {'enabled': True, 'size': '120'}
+        """
+        saved = self.model_validate(
+            self.deserialize_model(section), context=FROM_DATAWRAPPER
+        )
+        values, old = self._saved_values(), saved._saved_values()
+        for key, value in values.items():
+            if value is not None and value != old[key]:
+                section[key] = value
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved inset map.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a map fills nothing in.
+
+        Args:
+            data: The ``miniMap`` dictionary as Datawrapper saves it.
+
+        Returns:
+            The values to build a :class:`MapInset` from.
+
+        Examples:
+            >>> read = MapInset.deserialize_model({"type": "globe"})
+            >>> read["kind"], read["enabled"]
+            ('globe', None)
+        """
+        inset = SettingsReader(data)
+        return {
+            "enabled": inset.get_bool("enabled"),
+            "kind": read_choice(inset, "type", get_args(MapInsetKind)),
+            "position": read_choice(inset, "position", get_args(MapInsetPosition)),
+            "size": read_size(inset, "size"),
+            "offset_x": read_number(inset, "offsetX"),
+            "offset_y": read_number(inset, "offsetY"),
+            "inner_borders": inset.get_bool("innerBorders"),
+        }
+
+
+def inset_is_hidden(visualize: JsonObject) -> bool:
+    """Say whether a map's flat inset is switched on but would never be drawn.
+
+    Datawrapper draws a flat inset only on a cropped or zoomable map. A globe is
+    left alone, because whether it needs that depends on the size of the base map.
+
+    Args:
+        visualize: The map's ``visualize`` settings.
+
+    Returns:
+        ``True`` when there is a flat inset that cannot show.
+
+    Examples:
+        >>> inset_is_hidden({"miniMap": {"enabled": True}})
+        True
+        >>> inset_is_hidden({"miniMap": {"enabled": True}, "zoomable": True})
+        False
+    """
+    inset = visualize.get("miniMap")
+    if not isinstance(inset, dict) or not inset.get("enabled"):
+        return False
+    # An old map with no view is cropped when it hides empty regions.
+    cropped = visualize.get("mapView") == "crop" or (
+        "mapView" not in visualize and bool(visualize.get("hide-empty-regions"))
+    )
+    return (
+        inset.get("type") != "globe" and not cropped and not visualize.get("zoomable")
+    )
