@@ -1,6 +1,6 @@
 """States won by Democrats and Republicans in the U.S. presidential election
 
-A table drawn as stripes: one column per state, as wide as its electoral vote, colored by the winning party's share. A column built with pandas names the two candidates.
+A table drawn as stripes: one column per state, as wide as its electoral vote, colored by the winning party's share. A column built with pandas names the two candidates. As in the original, Nebraska and Maine are given two votes each, so the votes add up to 533 rather than 538.
 
 Original: https://datawrapper.dwcdn.net/0nJmp/
 Shows: heatmap, color key, notes, custom colors

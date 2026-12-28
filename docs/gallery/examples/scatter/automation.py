@@ -4,6 +4,7 @@ Each circle is a job, placed by its chance of being automated and its average wa
 
 Original: https://datawrapper.dwcdn.net/6A7hp/
 Shows: log scale, custom colors, color key, notes, tooltips
+Differs: This chart is taller, lists the colors in another order and names some other jobs, because Datawrapper chooses which labels fit.
 """
 
 from functools import partial

@@ -1,6 +1,6 @@
 """Nintendo's cash reserve peaked in 2021 and has shrunk since
 
-A waterfall built from yearly cash balances shows each year's rise or fall between the first balance and the last. Notes and a shaded range pick out the years of growth.
+A waterfall built from yearly cash balances shows each year's rise or fall between the first balance and the last. Notes and a shaded range pick out the years of growth. One note is copied from the original with a small error: the data shows a rise of 80%, not 81%.
 
 Original: https://datawrapper.dwcdn.net/JarIs/
 Shows: totals, notes, highlighted ranges, custom colors

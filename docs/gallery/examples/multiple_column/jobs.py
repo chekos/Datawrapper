@@ -1,6 +1,6 @@
 """Manufacturing construction has seen the highest growth
 
-A small column chart for each kind of building shows spending over four years. One panel gets a darker color of its own.
+A small column chart for each kind of building shows spending over four years. One panel gets a darker color of its own. The introduction is copied from the original and says 2012 to 2023, but the data starts in 2020.
 
 Original: https://datawrapper.dwcdn.net/Zb8AE/
 Shows: small multiples, highlighting, value labels, custom colors

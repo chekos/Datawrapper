@@ -21,7 +21,8 @@ high = "High or very high English proficiency"
 moderate = "Moderate proficiency"
 low = "Low or very low proficiency"
 
-# Each note and shaded band belongs to one group of countries
+# Each note and shaded band belongs to one group of countries. Datawrapper hides a note
+# in the second or third group if it also has a row_offset
 note = partial(dw.ArrowTextAnnotation, size=13, mobile_fallback=True)
 band = partial(dw.ArrowRangeAnnotation, opacity=11, stroke_width=1, is_valid=True)
 
@@ -62,7 +63,6 @@ chart = dw.ArrowChart(
             text="<b>Similar to a lower B2 level.</b> On average, people can write professional emails on familiar subjects.",
             x="555.9897",
             row_index=0,
-            row_offset=-8,
             width=31.5,
             color="#00ad94",
         ),
@@ -71,7 +71,6 @@ chart = dw.ArrowChart(
             text="<b>Similar to the B1 level.</b> On average, people can do small talk and find their way as tourists.",
             x="503.7627",
             row_index=4,
-            row_offset=7,
             width=35.3,
             align="bl",
             color="#e77d01",

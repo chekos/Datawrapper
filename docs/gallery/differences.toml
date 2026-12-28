@@ -44,6 +44,9 @@
 "visualize.color-category.map.1950" = "Colors a column that no arrow is colored by. The picture is the same without it."
 "visualize.text-annotations[0].*" = "The note is placed at a date, left over from an earlier line chart, and is not drawn. The picture is the same without it."
 
+["arrow/english"]
+"visualize.text-annotations[*].position.rowOffset" = "Datawrapper no longer shows a note in the second or third group when it has this offset, even with the original's own settings."
+
 ["arrow/ev"]
 "visualize.color-category.map.China" = "The names in the data are wrapped in bold tags, so the plain name matches nothing."
 "visualize.color-category.map.United States" = "The names in the data are wrapped in bold tags, so the plain name matches nothing."
