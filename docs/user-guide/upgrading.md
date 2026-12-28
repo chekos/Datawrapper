@@ -10,6 +10,11 @@ build or save, and [what is new](#new). If you add chart types to the library, s
 
 ## What you must change
 
+### Python 3.11 or newer is required
+
+Python 3.10 is no longer supported. The package is tested on Python 3.11, 3.12, 3.13 and
+3.14. On Python 3.10, `pip` keeps installing 2.1.0.
+
 ### Settings with a fixed list of choices now reject other text
 
 Before, a setting that has a fixed list of choices accepted any text, and Datawrapper
@@ -177,6 +182,28 @@ chart.raw_metadata["visualize"]["searchable"] = True
 
 # Now: set the field
 chart.searchable = True
+```
+
+### `get_chart()` returns `ChoroplethMap` for choropleth maps
+
+A choropleth map (`d3-maps-choropleth`) used to load as a plain `BaseChart`, with a
+warning. It now loads as a [ChoroplethMap](charts/choropleth-maps.md). Code that tests
+`type(chart) is BaseChart` will no longer see these maps, and settings the class has
+fields for, such as the base map, colors and tooltips, are written from those fields. A
+change you make to them in `raw_metadata` is now ignored.
+
+A map keeps the text of its data when it loads, so convert a column (for example with
+`pd.to_numeric`) before doing math. A map that still uses the old `legend` setting is
+saved with the current `legends` setting instead.
+
+```python
+chart = dw.get_chart("abc12")
+
+# Before: edit the saved settings
+chart.raw_metadata["visualize"]["hide-region-borders"] = True
+
+# Now: set the field
+chart.hide_region_borders = True
 ```
 
 ### Saving a table can clear its column and row settings first
@@ -381,6 +408,9 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
 
 ## Other changes you may notice
 
+- **Removing a setting now sticks.** `update()` removes what you take out of a chart you
+  read or saved: an entry in a dictionary (such as one color, label or line), a column
+  choice, or a setting set back to `None`. Before, Datawrapper kept the old value.
 - **More chart types load as their own classes.** `get_chart()` used to fall back to the
   generic `BaseChart` (with a warning) for chart types the library had no class for. It
   now returns a class for each of these types: `multiple-columns` (`MultipleColumnChart`),
@@ -442,6 +472,10 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   charts, panel settings on multiple column charts, and axis, label and total settings
   on stacked bar charts. A chart that does not set them looks the same as before. The
   [changelog](../changelog.md) lists each one.
+- **Maps:** the new `ChoroplethMap` class builds and edits choropleth maps, with color
+  scales, legends, patterns, place labels, an inset map and `check_regions()`, which lists
+  the names in your data that are not on the map. See
+  [ChoroplethMap](charts/choropleth-maps.md).
 - **Tables:** the new `TableChart` class builds and edits Datawrapper tables, with
   column and row settings, bars, mini charts and heatmaps. See
   [TableChart](charts/table-charts.md).
