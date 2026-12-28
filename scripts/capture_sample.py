@@ -33,7 +33,7 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -540,7 +540,7 @@ def capture(
         "source": "Datawrapper published example",
         "source_url": f"{base}{version}/",
         "version": int(version),
-        "captured": datetime.now(timezone.utc).date().isoformat(),
+        "captured": datetime.now(UTC).date().isoformat(),
         "rows": len(table.splitlines()) - 1,
         "exercises": describe(chart),
     }

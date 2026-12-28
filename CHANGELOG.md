@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Python 3.14 is now tested and listed as supported.
+
+### Removed
+
+- Python 3.10 is no longer supported. The package now needs Python 3.11 or newer. On Python 3.10,
+  `pip` keeps installing 3.0.0.
+
 ## [3.0.0] - 2026-12-21
 
 ### Added
