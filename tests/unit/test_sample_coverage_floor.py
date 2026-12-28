@@ -33,7 +33,8 @@ PINNED = {
     "arrow": (160, 1),  # range-annotations[].isValid: see design-notes.md
     "bar": (85, 0),
     "bullet_bar": (140, 0),
-    "choropleth": (177, 0),
+    # 14 fewer than before: an old map's ``legend`` counts as ``legends``.
+    "choropleth": (163, 0),
     "column": (78, 0),
     "donut": (98, 0),
     "dot": (114, 0),
@@ -63,7 +64,7 @@ PINNED_BY_FIELD = {
     "arrow": 70,
     "bar": 45,
     "bullet_bar": 60,
-    "choropleth": 50,
+    "choropleth": 100,
     "column": 40,
     "donut": 29,
     "dot": 59,

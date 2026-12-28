@@ -24,7 +24,7 @@ import pandas as pd
 import pytest
 from pydantic import BaseModel
 
-from datawrapper import MapColorScale
+from datawrapper import MapColorLegend, MapColorScale
 from datawrapper.charts import AreaChart, ScatterCustomLine
 from datawrapper.charts.arrow import (
     ArrowRangeAnnotation,
@@ -186,6 +186,21 @@ CLASS_VALUE_OVERRIDES[("ChoroplethMap", "color_scale")] = MapColorScale(
     category_colors={"p": "#c71e1d", "q": 2},
     category_order=["q", "p"],
     category_labels={"p": "Pea"},
+)
+CLASS_VALUE_OVERRIDES[("ChoroplethMap", "color_legend")] = MapColorLegend(
+    enabled=False,
+    position="inside-left-top",
+    orientation="vertical",
+    size=200.0,
+    # custom_labels need a stepped scale, so the map tests cover them.
+    custom_labels=[],
+    label_min="a",
+    label_center="b",
+    label_max="c",
+    title="Percent",
+    reverse=True,
+    format="0.0",
+    hide_items=[1],
 )
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",

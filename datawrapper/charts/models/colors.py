@@ -1,7 +1,8 @@
-"""Colors, and the color scales that turn numbers into colors.
+"""Colors, color scales and the legends that explain them.
 
 A table heatmap and a choropleth map save their color scale in nearly the same
-shape. :class:`ColorScale` holds what the two have in common.
+shape, and so do their color legends. :class:`ColorScale` and
+:class:`ColorLegend` hold what the two have in common.
 """
 
 import math
@@ -32,6 +33,9 @@ ColorInterpolation = Literal[
 
 #: How a stepped scale picks where one color ends and the next starts
 ColorStops = Literal["equidistant", "quantiles", "pretty", "natural", "custom"]
+
+#: How a legend is labelled
+LegendLabels = Literal["ranges", "ruler", "custom"]
 
 #: Passed when checking values read from Datawrapper, which are kept as they are.
 FROM_DATAWRAPPER = {"saved": True}
@@ -180,6 +184,25 @@ def read_number(reader: SettingsReader, key: str) -> float | None:
         except ValueError:
             return None
     return number if math.isfinite(number) else None
+
+
+def read_size(reader: SettingsReader, key: str) -> float | None:
+    """Read a saved size, which has to be above zero.
+
+    Args:
+        reader: The settings that hold the size.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The size, or ``None`` when the saved value is not a number above zero.
+
+    Examples:
+        >>> reader = SettingsReader({"a": "2", "b": 0})
+        >>> read_size(reader, "a"), read_size(reader, "b")
+        (2.0, None)
+    """
+    number = read_number(reader, key)
+    return number if number is not None and number > 0 else None
 
 
 def whole(number: float) -> int | float:
@@ -661,4 +684,217 @@ class ColorScale(BaseModel):
             "range_min": read_number(scale, "rangeMin"),
             "range_max": read_number(scale, "rangeMax"),
             "range_center": read_number(scale, "rangeCenter"),
+        }
+
+
+class ColorLegend(BaseModel):
+    """The settings of a color legend that tables and maps share.
+
+    Use :class:`~datawrapper.TableLegend` or
+    :class:`~datawrapper.MapColorLegend`, which add what each one needs.
+
+    Giving ``title`` turns on ``show_title``, and giving any custom label sets
+    ``labels`` to ``custom``, unless you give those yourself.
+
+    Examples:
+        >>> ColorLegend(label_max="More").labels
+        'custom'
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: The width of the legend in pixels
+    size: float | None = Field(
+        default=None,
+        gt=0,
+        allow_inf_nan=False,
+        description="The width of the legend in pixels",
+    )
+
+    #: How the legend is labelled
+    labels: LegendLabels | None = Field(
+        default=None, description="ranges, ruler or custom"
+    )
+
+    #: The labels of the steps of a stepped scale
+    custom_labels: list[str] | None = Field(
+        default=None, description="One label for each step of a stepped scale"
+    )
+
+    #: The label at the low end of a smooth scale
+    label_min: str | None = Field(
+        default=None, description="The label at the low end of a smooth scale"
+    )
+
+    #: The label in the middle of a smooth scale
+    label_center: str | None = Field(
+        default=None, description="The label in the middle of a smooth scale"
+    )
+
+    #: The label at the high end of a smooth scale
+    label_max: str | None = Field(
+        default=None, description="The label at the high end of a smooth scale"
+    )
+
+    #: The heading of the legend
+    title: str | None = Field(default=None, description="The heading of the legend")
+
+    #: Whether to show ``title``
+    show_title: bool | None = Field(
+        default=None, description="Whether to show the title"
+    )
+
+    #: Whether to list the colors from high to low
+    reverse: bool | None = Field(
+        default=None, description="Whether to list the colors from high to low"
+    )
+
+    #: The number format of the labels
+    format: str | None = Field(
+        default=None, description="The number format of the labels, such as 0.0"
+    )
+
+    #: The steps to leave out, counting from 0
+    hide_items: list[int] | None = Field(
+        default=None,
+        description=(
+            "The steps to leave out, counting from 0. Only for custom labels on a "
+            "stepped scale."
+        ),
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_in_partners(cls, data: object) -> object:
+        """Fill in the settings that the given ones need.
+
+        A setting that is given, even as ``None``, is left as it is.
+
+        Args:
+            data: The values the legend is built from.
+
+        Returns:
+            The values, with the needed settings added.
+
+        Examples:
+            >>> ColorLegend(label_max="More").labels
+            'custom'
+        """
+        if not isinstance(data, dict):
+            return data
+        added: InitData = {}
+        if data.get("title") is not None:
+            added["show_title"] = True
+        if any(
+            data.get(name) is not None
+            for name in ("custom_labels", "label_min", "label_center", "label_max")
+        ):
+            added["labels"] = "custom"
+        return {**added, **data}
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, filling in the setting it needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> legend = ColorLegend()
+            >>> legend.title = "Percent"
+            >>> legend.show_title
+            True
+        """
+        super().__setattr__(name, value)
+        if name == "custom_labels" and not value:
+            # Datawrapper's own labels do not count as ones the user chose.
+            if self.labels == "custom" and all(
+                label in (None, default)
+                for label, default in (
+                    (self.label_min, "low"),
+                    (self.label_center, "medium"),
+                    (self.label_max, "high"),
+                )
+            ):
+                super().__setattr__("labels", None)
+            return
+        if value is None:
+            return
+        if name == "title":
+            super().__setattr__("show_title", True)
+        elif name in ("custom_labels", "label_min", "label_center", "label_max"):
+            super().__setattr__("labels", "custom")
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each shared setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set.
+
+        Examples:
+            >>> ColorLegend(hide_items=[0])._saved_values()["hideItems"]
+            [0]
+        """
+        return {
+            "size": None if self.size is None else whole(self.size),
+            "labels": self.labels,
+            "customLabels": None
+            if self.custom_labels is None
+            else list(self.custom_labels),
+            "labelMin": self.label_min,
+            "labelCenter": self.label_center,
+            "labelMax": self.label_max,
+            "title": self.title,
+            "titleEnabled": self.show_title,
+            "reverse": self.reverse,
+            "labelFormat": self.format,
+            "hideItems": None if self.hide_items is None else list(self.hide_items),
+        }
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read the settings of a saved legend that tables and maps share.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a chart fills nothing in.
+
+        Args:
+            data: The legend's dictionary as Datawrapper saves it.
+
+        Returns:
+            The values to build a legend from.
+
+        Examples:
+            >>> ColorLegend.deserialize_model({"size": "200"})["size"]
+            200.0
+        """
+        legend = SettingsReader(data)
+        texts = legend.get_list("customLabels")
+        saved_hidden = legend.get_list("hideItems")
+        hidden = [
+            int(str(item)) for item in saved_hidden or [] if str(item).isdecimal()
+        ]
+        return {
+            "size": read_size(legend, "size"),
+            "labels": read_choice(legend, "labels", get_args(LegendLabels)),
+            "custom_labels": None
+            if texts is None
+            else [text for text in texts if isinstance(text, str)],
+            "label_min": legend.get_str("labelMin"),
+            "label_center": legend.get_str("labelCenter"),
+            "label_max": legend.get_str("labelMax"),
+            "title": legend.get_str("title"),
+            "show_title": legend.get_bool("titleEnabled"),
+            "reverse": legend.get_bool("reverse"),
+            "format": legend.get_str("labelFormat"),
+            "hide_items": None if saved_hidden is None else hidden,
         }

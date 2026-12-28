@@ -116,9 +116,48 @@ chart.update()
 
 To add or take away a color of the scale, assign the whole `colors` list.
 
+Assigning a whole new `color_scale` (or `color_legend`) to a loaded map removes the settings the new object leaves out.
+
+## Legend
+
+Datawrapper shows a key to the colors on its own. Give a `MapColorLegend` to change it. Every setting is optional:
+
+```python
+chart.color_legend = dw.MapColorLegend(title="Percent", position="below", format="0.0")
+```
+
+On a stepped scale you can write your own labels, **one for each step**. With fewer, Datawrapper hides the whole legend without a word, so the library raises an error when you save. With your own labels, `hide_items` leaves steps out of the legend, counting from 0:
+
+```python
+chart.color_scale = dw.MapColorScale(
+    colors=["#feebe2", "#f768a1", "#7a0177"],
+    custom_stops=[4, 5],
+)
+chart.color_legend = dw.MapColorLegend(
+    custom_labels=["Low", "Middle", "High"], hide_items=[0]
+)
+```
+
+With `"pretty"`, `"natural"` or `"quantiles"` boundaries the number of steps drawn can depend on your data, so check the picture.
+
+| Setting | What it does |
+| --- | --- |
+| `enabled` | `False` hides the legend. |
+| `position` | `"above"`, `"below"`, or a corner of the map: `"inside-"` then `"left"`, `"center"` or `"right"`, then `"-top"` or `"-bottom"`, such as `"inside-left-top"`. |
+| `orientation`, `size` | `"horizontal"` or `"vertical"`, and the size in pixels. |
+| `title`, `show_title` | The heading. Without a `title`, a shown heading is the value column's name. |
+| `labels` | `"ranges"`, `"ruler"` (stepped scales) or `"custom"`. |
+| `custom_labels`, `hide_items` | Your own labels for a stepped scale, and the steps to leave out. |
+| `label_min`, `label_center`, `label_max` | Your own labels for a smooth scale. |
+| `format`, `reverse` | The number format of the labels, such as `"0.0"`, and whether to list high to low. |
+
+Categories take their legend text and order from the color scale's `category_labels` and `category_order`.
+
+Older maps save their legend as `legend`. Loading one turns it into the current `legends` setting, as Datawrapper does when it draws it, and saving removes the old one.
+
 ### Settings without a field yet
 
-Legends, place labels, the small inset map and pattern styles have no fields yet. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
+Place labels, the small inset map and pattern styles have no fields yet. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
 
 ## Reference
 

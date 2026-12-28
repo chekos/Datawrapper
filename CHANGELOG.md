@@ -30,7 +30,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   cropping, zoom, size, alignment, borders and text annotations. The key column of a new map is
   sent as text, so leading zeros survive. `color_scale` takes a `MapColorScale` for smooth, stepped and
   category colors, with your own boundaries given as a plain list; `ColorStop` places a color on
-  the scale. Legends, place labels, the inset map and pattern styles have no fields yet; a loaded
+  the scale. `color_legend` takes a `MapColorLegend` for the key: position, size, direction,
+  title, labels, number format and hidden steps. A stepped scale needs one custom label per step.
+  A map that still uses the old `legend` setting has it turned into `legends` when loaded, as
+  Datawrapper does. Place labels, the inset map and pattern styles have no fields yet; a loaded
   map keeps them. `get_chart()` now returns it for choropleth
   maps (#744).
 

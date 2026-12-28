@@ -31,6 +31,7 @@ from typing import Any
 from unittest.mock import Mock, patch
 
 from datawrapper.charts.base import BaseChart
+from datawrapper.charts.models.maps import convert_old_legend
 
 SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 
@@ -236,6 +237,34 @@ def fold_table_spellings(value: Any) -> Any:
     return folded
 
 
+def fold_map_spellings(value: Any) -> Any:
+    """Write a map's old ``legend`` setting the current way.
+
+    ``ChoroplethMap`` saves it as ``legends``, as Datawrapper does when it draws
+    an old map. Tables also have a ``legend``, so only maps are folded.
+
+    Args:
+        value: A chart as ``{"metadata": {...}}``. It is not changed.
+
+    Returns:
+        A copy with the old setting converted, or ``value`` itself when it is not
+        a map with one.
+
+    Example:
+        >>> chart = {"metadata": {"visualize": {"basemap": "x", "legend": {}}}}
+        >>> fold_map_spellings(chart)["metadata"]["visualize"]["legends"]
+        {'color': {'titleEnabled': False}}
+    """
+    try:
+        visualize = value["metadata"]["visualize"]
+        converted = convert_old_legend(visualize) if "basemap" in visualize else None
+    except (KeyError, TypeError):
+        return value
+    if converted is None or converted is visualize:
+        return value
+    return {**value, "metadata": {**value["metadata"], "visualize": converted}}
+
+
 def flatten(value: Any, prefix: str = "") -> dict[str, Any]:
     """Flatten nested data into ``{"a.b.c": leaf}``, ignoring empty containers.
 
@@ -250,7 +279,8 @@ def flatten(value: Any, prefix: str = "") -> dict[str, Any]:
         >>> flatten({"a": {"b": 1}, "c": [1, 2], "d": {}})
         {'a.b': 1.0, 'c': [1.0, 2.0]}
     """
-    value = _normalize(_annotations_as_lists(fold_table_spellings(value)))
+    value = fold_map_spellings(fold_table_spellings(value))
+    value = _normalize(_annotations_as_lists(value))
     out: dict[str, Any] = {}
 
     def walk(node: Any, path: str) -> None:

@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 import datawrapper as dw
 from datawrapper.chart_data import ChartDataReader
+from datawrapper.charts.models.maps import convert_old_legend
 from datawrapper.charts.models.settings import JsonObject
 from tests.utils.roundtrip import build_chart, load_sample, round_trip, sample_names
 
@@ -121,6 +122,10 @@ def test_there_are_twelve_samples() -> None:
 def test_sample_loses_nothing(name: str) -> None:
     """Every setting in every sample is saved as it was."""
     chart, original = load(name)
+    original = {
+        **original,
+        "visualize": convert_old_legend(original["visualize"]),
+    }
     assert lost(original, chart.serialize_model()["metadata"]) == []
 
 
@@ -128,7 +133,7 @@ def test_sample_loses_nothing(name: str) -> None:
 def test_no_visualize_setting_is_added(name: str) -> None:
     """A loaded map gains no new map setting."""
     chart, original = load(name)
-    assert set(saved(chart)) - set(original["visualize"]) <= {
+    assert set(saved(chart)) - set(convert_old_legend(original["visualize"])) <= {
         # Written by every chart class in this library.
         "dark-mode-invert",
         "sharing",
@@ -142,13 +147,10 @@ def test_get_chart_returns_the_map_class() -> None:
     assert CHART_CLASSES["d3-maps-choropleth"] is dw.ChoroplethMap
 
 
-def test_old_map_keeps_its_legend_and_cropping() -> None:
-    """An old map gets no ``legends`` and no ``mapView``."""
+def test_old_map_keeps_its_cropping() -> None:
+    """An old map gets no ``mapView``."""
     chart, _ = load("thuringia-unemployment")
-    visualize = saved(chart)
-    assert "legend" in visualize
-    assert "legends" not in visualize
-    assert "mapView" not in visualize
+    assert "mapView" not in saved(chart)
 
 
 @pytest.mark.parametrize("name", UPLOADED)
@@ -656,3 +658,238 @@ def test_color_scale_can_be_a_dictionary() -> None:
     assert scale_of(chart).stop_count == 2
     with pytest.raises(ValidationError):
         dw.ChoroplethMap(color_scale={"colours": []})
+
+
+#
+# Legend
+#
+
+
+def legend_of(chart: dw.ChoroplethMap) -> dw.MapColorLegend:
+    """Give the color legend of a map that has one.
+
+    Args:
+        chart: The map.
+
+    Returns:
+        Its color legend.
+
+    Examples:
+        >>> legend_of(load("unemployment")[0])  # doctest: +SKIP
+    """
+    assert chart.color_legend is not None
+    return chart.color_legend
+
+
+def written_legend(legend: dw.MapColorLegend) -> JsonObject:
+    """Give the ``legends.color`` a new stepped map with this legend would save.
+
+    Args:
+        legend: The legend.
+
+    Returns:
+        The saved settings.
+
+    Examples:
+        >>> written_legend(dw.MapColorLegend(size=200))
+        {'size': 200}
+    """
+    chart = dw.ChoroplethMap(
+        color_scale=dw.MapColorScale(custom_stops=[5]), color_legend=legend
+    )
+    return saved(chart)["legends"]["color"]
+
+
+def test_a_new_map_writes_no_legend_unless_set() -> None:
+    """No legend is made up, even for an empty one."""
+    assert "legends" not in saved(dw.ChoroplethMap())
+    assert "legends" not in saved(dw.ChoroplethMap(color_legend=dw.MapColorLegend()))
+
+
+def test_legend_settings_are_saved_under_datawrappers_names() -> None:
+    """Each field is written under its Datawrapper name."""
+    legend = dw.MapColorLegend(
+        enabled=True,
+        position="inside-left-top",
+        orientation="vertical",
+        size=170.0,
+        title="Percent",
+        custom_labels=["Low", "High"],
+        reverse=True,
+        format="0.0",
+        hide_items=[1],
+    )
+    assert written_legend(legend) == {
+        "enabled": True,
+        "position": "inside-left-top",
+        "orientation": "vertical",
+        "size": 170,
+        "title": "Percent",
+        "titleEnabled": True,
+        "labels": "custom",
+        "customLabels": ["Low", "High"],
+        "reverse": True,
+        "labelFormat": "0.0",
+        "hideItems": [1],
+    }
+
+
+@pytest.mark.parametrize("hidden", [["0"], [0.5]])
+def test_hidden_items_are_whole_numbers(hidden: list) -> None:
+    """Text and fractions are refused."""
+    with pytest.raises(ValidationError):
+        dw.MapColorLegend(hide_items=hidden)
+
+
+@pytest.mark.parametrize("texts", [["a"], ["a", "b", "c"], []])
+def test_a_stepped_map_needs_one_label_per_step(texts: list[str]) -> None:
+    """With too few, Datawrapper hides the legend."""
+    chart = dw.ChoroplethMap(
+        color_scale=dw.MapColorScale(custom_stops=[5]),
+        color_legend=dw.MapColorLegend(labels="custom", custom_labels=texts),
+    )
+    with pytest.raises(ValueError, match="2 steps"):
+        chart.serialize_model()
+
+
+def test_five_steps_are_expected_when_the_number_is_not_given() -> None:
+    """Datawrapper draws five."""
+    chart = dw.ChoroplethMap(
+        color_scale=dw.MapColorScale(mode="discrete"),
+        color_legend=dw.MapColorLegend(custom_labels=list("abcde")),
+    )
+    assert saved(chart)["legends"]["color"]["customLabels"] == list("abcde")
+
+
+@pytest.mark.parametrize("scale", [None, dw.MapColorScale(mode="continuous")])
+def test_step_labels_are_refused_on_a_smooth_scale(
+    scale: dw.MapColorScale | None,
+) -> None:
+    """A smooth scale has no steps to label."""
+    chart = dw.ChoroplethMap(
+        color_scale=scale, color_legend=dw.MapColorLegend(custom_labels=["a"])
+    )
+    with pytest.raises(ValueError, match="stepped"):
+        chart.serialize_model()
+
+
+def test_a_loaded_map_with_too_few_labels_can_be_saved_until_changed() -> None:
+    """Only what the user changes is checked."""
+    response, csv_data = load_sample("choropleth", "swedish-spring")
+    response["metadata"]["visualize"]["legends"]["color"]["customLabels"] = ["a"]
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.title = "New"
+    assert mocked_update(chart)["visualize"]["legends"]["color"]["customLabels"] == [
+        "a"
+    ]
+    legend_of(chart).custom_labels = ["a", "b"]
+    with pytest.raises(ValueError, match="4 steps"):
+        chart.serialize_model()
+
+
+def test_changing_the_steps_of_a_loaded_map_checks_the_labels() -> None:
+    """A new number of steps needs new labels."""
+    chart, _ = load("swedish-spring")
+    scale_of(chart).custom_stops = [150]
+    with pytest.raises(ValueError, match="2 steps"):
+        mocked_update(chart)
+
+
+@pytest.mark.parametrize("name", SAMPLES)
+def test_sample_legend_survives_repeated_updates(name: str) -> None:
+    """Two saves of an untouched map send the same legends, with no removal."""
+    chart, original = load(name)
+    expected = convert_old_legend(original["visualize"])["legends"]
+    first = mocked_update(chart)["visualize"]
+    second = mocked_update(chart)["visualize"]
+    assert first["legends"] == second["legends"] == expected
+
+
+def test_old_legend_is_read_and_converted() -> None:
+    """The old setting is saved as ``legends``, and removed once."""
+    chart, original = load("thuringia-unemployment")
+    legend = legend_of(chart)
+    assert legend.position == "inside-right-top"
+    assert legend.show_title is True
+    assert legend.title == original["visualize"]["legend"]["title"]
+
+    first = mocked_update(chart)["visualize"]
+    color = first["legends"]["color"]
+    assert first["legend"] is None
+    assert (color["offsetX"], color["offsetY"]) == (0, 0)
+    assert "offsetTop" not in color
+    assert "legend" not in mocked_update(chart)["visualize"]
+
+
+def test_a_failed_save_removes_the_old_legend_next_time() -> None:
+    """The removal is not forgotten."""
+    chart, _ = load("thuringia-unemployment")
+    client = Mock()
+    client._access_token = "test-token"
+    client.update_chart.side_effect = [RuntimeError("timeout"), None]
+    chart._client = client
+    with pytest.raises(RuntimeError):
+        chart.update()
+    chart.update()
+    assert client.update_chart.call_args.kwargs["metadata"]["visualize"]["legend"] is (
+        None
+    )
+
+
+@pytest.mark.parametrize(
+    ("old", "expected"),
+    [
+        ({"position": "mt"}, "above"),
+        ({"position": "mb"}, "below"),
+        ({"position": "br"}, "inside-right-bottom"),
+        ({"position": "elsewhere"}, "above"),
+        ({}, None),
+    ],
+)
+def test_old_positions(old: JsonObject, expected: str | None) -> None:
+    """Old position names become the new ones."""
+    new = convert_old_legend({"legend": old})
+    assert new["legends"]["color"].get("position") == expected
+
+
+def test_current_legends_win_over_an_old_one() -> None:
+    """Datawrapper converts only when ``legends`` is missing."""
+    visualize: JsonObject = {"legend": {"position": "mb"}, "legends": {}}
+    assert convert_old_legend(visualize) is visualize
+
+
+def test_a_legend_that_is_off_is_read_and_kept() -> None:
+    """``enabled: false`` survives, and can be turned on."""
+    response, csv_data = load_sample("choropleth", "unemployment")
+    response["metadata"]["visualize"]["legends"]["color"]["enabled"] = False
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    assert legend_of(chart).enabled is False
+    assert saved(chart)["legends"]["color"]["enabled"] is False
+    legend_of(chart).enabled = True
+    assert mocked_update(chart)["visualize"]["legends"]["color"]["enabled"] is True
+
+
+def test_clearing_a_legend_setting_sends_null() -> None:
+    """The others stay."""
+    chart, _ = load("unemployment")
+    legend_of(chart).size = None
+    color = mocked_update(chart)["visualize"]["legends"]["color"]
+    assert color["size"] is None
+    assert color["position"] == "inside-right-top"
+    assert "size" not in mocked_update(chart)["visualize"]["legends"]["color"]
+
+
+@pytest.mark.parametrize("new", [None, dw.MapColorLegend(position="below")])
+def test_replacing_the_legend_removes_what_is_left_out(
+    new: dw.MapColorLegend | None,
+) -> None:
+    """Settings without a field stay."""
+    chart, _ = load("unemployment")
+    chart.color_legend = new
+    legends = mocked_update(chart)["visualize"]["legends"]
+    assert legends["color"]["title"] is None
+    assert legends["color"]["position"] == (None if new is None else "below")
+    assert legends["color"]["offsetX"] == 10
+    assert legends["combined"] == {"orientation": "horizontal"}

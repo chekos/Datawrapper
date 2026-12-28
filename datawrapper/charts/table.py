@@ -32,6 +32,7 @@ from .base import BaseChart, JsonObject
 from .models.colors import (
     FROM_DATAWRAPPER,
     ColorInterpolation,
+    ColorLegend,
     ColorScale,
     ColorScaleMode,
     ColorStop,
@@ -42,8 +43,8 @@ from .models.colors import (
     read_color,
     read_color_map,
     read_number,
+    read_size,
     text_color,
-    whole,
 )
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
 from .models.transforms import Transform
@@ -196,9 +197,6 @@ HeatmapStops = ColorStops
 #: Where the legend sits
 LegendPosition = Literal["above", "below"]
 
-#: How the legend is labelled
-LegendLabels = Literal["ranges", "ruler", "custom"]
-
 #: What old charts call the legend positions.
 _OLD_POSITIONS = {"mt": "above", "mb": "below"}
 
@@ -329,25 +327,6 @@ def _saved_form(name: str, value: object) -> object:
     if name in ("height", "line_width") and isinstance(value, float):
         return int(value) if value.is_integer() else value
     return value
-
-
-def _read_size(reader: SettingsReader, key: str) -> float | None:
-    """Read a saved size, which has to be above zero.
-
-    Args:
-        reader: The settings that hold the size.
-        key: The setting's name in Datawrapper's JSON.
-
-    Returns:
-        The size, or ``None`` when the saved value is not a number above zero.
-
-    Examples:
-        >>> reader = SettingsReader({"a": "2", "b": 0})
-        >>> _read_size(reader, "a"), _read_size(reader, "b")
-        (2.0, None)
-    """
-    number = read_number(reader, key)
-    return number if number is not None and number > 0 else None
 
 
 def _complete_category_colors(
@@ -1173,7 +1152,7 @@ class _MiniChart(BaseModel):
         chart = SettingsReader(data)
         return {
             "title": chart.get_str("title"),
-            "height": _read_size(chart, "height"),
+            "height": read_size(chart, "height"),
             "color": read_color(chart, "color"),
             "range_min": read_number(chart, "rangeMin"),
             "range_max": read_number(chart, "rangeMax"),
@@ -1265,7 +1244,7 @@ class MiniLine(_MiniChart):
         chart = SettingsReader(data)
         return {
             **super().deserialize_model(data),
-            "line_width": _read_size(chart, "stroke"),
+            "line_width": read_size(chart, "stroke"),
             "area": chart.get_bool("area"),
             "first_dot": chart.get_bool("dotFirst"),
             "last_dot": chart.get_bool("dotLast"),
@@ -1772,7 +1751,7 @@ class TableHeatmap(ColorScale):
         }
 
 
-class TableLegend(BaseModel):
+class TableLegend(ColorLegend):
     """The color legend of a table's heatmap.
 
     Give one to ``TableChart(legend=...)`` to show it. It only shows when a
@@ -1790,147 +1769,16 @@ class TableLegend(BaseModel):
     raises. ``ruler`` labels are for stepped scales.
 
     Giving ``title`` turns on ``show_title``, and giving any custom label sets
-    ``labels`` to ``custom``, unless you give those yourself.
+    ``labels`` to ``custom``, unless you give those yourself. The other settings
+    are those of :class:`~datawrapper.charts.models.colors.ColorLegend`.
 
     Examples:
         >>> TableLegend(title="Percent").show_title
         True
     """
 
-    model_config = ConfigDict(
-        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
-    )
-
     #: Where the legend sits
     position: LegendPosition | None = Field(default=None, description="above or below")
-
-    #: The width of the legend in pixels
-    size: float | None = Field(
-        default=None,
-        gt=0,
-        allow_inf_nan=False,
-        description="The width of the legend in pixels",
-    )
-
-    #: How the legend is labelled
-    labels: LegendLabels | None = Field(
-        default=None, description="ranges, ruler or custom"
-    )
-
-    #: The labels of the steps of a stepped scale
-    custom_labels: list[str] | None = Field(
-        default=None, description="One label for each step of a stepped scale"
-    )
-
-    #: The label at the low end of a smooth scale
-    label_min: str | None = Field(
-        default=None, description="The label at the low end of a smooth scale"
-    )
-
-    #: The label in the middle of a smooth scale
-    label_center: str | None = Field(
-        default=None, description="The label in the middle of a smooth scale"
-    )
-
-    #: The label at the high end of a smooth scale
-    label_max: str | None = Field(
-        default=None, description="The label at the high end of a smooth scale"
-    )
-
-    #: The heading of the legend
-    title: str | None = Field(default=None, description="The heading of the legend")
-
-    #: Whether to show ``title``
-    show_title: bool | None = Field(
-        default=None, description="Whether to show the title"
-    )
-
-    #: Whether to list the colors from high to low
-    reverse: bool | None = Field(
-        default=None, description="Whether to list the colors from high to low"
-    )
-
-    #: The number format of the labels
-    format: str | None = Field(
-        default=None, description="The number format of the labels, such as 0.0"
-    )
-
-    #: The steps to leave out, counting from 0
-    hide_items: list[int] | None = Field(
-        default=None,
-        description=(
-            "The steps to leave out, counting from 0. Only for custom labels on a "
-            "stepped scale."
-        ),
-    )
-
-    @model_validator(mode="before")
-    @classmethod
-    def _fill_in_partners(cls, data: object) -> object:
-        """Fill in the settings that the given ones need.
-
-        A setting that is given, even as ``None``, is left as it is.
-
-        Args:
-            data: The values the legend is built from.
-
-        Returns:
-            The values, with the needed settings added.
-
-        Examples:
-            >>> TableLegend(label_max="More").labels
-            'custom'
-        """
-        if not isinstance(data, dict):
-            return data
-        added: InitData = {}
-        if data.get("title") is not None:
-            added["show_title"] = True
-        if any(
-            data.get(name) is not None
-            for name in ("custom_labels", "label_min", "label_center", "label_max")
-        ):
-            added["labels"] = "custom"
-        return {**added, **data}
-
-    def __setattr__(self, name: str, value: object) -> None:
-        """Set a field, filling in the setting it needs.
-
-        Args:
-            name: The name of the field.
-            value: Its new value.
-
-        Returns:
-            None.
-
-        Raises:
-            ValidationError: If the value is not one the field takes.
-
-        Examples:
-            >>> legend = TableLegend()
-            >>> legend.title = "Percent"
-            >>> legend.show_title
-            True
-        """
-        super().__setattr__(name, value)
-        if name == "custom_labels" and not value:
-            # Datawrapper's own labels do not count as ones the user chose.
-            if self.labels == "custom" and all(
-                label in (None, default)
-                for label, default in (
-                    (self.label_min, "low"),
-                    (self.label_center, "medium"),
-                    (self.label_max, "high"),
-                )
-            ):
-                super().__setattr__("labels", None)
-            return
-        if value is None:
-            return
-        if name == "title":
-            super().__setattr__("show_title", True)
-        elif name in ("custom_labels", "label_min", "label_center", "label_max"):
-            super().__setattr__("labels", "custom")
 
     def _saved_values(self) -> dict[str, JsonValue]:
         """Give each setting in the form Datawrapper saves it in.
@@ -1943,22 +1791,7 @@ class TableLegend(BaseModel):
             >>> TableLegend(hide_items=[0])._saved_values()["hideItems"]
             [0]
         """
-        return {
-            "position": self.position,
-            "size": None if self.size is None else whole(self.size),
-            "labels": self.labels,
-            "customLabels": None
-            if self.custom_labels is None
-            else list(self.custom_labels),
-            "labelMin": self.label_min,
-            "labelCenter": self.label_center,
-            "labelMax": self.label_max,
-            "title": self.title,
-            "titleEnabled": self.show_title,
-            "reverse": self.reverse,
-            "labelFormat": self.format,
-            "hideItems": None if self.hide_items is None else list(self.hide_items),
-        }
+        return {"position": self.position, **super()._saved_values()}
 
     @staticmethod
     def _defaults() -> JsonObject:
@@ -2037,30 +1870,12 @@ class TableLegend(BaseModel):
             >>> TableLegend.deserialize_model({"position": "mb"})["position"]
             'below'
         """
-        legend = SettingsReader(data)
-        position = legend.get_str("position")
+        position = SettingsReader(data).get_str("position")
         if position is not None:
             position = _OLD_POSITIONS.get(position, position)
-        texts = legend.get_list("customLabels")
-        saved_hidden = legend.get_list("hideItems")
-        hidden = [
-            int(str(item)) for item in saved_hidden or [] if str(item).isdecimal()
-        ]
         return {
+            **super().deserialize_model(data),
             "position": position if position in get_args(LegendPosition) else None,
-            "size": _read_size(legend, "size"),
-            "labels": read_choice(legend, "labels", get_args(LegendLabels)),
-            "custom_labels": None
-            if texts is None
-            else [text for text in texts if isinstance(text, str)],
-            "label_min": legend.get_str("labelMin"),
-            "label_center": legend.get_str("labelCenter"),
-            "label_max": legend.get_str("labelMax"),
-            "title": legend.get_str("title"),
-            "show_title": legend.get_bool("titleEnabled"),
-            "reverse": legend.get_bool("reverse"),
-            "format": legend.get_str("labelFormat"),
-            "hide_items": None if saved_hidden is None else hidden,
         }
 
 
