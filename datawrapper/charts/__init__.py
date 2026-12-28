@@ -88,6 +88,7 @@ from .models.range_annotations import (
 )
 from .models.regions import RegionReport
 from .models.symbols import (
+    MapArrowStyle,
     MapSizeLegend,
     MapSymbolStroke,
 )
@@ -185,6 +186,7 @@ __all__ = (
     "LineValueLabel",
     "LineWidth",
     "Logo",
+    "MapArrowStyle",
     "MapColorLegend",
     "MapColorScale",
     "MapInset",

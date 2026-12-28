@@ -138,6 +138,35 @@ chart = SymbolMap(
 )
 ```
 
+## Arrows
+
+`symbol_shape="arrow"` draws one arrow for each row. The `size_column` gives its
+length and direction: up for numbers above zero, in `symbol_color`, and down for
+numbers below zero, in `symbol_color_negative`. A new arrow map needs a
+`size_column`, because Datawrapper otherwise picks a column of numbers by itself.
+
+```python
+from datawrapper import MapArrowStyle, MapSizeLegend, SymbolMap
+
+chart = SymbolMap(
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    size_column="swing",
+    symbol_shape="arrow",
+    symbol_color="#1d81a2",
+    symbol_color_negative="#c71e1d",
+    arrows=MapArrowStyle(angle_type="opposite", opposed_angle=25),
+    size_legend=MapSizeLegend(positive_title="Gained", negative_title="Lost"),
+)
+```
+
+Arrows ignore the color column, the color scale and legend, and clustering.
+
+The newest Datawrapper maps draw an arrow size legend and no arrows unless the
+legend holds both headings, so the library saves both, as empty text where you
+give none.
+
 ## Maps made by older versions of Datawrapper
 
 A map saved long ago can still use settings Datawrapper has since renamed. It

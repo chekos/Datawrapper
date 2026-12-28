@@ -25,6 +25,7 @@ import pytest
 from pydantic import BaseModel
 
 from datawrapper import (
+    MapArrowStyle,
     MapColorLegend,
     MapColorScale,
     MapInset,
@@ -274,6 +275,9 @@ CLASS_VALUE_OVERRIDES[("SymbolMap", "size_legend")] = MapSizeLegend(
     show_values=False,
     positive_title="Up",
     negative_title="Down",
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "arrows")] = MapArrowStyle(
+    angle_type="opposite", opposed_angle=25.0, symmetric_angle=40.0
 )
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",

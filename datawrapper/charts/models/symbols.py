@@ -54,6 +54,52 @@ MapSizeLegendTitlePosition = Literal["left", "above", "below"]
 MapSizeLegendLabelPosition = Literal["right", "below"]
 
 
+#: Whether arrows lean the same way up and down, or point to opposite sides
+MapArrowAngleType = Literal["symmetric", "opposite"]
+
+
+class MapArrowStyle(SavedSection):
+    """How the arrows of a symbol map lean.
+
+    Give one to ``SymbolMap(symbol_shape="arrow", arrows=...)``. A setting left
+    as ``None`` is not saved. ``angle_type`` is ``symmetric`` (arrows for numbers
+    above and below zero lean to mirrored sides) or ``opposite`` (they point
+    opposite ways). ``symmetric_angle`` is the angle, in degrees, of
+    ``symmetric`` arrows and ``opposed_angle`` that of ``opposite`` ones.
+
+    Examples:
+        >>> MapArrowStyle(angle_type="opposite", opposed_angle=25).opposed_angle
+        25.0
+    """
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "angle_type": KeptSetting(
+            read_one_of(MapArrowAngleType), ("arrow-angle-type",)
+        ),
+        "opposed_angle": KeptSetting(read_amount, ("arrow-opposed-angle",)),
+        "symmetric_angle": KeptSetting(read_amount, ("arrow-symmetric-angle",)),
+    }
+
+    #: How arrows for numbers above and below zero relate
+    angle_type: MapArrowAngleType | None = Field(
+        default=None, description="symmetric or opposite"
+    )
+
+    #: The angle of ``opposite`` arrows, in degrees
+    opposed_angle: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The angle of opposite arrows, in degrees",
+    )
+
+    #: The angle of ``symmetric`` arrows, in degrees
+    symmetric_angle: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The angle of symmetric arrows, in degrees",
+    )
+
+
 class MapSymbolStroke(SavedSection):
     """The outline around each symbol of a symbol map.
 
