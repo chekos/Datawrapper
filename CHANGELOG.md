@@ -18,7 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   cropping, zoom, size, alignment, borders and text annotations. The key column of a new map is
   sent as text, so leading zeros survive. `color_scale` takes a `MapColorScale` for smooth, stepped and
   category colors, with your own boundaries given as a plain list; `ColorStop` places a color on
-  the scale. `color_legend` takes a `MapColorLegend` for the key: position, size, direction,
+  the scale, and `exclude_from_key` leaves categories out of the key. `color_legend` takes a `MapColorLegend` for the key: position, size, direction,
   title, labels, number format and hidden steps. A stepped scale needs one custom label per step.
   A map that still uses an old saved form (`legend`, `map-key-position`, `gradient`, or a
   tooltip saved with `fields`) has it turned into the current one when loaded, as Datawrapper
@@ -43,6 +43,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   longitude, size, color and address columns, tooltips, cropping, zoom, size, alignment,
   borders and text annotations.
   It also sets the symbols' shape, color, opacity and size, and their outline (`MapSymbolStroke`).
+  Symbols can be colored by data with `MapColorScale` and `MapColorLegend`, and `MapColorScale`
+  has a new `exclude_from_key` setting.
 
   A symbol map saved with Datawrapper's older settings (radii, cluster settings,
   color key) has them converted when it is loaded, as Datawrapper does when it

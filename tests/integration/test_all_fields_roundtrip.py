@@ -195,6 +195,7 @@ CLASS_VALUE_OVERRIDES[("ChoroplethMap", "color_scale")] = MapColorScale(
     category_colors={"p": "#c71e1d", "q": 2},
     category_order=["q", "p"],
     category_labels={"p": "Pea"},
+    exclude_from_key=["q"],
 )
 CLASS_VALUE_OVERRIDES[("ChoroplethMap", "color_legend")] = MapColorLegend(
     enabled=False,

@@ -410,7 +410,8 @@ class MapColorScale(ColorScale):
     **Categories.** A value column of text gets one color for each kind of text,
     whatever ``mode`` says. ``category_colors`` gives the color of each, as text
     or a palette number, ``category_order`` the order they are listed in, and
-    ``category_labels`` the text shown for each. A category with no color of its
+    ``category_labels`` the text shown for each, and ``exclude_from_key`` names the
+    ones to leave out of the legend. A category with no color of its
     own takes one from a list in the chart's theme, and ``category_palette``
     picks which list.
 
@@ -461,6 +462,11 @@ class MapColorScale(ColorScale):
     #: The text shown for each category
     category_labels: dict[str, str] | None = Field(
         default=None, description="The text shown for each category"
+    )
+
+    #: The categories left out of the legend
+    exclude_from_key: list[str] | None = Field(
+        default=None, description="The categories to leave out of the legend"
     )
 
     #: The boundary settings as read from Datawrapper, which are not checked
@@ -533,12 +539,16 @@ class MapColorScale(ColorScale):
         labels: dict[str, JsonValue] | None = None
         if self.category_labels is not None:
             labels = {name: label for name, label in self.category_labels.items()}
+        hidden: list[JsonValue] | None = None
+        if self.exclude_from_key is not None:
+            hidden = [name for name in self.exclude_from_key]
         return {
             **values,
             "map": colors,
             "palette": self.category_palette,
             "categoryOrder": order,
             "categoryLabels": labels,
+            "excludeFromKey": hidden,
         }
 
     def write(self, section: JsonObject) -> None:
@@ -610,6 +620,11 @@ class MapColorScale(ColorScale):
             if isinstance(label, str)
         }
         palette = read_number(scale, "palette")
+        hidden = [
+            name
+            for name in scale.get_list("excludeFromKey") or []
+            if isinstance(name, str)
+        ]
         return {
             **super().deserialize_model(data),
             "category_palette": int(palette)
@@ -621,6 +636,7 @@ class MapColorScale(ColorScale):
             "category_colors": read_color_map(scale, "map") or None,
             "category_order": order or None,
             "category_labels": labels or None,
+            "exclude_from_key": hidden or None,
         }
 
 

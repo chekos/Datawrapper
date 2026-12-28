@@ -44,6 +44,9 @@ class SymbolMap(MapBase):
     ``fixed_size`` wide and ``max_size`` does nothing. With one, the symbol of the
     largest number is ``max_size`` wide and ``fixed_size`` does nothing.
 
+    ``color_scale`` and ``color_legend`` color the symbols by ``color_column``.
+    Arrows use neither.
+
     A setting left as ``None`` is not saved, so Datawrapper uses its own
     default. Settings the class has no field for are kept as they are when a map
     is loaded and saved.
