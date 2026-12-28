@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "datawrapper"
 dynamic = ["version"]
-requires-python = ">=3.10.0"
+requires-python = ">=3.11"
 dependencies = [
     "chardet<6",  # needed by clevercsv; requests warns on import with chardet 6 or newer
     "clevercsv>=0.8.5",
@@ -26,10 +26,10 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "License :: OSI Approved :: MIT License",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
@@ -80,10 +80,10 @@ docs = [
 # The minimum versions above, and the two rules below, stop uv from moving one
 # tool far backwards in order to move another one forwards.
 [tool.uv]
-# docutils before 0.23.1 has two security holes. Current Sphinx releases for
-# Python 3.10 to 3.12, and myst-parser 4, say they do not support 0.23 yet, so
-# this overrides their limit. `make docs-check` shows whether that still works.
-# Remove once they allow it.
+# docutils before 0.23.1 has two security holes. The Sphinx releases locked for
+# Python 3.11 and 3.12 (9.0 and 9.1) say they do not support 0.23 yet, so this
+# overrides their limit. `make docs-check` shows whether that still works.
+# Remove once they allow it, or once Python 3.13 is the oldest we support.
 override-dependencies = ["docutils>=0.23.1"]
 # virtualenv before 21.14.9 has several security holes. Without this limit, an
 # update to one of its dependencies can move virtualenv back to an old release.
@@ -157,7 +157,7 @@ ignore = [
     "RUF001",  # Allow for curly quotes
     "RUF003",  # Allow for dashes in comments
     "RUF005",  # Allow for adding lists
-    "UP042",   # The package supports Python 3.10, which has no StrEnum
+    "UP042",   # Moving to StrEnum would change what str() of an enum member returns
 ]
 
 [tool.ruff.lint.flake8-annotations]
@@ -201,7 +201,7 @@ known_first_party = ["live_harness", "live_check_defaults"]
 DEP002 = ["chardet"]
 
 [tool.ty.environment]
-python-version = "3.10"
+python-version = "3.11"
 
 [tool.ty.src]
 include = ["datawrapper"]

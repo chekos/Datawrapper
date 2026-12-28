@@ -8,6 +8,7 @@ are only checked, never run. The tests skip when ``ty`` is not installed.
 import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -156,11 +157,6 @@ def output_of(result: subprocess.CompletedProcess[str]) -> str:
 
 def test_configured_rules_are_the_ones_covered() -> None:
     """Fail when a rule is added to or removed from pyproject.toml untested."""
-    try:
-        import tomllib
-    except ModuleNotFoundError:  # Python 3.10 has no tomllib; pytest brings tomli.
-        import tomli as tomllib
-
     config = tomllib.loads((ROOT / "pyproject.toml").read_text())
     configured = set(config["tool"]["ty"]["rules"])
     assert configured == set(INVALID) == set(VALID)
