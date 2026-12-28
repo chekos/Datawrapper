@@ -1779,3 +1779,13 @@ def test_clearing_zoom_under_a_flat_inset_is_refused() -> None:
     chart.zoomable = None
     with pytest.raises(ValueError, match="flat inset"):
         mocked_update(chart)
+
+
+def test_switching_patterns_off_and_dropping_the_column_is_saved() -> None:
+    """The check does not count an "enabled" that this save removes."""
+    chart, _ = load("passport-power")
+    patterns_of(chart).enabled = None
+    chart.pattern_column = None
+    metadata = mocked_update(chart)
+    assert metadata["visualize"]["patterns"]["enabled"] is None
+    assert metadata["axes"]["pattern"] is None

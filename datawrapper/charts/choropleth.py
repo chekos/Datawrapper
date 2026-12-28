@@ -757,7 +757,8 @@ class ChoroplethMap(BaseChart):
             if patterns:
                 visualize["patterns"] = patterns
             if not self._noting:
-                self._check_patterns(patterns)
+                remaining = SettingsReader(self._after_removals(visualize))
+                self._check_patterns(remaining.section("patterns").as_dict())
 
         if self.pattern_legend is not None:
             saved_legends = visualize.get("legends")
