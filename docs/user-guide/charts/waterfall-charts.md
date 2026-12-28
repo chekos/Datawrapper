@@ -32,38 +32,9 @@ chart.create()
 
 ## A detailed example
 
-This example follows the layout of the "German population" sample, a chart Datawrapper published (published chart `Nxpou`, [datawrapper.dwcdn.net/Nxpou/5/](https://datawrapper.dwcdn.net/Nxpou/5/)). Each row after the first is a change, and the first row (2023) is the starting value. The chart draws the changes as steps, in custom colors with a custom padding between the columns, and fixes the top of the y axis.
+This example recreates [a waterfall chart published by Datawrapper](https://datawrapper.dwcdn.net/Nxpou/5/) about Germany's population. The first row (2023) is the starting value and each row after it is a change. The chart draws the changes as steps with a total at the end, uses its own colors for increases, decreases and totals, fixes the top of the y axis and adds text notes and shaded ranges.
 
-<iframe title="Germany's population is growing thanks to immigration" aria-label="Waterfall chart" id="datawrapper-chart-SPEj4" src="https://datawrapper.dwcdn.net/SPEj4/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-df = pd.DataFrame(
-    {
-        "what": ["2023", "Births", "Deaths", "Arrivals", "Departures"],
-        "value": [83446248, 677117, -1007758, 1694192, -1264009],
-    }
-)
-
-chart = dw.WaterfallChart(
-    title="Germany's population is growing thanks to immigration",
-    data=df,
-    # The table holds changes, not running totals
-    data_format="differences",
-    # Colors for the total, up and down columns
-    color_total="#8F9595",
-    color_positive="#1f6d9c",
-    color_negative="#fa8c00",
-    # Space between the columns
-    bar_padding=25,
-    # Fix the top of the y axis
-    custom_range_y=["", 85100000],
-    # Hide the grid
-    y_grid="off",
-)
-chart.create()
+```{gallery-example} waterfall/german-population
 ```
 
 ## The data

@@ -57,6 +57,12 @@ DEFAULT_PNG_DIR = Path(tempfile.gettempdir()) / "example-pngs"
 PNG_WIDTH = 700
 
 CODE_BLOCK = re.compile(r"^```python\s*$\n(.*?)^```", re.S | re.M)
+# A block on the page, or the directive that shows a gallery example's file.
+EXAMPLE = re.compile(
+    rf"{CODE_BLOCK.pattern}|^```\{{gallery-example\}}[ \t]+([\w-]+/[\w-]+)\s*$",
+    re.S | re.M,
+)
+EXAMPLES_FOLDER = Path("docs") / "gallery" / "examples"
 
 
 class ExampleError(Exception):
@@ -114,18 +120,22 @@ def page_path(checkout: Path, page: str) -> Path:
     return path
 
 
-def extract_example(text: str, heading: str) -> str:
-    r"""Take the first Python block under a heading of a docs page.
+def extract_example(text: str, heading: str, checkout: Path = ROOT) -> str:
+    r"""Take the first example under a heading of a docs page.
+
+    That is a Python block, or the file named by a ``gallery-example`` directive.
 
     Args:
         text: The Markdown text of the page.
         heading: The second-level heading, such as ``"A simple example"``.
+        checkout: The repository folder that holds the gallery examples.
 
     Returns:
-        The Python source of the first block in that section.
+        The Python source of the first example in that section.
 
     Raises:
-        ExampleError: If the page has no such heading or no Python block under it.
+        ExampleError: If the page has no such heading or no Python block under it,
+            or names a gallery example that does not exist.
 
     Example:
         >>> page = "## A simple example\n\n```python\nx = 1\n```\n\n## Next\n"
@@ -144,10 +154,16 @@ def extract_example(text: str, heading: str) -> str:
     following = re.search(r"^## ", section, re.M)
     if following:
         section = section[: following.start()]
-    block = CODE_BLOCK.search(section)
-    if not block:
+    found = EXAMPLE.search(section)
+    if not found:
         raise ExampleError(f'The "{heading}" section has no Python block.')
-    return block.group(1)
+    block, key = found.groups()
+    if key is None:
+        return block
+    path = checkout / EXAMPLES_FOLDER / f"{key}.py"
+    if not path.is_file():
+        raise ExampleError(f"There is no gallery example {key} in {checkout}")
+    return path.read_text(encoding="utf-8")
 
 
 def prepare_code(code: str, *, reuse_id: str | None, throwaway: bool) -> str:
@@ -276,6 +292,7 @@ def make_simple(
     name: str,
     png_dir: Path,
     reuse_id: str | None,
+    checkout: Path = ROOT,
 ) -> ExampleResult:
     """Run the simple example, publish the chart and save its picture.
 
@@ -288,6 +305,7 @@ def make_simple(
         name: The page name, used for the picture's file name.
         png_dir: Where to save the picture.
         reuse_id: The id of an existing chart to update, or ``None``.
+        checkout: The repository folder that holds the gallery examples.
 
     Returns:
         The chart's id, address, embed codes and picture.
@@ -297,7 +315,7 @@ def make_simple(
         LiveError: If the budget is used up or Datawrapper refuses.
     """
     code = prepare_code(
-        extract_example(text, SIMPLE), reuse_id=reuse_id, throwaway=False
+        extract_example(text, SIMPLE, checkout), reuse_id=reuse_id, throwaway=False
     )
     live.require_confirmed("run the example")
     if not reuse_id:
@@ -322,7 +340,11 @@ def make_simple(
 
 
 def make_detailed(
-    live: live_harness.LiveSession, text: str, name: str, png_dir: Path
+    live: live_harness.LiveSession,
+    text: str,
+    name: str,
+    png_dir: Path,
+    checkout: Path = ROOT,
 ) -> ExampleResult:
     """Run the detailed example as a throwaway chart and save its picture.
 
@@ -334,6 +356,7 @@ def make_detailed(
         text: The Markdown text of the page.
         name: The page name, used for the picture's file name.
         png_dir: Where to save the picture.
+        checkout: The repository folder that holds the gallery examples.
 
     Returns:
         The chart's id and picture (no address or embed: it is deleted).
@@ -342,7 +365,9 @@ def make_detailed(
         ExampleError: If the example cannot be run.
         LiveError: If the budget is used up or Datawrapper refuses.
     """
-    code = prepare_code(extract_example(text, DETAILED), reuse_id=None, throwaway=True)
+    code = prepare_code(
+        extract_example(text, DETAILED, checkout), reuse_id=None, throwaway=True
+    )
     live.require_confirmed("run the detailed example")
     live.reserve_chart()
     namespace: dict[str, object] = {}
@@ -457,9 +482,9 @@ def main(
         text = page_path(args.checkout, args.page).read_text(encoding="utf-8")
         name = args.page.removesuffix(".md")
         # Check the code can be found before any chart is made.
-        extract_example(text, SIMPLE)
+        extract_example(text, SIMPLE, args.checkout)
         if args.detailed:
-            extract_example(text, DETAILED)
+            extract_example(text, DETAILED, args.checkout)
     except ExampleError as error:
         print(f"error: {error}")
         return 1
@@ -468,9 +493,15 @@ def main(
         with live_harness.LiveSession(
             budget=max(1, new_charts), transport=transport, confirmed=args.yes
         ) as live:
-            results.append(make_simple(live, text, name, args.png_dir, args.reuse_id))
+            results.append(
+                make_simple(
+                    live, text, name, args.png_dir, args.reuse_id, args.checkout
+                )
+            )
             if args.detailed:
-                results.append(make_detailed(live, text, name, args.png_dir))
+                results.append(
+                    make_detailed(live, text, name, args.png_dir, args.checkout)
+                )
     except live_harness.LiveError as error:
         return live_harness.report_error(error)
     except ExampleError as error:

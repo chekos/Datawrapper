@@ -34,77 +34,9 @@ The chart this code makes:
 
 ## A detailed example
 
-This example is based on [Datawrapper's own range plot example](https://www.datawrapper.de/docs/how-to-create-a-range-plot). It shows what women and men earn at each level of education in the United States. It fixes the ends of the axis, puts a grid line every 20,000 dollars, shortens the numbers (`0a` writes 20,000 as 20k), colors each line from the start color to the end color, labels both ends of every line, and adds a note placed by the row it belongs to.
+This example recreates [a range plot published by Datawrapper](https://datawrapper.dwcdn.net/gnL2p/3/) about what women and men earn at each level of education in the United States. It fixes the ends of the axis, puts a grid line every 20,000 dollars, shortens the numbers (`0a` writes 20,000 as 20k), colors each line from the start color to the end color, labels both ends of every line, shades a range of the axis and adds a note placed by the row it belongs to.
 
-<iframe title="The higher the degree, the higher the pay gap – up to a Master's" aria-label="Range Plot" id="datawrapper-chart-7v9F1" src="https://datawrapper.dwcdn.net/7v9F1/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-df = pd.DataFrame(
-    {
-        "Highest degree": [
-            "Less Than 9th Grade",
-            "9th to 12th (no degree)",
-            "High School",
-            "Some college, no degree",
-            "Associate Degree",
-            "Bachelor's Degree",
-            "Master's Degree",
-            "Doctorate Degree",
-        ],
-        "Women": [29100, 32950, 41760, 47550, 51320, 77940, 91090, 128700],
-        "Men": [43350, 49470, 63070, 70920, 76050, 111800, 144400, 163500],
-    }
-)
-
-chart = dw.RangePlot(
-    title="The higher the degree, the higher the pay gap – up to a Master's",
-    intro="Average earnings of US-Americans over 25, in US dollars, by highest degree, 2024.",
-    source_name="US Census",
-    source_url="https://www.census.gov/data/tables/2025/demo/cps/pinc-03.html",
-    data=df,
-    # Which columns hold the start and the end of each range
-    start_column="Women",
-    end_column="Men",
-    # Dot colors, and a line that blends from one to the other
-    base_color="#0094aa",
-    base_color2="#09149b",
-    range_color="gradient",
-    # Show the value at both ends, written like 20k
-    range_value_labels="both",
-    value_label_format="0a",
-    axis_label_format="0a",
-    # Fix the ends of the axis and place the grid lines
-    range_extent="custom",
-    custom_range=[20000, 180000],
-    custom_grid_lines=[
-        20000,
-        40000,
-        60000,
-        80000,
-        100000,
-        120000,
-        140000,
-        160000,
-        180000,
-    ],
-    # A note, placed by the row it sits next to
-    text_annotations=[
-        dw.StoredConnectorArrowTextAnnotation(
-            text="Women with a PhD earn less than men with a Master's.",
-            x=132106,
-            row_index=4,
-            row_offset=6,
-            size=13,
-            width=20,
-        )
-    ],
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-example} range/pay-gap-custom-axis
 ```
 
 ## The data

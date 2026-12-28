@@ -17,6 +17,13 @@ user-guide/upgrading.md
 ```{toctree}
 ---
 maxdepth: 1
+---
+gallery/index.md
+```
+
+```{toctree}
+---
+maxdepth: 1
 caption: Chart types
 ---
 user-guide/charts/area-charts.md

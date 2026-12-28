@@ -33,61 +33,9 @@ The chart this code makes:
 
 ## A detailed example
 
-This example is drawn from the "European Parliament MEPs" chart on [Datawrapper's election donut how-to page](https://www.datawrapper.de/academy/how-to-create-an-election-donut). It shows the seats won by each political group in 2024. It keeps the rows in the order of the data (`sort_values=False`), so the groups sit left to right in the order they are listed, and gives every group its own color.
+This example recreates [an election donut published by Datawrapper](https://datawrapper.dwcdn.net/RceFj/1/) showing the seats held by each political group in the European Parliament. It keeps the rows in the order of the data (`sort_values=False`), so the groups sit left to right in the order they are listed, and gives every group its own color.
 
-<iframe title="European Parliament MEPs" aria-label="Election donut chart" id="datawrapper-chart-bGKwb" src="https://datawrapper.dwcdn.net/bGKwb/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-df = pd.DataFrame(
-    {
-        "Groups": [
-            "The Left",
-            "S&D",
-            "Greens/EFA",
-            "Renew",
-            "EPP",
-            "ECR",
-            "PfE",
-            "ESN",
-            "Non-attached",
-        ],
-        "Seats": [45, 135, 53, 78, 184, 84, 85, 27, 28],
-    }
-)
-
-chart = dw.ElectionDonutChart(
-    # Chart title
-    title="European Parliament MEPs",
-    # Introductory text
-    intro="Seats by political group, 2024-2029",
-    # Data source attribution
-    source_name="European Parliament, 2026",
-    source_url="https://results.elections.europa.eu/en/tools/widget-country/2024-2029/",
-    # Data from pandas DataFrame
-    data=df,
-    # Keep the groups in the order of the data instead of biggest first
-    sort_values=False,
-    # Show every group as its own slice
-    group_after=9,
-    # One color for each group
-    color_category={
-        "The Left": "#d23b33",
-        "S&D": "#ea3323",
-        "Greens/EFA": "#72bb66",
-        "Renew": "#4397f7",
-        "EPP": "#22549b",
-        "ECR": "#1e76b4",
-        "PfE": "#123262",
-        "ESN": "#242f3b",
-        "Non-attached": "#989898",
-    },
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-example} election_donut/european-parliament-seats
 ```
 
 ## The data

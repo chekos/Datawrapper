@@ -49,7 +49,14 @@ MANIFEST = ROOT / "tests" / "samples" / "manifest.json"
 DEFAULT_PNG_DIR = Path(tempfile.gettempdir()) / "gallery-pngs"
 
 # Published charts whose page can be borrowed when the original's own page cannot.
-BORROWED_PAGES = {"d3-arrow-plot": "B9EKi", "d3-lines": "XskMo"}
+BORROWED_PAGES = {
+    "column-chart": "r8CFr",
+    "d3-arrow-plot": "B9EKi",
+    "d3-lines": "XskMo",
+}
+
+# The parts of ``metadata.data`` that change the table before it is drawn.
+DATA_STEPS = ("transpose", "column-order", "changes")
 
 # Bookkeeping that never changes a chart's look.
 IGNORED = re.compile(
@@ -183,8 +190,53 @@ def original_id(name: str) -> str | None:
     """
     for entry in json.loads(MANIFEST.read_text())["samples"]:
         if entry["path"] == f"{name}.json" and entry["source_url"]:
-            return entry["source_url"].split("/")[3]
-    return load_sample(*name.split("/"))[0].get("forkedFrom")
+            return str(entry["source_url"].split("/")[3])
+    forked = load_sample(*name.split("/"))[0].get("forkedFrom")
+    return str(forked) if forked else None
+
+
+def _with_data_and_text(html: str, model: dict[str, Any]) -> str:
+    """Put a chart's data steps and written text back into a rewritten page.
+
+    :meth:`local_render.EmbedPage.rewrite` empties them, because it only tests
+    ``visualize`` settings. Without the data steps (swapping rows and columns,
+    edited cells, column order) a picture would not show what the chart shows.
+
+    Args:
+        html: A page already rewritten by ``local_render``.
+        model: The chart's settings, with ``title`` and ``metadata``.
+
+    Returns:
+        The page source with the chart's own data steps, title and text.
+
+    Raises:
+        ValueError: If the page has no chart settings.
+
+    Example:
+        >>> _with_data_and_text(rewritten, model)  # doctest: +SKIP
+    """
+    found = local_render.EmbedPage.PROPS.search(html)
+    if not found:
+        raise ValueError("The page has no chart settings.")
+    props = json.loads(json.loads(found.group(2)))
+    chart = props["chart"]
+    chart["title"] = model.get("title", "")
+    # Replaced, not merged: settings left over from the borrowed chart, such as its
+    # computed columns, would otherwise show up in both pictures.
+    for key in ("describe", "annotate"):
+        chart["metadata"][key] = model["metadata"].get(key) or {}
+    # Only the data steps: other keys can point the page away from the table
+    # written next to it, which leaves the chart blank.
+    data = model["metadata"].get("data") or {}
+    steps = {k: data[k] for k in DATA_STEPS if data.get(k)}
+    # Saved charts may hold edited cells as ``{id: edit}``; the page wants a list.
+    if isinstance(steps.get("changes"), dict):
+        steps["changes"] = sorted(
+            steps["changes"].values(), key=lambda edit: edit.get("_index", 0)
+        )
+    chart["metadata"]["data"].update(steps)
+    text = json.dumps(json.dumps(props)).replace("</", "<\\/")
+    return html[: found.start(2)] + text + html[found.end(2) :]
 
 
 def _draw_on_page(
@@ -220,17 +272,14 @@ def _draw_on_page(
         for side, model, csv in sides:
             chart_type, metadata = str(model["type"]), model["metadata"]
             formats = (metadata.get("data") or {}).get("column-format") or {}
-            path = site.add(
-                side,
-                page.rewrite(
-                    chart_type,
-                    csv,
-                    _annotations_as_lists(metadata["visualize"]),
-                    metadata.get("axes") or {},
-                    formats if isinstance(formats, dict) else {},
-                ),
+            rewritten = page.rewrite(
+                chart_type,
                 csv,
+                _annotations_as_lists(metadata["visualize"]),
+                metadata.get("axes") or {},
+                formats if isinstance(formats, dict) else {},
             )
+            path = site.add(side, _with_data_and_text(rewritten, model), csv)
             shot = png_dir / f"{stem}-{side}.png"
             with site.serve() as address:
                 dom = chrome.dump_dom(address + path)

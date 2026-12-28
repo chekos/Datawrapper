@@ -624,3 +624,7 @@ MigrationBackup/
 
 # Local assistant settings stay private; shared skills in .claude/skills are tracked.
 .claude/settings.local.json
+
+# Gallery pages that the docs build writes from the examples (docs/_ext/gallery_pages.py).
+docs/gallery/*/*.md
+!docs/gallery/examples/**/*.md

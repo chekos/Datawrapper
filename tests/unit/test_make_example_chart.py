@@ -121,6 +121,46 @@ class TestSimpleExample:
 
 
 class TestDetailedExample:
+    def test_follows_a_gallery_example_directive_to_its_file(
+        self, checkout, tmp_path, fake
+    ):
+        page = checkout / "docs" / "user-guide" / "charts" / "tiny-bars.md"
+        page.write_text(
+            PAGE.split("## A detailed example")[0]
+            + "## A detailed example\n\nProse.\n\n```{gallery-example} bar/tiny\n```\n"
+        )
+        example = checkout / "docs" / "gallery" / "examples" / "bar" / "tiny.py"
+        example.parent.mkdir(parents=True)
+        example.write_text(
+            '''"""Tiny gallery bars"""
+
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.BarChart(
+    title="Bars from the file",
+    data=pd.DataFrame({"Name": ["a"], "Value": [1]}),
+)
+chart.create()
+'''
+        )
+
+        assert run(checkout, tmp_path, fake, "--detailed") == 0
+        assert fake.titles["c0002"] == "Bars from the file (safe to delete)"
+
+    def test_a_directive_naming_no_file_makes_no_request(
+        self, checkout, tmp_path, fake, capsys
+    ):
+        page = checkout / "docs" / "user-guide" / "charts" / "tiny-bars.md"
+        page.write_text(
+            PAGE.split("## A detailed example")[0]
+            + "## A detailed example\n\n```{gallery-example} bar/nope\n```\n"
+        )
+
+        assert run(checkout, tmp_path, fake, "--detailed") == 1
+        assert "no gallery example bar/nope" in capsys.readouterr().out
+        assert fake.calls == []
+
     def test_draws_a_throwaway_and_deletes_it(self, checkout, tmp_path, fake, capsys):
         assert run(checkout, tmp_path, fake, "--detailed") == 0
         out = capsys.readouterr().out

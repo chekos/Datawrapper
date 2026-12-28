@@ -35,50 +35,9 @@ chart.create()
 
 ## A detailed example
 
-This example is adapted from one of the sample charts, a [published Datawrapper example](https://datawrapper.dwcdn.net/JiXNq/2/) of rainfall and temperature in Perth, Australia (first four months of its data). It puts both temperatures on the left axis and rainfall on the right, with chosen colors, friendlier names in the color key and a title on each axis. It has not been drawn live, so there is no embedded picture.
+This example recreates [a chart published by Datawrapper](https://datawrapper.dwcdn.net/JiXNq/2/) of rainfall and temperature in Perth, Australia. It puts both temperatures on the left axis as lines and rainfall on the right axis as columns, with chosen colors, friendlier names in the color key, units after the numbers and a text note about the summers.
 
-<iframe title="Rainfall and temperature in Perth, Australia" aria-label="Dual axis chart" id="datawrapper-chart-CtkDD" src="https://datawrapper.dwcdn.net/CtkDD/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-df = pd.DataFrame(
-    {
-        "Month": ["January", "February", "March", "April"],
-        "Mean max temperature": [31.4, 31.7, 29.7, 26],
-        "Mean min temperature": [18.2, 18.4, 16.9, 13.8],
-        "Mean rainfall in mm": [15.9, 12.7, 20, 35.1],
-    }
-)
-
-chart = dw.DualAxisChart(
-    title="Rainfall and temperature in Perth, Australia",
-    data=df,
-    # Both temperatures on the left axis, rainfall on the right
-    y_columns=["Mean max temperature", "Mean min temperature"],
-    y2_columns=["Mean rainfall in mm"],
-    # The columns of the right axis are drawn as columns
-    other_mark_type="column",
-    other_mark_axis="y2",
-    # One color for each series
-    color_category={
-        "Mean max temperature": "#c71e1d",
-        "Mean min temperature": "#15607a",
-        "Mean rainfall in mm": "#c0e8ea",
-    },
-    # Names to show in the color key
-    category_labels={
-        "Mean max temperature": "Max temp.",
-        "Mean min temperature": "Min temp.",
-        "Mean rainfall in mm": "Rainfall",
-    },
-    # A title on each axis
-    axis_title_y="Temperature (°C)",
-    axis_title_y2="Rainfall (mm)",
-    show_y_axis_titles=True,
-)
-chart.create()
+```{gallery-example} dual_axis/perth-rainfall-temperature
 ```
 
 ## The data

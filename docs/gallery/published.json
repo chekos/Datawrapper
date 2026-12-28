@@ -1,0 +1,98 @@
+{
+  "area/migration": {
+    "id": "sBGlG",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "arrow/inequality": {
+    "id": "W0zuU",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "bar/happiness-scores": {
+    "id": "Fk2y7",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "column/working-hours": {
+    "id": "smskc",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "dual_axis/perth-rainfall-temperature": {
+    "id": "CtkDD",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "election_donut/european-parliament-seats": {
+    "id": "bGKwb",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "line/land-temps": {
+    "id": "9Qlvu",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "multiple_column/population": {
+    "id": "qjyDH",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "multiple_line/bike-sales": {
+    "id": "HUSuF",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "pie/land-use-germany": {
+    "id": "sKG6w",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "range/pay-gap-custom-axis": {
+    "id": "7v9F1",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "scatter/life-expectancy": {
+    "id": "O4zib",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "split_bar/ai-gender-gap": {
+    "id": "otzUM",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "stacked_bar/media-trust": {
+    "id": "VVR4V",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "stacked_column/government-spending": {
+    "id": "aC038",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  },
+  "waterfall/german-population": {
+    "id": "SPEj4",
+    "version": 1,
+    "fingerprint": null,
+    "out_of_date": true
+  }
+}

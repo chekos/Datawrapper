@@ -25,6 +25,12 @@ recursive-include .github *
 recursive-include datawrapper *.py
 include datawrapper/py.typed
 recursive-include docs *.md *.rst *.py *.png *.txt Makefile
+include docs/gallery/published.json
+recursive-include docs/static *.css
+# Gallery pages are written by the docs build, and the pictures are left out.
+recursive-exclude docs/gallery *.md
+include docs/gallery/index.md
+prune docs/gallery/thumbnails
 prune docs/_build
 prune docs/_build_html
 recursive-include scripts *.py *.json

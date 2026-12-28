@@ -31,69 +31,9 @@ The chart this code makes:
 
 ## A detailed example
 
-A stacked column chart draws one column for each column of the data, and one colored layer in it for each row. This example, drawn from [Datawrapper's stacked column chart examples](https://www.datawrapper.de/docs/how-to-create-a-stacked-column-chart), shows how United States government spending grew from 2000 to 2015. It uses custom colors for the layers, narrower gaps between the columns, always-visible value labels and a text note with an arrow.
+A stacked column chart draws one column for each column of the data, and one colored layer in it for each row. This example recreates [a stacked column chart published by Datawrapper](https://datawrapper.dwcdn.net/ltX1J/1/) about United States government spending from 2000 to 2015. It uses custom colors for the layers, sets the gap between the columns and always shows the value labels.
 
-<iframe title="15 years of US government spending" aria-label="Stacked column chart" id="datawrapper-chart-aC038" src="https://datawrapper.dwcdn.net/aC038/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-# Trillions of US dollars, one row for each layer of the stack
-df = pd.DataFrame(
-    {
-        "Spending": [
-            "Government Health Care",
-            "Government Pensions",
-            "Government Education",
-            "National Defense",
-            "Government Welfare",
-            "All Other Spending",
-        ],
-        "2000": [0.5, 0.5, 0.6, 0.4, 0.2, 1.0],
-        "2005": [0.8, 0.7, 0.8, 0.6, 0.3, 1.2],
-        "2010": [1.1, 1.0, 0.9, 0.8, 0.7, 1.4],
-        "2015": [1.4, 1.2, 1.0, 0.8, 0.5, 1.5],
-    }
-)
-
-chart = dw.StackedColumnChart(
-    # Chart title
-    title="15 years of US government spending",
-    # Introductory text
-    intro="In trillion US dollars, from 2000 to 2015.",
-    # Data from pandas DataFrame
-    data=df,
-    # One color for each layer
-    color_category={
-        "Government Health Care": "#619db8",
-        "Government Pensions": "#6ab5b7",
-        "Government Education": "#96ceb7",
-        "National Defense": "#8db897",
-        "Government Welfare": "#b7be84",
-        "All Other Spending": "#cccccc",
-    },
-    # Narrower gaps between the columns
-    bar_padding=37,
-    # Leave room on the right for the layer names
-    label_space=25,
-    # Show every value label, not only on hover
-    show_value_labels="always",
-    # A note on the chart, with an arrow pointing at the 2005 column
-    text_annotations=[
-        dw.TextAnnotation(
-            text="The US spent $1.2 trillion more in 2005 than in 2000.",
-            x="2005",
-            y=4.5,
-            dx=-134,
-            dy=-81,
-            width=40,
-        )
-    ],
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-example} stacked_column/government-spending
 ```
 
 ## The data
