@@ -49,7 +49,7 @@ Every setting here is left to Datawrapper unless you set it.
 | `basemap_key` | The kind of key your key column holds, such as `"NAME"`. The names differ from one map to the next. Without it, Datawrapper uses the map's first kind of key. |
 | `key_column`, `value_column` | The columns with each region's key and value. |
 | `label_column` | The column with the text to label regions with. Giving it turns those labels on. |
-| `pattern_column` | The column for patterns. It only names the column: the settings that turn patterns on have no fields yet. |
+| `pattern_column` | The column that says which regions get which pattern. See below. |
 | `place_labels`, `inset_map` | Place names, and the small map in a corner. See below. |
 | `tooltip_title`, `tooltip_body` | The text of the box shown over a region. Put a column name in double braces, in lower case with underscores for spaces: `"{{ state }}"` for a `State` column, `"{{ minimum_wage }}"` for `Minimum wage`. |
 | `tooltip_enabled`, `tooltip_sticky` | Whether the box shows, and whether it stays open after a click. |
@@ -157,6 +157,55 @@ Categories take their legend text and order from the color scale's `category_lab
 
 Older maps save their legend as `legend`. Loading one turns it into the current `legends` setting, as Datawrapper does when it draws it, and saving removes the old one.
 
+## Patterns
+
+Patterns are stripes drawn over some regions, to show a second fact, such as which figures are estimates. Name the column that says which regions get them with `pattern_column`, and give a `MapPattern` for each of its values in `patterns`. Name every value: give `None` to the ones that get no stripes. Blank cells need no entry. Datawrapper draws nothing and gives no error when a value or the column is missing, so the library raises an error when you save.
+
+```python
+chart.data["Figure"] = ["Counted", "Estimated", "Counted", "Estimated"]
+chart.pattern_column = "Figure"
+chart.patterns = dw.MapPatterns(
+    styles={
+        "Estimated": dw.MapPattern(direction="vertical", gap=4, label="Estimate"),
+        "Counted": None,
+    },
+    opacity=60,
+)
+chart.pattern_legend = dw.MapPatternLegend(position="below", title="Figures")
+```
+
+On a map you loaded, change one pattern or take one out, and save. The other settings stay as they were. While a loaded map keeps its own patterns and pattern column, they are not checked against its data:
+
+```python
+chart = dw.get_chart("abc12")
+chart.patterns.styles["Estimated"].gap = 6
+del chart.patterns.styles["Disputed"]
+chart.update()
+```
+
+`chart.patterns.enabled = False` hides the stripes and keeps their settings.
+
+| `MapPatterns` setting | What it does |
+| --- | --- |
+| `styles` | A `MapPattern`, or `None`, for each value of the pattern column. |
+| `enabled` | `False` hides the stripes. It is `True` when you make a `MapPatterns`. |
+| `opacity` | From 10 to 100 percent. Datawrapper's own is 50. |
+| `color` | `"auto-contrast"` (the default), `"greyscale-1"` (white), `"greyscale-2"` (grey), `"greyscale-3"` (black) or `"background"`. |
+| `order` | The values in the order the pattern legend lists them. |
+
+| `MapPattern` setting | What it does |
+| --- | --- |
+| `direction` | `"diagonal-up"` (the default), `"diagonal-down"`, `"vertical"` or `"horizontal"`. |
+| `width`, `gap` | The width of the lines and the space between them, from 1 to 10 pixels. |
+| `label` | The text in the pattern legend, in place of the value. |
+
+| `MapPatternLegend` setting | What it does |
+| --- | --- |
+| `enabled` | `False` hides the pattern legend. |
+| `position`, `follow_color_legend` | The same places as the color legend. Datawrapper keeps the two legends together and ignores `position` until `follow_color_legend` is `False`, so giving `position` sets that. |
+| `orientation`, `size` | `"horizontal"` or `"vertical"`, and the width in pixels of a legend in a corner. |
+| `title`, `show_title` | The heading. Without a `title`, a shown heading is the pattern column's name. |
+
 ## Labels
 
 Datawrapper draws one kind of label on a map: text taken from a column, or place names you choose. Asking for both raises an error.
@@ -216,7 +265,7 @@ A globe (`kind="globe"`) follows another rule. On a map of a small area, such as
 
 ### Settings without a field yet
 
-Pattern styles have no fields yet. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
+Some settings have no field, such as where the pattern legend is nudged to. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
 
 ## Reference
 

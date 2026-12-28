@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from copy import deepcopy
 from typing import ClassVar, Literal, Self, get_args
 
+import pandas as pd
 from pydantic import ConfigDict, Field, PrivateAttr, field_validator
 
 from datawrapper.__main__ import Datawrapper
@@ -19,6 +20,8 @@ from .models.maps import (
     MapColorLegend,
     MapColorScale,
     MapInset,
+    MapPatternLegend,
+    MapPatterns,
     MapPlaceLabel,
     convert_old_legend,
     inset_is_hidden,
@@ -102,6 +105,39 @@ def _inset_settings(visualize: JsonObject) -> tuple[object, ...]:
     return tuple(deepcopy(visualize.get(name)) for name in names)
 
 
+def _pattern_values(data: object, column: str) -> list[tuple[str, ...]]:
+    """Give each value of the pattern column, leaving out blank cells.
+
+    A whole number held as a decimal, such as ``1.0``, is also given without the
+    ``.0``, because Datawrapper reads it that way from a column of numbers.
+
+    Args:
+        data: The map's data: a DataFrame or a list of rows.
+        column: The pattern column.
+
+    Returns:
+        The ways of writing each value, the one in the data first. Empty when
+        there is no such column.
+
+    Examples:
+        >>> _pattern_values([{"a": 1.0}, {"a": ""}, {"a": "x"}, {"a": 1.0}], "a")
+        [('1.0', '1'), ('x',)]
+    """
+    frame = data if isinstance(data, pd.DataFrame) else pd.DataFrame(data)
+    if column not in frame.columns:
+        return []
+    values: dict[tuple[str, ...], None] = {}
+    for value in frame[column].dropna().tolist():
+        text = str(value)
+        if not text:
+            continue
+        if isinstance(value, float) and value.is_integer():
+            values[(text, str(int(value)))] = None
+        else:
+            values[(text,)] = None
+    return list(values)
+
+
 class ChoroplethMap(BaseChart):
     """Datawrapper's choropleth map.
 
@@ -116,8 +152,10 @@ class ChoroplethMap(BaseChart):
     :class:`~datawrapper.MapColorLegend` for the key that explains them.
     ``place_labels`` takes a :class:`~datawrapper.MapPlaceLabel` for each place
     name, and ``inset_map`` a :class:`~datawrapper.MapInset` for the small map in
-    a corner. Settings the class has no field for, such as pattern styles, are
-    kept as they are when a map is loaded and saved.
+    a corner. ``patterns`` takes a :class:`~datawrapper.MapPatterns` for stripes
+    over the regions named in ``pattern_column``, and ``pattern_legend`` a
+    :class:`~datawrapper.MapPatternLegend` for the key to them. Settings the class
+    has no field for are kept as they are when a map is loaded and saved.
 
     Datawrapper draws one kind of label: text from ``label_column``, or place
     labels. Giving either one turns it on.
@@ -190,6 +228,18 @@ class ChoroplethMap(BaseChart):
 
     #: The settings that decide the step labels, as read from Datawrapper
     _labels_as_read: tuple[object, ...] | None = PrivateAttr(default=None)
+
+    #: The pattern column of a map that was read with patterns of its own, which
+    #: is ``""`` when it had none, or ``None`` for a map without patterns
+    _column_as_read: str | None = PrivateAttr(default=None)
+
+    #: Set when the map was read with patterns switched on and no column for them
+    _no_column_as_read: bool = PrivateAttr(default=False)
+
+    #: The pattern column and its values when the map was last saved
+    _patterns_saved: tuple[str, frozenset[tuple[str, ...]]] | None = PrivateAttr(
+        default=None
+    )
 
     #: The type of datawrapper chart to create
     chart_type: Literal["d3-maps-choropleth"] = Field(  # ty: ignore[incompatible-mutable-override]
@@ -266,6 +316,29 @@ class ChoroplethMap(BaseChart):
         alias="color-legend",
         description=(
             "The key that explains the colors. None leaves Datawrapper's own, or "
+            "the one the map already has"
+        ),
+    )
+
+    #
+    # Patterns
+    #
+
+    #: The stripes drawn over some regions
+    patterns: MapPatterns | None = Field(
+        default=None,
+        description=(
+            "Stripes over some regions, chosen by pattern_column. None leaves "
+            "those the map already has, or none"
+        ),
+    )
+
+    #: The key that explains the patterns
+    pattern_legend: MapPatternLegend | None = Field(
+        default=None,
+        alias="pattern-legend",
+        description=(
+            "The key that explains the patterns. None leaves Datawrapper's own, or "
             "the one the map already has"
         ),
     )
@@ -506,12 +579,48 @@ class ChoroplethMap(BaseChart):
         if visualize is not stored:
             self.raw_metadata = {**self.raw_metadata, "visualize": visualize}
             self._old_legend = True
+        patterns = SettingsReader(visualize).section("patterns")
+        if patterns.as_dict():
+            axes = SettingsReader(self.raw_metadata).section("axes")
+            self._column_as_read = axes.get_str("pattern", "")
+            self._no_column_as_read = bool(
+                patterns.get_bool("enabled")
+                and patterns.get_dict("map")
+                and not self._column_as_read
+            )
+            self._list_unstyled_values()
         # A legend borrowed from another map is not this map's own, so check it.
         legends = SettingsReader(visualize).section("legends")
         if legends.has("color") and getattr(
             self.color_legend, "_from_datawrapper", False
         ):
             self._labels_as_read = self._label_settings()
+
+    def _list_unstyled_values(self) -> None:
+        """Add ``None`` to loaded patterns for each value that had no stripes.
+
+        It says out loud what the map already does, so that its patterns can be
+        copied to a new map. Nothing about it is saved.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart = ChoroplethMap(
+            ...     metadata={"visualize": {"patterns": {"enabled": True}}},
+            ...     patterns=MapPatterns(),
+            ...     pattern_column="a",
+            ...     data=[{"a": "x"}],
+            ... )
+            >>> chart.patterns.styles
+            {'x': None}
+        """
+        patterns = self.patterns
+        if patterns is None or not self.pattern_column:
+            return
+        for names in _pattern_values(self.data, self.pattern_column):
+            if not any(name in patterns.styles for name in names):
+                patterns.styles[names[0]] = None
 
     def _removed_settings(self) -> list[tuple[str, ...]]:
         """Name the saved settings to remove, with the old legend of a loaded map.
@@ -551,6 +660,7 @@ class ChoroplethMap(BaseChart):
         super()._send_update(client, chart_id, data)
         # Datawrapper has dropped the old legend now.
         self._old_legend = False
+        self._note_pattern_values()
 
     def create(
         self, access_token: str | None = None, folder_id: int | None = None
@@ -575,6 +685,7 @@ class ChoroplethMap(BaseChart):
         super().create(access_token=access_token, folder_id=folder_id)
         self._created_here = True
         self._old_legend = False
+        self._note_pattern_values()
         return self
 
     def serialize_model(self) -> JsonObject:
@@ -632,6 +743,25 @@ class ChoroplethMap(BaseChart):
             self.color_legend.write(color)
             if color:
                 legends["color"] = color
+                visualize["legends"] = legends
+
+        if self.patterns is not None:
+            saved_patterns = visualize.get("patterns")
+            patterns = saved_patterns if isinstance(saved_patterns, dict) else {}
+            self.patterns.write(patterns)
+            if patterns:
+                visualize["patterns"] = patterns
+            if not self._noting:
+                self._check_patterns(patterns)
+
+        if self.pattern_legend is not None:
+            saved_legends = visualize.get("legends")
+            legends = saved_legends if isinstance(saved_legends, dict) else {}
+            saved_key = legends.get("pattern")
+            key = saved_key if isinstance(saved_key, dict) else {}
+            self.pattern_legend.write(key)
+            if key:
+                legends["pattern"] = key
                 visualize["legends"] = legends
 
         if self.inset_map is not None:
@@ -790,6 +920,77 @@ class ChoroplethMap(BaseChart):
                 'map_view="crop" or zoomable=True, or turn the inset off with '
                 "enabled=False."
             )
+
+    def _check_patterns(self, saved: JsonObject) -> None:
+        """Refuse patterns that Datawrapper would not draw.
+
+        Two mistakes draw no stripes and no message: patterns without a pattern
+        column, and a value of that column that has no pattern. The second is
+        not checked while a loaded map keeps its own patterns and pattern column,
+        or for a value the column already held when the map was last saved, so
+        that removing a pattern works.
+
+        Args:
+            saved: The ``patterns`` settings about to be saved.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If patterns are switched on with no ``pattern_column``, or
+                a value of the column is not named in ``patterns.styles``.
+
+        Examples:
+            >>> ChoroplethMap(patterns=MapPatterns())._check_patterns({})
+        """
+        patterns = self.patterns
+        if patterns is None or not saved.get("enabled"):
+            return
+        loaded = patterns._from_datawrapper
+        column = self.pattern_column
+        if not column:
+            if saved.get("map") and not (loaded and self._no_column_as_read):
+                raise ValueError(
+                    "patterns need a pattern_column that says which regions get "
+                    "which pattern. Set pattern_column, or patterns.enabled to False."
+                )
+            return
+        if loaded and column == self._column_as_read:
+            return
+        before = self._patterns_saved
+        accepted = before[1] if before and before[0] == column else frozenset()
+        missing = [
+            names[0]
+            for names in _pattern_values(self.data, column)
+            if names not in accepted and not any(n in patterns.styles for n in names)
+        ]
+        if missing:
+            listed = ", ".join(repr(name) for name in missing[:10])
+            if len(missing) > 10:
+                listed += f" and {len(missing) - 10} more"
+            raise ValueError(
+                f"The pattern_column {column!r} has values with no pattern: {listed}. "
+                "Give each a MapPattern in patterns.styles, or None for no stripes."
+            )
+
+    def _note_pattern_values(self) -> None:
+        """Remember the values of the pattern column that were just saved.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart = ChoroplethMap(
+            ...     patterns=MapPatterns(), pattern_column="a", data=[{"a": "x"}]
+            ... )
+            >>> chart._note_pattern_values()
+            >>> chart._patterns_saved
+            ('a', frozenset({('x',)}))
+        """
+        self._patterns_saved = None
+        if self.patterns is not None and self.pattern_column:
+            values = _pattern_values(self.data, self.pattern_column)
+            self._patterns_saved = (self.pattern_column, frozenset(values))
 
     def _label_settings(self) -> tuple[object, ...]:
         """Give the settings that decide which step labels a legend needs.
@@ -1001,6 +1202,19 @@ class ChoroplethMap(BaseChart):
         if legend:
             init_data["color_legend"] = MapColorLegend.model_validate(
                 MapColorLegend.deserialize_model(legend), context=FROM_DATAWRAPPER
+            )
+
+        patterns = visualize.get_dict("patterns")
+        if patterns:
+            init_data["patterns"] = MapPatterns.model_validate(
+                MapPatterns.deserialize_model(patterns), context=FROM_DATAWRAPPER
+            )
+
+        pattern_legend = visualize.section("legends").get_dict("pattern")
+        if pattern_legend:
+            init_data["pattern_legend"] = MapPatternLegend.model_validate(
+                MapPatternLegend.deserialize_model(pattern_legend),
+                context=FROM_DATAWRAPPER,
             )
 
         inset = visualize.get_dict("miniMap")

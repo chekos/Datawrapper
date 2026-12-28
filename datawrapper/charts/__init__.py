@@ -68,7 +68,15 @@ from .models import (
     Visualize,
 )
 from .models.colors import ColorStop
-from .models.maps import MapColorLegend, MapColorScale, MapInset, MapPlaceLabel
+from .models.maps import (
+    MapColorLegend,
+    MapColorScale,
+    MapInset,
+    MapPattern,
+    MapPatternLegend,
+    MapPatterns,
+    MapPlaceLabel,
+)
 from .models.range_annotations import (
     RangeAnnotation,
     RangePattern,
@@ -174,6 +182,9 @@ __all__ = (
     "MapColorLegend",
     "MapColorScale",
     "MapInset",
+    "MapPattern",
+    "MapPatternLegend",
+    "MapPatterns",
     "MapPlaceLabel",
     "MiniColumn",
     "MiniLine",
