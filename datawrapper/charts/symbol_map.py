@@ -436,7 +436,7 @@ class SymbolMap(MapBase):
         if not removed and (
             written.section("legends").get_dict("size")
             == stored.section("legends").get_dict("size")
-            and written.get("symbol-shape") == stored.get("symbol-shape")
+            and self.symbol_shape == stored.get("symbol-shape")
         ):
             return
         titles = writable_section(visualize, *_ARROW_TITLES[1:])

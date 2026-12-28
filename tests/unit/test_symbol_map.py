@@ -485,6 +485,17 @@ def test_changing_an_arrow_legend_adds_the_headings() -> None:
     assert arrow_titles(sent_by_update(chart)) == {"positive": "", "negative": ""}
 
 
+def test_turning_a_circle_legend_into_arrows_adds_the_headings() -> None:
+    """Only the shape changes, and the headings are still needed."""
+    chart = loaded_from(
+        {"symbol-shape": "circle", "legends": {"size": {"enabled": True}}}
+    )
+    chart.size_column = "swing"
+    chart.symbol_shape = "arrow"
+
+    assert arrow_titles(sent_by_update(chart)) == {"positive": "", "negative": ""}
+
+
 @pytest.mark.parametrize("replace", [False, True])
 def test_a_removed_arrow_heading_is_saved_as_empty_text(replace: bool) -> None:
     """Sending ``null`` would stop the arrows from drawing."""
