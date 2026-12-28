@@ -599,6 +599,30 @@ For practical workflow guidance, examples, and migration notes, see the
    :members:
    :show-inheritance:
 
+.. autoclass:: datawrapper.IconText
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerConnectorLine
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerGroup
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerIcon
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerText
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.PointMarker
+   :members:
+   :show-inheritance:
+
 .. autoclass:: datawrapper.OtherMarker
    :members:
    :show-inheritance:

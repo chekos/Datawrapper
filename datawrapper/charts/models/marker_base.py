@@ -273,7 +273,7 @@ class MarkerPart(BaseModel):
             value = getattr(self, name)
             if value is not None:
                 item.write(out, deepcopy(saved_form(value)))
-            elif item.read(SettingsReader(out)) is not None:
+            elif saved is not None and item.read(SettingsReader(out)) is not None:
                 parents = out
                 if item.path[:-1]:
                     parents = writable_section(out, *item.path[:-1])
@@ -429,6 +429,9 @@ class Marker(MarkerPart):
         """
         if self._saved is None:
             writable_section(out, "visibility").setdefault("enabled", True)
+        elif self.title is None and isinstance(self._saved.get("title"), str):
+            # Datawrapper shows a "MISSING" label for a point with no title.
+            out["title"] = ""
 
 
 class DetailedMarker(Marker):

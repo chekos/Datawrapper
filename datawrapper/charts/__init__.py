@@ -85,6 +85,14 @@ from .models.marker_base import (
     MarkerVisibility,
     OtherMarker,
 )
+from .models.point_markers import (
+    IconText,
+    MarkerConnectorLine,
+    MarkerGroup,
+    MarkerIcon,
+    MarkerText,
+    PointMarker,
+)
 from .models.points import PointReport
 from .models.range_annotations import (
     RangeAnnotation,
@@ -190,6 +198,7 @@ __all__ = (
     "GridLabelPosition",
     "GroupedBarChart",
     "GroupedColumnChart",
+    "IconText",
     "Line",
     "LineChart",
     "LineDash",
@@ -215,6 +224,10 @@ __all__ = (
     "MapSymbolStroke",
     "MapView",
     "Marker",
+    "MarkerConnectorLine",
+    "MarkerGroup",
+    "MarkerIcon",
+    "MarkerText",
     "MarkerTooltip",
     "MarkerVisibility",
     "MiniColumn",
@@ -237,6 +250,7 @@ __all__ = (
     "OtherMarker",
     "PieChart",
     "PlotHeightMode",
+    "PointMarker",
     "PointReport",
     "Publish",
     "PublishBlocks",

@@ -6,6 +6,7 @@ of markers, which the ``markers`` field reads and writes.
 """
 
 import json
+import warnings
 from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass
@@ -25,7 +26,8 @@ from .models.kept_settings import (
     saved_form,
 )
 from .models.locator import MapLayers, MapView, read_list
-from .models.marker_base import Marker, OtherMarker, setting
+from .models.marker_base import DetailedMarker, Marker, OtherMarker, setting
+from .models.point_markers import MarkerGroup, PointMarker
 from .models.settings import (
     InitData,
     JsonObject,
@@ -42,7 +44,10 @@ LocatorProjection = Literal["mercator", "globe"]
 ScaleUnit = Literal["metric", "imperial"]
 
 #: The kinds of marker the library has a class for, by Datawrapper's name
-MARKER_CLASSES: dict[str, type[Marker]] = {}
+MARKER_CLASSES: dict[str, type[Marker]] = {
+    PointMarker.KIND: PointMarker,
+    MarkerGroup.KIND: MarkerGroup,
+}
 
 
 def read_marker(entry: JsonObject) -> Marker:
@@ -425,7 +430,30 @@ class LocatorMap(BaseChart):
                     number += 1
                 marker.id = f"m{number}"
                 used.add(marker.id)
+        self._check_groups()
         return [marker.to_json() for marker in self.markers]
+
+    def _check_groups(self) -> None:
+        """Warn about a new marker in a group the map does not have.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> LocatorMap()._check_groups()
+        """
+        groups = {m.id for m in self.markers if m.type == MarkerGroup.KIND}
+        for marker in self.markers:
+            if not isinstance(marker, DetailedMarker) or not marker.is_new:
+                continue
+            if marker.group_id is not None and marker.group_id not in groups:
+                warnings.warn(
+                    f"Marker {marker.title or marker.id!r} is in the group "
+                    f"{marker.group_id!r}, but the map has no MarkerGroup with that "
+                    "id.",
+                    UserWarning,
+                    stacklevel=2,
+                )
 
     def serialize_data(self) -> str | None:
         """Give the marker file to upload.
