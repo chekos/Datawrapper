@@ -75,7 +75,7 @@ PINNED_BY_FIELD = {
     "grouped_bar": 62,
     "grouped_column": 84,
     "line": 78,
-    "locator": 42,
+    "locator": 102,
     "multiple_column": 93,
     "multiple_donut": 34,
     "multiple_line": 126,

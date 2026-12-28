@@ -131,7 +131,9 @@ chart whose data is still empty leaves the data it has alone.
 ## Locator maps
 
 A locator map has no table. Its data is a list of markers, which `get_chart()` gives
-you as `chart.markers` (see [LocatorMap](charts/locator-maps.md)). `update()` uploads
+you as `chart.markers` (see [LocatorMap](charts/locator-maps.md)). Each is a `PointMarker`,
+`AreaMarker`, `LineMarker`, `ArrowMarker` or `MarkerGroup`, or an `OtherMarker` for a
+kind the library does not know. `update()` uploads
 the markers only if you changed them. To remove all of them, set `chart.markers = []`.
 
 `BaseChart` also reads and saves a locator map. There `chart.data` is the text of the

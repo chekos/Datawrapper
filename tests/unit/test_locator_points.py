@@ -200,3 +200,14 @@ def test_points_from_a_table():
 def test_a_bad_table_is_refused(table, message):
     with pytest.raises(ValueError, match=message):
         PointMarker.from_dataframe(table)
+
+
+def test_text_in_an_icon_is_written_the_way_datawrapper_draws_it():
+    sent = point(icon="circle", marker_symbol="7").to_json()
+    assert sent["markerSymbol"] == "7"
+    assert "iconText" not in sent
+
+
+def test_the_gray_style_the_schema_names_is_refused():
+    with pytest.raises(ValidationError):
+        LocatorMap.model_validate({"style": "dw-gray"})
