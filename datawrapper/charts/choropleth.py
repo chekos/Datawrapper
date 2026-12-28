@@ -32,6 +32,7 @@ from .models.settings import (
     writable_section,
 )
 from .models.text_annotations import StoredConnectorTextAnnotation, TextAnnotation
+from .removals import SavedSettings
 from .serializers import ModelListSerializer
 
 #: Whether the map shows the whole base map or is cut to the regions with data.
@@ -642,7 +643,7 @@ class ChoroplethMap(BaseChart):
                 visualize["miniMap"] = inset
         self._write_labels(visualize, stored)
         if not self._noting:
-            self._check_inset(visualize)
+            self._check_inset(self._after_removals(visualize))
 
         tooltip: JsonObject = {
             name: getattr(self, field)
@@ -762,6 +763,28 @@ class ChoroplethMap(BaseChart):
             labels = writable_section(visualize, "labels")
             labels["enabled"] = True
             labels["type"] = "places" if new_places else "column"
+
+    def _after_removals(self, visualize: JsonObject) -> JsonObject:
+        """Give the settings as they will be once this save's removals are sent.
+
+        ``update()`` sends ``null`` for removed settings after the chart is
+        serialized, so ``visualize`` still holds their old values. Checks have to
+        look past them.
+
+        Args:
+            visualize: The ``visualize`` settings being built. It is not changed.
+
+        Returns:
+            A copy without the settings that are about to be removed.
+
+        Examples:
+            >>> ChoroplethMap()._after_removals({"zoomable": True})
+            {'zoomable': True}
+        """
+        remaining = SavedSettings.forget(
+            {"visualize": visualize}, self._removed_settings()
+        )
+        return SettingsReader(remaining).section("visualize").as_dict()
 
     def _check_inset(self, visualize: JsonObject) -> None:
         """Refuse a flat inset map that Datawrapper would not draw.
