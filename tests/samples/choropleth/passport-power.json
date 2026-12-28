@@ -1,0 +1,458 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              0,
+              1,
+              27,
+              10,
+              8,
+              2,
+              3,
+              20,
+              21,
+              4,
+              5,
+              6,
+              7,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "column-format": {
+              "360": {
+                "type": "auto"
+              },
+              "id": {
+                "type": "text"
+              },
+              "X.1": {
+                "type": "auto"
+              },
+              "VALUE": {
+                "type": "number"
+              },
+              "Country": {
+                "type": "text"
+              },
+              "Visa Required": {
+                "type": "auto"
+              },
+              "visa free plus": {
+                "type": "number"
+              },
+              "Country Full Name": {
+                "type": "auto"
+              },
+              "Visa Free Plus Days": {
+                "type": "number"
+              },
+              "All But Visa Required": {
+                "type": "auto"
+              }
+            },
+            "upload-method": "google-spreadsheet",
+            "google-spreadsheet": "https://docs.google.com/spreadsheets/d/REMOVED/edit?gid=0#gid=0",
+            "google-spreadsheet-src": "https://docs.google.com/spreadsheets/d/REMOVED/export?format=csv&id=REMOVED&gid=0"
+          },
+          "describe": {
+            "source-name": "Passport Index, via Ilya Ilyankou",
+            "source-url": "https://github.com/ilyankou/passport-index-dataset/blob/master/README.md",
+            "intro": "Number of foreign countries that holders of each country's passport can travel to <b>visa-free,</b> with <b>visa on arrival,</b> or with <b>e-visa</b>.",
+            "byline": "Ceren Dolma",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false,
+            "computed-columns": []
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/4h3Yh",
+              "auto": false
+            },
+            "labels": {
+              "max": 1,
+              "type": "places",
+              "places": [],
+              "enabled": false
+            },
+            "layers": {},
+            "basemap": "world-2019",
+            "legends": {
+              "color": {
+                "size": 300,
+                "title": "",
+                "labels": "custom",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 2,
+                "reverse": false,
+                "labelMax": "181 destinations",
+                "labelMin": "71",
+                "position": "above",
+                "hideItems": [],
+                "interactive": true,
+                "labelCenter": "medium",
+                "labelFormat": "0",
+                "orientation": "vertical",
+                "customLabels": [],
+                "titleEnabled": false
+              },
+              "pattern": {
+                "size": 155,
+                "title": "",
+                "enabled": true,
+                "offsetX": 40,
+                "offsetY": 20,
+                "position": "inside-left-top",
+                "interactive": true,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left",
+              "innerBorders": false
+            },
+            "tooltip": {
+              "body": "<u><big>Citizens of <b>{{ UPPER(country_full_name) }}</b></u></big>\n<div>\n    <!-- Visa-Free Plus Days -->\n    <div style='margin-top:5px; margin-bottom:2px;'>Can travel <b>visa free</b></div>\n    <div style='background:#F2F2F2; width:150px; height:12px; display:flex; align-items: center;'>\n        <div style='display:flex; align-items:center; background:#01665e; height:100%; width:{{ FORMAT(visa_free_plus_days_percent, \"0%\") }}'>\n            {{ visa_free_plus_days >= 22 ? CONCAT(\"<span style='color:white; font-weight:bold;font-size:10px;margin:0px 5px;'>\", FORMAT(visa_free_plus_days, '0'), \"</span>\") : \"\" }}\n        </div>\n        {{ visa_free_plus_days < 22 ? CONCAT(\"<span style='color:black; font-weight:bold;font-size:10px;margin:0px 5px;'>\", FORMAT(visa_free_plus_days, '0'), \"</span>\") : \"\" }}\n    </div>\n    <!-- Visa on Arrival -->\n    <div style='margin-top:5px; margin-bottom:2px;'> Can travel with <b>visa on arrival</b></div>\n    <div style='background:#F2F2F2; width:150px; height:12px; display:flex; align-items: center;'>\n        <div style='display:flex; align-items:center; background:#01665e; height:100%; width:{{ FORMAT(visa_on_arrival_percent, \"0%\") }}'>\n            {{ visa_on_arrival >= 22 ? CONCAT(\"<span style='color:white; font-weight:bold;font-size:10px;margin:0px 5px;'>\", FORMAT(visa_on_arrival, '0'), \"</span>\") : \"\" }}\n        </div>\n        {{ visa_on_arrival < 22 ? CONCAT(\"<span style='color:black; font-weight:bold;font-size:10px;margin:0px 5px;'>\", FORMAT(visa_on_arrival, '0'), \"</span>\") : \"\" }}\n    </div>\n  <!-- e-Visa -->\n    <div style='margin-top:5px; margin-bottom:2px;'>Can travel with <b>e-visa</b></div>\n    <div style='background:#F2F2F2; width:150px; height:12px; display:flex; align-items: center;'>\n        <div style='display:flex; align-items:center; background:#01665e; height:100%; width:{{ FORMAT(e_visa_percent, \"0%\") }}'>\n            {{ e_visa >= 22 ? CONCAT(\"<span style='color:white; font-weight:bold; font-size:10px; margin:0px 5px;'>\", FORMAT(e_visa, '0'), \"</span>\") : \"\" }}\n        </div>\n        {{ e_visa < 22 ? CONCAT(\"<span style='color:black; font-weight:bold; font-size:10px;margin:0px 5px;'>\", FORMAT(e_visa, '0'), \"</span>\") : \"\" }}\n    </div>\n    <!-- Visa Required -->\n    <div style='margin-top:5px; margin-bottom:2px;'><b>Visa required</b></div>\n    <div style='background:#F2F2F2; width:150px; height:12px; display:flex; align-items: center;'>\n        <div style='display:flex; align-items:center; background:#8c510a; height:100%; width:{{ FORMAT(visa_required_percent, \"0%\") }}'>\n            {{ visa_required >= 22 ? CONCAT(\"<span style='color:white; font-weight:bold;font-size:10px;margin:0px 5px;'>\", FORMAT(visa_required, '0'), \"</span>\") : \"\" }}\n        </div>\n        {{ visa_required < 22 ? CONCAT(\"<span style='color:black; font-weight:bold;font-size:10px;margin:0px 5px;'>\", FORMAT(visa_required, '0'), \"</span>\") : \"\" }}\n    </div>\n</div>\n",
+              "title": "",
+              "sticky": true,
+              "enabled": true
+            },
+            "patterns": {
+              "map": {
+                "Yes": {},
+                "Schengen Area": {}
+              },
+              "order": [],
+              "enabled": true,
+              "opacity": 50,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": true,
+            "map-align": "center",
+            "colorscale": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [
+                {
+                  "color": "#8c510a",
+                  "position": 0
+                },
+                {
+                  "color": "#d8b365",
+                  "position": 0.16666666666666666
+                },
+                {
+                  "color": "#f6e8c3",
+                  "position": 0.3333333333333333
+                },
+                {
+                  "color": "#f5f7ea",
+                  "position": 0.5
+                },
+                {
+                  "color": "#c7eae5",
+                  "position": 0.6666666666666666
+                },
+                {
+                  "color": "#5ab4ac",
+                  "position": 0.8333333333333334
+                },
+                {
+                  "color": "#01665e",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 8,
+              "customStops": [
+                null,
+                null,
+                98,
+                110,
+                133,
+                153,
+                163,
+                172,
+                null,
+                177,
+                null,
+                ""
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "map-padding": 0,
+            "map-key-attr": "DW_STATE_CODE",
+            "map-type-set": true,
+            "chart-type-set": true,
+            "max-map-height": 650,
+            "min-label-zoom": 1,
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 63,
+                "dy": 81,
+                "id": "_IqdGMvfmJ",
+                "bold": false,
+                "size": 12,
+                "text": "<b>United Arab \nEmirates</b> \nMost visa-free \ndestinations",
+                "align": "mc",
+                "color": "#01665e",
+                "width": 12.894736842105248,
+                "italic": false,
+                "position": {
+                  "x": 54.311105305258536,
+                  "y": 23.711556693596044
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": true,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 8,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": -104,
+                "dy": 110,
+                "id": "tQGRdVWNXN",
+                "bold": false,
+                "size": 12,
+                "text": "<b> Syria</b> \nFewest visa-free \ndestinations",
+                "align": "mc",
+                "color": "#531f01",
+                "width": 12.36842105263157,
+                "italic": false,
+                "position": {
+                  "x": 38.35353796576824,
+                  "y": 35.131185540344575
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": true,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 10,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": -86,
+                "dy": 55.5,
+                "id": "9OtwiLMBsW",
+                "bold": true,
+                "size": 12,
+                "text": "Schengen Area",
+                "align": "mc",
+                "color": "#01665e",
+                "width": 11.214202786377712,
+                "italic": false,
+                "position": {
+                  "x": 6.917243733879106,
+                  "y": 53.905013751387465
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": true,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "dashed",
+                  "circleRadius": 41,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": -121,
+                "dy": 112,
+                "id": "DM8EmEEd6G",
+                "bold": false,
+                "size": 12,
+                "text": "<b>United Arab \nEmirates</b> \nMost visa-free \ndestinations",
+                "align": "mc",
+                "color": "#01665e",
+                "width": 12.894736842105248,
+                "italic": false,
+                "position": {
+                  "x": 53.612133376957686,
+                  "y": 23.518132039877344
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 73,
+                "dy": 112,
+                "id": "XNvKYjRl58",
+                "bold": false,
+                "size": 12,
+                "text": "<b> Syria</b> \nFewest visa-free \ndestinations",
+                "align": "mc",
+                "color": "#531f01",
+                "width": 12.36842105263157,
+                "italic": false,
+                "position": {
+                  "x": 38.3774406229976,
+                  "y": 35.324926429941485
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 0,
+            "avoid-label-overlap": true,
+            "basemapShowExtraOptions": false
+          },
+          "axes": {
+            "keys": "Country",
+            "values": "Visa Free Plus Days",
+            "pattern": "Schengen Area"
+          },
+          "publish": {
+            "embed-width": 800,
+            "embed-height": 516,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Passports, power, and mobility\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-4h3Yh\" src=\"https://datawrapper.dwcdn.net/4h3Yh/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"516\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Passports, power, and mobility\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-4h3Yh\" src=\"https://datawrapper.dwcdn.net/4h3Yh/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"800\" height=\"516\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:516px\" id=\"datawrapper-vis-4h3Yh\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/4h3Yh/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-4h3Yh\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/4h3Yh/full.png\" alt=\"Passports, power, and mobility (Choropleth map)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 388
+          },
+          "annotate": {
+            "notes": "<b>Visa on arrival</b> and <b>e-visas</b> (electronic travel authorizations or visa waivers) are combined with visa-free travel for their relative simplicity compared to formal visa application processes. Data as of August 3, 2024."
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Passports, power, and mobility",
+        "publicId": "4h3Yh",
+        "language": "en-GB",
+        "theme": "datawrapper",
+        "id": "4h3Yh",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-06-15T05:32:29.000Z",
+        "lastModifiedAt": "2026-09-28T06:23:50.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Country Full Name,Country,Schengen Area,Visa Free Plus Days,All But Visa Required,Visa Required,Visa Required Percent,E-Visa,E-Visa Percent,Visa on arrival,Visa on arrival Percent,All But Visa Required Percent,Visa Free Plus Days Percent,visa free\nAfghanistan,AFG,No,4,74,124,62.31155779,52,26.13065327,18,9.045226131,37.18592965,2.010050251,0\nAlbania,ALB,No,72,141,56,28.14070352,40,20.10050251,29,14.57286432,70.85427136,36.18090452,2\nAlgeria,DZA,No,20,96,102,51.25628141,47,23.61809045,29,14.57286432,48.24120603,10.05025126,3\nAndorra,AND,No,97,167,29,14.57286432,35,17.5879397,35,17.5879397,83.91959799,48.74371859,3\nAngola,AGO,No,22,92,106,53.26633166,46,23.11557789,24,12.06030151,46.23115578,11.05527638,2\nAntigua and Barbuda,ATG,No,98,160,36,18.09045226,34,17.08542714,28,14.07035176,80.40201005,49.24623116,11\nArgentina,ARG,No,106,171,26,13.06532663,29,14.57286432,36,18.09045226,85.92964824,53.26633166,3\nArmenia,ARM,No,34,101,95,47.73869347,35,17.5879397,32,16.08040201,50.75376884,17.08542714,5\nAustralia,AUS,No,111,177,19,9.547738693,26,13.06532663,40,20.10050251,88.94472362,55.77889447,8\nAustria,AUT,Schengen Area,120,177,17,8.542713568,27,13.5678392,30,15.07537688,88.94472362,60.30150754,37\nAzerbaijan,AZE,No,31,100,97,48.74371859,36,18.09045226,33,16.58291457,50.25125628,15.57788945,5\nBahamas,BHS,No,101,166,31,15.57788945,34,17.08542714,31,15.57788945,83.41708543,50.75376884,7\nBahrain,BHR,No,45,107,88,44.22110553,30,15.07537688,32,16.08040201,53.76884422,22.61306533,8\nBangladesh,BGD,No,17,81,115,57.78894472,49,24.62311558,15,7.537688442,40.70351759,8.542713568,2\nBarbados,BRB,No,106,171,26,13.06532663,35,17.5879397,30,15.07537688,85.92964824,53.26633166,6\nBelarus,BLR,No,41,109,87,43.71859296,33,16.58291457,35,17.5879397,54.77386935,20.60301508,6\nBelgium,BEL,Schengen Area,122,177,17,8.542713568,27,13.5678392,28,14.07035176,88.94472362,61.30653266,37\nBelize,BLZ,No,59,120,77,38.69346734,37,18.59296482,24,12.06030151,60.30150754,29.64824121,4\nBenin,BEN,No,30,96,102,51.25628141,40,20.10050251,26,13.06532663,48.24120603,15.07537688,11\nBhutan,BTN,No,17,93,105,52.7638191,45,22.61306533,31,15.57788945,46.73366834,8.542713568,2\nBolivia,BOL,No,34,110,88,44.22110553,43,21.6080402,33,16.58291457,55.27638191,17.08542714,2\nBosnia and Herzegovina,BIH,No,71,142,54,27.13567839,40,20.10050251,31,15.57788945,71.35678392,35.67839196,2\nBotswana,BWA,No,48,105,92,46.23115578,34,17.08542714,23,11.55778894,52.7638191,24.12060302,6\nBrazil,BRA,No,109,170,26,13.06532663,27,13.5678392,34,17.08542714,85.42713568,54.77386935,3\nBrunei,BRN,No,101,160,35,17.5879397,31,15.57788945,28,14.07035176,80.40201005,50.75376884,5\nBulgaria,BGR,Schengen Area,114,175,21,10.55276382,28,14.07035176,33,16.58291457,87.93969849,57.28643216,37\nBurkina Faso,BFA,No,30,95,103,51.75879397,41,20.60301508,24,12.06030151,47.73869347,15.07537688,10\nBurundi,BDI,No,18,87,111,55.77889447,42,21.10552764,27,13.5678392,43.71859296,9.045226131,2\nCambodia,KHM,No,20,98,99,49.74874372,51,25.6281407,27,13.5678392,49.24623116,10.05025126,1\nCameroon,CMR,No,20,92,106,53.26633166,46,23.11557789,26,13.06532663,46.23115578,10.05025126,0\nCanada,CAN,No,115,173,22,11.05527638,24,12.06030151,34,17.08542714,86.93467337,57.78894472,6\nCape Verde,CPV,No,37,99,99,49.74874372,36,18.09045226,26,13.06532663,49.74874372,18.59296482,13\nCentral African Republic,CAF,No,19,90,108,54.27135678,44,22.11055276,27,13.5678392,45.22613065,9.547738693,1\nChad,TCD,No,21,90,108,54.27135678,43,21.6080402,26,13.06532663,45.22613065,10.55276382,0\nChile,CHL,No,107,172,26,13.06532663,32,16.08040201,33,16.58291457,86.4321608,53.76884422,2\nChina,CHN,No,40,110,87,43.71859296,34,17.08542714,36,18.09045226,55.27638191,20.10050251,1\nColombia,COL,No,84,153,44,22.11055276,38,19.09547739,31,15.57788945,76.88442211,42.21105528,3\nComoros,COM,No,16,91,107,53.76884422,42,21.10552764,33,16.58291457,45.72864322,8.040201005,0\nCongo,COG,No,19,89,109,54.77386935,45,22.61306533,25,12.56281407,44.72361809,9.547738693,0\nDR Congo,COD,No,16,83,115,57.78894472,42,21.10552764,25,12.56281407,41.70854271,8.040201005,1\nCosta Rica,CRI,No,91,161,36,18.09045226,38,19.09547739,32,16.08040201,80.90452261,45.72864322,2\nIvory Coast,CIV,No,29,98,100,50.25125628,45,22.61306533,24,12.06030151,49.24623116,14.57286432,10\nCroatia,HRV,Schengen Area,115,176,19,9.547738693,29,14.57286432,32,16.08040201,88.44221106,57.78894472,37\nCuba,CUB,No,29,102,95,47.73869347,45,22.61306533,28,14.07035176,51.25628141,14.57286432,4\nCyprus,CYP,No,119,174,22,11.05527638,27,13.5678392,28,14.07035176,87.43718593,59.79899497,38\nCzech Republic,CZE,Schengen Area,119,177,19,9.547738693,26,13.06532663,32,16.08040201,88.94472362,59.79899497,37\nDenmark,DNK,Schengen Area,122,177,17,8.542713568,26,13.06532663,29,14.57286432,88.94472362,61.30653266,37\nDjibouti,DJI,No,15,91,107,53.76884422,47,23.61809045,29,14.57286432,45.72864322,7.537688442,0\nDominica,DMA,No,91,156,42,21.10552764,40,20.10050251,25,12.56281407,78.3919598,45.72864322,13\nDominican Republic,DOM,No,30,105,92,46.23115578,41,20.60301508,34,17.08542714,52.7638191,15.07537688,1\nEcuador,ECU,No,47,115,82,41.20603015,36,18.09045226,32,16.08040201,57.78894472,23.61809045,2\nEgypt,EGY,No,19,94,104,52.26130653,45,22.61306533,30,15.07537688,47.2361809,9.547738693,2\nEl Salvador,SLV,No,80,150,47,23.61809045,39,19.59798995,31,15.57788945,75.37688442,40.20100503,2\nEquatorial Guinea,GNQ,No,21,92,105,52.7638191,41,20.60301508,30,15.07537688,46.23115578,10.55276382,1\nEritrea,ERI,No,11,88,110,55.27638191,51,25.6281407,26,13.06532663,44.22110553,5.527638191,0\nEstonia,EST,Schengen Area,117,177,20,10.05025126,28,14.07035176,32,16.08040201,88.94472362,58.79396985,38\nSwaziland,SWZ,No,44,103,95,47.73869347,36,18.09045226,23,11.55778894,51.75879397,22.11055276,6\nEthiopia,ETH,No,11,89,109,54.77386935,48,24.12060302,30,15.07537688,44.72361809,5.527638191,0\nFiji,FJI,No,49,118,80,40.20100503,41,20.60301508,28,14.07035176,59.29648241,24.62311558,5\nFinland,FIN,Schengen Area,123,177,18,9.045226131,26,13.06532663,28,14.07035176,88.94472362,61.80904523,37\nFrance,FRA,Schengen Area,124,178,17,8.542713568,26,13.06532663,28,14.07035176,89.44723618,62.31155779,37\nGabon,GAB,No,25,96,101,50.75376884,43,21.6080402,28,14.07035176,48.24120603,12.56281407,0\nGambia,GMB,No,43,100,98,49.24623116,37,18.59296482,20,10.05025126,50.25125628,21.6080402,15\nGeorgia,GEO,No,79,148,49,24.62311558,32,16.08040201,37,18.59296482,74.3718593,39.69849246,7\nGermany,DEU,Schengen Area,123,178,17,8.542713568,26,13.06532663,29,14.57286432,89.44723618,61.80904523,39\nGhana,GHA,No,43,103,95,47.73869347,40,20.10050251,20,10.05025126,51.75879397,21.6080402,14\nGreece,GRC,Schengen Area,118,176,18,9.045226131,28,14.07035176,30,15.07537688,88.44221106,59.29648241,37\nGrenada,GRD,No,95,160,38,19.09547739,39,19.59798995,26,13.06532663,80.40201005,47.73869347,11\nGuatemala,GTM,No,80,153,45,22.61306533,42,21.10552764,31,15.57788945,76.88442211,40.20100503,2\nGuinea,GIN,No,27,96,102,51.25628141,44,22.11055276,25,12.56281407,48.24120603,13.5678392,9\nGuinea-Bissau,GNB,No,26,90,108,54.27135678,41,20.60301508,23,11.55778894,45.22613065,13.06532663,10\nGuyana,GUY,No,49,117,81,40.70351759,40,20.10050251,28,14.07035176,58.79396985,24.62311558,6\nHaiti,HTI,No,15,91,106,53.26633166,47,23.61809045,29,14.57286432,45.72864322,7.537688442,1\nHonduras,HND,No,80,148,49,24.62311558,40,20.10050251,28,14.07035176,74.3718593,40.20100503,3\nHong Kong,HKG,No,113,167,31,15.57788945,25,12.56281407,29,14.57286432,83.91959799,56.7839196,5\nHungary,HUN,Schengen Area,117,177,18,9.045226131,28,14.07035176,32,16.08040201,88.94472362,58.79396985,37\nIceland,ISL,Schengen Area,111,174,21,10.55276382,29,14.57286432,34,17.08542714,87.43718593,55.77889447,37\nIndia,IND,No,26,101,96,48.24120603,49,24.62311558,26,13.06532663,50.75376884,13.06532663,4\nIndonesia,IDN,No,42,109,87,43.71859296,38,19.09547739,29,14.57286432,54.77386935,21.10552764,1\nIran,IRN,No,10,80,115,57.78894472,45,22.61306533,25,12.56281407,40.20100503,5.025125628,0\nIraq,IRQ,No,7,75,122,61.30653266,50,25.12562814,18,9.045226131,37.68844221,3.51758794,0\nIreland,IRL,No,118,178,17,8.542713568,26,13.06532663,34,17.08542714,89.44723618,59.29648241,39\nIsrael,ISR,No,105,165,21,10.55276382,29,14.57286432,31,15.57788945,82.91457286,52.7638191,2\nItaly,ITA,Schengen Area,122,177,17,8.542713568,26,13.06532663,29,14.57286432,88.94472362,61.30653266,37\nJamaica,JAM,No,56,121,77,38.69346734,40,20.10050251,25,12.56281407,60.8040201,28.14070352,4\nJapan,JPN,No,113,174,20,10.05025126,25,12.56281407,36,18.09045226,87.43718593,56.7839196,2\nJordan,JOR,No,19,89,108,54.27135678,44,22.11055276,26,13.06532663,44.72361809,9.547738693,1\nKazakhstan,KAZ,No,39,106,91,45.72864322,33,16.58291457,34,17.08542714,53.26633166,19.59798995,6\nKenya,KEN,No,38,100,97,48.74371859,34,17.08542714,28,14.07035176,50.25125628,19.09547739,4\nKiribati,KIR,No,80,148,50,25.12562814,40,20.10050251,28,14.07035176,74.3718593,40.20100503,5\nKosovo,KSV,No,49,116,77,38.69346734,41,20.60301508,26,13.06532663,58.29145729,24.62311558,2\nKuwait,KWT,No,52,116,78,39.1959799,29,14.57286432,35,17.5879397,58.29145729,26.13065327,9\nKyrgyzstan,KGZ,No,24,99,97,48.74371859,42,21.10552764,33,16.58291457,49.74874372,12.06030151,4\nLaos,LAO,No,20,91,107,53.76884422,48,24.12060302,23,11.55778894,45.72864322,10.05025126,1\nLatvia,LVA,Schengen Area,115,175,21,10.55276382,28,14.07035176,32,16.08040201,87.93969849,57.78894472,37\nLebanon,LBN,No,14,83,114,57.28643216,44,22.11055276,25,12.56281407,41.70854271,7.035175879,2\nLesotho,LSO,No,44,104,94,47.2361809,36,18.09045226,24,12.06030151,52.26130653,22.11055276,4\nLiberia,LBR,No,24,88,110,55.27638191,44,22.11055276,20,10.05025126,44.22110553,12.06030151,11\nLibya,LBY,No,13,82,116,58.29145729,46,23.11557789,23,11.55778894,41.20603015,6.532663317,1\nLiechtenstein,LIE,Schengen Area,111,173,22,11.05527638,28,14.07035176,34,17.08542714,86.93467337,55.77889447,37\nLithuania,LTU,Schengen Area,115,176,20,10.05025126,29,14.57286432,32,16.08040201,88.44221106,57.78894472,37\nLuxembourg,LUX,Schengen Area,120,176,17,8.542713568,27,13.5678392,29,14.57286432,88.44221106,60.30150754,37\nMacao,MAC,No,91,155,42,21.10552764,35,17.5879397,29,14.57286432,77.88944724,45.72864322,3\nMadagascar,MDG,No,26,94,104,52.26130653,40,20.10050251,28,14.07035176,47.2361809,13.06532663,0\nMalawi,MWI,No,41,102,96,48.24120603,36,18.09045226,25,12.56281407,51.25628141,20.60301508,5\nMalaysia,MYS,No,116,176,20,10.05025126,28,14.07035176,32,16.08040201,88.44221106,58.29145729,5\nMaldives,MDV,No,54,117,81,40.70351759,35,17.5879397,28,14.07035176,58.79396985,27.13567839,4\nMali,MLI,No,30,92,106,53.26633166,44,22.11055276,18,9.045226131,46.23115578,15.07537688,11\nMalta,MLT,Schengen Area,120,174,22,11.05527638,26,13.06532663,28,14.07035176,87.43718593,60.30150754,38\nMarshall Islands,MHL,No,74,146,50,25.12562814,41,20.60301508,31,15.57788945,73.36683417,37.18592965,4\nMauritania,MRT,No,24,93,104,52.26130653,43,21.6080402,26,13.06532663,46.73366834,12.06030151,3\nMauritius,MUS,No,94,154,42,21.10552764,34,17.08542714,26,13.06532663,77.38693467,47.2361809,6\nMexico,MEX,No,97,163,33,16.58291457,35,17.5879397,31,15.57788945,81.90954774,48.74371859,2\nMicronesia,FSM,No,69,146,51,25.6281407,45,22.61306533,32,16.08040201,73.36683417,34.67336683,4\nMoldova,MDA,No,73,139,58,29.14572864,35,17.5879397,31,15.57788945,69.84924623,36.68341709,8\nMonaco,MCO,No,106,173,23,11.55778894,31,15.57788945,36,18.09045226,86.93467337,53.26633166,4\nMongolia,MNG,No,36,106,92,46.23115578,44,22.11055276,26,13.06532663,53.26633166,18.09045226,1\nMontenegro,MNE,No,77,149,48,24.12060302,40,20.10050251,32,16.08040201,74.87437186,38.69346734,2\nMorocco,MAR,No,37,107,90,45.22613065,41,20.60301508,29,14.57286432,53.76884422,18.59296482,5\nMozambique,MOZ,No,27,91,107,53.76884422,39,19.59798995,25,12.56281407,45.72864322,13.5678392,2\nMyanmar,MMR,No,12,87,111,55.77889447,51,25.6281407,24,12.06030151,43.71859296,6.030150754,0\nNamibia,NAM,No,42,104,94,47.2361809,37,18.59296482,25,12.56281407,52.26130653,21.10552764,7\nNauru,NRU,No,44,111,87,43.71859296,39,19.59798995,28,14.07035176,55.77889447,22.11055276,4\nNepal,NPL,No,12,89,109,54.77386935,54,27.13567839,23,11.55778894,44.72361809,6.030150754,2\nNetherlands,NLD,Schengen Area,122,178,17,8.542713568,27,13.5678392,29,14.57286432,89.44723618,61.30653266,37\nNew Zealand,NZL,No,115,177,19,9.547738693,25,12.56281407,37,18.59296482,88.94472362,57.78894472,5\nNicaragua,NIC,No,74,147,51,25.6281407,43,21.6080402,30,15.07537688,73.86934673,37.18592965,2\nNiger,NER,No,30,94,104,52.26130653,43,21.6080402,21,10.55276382,47.2361809,15.07537688,11\nNigeria,NGA,No,26,86,112,56.28140704,44,22.11055276,16,8.040201005,43.2160804,13.06532663,10\nNorth Korea,PRK,No,9,83,113,56.7839196,46,23.11557789,28,14.07035176,41.70854271,4.522613065,2\nNorth Macedonia,MKD,No,79,147,51,25.6281407,36,18.09045226,32,16.08040201,73.86934673,39.69849246,2\nNorway,NOR,Schengen Area,118,176,18,9.045226131,27,13.5678392,31,15.57788945,88.44221106,59.29648241,37\nOman,OMN,No,42,108,88,44.22110553,34,17.08542714,32,16.08040201,54.27135678,21.10552764,7\nPakistan,PAK,No,10,80,117,58.79396985,52,26.13065327,18,9.045226131,40.20100503,5.025125628,1\nPalau,PLW,No,69,147,50,25.12562814,45,22.61306533,33,16.58291457,73.86934673,34.67336683,4\nPalestine,PSE,No,11,79,117,58.79396985,47,23.61809045,21,10.55276382,39.69849246,5.527638191,0\nPanama,PAN,No,88,157,40,20.10050251,38,19.09547739,31,15.57788945,78.89447236,44.22110553,2\nPapua New Guinea,PNG,No,38,108,90,45.22613065,40,20.10050251,30,15.07537688,54.27135678,19.09547739,4\nParaguay,PRY,No,88,156,42,21.10552764,34,17.08542714,34,17.08542714,78.3919598,44.22110553,2\nPeru,PER,No,90,161,36,18.09045226,36,18.09045226,35,17.5879397,80.90452261,45.22613065,2\nPhilippines,PHL,No,36,105,92,46.23115578,44,22.11055276,25,12.56281407,52.7638191,18.09045226,2\nPoland,POL,Schengen Area,118,177,18,9.045226131,28,14.07035176,31,15.57788945,88.94472362,59.29648241,37\nPortugal,PRT,Schengen Area,122,178,18,9.045226131,27,13.5678392,29,14.57286432,89.44723618,61.30653266,37\nQatar,QAT,No,64,122,72,36.18090452,29,14.57286432,29,14.57286432,61.30653266,32.16080402,8\nRomania,ROU,Schengen Area,115,175,21,10.55276382,28,14.07035176,32,16.08040201,87.93969849,57.78894472,37\nRussia,RUS,No,75,133,63,31.65829146,26,13.06532663,32,16.08040201,66.83417085,37.68844221,6\nRwanda,RWA,No,27,96,101,50.75376884,37,18.59296482,32,16.08040201,48.24120603,13.5678392,4\nSaint Kitts and Nevis,KNA,No,102,165,33,16.58291457,37,18.59296482,26,13.06532663,82.91457286,51.25628141,10\nSaint Lucia,LCA,No,94,159,39,19.59798995,38,19.09547739,27,13.5678392,79.89949749,47.2361809,10\nSamoa,WSM,No,82,150,48,24.12060302,40,20.10050251,28,14.07035176,75.37688442,41.20603015,4\nSan Marino,SMR,No,99,167,28,14.07035176,33,16.58291457,35,17.5879397,83.91959799,49.74874372,2\nSao Tome and Principe,STP,No,24,96,102,51.25628141,39,19.59798995,33,16.58291457,48.24120603,12.06030151,1\nSaudi Arabia,SAU,No,50,115,81,40.70351759,36,18.09045226,29,14.57286432,57.78894472,25.12562814,8\nSenegal,SEN,No,32,98,100,50.25125628,45,22.61306533,21,10.55276382,49.24623116,16.08040201,12\nSerbia,SRB,No,85,153,43,21.6080402,36,18.09045226,32,16.08040201,76.88442211,42.71356784,2\nSeychelles,SYC,No,98,158,38,19.09547739,30,15.07537688,30,15.07537688,79.39698492,49.24623116,5\nSierra Leone,SLE,No,39,96,102,51.25628141,38,19.09547739,19,9.547738693,48.24120603,19.59798995,13\nSingapore,SGP,No,128,177,18,9.045226131,22,11.05527638,27,13.5678392,88.94472362,64.32160804,7\nSlovakia,SVK,Schengen Area,116,177,19,9.547738693,29,14.57286432,32,16.08040201,88.94472362,58.29145729,37\nSlovenia,SVN,Schengen Area,116,175,21,10.55276382,28,14.07035176,31,15.57788945,87.93969849,58.29145729,37\nSolomon Islands,SLB,No,86,153,45,22.61306533,40,20.10050251,27,13.5678392,76.88442211,43.2160804,5\nSomalia,SOM,No,11,78,118,59.29648241,45,22.61306533,22,11.05527638,39.1959799,5.527638191,2\nSouth Africa,ZAF,No,60,126,71,35.67839196,34,17.08542714,32,16.08040201,63.31658291,30.15075377,6\nSouth Korea,KOR,No,114,177,19,9.547738693,24,12.06030151,39,19.59798995,88.94472362,57.28643216,2\nSouth Sudan,SSD,No,17,83,115,57.78894472,42,21.10552764,24,12.06030151,41.70854271,8.542713568,2\nSpain,ESP,Schengen Area,122,178,16,8.040201005,26,13.06532663,30,15.07537688,89.44723618,61.30653266,37\nSri Lanka,LKA,No,19,88,110,55.27638191,50,25.12562814,19,9.547738693,44.22110553,9.547738693,1\nSaint Vincent and the Grenadines,VCT,No,102,164,33,16.58291457,33,16.58291457,29,14.57286432,82.4120603,51.25628141,11\nSudan,SDN,No,12,82,115,57.78894472,45,22.61306533,25,12.56281407,41.20603015,6.030150754,1\nSuriname,SUR,No,36,110,88,44.22110553,42,21.10552764,32,16.08040201,55.27638191,18.09045226,4\nSweden,SWE,Schengen Area,124,178,17,8.542713568,26,13.06532663,28,14.07035176,89.44723618,62.31155779,37\nSwitzerland,CHE,Schengen Area,117,176,17,8.542713568,27,13.5678392,32,16.08040201,88.44221106,58.79396985,36\nSyria,SYR,No,7,71,126,63.31658291,46,23.11557789,18,9.045226131,35.67839196,3.51758794,1\nTaiwan,TWN,No,75,153,44,22.11055276,43,21.6080402,35,17.5879397,76.88442211,37.68844221,3\nTajikistan,TJK,No,20,95,101,50.75376884,44,22.11055276,31,15.57788945,47.73869347,10.05025126,2\nTanzania,TZA,No,42,96,101,50.75376884,33,16.58291457,21,10.55276382,48.24120603,21.10552764,5\nThailand,THA,No,38,110,86,43.2160804,37,18.59296482,35,17.5879397,55.27638191,19.09547739,2\nTimor-Leste,TLS,No,55,126,72,36.18090452,44,22.11055276,27,13.5678392,63.31658291,27.63819095,2\nTogo,TGO,No,29,95,103,51.75879397,41,20.60301508,25,12.56281407,47.73869347,14.57286432,10\nTonga,TON,No,83,148,50,25.12562814,39,19.59798995,26,13.06532663,74.3718593,41.70854271,6\nTrinidad and Tobago,TTO,No,99,161,37,18.59296482,37,18.59296482,25,12.56281407,80.90452261,49.74874372,6\nTunisia,TUN,No,35,103,94,47.2361809,38,19.09547739,30,15.07537688,51.75879397,17.5879397,6\nTurkey,TUR,No,66,133,62,31.15577889,28,14.07035176,39,19.59798995,66.83417085,33.16582915,3\nTurkmenistan,TKM,No,13,90,107,53.76884422,46,23.11557789,31,15.57788945,45.22613065,6.532663317,1\nTuvalu,TUV,No,83,150,48,24.12060302,39,19.59798995,28,14.07035176,75.37688442,41.70854271,6\nUganda,UGA,No,35,98,100,50.25125628,36,18.09045226,27,13.5678392,49.24623116,17.5879397,5\nUkraine,UKR,No,93,161,36,18.09045226,32,16.08040201,36,18.09045226,80.90452261,46.73366834,5\nUnited Arab Emirates,ARE,No,124,181,15,7.537688442,23,11.55778894,34,17.08542714,90.95477387,62.31155779,12\nUnited Kingdom,GBR,No,116,175,20,10.05025126,25,12.56281407,34,17.08542714,87.93969849,58.29145729,9\nUnited States,USA,No,111,172,21,10.55276382,26,13.06532663,35,17.5879397,86.4321608,55.77889447,8\nUruguay,URY,No,98,166,32,16.08040201,36,18.09045226,32,16.08040201,83.41708543,49.24623116,4\nUzbekistan,UZB,No,26,96,100,50.25125628,40,20.10050251,30,15.07537688,48.24120603,13.06532663,3\nVanuatu,VUT,No,48,117,81,40.70351759,39,19.59798995,30,15.07537688,58.79396985,24.12060302,5\nVatican,VAT,No,93,158,38,19.09547739,33,16.58291457,32,16.08040201,79.39698492,46.73366834,4\nVenezuela,VEN,No,70,144,53,26.63316583,38,19.09547739,36,18.09045226,72.36180905,35.1758794,1\nVietnam,VNM,No,22,94,103,51.75879397,48,24.12060302,24,12.06030151,47.2361809,11.05527638,1\nYemen,YEM,No,9,78,119,59.79899497,47,23.61809045,22,11.05527638,39.1959799,4.522613065,2\nZambia,ZMB,No,38,97,101,50.75376884,36,18.09045226,23,11.55778894,48.74371859,19.09547739,4\nZimbabwe,ZWE,No,35,93,104,52.26130653,36,18.09045226,22,11.05527638,46.73366834,17.5879397,5\n"
+}

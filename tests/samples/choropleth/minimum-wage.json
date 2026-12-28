@@ -1,0 +1,375 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "NAME": {
+                "type": "text"
+              },
+              "State": {
+                "type": "text"
+              },
+              "VALUE": {
+                "type": "number"
+              },
+              "Conditions": {
+                "type": "auto"
+              },
+              "Minimum wage": {
+                "type": "number"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "USA Facts",
+            "source-url": "https://usafacts.org/articles/minimum-wage-america-how-many-people-are-earning-725-hour/",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": true
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/hCywk",
+              "auto": false
+            },
+            "labels": {
+              "max": 22,
+              "type": "places",
+              "places": [
+                {
+                  "x": -122.330062,
+                  "y": 47.6038321,
+                  "text": "Seattle",
+                  "type": "point",
+                  "align": "br",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -77.036132,
+                  "y": 38.8910328,
+                  "text": "Washington\nD.C.",
+                  "type": "capital",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -118.24584,
+                  "y": 34.0526594,
+                  "text": "Los Angeles",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -73.981933,
+                  "y": 40.7306084,
+                  "text": "New York",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -87.626953,
+                  "y": 41.8777414,
+                  "text": "Chicago",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -95.372314,
+                  "y": 29.7548399,
+                  "text": "Houston",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -104.98535,
+                  "y": 39.7409863,
+                  "text": "Denver",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -84.385986,
+                  "y": 33.7517478,
+                  "text": "Atlanta",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": false,
+                  "inverted": false
+                }
+              ],
+              "enabled": true
+            },
+            "layers": {},
+            "basemap": "us-states",
+            "legends": {
+              "color": {
+                "size": 263,
+                "title": "Minimum wage as defined by the state",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 7,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "below",
+                "hideItems": [],
+                "interactive": true,
+                "labelCenter": "medium",
+                "labelFormat": "$0",
+                "orientation": "horizontal",
+                "customLabels": [],
+                "titleEnabled": true
+              },
+              "pattern": {
+                "size": 170,
+                "title": "Conditions",
+                "enabled": true,
+                "offsetX": 7,
+                "offsetY": 0,
+                "position": "inside-right-bottom",
+                "interactive": true,
+                "orientation": "horizontal",
+                "titleEnabled": true,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left"
+            },
+            "tooltip": {
+              "body": "<big><big>${{ minimum_wage }}</big></big> \n\nminimum wage {{ notes }}",
+              "title": "{{ state }}",
+              "sticky": true,
+              "enabled": true
+            },
+            "patterns": {
+              "map": {
+                "no": {},
+                "Oregon": {},
+                "undefined": {},
+                "Washington": {},
+                "Number of employees": {
+                  "gap": 4
+                },
+                "Revenue/sales of the employer": {
+                  "type": "diagonal-down",
+                  "label": "Revenue/sales",
+                  "width": 3
+                },
+                "for employees qualifying for health benefits and $11.25 for employees without health benefits. On July 1, 2024, the uniform minimum wage will be $12.00": {}
+              },
+              "order": [
+                "Number of employees",
+                "Revenue/sales of the employer"
+              ],
+              "enabled": true,
+              "opacity": 41,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": false,
+            "map-align": "center",
+            "colorscale": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "custom",
+              "colors": [
+                {
+                  "color": "#f9ddda",
+                  "position": 0
+                },
+                {
+                  "color": "#f2b9c4",
+                  "position": 0.16666666666666666
+                },
+                {
+                  "color": "#e597b9",
+                  "position": 0.3333333333333333
+                },
+                {
+                  "color": "#ce78b3",
+                  "position": 0.5
+                },
+                {
+                  "color": "#ad5fad",
+                  "position": 0.6666666666666666
+                },
+                {
+                  "color": "#834ba0",
+                  "position": 0.8333333333333334
+                },
+                {
+                  "color": "#573b88",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "customStops": [
+                null,
+                "7",
+                "10",
+                "13",
+                "16",
+                14,
+                16,
+                null,
+                ""
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "map-padding": 0,
+            "map-key-attr": "NAME",
+            "map-type-set": true,
+            "chart-type-set": true,
+            "max-map-height": 967,
+            "min-label-zoom": 1,
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "RzKZt_ANJZ",
+                "bold": false,
+                "size": 12,
+                "text": "No state minimum wage law",
+                "align": "mc",
+                "color": "#727272",
+                "width": 10,
+                "italic": false,
+                "position": {
+                  "x": -88.07982615322743,
+                  "y": 32.95117698429533
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              }
+            ],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 10,
+            "avoid-label-overlap": true,
+            "hide-region-borders": false,
+            "basemapShowExtraOptions": false
+          },
+          "axes": {
+            "keys": "State",
+            "values": "Minimum wage",
+            "pattern": "Conditions"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 501,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Minimum wage as defined by the state\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-hCywk\" src=\"https://datawrapper.dwcdn.net/hCywk/5/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"501\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"Minimum wage as defined by the state\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-hCywk\" src=\"https://datawrapper.dwcdn.net/hCywk/5/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"501\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:501px\" id=\"datawrapper-vis-hCywk\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/hCywk/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-hCywk\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/hCywk/full.png\" alt=\"Choropleth map\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 402,
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Minimum wage as defined by the state",
+        "publicId": "hCywk",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "hCywk",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 5,
+        "publishedAt": "2026-05-06T09:43:25.000Z",
+        "publicVersion": 5,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-09-03T06:58:50.000Z",
+        "lastModifiedAt": "2026-05-06T09:43:39.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "State\tMinimum wage\tConditions\tNotes\tData complete?\nDistrict of Columbia\t17.00\t\t\tyes\nWashington\t16.28\t\t\tyes\nCalifornia\t16.00\t\t\tyes\nConnecticut\t15.69\t\t\tyes\nMaryland\t15.00\t\t\tyes\nMassachusetts\t15.00\t\t\tyes\nColorado\t14.42\t\t\tyes\nArizona\t14.35\t\t\tyes\nMaine\t14.15\t\t\tyes\nHawaii\t14.00\t\t\tyes\nRhode Island\t14.00\t\t\tyes\nDelaware\t13.25\t\t\tyes\nMissouri\t12.30\t\t\tyes\nFlorida\t12.00\t\t\tyes\nNew Mexico\t12.00\t\t\tyes\nVirginia\t12.00\t\t\tyes\nAlaska\t11.73\t\t\tyes\nSouth Dakota\t11.20\t\t\tyes\nVirgin Islands\t10.50\t\t\tyes\nMontana\t10.30\tRevenue/sales of the employer\tfor businesses with gross annual sales of more than $110,000; $4.00 per hour for businesses making less than $110,000 and not covered by federal statute\tyes\nPuerto Rico\t9.50 \tOther conditions\tfor employees covered by the federal Fair Labor Standards Act except for agricultural employees and employees of municipalities and the Commonwealth of Puerto Rico\tyes\nNevada\t10.25\tOther conditions\tfor employees qualifying for health benefits and $11.25 for employees without health benefits. On July 1, 2024, the uniform minimum wage will be $12.00\tyes\nNebraska\t12.00\tNumber of employees\tfor employers of four or more employees\tyes\nOklahoma\t7.25 \tNumber of employees\tfor employers of ten or more full time employees at any one location or employers with annual gross sales over $100,000 irrespective of number of full time employees; $2.00 per hour for all other employers\tyes\nOhio\t10.45\tRevenue/sales of the employer\tfor employers with annual gross receipts of $385,000 or more; $7.25 for all other employers\tyes\nArkansas\t11.00\tNumber of employees\tfor employers with four or more employees\tyes\nIllinois\t14.00\tNumber of employees\tfor employers with four or more employees, excluding family members\tyes\nGeorgia\t5.15 \tNumber of employees\tfor employers with six or more employees\tyes\nWest Virginia\t8.75 \tNumber of employees\tfor employers with six or more employees at one location\tyes\nIndiana\t7.25 \tNumber of employees\tfor employers with two or more employees\tno\nVermont\t13.67\tNumber of employees\tfor employers with two or more employees\tno\nMichigan\t10.33\tNumber of employees\tfor employers with two or more employees\tno\nMinnesota\t10.85\tRevenue/sales of the employer\tfor large employers with annual revenues $500,000 or more, and $8.85 for small employers with annual revenue less than $500,000\tno\nOregon\t14.20\tOther conditions\tstatewide standard; $15.45 per hour in Portland metro area; $13.20 per hour in non-urban counties\tno\nNew York\t15.00\tOther conditions\tstatewide; $16.00 per hour in New York City, Nassau County, Suffolk County, and Westchester County\tno\nNew Jersey\t15.13\tNumber of employees\tThere is a minimum wage of $13.73 per hour for seasonal and small employers who employ fewer than six people\tno\n\n\n\n\n\n\nGuam\t9.25 \t\t\tyes\nIdaho\t7.25 \t\t\tyes\nIowa\t7.25 \t\t\tyes\nKansas\t7.25 \t\t\tyes\nKentucky\t7.25 \t\t\tyes\nNew Hampshire\t7.25 \t\t\tyes\nNorth Carolina\t7.25 \t\t\tyes\nNorth Dakota\t7.25 \t\t\tyes\nNorthern Mariana Islands\t7.25 \t\t\tyes\nPennsylvania\t7.25 \t\t\tyes\nTexas\t7.25 \t\t\tyes\nUtah\t7.25 \t\t\tyes\nWisconsin\t7.25 \t\t\tyes\nWyoming\t5.15 \t\t\tyes\n"
+}

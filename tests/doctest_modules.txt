@@ -54,3 +54,4 @@ datawrapper/charts/donut.py
 datawrapper/charts/multiple_pie.py
 datawrapper/charts/dual_axis.py
 datawrapper/charts/table.py
+datawrapper/charts/choropleth.py

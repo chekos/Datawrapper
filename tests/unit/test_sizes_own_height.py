@@ -7,6 +7,7 @@ from datawrapper.charts import (
     ArrowChart,
     BarChart,
     BulletBarChart,
+    ChoroplethMap,
     ColumnChart,
     DotPlot,
     DualAxisChart,
@@ -63,6 +64,8 @@ def test_self_sizing_charts(chart_class):
         DualAxisChart,
         # The workspace definition of waterfall has supportsFitHeight.
         WaterfallChart,
+        # The published map page lists supportsFitHeight for choropleth maps.
+        ChoroplethMap,
     ],
 )
 def test_fixed_height_charts(chart_class):

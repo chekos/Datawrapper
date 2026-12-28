@@ -1,0 +1,186 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Kreis": {
+                "type": "text"
+              },
+              "label": [],
+              "Gesamt": [],
+              "Kreisname": [],
+              "April 2020": [],
+              "difference": []
+            }
+          },
+          "describe": {
+            "source-name": "Bundesagentur für Arbeit",
+            "source-url": "https://statistik.arbeitsagentur.de/SiteGlobals/Forms/Suche/Einzelheftsuche_Formular.html;jsessionid=93A4DD33574A8E10C457B9038D041CEF?nn=1610104&topic_f=gemeinde-arbeitslose-quoten",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": true
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "legend": {
+              "size": 170,
+              "title": "Unemployment rate in Thuringia, Germany, April 2021",
+              "labels": "ranges",
+              "enabled": true,
+              "reverse": false,
+              "labelMax": "high",
+              "labelMin": "low",
+              "position": "tr",
+              "hideItems": [],
+              "offsetTop": 0,
+              "offsetLeft": 0,
+              "interactive": true,
+              "labelCenter": "medium",
+              "labelFormat": "0.[0]%",
+              "orientation": "horizontal",
+              "customLabels": []
+            },
+            "basemap": "germany-thuringa-kreise-2020",
+            "tooltip": {
+              "body": "{{ april_2021 }}",
+              "title": "{{ kreis }}",
+              "sticky": true,
+              "enabled": false
+            },
+            "zoomable": false,
+            "map-align": "center",
+            "colorscale": {
+              "map": [],
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [
+                {
+                  "color": "#feede3",
+                  "position": 0
+                },
+                {
+                  "color": "#fccaca",
+                  "position": 0.25
+                },
+                {
+                  "color": "#f99cb4",
+                  "position": 0.5
+                },
+                {
+                  "color": "#f35f8f",
+                  "position": 0.75
+                },
+                {
+                  "color": "#eb428f",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "customStops": [],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": []
+            },
+            "max-height": 650,
+            "map-padding": 0,
+            "map-key-attr": "ags_num",
+            "map-type-set": true,
+            "chart-type-set": true,
+            "max-map-height": 650,
+            "min-label-zoom": 1,
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [],
+            "hide-empty-regions": false,
+            "avoid-label-overlap": false
+          },
+          "axes": {
+            "keys": "Kreis",
+            "labels": "label",
+            "values": "April 2021"
+          },
+          "publish": {
+            "embed-width": 564,
+            "embed-height": 521,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "149",
+              "height": "138",
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 564,
+              "height": 521,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Unemployment rate in Thuringia, April 2021\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-Of1q6\" src=\"https://datawrapper.dwcdn.net/Of1q6/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"521\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"Unemployment rate in Thuringia, April 2021\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-Of1q6\" src=\"https://datawrapper.dwcdn.net/Of1q6/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"564\" height=\"521\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:521px\" id=\"datawrapper-vis-Of1q6\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Of1q6/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Of1q6\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Of1q6/full.png\" alt=\"Choropleth map\" /></noscript></div>"
+            },
+            "chart-height": 467.933349609375,
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": "▲ = higher unemployment rate than in April 2020. ▼ = lower unmeployment rate. ■ = same."
+          },
+          "custom": {},
+          "json_error": null
+        },
+        "title": "Unemployment rate in Thuringia, April 2021",
+        "publicId": "Of1q6",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "Of1q6",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 5,
+        "publishedAt": "2021-04-29T12:50:57.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2021-04-29T12:45:19.000Z",
+        "lastModifiedAt": "2021-04-29T13:49:56.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Kreis;April 2021;Gesamt;Kreisname;April 2020;difference;label\n14713;8;14713 Leipzig, Stadt;Leipzig;7.3;0.7;▲\n14729;5.8;14729 Leipzig;Leipzig;5.4;0.4;▲\n14730;7.1;14730 Nordsachsen;Nordsachsen;6.7;0.4;▲\n15001;8.6;15001 Dessau-Roßlau, Stadt;Dessau-Roßlau;8.1;0.5;▲\n15002;9.7;15002 Halle (Saale), Stadt;Halle (Saale);9.2;0.5;▲\n15003;8.9;15003 Magdeburg, Landeshauptstadt;Magdeburg;9;-0.1;▼\n15081;6.4;15081 Altmarkkreis Salzwedel;Altmarkkreis Salzwedel;6.6;-0.2;▼\n15082;7.3;15082 Anhalt-Bitterfeld;Anhalt-Bitterfeld;7.6;-0.3;▼\n15083;5.3;15083 Börde;Börde;5.7;-0.4;▼\n15084;6.9;15084 Burgenlandkreis;Burgenlandkreis;7.1;-0.2;▼\n15085;6.3;15085 Harz;Harz;6.2;0.1;▲\n15086;7.3;15086 Jerichower Land;Jerichower Land;7.6;-0.3;▼\n15087;9.9;15087 Mansfeld-Südharz;Mansfeld-Südharz;10.1;-0.2;▼\n15088;6.8;15088 Saalekreis;Saalekreis;6.9;-0.1;▼\n15089;8.2;15089 Salzlandkreis;Salzlandkreis;8.9;-0.7;▼\n15090;9.1;15090 Stendal;Stendal;9.4;-0.3;▼\n15091;7.1;15091 Wittenberg;Wittenberg;7;0.1;▲\n16051;6.9;16051 Erfurt, Stadt;Erfurt;6.7;0.2;▲\n16052;8.6;16052 Gera, Stadt;Gera;8.8;-0.2;▼\n16053;6;16053 Jena, Stadt;Jena;5.6;0.4;▲\n16054;6.3;16054 Suhl, Stadt;Suhl;5.7;0.6;▲\n16055;6.9;16055 Weimar, Stadt;Weimar;6.7;0.2;▲\n16056;8.2;16056 Eisenach, Stadt;Eisenach;7.6;0.6;▲\n16061;4.5;16061 Eichsfeld;Eichsfeld;4.6;-0.1;▼\n16062;7.9;16062 Nordhausen;Nordhausen;7.8;0.1;▲\n16063;5;16063 Wartburgkreis;Wartburgkreis;4.9;0.1;▲\n16064;7.9;16064 Unstrut-Hainich-Kreis;Unstrut-Hainich-Kreis;7.8;0.1;▲\n16065;8.1;16065 Kyffhäuserkreis;Kyffhäuserkreis;8.6;-0.5;▼\n16066;4.9;16066 Schmalkalden-Meiningen;Schmalkalden-Meiningen;5;-0.1;▼\n16067;5.9;16067 Gotha;Gotha;6;-0.1;▼\n16068;6.7;16068 Sömmerda;Sömmerda;6.5;0.2;▲\n16069;4.3;16069 Hildburghausen;Hildburghausen;4.2;0.1;▲\n16070;5.8;16070 Ilm-Kreis;Ilm-Kreis;5.8;0;■\n16071;4.7;16071 Weimarer Land;Weimarer Land;4.6;0.1;▲\n16072;4.9;16072 Sonneberg;Sonneberg;4.4;0.5;▲\n16073;6.3;16073 Saalfeld-Rudolstadt;Saalfeld-Rudolstadt;5.9;0.4;▲\n16074;4.7;16074 Saale-Holzland-Kreis;Saale-Holzland-Kreis;4.6;0.1;▲\n16075;5;16075 Saale-Orla-Kreis;Saale-Orla-Kreis;5;0;■\n16076;5.1;16076 Greiz;Greiz;5.5;-0.4;▼\n16077;6.9;16077 Altenburger Land;Altenburger Land;7.2;-0.3;▼\n"
+}

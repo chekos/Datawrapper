@@ -25,6 +25,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Maps: a first `ChoroplethMap` class for Datawrapper choropleth maps (`d3-maps-choropleth`). It
+  sets the base map and its kind of key, the key, value, label and pattern columns, tooltips,
+  cropping, zoom, size, alignment, borders and text annotations. The key column of a new map is
+  sent as text, so leading zeros survive. Colors, legends, place labels, the inset map and pattern
+  styles have no fields yet; a loaded map keeps them. `get_chart()` now returns it for choropleth
+  maps (#744).
+
 - Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,
   sorting, row numbers, stripes, the compact and phone card layouts, Markdown, merged empty cells,
   a pinned first column and the header row, with `TableHeader` and `TableTextStyle` for the

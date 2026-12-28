@@ -1,0 +1,281 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "id": "1c1c1c1c1c",
+                "row": 0,
+                "time": 1590595683411,
+                "value": "label+value",
+                "column": 4,
+                "ignored": false
+              },
+              {
+                "id": "1d1d1d1d1d",
+                "row": 0,
+                "time": 1590595682528,
+                "value": "category",
+                "column": 3,
+                "ignored": false,
+                "previous": "yay"
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "state": {
+                "type": "text"
+              },
+              "label+value": [],
+              "unemployment March 2020": {
+                "type": "number"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "BLS",
+            "source-url": "https://www.bls.gov/",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": true,
+            "computed-columns": [
+              {
+                "name": "Column 1",
+                "formula": "CONCAT(state,\"<br>\",march_2020p_rate)"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/9DbUV",
+              "auto": false
+            },
+            "labels": {
+              "max": 1,
+              "type": "column",
+              "places": [],
+              "enabled": true
+            },
+            "layers": {},
+            "basemap": "us-states",
+            "legends": {
+              "color": {
+                "size": 129,
+                "title": "Unemployment rate, March 2020",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 10,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "inside-right-top",
+                "hideItems": [],
+                "interactive": false,
+                "labelCenter": "medium",
+                "labelFormat": "0.[0]%",
+                "orientation": "horizontal",
+                "customLabels": [],
+                "titleEnabled": true
+              },
+              "pattern": {
+                "size": 170,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "above",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left"
+            },
+            "tooltip": {
+              "body": "<big><big><strong>{{ unemployment_march_2020 }}%</big></big></strong><br>unemployment rate",
+              "title": "{{ state }}",
+              "sticky": true,
+              "enabled": false,
+              "migrated": true
+            },
+            "patterns": {
+              "map": {},
+              "order": [],
+              "enabled": false,
+              "opacity": 50,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": true,
+            "map-align": "center",
+            "colorscale": {
+              "map": {
+                "2%-3%": "#c71e1d",
+                "3%-4%": "#15607a",
+                "4%-5%": "#d1d1d1",
+                "5%-6%": "#09bb9f",
+                "6%-7%": "#FFBD70"
+              },
+              "mode": "continuous",
+              "stops": "quantiles",
+              "colors": [
+                {
+                  "color": "#ffe89f",
+                  "position": 0
+                },
+                {
+                  "color": "#fec691",
+                  "position": 0.16666666666666663
+                },
+                {
+                  "color": "#f9a485",
+                  "position": 0.33333333333333337
+                },
+                {
+                  "color": "#f2817a",
+                  "position": 0.5
+                },
+                {
+                  "color": "#e65c71",
+                  "position": 0.6666666666666667
+                },
+                {
+                  "color": "#d6336c",
+                  "position": 0.8333333333333334
+                },
+                {
+                  "color": "#ba0071",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": 6.9,
+              "rangeMin": 2.2,
+              "stopCount": 5,
+              "customStops": [
+                null,
+                null,
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "map-padding": 0,
+            "map-key-attr": "NAME",
+            "map-key-auto": true,
+            "map-type-set": "true",
+            "map-key-stops": "",
+            "map-key-title": " ",
+            "chart-type-set": true,
+            "map-key-format": ".0%",
+            "max-map-height": 650,
+            "min-label-zoom": 1,
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 10,
+            "avoid-label-overlap": true,
+            "hide-region-borders": true,
+            "basemapShowExtraOptions": false
+          },
+          "axes": {
+            "keys": "state",
+            "labels": "label+value",
+            "values": "unemployment March 2020"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 435,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Unemployment rate, March 2020\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-9DbUV\" src=\"https://datawrapper.dwcdn.net/9DbUV/6/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"435\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"Unemployment rate, March 2020\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-9DbUV\" src=\"https://datawrapper.dwcdn.net/9DbUV/6/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"435\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:435px\" id=\"datawrapper-vis-9DbUV\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/9DbUV/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-9DbUV\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/9DbUV/full.png\" alt=\"Choropleth map\" /></noscript></div>"
+            },
+            "chart-height": 402,
+            "embed-heights": {
+              "100": 506,
+              "200": 506,
+              "300": 506,
+              "400": 506,
+              "500": 506,
+              "700": 506,
+              "800": 506,
+              "900": 506,
+              "1000": 506
+            },
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Unemployment rate, March 2020",
+        "publicId": "9DbUV",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "9DbUV",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 5,
+        "publishedAt": "2025-12-10T09:43:05.000Z",
+        "publicVersion": 6,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2020-05-04T14:03:56.000Z",
+        "lastModifiedAt": "2025-12-10T09:43:19.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "state;unemployment March 2020;label+value\nNorth Dakota;2.2;North Dakota<br>2.2%\nHawaii;2.6;Hawaii<br>2.6%\nIdaho;2.6;Idaho<br>2.6%\nNew Hampshire;2.6;New Hampshire<br>2.6%\nSouth Carolina;2.6;South Carolina<br>2.6%\nMassachusetts;2.9;Massachusetts<br>2.9%\nKansas;3.1;Kansas<br>3.1%\nMinnesota;3.1;Minnesota<br>3.1%\nOklahoma;3.1;Oklahoma<br>3.1%\nIndiana;3.2;Indiana<br>3.2%\nMaine;3.2;Maine<br>3.2%\nVermont;3.2;Vermont<br>3.2%\nMaryland;3.3;Maryland<br>3.3%\nOregon;3.3;Oregon<br>3.3%\nSouth Dakota;3.3;South Dakota<br>3.3%\nVirginia;3.3;Virginia<br>3.3%\nWisconsin;3.4;Wisconsin<br>3.4%\nAlabama;3.5;Alabama<br>3.5%\nMontana;3.5;Montana<br>3.5%\nTennessee;3.5;Tennessee<br>3.5%\nUtah;3.6;Utah<br>3.6%\nConnecticut;3.7;Connecticut<br>3.7%\nIowa;3.7;Iowa<br>3.7%\nWyoming;3.7;Wyoming<br>3.7%\nNew Jersey;3.8;New Jersey<br>3.8%\nMichigan;4.1;Michigan<br>4.1%\nGeorgia;4.2;Georgia<br>4.2%\nNebraska;4.2;Nebraska<br>4.2%\nFlorida;4.3;Florida<br>4.3%\nNorth Carolina;4.4;North Carolina<br>4.4%\nColorado;4.5;Colorado<br>4.5%\nMissouri;4.5;Missouri<br>4.5%\nNew York;4.5;New York<br>4.5%\nIllinois;4.6;Illinois<br>4.6%\nRhode Island;4.6;Rhode Island<br>4.6%\nTexas;4.7;Texas<br>4.7%\nArkansas;4.8;Arkansas<br>4.8%\nDelaware;5.1;Delaware<br>5.1%\nWashington;5.1;Washington<br>5.1%\nCalifornia;5.3;California<br>5.3%\nMississippi;5.3;Mississippi<br>5.3%\nArizona;5.5;Arizona<br>5.5%\nOhio;5.5;Ohio<br>5.5%\nAlaska;5.6;Alaska<br>5.6%\nKentucky;5.8;Kentucky<br>5.8%\nNew Mexico;5.9;New Mexico<br>5.9%\nDistrict of Columbia;6;District of Columbia<br>6%\nPennsylvania;6;Pennsylvania<br>6%\nWest Virginia;6.1;West Virginia<br>6.1%\nNevada;6.3;Nevada<br>6.3%\nLouisiana;6.9;Louisiana<br>6.9%\n"
+}

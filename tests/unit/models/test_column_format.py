@@ -177,7 +177,7 @@ class TestEmptyListColumnFormat:
     @pytest.mark.parametrize(
         ("chart_class", "chart_type"),
         [
-            (datawrapper.BaseChart, "d3-maps-choropleth"),
+            (datawrapper.BaseChart, "locator-map"),
             (datawrapper.LineChart, "d3-lines"),
         ],
     )
@@ -198,7 +198,7 @@ class TestEmptyListColumnFormat:
         """Datawrapper ignores a format saved under a blank name, so we skip it."""
         saved = {"": {"type": "text"}, "2017": {"type": "number"}, "Units": []}
         response = {
-            "type": "d3-maps-choropleth",
+            "type": "locator-map",
             "title": "Unemployment",
             "metadata": {"data": {"column-format": saved}},
         }

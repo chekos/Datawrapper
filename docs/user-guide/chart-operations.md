@@ -233,7 +233,7 @@ html = f'<noscript><img src="{png_url}" alt="Chart" /></noscript>'
 ## Compatibility for maps and newer Datawrapper types
 
 The object-oriented API is the preferred path for chart types that have dedicated
-classes, such as `BarChart`, `LineChart`, `ScatterPlot` and `TableChart`. The
+classes, such as `BarChart`, `LineChart`, `ScatterPlot`, `TableChart` and `ChoroplethMap`. The
 older `Datawrapper.create_chart()`, `Datawrapper.update_chart()`,
 `Datawrapper.add_data()` and `Datawrapper.publish_chart()` methods are deprecated
 for those supported chart classes, but they are not scheduled for removal for
@@ -250,7 +250,7 @@ import datawrapper as dw
 # Datawrapper visualization type, including maps that do not yet have a
 # dedicated Python class.
 chart = dw.BaseChart(
-    chart_type="d3-maps-choropleth",
+    chart_type="d3-maps-symbols",
     title="Population by region",
     data=pd.DataFrame({"region": ["CA", "NY"], "value": [39.0, 19.6]}),
 )
@@ -265,7 +265,7 @@ need to pass raw Datawrapper metadata:
 client = dw.Datawrapper()
 chart = client.create_chart(
     title="Population by region",
-    chart_type="d3-maps-choropleth",
+    chart_type="d3-maps-symbols",
 )
 client.update_chart(
     chart["id"],

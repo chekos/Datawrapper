@@ -7,11 +7,11 @@ test and every check in ``tests/unit/test_chart_class_contract.py``.
 
 The naming rules are:
 
-* sample folder: the class name in lower snake case, without ``Chart`` or
-  ``Plot`` (``StackedBarChart`` is ``stacked_bar``, ``ScatterPlot`` is
-  ``scatter``);
+* sample folder: the class name in lower snake case, without ``Chart``,
+  ``Plot`` or ``Map`` (``StackedBarChart`` is ``stacked_bar``, ``ScatterPlot``
+  is ``scatter``, ``ChoroplethMap`` is ``choropleth``);
 * docs page: the same name with dashes and a plural ending
-  (``stacked-bar-charts.md``, ``scatter-plots.md``).
+  (``stacked-bar-charts.md``, ``scatter-plots.md``, ``choropleth-maps.md``).
 """
 
 from __future__ import annotations
@@ -47,14 +47,14 @@ class ChartEntry:
 
     @property
     def stem(self) -> str:
-        """The class name in lower snake case without ``Chart`` or ``Plot``.
+        """The class name in lower snake case without ``Chart``, ``Plot`` or ``Map``.
 
         Example:
             >>> from datawrapper.charts import StackedBarChart
             >>> ChartEntry("d3-bars-stacked", StackedBarChart).stem
             'stacked_bar'
         """
-        base = re.sub(r"(Chart|Plot)$", "", self.name)
+        base = re.sub(r"(Chart|Plot|Map)$", "", self.name)
         return re.sub(r"(?<!^)(?=[A-Z])", "_", base).lower()
 
     @property
@@ -76,7 +76,10 @@ class ChartEntry:
             >>> ChartEntry("d3-scatter-plot", ScatterPlot).docs_page.name
             'scatter-plots.md'
         """
-        suffix = "plots" if self.name.endswith("Plot") else "charts"
+        endings = {"Plot": "plots", "Map": "maps"}
+        suffix = next(
+            (s for end, s in endings.items() if self.name.endswith(end)), "charts"
+        )
         return CHART_DOCS_DIR / f"{self.stem.replace('_', '-')}-{suffix}.md"
 
 

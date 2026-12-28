@@ -1,0 +1,320 @@
+name;2013 value
+Burgenland (AT);81.1
+Niederösterreich;81
+Wien;80.1
+Kärnten;81.7
+Steiermark;81.8
+Oberösterreich;81.4
+Salzburg;82.2
+Tirol;82.4
+Vorarlberg;82.3
+Région de Bruxelles-Capitale / Brussels Hoofdstedelijk Gewest;80.6
+Prov. Antwerpen;81.5
+Prov. Limburg (BE);82.1
+Prov. Oost-Vlaanderen;81.1
+Prov. Vlaams-Brabant;82
+Prov. West-Vlaanderen;81.5
+Prov. Brabant Wallon;82
+Prov. Hainaut;78.3
+Prov. Liège;79.4
+Prov. Luxembourg (BE);79.2
+Prov. Namur;78.7
+Северозападен;73.7
+Северен централен;74.3
+Североизточен;74.6
+Югоизточен;74.5
+Югозападен;75.7
+Южен централен;75.4
+Région lémanique;83.2
+Espace Mittelland;82.5
+Nordwestschweiz;82.9
+Zürich;83
+Ostschweiz;82.7
+Zentralschweiz;83.2
+Ticino;83.8
+Κύπρος;82.5
+Praha;80.1
+Strední Cechy;78.2
+Jihozápad;78.4
+Severozápad;76.4
+Severovýchod;78.6
+Jihovýchod;79.1
+Strední Morava;78.1
+Moravskoslezsko;77.1
+Stuttgart;82
+Karlsruhe;81.6
+Freiburg;81.8
+Tübingen;82.2
+Oberbayern;82.1
+Niederbayern;80.6
+Oberpfalz;80.6
+Oberfranken;80.3
+Mittelfranken;80.8
+Unterfranken;81.4
+Schwaben;81.3
+Berlin;80.5
+Brandenburg;80
+Bremen;79.5
+Hamburg;80.7
+Darmstadt;81.2
+Gießen;80.7
+Kassel;80.4
+Mecklenburg-Vorpommern;79.5
+Braunschweig;80.2
+Hannover;80.4
+Lüneburg;80.1
+Weser-Ems;80.1
+Düsseldorf;79.9
+Köln;80.7
+Münster;80.5
+Detmold;80.9
+Arnsberg;79.6
+Koblenz;80.5
+Trier;81
+Rheinhessen-Pfalz;80.7
+Saarland;79.6
+Dresden;81
+Chemnitz;80
+Leipzig;80.4
+Sachsen-Anhalt;79.3
+Schleswig-Holstein;80.3
+Thüringen;80.3
+Hovedstaden;80.2
+Sjælland;79.7
+Syddanmark;80.6
+Midtjylland;80.9
+Nordjylland;80.1
+Eesti;77.5
+Aττική;81.1
+Βόρειο Αιγαίο;81.9
+Νότιο Αιγαίο;82.2
+Κρήτη;82.3
+Aνατολική Μακεδονία, Θράκη;80
+Κεντρική Μακεδονία;81.3
+Δυτική Μακεδονία;81.3
+Ήπειρος;82.6
+Θεσσαλία;81.8
+Ιόνια Νησιά;81.6
+Δυτική Ελλάδα;80.9
+Στερεά Ελλάδα;82.2
+Πελοπόννησος;82
+Galicia;82.9
+Principado de Asturias;82.5
+Cantabria;83.4
+País Vasco;83.7
+Comunidad Foral de Navarra;84
+La Rioja;84
+Aragón;83.4
+Comunidad de Madrid;84.8
+Castilla y León;84
+Castilla-La Mancha;83.5
+Extremadura;82.2
+Cataluña;83.4
+Comunidad Valenciana;82.8
+Illes Balears;82.9
+Andalucía;81.8
+Región de Murcia;82.7
+Ciudad Autónoma de Ceuta;79.7
+Ciudad Autónoma de Melilla;81
+Länsi-Suomi;81.4
+Helsinki-Uusimaa;81.7
+Etelä-Suomi;80.8
+Pohjois- ja Itä-Suomi;80.4
+Åland;82.5
+Île de France;83.8
+Champagne-Ardenne;81.2
+Picardie;80.6
+Haute-Normandie;81.2
+Centre;82.3
+Basse-Normandie;82
+Bourgogne;81.9
+Nord - Pas-de-Calais;79.8
+Lorraine;81.4
+Alsace;82.2
+Franche-Comté;82.4
+Pays de la Loire;82.9
+Bretagne;81.6
+Poitou-Charentes;82
+Aquitaine;82.9
+Midi-Pyrénées;83.4
+Limousin;82
+Rhône-Alpes;83.5
+Auvergne;81.9
+Languedoc-Roussillon;82.5
+Provence-Alpes-Côte d'Azur;82.9
+Corse;82.5
+Jadranska Hrvatska;79.3
+Kontinentalna Hrvatska;77.1
+Közép-Magyarország;77
+Közép-Dunántúl;75.5
+Nyugat-Dunántúl;76.1
+Dél-Dunántúl;75.2
+Észak-Magyarország;74.2
+Észak-Alföld;75.4
+Dél-Alföld;75.6
+Border, Midland and Western;81.2
+Southern and Eastern;81
+Ísland;82.1
+Piemonte;82.7
+Valle d'Aosta/Vallée d'Aoste;83
+Liguria;82.5
+Lombardia;83.5
+Abruzzo;82.9
+Molise;82.8
+Campania;81.1
+Puglia;83.1
+Basilicata;82.8
+Calabria;82.5
+Sicilia;81.9
+Sardegna;82.8
+Provincia Autonoma di Bolzano/Bozen;83.9
+Provincia Autonoma di Trento;83.9
+Veneto;83.4
+Friuli-Venezia Giulia;82.6
+Emilia-Romagna;83.4
+Toscana;83.4
+Umbria;83.3
+Marche;83.6
+Lazio;82.8
+Liechtenstein;82.5
+Lietuva;74.1
+Luxembourg;81.9
+Latvija;74.3
+Црна Гора;76.5
+Поранешна југословенска Република Македонија;75.5
+Malta;81.9
+Groningen;80.3
+Friesland (NL);81
+Drenthe;81.2
+Overijssel;81.2
+Gelderland;81.5
+Flevoland;81.3
+Utrecht;82
+Noord-Holland;81.5
+Zuid-Holland;81.6
+Zeeland;81.7
+Noord-Brabant;81.5
+Limburg (NL);81.1
+Oslo og Akershus;82.3
+Hedmark og Oppland;80.9
+Sør-Østlandet;81.3
+Agder og Rogaland;81.9
+Vestlandet;82.4
+Trøndelag;82.1
+Nord-Norge;81.1
+Lódzkie;75.4
+Mazowieckie;77.7
+Malopolskie;78.5
+Slaskie;76.3
+Lubelskie;77.1
+Podkarpackie;78.6
+Swietokrzyskie;77.1
+Podlaskie;77.7
+Wielkopolskie;77.2
+Zachodniopomorskie;76.7
+Lubuskie;76.3
+Dolnoslaskie;76.9
+Opolskie;77.2
+Kujawsko-Pomorskie;76.9
+Warminsko-Mazurskie;76.3
+Pomorskie;77.9
+Norte;81.3
+Algarve;80.6
+Centro (PT);81
+Área Metropolitana de Lisboa;81.3
+Alentejo;80.2
+Região Autónoma dos Açores;76.7
+Região Autónoma da Madeira;78.4
+Nord-Vest;74.8
+Centru;75.7
+Nord-Est;74.6
+Sud-Est;74.5
+Sud - Muntenia;75.1
+Bucuresti - Ilfov;76.6
+Sud-Vest Oltenia;75.1
+Vest;74.8
+Stockholm;82.8
+Östra Mellansverige;81.8
+Småland med öarna;82.2
+Sydsverige;82
+Västsverige;82.1
+Norra Mellansverige;81.6
+Mellersta Norrland;80.9
+Övre Norrland;81.1
+Vzhodna Slovenija;79.5
+Zahodna Slovenija;81.7
+Bratislavský kraj;78.1
+Západné Slovensko;76.8
+Stredné Slovensko;76.2
+Východné Slovensko;76.2
+Tees Valley and Durham;79.8
+Northumberland and Tyne and Wear;80.2
+Cumbria;81
+Greater Manchester;79.7
+Lancashire;79.8
+Cheshire;81.5
+Merseyside;79.4
+East Yorkshire and Northern Lincolnshire;80.4
+North Yorkshire;82.1
+South Yorkshire;80.1
+West Yorkshire;80.1
+Derbyshire and Nottinghamshire;81.1
+Leicestershire, Rutland and Northamptonshire;81.4
+Lincolnshire;81.3
+Herefordshire, Worcestershire and Warwickshire;81.8
+Shropshire and Staffordshire;80.9
+West Midlands;80.3
+East Anglia;82.2
+Bedfordshire and Hertfordshire;82.3
+Essex;81.9
+Inner London - West;83.2
+Inner London - East;81.3
+Outer London - East and North East;81.9
+Outer London - South;82.8
+Outer London - West and North West;83
+Berkshire, Buckinghamshire and Oxfordshire;82.4
+Surrey, East and West Sussex;82.6
+Hampshire and Isle of Wight;82
+Kent;81.6
+Gloucestershire, Wiltshire and Bristol/Bath area;81.7
+Dorset and Somerset;82.4
+Cornwall and Isles of Scilly;81.6
+Devon;82
+West Wales and The Valleys;79.9
+East Wales;80.9
+Eastern Scotland;80
+South Western Scotland;78.3
+North Eastern Scotland;80.3
+Highlands and Islands;80.6
+Northern Ireland;80.4
+Shanghai;83.18
+Beijing;81.95
+Zhejiang;81.43
+Tianjin;78.89
+Jiangsu;78.84
+Guangdong;76.49
+Shandong;76.46
+Liaoning;76.38
+Hainan;76.3
+Jilin;76.18
+Heilongjiang;75.98
+Fujian;75.76
+Chongqing;75.7
+Guangxi;75.11
+Anhui;75.08
+Hebei;74.97
+Shaanxi;74.92
+Jiangxi;74.92
+Hubei;74.87
+Sichuan;74.75
+Hunan;74.7
+Shanxi;74.68
+Henan;74.57
+Inner Mongol;74.44
+Ningxia;73.38
+Xinjiang;72.35
+Gansu;72.23
+Guizhou;71.1
+Qinghai;69.96
+Yunnan;69.54
+Xizang;64.37

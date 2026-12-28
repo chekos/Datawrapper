@@ -37,14 +37,14 @@ def test_get_chart_unsupported_type_returns_base_chart_with_warning():
     mock_client.get_chart.return_value = {
         "id": "map-123",
         "title": "Unsupported map",
-        "type": "d3-maps-choropleth",
+        "type": "locator-map",
         "metadata": {"visualize": {}},
     }
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
         patch.object(
-            BaseChart, "get", return_value=BaseChart(chart_type="d3-maps-choropleth")
+            BaseChart, "get", return_value=BaseChart(chart_type="locator-map")
         ) as mock_get,
     ):
         with pytest.warns(
@@ -53,7 +53,7 @@ def test_get_chart_unsupported_type_returns_base_chart_with_warning():
             result = get_chart("map-123")
 
     assert isinstance(result, BaseChart)
-    assert result.chart_type == "d3-maps-choropleth"
+    assert result.chart_type == "locator-map"
     mock_get.assert_called_once_with(chart_id="map-123", access_token=None)
 
 

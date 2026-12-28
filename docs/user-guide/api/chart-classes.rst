@@ -183,6 +183,11 @@ Table Chart
    :inherited-members:
    :show-inheritance:
 
+.. autoclass:: ChoroplethMap
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Waterfall Chart
 ---------------
 .. autoclass:: WaterfallChart

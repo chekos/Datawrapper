@@ -301,6 +301,198 @@
       }
     },
     {
+      "path": "choropleth/antarctic-claims.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Dgj6o/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 10,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 83,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/australian-ages.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/zCcmU/3/",
+      "version": 3,
+      "captured": "2026-12-28",
+      "rows": 544,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 281,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/books-read.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/xbtc4/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 70,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 64,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/internet-use.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/TNscZ/7/",
+      "version": 7,
+      "captured": "2026-12-28",
+      "rows": 203,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 138,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/italian-density.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/UjpKe/4/",
+      "version": 4,
+      "captured": "2026-12-28",
+      "rows": 47,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 180,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/life-expectancy.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/q024O/5/",
+      "version": 5,
+      "captured": "2026-12-28",
+      "rows": 319,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 79,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/minimum-wage.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/hCywk/5/",
+      "version": 5,
+      "captured": "2026-12-28",
+      "rows": 998,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 146,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/passport-power.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/4h3Yh/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 199,
+      "exercises": {
+        "text_annotations": 5,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 168,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/swedish-spring.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/v7eyK/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 21,
+      "exercises": {
+        "text_annotations": 8,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 299,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/thuringia-unemployment.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Of1q6/2/",
+      "version": 2,
+      "captured": "2026-12-28",
+      "rows": 40,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 39,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/unemployment.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/9DbUV/6/",
+      "version": 6,
+      "captured": "2026-12-28",
+      "rows": 51,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 75,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "choropleth/voter-turnout.json",
+      "type": "d3-maps-choropleth",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/wU0e3/20/",
+      "version": 20,
+      "captured": "2026-12-28",
+      "rows": 43,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 65,
+        "key_settings": []
+      }
+    },
+    {
       "path": "column/claims.json",
       "type": "column-chart",
       "source": "not recorded (captured before the manifest existed)",

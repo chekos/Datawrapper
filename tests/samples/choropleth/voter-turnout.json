@@ -1,0 +1,285 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [
+              {
+                "row": 20,
+                "value": "Czech Rep.\n60.8%",
+                "column": 4,
+                "ignored": false
+              },
+              {
+                "row": 27,
+                "value": "U.K.\n68.7%",
+                "column": 4,
+                "ignored": false
+              },
+              {
+                "row": 43,
+                "value": "Malta - 92.1%",
+                "column": 4,
+                "ignored": false
+              },
+              {
+                "row": 43,
+                "value": "",
+                "column": 4,
+                "ignored": false
+              }
+            ],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "charset-fixed": true,
+            "column-format": {
+              "notes": [],
+              "country": {
+                "type": "text"
+              },
+              "year of last election": []
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "parties-and-elections.eu",
+            "source-url": "http://www.parties-and-elections.eu/",
+            "intro": "Countries with a <b>higher turnout (green) and a lower turnout (red) than the EU28 average (68%)</b> at their last national elections. In comparison, the turnout at the US election 2016 was 61.4%.",
+            "byline": "Lisa Charlotte Rost, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false,
+            "computed-columns": [
+              {
+                "name": "map_label",
+                "formula": "CONCAT(country, \"<br/>\",turnout,\"%\")"
+              },
+              {
+                "name": "turnout_p",
+                "formula": "turnout/100"
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "labels": {
+              "max": 1,
+              "type": "column",
+              "places": [],
+              "enabled": true
+            },
+            "x-grid": "off",
+            "basemap": "europe",
+            "legends": {
+              "color": {
+                "size": 132,
+                "title": "",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "inside-right-top",
+                "hideItems": [],
+                "interactive": false,
+                "labelCenter": "medium",
+                "labelFormat": "%",
+                "orientation": "vertical",
+                "customLabels": [],
+                "titleEnabled": false
+              },
+              "pattern": {
+                "size": 170,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "above",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left"
+            },
+            "tooltip": {
+              "body": "had a turnout of <b>{{ turnout }}%</b> at their last national election, which happened in <b>{{ FORMAT(year_of_last_election, \"YYYY\") }}</b>.",
+              "title": "{{ country }}",
+              "sticky": true,
+              "enabled": true,
+              "migrated": true
+            },
+            "patterns": {
+              "map": {},
+              "order": [],
+              "enabled": false,
+              "opacity": 50,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": true,
+            "map-align": "center",
+            "colorscale": {
+              "map": [],
+              "mode": "continuous",
+              "stops": "quantiles",
+              "colors": [
+                {
+                  "color": "#c71e1d",
+                  "position": 0
+                },
+                {
+                  "color": "#ff7f67",
+                  "position": 0.22128378378378377
+                },
+                {
+                  "color": "#ffc3a5",
+                  "position": 0.38682432432432434
+                },
+                {
+                  "color": "#faf6ea",
+                  "position": 0.5
+                },
+                {
+                  "color": "#008c97",
+                  "position": 0.7989864864864865
+                },
+                {
+                  "color": "#006964",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "90",
+              "rangeMin": 40,
+              "stopCount": 5,
+              "customStops": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rangeCenter": "70",
+              "categoryOrder": [],
+              "interpolation": "quantiles-3",
+              "categoryLabels": []
+            },
+            "max-height": 650,
+            "map-padding": 0,
+            "map-key-attr": "ADMIN",
+            "map-key-auto": false,
+            "map-type-set": "true",
+            "chart-type-set": true,
+            "max-map-height": 650,
+            "min-label-zoom": "1",
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 10,
+            "avoid-label-overlap": true
+          },
+          "axes": {
+            "keys": "country",
+            "labels": "map_label",
+            "values": "turnout"
+          },
+          "publish": {
+            "embed-width": 612,
+            "embed-height": 685,
+            "blocks": {},
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 161.925,
+              "border": {
+                "width": 0
+              },
+              "height": 181.24,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "text": "#000000",
+            "background": "#ffffff",
+            "export-svg": {
+              "width": 612,
+              "height": 685,
+              "include": "full",
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Voter turnout at latest elections in Europe\" aria-label=\"Map\" id=\"datawrapper-chart-wU0e3\" src=\"https://datawrapper.dwcdn.net/wU0e3/20/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"685\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Voter turnout at latest elections in Europe\" aria-label=\"Map\" id=\"datawrapper-chart-wU0e3\" src=\"https://datawrapper.dwcdn.net/wU0e3/20/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"612\" height=\"685\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:685px\" id=\"datawrapper-vis-wU0e3\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/wU0e3/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-wU0e3\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/wU0e3/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 522,
+            "embed-heights": {
+              "100": 683,
+              "200": 683,
+              "300": 683,
+              "400": 683,
+              "500": 683,
+              "700": 683,
+              "800": 683,
+              "900": 683,
+              "1000": 683
+            }
+          },
+          "annotate": {
+            "notes": "The calculation of the EU average is by EUROSTAT from 2014 and based on parliamentary elections for all countries, except for Cyprus (only presidential elections), France, Portugal and Romania (both parliamentary and presidential elections). We colored these countries accordingly."
+          },
+          "custom": {}
+        },
+        "title": "Voter turnout at latest elections in Europe",
+        "publicId": "wU0e3",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "wU0e3",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 5,
+        "publishedAt": "2020-11-30T14:49:19.000Z",
+        "publicVersion": 20,
+        "forkable": true,
+        "isFork": false,
+        "createdAt": "2017-06-29T12:56:42.000Z",
+        "lastModifiedAt": "2025-01-30T14:31:18.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "country;turnout;year of last election;notes\nRomania;64.1;2014;We took the turnout of the 2nd round of the last presidential election, not of the last legislative election.\nKosovo;40.0;2017;\nSlovenia;43.6;2017;\nAlbania;45.2;2017;\nSwitzerland;48.4;2015;\nFrance;77.7;2017;We took the turnout of the 1st round of the presidential election, not of the last legislative election.\nLithuania;50.6;2016;\nPoland;50.9;2015;\nUkraine;51.9;2014;\nMoldova;53.5;2015;\nBulgaria;54.1;2017;Voting in Bulgaria is compulsory, but that's not enforced.\nCroatia;54.4;2016;\nBosnia and Herzegovina;54.5;2014;\nPortugal;48.7;2016;We took the turnout of the last presidential election, not of the last legislative election.\nRepublic of Serbia;56.1;2016;\nGreece;56.6;2015;Voting in Greece is compulsory, but that's not enforced.\nLatvia;58.9;2014;\nSan Marino;59.7;2016;\nSlovakia;59.8;2016;\nCzech Republic;60.8;2017;\nHungary;61.7;2014;\nEstonia;64.2;2015;\nIreland;65.2;2016;\nSpain;66.5;2016;\nCyprus;83.1;2013;We took the turnout of the 1st round of the presidential election, not of the last legislative election.\nMacedonia;66.8;2016;\nUnited Kingdom;68.7;2017;\nFinland;70.1;2015;\nMontenegro;73.2;2016;\nBelarus;74.7;2016;\nItaly;75.2;2013;\nGermany;76.2;2017;At the last election four years ago, the turnout was almost 5 points lower.\nLiechtenstein;77.8;2017;\nNorway;78.2;2017;\nIceland;79.2;2017;\nAustria;80.0;2017;At the last election four years ago, the turnout was 4.5 points lower.\nNetherlands;81.2;2017;\nTurkey;85.2;2015;Voting in Turkey is compulsory, but that's not enforced.\nSweden;85.8;2014;\nDenmark;85.8;2015;\nBelgium;88.5;2014;Voting in Belgium is compulsory.\nLuxembourg;91.4;2013;Voting in Luxembourg is compulsory.\nMalta;92.1;2017;This is the highest turnout of all nations on this map.\n"
+}

@@ -42,7 +42,7 @@ chained. The chart classes call the older client methods inside, and they hide
 those methods' warnings so people using the chart classes never see them.
 
 The chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `BulletBarChart`,
-`ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
+`ChoroplethMap`, `ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
 `GroupedBarChart`, `GroupedColumnChart`, `LineChart`, `MultipleColumnChart`,
 `MultipleDonutChart`, `MultipleLineChart`, `MultiplePieChart`, `PieChart`,
 `RangePlot`, `ScatterPlot`, `SplitBarChart`, `StackedBarChart`,
@@ -317,7 +317,7 @@ To add a chart class:
    Datawrapper chart type.
 3. Add at least four real samples (a `.json` and a `.csv` each) to
    `tests/samples/<name>/`, following `tests/samples/README.md`. The folder name
-   is the class name in lower snake case without "Chart" or "Plot".
+   is the class name in lower snake case without "Chart", "Plot" or "Map".
 4. Run `make test`. The round-trip tests will list every setting the class does
    not yet read and write back. Fix them, or explain each one in the known-differences
    lists in `tests/integration/test_roundtrip_samples.py`.

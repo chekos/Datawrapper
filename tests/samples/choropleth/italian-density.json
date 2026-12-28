@@ -1,0 +1,412 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "325": {
+                "type": "number"
+              },
+              "ITC11": {
+                "type": "text"
+              },
+              "VALUE": {
+                "type": "number"
+              },
+              "nuts3": {
+                "type": "text"
+              },
+              "value": {
+                "type": "number"
+              },
+              "where": {
+                "type": "text"
+              },
+              "number": {
+                "type": "number"
+              },
+              "NUTS_ID": {
+                "type": "text"
+              },
+              "value 2024": {
+                "type": "number"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Eurostat",
+            "source-url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_d3dens/default/table?lang=en&category=reg.reg_dem.reg_dempoar",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/UjpKe",
+              "auto": false
+            },
+            "labels": {
+              "max": 39,
+              "type": "places",
+              "places": [
+                {
+                  "x": 12.3105232,
+                  "y": 45.4046171,
+                  "text": "Venice",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 12.6741027,
+                  "y": 42.6379998,
+                  "text": "Italy",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 12.458496,
+                  "y": 43.9453723,
+                  "text": "San\nMarino",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": false,
+                  "inverted": true
+                },
+                {
+                  "x": 12.4859619,
+                  "y": 41.8951218,
+                  "text": "Rome",
+                  "type": "capital",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 12.4461364,
+                  "y": 43.9364727,
+                  "text": "City of\nSan\nMarino",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 9.19006347,
+                  "y": 45.4668728,
+                  "text": "Milan",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 13.3525085,
+                  "y": 38.1107887,
+                  "text": "Palermo",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 11.2554931,
+                  "y": 43.7701021,
+                  "text": "Florence",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": false,
+                  "inverted": true
+                },
+                {
+                  "x": 15.086975,
+                  "y": 37.5020999,
+                  "text": "Catania",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 7.68218994,
+                  "y": 45.0677014,
+                  "text": "Turin",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 8.93325805,
+                  "y": 44.4072973,
+                  "text": "Genoa",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 8.56109619,
+                  "y": 40.7233234,
+                  "text": "Sassari",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 11.1264038,
+                  "y": 46.0665612,
+                  "text": "Trento",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 10.9918212,
+                  "y": 45.4389355,
+                  "text": "Verona",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 10.3285217,
+                  "y": 44.8013268,
+                  "text": "Parma",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 9.66934204,
+                  "y": 45.6946698,
+                  "text": "Bergamo",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                }
+              ],
+              "enabled": true
+            },
+            "layers": {},
+            "basemap": "italy-nuts3-2024",
+            "legends": {
+              "color": {
+                "size": 214,
+                "title": "Population density (people/km²)",
+                "labels": "custom",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": ">1,000",
+                "labelMin": "30 ",
+                "position": "above",
+                "hideItems": [],
+                "interactive": true,
+                "labelCenter": "medium",
+                "labelFormat": "0,0.[00]",
+                "orientation": "horizontal",
+                "customLabels": [],
+                "titleEnabled": true
+              },
+              "pattern": {
+                "size": 170,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "above",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "crop",
+            "miniMap": {
+              "size": 100,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 0,
+              "offsetY": 3,
+              "position": "top-left",
+              "innerBorders": false
+            },
+            "tooltip": {
+              "body": "<big><big><big>{{ FORMAT(number, \"0\") }}",
+              "title": "{{ name }}",
+              "sticky": true,
+              "enabled": true
+            },
+            "patterns": {
+              "map": {},
+              "order": [],
+              "enabled": false,
+              "opacity": 50,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": false,
+            "map-align": "left",
+            "colorscale": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [
+                {
+                  "color": "#fbe6c5",
+                  "position": 0
+                },
+                {
+                  "color": "#f5ba98",
+                  "position": 0.16666666666666666
+                },
+                {
+                  "color": "#ee8a82",
+                  "position": 0.3333333333333333
+                },
+                {
+                  "color": "#dc7176",
+                  "position": 0.5
+                },
+                {
+                  "color": "#c8586c",
+                  "position": 0.6666666666666666
+                },
+                {
+                  "color": "#9c3f5d",
+                  "position": 0.8333333333333334
+                },
+                {
+                  "color": "#70284a",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "1000",
+              "rangeMin": "30",
+              "stopCount": 5,
+              "customStops": [
+                null,
+                null,
+                132.7,
+                165.4,
+                232.2,
+                300.1,
+                410.6,
+                812.4,
+                null
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "map-padding": 0,
+            "map-key-attr": "NUTS_ID",
+            "map-type-set": true,
+            "chart-type-set": true,
+            "max-map-height": 1199,
+            "min-label-zoom": 1,
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 0,
+            "avoid-label-overlap": true,
+            "hide-region-borders": false
+          },
+          "axes": {
+            "keys": "where",
+            "values": "number"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 552,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Milan has the highest population density in northern Italy\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-UjpKe\" src=\"https://datawrapper.dwcdn.net/UjpKe/4/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"552\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Milan has the highest population density in northern Italy\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-UjpKe\" src=\"https://datawrapper.dwcdn.net/UjpKe/4/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"552\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:552px\" id=\"datawrapper-vis-UjpKe\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/UjpKe/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-UjpKe\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/UjpKe/full.png\" alt=\"Milan has the highest population density in northern Italy (Choropleth map)\" /></noscript></div>"
+            },
+            "chart-height": 480,
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Milan has the highest population density in northern Italy",
+        "publicId": "UjpKe",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "UjpKe",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 5,
+        "publishedAt": "2026-10-14T08:43:48.000Z",
+        "publicVersion": 4,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-05-04T12:35:46.000Z",
+        "lastModifiedAt": "2026-10-14T10:02:32.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "where\tname\tnumber\nITC11\t Torino\t325\nITC12\t Vercelli\t80.1\nITC13\t Biella\t185.9\nITC14\t Verbano-Cusio-Ossola\t70.9\nITC15\t Novara\t279\nITC16\t Cuneo\t84.5\nITC17\t Asti\t137.6\nITC18\t Alessandria\t115.1\nITC20\t Valle d’Aosta/Vallée d’Aoste\t37.8\nITC31\t Imperia\t181.2\nITC32\t Savona\t173\nITC33\t Genova\t446.9\nITC34\t La Spezia\t244.9\nITC41\t Varese\t812.4\nITC42\t Como\t513.8\nITC43\t Lecco\t452.5\nITC44\t Sondrio\t56.7\nITC46\t Bergamo\t410.6\nITC47\t Brescia\t278.7\nITC48\t Pavia\t185.2\nITC49\t Lodi\t300.1\nITC4A\t Cremona\t202.7\nITC4B\t Mantova\t179.6\nITC4C\t Milano\t2080.7\nITC4D\t Monza e della Brianza\t2173.4\nITH10\t Bolzano-Bozen\t73.1\nITH20\t Trento\t88.7\nITH31\t Verona\t319\nITH32\t Vicenza\t313.9\nITH33\t Belluno\t54.2\nITH34\t Treviso\t357\nITH35\t Venezia\t432.8\nITH36\t Padova\t443.4\nITH37\t Rovigo\t144\nITH41\t Pordenone\t139.9\nITH42\t Udine\t108.7\nITH43\t Gorizia\t362.2\nITH44\t Trieste\t1070.9\nITH51\t Piacenza\t111.6\nITH52\t Parma\t132.7\nITH53\t Reggio nell’Emilia\t232.2\nITH54\t Modena\t264.1\nITH55\t Bologna\t277.1\nITH56\t Ferrara\t139.4\nITH57\t Ravenna\t216.4\nITH58\t Forlì-Cesena\t165.4\nITH59\t Rimini\t370.1\n"
+}
