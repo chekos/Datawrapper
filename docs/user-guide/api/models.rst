@@ -349,6 +349,18 @@ This says how the values of a :class:`ChoroplethMap` become colors.
    :show-inheritance:
    :member-order: bysource
 
+Map Color Legend
+----------------
+.. currentmodule:: datawrapper.charts
+
+This is the key that explains the colors of a :class:`ChoroplethMap`.
+
+.. autoclass:: MapColorLegend
+   :members:
+   :show-inheritance:
+   :inherited-members: BaseModel
+   :member-order: bysource
+
 Table Legend
 ------------
 .. currentmodule:: datawrapper.charts
@@ -358,6 +370,7 @@ This shows the color legend of a :class:`TableChart` heatmap.
 .. autoclass:: TableLegend
    :members:
    :show-inheritance:
+   :inherited-members: BaseModel
    :member-order: bysource
 
 Column Format

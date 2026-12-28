@@ -68,7 +68,7 @@ from .models import (
     Visualize,
 )
 from .models.colors import ColorStop
-from .models.maps import MapColorScale
+from .models.maps import MapColorLegend, MapColorScale
 from .models.range_annotations import (
     RangeAnnotation,
     RangePattern,
@@ -171,6 +171,7 @@ __all__ = (
     "LineValueLabel",
     "LineWidth",
     "Logo",
+    "MapColorLegend",
     "MapColorScale",
     "MiniColumn",
     "MiniLine",

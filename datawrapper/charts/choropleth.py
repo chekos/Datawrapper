@@ -9,11 +9,12 @@ from typing import ClassVar, Literal, Self, get_args
 
 from pydantic import ConfigDict, Field, PrivateAttr, field_validator
 
+from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
 from .models.colors import FROM_DATAWRAPPER
-from .models.maps import MapColorScale
+from .models.maps import MapColorLegend, MapColorScale, convert_old_legend
 from .models.settings import (
     InitData,
     JsonObject,
@@ -85,8 +86,13 @@ class ChoroplethMap(BaseChart):
 
     A setting left as ``None`` is not saved, so Datawrapper uses its own
     default. ``color_scale`` takes a :class:`~datawrapper.MapColorScale` that
-    says how values become colors. Settings the class has no field for, such as
-    legends, are kept as they are when a map is loaded and saved.
+    says how values become colors, and ``color_legend`` a
+    :class:`~datawrapper.MapColorLegend` for the key that explains them. Settings
+    the class has no field for, such as place labels, are kept as they are when a
+    map is loaded and saved.
+
+    A map that still uses Datawrapper's old ``legend`` setting has it turned into
+    ``legends`` when it is loaded, as Datawrapper does when it draws it.
 
     The data of a loaded map is kept as written, row by row and cell by cell, so
     a column of numbers such as ``"20.50"`` is read as text.
@@ -141,6 +147,12 @@ class ChoroplethMap(BaseChart):
 
     #: Set once this object has created its map, which stays a new map
     _created_here: bool = PrivateAttr(default=False)
+
+    #: Set while Datawrapper still holds the old ``legend`` setting of this map
+    _old_legend: bool = PrivateAttr(default=False)
+
+    #: The settings that decide the step labels, as read from Datawrapper
+    _labels_as_read: tuple[object, ...] | None = PrivateAttr(default=None)
 
     #: The type of datawrapper chart to create
     chart_type: Literal["d3-maps-choropleth"] = Field(  # ty: ignore[incompatible-mutable-override]
@@ -208,6 +220,16 @@ class ChoroplethMap(BaseChart):
         description=(
             "How values become colors. None leaves Datawrapper's own colors, or "
             "those the map already has"
+        ),
+    )
+
+    #: The key that explains the colors
+    color_legend: MapColorLegend | None = Field(
+        default=None,
+        alias="color-legend",
+        description=(
+            "The key that explains the colors. None leaves Datawrapper's own, or "
+            "the one the map already has"
         ),
     )
 
@@ -375,6 +397,71 @@ class ChoroplethMap(BaseChart):
         if name == "map_view":
             self._view_assigned = True
 
+    def model_post_init(self, context: object, /) -> None:
+        """Convert an old legend and note the step labels of a loaded map.
+
+        Args:
+            context: What pydantic was given to check with. It is not used.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart = ChoroplethMap(metadata={"visualize": {"legend": {}}})
+            >>> list(chart.raw_metadata["visualize"])
+            ['legends']
+        """
+        stored = SettingsReader(self.raw_metadata).section("visualize").as_dict()
+        visualize = convert_old_legend(stored)
+        if visualize is not stored:
+            self.raw_metadata = {**self.raw_metadata, "visualize": visualize}
+            self._old_legend = True
+        # A legend borrowed from another map is not this map's own, so check it.
+        legends = SettingsReader(visualize).section("legends")
+        if legends.has("color") and getattr(
+            self.color_legend, "_from_datawrapper", False
+        ):
+            self._labels_as_read = self._label_settings()
+
+    def _removed_settings(self) -> list[tuple[str, ...]]:
+        """Name the saved settings to remove, with the old legend of a loaded map.
+
+        Returns:
+            Their paths inside ``metadata``.
+
+        Examples:
+            >>> ChoroplethMap()._removed_settings()
+            []
+        """
+        removed = super()._removed_settings()
+        saved = self._saved_settings
+        if self._old_legend and saved is not None and saved.chart_id == self.chart_id:
+            removed.append(("visualize", "legend"))
+        return removed
+
+    def _send_update(
+        self, client: Datawrapper, chart_id: str, data: str | None
+    ) -> None:
+        """Send the map's settings, then its data.
+
+        Args:
+            client: The API client to send with.
+            chart_id: The map to update.
+            data: The CSV text to upload, or ``None`` to send only the settings.
+
+        Returns:
+            None.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers a request with an error.
+
+        Examples:
+            >>> chart._send_update(client, "abc12", None)  # doctest: +SKIP
+        """
+        super()._send_update(client, chart_id, data)
+        # Datawrapper has dropped the old legend now.
+        self._old_legend = False
+
     def create(
         self, access_token: str | None = None, folder_id: int | None = None
     ) -> Self:
@@ -397,6 +484,7 @@ class ChoroplethMap(BaseChart):
         """
         super().create(access_token=access_token, folder_id=folder_id)
         self._created_here = True
+        self._old_legend = False
         return self
 
     def serialize_model(self) -> JsonObject:
@@ -445,6 +533,17 @@ class ChoroplethMap(BaseChart):
             if scale:
                 visualize["colorscale"] = scale
 
+        if self.color_legend is not None:
+            self._check_step_labels()
+            saved_legends = visualize.get("legends")
+            legends = saved_legends if isinstance(saved_legends, dict) else {}
+            saved_color = legends.get("color")
+            color = saved_color if isinstance(saved_color, dict) else {}
+            self.color_legend.write(color)
+            if color:
+                legends["color"] = color
+                visualize["legends"] = legends
+
         tooltip: JsonObject = {
             name: getattr(self, field)
             for field, name in _TOOLTIP_KEYS.items()
@@ -460,6 +559,72 @@ class ChoroplethMap(BaseChart):
             )
 
         return model
+
+    def _label_settings(self) -> tuple[object, ...]:
+        """Give the settings that decide which step labels a legend needs.
+
+        Returns:
+            The legend's ``labels`` and ``custom_labels``, and the scale's
+            ``mode`` and ``stop_count``.
+
+        Examples:
+            >>> ChoroplethMap()._label_settings()
+            (None, None, None, None)
+        """
+        legend, scale = self.color_legend, self.color_scale
+        texts = None if legend is None else legend.custom_labels
+        return (
+            None if legend is None else legend.labels,
+            None if texts is None else tuple(texts),
+            None if scale is None else scale.mode,
+            None if scale is None else scale.stop_count,
+        )
+
+    def _check_step_labels(self) -> None:
+        """Refuse custom labels that would hide the legend or go unused.
+
+        A loaded map whose labels and steps have not changed is left alone, and so
+        are step labels it saved, when the scale is smooth.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If a stepped scale does not get one label for each step,
+                or a smooth scale gets ``custom_labels``.
+
+        Examples:
+            >>> ChoroplethMap(
+            ...     color_scale=MapColorScale(custom_stops=[5]),
+            ...     color_legend=MapColorLegend(custom_labels=["Low", "High"]),
+            ... )._check_step_labels()
+        """
+        legend, scale = self.color_legend, self.color_scale
+        if (
+            legend is None
+            or legend.labels != "custom"
+            or legend.enabled is False
+            or self._label_settings() == self._labels_as_read
+        ):
+            return
+        texts = legend.custom_labels or []
+        if scale is None or scale.mode != "discrete":
+            # Datawrapper keeps old step labels on a smooth scale, unused.
+            read = None if self._labels_as_read is None else self._labels_as_read[1]
+            if texts and tuple(texts) != read:
+                raise ValueError(
+                    "color_legend custom_labels are only for a stepped color_scale. "
+                    "On a smooth one use label_min, label_center and label_max."
+                )
+            return
+        # Datawrapper draws five steps when the number is not saved.
+        steps = scale.stop_count or 5
+        if len(texts) != steps:
+            raise ValueError(
+                f"color_legend needs custom_labels with one label for each step: "
+                f"the scale has {steps} steps and there are {len(texts)} labels. "
+                "Without them Datawrapper hides the legend."
+            )
 
     def _keep_key_column_as_text(self, model: JsonObject) -> None:
         """Save the key column of a new map as text, so leading zeros survive.
@@ -563,7 +728,9 @@ class ChoroplethMap(BaseChart):
         """
         init_data = super().deserialize_model(api_response)
         metadata = SettingsReader(api_response).section("metadata")
-        visualize = metadata.section("visualize")
+        visualize = SettingsReader(
+            convert_old_legend(metadata.section("visualize").as_dict())
+        )
         axes = metadata.section("axes")
         tooltip = visualize.section("tooltip")
 
@@ -597,6 +764,12 @@ class ChoroplethMap(BaseChart):
         if scale:
             init_data["color_scale"] = MapColorScale.model_validate(
                 MapColorScale.deserialize_model(scale), context=FROM_DATAWRAPPER
+            )
+
+        legend = visualize.section("legends").get_dict("color")
+        if legend:
+            init_data["color_legend"] = MapColorLegend.model_validate(
+                MapColorLegend.deserialize_model(legend), context=FROM_DATAWRAPPER
             )
 
         if visualize.has("text-annotations"):

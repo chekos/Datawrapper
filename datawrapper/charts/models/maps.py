@@ -1,7 +1,7 @@
 """The settings that Datawrapper's maps are built from.
 
 This module holds :class:`MapColorScale`, which controls how the values of a map
-become colors.
+become colors, and :class:`MapColorLegend`, the key that explains them.
 """
 
 from typing import ClassVar, Literal, Self, get_args
@@ -11,6 +11,7 @@ from pydantic import Field, JsonValue, PrivateAttr, ValidationInfo, model_valida
 from .colors import (
     FROM_DATAWRAPPER,
     ColorInterpolation,
+    ColorLegend,
     ColorScale,
     ColorValue,
     is_saved,
@@ -22,6 +23,70 @@ from .settings import InitData, JsonObject, SettingsReader
 #: How a smooth map scale spreads its colors over the numbers. Saved maps can
 #: also hold ``quantiles-3``, which the published list leaves out.
 MapInterpolation = Literal[ColorInterpolation, "quantiles-3"]
+
+#: Where a map's legend sits: outside the map, or on top of it.
+MapLegendPosition = Literal[
+    "above",
+    "below",
+    "inside-left-top",
+    "inside-center-top",
+    "inside-right-top",
+    "inside-left-bottom",
+    "inside-center-bottom",
+    "inside-right-bottom",
+]
+
+#: Which way a map's legend runs
+MapLegendOrientation = Literal["horizontal", "vertical"]
+
+#: The positions of the old ``legend`` setting, by their names in ``legends``.
+_OLD_MAP_POSITIONS = {
+    "mt": "above",
+    "mb": "below",
+    "tl": "inside-left-top",
+    "tc": "inside-center-top",
+    "tr": "inside-right-top",
+    "bl": "inside-left-bottom",
+    "bc": "inside-center-bottom",
+    "br": "inside-right-bottom",
+}
+
+
+def convert_old_legend(visualize: JsonObject) -> JsonObject:
+    """Turn a map's old ``legend`` setting into ``legends``, as Datawrapper does.
+
+    Datawrapper converts an old map this way each time it draws it, but only when
+    the map has no ``legends``. Anything it does not know about is carried over.
+
+    Args:
+        visualize: The map's ``visualize`` settings. They are not changed.
+
+    Returns:
+        New settings with ``legends`` in place of ``legend``, or ``visualize``
+        itself when there is nothing to convert.
+
+    Examples:
+        >>> new = convert_old_legend({"legend": {"position": "tr", "title": "Rate"}})
+        >>> new["legends"]["color"]
+        {'position': 'inside-right-top', 'title': 'Rate', 'titleEnabled': True}
+    """
+    old = visualize.get("legend")
+    if "legends" in visualize or not isinstance(old, dict):
+        return visualize
+    color = dict(old)
+    position = color.get("position")
+    if position:
+        color["position"] = _OLD_MAP_POSITIONS.get(str(position), "above")
+    for before, after in (("offsetLeft", "offsetX"), ("offsetTop", "offsetY")):
+        if SettingsReader(color).get_number(before) is not None:
+            color[after] = color.pop(before)
+    if "titleEnabled" not in color:
+        shown = color.pop("showTitle", None)
+        title = bool(color.get("title"))
+        color["titleEnabled"] = shown if isinstance(shown, bool) else title
+    new = {name: value for name, value in visualize.items() if name != "legend"}
+    new["legends"] = {"color": color}
+    return new
 
 
 class MapColorScale(ColorScale):
@@ -239,4 +304,147 @@ class MapColorScale(ColorScale):
             "category_colors": read_color_map(scale, "map") or None,
             "category_order": order or None,
             "category_labels": labels or None,
+        }
+
+
+class MapColorLegend(ColorLegend):
+    """The key that explains the colors of a map.
+
+    Give one to ``ChoroplethMap(color_legend=...)``. Every setting is optional.
+    One that is left as ``None`` is not saved, so Datawrapper uses its own
+    default: a legend is shown, above the map (below it on a narrow screen).
+
+    ``position`` puts the legend above, below or in a corner of the map,
+    ``size`` sets how long it is in pixels and ``orientation`` which way it
+    runs. ``enabled=False`` hides it.
+
+    Numbers in the labels follow ``format``, such as ``0.0``. ``labels`` is
+    ``ranges``, ``ruler`` (stepped scales only) or ``custom``. On a smooth scale,
+    custom labels are ``label_min``, ``label_max`` and, when the scale has a
+    ``range_center``, ``label_center``. On a stepped scale they are
+    ``custom_labels``, **one for each step**: with too few, Datawrapper hides the
+    legend without a word, so saving raises. ``hide_items`` leaves steps out,
+    counting from 0, and only works with custom labels on a stepped scale.
+
+    A text value column is labelled by
+    :class:`~datawrapper.MapColorScale`'s ``category_labels`` instead, and listed
+    in its ``category_order``.
+
+    Giving ``title`` turns on ``show_title``, and giving any custom label sets
+    ``labels`` to ``custom``, unless you give those yourself. A shown legend with
+    no title is headed by the value column's name. To change a list, such as
+    ``custom_labels``, assign the whole list.
+
+    Examples:
+        >>> legend = MapColorLegend(title="Percent", position="below", format="0.0")
+        >>> legend.show_title
+        True
+    """
+
+    #: Whether to show the legend
+    enabled: bool | None = Field(default=None, description="Whether to show it")
+
+    #: Where the legend sits
+    position: MapLegendPosition | None = Field(
+        default=None,
+        description="above, below or a corner of the map, such as inside-left-top",
+    )
+
+    #: Which way the legend runs
+    orientation: MapLegendOrientation | None = Field(
+        default=None, description="horizontal or vertical"
+    )
+
+    #: Set on a legend read from Datawrapper
+    _from_datawrapper: bool = PrivateAttr(default=False)
+
+    @model_validator(mode="after")
+    def _note_what_was_read(self, info: ValidationInfo) -> Self:
+        """Remember that the legend was read from Datawrapper.
+
+        Args:
+            info: What pydantic knows about the check.
+
+        Returns:
+            The legend.
+
+        Examples:
+            >>> MapColorLegend()._from_datawrapper
+            False
+        """
+        if is_saved(info):
+            self._from_datawrapper = True
+        return self
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set.
+
+        Examples:
+            >>> MapColorLegend(enabled=False)._saved_values()["enabled"]
+            False
+        """
+        return {
+            "enabled": self.enabled,
+            "position": self.position,
+            "orientation": self.orientation,
+            **super()._saved_values(),
+        }
+
+    def write(self, section: JsonObject) -> None:
+        """Write the legend into the saved settings, keeping what is not modelled.
+
+        A setting that was not changed stays as it was saved. One that is
+        ``None`` is left alone; ``update()`` removes it if it was saved before.
+
+        Args:
+            section: The map's saved ``legends.color`` dictionary. It is changed
+                in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> section = {"interactive": True, "size": 170}
+            >>> MapColorLegend(size=200).write(section)
+            >>> section
+            {'interactive': True, 'size': 200}
+        """
+        saved = self.model_validate(
+            self.deserialize_model(section), context=FROM_DATAWRAPPER
+        )
+        values, old = self._saved_values(), saved._saved_values()
+        for key, value in values.items():
+            if value is not None and value != old[key]:
+                section[key] = value
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved map legend.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a map fills nothing in.
+
+        Args:
+            data: The ``legends.color`` dictionary as Datawrapper saves it.
+
+        Returns:
+            The values to build a :class:`MapColorLegend` from.
+
+        Examples:
+            >>> read = MapColorLegend.deserialize_model({"position": "below"})
+            >>> read["position"], read["enabled"]
+            ('below', None)
+        """
+        legend = SettingsReader(data)
+        return {
+            **super().deserialize_model(data),
+            "enabled": legend.get_bool("enabled"),
+            "position": read_choice(legend, "position", get_args(MapLegendPosition)),
+            "orientation": read_choice(
+                legend, "orientation", get_args(MapLegendOrientation)
+            ),
         }

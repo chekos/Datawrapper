@@ -673,11 +673,18 @@ def test_a_chart_that_was_not_read_removes_nothing(
     [(d, n) for d in SAMPLE_CLASSES for n in sample_names(d)],
 )
 def test_saving_an_unchanged_sample_removes_nothing(chart_dir: str, name: str) -> None:
-    """Every sample chart, read and saved as it is, has nothing to remove."""
+    """Every sample chart, read and saved as it is, has nothing to remove.
+
+    An old map is the exception: its ``legend`` is saved as ``legends``, so the
+    old setting is removed.
+    """
     chart = build_chart(SAMPLE_CLASSES[chart_dir], *load_sample(chart_dir, name))
+    old_legend = (chart_dir, name) == ("choropleth", "thuringia-unemployment")
 
     assert chart._saved_settings is not None
-    assert chart._removed_settings() == []
+    assert chart._removed_settings() == (
+        [("visualize", "legend")] if old_legend else []
+    )
 
 
 def test_a_table_removes_a_shared_setting_without_touching_its_own(
