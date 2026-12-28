@@ -108,6 +108,28 @@ def _dropped_paths(
     return dropped
 
 
+def _holds(settings: JsonObject, path: tuple[str, ...]) -> bool:
+    """Say whether nested settings have a value at a path.
+
+    Args:
+        settings: The settings.
+        path: The names that lead to the value.
+
+    Returns:
+        ``True`` when every name is there.
+
+    Examples:
+        >>> _holds({"a": {"b": 1}}, ("a", "b")), _holds({}, ("a",))
+        (True, False)
+    """
+    value: JsonValue = settings
+    for name in path:
+        if not isinstance(value, dict) or name not in value:
+            return False
+        value = value[name]
+    return True
+
+
 class MapBase(BaseChart):
     """The settings that maps of a Datawrapper base map share.
 
@@ -601,8 +623,12 @@ class MapBase(BaseChart):
         """
         removed = super()._removed_settings()
         saved = self._saved_settings
-        if saved is not None and saved.chart_id == self.chart_id:
-            removed.extend(self._old_paths)
+        if saved is not None and saved.chart_id == self.chart_id and self._old_paths:
+            # An old setting that a field was given again is kept.
+            written = self._written_by_fields()
+            removed.extend(
+                path for path in self._old_paths if not _holds(written, path)
+            )
         return removed
 
     def _send_update(

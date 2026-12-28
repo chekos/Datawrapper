@@ -286,6 +286,24 @@ def _old_gradient_scale(gradient: JsonValue, categories: JsonValue) -> JsonObjec
     return scale
 
 
+def is_set(value: object) -> bool:
+    """Say whether Datawrapper's drawing code takes a saved value as present.
+
+    It is JavaScript, where an empty list or dictionary counts as present.
+
+    Args:
+        value: The saved value.
+
+    Returns:
+        ``False`` for ``None``, ``False``, zero and empty text.
+
+    Examples:
+        >>> is_set({}), is_set([]), is_set("")
+        (True, True, False)
+    """
+    return value not in (None, False, 0, "")
+
+
 def convert_old_map_settings(visualize: JsonObject, chart_type: str) -> JsonObject:
     """Turn a map's old settings into current ones, as Datawrapper does.
 
@@ -318,7 +336,8 @@ def convert_old_map_settings(visualize: JsonObject, chart_type: str) -> JsonObje
     """
     new = dict(visualize)
     changed = False
-    if new.get("gradient") or new.get("categories"):
+    # Datawrapper builds a new color scale over any that is saved.
+    if is_set(new.get("gradient")) or is_set(new.get("categories")):
         new["colorscale"] = _old_gradient_scale(
             new.pop("gradient", None), new.pop("categories", None)
         )
