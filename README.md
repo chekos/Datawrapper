@@ -1,20 +1,12 @@
 # datawrapper
 
-A Python library for building, publishing and managing Datawrapper charts
+A Python library for building, publishing and managing [Datawrapper](https://www.datawrapper.de/) charts.
 
-## Features
-
-* A class for each chart type (bar, bullet bar, dual axis, election donut, grouped bar, split bar, stacked bar, arrow, dot plot, range plot, stacked column, grouped column, column, line, area, multiple column, multiple line, scatter, pie, donut, multiple pie, multiple donut, waterfall, table, choropleth map and symbol map) that builds a chart from a `pandas.DataFrame`, then creates, updates, publishes and deletes it
-* [Choropleth maps](https://datawrapper.readthedocs.io/en/latest/user-guide/charts/choropleth-maps.html) that color the regions of any Datawrapper base map, with a check for names in your data that do not match the map
-* [Symbol maps](https://datawrapper.readthedocs.io/en/latest/user-guide/charts/symbol-maps.html) that put symbols, spikes or arrows at latitudes and longitudes, with a check for rows that will not be drawn
-* Fetch an existing chart with `get_chart()`, change it and save it
-* Export charts as PNG, SVG or PDF, with another theme if you like, and in several sizes at once
-* Work with locator maps and newer chart types through `BaseChart` and the client methods
-* Manage folders, workspaces and teams, and get and update users
-* List your recently edited and published charts
-* Get details about your account
+Build a chart from a `pandas.DataFrame` with a class for its type, then create, publish, update, export and delete it through the Datawrapper API. There is a class for each chart type, from bar, line and scatter charts to tables and maps. You can also fetch a chart you already made, change it and save it.
 
 ## Installation
+
+Requires Python 3.11 or newer.
 
 ```bash
 # With `uv` ...
@@ -24,9 +16,9 @@ uv add datawrapper
 pip install datawrapper
 ```
 
-## Quick Start
+## Quick start
 
-Create beautiful charts with type-safe, object-oriented Python:
+You need a Datawrapper API token. [The quick start guide](https://datawrapper.readthedocs.io/en/latest/user-guide/quickstart.html) shows how to get one.
 
 ```python
 import pandas as pd
@@ -45,52 +37,23 @@ chart = dw.BarChart(
 chart.create()
 chart.publish()
 ```
-See the [full documentation](https://datawrapper.readthedocs.io/) for guides on every chart type, exporting and working with chart data. [CHANGELOG.md](CHANGELOG.md) lists what is new and what could break existing code.
 
-### Contributing
+## Documentation
 
-Clone the repository and install the locked development dependencies.
+Everything else is in the [documentation](https://datawrapper.readthedocs.io/).
 
-```bash
-make bootstrap
-```
+- [Gallery](https://datawrapper.readthedocs.io/en/latest/gallery/index.html): published Datawrapper charts remade with this library, each with its code
+- [Chart type guides](https://datawrapper.readthedocs.io/en/latest/): one page for every chart type, with the data it expects and its main settings
+- [Working with chart objects](https://datawrapper.readthedocs.io/en/latest/user-guide/chart-operations.html): get, update, publish and duplicate charts
+- [Exporting charts](https://datawrapper.readthedocs.io/en/latest/user-guide/exporting.html): save PNG, SVG and PDF files
+- [Folders, themes and teams](https://datawrapper.readthedocs.io/en/latest/user-guide/advanced/organization.html) and [your account](https://datawrapper.readthedocs.io/en/latest/user-guide/advanced/authentication-and-account.html)
+- [API reference](https://datawrapper.readthedocs.io/en/latest/user-guide/api/chart-classes.html)
+- [Upgrading](https://datawrapper.readthedocs.io/en/latest/user-guide/upgrading.html) and the [changelog](https://github.com/chekos/Datawrapper/blob/main/CHANGELOG.md): what is new and what could break existing code
 
-Install pre-commit to run a battery of automatic quick fixes against your work.
+## Contributing
 
-```bash
-uv run pre-commit install
-```
-
-Run the canonical local checks before opening a pull request.
-
-```bash
-make check
-make test
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. AI agents should also read [AGENTS.md](AGENTS.md) before changing files.
-
-## 📈 Releases
-
-You can see the list of available releases on the [GitHub Releases](https://github.com/chekos/datawrapper/releases) page.
-
-We follow [Semantic Versions](https://semver.org/) specification. When you're ready to make a new release, visit the releases page and create a new entry. Set the tags and press publish. That will trigger a GitHub Action that automatically deploys the code to the Python Package Index.
+See [CONTRIBUTING.md](https://github.com/chekos/Datawrapper/blob/main/CONTRIBUTING.md) for how to set up and check your work. AI agents should also read [AGENTS.md](https://github.com/chekos/Datawrapper/blob/main/AGENTS.md) before changing files.
 
 ## License
 
-[![License](https://img.shields.io/github/license/chekos/datawrapper)](https://github.com/chekos/datawrapper/blob/master/LICENSE)
-
-This project is licensed under the terms of the `MIT` license. See [LICENSE](https://github.com/chekos/datawrapper/blob/master/LICENSE) for more details.
-
-## Citation
-
-```
-@misc{datawrapper,
-  author = {chekos},
-  title = {A light-weight python wrapper for the Datawrapper API (v3). While it is not developed by Datawrapper officially, you can use it with your API credentials from datawrapper.de},
-  year = {2021},
-  publisher = {GitHub},
-  journal = {GitHub repository},
-  howpublished = {\url{https://github.com/chekos/datawrapper}}
-}
-```
+[MIT](https://github.com/chekos/Datawrapper/blob/main/LICENSE)

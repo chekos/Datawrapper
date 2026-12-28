@@ -55,8 +55,7 @@ Two checks cannot pass until a class exists: a sample folder with no class fails
 `test_every_sample_folder_is_covered`, and a registered class with no docs page fails
 the contract check. So the samples branch is red on its own (open it together with the
 class branch), and the class branch must already include the docs page. Later branches add
-settings that need live evidence, then the changelog and the mentions in the README and
-other docs.
+settings that need live evidence, then the changelog and the mentions in other docs.
 
 ### 1. Capture samples
 
@@ -203,9 +202,9 @@ nearly every branch, so expect to merge by hand when branches stack:
     (for example `independentYScales` saved as plain `true`).
 - **Docs.** The docs page, `docs/index.md` (toctree), `docs/user-guide/api/chart-classes.rst`,
   `docs/user-guide/api/models.rst` (every annotation or panel class you add; only
-  `test_api_docs_cover_exports` catches a miss), the sentence in
-  `docs/user-guide/exporting.md` that lists the classes sizing their own height (if yours does),
-  and the "A class for each chart type" line in `README.md`.
+  `test_api_docs_cover_exports` catches a miss), and the sentence in
+  `docs/user-guide/exporting.md` that lists the classes sizing their own height (if yours does).
+  The README does not list chart types, so it needs no change.
 - **`CHANGELOG.md`**, a new entry under `Unreleased`.
 
 The autoclass blocks in `models.rst` and `chart-classes.rst` share a tail, so when two
@@ -360,7 +359,7 @@ make live-strays
   default and the columns are the clusters (the data step's `transpose` flips it). Only the
   picture showed it. Check the colors, the order, the legend and which way the data runs.
 - Add the page to the toctree in `docs/index.md`. Name the class where chart classes are
-  listed in `README.md`, `design-notes.md` and `chart-operations.md`.
+  listed in `design-notes.md` and `chart-operations.md`.
 - Add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`.
 - Add a changelog entry under `Unreleased` in `CHANGELOG.md`.
 - If the change can break existing code, add a note to `docs/user-guide/upgrading.md`.
