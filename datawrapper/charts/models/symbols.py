@@ -16,7 +16,12 @@ from .kept_settings import (
     read_share,
     read_text,
 )
-from .maps import MapLegendPosition, convert_old_map_settings, is_set, rename_tooltip_text
+from .maps import (
+    MapLegendPosition,
+    convert_old_map_settings,
+    is_set,
+    rename_tooltip_text,
+)
 from .settings import JsonObject, SettingsReader
 
 #: The shape of a symbol map's symbols
