@@ -23,6 +23,8 @@ chart = dw.LocatorMap(
 chart.create()
 ```
 
+<iframe title="Around Central Park" aria-label="Locator map" id="datawrapper-chart-UMuXy" src="https://datawrapper.dwcdn.net/UMuXy/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+
 ## The data
 
 A locator map has no table. Its data is a list of markers, which the `markers` field
@@ -260,6 +262,8 @@ chart.markers += dw.PointMarker.from_dataframe(
 )
 chart.create()
 ```
+
+<iframe title="Where the march went" aria-label="Locator map" id="datawrapper-chart-4wi9I" src="https://datawrapper.dwcdn.net/4wi9I/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 
 No `view` is given, so the new map gets one that shows all its markers.
 
