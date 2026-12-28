@@ -324,9 +324,27 @@ These color the number columns of a :class:`TableChart`.
 .. autoclass:: TableHeatmap
    :members:
    :show-inheritance:
+   :inherited-members: BaseModel
    :member-order: bysource
 
 .. autoclass:: TableColorStop
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Map Color Scale
+---------------
+.. currentmodule:: datawrapper.charts
+
+This says how the values of a :class:`ChoroplethMap` become colors.
+
+.. autoclass:: MapColorScale
+   :members:
+   :show-inheritance:
+   :inherited-members: BaseModel
+   :member-order: bysource
+
+.. autoclass:: ColorStop
    :members:
    :show-inheritance:
    :member-order: bysource

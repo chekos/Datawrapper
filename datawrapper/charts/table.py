@@ -7,7 +7,6 @@ This module holds :class:`TableChart` and the small models it is built from:
 """
 
 import logging
-import math
 import operator
 import re
 import warnings
@@ -30,13 +29,26 @@ from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart, JsonObject
+from .models.colors import (
+    FROM_DATAWRAPPER,
+    ColorInterpolation,
+    ColorScale,
+    ColorScaleMode,
+    ColorStop,
+    ColorStops,
+    ColorValue,
+    is_saved,
+    read_choice,
+    read_color,
+    read_color_map,
+    read_number,
+    text_color,
+    whole,
+)
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
 from .models.transforms import Transform
 
 logger = logging.getLogger(__name__)
-
-#: A color as Datawrapper saves it: a hex string or a number from the theme's palette.
-ColorValue = str | int
 
 #: The border widths Datawrapper offers.
 BorderWidth = Literal["none", "1px", "2px", "3px"]
@@ -173,15 +185,13 @@ _STYLE_KEYS = {
 }
 
 #: Whether a heatmap's colors blend smoothly or change in steps
-HeatmapMode = Literal["continuous", "discrete"]
+HeatmapMode = ColorScaleMode
 
 #: How a smooth heatmap spreads its colors over the numbers
-HeatmapInterpolation = Literal[
-    "equidistant", "quantiles-5", "quantiles-6", "quantiles-11", "natural-9"
-]
+HeatmapInterpolation = ColorInterpolation
 
 #: How a stepped heatmap picks where one color ends and the next starts
-HeatmapStops = Literal["equidistant", "quantiles", "pretty", "natural", "custom"]
+HeatmapStops = ColorStops
 
 #: Where the legend sits
 LegendPosition = Literal["above", "below"]
@@ -209,57 +219,6 @@ _ENTRY_SETTINGS = ("columns", "rows")
 
 #: The settings of a column that hold a color for each category.
 _COLOR_MAPS = ("background_colors", "text_colors")
-
-#: Passed when checking values read from Datawrapper, which are kept as they are.
-_FROM_DATAWRAPPER = {"saved": True}
-
-
-def _is_saved(info: ValidationInfo) -> bool:
-    """Say whether the value being checked was read from Datawrapper.
-
-    Args:
-        info: What pydantic knows about the check.
-
-    Returns:
-        ``True`` for a saved value, ``False`` for one the user gave.
-
-    Examples:
-        >>> from types import SimpleNamespace
-        >>> _is_saved(SimpleNamespace(context=None))
-        False
-    """
-    return bool(info.context == _FROM_DATAWRAPPER)
-
-
-def _text_color(value: object, info: ValidationInfo) -> object:
-    """Check a color that Datawrapper only draws when it is text.
-
-    ``False``, the old way of saying "no color", is read as ``None``. A palette
-    number that is already saved is kept.
-
-    Args:
-        value: The color as given.
-        info: What pydantic knows about the check.
-
-    Returns:
-        The color.
-
-    Raises:
-        ValueError: If the user gives a number.
-
-    Examples:
-        >>> from types import SimpleNamespace
-        >>> _text_color("#000000", SimpleNamespace(context=None))
-        '#000000'
-    """
-    if value is False:
-        return None
-    if isinstance(value, int) and not _is_saved(info):
-        raise ValueError(
-            "Datawrapper draws only a text color here, such as '#c71e1d'. "
-            "Palette numbers work for category, bar and mini chart colors."
-        )
-    return value
 
 
 def _missing_paths(
@@ -294,49 +253,6 @@ def _missing_paths(
     return missing
 
 
-def _read_color(reader: SettingsReader, key: str) -> ColorValue | None:
-    """Read a saved color, which may be text or a palette number.
-
-    Older charts save ``false`` to mean "no color".
-
-    Args:
-        reader: The settings that hold the color.
-        key: The setting's name in Datawrapper's JSON.
-
-    Returns:
-        The color, or ``None`` when there is none.
-
-    Examples:
-        >>> reader = SettingsReader({"a": "#ff0000", "b": 2, "c": False})
-        >>> _read_color(reader, "a"), _read_color(reader, "b"), _read_color(reader, "c")
-        ('#ff0000', 2, None)
-    """
-    value = reader.get_str(key)
-    return reader.get_int(key) if value is None else value
-
-
-def _read_choice(
-    reader: SettingsReader, key: str, choices: tuple[str, ...]
-) -> str | None:
-    """Read a saved setting that takes one of a few words.
-
-    Args:
-        reader: The settings that hold the value.
-        key: The setting's name in Datawrapper's JSON.
-        choices: The words the setting takes.
-
-    Returns:
-        The word, or ``None`` when the saved value is not one of them.
-
-    Examples:
-        >>> reader = SettingsReader({"a": "asc", "b": ""})
-        >>> _read_choice(reader, "a", ("asc",)), _read_choice(reader, "b", ("asc",))
-        ('asc', None)
-    """
-    value = reader.get_str(key)
-    return value if value in choices else None
-
-
 def _read_border(reader: SettingsReader, key: str) -> str | None:
     """Read a saved border width, where ``"0px"`` means no line.
 
@@ -353,37 +269,7 @@ def _read_border(reader: SettingsReader, key: str) -> str | None:
     """
     if reader.get_str(key) == "0px":
         return "none"
-    return _read_choice(reader, key, get_args(BorderWidth))
-
-
-def _read_color_map(reader: SettingsReader, key: str) -> dict[str, ColorValue] | None:
-    """Read saved category colors.
-
-    Datawrapper leaves a ``"__object"`` marker in these, and saves an empty one
-    as ``[]`` at times. Neither is a color.
-
-    Args:
-        reader: The column settings.
-        key: The setting's name in Datawrapper's JSON.
-
-    Returns:
-        The color of each category, or ``None`` when nothing usable is saved.
-
-    Examples:
-        >>> reader = SettingsReader({"a": {"x": "#000000", "__object": True}, "b": []})
-        >>> _read_color_map(reader, "a"), _read_color_map(reader, "b")
-        ({'x': '#000000'}, {})
-    """
-    if reader.get_list(key) == []:
-        return {}
-    saved = reader.get_dict(key)
-    if saved is None:
-        return None
-    return {
-        name: color
-        for name, color in saved.items()
-        if isinstance(color, str | int) and not isinstance(color, bool)
-    }
+    return read_choice(reader, key, get_args(BorderWidth))
 
 
 def _write_changed(entry: JsonObject, key: str, value: object, before: object) -> None:
@@ -418,30 +304,6 @@ def _write_changed(entry: JsonObject, key: str, value: object, before: object) -
         entry[key] = value
 
 
-def _read_number(reader: SettingsReader, key: str) -> float | None:
-    """Read a saved number, which Datawrapper may hold as text.
-
-    Args:
-        reader: The settings that hold the number.
-        key: The setting's name in Datawrapper's JSON.
-
-    Returns:
-        The number, or ``None`` when there is none, such as blank text.
-
-    Examples:
-        >>> reader = SettingsReader({"a": "45", "b": ""})
-        >>> _read_number(reader, "a"), _read_number(reader, "b")
-        (45.0, None)
-    """
-    number = reader.get_float(key)
-    if number is None:
-        try:
-            number = float(reader.get_str(key, ""))
-        except ValueError:
-            return None
-    return number if math.isfinite(number) else None
-
-
 def _saved_form(name: str, value: object) -> object:
     """Put one bar or mini chart setting into the form Datawrapper saves it in.
 
@@ -469,22 +331,6 @@ def _saved_form(name: str, value: object) -> object:
     return value
 
 
-def _whole(number: float) -> int | float:
-    """Drop a needless ``.0``, as Datawrapper saves numbers.
-
-    Args:
-        number: The number.
-
-    Returns:
-        The number, as an ``int`` when it is a whole one.
-
-    Examples:
-        >>> _whole(170.0), _whole(1.5)
-        (170, 1.5)
-    """
-    return int(number) if float(number).is_integer() else number
-
-
 def _read_size(reader: SettingsReader, key: str) -> float | None:
     """Read a saved size, which has to be above zero.
 
@@ -500,7 +346,7 @@ def _read_size(reader: SettingsReader, key: str) -> float | None:
         >>> _read_size(reader, "a"), _read_size(reader, "b")
         (2.0, None)
     """
-    number = _read_number(reader, key)
+    number = read_number(reader, key)
     return number if number is not None and number > 0 else None
 
 
@@ -703,7 +549,7 @@ class TableTextStyle(BaseModel):
             >>> TableTextStyle(color=False).color is None
             True
         """
-        return _text_color(value, info)
+        return text_color(value, info)
 
     def serialize_model(self) -> JsonObject:
         """Give the settings that are set, under Datawrapper's names.
@@ -751,8 +597,8 @@ class TableTextStyle(BaseModel):
                 "bold": style.get_bool("bold"),
                 "italic": style.get_bool("italic"),
                 "underline": style.get_bool("underline"),
-                "color": _read_color(style, "color"),
-                "background": _read_color(style, "background"),
+                "color": read_color(style, "color"),
+                "background": read_color(style, "background"),
                 "font_size": style.get_float("fontSize"),
             }
         )
@@ -819,7 +665,7 @@ class TableHeader(BaseModel):
             '#000000'
         """
         # False is not a color a header border takes, so it is left to fail.
-        return value if value is False else _text_color(value, info)
+        return value if value is False else text_color(value, info)
 
     def serialize_model(self) -> JsonObject:
         """Give the header settings under Datawrapper's names.
@@ -891,12 +737,12 @@ class TableHeader(BaseModel):
         return drop_none(
             {
                 "style": TableTextStyle.model_validate(
-                    TableTextStyle.deserialize_model(style), context=_FROM_DATAWRAPPER
+                    TableTextStyle.deserialize_model(style), context=FROM_DATAWRAPPER
                 ),
                 "border_top": _read_border(header, "borderTop"),
-                "border_top_color": _read_color(header, "borderTopColor"),
+                "border_top_color": read_color(header, "borderTopColor"),
                 "border_bottom": _read_border(header, "borderBottom"),
-                "border_bottom_color": _read_color(header, "borderBottomColor"),
+                "border_bottom_color": read_color(header, "borderBottomColor"),
             }
         )
 
@@ -1003,7 +849,7 @@ class TableBar(BaseModel):
             >>> TableBar(use_category_colors=False)._switch_assigned
             True
         """
-        if context != _FROM_DATAWRAPPER and "use_category_colors" in (
+        if context != FROM_DATAWRAPPER and "use_category_colors" in (
             self.model_fields_set
         ):
             self._switch_assigned = True
@@ -1167,15 +1013,15 @@ class TableBar(BaseModel):
         entry = SettingsReader(data)
         no_background = entry.get_bool("barNoBackground")
         return {
-            "color": _read_color(entry, "barColor"),
-            "negative_color": _read_color(entry, "barColorNegative"),
-            "style": _read_choice(entry, "barStyle", get_args(BarStyle)),
-            "range_min": _read_number(entry, "barRangeMin"),
-            "range_max": _read_number(entry, "barRangeMax"),
+            "color": read_color(entry, "barColor"),
+            "negative_color": read_color(entry, "barColorNegative"),
+            "style": read_choice(entry, "barStyle", get_args(BarStyle)),
+            "range_min": read_number(entry, "barRangeMin"),
+            "range_max": read_number(entry, "barRangeMax"),
             "show_background": None if no_background is None else not no_background,
             "use_category_colors": entry.get_bool("customBarColor"),
             "color_by": entry.get_str("customBarColorBy"),
-            "category_colors": _read_color_map(entry, "customColorBarBackground"),
+            "category_colors": read_color_map(entry, "customColorBarBackground"),
         }
 
 
@@ -1328,9 +1174,9 @@ class _MiniChart(BaseModel):
         return {
             "title": chart.get_str("title"),
             "height": _read_size(chart, "height"),
-            "color": _read_color(chart, "color"),
-            "range_min": _read_number(chart, "rangeMin"),
-            "range_max": _read_number(chart, "rangeMax"),
+            "color": read_color(chart, "color"),
+            "range_min": read_number(chart, "rangeMin"),
+            "range_max": read_number(chart, "rangeMax"),
         }
 
 
@@ -1495,7 +1341,7 @@ class MiniColumn(_MiniChart):
         """
         return {
             **super().deserialize_model(data),
-            "negative_color": _read_color(SettingsReader(data), "colorNeg"),
+            "negative_color": read_color(SettingsReader(data), "colorNeg"),
         }
 
 
@@ -1535,7 +1381,7 @@ def _read_mini_chart(entry: JsonObject) -> MiniLine | MiniColumn | None:
         return None
     data = saved.as_dict()
     kind = _mini_kind(data)
-    return kind.model_validate(kind.deserialize_model(data), context=_FROM_DATAWRAPPER)
+    return kind.model_validate(kind.deserialize_model(data), context=FROM_DATAWRAPPER)
 
 
 def _mini_chart_mismatches(
@@ -1684,7 +1530,7 @@ def _step_count(heatmap: SettingsReader) -> int | None:
         4
     """
     # 14 is what the drawing code uses when no number of steps is saved.
-    count = int(_read_number(heatmap, "stopCount") or 14)
+    count = int(read_number(heatmap, "stopCount") or 14)
     stops = heatmap.get_str("stops") or "equidistant"
     if stops == "pretty":
         return None
@@ -1693,12 +1539,12 @@ def _step_count(heatmap: SettingsReader) -> int | None:
         return len(boundaries) + 1 if boundaries else None
     if stops == "quantiles":
         return count + sum(
-            _read_number(heatmap, key) is not None for key in ("rangeMin", "rangeMax")
+            read_number(heatmap, key) is not None for key in ("rangeMin", "rangeMax")
         )
     return count
 
 
-class TableColorStop(BaseModel):
+class TableColorStop(ColorStop):
     """One color of a heatmap and where it sits on the scale.
 
     ``position`` runs from 0, the low end of the scale, to 1, the high end.
@@ -1708,127 +1554,8 @@ class TableColorStop(BaseModel):
         0.5
     """
 
-    model_config = ConfigDict(
-        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
-    )
 
-    #: The color
-    color: ColorValue = Field(description="The color, such as #c71e1d")
-
-    #: Where the color sits on the scale, from 0 to 1
-    position: float = Field(
-        allow_inf_nan=False,
-        description="Where the color sits on the scale: 0 is low, 1 is high",
-    )
-
-    @field_validator("color", mode="before")
-    @classmethod
-    def _only_text_colors(cls, value: object, info: ValidationInfo) -> object:
-        """Refuse a palette number, which a heatmap draws as black.
-
-        Args:
-            value: The color as given.
-            info: What pydantic knows about the check.
-
-        Returns:
-            The color.
-
-        Raises:
-            ValueError: If the user gives a number.
-
-        Examples:
-            >>> TableColorStop(color="#000000", position=0.0).color
-            '#000000'
-        """
-        # False is not a color a heatmap takes, so it is left to fail.
-        return value if value is False else _text_color(value, info)
-
-    @field_validator("position")
-    @classmethod
-    def _position_is_on_the_scale(cls, value: float, info: ValidationInfo) -> float:
-        """Refuse a position outside the scale.
-
-        Args:
-            value: The position.
-            info: What pydantic knows about the check.
-
-        Returns:
-            The position.
-
-        Raises:
-            ValueError: If the user gives a position below 0 or above 1.
-
-        Examples:
-            >>> TableColorStop(color="#000000", position=1.0).position
-            1.0
-        """
-        if not 0 <= value <= 1 and not _is_saved(info):
-            raise ValueError(f"position runs from 0 to 1. Got {value!r}.")
-        return value
-
-
-def _read_color_stops(reader: SettingsReader) -> list[TableColorStop] | None:
-    """Read the saved colors of a heatmap.
-
-    Args:
-        reader: The heatmap settings.
-
-    Returns:
-        The colors, or ``None`` when there are none or one cannot be read.
-
-    Examples:
-        >>> reader = SettingsReader({"colors": [{"color": "#000000", "position": 0}]})
-        >>> _read_color_stops(reader)[0].color
-        '#000000'
-    """
-    stops = []
-    for item in reader.get_list("colors") or []:
-        stop = SettingsReader(item if isinstance(item, dict) else {})
-        color, position = _read_color(stop, "color"), _read_number(stop, "position")
-        if color is None or position is None:
-            return None
-        stops.append(
-            TableColorStop.model_validate(
-                {"color": color, "position": position}, context=_FROM_DATAWRAPPER
-            )
-        )
-    return stops or None
-
-
-def _read_boundaries(reader: SettingsReader) -> list[float] | None:
-    """Read the saved class boundaries of a stepped heatmap.
-
-    Datawrapper saves them after an empty first item, followed by blanks. Only
-    the first ``stopCount - 1`` are used.
-
-    Args:
-        reader: The heatmap settings.
-
-    Returns:
-        The boundaries, or ``None`` when the heatmap does not use its own or one
-        cannot be read.
-
-    Examples:
-        >>> _read_boundaries(
-        ...     SettingsReader(
-        ...         {"stops": "custom", "stopCount": 3, "customStops": [None, "1", 4]}
-        ...     )
-        ... )
-        [1.0, 4.0]
-    """
-    if reader.get_str("stops") != "custom":
-        return None
-    count = reader.get_int("stopCount") or 5
-    boundaries = []
-    for item in (reader.get_list("customStops") or [])[1:count]:
-        number = _read_number(SettingsReader({"value": item}), "value")
-        if number is None:
-            return None
-        boundaries.append(number)
-    return boundaries or None
-
-
-class TableHeatmap(BaseModel):
+class TableHeatmap(ColorScale):
     """The colors of a table's heatmap.
 
     Turn the heatmap on for a column with ``TableColumn(heatmap=True)``. A table
@@ -1861,64 +1588,17 @@ class TableHeatmap(BaseModel):
         3
     """
 
-    model_config = ConfigDict(
-        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
-    )
+    _NAME: ClassVar[str] = "heatmap"
+    _STOP_CLASS: ClassVar[type[ColorStop]] = TableColorStop
 
     #: The colors of the scale
-    colors: list[str | TableColorStop] | None = Field(
+    # A table takes only its own stop class, which narrows the shared field.
+    colors: list[str | TableColorStop] | None = Field(  # ty: ignore[incompatible-attribute-override]
         default=None,
         description=(
             "The colors of the scale: a list of colors spread evenly from low to "
             "high, or a list of colors with their positions from 0 to 1"
         ),
-    )
-
-    #: Whether the colors blend smoothly or change in steps
-    mode: HeatmapMode | None = Field(
-        default=None, description="continuous (smooth) or discrete (steps)"
-    )
-
-    #: How a smooth scale spreads its colors over the numbers
-    interpolation: HeatmapInterpolation | None = Field(
-        default=None, description="How a smooth scale spreads its colors"
-    )
-
-    #: How a stepped scale picks its class boundaries
-    stops: HeatmapStops | None = Field(
-        default=None, description="How a stepped scale picks its class boundaries"
-    )
-
-    #: How many steps a stepped scale has
-    stop_count: int | None = Field(
-        default=None, ge=2, description="How many steps a stepped scale has"
-    )
-
-    #: The boundaries between the steps
-    custom_stops: list[float] | None = Field(
-        default=None,
-        description="Your own boundaries between the steps, from low to high",
-    )
-
-    #: The number at the low end of the scale
-    range_min: float | None = Field(
-        default=None,
-        allow_inf_nan=False,
-        description="The number at the low end of the scale",
-    )
-
-    #: The number at the high end of the scale
-    range_max: float | None = Field(
-        default=None,
-        allow_inf_nan=False,
-        description="The number at the high end of the scale",
-    )
-
-    #: The number that gets the middle color of a smooth scale
-    range_center: float | None = Field(
-        default=None,
-        allow_inf_nan=False,
-        description="The number that gets the middle color of a smooth scale",
     )
 
     #: Whether to hide the numbers and show only the colors
@@ -1932,106 +1612,24 @@ class TableHeatmap(BaseModel):
         description="Whether a hidden number shows when a reader points at its cell",
     )
 
-    @field_validator("colors")
-    @classmethod
-    def _colors_make_a_scale(
-        cls, value: list[str | TableColorStop] | None, info: ValidationInfo
-    ) -> list[str | TableColorStop] | None:
-        """Check the colors, and give plain ones their places on the scale.
-
-        Args:
-            value: The colors.
-            info: What pydantic knows about the check.
-
-        Returns:
-            The colors, each a :class:`TableColorStop`.
-
-        Raises:
-            ValueError: If the user gives fewer than two colors, mixes plain
-                colors with placed ones or gives a palette number.
-
-        Examples:
-            >>> heatmap = TableHeatmap(colors=["#ffffff", "#000000"])
-            >>> [stop.position for stop in heatmap.colors]
-            [0.0, 1.0]
-        """
-        if value is None or _is_saved(info):
-            return value
-        if len(value) < 2:
-            raise ValueError("colors needs at least two colors.")
-        if len({isinstance(color, TableColorStop) for color in value}) > 1:
-            raise ValueError(
-                "colors is a list of colors or a list of TableColorStop, not a mix."
-            )
-        last = len(value) - 1
-        return [
-            color
-            if isinstance(color, TableColorStop)
-            else TableColorStop(color=color, position=index / last)
-            for index, color in enumerate(value)
-        ]
-
-    @field_validator("custom_stops")
-    @classmethod
-    def _boundaries_rise(
-        cls, value: list[float] | None, info: ValidationInfo
-    ) -> list[float] | None:
-        """Refuse boundaries that are missing or out of order.
-
-        Args:
-            value: The boundaries.
-            info: What pydantic knows about the check.
-
-        Returns:
-            The boundaries.
-
-        Raises:
-            ValueError: If the user gives an empty list, a number that is not
-                finite or numbers that do not go from low to high.
-
-        Examples:
-            >>> TableHeatmap(custom_stops=[1, 2.5]).custom_stops
-            [1.0, 2.5]
-        """
-        if value is None or _is_saved(info):
-            return value
-        if not value or not all(map(math.isfinite, value)) or value != sorted(value):
-            raise ValueError("custom_stops needs numbers from low to high.")
-        return value
-
     @model_validator(mode="before")
     @classmethod
-    def _fill_in_partners(cls, data: object) -> object:
-        """Fill in the settings that the given ones need.
-
-        A setting that is given, even as ``None``, is left as it is.
+    def _hide_values_for_tooltips(cls, data: object) -> object:
+        """Hide the numbers when tooltips for them are asked for.
 
         Args:
             data: The values the heatmap is built from.
 
         Returns:
-            The values, with the needed settings added.
+            The values, with ``hide_values`` added when needed.
 
         Examples:
             >>> TableHeatmap(value_tooltips=True).hide_values
             True
         """
-        if not isinstance(data, dict):
-            return data
-        added: InitData = {}
-        if data.get("interpolation") is not None:
-            added["mode"] = "continuous"
-        if data.get("stops") is not None or data.get("stop_count") is not None:
-            added["mode"] = "discrete"
-        boundaries = data.get("custom_stops")
-        if isinstance(boundaries, list):
-            added.update(
-                {"mode": "discrete", "stops": "custom"},
-                stop_count=len(boundaries) + 1,
-            )
-        if data.get("value_tooltips"):
-            added["hide_values"] = True
-        return {**added, **data}
+        if isinstance(data, dict) and data.get("value_tooltips"):
+            return {"hide_values": True, **data}
+        return data
 
     def __setattr__(self, name: str, value: object) -> None:
         """Set a field, filling in the settings it needs.
@@ -2048,26 +1646,12 @@ class TableHeatmap(BaseModel):
 
         Examples:
             >>> heatmap = TableHeatmap()
-            >>> heatmap.custom_stops = [10]
-            >>> heatmap.mode, heatmap.stops, heatmap.stop_count
-            ('discrete', 'custom', 2)
+            >>> heatmap.value_tooltips = True
+            >>> heatmap.hide_values
+            True
         """
         super().__setattr__(name, value)
-        if name == "custom_stops":
-            boundaries = self.custom_stops
-            if boundaries is not None:
-                super().__setattr__("mode", "discrete")
-                super().__setattr__("stops", "custom")
-                super().__setattr__("stop_count", len(boundaries) + 1)
-            elif self.stops == "custom":
-                super().__setattr__("stops", None)
-        elif value is None:
-            return
-        elif name in ("stops", "stop_count"):
-            super().__setattr__("mode", "discrete")
-        elif name == "interpolation":
-            super().__setattr__("mode", "continuous")
-        elif name == "value_tooltips" and value:
+        if name == "value_tooltips" and value:
             super().__setattr__("hide_values", True)
 
     def _saved_values(self) -> dict[str, JsonValue]:
@@ -2082,41 +1666,12 @@ class TableHeatmap(BaseModel):
                 assigned.
 
         Examples:
-            >>> values = TableHeatmap(range_max=50.0)._saved_values()
-            >>> values["rangeMax"], values["mode"]
-            ('50', None)
+            >>> values = TableHeatmap(hide_values=True)._saved_values()
+            >>> values["hideValues"], values["mode"]
+            (True, None)
         """
-        colors: list[JsonValue] | None = None
-        if self.colors is not None:
-            colors = []
-            for stop in self.colors:
-                # Only a color added or replaced inside the list gets here.
-                if not isinstance(stop, TableColorStop):
-                    raise ValueError(
-                        f"heatmap colors holds {stop!r}, which has no place on the "
-                        "scale. Do not add or replace single colors; assign the "
-                        'whole list, such as heatmap.colors = ["#ffffff", "#000000"].'
-                    )
-                colors.append({"color": stop.color, "position": stop.position})
-        ranges = {
-            key: None if value is None else str(_whole(value))
-            for key, value in (
-                ("rangeMin", self.range_min),
-                ("rangeMax", self.range_max),
-                ("rangeCenter", self.range_center),
-            )
-        }
-        boundaries: list[JsonValue] | None = None
-        if self.custom_stops is not None:
-            boundaries = [None, *map(_whole, self.custom_stops), None]
         return {
-            "colors": colors,
-            "mode": self.mode,
-            "interpolation": self.interpolation,
-            "stops": self.stops,
-            "stopCount": self.stop_count,
-            "customStops": boundaries,
-            **ranges,
+            **super()._saved_values(),
             "hideValues": self.hide_values,
             "valueTooltips": self.value_tooltips,
         }
@@ -2181,21 +1736,11 @@ class TableHeatmap(BaseModel):
             (True, 7)
         """
         saved = self.deserialize_model(section)
-        before = TableHeatmap.model_validate(saved, context=_FROM_DATAWRAPPER)
+        before = TableHeatmap.model_validate(saved, context=FROM_DATAWRAPPER)
         values, old = self._saved_values(), before._saved_values()
         if keep_unset:
             values = {k: old[k] if v is None else v for k, v in values.items()}
-        if self.stops == "custom" and any(
-            values[key] != old[key] for key in ("stops", "stopCount", "customStops")
-        ):
-            if self.custom_stops is None:
-                raise ValueError('heatmap stops="custom" needs custom_stops.')
-            if self.stop_count != len(self.custom_stops) + 1:
-                raise ValueError(
-                    f"heatmap has {len(self.custom_stops)} custom_stops, which make "
-                    f"{len(self.custom_stops) + 1} steps, not stop_count="
-                    f"{self.stop_count}."
-                )
+        self._check_boundaries(values, old)
         _write_settings(section, values, old, self._defaults(), complete=complete)
         # An empty list of colors draws in gray.
         if (complete or values != old) and not section.get("colors"):
@@ -2215,24 +1760,13 @@ class TableHeatmap(BaseModel):
             The values to build a :class:`TableHeatmap` from.
 
         Examples:
-            >>> read = TableHeatmap.deserialize_model({"rangeMin": "", "rangeMax": "5"})
-            >>> read["range_min"], read["range_max"]
-            (None, 5.0)
+            >>> read = TableHeatmap.deserialize_model({"rangeMax": "5"})
+            >>> read["range_max"], read["hide_values"]
+            (5.0, None)
         """
         heatmap = SettingsReader(data)
-        count = heatmap.get_int("stopCount")
         return {
-            "colors": _read_color_stops(heatmap),
-            "mode": _read_choice(heatmap, "mode", get_args(HeatmapMode)),
-            "interpolation": _read_choice(
-                heatmap, "interpolation", get_args(HeatmapInterpolation)
-            ),
-            "stops": _read_choice(heatmap, "stops", get_args(HeatmapStops)),
-            "stop_count": count if count is not None and count >= 2 else None,
-            "custom_stops": _read_boundaries(heatmap),
-            "range_min": _read_number(heatmap, "rangeMin"),
-            "range_max": _read_number(heatmap, "rangeMax"),
-            "range_center": _read_number(heatmap, "rangeCenter"),
+            **super().deserialize_model(data),
             "hide_values": heatmap.get_bool("hideValues"),
             "value_tooltips": heatmap.get_bool("valueTooltips"),
         }
@@ -2411,7 +1945,7 @@ class TableLegend(BaseModel):
         """
         return {
             "position": self.position,
-            "size": None if self.size is None else _whole(self.size),
+            "size": None if self.size is None else whole(self.size),
             "labels": self.labels,
             "customLabels": None
             if self.custom_labels is None
@@ -2475,7 +2009,7 @@ class TableLegend(BaseModel):
         """
         is_new = section.get("enabled") is not True
         before = TableLegend.model_validate(
-            self.deserialize_model(section), context=_FROM_DATAWRAPPER
+            self.deserialize_model(section), context=FROM_DATAWRAPPER
         )
         values, old = self._saved_values(), before._saved_values()
         complete = complete or is_new
@@ -2515,7 +2049,7 @@ class TableLegend(BaseModel):
         return {
             "position": position if position in get_args(LegendPosition) else None,
             "size": _read_size(legend, "size"),
-            "labels": _read_choice(legend, "labels", get_args(LegendLabels)),
+            "labels": read_choice(legend, "labels", get_args(LegendLabels)),
             "custom_labels": None
             if texts is None
             else [text for text in texts if isinstance(text, str)],
@@ -2691,7 +2225,7 @@ class TableColumn(BaseModel):
             >>> TableColumn(column="a", use_category_colors=False)._switch_assigned
             True
         """
-        if context != _FROM_DATAWRAPPER and "use_category_colors" in (
+        if context != FROM_DATAWRAPPER and "use_category_colors" in (
             self.model_fields_set
         ):
             self._switch_assigned = True
@@ -2714,7 +2248,7 @@ class TableColumn(BaseModel):
         Examples:
             >>> TableColumn(column="a", border_left_color=False).border_left_color
         """
-        return _text_color(value, info)
+        return text_color(value, info)
 
     @field_validator("width")
     @classmethod
@@ -2738,7 +2272,7 @@ class TableColumn(BaseModel):
             >>> TableColumn(column="a", width=1.0).width
             1.0
         """
-        if value is not None and not 0 < value <= 1 and not _is_saved(info):
+        if value is not None and not 0 < value <= 1 and not is_saved(info):
             raise ValueError(
                 "width is the column's share of the table's width, above 0 and at "
                 f"most 1: 0.25 is a quarter. Got {value!r}."
@@ -2953,10 +2487,10 @@ class TableColumn(BaseModel):
         return {
             "column": column,
             "style": TableTextStyle.model_validate(
-                TableTextStyle.deserialize_model(style), context=_FROM_DATAWRAPPER
+                TableTextStyle.deserialize_model(style), context=FROM_DATAWRAPPER
             ),
-            "alignment": _read_choice(entry, "alignment", get_args(Alignment)),
-            "alignment_vertical": _read_choice(
+            "alignment": read_choice(entry, "alignment", get_args(Alignment)),
+            "alignment_vertical": read_choice(
                 entry, "alignmentVertical", get_args(VerticalAlignment)
             ),
             "format": entry.get_str("format"),
@@ -2964,19 +2498,19 @@ class TableColumn(BaseModel):
             "fixed_width": entry.get_bool("fixedWidth"),
             "min_width": entry.get_float("minWidth"),
             "border_left": _read_border(entry, "borderLeft"),
-            "border_left_color": _read_color(entry, "borderLeftColor"),
+            "border_left_color": read_color(entry, "borderLeftColor"),
             "show_on_mobile": entry.get_bool("showOnMobile"),
             "show_on_desktop": entry.get_bool("showOnDesktop"),
             "sortable": entry.get_bool("sortable"),
             "replace_flags": entry.get_bool("replaceFlags"),
-            "flag_style": _read_choice(entry, "flagStyle", get_args(FlagStyle)),
+            "flag_style": read_choice(entry, "flagStyle", get_args(FlagStyle)),
             "use_category_colors": entry.get_bool("customColor"),
             "color_by": entry.get_str("customColorBy"),
-            "background_colors": _read_color_map(entry, "customColorBackground"),
-            "text_colors": _read_color_map(entry, "customColorText"),
+            "background_colors": read_color_map(entry, "customColorBackground"),
+            "text_colors": read_color_map(entry, "customColorText"),
             "heatmap": entry.section("heatmap").get_bool("enabled"),
             "bar": TableBar.model_validate(
-                TableBar.deserialize_model(data), context=_FROM_DATAWRAPPER
+                TableBar.deserialize_model(data), context=FROM_DATAWRAPPER
             )
             if entry.get_bool(_BAR_SWITCH)
             else None,
@@ -3103,7 +2637,7 @@ class TableRow(BaseModel):
         Examples:
             >>> TableRow(row=0, border_top_color=False).border_top_color
         """
-        return _text_color(value, info)
+        return text_color(value, info)
 
     @model_validator(mode="before")
     @classmethod
@@ -3214,17 +2748,17 @@ class TableRow(BaseModel):
         return {
             "row": row,
             "style": TableTextStyle.model_validate(
-                TableTextStyle.deserialize_model(style), context=_FROM_DATAWRAPPER
+                TableTextStyle.deserialize_model(style), context=FROM_DATAWRAPPER
             ),
             "border_top": _read_border(entry, "borderTop"),
-            "border_top_color": _read_color(entry, "borderTopColor"),
+            "border_top_color": read_color(entry, "borderTopColor"),
             "border_bottom": _read_border(entry, "borderBottom"),
-            "border_bottom_color": _read_color(entry, "borderBottomColor"),
+            "border_bottom_color": read_color(entry, "borderBottomColor"),
             "format": entry.get_str("format"),
             "override_format": entry.get_bool("overrideFormat"),
             "sticky": entry.get_bool("sticky"),
             "move_row": entry.get_bool("moveRow"),
-            "move_to": _read_choice(entry, "moveTo", get_args(RowPosition)),
+            "move_to": read_choice(entry, "moveTo", get_args(RowPosition)),
         }
 
 
@@ -3987,7 +3521,7 @@ class TableChart(BaseChart):
         saved = SettingsReader(self.raw_metadata).section("visualize")
         self.heatmap = TableHeatmap.model_validate(
             TableHeatmap.deserialize_model(saved.section("heatmap").as_dict()),
-            context=_FROM_DATAWRAPPER,
+            context=FROM_DATAWRAPPER,
         )
 
     def _sent_visualize(self) -> SettingsReader:
@@ -4548,14 +4082,14 @@ class TableChart(BaseChart):
             drop_none(
                 {
                     "pagination": pages.get_bool("enabled") if paged is None else paged,
-                    "pagination_position": _read_choice(
+                    "pagination_position": read_choice(
                         pages, "position", get_args(PagePosition)
                     ),
                     "per_page": None if per_page is None else int(per_page),
                     "searchable": visualize.get_bool("searchable"),
                     "sort_table": sort_table,
                     "sort_by": sort_by,
-                    "sort_direction": _read_choice(
+                    "sort_direction": read_choice(
                         visualize, "sortDirection", get_args(SortDirection)
                     ),
                     "show_rank": visualize.get_bool("showRank"),
@@ -4576,7 +4110,7 @@ class TableChart(BaseChart):
             init_data["columns"] = [
                 TableColumn.model_validate(
                     TableColumn.deserialize_model(name, entry),
-                    context=_FROM_DATAWRAPPER,
+                    context=FROM_DATAWRAPPER,
                 )
                 for name, entry in columns.items()
                 if isinstance(entry, dict)
@@ -4586,7 +4120,7 @@ class TableChart(BaseChart):
             init_data["rows"] = [
                 TableRow.model_validate(
                     TableRow.deserialize_model(number, entry),
-                    context=_FROM_DATAWRAPPER,
+                    context=FROM_DATAWRAPPER,
                 )
                 for name, entry in rows.items()
                 if (number := _row_number(name, entry)) is not None
@@ -4594,17 +4128,17 @@ class TableChart(BaseChart):
             ]
         heatmap = visualize.section("heatmap").as_dict()
         init_data["heatmap"] = TableHeatmap.model_validate(
-            TableHeatmap.deserialize_model(heatmap), context=_FROM_DATAWRAPPER
+            TableHeatmap.deserialize_model(heatmap), context=FROM_DATAWRAPPER
         )
         legend = visualize.section("legend")
         if legend.get_bool("enabled"):
             init_data["legend"] = TableLegend.model_validate(
                 TableLegend.deserialize_model(legend.as_dict()),
-                context=_FROM_DATAWRAPPER,
+                context=FROM_DATAWRAPPER,
             )
         header = visualize.section("header").as_dict()
         init_data["header"] = TableHeader.model_validate(
-            TableHeader.deserialize_model(header), context=_FROM_DATAWRAPPER
+            TableHeader.deserialize_model(header), context=FROM_DATAWRAPPER
         )
 
         return init_data

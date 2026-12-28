@@ -2,6 +2,7 @@
 
 import csv
 import io
+from copy import deepcopy
 from unittest.mock import Mock
 
 import pandas as pd
@@ -400,3 +401,258 @@ def test_chosen_view_wins_on_a_loaded_map(stored: str | None) -> None:
     chart.hide_empty_regions = True
     chart.map_view = "full"
     assert saved(chart)["mapView"] == "full"
+
+
+#
+# Colors
+#
+
+#: The samples that save a color scale with category colors.
+CATEGORY_SAMPLES = ("antarctic-claims", "books-read", "unemployment")
+
+
+def scale_of(chart: dw.ChoroplethMap) -> dw.MapColorScale:
+    """Give the color scale of a map that has one.
+
+    Args:
+        chart: The map.
+
+    Returns:
+        Its color scale.
+
+    Examples:
+        >>> scale_of(load("unemployment")[0])  # doctest: +SKIP
+    """
+    assert chart.color_scale is not None
+    return chart.color_scale
+
+
+def written_scale(scale: dw.MapColorScale) -> JsonObject:
+    """Give the ``colorscale`` a new map with this scale would save.
+
+    Args:
+        scale: The color scale.
+
+    Returns:
+        The saved settings.
+
+    Examples:
+        >>> written_scale(dw.MapColorScale(range_max=5))
+        {'rangeMax': '5'}
+    """
+    return saved(dw.ChoroplethMap(color_scale=scale))["colorscale"]
+
+
+def test_a_new_map_writes_only_what_was_set() -> None:
+    """No setting, and no color list, is made up."""
+    assert "colorscale" not in saved(dw.ChoroplethMap())
+    assert "colorscale" not in saved(dw.ChoroplethMap(color_scale=dw.MapColorScale()))
+    assert written_scale(dw.MapColorScale(mode="discrete")) == {"mode": "discrete"}
+
+
+def test_colors_are_spread_evenly() -> None:
+    """Plain colors get their places on the scale."""
+    scale = dw.MapColorScale(colors=["#ffffff", "#999999", "#000000"])
+    assert written_scale(scale) == {
+        "colors": [
+            {"color": "#ffffff", "position": 0.0},
+            {"color": "#999999", "position": 0.5},
+            {"color": "#000000", "position": 1.0},
+        ]
+    }
+
+
+def test_colors_can_be_placed() -> None:
+    """A ``ColorStop`` says where its color sits."""
+    scale = dw.MapColorScale(
+        colors=[
+            dw.ColorStop(color="#ffffff", position=0.0),
+            dw.ColorStop(color="#000000", position=0.8),
+        ]
+    )
+    assert [stop["position"] for stop in written_scale(scale)["colors"]] == [0.0, 0.8]
+
+
+@pytest.mark.parametrize("colors", [[], ["#ffffff"], [0, 1]])
+def test_unusable_colors_are_refused(colors: list) -> None:
+    """An empty list draws white to black, and palette numbers draw black."""
+    with pytest.raises(ValidationError):
+        dw.MapColorScale(colors=colors)
+
+
+def test_an_emptied_color_list_is_not_written() -> None:
+    """Emptying the list in place never saves an empty list."""
+    scale = dw.MapColorScale(colors=["#ffffff", "#000000"], mode="continuous")
+    assert scale.colors is not None
+    scale.colors.clear()
+    assert written_scale(scale) == {"mode": "continuous"}
+
+
+def test_custom_boundaries_are_saved_with_blank_ends() -> None:
+    """The plain list is padded, and the number of steps is worked out."""
+    assert written_scale(dw.MapColorScale(custom_stops=[7, 10, 13, 16])) == {
+        "mode": "discrete",
+        "stops": "custom",
+        "stopCount": 5,
+        "customStops": [None, 7, 10, 13, 16, None],
+    }
+
+
+def test_custom_boundaries_come_back_as_given() -> None:
+    """Loading a saved map gives the plain list again."""
+    chart = dw.ChoroplethMap(color_scale=dw.MapColorScale(custom_stops=[7, 10.5, 16]))
+    loaded = build_chart(dw.ChoroplethMap, chart.serialize_model(), "a\n1\n")
+    assert isinstance(loaded, dw.ChoroplethMap)
+    assert scale_of(loaded).custom_stops == [7, 10.5, 16]
+
+
+def test_a_wrong_number_of_steps_is_refused() -> None:
+    """A step count that does not match the boundaries draws a false class."""
+    scale = dw.MapColorScale(custom_stops=[1, 2])
+    scale.stop_count = 7
+    with pytest.raises(ValueError, match="color_scale has 2 custom_stops"):
+        written_scale(scale)
+    with pytest.raises(ValueError, match="needs custom_stops"):
+        written_scale(dw.MapColorScale(stops="custom"))
+
+
+def test_a_loaded_map_with_disagreeing_boundaries_can_be_saved() -> None:
+    """Only a change to the boundary settings is checked."""
+    stored = {"stops": "custom", "stopCount": 5, "customStops": [None, 1, 2]}
+    chart = build_chart(
+        dw.ChoroplethMap,
+        {
+            "id": "abc12",
+            "type": "d3-maps-choropleth",
+            "metadata": {"visualize": {"colorscale": stored}},
+        },
+        "a\n1\n",
+    )
+    assert isinstance(chart, dw.ChoroplethMap)
+    assert saved(chart)["colorscale"] == stored
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [("minimum-wage", [7, 10, 13, 16]), ("swedish-spring", [148, 150, 159])],
+)
+def test_sample_boundaries(name: str, expected: list[float]) -> None:
+    """Only the boundaries Datawrapper uses are read."""
+    assert scale_of(load(name)[0]).custom_stops == expected
+
+
+@pytest.mark.parametrize("name", SAMPLES)
+def test_sample_color_scale_is_saved_unchanged(name: str) -> None:
+    """Every sample keeps its color scale exactly."""
+    chart, original = load(name)
+    assert scale_of(chart)
+    assert saved(chart)["colorscale"] == original["visualize"]["colorscale"]
+
+
+@pytest.mark.parametrize("name", SAMPLES)
+def test_sample_update_removes_nothing(name: str) -> None:
+    """Saving an untouched sample sends its color scale and no ``null`` of ours."""
+    chart, original = load(name)
+    sent = mocked_update(chart)["visualize"]["colorscale"]
+    assert sent == original["visualize"]["colorscale"]
+
+
+@pytest.mark.parametrize("name", SAMPLES)
+def test_changing_one_color_changes_nothing_else(name: str) -> None:
+    """Every other setting stays the same."""
+    chart, original = load(name)
+    scale = scale_of(chart)
+    expected = deepcopy(original["visualize"]["colorscale"])
+    if scale.colors:
+        stop = scale.colors[0]
+        assert isinstance(stop, dw.ColorStop)
+        stop.color = "#123456"
+        expected["colors"][0]["color"] = "#123456"
+    else:
+        assert scale.category_colors
+        first = next(iter(scale.category_colors))
+        scale.category_colors[first] = "#123456"
+        expected["map"][first] = "#123456"
+    assert saved(chart)["colorscale"] == expected
+    untouched, _ = load(name)
+    before, after = saved(untouched), saved(chart)
+    assert {k: v for k, v in after.items() if k != "colorscale"} == {
+        k: v for k, v in before.items() if k != "colorscale"
+    }
+
+
+@pytest.mark.parametrize("name", CATEGORY_SAMPLES)
+def test_removing_a_category_color_sends_null(name: str) -> None:
+    """Datawrapper keeps what a save leaves out, so ``null`` is sent."""
+    chart, _ = load(name)
+    colors = scale_of(chart).category_colors
+    assert colors
+    gone, *kept = colors
+    del colors[gone]
+    assert list(saved(chart)["colorscale"]["map"]) == kept
+    sent = mocked_update(chart)["visualize"]["colorscale"]["map"]
+    assert sent[gone] is None
+    assert [key for key, value in sent.items() if value is not None] == kept
+    # The next save does not bring it back.
+    assert list(mocked_update(chart)["visualize"]["colorscale"]["map"]) == kept
+
+
+@pytest.mark.parametrize("empty", [None, {}])
+def test_removing_every_category_color(empty: dict | None) -> None:
+    """Clearing the field removes all the colors."""
+    chart, _ = load("unemployment")
+    colors = scale_of(chart).category_colors
+    assert colors
+    scale_of(chart).category_colors = empty
+    sent = mocked_update(chart)["visualize"]["colorscale"]["map"]
+    assert sent is None or sent == dict.fromkeys(colors)
+
+
+def test_removing_a_category_label_sends_null() -> None:
+    """A removed legend text goes too."""
+    chart, _ = load("books-read")
+    labels = scale_of(chart).category_labels
+    assert labels
+    del labels["Read"]
+    assert (
+        mocked_update(chart)["visualize"]["colorscale"]["categoryLabels"]["Read"]
+        is None
+    )
+
+
+def test_clearing_a_setting_sends_null() -> None:
+    """A setting set back to ``None`` is removed, and the others stay."""
+    chart, _ = load("voter-turnout")
+    scale_of(chart).range_center = None
+    sent = mocked_update(chart)["visualize"]["colorscale"]
+    assert sent["rangeCenter"] is None
+    assert sent["rangeMax"] == "90"
+    assert sent["palette"] == 0
+
+
+def test_removing_the_scale_keeps_settings_without_a_field() -> None:
+    """Only what the class knows is removed."""
+    chart, _ = load("voter-turnout")
+    chart.color_scale = None
+    sent = mocked_update(chart)["visualize"]["colorscale"]
+    assert sent["colors"] is None
+    assert sent["mode"] is None
+    assert sent["palette"] == 0
+
+
+def test_an_old_word_for_interpolation_is_read() -> None:
+    """Maps save ``quantiles-3``."""
+    assert scale_of(load("voter-turnout")[0]).interpolation == "quantiles-3"
+
+
+def test_a_category_map_loads_without_colors() -> None:
+    """An empty saved color list is read as no colors."""
+    assert scale_of(load("books-read")[0]).colors is None
+
+
+def test_color_scale_can_be_a_dictionary() -> None:
+    """A dictionary is checked like a ``MapColorScale``."""
+    chart = dw.ChoroplethMap(color_scale={"custom_stops": [1]})
+    assert scale_of(chart).stop_count == 2
+    with pytest.raises(ValidationError):
+        dw.ChoroplethMap(color_scale={"colours": []})

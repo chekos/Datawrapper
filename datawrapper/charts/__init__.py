@@ -67,6 +67,8 @@ from .models import (
     Transform,
     Visualize,
 )
+from .models.colors import ColorStop
+from .models.maps import MapColorScale
 from .models.range_annotations import (
     RangeAnnotation,
     RangePattern,
@@ -136,6 +138,7 @@ __all__ = (
     "BaseChart",
     "BulletBarChart",
     "ChoroplethMap",
+    "ColorStop",
     "ColumnChart",
     "ColumnFormat",
     "ColumnFormatList",
@@ -168,6 +171,7 @@ __all__ = (
     "LineValueLabel",
     "LineWidth",
     "Logo",
+    "MapColorScale",
     "MiniColumn",
     "MiniLine",
     "MultipleColumnChart",

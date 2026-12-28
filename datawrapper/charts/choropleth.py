@@ -12,6 +12,8 @@ from pydantic import ConfigDict, Field, PrivateAttr, field_validator
 from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
+from .models.colors import FROM_DATAWRAPPER
+from .models.maps import MapColorScale
 from .models.settings import (
     InitData,
     JsonObject,
@@ -82,8 +84,9 @@ class ChoroplethMap(BaseChart):
     ``key_column`` and the column of values with ``value_column``.
 
     A setting left as ``None`` is not saved, so Datawrapper uses its own
-    default. Settings the class has no field for, such as colors and legends,
-    are kept as they are when a map is loaded and saved.
+    default. ``color_scale`` takes a :class:`~datawrapper.MapColorScale` that
+    says how values become colors. Settings the class has no field for, such as
+    legends, are kept as they are when a map is loaded and saved.
 
     The data of a loaded map is kept as written, row by row and cell by cell, so
     a column of numbers such as ``"20.50"`` is read as text.
@@ -192,6 +195,20 @@ class ChoroplethMap(BaseChart):
         default=None,
         alias="pattern-column",
         description="The column that says which regions get a pattern",
+    )
+
+    #
+    # Colors
+    #
+
+    #: How values become colors
+    color_scale: MapColorScale | None = Field(
+        default=None,
+        alias="color-scale",
+        description=(
+            "How values become colors. None leaves Datawrapper's own colors, or "
+            "those the map already has"
+        ),
     )
 
     #
@@ -421,6 +438,13 @@ class ChoroplethMap(BaseChart):
         if turned_on and not chosen and self.map_view == stored.get("mapView"):
             visualize["mapView"] = "crop"
 
+        if self.color_scale is not None:
+            saved_scale = visualize.get("colorscale")
+            scale = saved_scale if isinstance(saved_scale, dict) else {}
+            self.color_scale.write(scale)
+            if scale:
+                visualize["colorscale"] = scale
+
         tooltip: JsonObject = {
             name: getattr(self, field)
             for field, name in _TOOLTIP_KEYS.items()
@@ -568,6 +592,12 @@ class ChoroplethMap(BaseChart):
             }
         )
         init_data.update(drop_none(settings))
+
+        scale = visualize.get_dict("colorscale")
+        if scale:
+            init_data["color_scale"] = MapColorScale.model_validate(
+                MapColorScale.deserialize_model(scale), context=FROM_DATAWRAPPER
+            )
 
         if visualize.has("text-annotations"):
             init_data["text_annotations"] = (
