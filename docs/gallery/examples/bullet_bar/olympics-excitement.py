@@ -1,4 +1,4 @@
-"""Women are more exited for the Olympics than their usual sports-watching habits would predict
+"""Women are more excited for the Olympics than their usual sports-watching habits would predict
 
 Thin bars for excitement about the Games sit inside wide bars for how many people regularly follow sports. The rows are grouped by gender and age.
 
