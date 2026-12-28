@@ -148,7 +148,9 @@ class MapColorScale(ColorScale):
     **Categories.** A value column of text gets one color for each kind of text,
     whatever ``mode`` says. ``category_colors`` gives the color of each, as text
     or a palette number, ``category_order`` the order they are listed in, and
-    ``category_labels`` the text shown for each.
+    ``category_labels`` the text shown for each. A category with no color of its
+    own takes one from a list in the chart's theme, and ``category_palette``
+    picks which list.
 
     Some settings only work with another, so giving them fills it in, unless you
     give that one yourself: ``custom_stops`` sets ``mode``, ``stops`` and
@@ -177,6 +179,16 @@ class MapColorScale(ColorScale):
     category_colors: dict[str, ColorValue] | None = Field(
         default=None,
         description="The color of each category: text such as #c71e1d, or a number",
+    )
+
+    #: Which of the theme's lists of category colors to use
+    category_palette: int | None = Field(
+        default=None,
+        ge=0,
+        description=(
+            "Which of the theme's lists of category colors, counting from 0, "
+            "colors the categories that category_colors leaves out"
+        ),
     )
 
     #: The order the categories are listed in
@@ -262,6 +274,7 @@ class MapColorScale(ColorScale):
         return {
             **values,
             "map": colors,
+            "palette": self.category_palette,
             "categoryOrder": order,
             "categoryLabels": labels,
         }
@@ -334,8 +347,12 @@ class MapColorScale(ColorScale):
             for name, label in (scale.get_dict("categoryLabels") or {}).items()
             if isinstance(label, str)
         }
+        palette = read_number(scale, "palette")
         return {
             **super().deserialize_model(data),
+            "category_palette": int(palette)
+            if palette is not None and palette >= 0 and palette % 1 == 0
+            else None,
             "interpolation": read_choice(
                 scale, "interpolation", get_args(MapInterpolation)
             ),
@@ -355,6 +372,13 @@ class MapColorLegend(ColorLegend):
     ``position`` puts the legend above, below or in a corner of the map,
     ``size`` sets how long it is in pixels and ``orientation`` which way it
     runs. ``enabled=False`` hides it.
+
+    ``offset_x`` and ``offset_y`` move a legend that sits on the map in from
+    that edge, as a percentage of the map. They do nothing for one above or
+    below it, and ``offset_x`` does nothing for one in the center. When the color
+    and pattern legends share a position, these offsets move both.
+    ``interactive`` lets readers point at the legend to pick out the matching
+    regions.
 
     Numbers in the labels follow ``format``, such as ``0.0``. ``labels`` is
     ``ranges``, ``ruler`` (stepped scales only) or ``custom``. On a smooth scale,
@@ -393,6 +417,32 @@ class MapColorLegend(ColorLegend):
         default=None, description="horizontal or vertical"
     )
 
+    #: How far a legend in a corner sits from the side of the map
+    offset_x: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description=(
+            "The distance from the side, as a percentage of the map, for a legend "
+            "in a corner"
+        ),
+    )
+
+    #: How far a legend on the map sits from the top or bottom
+    offset_y: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description=(
+            "The distance from the top or bottom, as a percentage of the map, for "
+            "a legend on the map"
+        ),
+    )
+
+    #: Whether pointing at the legend picks out the matching regions
+    interactive: bool | None = Field(
+        default=None,
+        description="Whether pointing at the legend picks out the matching regions",
+    )
+
     #: Set on a legend read from Datawrapper
     _from_datawrapper: bool = PrivateAttr(default=False)
 
@@ -429,6 +479,9 @@ class MapColorLegend(ColorLegend):
             "enabled": self.enabled,
             "position": self.position,
             "orientation": self.orientation,
+            "offsetX": None if self.offset_x is None else whole(self.offset_x),
+            "offsetY": None if self.offset_y is None else whole(self.offset_y),
+            "interactive": self.interactive,
             **super()._saved_values(),
         }
 
@@ -485,6 +538,9 @@ class MapColorLegend(ColorLegend):
             "orientation": read_choice(
                 legend, "orientation", get_args(MapLegendOrientation)
             ),
+            "offset_x": read_number(legend, "offsetX"),
+            "offset_y": read_number(legend, "offsetY"),
+            "interactive": legend.get_bool("interactive"),
         }
 
 
@@ -1175,6 +1231,12 @@ class MapPatternLegend(BaseModel):
     ``size`` sets its width in pixels (for a legend in a corner) and
     ``orientation`` which way it runs. ``enabled=False`` hides it.
 
+    ``offset_x`` and ``offset_y`` move a legend that sits on the map in from
+    that edge, as a percentage of the map. They only work when the pattern legend
+    is apart from the color legend; otherwise the color legend's offsets move
+    both. ``interactive`` lets readers point at the legend to pick out the
+    matching regions.
+
     Datawrapper keeps the pattern legend with the color legend and ignores
     ``position`` until ``follow_color_legend`` is off, so giving ``position``
     turns it off, unless you give it yourself. Giving ``title`` turns on
@@ -1224,6 +1286,32 @@ class MapPatternLegend(BaseModel):
     #: Whether to show ``title``
     show_title: bool | None = Field(
         default=None, description="Whether to show the title"
+    )
+
+    #: How far a legend in a corner sits from the side of the map
+    offset_x: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description=(
+            "The distance from the side, as a percentage of the map, for a legend "
+            "in a corner"
+        ),
+    )
+
+    #: How far a legend on the map sits from the top or bottom
+    offset_y: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description=(
+            "The distance from the top or bottom, as a percentage of the map, for "
+            "a legend on the map"
+        ),
+    )
+
+    #: Whether pointing at the legend picks out the matching regions
+    interactive: bool | None = Field(
+        default=None,
+        description="Whether pointing at the legend picks out the matching regions",
     )
 
     @model_validator(mode="before")
@@ -1299,6 +1387,9 @@ class MapPatternLegend(BaseModel):
             "orientation": self.orientation,
             "title": self.title,
             "titleEnabled": self.show_title,
+            "offsetX": None if self.offset_x is None else whole(self.offset_x),
+            "offsetY": None if self.offset_y is None else whole(self.offset_y),
+            "interactive": self.interactive,
         }
 
     def write(self, section: JsonObject) -> None:
@@ -1357,4 +1448,7 @@ class MapPatternLegend(BaseModel):
             ),
             "title": legend.get_str("title"),
             "show_title": legend.get_bool("titleEnabled"),
+            "offset_x": read_number(legend, "offsetX"),
+            "offset_y": read_number(legend, "offsetY"),
+            "interactive": legend.get_bool("interactive"),
         }

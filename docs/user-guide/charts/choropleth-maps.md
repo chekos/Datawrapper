@@ -226,6 +226,7 @@ chart.color_scale = dw.MapColorScale(
 | `range_min`, `range_max` | The numbers at the two ends of the scale. They do nothing with your own boundaries. |
 | `range_center` | The number that gets the middle color of a smooth scale. |
 | `category_colors`, `category_order`, `category_labels` | The color, order and legend text of each category. |
+| `category_palette` | Which of the theme's lists of category colors, counting from 0, colors the categories that `category_colors` leaves out. |
 
 On a map you loaded, change one thing and the rest stays as it was:
 
@@ -272,6 +273,8 @@ With `"pretty"`, `"natural"` or `"quantiles"` boundaries the number of steps dra
 | `custom_labels`, `hide_items` | Your own labels for a stepped scale, and the steps to leave out. |
 | `label_min`, `label_center`, `label_max` | Your own labels for a smooth scale. |
 | `format`, `reverse` | The number format of the labels, such as `"0.0"`, and whether to list high to low. |
+| `offset_x`, `offset_y` | Move a legend that sits on the map in from that edge, as a percentage of the map. No effect above or below the map, and `offset_x` has none in the center. When the color and pattern legends share a position, these move both. |
+| `interactive` | Lets readers point at the legend to pick out the matching regions. |
 
 Categories take their legend text and order from the color scale's `category_labels` and `category_order`.
 
@@ -293,6 +296,8 @@ chart.patterns = dw.MapPatterns(
 )
 chart.pattern_legend = dw.MapPatternLegend(position="below", title="Figures")
 ```
+
+When the chart swaps rows and columns (`transpose`) or does not read the first row as column names, the pattern column is not checked against the data.
 
 On a map you loaded, change one pattern or take one out, and save. The other settings stay as they were. While a loaded map keeps its own patterns and pattern column, they are not checked against its data:
 
@@ -325,6 +330,10 @@ chart.update()
 | `position`, `follow_color_legend` | The same places as the color legend. Datawrapper keeps the two legends together and ignores `position` until `follow_color_legend` is `False`, so giving `position` sets that. |
 | `orientation`, `size` | `"horizontal"` or `"vertical"`, and the width in pixels of a legend in a corner. |
 | `title`, `show_title` | The heading. Without a `title`, a shown heading is the pattern column's name. |
+| `offset_x`, `offset_y` | As on the color legend. They only work when the two legends are apart. |
+| `interactive` | Lets readers point at the legend to pick out the matching regions. |
+
+When both legends are in the same position, `ChoroplethMap(combined_legend_orientation=...)` puts them side by side (`"horizontal"`, what Datawrapper does on its own) or one above the other (`"vertical"`).
 
 ## Labels
 
@@ -385,9 +394,38 @@ A globe (`kind="globe"`) follows another rule. On a map of a small area, such as
 | `offset_x`, `offset_y` | How far it sits in from the corner, as a percentage of the map. |
 | `inner_borders` | Draw region borders inside a flat inset. |
 
-### Settings without a field yet
+## Other settings
 
-Some settings have no field: the number format of region labels (`map-label-format`), whether overlapping labels are hidden (`avoid-label-overlap`), the zoom level at which they appear (`min-label-zoom`), nudging a legend from its corner, the direction of two legends kept together, and highlighting regions when a reader points at a legend. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
+Datawrapper's maps also save the settings below. They have fields so that you can read, change and remove them. A loaded map keeps each one as it was saved until you change it. "No effect is known" means that reading Datawrapper's drawing code and drawing maps on a computer showed none. It does not mean that there is none.
+
+### Labels taken from a column
+
+| Setting | What it does |
+| --- | --- |
+| `avoid_label_overlap` | On its own, Datawrapper leaves out column labels that would cover one another. `False` draws them all. No effect on place labels was seen. |
+| `label_format` | The number format of labels from a column of numbers, such as `"0.0"`. |
+| `min_label_zoom` | On a map that readers can zoom, column labels show only from this zoom level. 1 is the map as it opens. No effect on place labels was seen. |
+| `max_labels` | No effect is known. |
+
+### Uploaded base maps
+
+| Setting | What it does |
+| --- | --- |
+| `uploaded_inner_borders` | The layer of your uploaded file to draw as borders inside the map. This rests on reading the drawing code; uploaded maps cannot be drawn on a computer. |
+| `uploaded_extent_padding` | No effect is known. |
+| `basemap_filename`, `basemap_projection` | A file name and a projection name saved with uploaded maps. No effect is known. |
+| `basemap_regions`, `basemap_show_extra_options` | No effect is known. |
+
+### Editor notes and older settings
+
+| Setting | What it does |
+| --- | --- |
+| `map_key_stops` | An older setting: one `value,name` on each line. When the lines name every value of a column of numbers, Datawrapper draws the map by category, using those names. In one test on a computer, the map came out blank unless the color scale already had category labels and a category order. For a new map, use a text column and `category_labels` instead. |
+| `map_key_title`, `map_key_format`, `map_key_auto` | Parts of an older form of the legend. No effect is known for them on their own. Use `color_legend` instead. |
+| `max_height` | Not `max_map_height`, which sets the tallest the map may be. No effect is known. |
+| `chart_type_set`, `map_type_set` | No effect is known. |
+| `tooltip_migrated` | No effect is known. |
+| `x_grid` | No effect is known. |
 
 ## Reference
 

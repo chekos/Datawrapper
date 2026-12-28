@@ -64,7 +64,7 @@ PINNED_BY_FIELD = {
     "arrow": 70,
     "bar": 45,
     "bullet_bar": 60,
-    "choropleth": 100,
+    "choropleth": 163,
     "column": 40,
     "donut": 29,
     "dot": 59,

@@ -29,7 +29,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `MapPatternLegend`. Patterns with no pattern column, or a value with no entry, raise an error.
   `check_regions()` returns a `RegionReport` of the rows that are not on the base map, the
   regions with no data and repeated keys. It is the only part that asks Datawrapper about the
-  base map, and only when you call it (#744).
+  base map, and only when you call it (#744). Every setting used by the sample maps has a
+  field, including `offset_x`, `offset_y` and `interactive` on both legends,
+  `category_palette` on the color scale, `combined_legend_orientation`, `avoid_label_overlap`,
+  `label_format`, `min_label_zoom`, settings of uploaded base maps and older or editor-only
+  settings for which no effect is known. A loaded map keeps each as it was saved until it is
+  changed.
 
 - Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,
   sorting, row numbers, stripes, the compact and phone card layouts, Markdown, merged empty cells,

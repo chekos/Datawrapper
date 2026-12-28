@@ -636,12 +636,16 @@ def test_clearing_a_setting_sends_null() -> None:
 
 def test_removing_the_scale_keeps_settings_without_a_field() -> None:
     """Only what the class knows is removed."""
-    chart, _ = load("voter-turnout")
+    response, csv_data = load_sample("choropleth", "voter-turnout")
+    response["metadata"]["visualize"]["colorscale"]["madeUp"] = 1
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
     chart.color_scale = None
     sent = mocked_update(chart)["visualize"]["colorscale"]
     assert sent["colors"] is None
     assert sent["mode"] is None
-    assert sent["palette"] == 0
+    assert sent["palette"] is None
+    assert sent["madeUp"] == 1
 
 
 def test_an_old_word_for_interpolation_is_read() -> None:
@@ -887,13 +891,17 @@ def test_clearing_a_legend_setting_sends_null() -> None:
 def test_replacing_the_legend_removes_what_is_left_out(
     new: dw.MapColorLegend | None,
 ) -> None:
-    """Settings without a field stay."""
-    chart, _ = load("unemployment")
+    """Settings without a field stay, and settings with one do not."""
+    response, csv_data = load_sample("choropleth", "unemployment")
+    response["metadata"]["visualize"]["legends"]["color"]["madeUp"] = 1
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
     chart.color_legend = new
     legends = mocked_update(chart)["visualize"]["legends"]
     assert legends["color"]["title"] is None
     assert legends["color"]["position"] == (None if new is None else "below")
-    assert legends["color"]["offsetX"] == 10
+    assert legends["color"]["offsetX"] is None
+    assert legends["color"]["madeUp"] == 1
     assert legends["combined"] == {"orientation": "horizontal"}
 
 
@@ -1812,3 +1820,118 @@ def test_check_regions_says_it_cannot_read_a_rearranged_table(
     assert report.cannot_check is not None
     assert "first row" in report.cannot_check
     assert (report.unmatched_rows, report.empty_regions) == ([], [])
+
+
+#: Each setting that keeps the way it was saved: the field, its sample, where it is
+#: saved and the value the field reads.
+OTHER_SETTINGS = [
+    ("avoid_label_overlap", "voter-turnout", "avoid-label-overlap", True),
+    ("label_format", "voter-turnout", "map-label-format", "0,0.[00]"),
+    ("min_label_zoom", "internet-use", "min-label-zoom", 1.9),
+    ("max_labels", "minimum-wage", "labels.max", 22),
+    ("combined_legend_orientation", "books-read", "legends.combined.orientation", "vertical"),
+    ("tooltip_migrated", "unemployment", "tooltip.migrated", True),
+    ("basemap_filename", "swedish-spring", "basemapFilename", "varen.geojson"),
+    ("basemap_projection", "swedish-spring", "basemapProjection", "geoAzimuthalEqualArea"),
+    ("basemap_regions", "swedish-spring", "basemapRegions", "all"),
+    ("basemap_show_extra_options", "swedish-spring", "basemapShowExtraOptions", False),
+    ("uploaded_extent_padding", "swedish-spring", "layers.extent.padding", False),
+    ("uploaded_inner_borders", "swedish-spring", "layers.innerborders", ""),
+    ("chart_type_set", "swedish-spring", "chart-type-set", True),
+    ("map_type_set", "unemployment", "map-type-set", True),
+    ("max_height", "swedish-spring", "max-height", 650),
+    ("x_grid", "voter-turnout", "x-grid", "off"),
+    ("map_key_auto", "internet-use", "map-key-auto", False),
+    ("map_key_format", "unemployment", "map-key-format", ".0%"),
+    ("map_key_stops", "antarctic-claims", "map-key-stops", "1, "),
+    ("map_key_title", "unemployment", "map-key-title", " "),
+]  # fmt: skip
+
+
+def at(settings: dict, path: str) -> object:
+    """Give the setting at a dotted path.
+
+    Args:
+        settings: The ``visualize`` settings.
+        path: Names joined with dots.
+
+    Returns:
+        The value.
+
+    Examples:
+        >>> at({"labels": {"max": 1}}, "labels.max")
+        1
+    """
+    value: object = settings
+    for name in path.split("."):
+        assert isinstance(value, dict)
+        value = value[name]
+    return value
+
+
+@pytest.mark.parametrize(("field", "sample", "path", "value"), OTHER_SETTINGS)
+def test_other_settings_are_read_kept_and_removed(
+    field: str, sample: str, path: str, value: object
+) -> None:
+    """A loaded value is read, saved as it was, and removed when cleared."""
+    response, _ = load_sample("choropleth", sample)
+    stored = at(response["metadata"]["visualize"], path)
+    chart, _ = load(sample)
+    assert getattr(chart, field) == value
+    assert at(saved(chart), path) == stored
+
+    new = dw.ChoroplethMap.model_validate({field: value})
+    assert at(new.serialize_model()["metadata"]["visualize"], path) == value
+
+    setattr(chart, field, None)
+    sent: object = mocked_update(chart)["visualize"]
+    for name in path.split("."):
+        assert isinstance(sent, dict)
+        sent = sent[name]
+        if sent is None:
+            break
+    assert sent is None
+
+
+@pytest.mark.parametrize(
+    ("legend", "name"),
+    [("color", "color_legend"), ("pattern", "pattern_legend")],
+)
+def test_legend_offsets_and_pointing_are_read_and_saved(legend: str, name: str) -> None:
+    """``offsetX``, ``offsetY`` and ``interactive`` have fields on both legends."""
+    chart, _ = load("passport-power")
+    stored = saved(chart)["legends"][legend]
+    read = getattr(chart, name)
+    assert (read.offset_x, read.offset_y, read.interactive) == (
+        stored["offsetX"],
+        stored["offsetY"],
+        stored["interactive"],
+    )
+    read.offset_x, read.offset_y, read.interactive = 5.0, 7.5, False
+    sent = mocked_update(chart)["visualize"]["legends"][legend]
+    assert (sent["offsetX"], sent["offsetY"], sent["interactive"]) == (5, 7.5, False)
+
+
+def test_the_category_palette_is_read_and_saved() -> None:
+    """``category_palette`` is ``colorscale.palette``."""
+    chart, _ = load("books-read")
+    assert scale_of(chart).category_palette == 0
+    scale_of(chart).category_palette = 2
+    assert mocked_update(chart)["visualize"]["colorscale"]["palette"] == 2
+
+
+@pytest.mark.parametrize(
+    "transform", [{"transpose": True}, {"horizontal-header": False}]
+)
+def test_patterns_are_not_checked_when_column_names_are_elsewhere(
+    transform: dict[str, bool],
+) -> None:
+    """The first row of the data does not name Datawrapper's columns then."""
+    chart = dw.ChoroplethMap(
+        data=[{"state": "x", "a": "Alabama"}],
+        pattern_column="kind",
+        patterns=dw.MapPatterns(styles={"y": dw.MapPattern()}),
+        transformations=transform,
+    )
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+    assert visualize["patterns"]["map"] == {"y": {}}
