@@ -20,8 +20,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   category colors, with your own boundaries given as a plain list; `ColorStop` places a color on
   the scale. `color_legend` takes a `MapColorLegend` for the key: position, size, direction,
   title, labels, number format and hidden steps. A stepped scale needs one custom label per step.
-  A map that still uses the old `legend` setting has it turned into `legends` when loaded, as
-  Datawrapper does. `place_labels` takes a `MapPlaceLabel` for each place name, and `label_column`
+  A map that still uses an old saved form (`legend`, `map-key-position`, `gradient`, or a
+  tooltip saved with `fields`) has it turned into the current one when loaded, as Datawrapper
+  does, so that later changes take effect. `place_labels` takes a `MapPlaceLabel` for each place name, and `label_column`
   or place labels turn that kind of label on. `inset_map` takes a `MapInset` for the small map in
   a corner; a flat one on a map that is neither cropped nor zoomable raises an error. `patterns`
   takes a `MapPatterns` for stripes over regions, with a `MapPattern` (direction, line width, gap
