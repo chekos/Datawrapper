@@ -155,7 +155,7 @@ A mismatch is not an error. Many maps have extra rows on purpose, such as a tota
 
 Keys are compared as Datawrapper compares them. For most keys, capitals, spaces at either end, repeated spaces and the kind of dash make no difference. Some maps compare number codes as numbers, so `01001` matches `1001`.
 
-Look at `cannot_check` before you trust an empty list. Datawrapper lists no keys for some maps, such as `us-counties-2018`, or for maps drawn on a base map you uploaded yourself.
+Look at `cannot_check` before you trust an empty list. Datawrapper lists no keys for some maps, such as `us-counties-2018`, or for maps drawn on a base map you uploaded yourself. Nothing is compared either when the chart swaps rows and columns (`transpose`), or does not read the first row as column names (the `horizontal-header` data setting is off).
 
 Spaces are **not** ignored in the values of the pattern column or in category names: `"yes "` and `"yes"` are two different values.
 
