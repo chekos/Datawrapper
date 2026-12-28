@@ -1,3 +1,4 @@
+import json
 import os
 import warnings
 from collections.abc import Mapping
@@ -13,6 +14,7 @@ from pydantic import (
     Field,
     JsonValue,
     PrivateAttr,
+    ValidationInfo,
     field_validator,
     model_validator,
 )
@@ -66,6 +68,14 @@ class BaseChart(BaseModel):
     #: Reads the data of a chart loaded from Datawrapper. The text of the cells
     #: is kept, because ``update()`` uploads that data again.
     data_reader: ClassVar[ChartDataReader] = ChartDataReader(keep_text=True)
+
+    #: Chart types whose data is not a table, such as a locator map's JSON list
+    #: of markers. ``data`` holds it as text, exactly as Datawrapper has it.
+    text_data_chart_types: ClassVar[frozenset[str]] = frozenset({"locator-map"})
+
+    #: The chart ID and text of the text data last read or saved, so update()
+    #: does not upload data that has not changed.
+    _saved_text_data: tuple[str, str] | None = PrivateAttr(default=None)
 
     #: What the fields held when this chart was last read or saved, so update()
     #: can tell what has been removed since.
@@ -140,11 +150,15 @@ class BaseChart(BaseModel):
     # Data
     #
 
-    #: The data to use for the chart
+    #: The data to use for the chart. A locator map has no table, so its data is
+    #: the text of its marker file (JSON).
     # Rows can hold any cell value (numpy numbers, dates), so they stay Any.
-    data: pd.DataFrame | list[dict[str, Any]] = Field(
+    data: pd.DataFrame | list[dict[str, Any]] | str = Field(
         default_factory=list[dict[str, Any]],
-        description="The data to use for the chart",
+        description=(
+            "The data to use for the chart. For a locator map, the text of its "
+            "marker file (JSON)."
+        ),
     )
 
     #: The metadata options for the data columns in the "Check and Describe" tab.
@@ -373,6 +387,34 @@ class BaseChart(BaseModel):
             raise ValueError("chart_type must be a non-empty string")
         return value
 
+    @field_validator("data")
+    @classmethod
+    def validate_data_kind(cls, value: object, info: ValidationInfo) -> object:
+        """Match the kind of data to the kind of chart: a table or text.
+
+        Args:
+            value: The data being set.
+            info: Holds the fields checked so far, including ``chart_type``.
+
+        Returns:
+            The data, unchanged.
+
+        Raises:
+            ValueError: If text is given to a chart type that takes a table, or
+                a table with rows to one that takes text.
+
+        Examples:
+            >>> BaseChart(chart_type="locator-map", data='{"markers": []}').data
+            '{"markers": []}'
+        """
+        chart_type = info.data.get("chart_type")
+        if isinstance(value, str) and chart_type not in cls.text_data_chart_types:
+            raise ValueError("data must be a DataFrame or a list of dictionaries")
+        is_table = isinstance(value, pd.DataFrame | list) and len(value) > 0
+        if is_table and chart_type in cls.text_data_chart_types:
+            raise ValueError(f"data for a {chart_type} chart must be JSON text")
+        return value
+
     #
     # Serialization methods for preparing data for API upload
     #
@@ -500,6 +542,9 @@ class BaseChart(BaseModel):
             if isinstance(existing_data, dict)
             else data_section
         )
+        if self.chart_type in self.text_data_chart_types:
+            # Tells Datawrapper the data is a JSON file, as add_json() does.
+            metadata["data"]["json"] = True
         # Layer each section as model defaults, then the raw API metadata, then
         # the values set from this chart's fields. Merging deeply keeps settings
         # the models do not cover, such as describe's number formatting,
@@ -527,11 +572,15 @@ class BaseChart(BaseModel):
         return dw_obj
 
     def serialize_data(self) -> str | None:
-        """Convert data to CSV string for API upload.
+        """Convert data to the text that is uploaded.
 
         Returns:
-            CSV string representation of the data, or None if data is empty.
+            The data as CSV, or as it is when it is already text (a locator map's
+            marker file). ``None`` if data is empty.
         """
+        if isinstance(self.data, str):
+            return self.data if self.data.strip() else None
+
         # Check if data is empty
         if isinstance(self.data, pd.DataFrame):
             if self.data.empty:
@@ -643,6 +692,49 @@ class BaseChart(BaseModel):
         if isinstance(csv_data, pd.DataFrame):
             return csv_data
         return cls.data_reader.read(csv_data)
+
+    @classmethod
+    def _fetch_data(
+        cls, client: Datawrapper, chart_id: str, chart_type: str
+    ) -> pd.DataFrame | str:
+        """Fetch a chart's data, as a table or, for some chart types, as text.
+
+        Text is not read as CSV. It is kept as Datawrapper sends it, whatever the
+        content type, so ``update()`` can upload it again. The one exception is an
+        answer that is a single JSON string: the text inside it is the data.
+
+        Args:
+            client: The API client to fetch with.
+            chart_id: The chart to read.
+            chart_type: The chart's type.
+
+        Returns:
+            A DataFrame, or the text for a type in ``text_data_chart_types``. The
+            text is empty when the chart has no data.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers the request with an error.
+            UnicodeDecodeError: If text data is not UTF-8.
+
+        Examples:
+            >>> BaseChart._fetch_data(client, "abc12", "d3-lines")  # doctest: +SKIP
+        """
+        url = f"{client._CHARTS_URL}/{chart_id}/data"
+        if chart_type not in cls.text_data_chart_types:
+            return cls.deserialize_data(client.get(url))
+
+        text = client._get_text(url)
+        stripped = text.strip()
+        if stripped in ("", "null"):
+            return ""
+        if stripped.startswith('"'):
+            try:
+                inner = json.loads(stripped)
+            except json.JSONDecodeError:
+                return text
+            if isinstance(inner, str):
+                return inner
+        return text
 
     @classmethod
     def deserialize_model(cls, api_response: JsonObject) -> InitData:
@@ -848,7 +940,7 @@ class BaseChart(BaseModel):
 
         try:
             # Fetch chart data
-            data_response = client.get(f"{client._CHARTS_URL}/{chart_id}/data")
+            data = cls._fetch_data(client, chart_id, chart_type)
         except (FailedRequestError, InvalidRequestError):
             raise
         except Exception as e:
@@ -856,18 +948,16 @@ class BaseChart(BaseModel):
                 f"Failed to fetch chart data from Datawrapper API. Error: {e!s}"
             ) from e
 
-        # Parse metadata and data separately
+        # Merge the parsed metadata and data
         metadata_dict = cls.deserialize_model(metadata_response)
-        data_df = cls.deserialize_data(data_response)
-
-        # Merge them
-        parsed_data = {**metadata_dict, "data": data_df}
+        parsed_data = {**metadata_dict, "data": data}
 
         # Create instance and set chart_id and client
         instance = cls(**parsed_data)
         instance.chart_id = chart_id
         instance._client = client
         instance._note_written_settings()
+        instance._note_saved_data()
 
         # Return the instance
         return instance
@@ -924,6 +1014,7 @@ class BaseChart(BaseModel):
         # Store the chart ID and return self for chaining
         self.chart_id = chart_id
         self._note_written_settings()
+        self._note_saved_data()
         return self
 
     def update(self, access_token: str | None = None) -> Self:
@@ -938,6 +1029,11 @@ class BaseChart(BaseModel):
         object read or saved has since been removed (an entry taken out of a
         dictionary, or a field set back to ``None``), ``null`` is sent for it.
         An object that never read or saved the chart removes nothing.
+
+        Text data (a locator map's marker file) is uploaded only when it differs
+        from what this object last read or saved, so a change to the title leaves
+        the markers in Datawrapper alone. To remove all markers, set ``data`` to
+        ``'{"markers": []}'``; empty text changes nothing.
 
         Args:
             access_token: Optional Datawrapper API access token.
@@ -958,10 +1054,27 @@ class BaseChart(BaseModel):
         # Get the client
         client = self._get_client(access_token)
 
-        self._send_update(client, self.chart_id, self.serialize_data())
+        data = self.serialize_data()
+        if data is not None and self._saved_text_data == (self.chart_id, data):
+            data = None
+        self._send_update(client, self.chart_id, data)
+        self._note_saved_data()
 
         # Return self for chaining
         return self
+
+    def _note_saved_data(self) -> None:
+        """Note the text data Datawrapper now has. Tables are not noted.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart._note_saved_data()  # doctest: +SKIP
+        """
+        self._saved_text_data = None
+        if self.chart_id and isinstance(self.data, str):
+            self._saved_text_data = (self.chart_id, self.data)
 
     def _send_update(
         self, client: Datawrapper, chart_id: str, data: str | None

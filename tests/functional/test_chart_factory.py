@@ -816,7 +816,8 @@ def test_get_chart_locator_map_falls_back_to_base_chart():
         "title": "A map",
         "metadata": {"visualize": {}},
     }
-    mock_client = _mock_api_client(chart_metadata, "label,a,b\nx,1,2\n")
+    mock_client = _mock_api_client(chart_metadata, "")
+    mock_client._get_text.return_value = '{"markers": []}'
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -827,6 +828,7 @@ def test_get_chart_locator_map_falls_back_to_base_chart():
 
     assert type(result) is BaseChart
     assert result.chart_type == "locator-map"
+    assert result.data == '{"markers": []}'
 
 
 def test_get_chart_multiple_donut_chart():
