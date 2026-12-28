@@ -11,13 +11,13 @@ Usage::
     uv run python scripts/compare_gallery.py area/migration --no-picture
     uv run python scripts/compare_gallery.py            # every example
 
+The settings come from ``scripts/gallery_differences.py``, which a test also uses. A
+setting is listed with the reason it may differ, if ``docs/gallery/differences.toml``
+gives one. Every other difference has to be fixed or explained there.
+
 The settings list needs no network. The pictures are drawn on this computer with
 ``scripts/local_render.py``, which needs Chrome and the network but no Datawrapper
 account, token or credits. The tool never runs in CI.
-
-A setting is listed when the example and the original hold different values, or when the
-original sets something the example leaves out. Many such settings do nothing, for example
-ones left over from an earlier chart type, so the picture has the last word.
 """
 
 from __future__ import annotations
@@ -40,9 +40,14 @@ for folder in (ROOT, ROOT / "scripts"):
 
 import local_render  # noqa: E402
 from check_doc_examples import NetworkBlockedError, network_blocked  # noqa: E402
+from gallery_differences import (  # noqa: E402
+    Differences,
+    ExampleDifferences,
+    load_accepted,
+)
 
 from datawrapper.charts.base import BaseChart  # noqa: E402
-from tests.utils.roundtrip import ID_KEYED_LISTS, flatten, load_sample  # noqa: E402
+from tests.utils.roundtrip import ID_KEYED_LISTS, load_sample  # noqa: E402
 
 EXAMPLES = ROOT / "docs" / "gallery" / "examples"
 MANIFEST = ROOT / "tests" / "samples" / "manifest.json"
@@ -61,11 +66,6 @@ BORROWED_PAGES = {
 # The parts of ``metadata.data`` that change the table before it is drawn.
 DATA_STEPS = ("transpose", "column-order", "changes")
 
-# Bookkeeping that never changes a chart's look.
-IGNORED = re.compile(
-    r"(\.id$|\.sharing\.|chart-type-set|\.tooltip\.migrated|data\.changes|data\.upload-method"
-    r"|data\.external-|data\.use-datawrapper-cdn|data\.column-format\.[^.]+\.(type|ignore)$)"
-)
 # Random names Datawrapper gives to parts of the drawing.
 RANDOM_IDS = re.compile(
     r'\b(data-annotation-id|id|for|aria-describedby|aria-labelledby)="[^"]*"'
@@ -78,15 +78,16 @@ class Comparison:
 
     Attributes:
         name: The example, such as ``"area/migration"``.
-        different: Setting to ``(original, example)`` where both have a value.
-        left_out: Settings with a real value that only the original has.
+        unexplained: Setting to ``(original, example)``, for differences without a
+            reason.
+        explained: Setting to the reason it may differ.
         picture: ``"same"``, ``"different"``, or why there is no picture.
         png: The side by side picture, if one was drawn.
     """
 
     name: str
-    different: dict[str, tuple[object, object]] = field(default_factory=dict)
-    left_out: dict[str, object] = field(default_factory=dict)
+    unexplained: Differences = field(default_factory=dict)
+    explained: dict[str, str] = field(default_factory=dict)
     picture: str = "not drawn"
     png: Path | None = None
 
@@ -129,29 +130,11 @@ def compare_settings(name: str, chart: BaseChart) -> Comparison:
         The comparison, with no picture yet.
 
     Example:
-        >>> compare_settings("area/migration", chart).different  # doctest: +SKIP
-        {'metadata.visualize.area-opacity': (1.0, 0.5)}
+        >>> compare_settings("area/tate", chart).unexplained  # doctest: +SKIP
+        {'visualize.area-opacity': (1.0, 0.5)}
     """
-    original, _ = load_sample(*name.split("/"))
-    keep = re.compile(r"^(title$|metadata\.(visualize|axes|data|describe|annotate)\.)")
-    before, after = (
-        {k: v for k, v in flatten(m).items() if keep.match(k) and not IGNORED.search(k)}
-        for m in (original, chart.serialize_model())
-    )
-    empty = ("", 0.0, False, None, [], ["", ""])
-    return Comparison(
-        name,
-        different={
-            k: (before[k], after[k])
-            for k in sorted(before.keys() & after.keys())
-            if before[k] != after[k] and not (before[k] in empty and after[k] in empty)
-        },
-        left_out={
-            k: before[k]
-            for k in sorted(before.keys() - after.keys())
-            if before[k] not in empty
-        },
-    )
+    accepted = load_accepted()
+    return Comparison(name, *ExampleDifferences(name, chart).explain(accepted))
 
 
 def _annotations_as_lists(visualize: dict[str, object]) -> dict[str, object]:
@@ -387,22 +370,21 @@ def report(comparison: Comparison) -> str:
         A few lines of text.
 
     Example:
-        >>> print(report(Comparison("a/b", {"x": (1, 2)}, {"y": 3}, "same")))
-        a/b: picture same, 1 different, 1 left out
-          different  x: original 1, example 2
-          left out   y: 3
+        >>> print(report(Comparison("a/b", {"x": (1, 2)}, {"y": "Unused."}, "same")))
+        a/b: picture same, 1 without a reason, 1 with a reason
+          no reason  x: original 1, example 2
+          fine       y: Unused.
     """
     lines = [
         f"{comparison.name}: picture {comparison.picture}, "
-        f"{len(comparison.different)} different, {len(comparison.left_out)} left out"
+        f"{len(comparison.unexplained)} without a reason, "
+        f"{len(comparison.explained)} with a reason"
     ]
     lines += [
-        f"  different  {k}: original {str(a)[:80]}, example {str(b)[:80]}"
-        for k, (a, b) in comparison.different.items()
+        f"  no reason  {k}: original {str(a)[:80]}, example {str(b)[:80]}"
+        for k, (a, b) in comparison.unexplained.items()
     ]
-    lines += [
-        f"  left out   {k}: {str(v)[:80]}" for k, v in comparison.left_out.items()
-    ]
+    lines += [f"  fine       {k}: {why}" for k, why in comparison.explained.items()]
     if comparison.png:
         lines.append(f"  look at    {comparison.png}")
     return "\n".join(lines)
