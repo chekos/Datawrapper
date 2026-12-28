@@ -10,6 +10,9 @@ import pytest
 from datawrapper.charts import (
     MapClusterTooltip,
     MapColorScale,
+    MapInset,
+    MapPlaceLabel,
+    MapSearch,
     MapSizeLegend,
     MapSymbolStroke,
     SymbolMap,
@@ -560,3 +563,43 @@ def test_a_cluster_tooltip_is_saved() -> None:
         "sticky": False,
         "body": "x",
     }
+
+
+def test_a_search_box_is_saved() -> None:
+    """The columns go under ``search.columns``."""
+    chart = SymbolMap(search=MapSearch(column="city", additional_columns=["state"]))
+
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+
+    assert visualize["search"] == {
+        "enabled": True,
+        "columns": {"main": "city", "additional": ["state"]},
+        "searchAdditional": True,
+    }
+
+
+def test_place_labels_can_be_added_edited_and_removed() -> None:
+    """Labels of a loaded symbol map follow the list."""
+    chart = loaded_from({"labels": {"places": []}})
+    chart.place_labels = [MapPlaceLabel(text="Oslo", longitude=10, latitude=59)]
+
+    added = sent_by_update(chart)["labels"]
+    chart.place_labels = []
+    removed = sent_by_update(chart)["labels"]
+
+    assert (added["enabled"], added["type"]) == (True, "places")
+    assert added["places"][0]["text"] == "Oslo"
+    assert removed["places"] == []
+
+
+def test_a_flat_inset_that_cannot_show_is_refused_only_when_changed() -> None:
+    """A loaded map keeps a hidden inset until you change it."""
+    chart = loaded_from({"miniMap": {"enabled": True, "type": "region"}})
+    sent_by_update(chart)
+    assert chart.inset_map is not None
+    chart.inset_map.enabled = False
+    sent_by_update(chart)
+
+    new = SymbolMap(inset_map=MapInset(), map_view="full")
+    with pytest.raises(ValueError, match="flat inset"):
+        new.serialize_model()

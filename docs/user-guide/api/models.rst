@@ -438,6 +438,17 @@ This is the tooltip of a cluster of a :class:`SymbolMap`.
    :show-inheritance:
    :member-order: bysource
 
+Map Search
+----------
+.. currentmodule:: datawrapper.charts
+
+This is the reader search box of a :class:`SymbolMap`.
+
+.. autoclass:: MapSearch
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Map Patterns
 ------------
 .. currentmodule:: datawrapper.charts

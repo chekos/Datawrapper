@@ -30,6 +30,7 @@ from .models.symbols import (
     MapArrowStyle,
     MapClustering,
     MapClusterTooltip,
+    MapSearch,
     MapSizeLegend,
     MapSymbolShape,
     MapSymbolStroke,
@@ -128,6 +129,7 @@ class SymbolMap(MapBase):
         "arrows": (MapArrowStyle, ()),
         "clustering": (MapClustering, ("clustering",)),
         "cluster_tooltip": (MapClusterTooltip, ("clusterTooltip",)),
+        "search": (MapSearch, ("search",)),
     }
 
     #: The shape and size column of a loaded map, as they were read
@@ -325,6 +327,15 @@ class SymbolMap(MapBase):
         alias="cluster-tooltip",
         description=(
             "The box of details over a cluster. None leaves what the map already has"
+        ),
+    )
+
+    #: The box in which a reader looks for a place
+    search: MapSearch | None = Field(
+        default=None,
+        description=(
+            "The box in which a reader looks for a place. None leaves what the map "
+            "already has, or none"
         ),
     )
 

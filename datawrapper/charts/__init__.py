@@ -91,6 +91,7 @@ from .models.symbols import (
     MapArrowStyle,
     MapClustering,
     MapClusterTooltip,
+    MapSearch,
     MapSizeLegend,
     MapSymbolStroke,
 )
@@ -198,6 +199,7 @@ __all__ = (
     "MapPatternLegend",
     "MapPatterns",
     "MapPlaceLabel",
+    "MapSearch",
     "MapSizeLegend",
     "MapSymbolStroke",
     "MiniColumn",
