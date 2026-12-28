@@ -40,6 +40,9 @@ Each chart is two files in a folder named for the chart class:
   placeholder `"0-0"`, not the table. The only file whose `data` is a real table is
   `multiple_column/y-grid-ticks.json`.
 - `<name>.csv` is the chart's table, so the data is kept apart from the settings.
+  A locator map has no table. It has `<name>.markers` instead, its marker file (JSON)
+  as Datawrapper serves it, and the `data` key of its `.json` is empty so the large
+  file is only saved once.
 
 `tests/utils/roundtrip.py` (`sample_names`, `load_sample`) finds samples by looking
 for `*.json` in a folder, and reads `chart.crdt.data` from it. The table comes from
@@ -101,7 +104,11 @@ page and a public data table, so you need no login, API token or credits.
    why. Do not work around a refusal.
 3. The script writes `<name>.json` and `<name>.csv`, with the same table in both, and
    adds or refreshes the sample's entry in `manifest.json`. Check that
-   `git diff` shows only the files you expect.
+   `git diff` shows only the files you expect. For a locator map it writes
+   `<name>.markers` in place of the `.csv`, and the manifest counts the markers of
+   each kind. **Read the whole marker file before committing it**: titles, tooltips
+   and imported `data` can hold personal details, and every coordinate becomes public.
+   Do not add a map that records a private person's movements.
 4. Run `uv run python scripts/sample_coverage.py --list` to see which settings the class
    does not model yet, and run the tests.
    The report ignores `null` settings, folds maps named after your data (series, column
@@ -132,7 +139,7 @@ find where one came from, fill it in and lower the number in
 - Account identifiers must be removed (the script does this and checks it). The chart's
   own public ID is kept, as in the existing samples.
 - Keep the real data table beside the settings: the same table goes in the `.csv` and in
-  the JSON `data` key.
+  the JSON `data` key. (A locator map keeps its `.markers` file only.)
 - Aim for at least four samples per chart type, including one with annotations and one
   with non-default key settings (custom colors, ranges, ticks or sorting).
 - A new setting the class does not model will fail the coverage check

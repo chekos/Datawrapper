@@ -6,6 +6,10 @@ settings and a public link to its data table. This script reads those public
 pages with the ``curl`` program and saves them in the shape ``tests/samples/``
 uses. No login, API token or credits are involved.
 
+A locator map has no table. Its data is a marker file (JSON), saved beside the
+sample as ``<name>.markers``. It can hold personal details in titles, tooltips
+and imported fields, so read it before you commit it.
+
 Usage::
 
     uv run python scripts/capture_sample.py CHART_ID FOLDER NAME [--dry-run] [--out DIR] [--force]
@@ -33,6 +37,7 @@ import json
 import re
 import subprocess
 import sys
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -58,6 +63,8 @@ IDENTIFIER_KEYS = (
     "readonlyKeys",
 )
 REQUIRED_KEYS = ("type", "title", "metadata", "publicId")
+# Chart types whose data is a marker file instead of a table.
+MARKER_TYPES = frozenset({"locator-map"})
 
 PROPS_PATTERN = re.compile(
     r'window\.__DW_SVELTE_PROPS__\s*=\s*JSON\.parse\(("(?:[^"\\]|\\.)*")\)'
@@ -299,7 +306,49 @@ def normalize_table(table: str) -> str:
     return text if text.endswith("\n") else text + "\n"
 
 
-def find_load_problems(chart: dict[str, Any], table: str) -> list[str]:
+def read_markers(text: str) -> list[dict[str, Any]]:
+    """Read the markers out of a marker file, refusing anything else.
+
+    Args:
+        text: The text of ``dataset.json``.
+
+    Returns:
+        The markers.
+
+    Raises:
+        CaptureError: If the text is not JSON with a list of markers in it.
+
+    Example:
+        >>> read_markers('{"markers": [{"type": "point"}]}')
+        [{'type': 'point'}]
+    """
+    try:
+        markers = json.loads(text)["markers"]
+    except (ValueError, KeyError, TypeError) as error:
+        raise CaptureError("The marker file has no list of markers.") from error
+    if not isinstance(markers, list) or not all(isinstance(m, dict) for m in markers):
+        raise CaptureError("The marker file has no list of markers.")
+    return markers
+
+
+def count_markers(markers: list[dict[str, Any]]) -> dict[str, int]:
+    """Count the markers of each kind.
+
+    Args:
+        markers: The markers of a marker file.
+
+    Returns:
+        Kind to how many there are, sorted by kind.
+
+    Example:
+        >>> count_markers([{"type": "point"}, {"type": "area"}, {"type": "point"}])
+        {'area': 1, 'point': 2}
+    """
+    counts = Counter(str(marker.get("type")) for marker in markers)
+    return dict(sorted(counts.items()))
+
+
+def find_load_problems(chart: dict[str, Any], table: str | None) -> list[str]:
     r"""List the reasons a published chart would not load as a sample.
 
     Real published charts sometimes cannot be read back: a text annotation with
@@ -309,7 +358,7 @@ def find_load_problems(chart: dict[str, Any], table: str) -> list[str]:
 
     Args:
         chart: The chart object (``chart.crdt.data`` of a sample).
-        table: The text of the data table.
+        table: The text of the data table, or ``None`` for a chart without one.
 
     Returns:
         A plain sentence for each problem. Empty when the sample looks loadable.
@@ -327,7 +376,7 @@ def find_load_problems(chart: dict[str, Any], table: str) -> list[str]:
     for number, note in enumerate(entries, start=1):
         if isinstance(note, dict) and not str(note.get("text") or "").strip():
             problems.append(f"text annotation {number} has no text")
-    difference = reader_difference(table)
+    difference = None if table is None else reader_difference(table)
     if difference:
         problems.append(f"the data table is read two ways: {difference}")
     return problems
@@ -493,8 +542,8 @@ def capture(
         {'path': 'bar/demo.json', 'type': 'd3-bars', ...}
     """
     json_path = out_dir / folder / f"{name}.json"
-    csv_path = json_path.with_suffix(".csv")
-    if not force and (json_path.exists() or csv_path.exists()):
+    beside = [json_path.with_suffix(suffix) for suffix in (".csv", ".markers")]
+    if not force and (json_path.exists() or any(path.exists() for path in beside)):
         raise CaptureError(f"{json_path} already exists. Use --force to replace it.")
 
     base = f"{PUBLIC_HOST}/{chart_id}/"
@@ -522,12 +571,22 @@ def capture(
         f"Chart {chart_id}: {chart['title']!r}, type {chart['type']}, version {version}",
         file=sys.stderr,
     )
+    has_markers = chart["type"] in MARKER_TYPES
+    served = "dataset.json" if has_markers else "dataset.csv"
     try:
-        table = normalize_table(fetch(f"{base}{version}/dataset.csv").decode("utf-8"))
+        data = fetch(f"{base}{version}/{served}").decode("utf-8")
     except UnicodeDecodeError as error:
-        raise CaptureError("The data table is not valid UTF-8 text.") from error
-    check_table(table)
-    problems = find_load_problems(chart, table)
+        raise CaptureError("The data is not valid UTF-8 text.") from error
+    if has_markers:
+        markers = read_markers(data)
+        data = data if data.endswith("\n") else data + "\n"
+        rows = len(markers)
+        problems = find_load_problems(chart, None)
+    else:
+        data = normalize_table(data)
+        check_table(data)
+        rows = len(data.splitlines()) - 1
+        problems = find_load_problems(chart, data)
     if problems and not allow_unloadable:
         raise CaptureError(
             f"Chart {chart_id} would not load as a sample ({'; '.join(problems)}). "
@@ -541,22 +600,26 @@ def capture(
         "source_url": f"{base}{version}/",
         "version": int(version),
         "captured": datetime.now(UTC).date().isoformat(),
-        "rows": len(table.splitlines()) - 1,
+        "rows": rows,
         "exercises": describe(chart),
     }
+    if has_markers:
+        entry["markers"] = count_markers(markers)
     if not dry_run:
         raw = {
             "chart": {
                 "crdt": {"data": chart, "timestamps": {}, "pathsToItemArrays": []},
                 "clock": "",
             },
-            "data": table,
+            # A marker file is large, so it is only saved once, beside this file.
+            "data": "" if has_markers else data,
         }
         json_path.parent.mkdir(parents=True, exist_ok=True)
         json_path.write_text(
             json.dumps(raw, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
-        csv_path.write_bytes(table.encode("utf-8"))
+        suffix = ".markers" if has_markers else ".csv"
+        json_path.with_suffix(suffix).write_bytes(data.encode("utf-8"))
         update_manifest(out_dir / "manifest.json", entry)
     return entry
 
