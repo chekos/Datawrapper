@@ -151,3 +151,20 @@ def test_bad_name_gives_one_line(name, tmp_path, capsys):
     error = capsys.readouterr().err
     assert error.count("\n") == 1
     assert "there is no sample" in error
+
+
+@pytest.mark.parametrize(
+    ("html", "pictures", "is_map", "expected"),
+    [
+        (["a", "a"], [b"1", b"2"], False, True),
+        (["a", "b"], [b"1", b"1"], False, True),
+        (["a", "b"], [b"1", b"2"], False, False),
+        # A map is painted on a canvas, which looks the same in the HTML every time.
+        (["a", "a"], [b"1", b"2"], True, False),
+        (["a", "b"], [b"1", b"1"], True, True),
+    ],
+)
+def test_maps_are_compared_by_their_pictures(html, pictures, is_map, expected):
+    same = compare_gallery.looks_the_same(html, pictures, is_map=is_map)
+
+    assert same is expected

@@ -57,7 +57,7 @@
     "id": "CtkDD",
     "version": 2,
     "fingerprint": "f035-03f4-80a9",
-    "out_of_date": false
+    "out_of_date": true
   },
   "election_donut/european-parliament-seats": {
     "id": "bGKwb",

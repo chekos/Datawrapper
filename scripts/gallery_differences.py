@@ -83,12 +83,44 @@ STARTING_VALUES: dict[str, object] = {
     "visualize.columns.*.style.underline": False,
     "visualize.columns.*.style.fontSize": 1.0,
     "visualize.labels.places*.inverted": False,
+    "visualize.avoid-label-overlap": True,
+    "visualize.blend-multiply": False,
+    "visualize.clusterTooltip.enabled": False,
+    "visualize.clustering.enabled": False,
+    "visualize.colorscale.interpolation": "equidistant",
+    "visualize.colorscale.palette": 0,
+    "visualize.columns.*.barNoBackground": False,
+    "visualize.columns.*.customBarColor": False,
+    "visualize.columns.*.heatmap.enabled": False,
+    "visualize.hide-empty-regions": False,
+    "visualize.hide-region-borders": False,
+    "visualize.legends.color.enabled": True,
+    "visualize.legends.color.interactive": False,
     "visualize.legends.color.labels": "ranges",
     "visualize.legends.color.offsetX": 0.0,
     "visualize.legends.color.offsetY": 0.0,
     "visualize.legends.color.orientation": "horizontal",
+    "visualize.legends.color.position": "above",
     "visualize.legends.color.reverse": False,
-    "visualize.colorscale.palette": 0,
+    "visualize.legends.combined.orientation": "horizontal",
+    "visualize.legends.size.offsetX": 0.0,
+    "visualize.legends.size.offsetY": 0.0,
+    "visualize.legends.size.showValues": True,
+    "visualize.legends.size.valuesSetting": "auto",
+    "visualize.map-align": "center",
+    "visualize.map-padding": 0.0,
+    "visualize.mapView": "full",
+    "visualize.min-label-zoom": 1.0,
+    "visualize.miniMap.enabled": False,
+    "visualize.outlines": False,
+    "visualize.patterns.enabled": False,
+    "visualize.responsive-symbol-size": False,
+    "visualize.search.enabled": False,
+    "visualize.symbol-color": 0.0,
+    "visualize.symbol-shape": "circle",
+    "visualize.tooltip.sticky": True,
+    "visualize.zoom-button-pos": "br",
+    "visualize.zoomable": False,
 }
 
 
@@ -125,6 +157,7 @@ class ExampleDifferences:
         for settings in (before, after):
             _drop_unused_table_parts(settings, self.chart)
             _drop_unused_map_parts(settings)
+            _drop_switched_off_map_parts(settings)
         _put_notes_in_same_order(before, after)
         old, new = flatten(before), flatten(after)
         table, new_table = _table(self.original, before), _table(self.chart, after)
@@ -202,7 +235,8 @@ def matches(setting: str, pattern: str) -> bool:
         True
     """
     parts = (re.escape(part) for part in pattern.split("*"))
-    return re.fullmatch(".*".join(parts), setting) is not None
+    # Column names can hold line breaks, which * should match too.
+    return re.fullmatch(".*".join(parts), setting, re.DOTALL) is not None
 
 
 def _settings(chart: BaseChart) -> dict[str, Any]:
@@ -364,8 +398,67 @@ def _drop_unused_map_parts(settings: dict[str, Any]) -> None:
         if key.get("labels") != "custom":
             for name in ("labelMin", "labelCenter", "labelMax"):
                 key.pop(name, None)
+            # A scale is smooth unless it says otherwise. Saying so only makes a
+            # difference to a key with its own words.
+            if isinstance(scale, dict) and scale.get("mode") == "continuous":
+                del scale["mode"]
         if not key.get("title"):
             key.pop("titleEnabled", None)
+
+
+def _drop_switched_off_map_parts(settings: dict[str, Any]) -> None:
+    """Take out the details of map features that are switched off or not in use.
+
+    The editor saves every detail of a feature, such as the size of an inset map, even
+    when the map does not have one.
+
+    Args:
+        settings: The settings, from :func:`_settings`. Changed in place. Charts without
+            a base map are left alone.
+
+    Returns:
+        None.
+
+    Example:
+        >>> settings = {
+        ...     "visualize": {
+        ...         "basemap": "world-2019",
+        ...         "miniMap": {"enabled": False, "size": 120},
+        ...     }
+        ... }
+        >>> _drop_switched_off_map_parts(settings)
+        >>> settings["visualize"]["miniMap"]
+        {'enabled': False}
+    """
+    visualize = settings.get("visualize", {})
+    axes = settings.get("axes") or {}
+    if not visualize.get("basemap"):
+        return
+    legends = visualize.get("legends")
+    size_key = legends.get("size") if isinstance(legends, dict) else None
+    features = [
+        visualize.get(name)
+        for name in ("clustering", "clusterTooltip", "miniMap", "search")
+    ]
+    for part in [*features, visualize.get("symbol-stroke"), size_key]:
+        if isinstance(part, dict) and part.get("enabled") is False:
+            for name in part.keys() - {"enabled"}:
+                del part[name]
+    stripes = visualize.get("patterns")
+    if not (isinstance(stripes, dict) and stripes.get("enabled")):
+        visualize.pop("patterns", None)
+        if isinstance(legends, dict):
+            legends.pop("pattern", None)
+    if not (visualize.get("clustering") or {}).get("enabled"):
+        visualize.pop("cluster-color-aggr", None)
+    if visualize.get("mapView") != "crop":
+        visualize.pop("mapViewCropPadding", None)
+    if axes.get("area"):
+        visualize.pop("fixed-size", None)  # A column sets the size.
+    if visualize.get("symbol-shape") != "arrow":
+        for name in [key for key in visualize if key.startswith("arrow-")]:
+            del visualize[name]
+        visualize.pop("symbol-color-negative", None)
 
 
 def _keep_formats_as_text(settings: dict[str, Any]) -> dict[str, Any]:
