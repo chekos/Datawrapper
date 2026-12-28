@@ -1935,3 +1935,18 @@ def test_patterns_are_not_checked_when_column_names_are_elsewhere(
     )
     visualize = chart.serialize_model()["metadata"]["visualize"]
     assert visualize["patterns"]["map"] == {"y": {}}
+
+
+def test_clearing_the_label_count_keeps_the_other_label_settings() -> None:
+    """``labels`` also holds what turns labels on, so it is never removed whole."""
+    chart = dw.ChoroplethMap(
+        title="Map", data=[{"name": "a"}], label_column="name", max_labels=5
+    )
+    chart.chart_id = "abc12"
+    chart._note_written_settings()
+    chart.max_labels = None
+    assert mocked_update(chart)["visualize"]["labels"] == {
+        "enabled": True,
+        "type": "column",
+        "max": None,
+    }

@@ -45,6 +45,10 @@ class SavedSettings:
         }
     )
 
+    #: Dictionaries that a save also writes outside the fields, so they are never
+    #: removed whole: ``labels`` holds what turns map labels on.
+    _SHARED_DICTS: ClassVar[frozenset[str]] = frozenset({"labels"})
+
     chart_id: str
     written: JsonObject
 
@@ -120,10 +124,12 @@ class SavedSettings:
             elif (
                 isinstance(value, dict)
                 and path[-1] not in self._ENTRY_DICTS
-                and isinstance(saved, dict)
-                and saved.keys() - value.keys()
+                and (
+                    name in self._SHARED_DICTS
+                    or (isinstance(saved, dict) and saved.keys() - value.keys())
+                )
             ):
-                # The section holds settings with no field, which have to stay.
+                # The section holds settings that have to stay.
                 self._compare(value, None, saved, here, removed)
             else:
                 removed.append(here)

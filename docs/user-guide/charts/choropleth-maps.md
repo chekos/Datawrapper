@@ -420,7 +420,7 @@ Datawrapper's maps also save the settings below. They have fields so that you ca
 
 | Setting | What it does |
 | --- | --- |
-| `map_key_stops` | An older setting: one `value,name` on each line. When the lines name every value of a column of numbers, Datawrapper draws the map by category, using those names. In one test on a computer, the map came out blank unless the color scale already had category labels and a category order. For a new map, use a text column and `category_labels` instead. |
+| `map_key_stops` | An older setting: one `value,name` on each line. When the lines name every value of a column of numbers, Datawrapper draws the map by category, using those names. In one test on a computer, the map came out blank unless the color scale already had an `interpolation`, category labels and a category order. For a new map, use a text column and `category_labels` instead. |
 | `map_key_title`, `map_key_format`, `map_key_auto` | Parts of an older form of the legend. No effect is known for them on their own. Use `color_legend` instead. |
 | `max_height` | Not `max_map_height`, which sets the tallest the map may be. No effect is known. |
 | `chart_type_set`, `map_type_set` | No effect is known. |
