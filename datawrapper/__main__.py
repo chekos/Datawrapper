@@ -1,4 +1,4 @@
-"""A lightweight Python wrapper for the Datawrapper API."""
+"""A Python library for building, publishing and managing Datawrapper charts."""
 
 from __future__ import annotations
 

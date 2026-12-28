@@ -1,5 +1,6 @@
 [build-system]
-requires = ["setuptools >= 61.0", "setuptools_scm>=8"]
+# setuptools 77 is the first release that reads a license as an SPDX expression.
+requires = ["setuptools >= 77.0.0", "setuptools_scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -16,32 +17,51 @@ dependencies = [
     "ipython",
 ]
 authors = [
-  { name="checkos", email="chekos@tacosdedatos.com" },
-  { name="Ben Welsh", email="b@palewi.re"}
+  { name = "Sergio Sánchez Zavala", email = "chekos@tacosdedatos.com" },
+  { name = "Ben Welsh", email = "b@palewi.re" },
 ]
-description = "A lightweight Python wrapper for the Datawrapper API"
-license = {text = "MIT"}
-readme = "README.md"
+description = "A Python library for building, publishing and managing Datawrapper charts"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = {file = "README.md", content-type = "text/markdown"}
+keywords = [
+    "datawrapper",
+    "charts",
+    "maps",
+    "data visualization",
+    "dataviz",
+    "data journalism",
+    "pandas",
+    "api",
+]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Framework :: Pydantic",
+    "Framework :: Pydantic :: 2",
     "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
     "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Visualization",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed",
 ]
 
 [project.urls]
-Documentation = "https://github.com/chekos/datawrapper"
+Documentation = "https://datawrapper.readthedocs.io/"
+Gallery = "https://datawrapper.readthedocs.io/en/latest/gallery/index.html"
+Changelog = "https://github.com/chekos/Datawrapper/blob/main/CHANGELOG.md"
+Source = "https://github.com/chekos/Datawrapper"
+Issues = "https://github.com/chekos/Datawrapper/issues"
 Maintainer = "https://github.com/chekos/"
-Source = "https://github.com/chekos/datawrapper"
-Issues = "https://github.com/chekos/datawrapper/issues/"
 
 [dependency-groups]
 dev = [

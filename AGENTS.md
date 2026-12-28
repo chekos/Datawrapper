@@ -1,9 +1,9 @@
 # Agent Guide
 
-This repository is a lightweight Python wrapper for the Datawrapper API. It
-ships a single importable package, `datawrapper/`, with an object-oriented
-chart API (`datawrapper.charts`) and a lower-level legacy client
-(`datawrapper.Datawrapper`).
+This repository is a Python library for building, publishing and managing
+Datawrapper charts. It ships a single importable package, `datawrapper/`, with
+an object-oriented chart API (`datawrapper.charts`) and a lower-level legacy
+client (`datawrapper.Datawrapper`).
 
 For the library's internal design conventions (the object-oriented chart API,
 reading and writing patterns, annotation mixins, serializer helpers), see
