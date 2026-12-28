@@ -12,6 +12,7 @@ from .arrow import ArrowChart
 from .bar import BarChart
 from .base import BaseChart
 from .bullet_bar import BulletBarChart
+from .choropleth import ChoroplethMap
 from .column import ColumnChart
 from .donut import DonutChart
 from .dot import DotPlot
@@ -58,6 +59,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "dual-axis": DualAxisChart,
     "waterfall": WaterfallChart,
     "tables": TableChart,
+    "d3-maps-choropleth": ChoroplethMap,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

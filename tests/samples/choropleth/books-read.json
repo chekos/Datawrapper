@@ -1,0 +1,234 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "code": {
+                "type": "text"
+              },
+              "name": {
+                "type": "auto"
+              },
+              "read": {
+                "type": "auto"
+              },
+              "VALUE": {
+                "type": "number"
+              },
+              "status": {
+                "type": "text"
+              },
+              "DW_NAME": {
+                "type": "text"
+              },
+              "beforeResolution": {
+                "type": "text"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "Hover over each country to learn which book I read.\nFor countries from which I've read multiple books, I highlighted a book that I remember especially fondly. ",
+            "byline": "Erle Monfils",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/xbtc4",
+              "auto": false
+            },
+            "labels": {
+              "max": 1,
+              "type": "places",
+              "places": [],
+              "enabled": false
+            },
+            "layers": {},
+            "basemap": "world-2019",
+            "legends": {
+              "color": {
+                "size": 170,
+                "title": "",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "inside-left-bottom",
+                "hideItems": [],
+                "interactive": false,
+                "labelCenter": "medium",
+                "orientation": "vertical",
+                "customLabels": [],
+                "titleEnabled": false
+              },
+              "pattern": {
+                "size": 300,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "above",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "vertical"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left"
+            },
+            "tooltip": {
+              "body": "<i style=\"font-size:16px;border-left:6px solid {{ status == 'Read' ? '#4AA3C9' : '' }}{{ status == 'Reading at the moment' ? '#2C4B6E' : '' }}{{ status == 'On reading list' ? '#FBEA9E' : '' }}{{ status == 'Unfinished' ? '#BDE9EA' : '' }}\">&nbsp;{{ book }}</i>\n<br>\n<span style=\"font-size:13px;\">by {{ writer }}, {{ name }}</span>\n<br>\n<hr style=\"border-color: #bebebe;\"/>\n{{ description }}\n<br>\n<a href=\"{{ goodreadslink }}\" style=\"line-height:1.8em;\">📚 Read more on Goodreads</a>",
+              "title": "",
+              "sticky": true,
+              "enabled": true
+            },
+            "patterns": {
+              "map": {
+                "True": {
+                  "gap": 4,
+                  "label": "Countries from which I have read books before 2023*"
+                },
+                "true": {
+                  "label": "Countries I'd covered before 2023*"
+                }
+              },
+              "order": [],
+              "enabled": true,
+              "opacity": 100,
+              "colorType": "greyscale-1"
+            },
+            "zoomable": true,
+            "map-align": "center",
+            "colorscale": {
+              "map": {
+                "Read": "#08a5cd",
+                "true": "#006e55",
+                "false": "#fcbf88",
+                "Unfinished": "#b1ebeb",
+                "On reading list": "#ffe993",
+                "Reading at the moment": "#204c71"
+              },
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "customStops": [],
+              "rangeCenter": "",
+              "categoryOrder": [
+                "Reading at the moment",
+                "Read",
+                "Unfinished",
+                "On reading list"
+              ],
+              "interpolation": "equidistant",
+              "categoryLabels": {
+                "Read": "Finished reading",
+                "true": "Read",
+                "false": "Planning to read",
+                "Unfinished": "Did not finish",
+                "On reading list": "Planning to read"
+              }
+            },
+            "map-padding": 0,
+            "map-key-attr": "ISO_2",
+            "map-type-set": true,
+            "chart-type-set": true,
+            "max-map-height": 650,
+            "min-label-zoom": 1,
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 10,
+            "avoid-label-overlap": true,
+            "basemapShowExtraOptions": false
+          },
+          "axes": {
+            "keys": "code",
+            "values": "status",
+            "pattern": "beforeResolution"
+          },
+          "publish": {
+            "embed-width": 800,
+            "embed-height": 494,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Since 2023, I have been reading around the world\" aria-label=\"Map\" id=\"datawrapper-chart-xbtc4\" src=\"https://datawrapper.dwcdn.net/xbtc4/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"494\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Since 2023, I have been reading around the world\" aria-label=\"Map\" id=\"datawrapper-chart-xbtc4\" src=\"https://datawrapper.dwcdn.net/xbtc4/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"800\" height=\"494\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:494px\" id=\"datawrapper-vis-xbtc4\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/xbtc4/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-xbtc4\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/xbtc4/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 348
+          },
+          "annotate": {
+            "notes": "* That is, as far as I can remember. I might have stumbled upon the occasional author from a different country when devouring the local library as a kid —  but that is definitely where the majority came from."
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Since 2023, I have been reading around the world",
+        "publicId": "xbtc4",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "xbtc4",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2025-01-30T15:00:48.000Z",
+        "lastModifiedAt": "2025-01-30T15:51:23.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "name,code,book,writer,read,status,beforeResolution,continent,description,goodreadsLink\nAfghanistan,AF,The kite runner,Khaled Hosseini,true,Read,true,Asia,\"The famous novel about two boys participating in a kite-fighting tournament in Kabul, against the backdrop of the 1979 Soviet invasian of Afghanistan.\",https://www.goodreads.com/book/show/77203.The_Kite_Runner\nArgentina,AR,Elena knows,Claudio Piñeiro,true,Read,false,South / Latin America,\"A woman tries to find out the reason beind her daughter's sudden death, but her Parkinson's disease makes her investigation more and more difficult.\",https://www.goodreads.com/book/show/56802275-elena-knows\nAustralia,AU,The book thief,Marcus Zusak,true,Read,true,\"Europe, Australia, and North America\",\"A personification of \"\"Death\"\" narrates the story of a young girl who steals books in 1939 Germany.\",https://www.goodreads.com/book/show/19063.The_Book_Thief\nBelgium,BE,Kaas,Willem Elsschot,true,Read,true,\"Europe, Australia, and North America\",A tragicomical tale of a man who is fed up with being a clerk and decides to become a cheese merchant.,https://www.goodreads.com/book/show/1059967.Kaas\nBotswana,BW,Go tell the sun,Wame M. Molefhe,true,Read,false,Africa,\"A collection of short stories about several characters entering and exiting each other's lifes, while dealing with societal norms surrounding sexual abuse and queerness.\",https://www.goodreads.com/book/show/11093699-go-tell-the-sun\nBrazil,BR,Don Casmurro,Joaquim Maria Machado de Assis,false,On reading list,false,Asia,\"A classic of Brazilian literature, told ny an unreliable narrator who suspects his wife from cheating on him\",https://www.goodreads.com/book/show/1853207.Dom_Casmurro\nBrunei,BN,Written in black,K.H. Lim,true,Read,false,Asia,A funny and bittersweet story of a young boy who sneaks away from a funeral to find his estranged big brother and ask him about his absent mother.,https://www.goodreads.com/book/show/23629300-written-in-black\nBurkina Faso,BF,So distant from my life,Monique Ilboudo,true,Read,false,Africa,\"A young man dreams of migrating to Europe. Along with his story, this book also tells the story of French colonial influence in Burkina Faso.\",https://www.goodreads.com/book/show/63912088-so-distant-from-my-life\nCambodia,KH,First they killed my father,Loung Ung,true,Read,false,Asia,The true story of a young girl growing up and trying to keep her family together during the horrors of the Khmer Rouge regime.,https://www.goodreads.com/book/show/4373.First_They_Killed_My_Father\nCameroon,CM,Les jours viennent et passent,Hemley Boum,false,Reading at the moment,false,Africa,\"The story of three generations of women, and how they ended up from Cameroon in France.\",https://www.goodreads.com/book/show/60117457-days-come-and-go\nCanada,CA,The handmaid's tale,Margaret Atwood,true,Read,true,\"Europe, Australia, and North America\",A dystopian tale about an extremely patriarchal society (which most people might know because of the famous Hulu series).,https://www.goodreads.com/book/show/34454589-the-handmaid-s-tale\nChile,CL,Clean,Alia Trabucci Zerán,true,Read,false,South / Latin America,A woman tells the people outside her prison cell how she came to work as a maid for a rich couple and how their child ended up dead.,https://www.goodreads.com/book/show/205435919-clean\nChina,CN,The impossible city,Karen Cheung,true,Read,false,Asia,\"A woman's memoir of a difficult life in Hong Kong culminating on the 2014 protests, but most of all a loving exploration of the city's hidden corners.\",https://www.goodreads.com/book/show/58082211-the-impossible-city\nCzech Republic,CZ,The unbearable lightness of being,Milan Kundera,true,Read,true,\"Europe, Australia, and North America\",The classic novel about the relationships between four people living in Prague during the 1968 Prague Spring.,https://www.goodreads.com/book/show/9717.The_Unbearable_Lightness_of_Being\nDenmark,DK,Smilla's Feeling for Snow,Peter Høeg,true,Read,true,\"Europe, Australia, and North America\",\"A murder mystery about an Inuit woman living in Denmark, who investigates the death of a six year old boy.\",https://www.goodreads.com/book/show/124509.Smilla_s_Sense_of_Snow\nDjibouti,DJ,Why Do You Dance When You Walk?,Abdourahman A. Waberi,true,Read,false,Africa,\"A man from Djibouti tells his life story, how he came to live in Paris, and how he acquired his limp.\",https://www.goodreads.com/book/show/62488941-why-do-you-dance-when-you-walk\nEgypt,EG,Woman at point zero,Nawal El Saadawi,true,Read,false,Africa,\"In this Egyptian classic a woman tells about her life as a prostitute, and how she ended up on death row.\",https://www.goodreads.com/book/show/159604.Woman_at_Point_Zero\nEthiopia,ET,The shadow king,Maaza Mengiste,false,On reading list,false,Africa,\"While Italy's invasion of Ethiopia in 1935 is looming, a young maid becomes closely involved with the war effort.\",https://www.goodreads.com/book/show/43726511-the-shadow-king\nFinland,FI,The man who died,Antti Tuomainen,true,Unfinished,false,\"Europe, Australia, and North America\",\"A man discovers he has slowly been poisoned and is on the verge of death. He wants to spend his last days finding out who is trying to murder him. While the premise sounded exciting, I am sorry to say that this is the only book I did not finish, due to the (in my view) poor characterisation of everyone in this book except the protagonist. \",https://www.goodreads.com/book/show/35960911-the-man-who-died\nFrance,FR,Bonjour tristesse,Françoise Sagan,true,Read,true,\"Europe, Australia, and North America\",This short French classic is about a young girl meddling in her father's love life - and with love in general - while vacationing on the French riviera.,https://www.goodreads.com/book/show/61672.Bonjour_tristesse\nGeorgia,GE,Hard by a Great Forest,Leo Vardiashvili,true,Read,false,\"Europe, Australia, and North America\",\"A young man follows his father and older brother deep into Georgia, a country they had fled when he was a child.\",https://www.goodreads.com/book/show/145624505-hard-by-a-great-forest\nGermany,DE,Der Leser,Bernhard Schlink,true,Read,true,\"Europe, Australia, and North America\",\"Later made into a movie with Kate Winslett, this book tells the story of a boy who falls in love with an older woman with a dark past.\",https://www.goodreads.com/book/show/101299.The_Reader\nGhana,GH,Homegoing,Yaa Gyasi,true,Read,false,Africa,\"A tale of many generations of a Ghanese family, starting with two half sisters, one of which grows up in Ghana while the other is sold as a slave and ends up in the US.\",https://www.goodreads.com/book/show/27071490-homegoing\nGreece,GR,Sappho's poems,Sappho,true,Read,true,\"Europe, Australia, and North America\",\"Poetry of one of the few known (and possibly, the only famous) female writers from ancient Greece.\",https://www.goodreads.com/book/show/235719.Poems_and_Fragments\nHong Kong,HK,The impossible city,Karen Cheung,true,Read,false,Asia,\"A woman's memoir of a difficult life in Hong Kong culminating on the 2014 protests, but most of all a loving exploration of the city's hidden corners.\",https://www.goodreads.com/book/show/58082211-the-impossible-city\nIceland,IS,The greenhouse,Auður Ava Ólafsdóttir,true,Read,false,Asia,A young man leaves on a journey to an unknown country after the death of his mother.,https://www.goodreads.com/book/show/11208846-the-greenhouse\nIndia,IN,The white tiger,Aravind Adiga,true,Read,true,Asia,\"One of the few Asian books I read ages ago: the story of a shrewd man looking for success, and confronting the dark sides of contemporary India in the process.\",https://www.goodreads.com/book/show/1768603.The_White_Tiger\nIndonesia,ID,Beauty is a wound,Eka Kurniawan,true,Read,true,Asia,\"A magic realist tale about a prostitute and her family, living through the history of Indonesia in the second half of the 20th century.\",https://www.goodreads.com/book/show/24826361-beauty-is-a-wound\nIran,IR,Persepolis,Marjane Satrapi,true,Read,false,Asia,Insightful and at times hilarious graphic novel about a young girl growing up in Iran during the Islamic revolution.,https://www.goodreads.com/book/show/9516.Persepolis\nIreland,IE,Foster,Claire Keegan,true,Read,true,\"Europe, Australia, and North America\",Quiet story taking place during a single summer in which a girl stays temporarily with two foster parentts in the Irish country side.,https://www.goodreads.com/book/show/8143909-foster\nIsrael,IL,Homo deus,Yuval Noah Harari,true,Read,true,Asia,\"An exploration of the history of mankind, how we arrived where we are now and how we will go from here.\",https://www.goodreads.com/book/show/31138556-homo-deus\nItaly,IT,L'amica geniale,Elena Ferrante,true,Read,true,\"Europe, Australia, and North America\",The first of four novels about two women growing up in Napels during a difficult moment Italy's 20th century history.,https://www.goodreads.com/book/show/35036409-my-brilliant-friend\nJamaica,JM,Broughtupsy,Christina Cooke,false,On reading list,false,\"Europe, Australia, and North America\",A young woman returns to the land where she was born to reconnect with her family.,https://www.goodreads.com/book/show/138378668-broughtupsy\nJapan,JP,Locanda degli amori diversi,Ito Ogawa,true,Read,true,Asia,The story of a Japanese queer family who open a bed and breakfast in a small mountain village.,https://www.goodreads.com/book/show/32948263-la-locanda-degli-amori-diversi\nKazakhstan,KZ,Amanat,several authors (anthology),true,Read,false,Asia,\"Collection of short stories, all reflecting on life in Kazakhstan and focusing on some part of Kazakh recent history.\",https://www.goodreads.com/book/show/61416518-amanat\nKenya,KE,Things they lost,Okwiri Oduor,true,Read,false,Africa,\"A beautifully and evocatively written book about the relationship between a young girl and her mother, with elements of magical realism.\",https://www.goodreads.com/book/show/58438441-things-they-lost\nNorth Korea,KP,The girl with seven names,Lee Hyeonseo,true,Read,false,Asia,\"This (true) story left me in awe! A resourceful young woman escapes North Korea, and goes on an Odyssee through several Asian countries in an attempt to reunite with her family.\",https://www.goodreads.com/book/show/25362017-the-girl-with-seven-names\nSouth Korea,KR,Cursed bunny,Bora Chung,true,Read,false,Asia,\"A collection of creepy and unsettling short stories, which all seem to be allegories about patriarchy, capitalism, and generally societal problems in South Korean society.\",https://www.goodreads.com/book/show/56648660-cursed-bunny\nMalawi,MW,Smouldering charcoal,Paul Tiyambe Zeleza,true,Read,false,Africa,\"The story of two families in Malawi, one upperclass and one lowerclass, and how their lives intertwine under a corrupt and self-enriching regime.\",https://www.goodreads.com/book/show/1168053.Smouldering_Charcoal\nMalaysia,MY,Black water sister,Zen Cho,true,Read,true,Asia,\"A fantasy novel firmly set in Malaysian culture, about a woman invoking the wrath of the Black Water Sister deity.\",https://www.goodreads.com/book/show/55119872-black-water-sister\nMali,ML,The fortunes of Wangrin,Amadou Hampâté Bâ,false,On reading list,false,Africa,\"A classic in Francophone African literature, this book follows the life of Wangrin, a hustler in early 1900s Mali.\",https://www.goodreads.com/en/book/show/152595.The_Fortunes_of_Wangrin\nMexico,MX,Hurricane season,Fernanda Melchor,true,Read,true,South / Latin America,\"A witch was killed, and this book follows the events surrounding her death and the people involved in it.\",https://www.goodreads.com/book/show/46041168-hurricane-season\nMongolia,MN,The green eyed Lama,Dorj Tsedevdamba,false,On reading list,false,Asia,\"Promoted as the first Mongolian novel to be published in the West, this is the story of a love triangle against the backdrop of Stalin's invasion of Mongolia.\",https://www.goodreads.com/en/book/show/42962221-the-green-eyed-lama\nMorocco,MA,Beyond the veil,Fatima Mernissi,false,Reading at the moment,false,Africa,\"A sociological classic, a study into women's status in Islamic society.\",https://www.goodreads.com/book/show/537182.Beyond_the_Veil\nMozambique,MZ,The first wife,Paulina Chiziane,true,Read,false,Africa,\"This fascinating and hilarious book tells the story of a woman who finds out that her husband is cheating on her, and strikes an alliance with the women he has an affair with.\",https://www.goodreads.com/book/show/26894137-the-first-wife\nMyanmar,MM,Smile as they bow,Nu Nu Yi,true,Read,false,Asia,\"An account of the weeklong Taungbyon festival through the eyes of several participants, including the transgender nat-kadaw (shaman) Daisy.\",https://www.goodreads.com/book/show/3121331-smile-as-they-bow\nNamibia,NA,The Purple Violet of Oshaantu,Neshani Andreas,true,Read,false,Africa,\"This book follows the days surrounding a village funeral, recounting the story of the dead man, his abused wife, her best friend, and their families.\",https://www.goodreads.com/book/show/1139931.The_Purple_Violet_of_Oshaantu\nNepal,NP,Yak Girl,Dorje Dolma,false,On reading list,false,Asia,\"The memoir of a girl growing up in the Himalayas, close to the border of Tibet.\",https://www.goodreads.com/book/show/34920989-yak-girl\nNetherlands,NL,Lichter dan ik,Dido Michielsen,true,Read,true,\"Europe, Australia, and North America\",\"An Indonesian girl grows up during Dutch colonial rule in Indonesia, and experiences what it is like to not be seen als fully human by the ruling powers.\",https://www.goodreads.com/book/show/49683764-lichter-dan-ik\nNigeria,NG,Half of a Yellow Sun,Chimamanda Ngozi Adichie,true,Read,true,Africa,\"The story of two sisters, their partners, and a young boy during the rise and fall of the state Biafra and the Nigerian Civil War.\",https://www.goodreads.com/book/show/18749.Half_of_a_Yellow_Sun\nPalestine,PS,My First and Only Love,Sahar Khalifeh,true,Read,false,Asia,\"A Palestinian woman in exile recounts her love as a young girl for a resistance fighter, and the effects of the events surrounding the <a rel=\"\"nofollow noopener\"\" target=\"\"_blank\"\" href=\"\"https://en.wikipedia.org/wiki/Nakba\"\">Nakba</a> on her famiily.\",https://www.goodreads.com/book/show/52871455-my-first-and-only-love\nPhilippines,PH,It's a Men's World,Bebang Siy,false,On reading list,false,Asia,A collection of short stories that all reflect on what it's like to grow up as a woman in the Philippines.,https://www.goodreads.com/book/show/12915495-it-s-a-mens-world\nRussia,RU,Riot Days,Maria Alyokhina,true,Read,true,\"Europe, Australia, and North America\",\"The story of one of the members of Pussy Riot, her free days as an activist and her days in prison.\",https://www.goodreads.com/book/show/34759979-riot-days\nSenegal,SN,The Silence of the Choir,Mohamed Mbougar Sarr,false,On reading list,false,Africa,\"A group of African arrive in Sicily and have to deal with their status as refugee, as well as with local people who are not always welcoming.\",https://www.goodreads.com/book/show/201741637-the-silence-of-the-choir\nSingapore,SG,Ministry of Moral Panic,Amanda Lee Koe,true,Read,false,Africa,\"A collection of short stories which describe various aspects of life in Singapore, while taking you on a journey to different parts of the city state.\",https://www.goodreads.com/en/book/show/17238889-ministry-of-moral-panic\nSouth Africa,ZA,Period Pain,Kopano Matlwa,true,Read,false,Africa,\"Written in the form of a diary, this book tells the story of a woman working in a South African hospital, and coming face to face with the xenophobia rampant in her country.\",https://www.goodreads.com/book/show/32945850-period-pain\nSpain,ES,Don Quixote,Miguel de Cervantes Saavedra,true,Read,true,\"Europe, Australia, and North America\",\"The famous tale about a nobleman who decides to become a knight, but is not quite cut out for it.\",https://www.goodreads.com/book/show/3836.Don_Quixote\nSri Lanka,LK,The Seven Moons of Maali Almeida,Shehan Karunatilaka,true,Read,false,Asia,\"A man wakes up in the afterlife and tries to figure out how he died, uncovering a web of corruption and violence in the process.\",https://www.goodreads.com/book/show/57224204-the-seven-moons-of-maali-almeida\nSuriname,SR,Hoe duur was de suiker,Cynthia Mc Leod,true,Read,false,South / Latin America,\"The story of a rich Dutch family living on a sugar plantation in Suriname, and the lives of the people who work for them as slaves.\",https://www.goodreads.com/book/show/4463436-hoe-duur-was-de-suiker\nSweden,SE,\"Ronia, the Robber's Daughter\",Astrid Lindgren,true,Read,true,\"Europe, Australia, and North America\",\"One of my favorite childhood books remains this slice-of-life story about the young daughter of a savage robber chieftain, who spends her days roaming the forest with her best friend, the son of a rival robber boss.\",https://www.goodreads.com/book/show/19314.Ronia_the_Robber_s_Daughter\nSyria,SY,Death Is Hard Work,Khaled Khalifa,false,On reading list,false,Asia,\"Three siblings go on a journey to bring their father's body to the burial plot in his ancestral village, against the backdrop of the Syrian civil war.\",https://www.goodreads.com/book/show/40121989-death-is-hard-work\nTaiwan,TW,Notes of a Crocodile,Qiu Miaojin,true,Read,false,Asia,\"A poignant novel by (as I understand) Taiwan's most famous queer writer, which expertly captures the elation and anguish of being in your twenties and grappling with love and identity.\",https://www.goodreads.com/book/show/31395589-notes-of-a-crocodile\nTanzania,TZ,By the Sea,Abdulrazak Gurnah,true,Read,false,Africa,\"A beautifully told story of an old man's first weeks as a refugee in England, during which he reflects on his life in Tanzania and on how everything fell apart for him and his family.\",https://www.goodreads.com/book/show/77818.By_the_Sea\nThailand,TH,Sightseeing,Rattawut Lapcharoensap,true,Read,false,Asia,\"A collection of short stories, all set in Thailand and highlighting the relationships between family members and people of various social and cultural backgrounds.\",https://www.goodreads.com/book/show/212246.Sightseeing\nTogo,TG,An African in Greenland,Tété-Michel Kpomassie,true,Read,false,Africa,\"A fascinating autobiographical account of how the writer came to drean of visiting Greenland as a young boy, and how he made that dream a reality on a long and adventurous journey.\",https://www.goodreads.com/book/show/432213.An_African_in_Greenland\nTurkey,TR,Snow,Orhan Pamuk,true,Read,true,Asia,The story of a poet who returns to Turkey during a period of politcal and cultural tensions.,https://www.goodreads.com/book/show/11691.Snow\nUnited Kingdom,GB,White Teeth,Zadie Smith,true,Read,true,\"Europe, Australia, and North America\",\"I've read most of Zadie Smith's novels, but this one probable remains my favorite: a funny and colorful tale about the friendship between two multicultural families in London.\",https://www.goodreads.com/book/show/3711.White_Teeth\nUnited States,US,How the word is passed,Clint Smith,true,Read,true,\"Europe, Australia, and North America\",\"An account of the writer's tour of several sites connected to the history of slavery in America, during which he reflects on the way the past reflects in the present.\",https://www.goodreads.com/book/show/55643287-how-the-word-is-passed\nVietnam,VN,The Mountains Sing,Nguyễn Phan Quế Mai,true,Read,true,Asia,Two interwoven stories - that of a girl and her grandmother - paint a picture of life in Northern Vietnam from the French occupation until after the Vietnam war.,https://www.goodreads.com/book/show/49631287-the-mountains-sing\nZimbabwe,ZW,Glory,NoViolet Bulawayo,true,Read,false,Africa,An epic and multivocal political satire about the days surrounding the fall of Robert Mugabe's regime.,https://www.goodreads.com/book/show/58491879-glory\n"
+}

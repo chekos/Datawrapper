@@ -1,0 +1,260 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "name": {
+                "type": "text"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "Life expectancy for Chinese regions and on a European NUTS-2 level, 2013.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "labels": {
+              "max": 1,
+              "type": "places",
+              "places": [],
+              "enabled": false
+            },
+            "basemap": "custom_upload",
+            "legends": {
+              "color": {
+                "size": 266,
+                "title": "Life expectancy",
+                "labels": "custom",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "85 years",
+                "labelMin": "65 years",
+                "position": "above",
+                "hideItems": [],
+                "interactive": true,
+                "labelCenter": "medium",
+                "labelFormat": "0",
+                "orientation": "vertical",
+                "customLabels": [],
+                "titleEnabled": true
+              },
+              "pattern": {
+                "size": 170,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "above",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "crop",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left"
+            },
+            "tooltip": {
+              "body": "Life expectancy:<br><big><big><b>{{ _2013_value }}</big></big> years</b>",
+              "title": "{{ name }}",
+              "sticky": true,
+              "enabled": true,
+              "migrated": true
+            },
+            "patterns": {
+              "map": {},
+              "order": [],
+              "enabled": false,
+              "opacity": 50,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": true,
+            "map-align": "center",
+            "colorscale": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "quantiles",
+              "colors": [
+                {
+                  "color": "#d2fbd4",
+                  "position": 0
+                },
+                {
+                  "color": "#a5dbc2",
+                  "position": 0.16666666666666666
+                },
+                {
+                  "color": "#7bbcb0",
+                  "position": 0.3333333333333333
+                },
+                {
+                  "color": "#559c9e",
+                  "position": 0.5
+                },
+                {
+                  "color": "#3a7c89",
+                  "position": 0.6666666666666666
+                },
+                {
+                  "color": "#235d72",
+                  "position": 0.8333333333333334
+                },
+                {
+                  "color": "#123f5a",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "85",
+              "rangeMin": "64",
+              "stopCount": 5,
+              "customStops": [
+                null,
+                64.37,
+                75.36,
+                77.1,
+                79.6,
+                80.4,
+                81,
+                81.424,
+                81.9
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "quantiles-11",
+              "categoryLabels": {}
+            },
+            "max-height": 650,
+            "map-padding": 0,
+            "map-key-attr": "name",
+            "map-key-auto": true,
+            "map-type-set": "true",
+            "basemapRegions": "chinaandeurope",
+            "chart-type-set": true,
+            "max-map-height": 650,
+            "min-label-zoom": 1.5,
+            "basemapFilename": "china_and_europe.json",
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [],
+            "basemapProjection": "geoAzimuthalEqualArea",
+            "range-annotations": [],
+            "hide-empty-regions": true,
+            "mapViewCropPadding": 0,
+            "avoid-label-overlap": true
+          },
+          "axes": {
+            "keys": "name",
+            "values": "2013 value"
+          },
+          "publish": {
+            "embed-width": 616,
+            "embed-height": 623,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": true,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 163,
+              "height": 161,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "text": "#000000",
+            "background": "#ffffff",
+            "export-svg": {
+              "width": 616,
+              "height": 610,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Eastern Europe has a higher life expectancy than western China\" aria-label=\"Map\" id=\"datawrapper-chart-q024O\" src=\"https://datawrapper.dwcdn.net/q024O/5/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"623\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Eastern Europe has a higher life expectancy than western China\" aria-label=\"Map\" id=\"datawrapper-chart-q024O\" src=\"https://datawrapper.dwcdn.net/q024O/5/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"616\" height=\"623\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:623px\" id=\"datawrapper-vis-q024O\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/q024O/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-q024O\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/q024O/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 469,
+            "embed-heights": {
+              "100": 1121,
+              "200": 900,
+              "300": 844,
+              "400": 805,
+              "500": 788,
+              "700": 749,
+              "800": 749,
+              "900": 749,
+              "1000": 749
+            },
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": "Source for Chinese data: 2013 Yearbook published by the Bureau of Statistics of the PRC. Source for European data: <a href=“http://ec.europa.eu/eurostat/web/products-datasets/product?code=tgs00101“>Eurostat</a>."
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Eastern Europe has a higher life expectancy than western China",
+        "publicId": "q024O",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "q024O",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 5,
+        "publishedAt": "2021-09-15T17:46:34.000Z",
+        "publicVersion": 5,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2018-06-28T09:49:24.000Z",
+        "lastModifiedAt": "2025-01-30T08:37:40.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "name;2013 value\nBurgenland (AT);81.1\nNiederösterreich;81\nWien;80.1\nKärnten;81.7\nSteiermark;81.8\nOberösterreich;81.4\nSalzburg;82.2\nTirol;82.4\nVorarlberg;82.3\nRégion de Bruxelles-Capitale / Brussels Hoofdstedelijk Gewest;80.6\nProv. Antwerpen;81.5\nProv. Limburg (BE);82.1\nProv. Oost-Vlaanderen;81.1\nProv. Vlaams-Brabant;82\nProv. West-Vlaanderen;81.5\nProv. Brabant Wallon;82\nProv. Hainaut;78.3\nProv. Liège;79.4\nProv. Luxembourg (BE);79.2\nProv. Namur;78.7\nСеверозападен;73.7\nСеверен централен;74.3\nСевероизточен;74.6\nЮгоизточен;74.5\nЮгозападен;75.7\nЮжен централен;75.4\nRégion lémanique;83.2\nEspace Mittelland;82.5\nNordwestschweiz;82.9\nZürich;83\nOstschweiz;82.7\nZentralschweiz;83.2\nTicino;83.8\nΚύπρος;82.5\nPraha;80.1\nStrední Cechy;78.2\nJihozápad;78.4\nSeverozápad;76.4\nSeverovýchod;78.6\nJihovýchod;79.1\nStrední Morava;78.1\nMoravskoslezsko;77.1\nStuttgart;82\nKarlsruhe;81.6\nFreiburg;81.8\nTübingen;82.2\nOberbayern;82.1\nNiederbayern;80.6\nOberpfalz;80.6\nOberfranken;80.3\nMittelfranken;80.8\nUnterfranken;81.4\nSchwaben;81.3\nBerlin;80.5\nBrandenburg;80\nBremen;79.5\nHamburg;80.7\nDarmstadt;81.2\nGießen;80.7\nKassel;80.4\nMecklenburg-Vorpommern;79.5\nBraunschweig;80.2\nHannover;80.4\nLüneburg;80.1\nWeser-Ems;80.1\nDüsseldorf;79.9\nKöln;80.7\nMünster;80.5\nDetmold;80.9\nArnsberg;79.6\nKoblenz;80.5\nTrier;81\nRheinhessen-Pfalz;80.7\nSaarland;79.6\nDresden;81\nChemnitz;80\nLeipzig;80.4\nSachsen-Anhalt;79.3\nSchleswig-Holstein;80.3\nThüringen;80.3\nHovedstaden;80.2\nSjælland;79.7\nSyddanmark;80.6\nMidtjylland;80.9\nNordjylland;80.1\nEesti;77.5\nAττική;81.1\nΒόρειο Αιγαίο;81.9\nΝότιο Αιγαίο;82.2\nΚρήτη;82.3\nAνατολική Μακεδονία, Θράκη;80\nΚεντρική Μακεδονία;81.3\nΔυτική Μακεδονία;81.3\nΉπειρος;82.6\nΘεσσαλία;81.8\nΙόνια Νησιά;81.6\nΔυτική Ελλάδα;80.9\nΣτερεά Ελλάδα;82.2\nΠελοπόννησος;82\nGalicia;82.9\nPrincipado de Asturias;82.5\nCantabria;83.4\nPaís Vasco;83.7\nComunidad Foral de Navarra;84\nLa Rioja;84\nAragón;83.4\nComunidad de Madrid;84.8\nCastilla y León;84\nCastilla-La Mancha;83.5\nExtremadura;82.2\nCataluña;83.4\nComunidad Valenciana;82.8\nIlles Balears;82.9\nAndalucía;81.8\nRegión de Murcia;82.7\nCiudad Autónoma de Ceuta;79.7\nCiudad Autónoma de Melilla;81\nLänsi-Suomi;81.4\nHelsinki-Uusimaa;81.7\nEtelä-Suomi;80.8\nPohjois- ja Itä-Suomi;80.4\nÅland;82.5\nÎle de France;83.8\nChampagne-Ardenne;81.2\nPicardie;80.6\nHaute-Normandie;81.2\nCentre;82.3\nBasse-Normandie;82\nBourgogne;81.9\nNord - Pas-de-Calais;79.8\nLorraine;81.4\nAlsace;82.2\nFranche-Comté;82.4\nPays de la Loire;82.9\nBretagne;81.6\nPoitou-Charentes;82\nAquitaine;82.9\nMidi-Pyrénées;83.4\nLimousin;82\nRhône-Alpes;83.5\nAuvergne;81.9\nLanguedoc-Roussillon;82.5\nProvence-Alpes-Côte d'Azur;82.9\nCorse;82.5\nJadranska Hrvatska;79.3\nKontinentalna Hrvatska;77.1\nKözép-Magyarország;77\nKözép-Dunántúl;75.5\nNyugat-Dunántúl;76.1\nDél-Dunántúl;75.2\nÉszak-Magyarország;74.2\nÉszak-Alföld;75.4\nDél-Alföld;75.6\nBorder, Midland and Western;81.2\nSouthern and Eastern;81\nÍsland;82.1\nPiemonte;82.7\nValle d'Aosta/Vallée d'Aoste;83\nLiguria;82.5\nLombardia;83.5\nAbruzzo;82.9\nMolise;82.8\nCampania;81.1\nPuglia;83.1\nBasilicata;82.8\nCalabria;82.5\nSicilia;81.9\nSardegna;82.8\nProvincia Autonoma di Bolzano/Bozen;83.9\nProvincia Autonoma di Trento;83.9\nVeneto;83.4\nFriuli-Venezia Giulia;82.6\nEmilia-Romagna;83.4\nToscana;83.4\nUmbria;83.3\nMarche;83.6\nLazio;82.8\nLiechtenstein;82.5\nLietuva;74.1\nLuxembourg;81.9\nLatvija;74.3\nЦрна Гора;76.5\nПоранешна југословенска Република Македонија;75.5\nMalta;81.9\nGroningen;80.3\nFriesland (NL);81\nDrenthe;81.2\nOverijssel;81.2\nGelderland;81.5\nFlevoland;81.3\nUtrecht;82\nNoord-Holland;81.5\nZuid-Holland;81.6\nZeeland;81.7\nNoord-Brabant;81.5\nLimburg (NL);81.1\nOslo og Akershus;82.3\nHedmark og Oppland;80.9\nSør-Østlandet;81.3\nAgder og Rogaland;81.9\nVestlandet;82.4\nTrøndelag;82.1\nNord-Norge;81.1\nLódzkie;75.4\nMazowieckie;77.7\nMalopolskie;78.5\nSlaskie;76.3\nLubelskie;77.1\nPodkarpackie;78.6\nSwietokrzyskie;77.1\nPodlaskie;77.7\nWielkopolskie;77.2\nZachodniopomorskie;76.7\nLubuskie;76.3\nDolnoslaskie;76.9\nOpolskie;77.2\nKujawsko-Pomorskie;76.9\nWarminsko-Mazurskie;76.3\nPomorskie;77.9\nNorte;81.3\nAlgarve;80.6\nCentro (PT);81\nÁrea Metropolitana de Lisboa;81.3\nAlentejo;80.2\nRegião Autónoma dos Açores;76.7\nRegião Autónoma da Madeira;78.4\nNord-Vest;74.8\nCentru;75.7\nNord-Est;74.6\nSud-Est;74.5\nSud - Muntenia;75.1\nBucuresti - Ilfov;76.6\nSud-Vest Oltenia;75.1\nVest;74.8\nStockholm;82.8\nÖstra Mellansverige;81.8\nSmåland med öarna;82.2\nSydsverige;82\nVästsverige;82.1\nNorra Mellansverige;81.6\nMellersta Norrland;80.9\nÖvre Norrland;81.1\nVzhodna Slovenija;79.5\nZahodna Slovenija;81.7\nBratislavský kraj;78.1\nZápadné Slovensko;76.8\nStredné Slovensko;76.2\nVýchodné Slovensko;76.2\nTees Valley and Durham;79.8\nNorthumberland and Tyne and Wear;80.2\nCumbria;81\nGreater Manchester;79.7\nLancashire;79.8\nCheshire;81.5\nMerseyside;79.4\nEast Yorkshire and Northern Lincolnshire;80.4\nNorth Yorkshire;82.1\nSouth Yorkshire;80.1\nWest Yorkshire;80.1\nDerbyshire and Nottinghamshire;81.1\nLeicestershire, Rutland and Northamptonshire;81.4\nLincolnshire;81.3\nHerefordshire, Worcestershire and Warwickshire;81.8\nShropshire and Staffordshire;80.9\nWest Midlands;80.3\nEast Anglia;82.2\nBedfordshire and Hertfordshire;82.3\nEssex;81.9\nInner London - West;83.2\nInner London - East;81.3\nOuter London - East and North East;81.9\nOuter London - South;82.8\nOuter London - West and North West;83\nBerkshire, Buckinghamshire and Oxfordshire;82.4\nSurrey, East and West Sussex;82.6\nHampshire and Isle of Wight;82\nKent;81.6\nGloucestershire, Wiltshire and Bristol/Bath area;81.7\nDorset and Somerset;82.4\nCornwall and Isles of Scilly;81.6\nDevon;82\nWest Wales and The Valleys;79.9\nEast Wales;80.9\nEastern Scotland;80\nSouth Western Scotland;78.3\nNorth Eastern Scotland;80.3\nHighlands and Islands;80.6\nNorthern Ireland;80.4\nShanghai;83.18\nBeijing;81.95\nZhejiang;81.43\nTianjin;78.89\nJiangsu;78.84\nGuangdong;76.49\nShandong;76.46\nLiaoning;76.38\nHainan;76.3\nJilin;76.18\nHeilongjiang;75.98\nFujian;75.76\nChongqing;75.7\nGuangxi;75.11\nAnhui;75.08\nHebei;74.97\nShaanxi;74.92\nJiangxi;74.92\nHubei;74.87\nSichuan;74.75\nHunan;74.7\nShanxi;74.68\nHenan;74.57\nInner Mongol;74.44\nNingxia;73.38\nXinjiang;72.35\nGansu;72.23\nGuizhou;71.1\nQinghai;69.96\nYunnan;69.54\nXizang;64.37\n"
+}

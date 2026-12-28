@@ -1,0 +1,632 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-order": [
+              3,
+              1,
+              0,
+              2,
+              4
+            ],
+            "column-format": {
+              "X.1": {
+                "type": "text"
+              },
+              "States": {
+                "type": "text"
+              },
+              "LGA code": {
+                "type": "auto"
+              },
+              "LGA name": [],
+              "S/T name": [],
+              "75 or older": {
+                "type": "number"
+              },
+              "More than 10% over 75?": {
+                "type": "text"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Australian Bureau of Statistics",
+            "source-url": "https://www.abs.gov.au/statistics/people/population/regional-population-age-and-sex/latest-release",
+            "intro": "Share of the population aged 75 or older, by local government areas, 2019 estimates.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false,
+            "computed-columns": [
+              {
+                "name": "More than 10% over 75?",
+                "formula": "_75_or_older > 10 "
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "labels": {
+              "max": 30,
+              "type": "places",
+              "places": [
+                {
+                  "x": 151.2164539,
+                  "y": -33.8548157,
+                  "text": "Sydney",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 131.0369615,
+                  "y": -25.3455545,
+                  "text": "Uluru / Ayers Rock",
+                  "type": "point",
+                  "align": "br",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 149.100952,
+                  "y": -35.297193,
+                  "text": "Canberra",
+                  "type": "capital",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 144.961853,
+                  "y": -37.814123,
+                  "text": "Melbourne",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 115.861816,
+                  "y": -31.952162,
+                  "text": "Perth",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 130.841674,
+                  "y": -12.460714,
+                  "text": "Darwin",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 146.824035,
+                  "y": -19.256701,
+                  "text": "Townsville",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 133.882141,
+                  "y": -23.697349,
+                  "text": "Alice\nSprings",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 153.023071,
+                  "y": -27.469287,
+                  "text": "Brisbane",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 138.600769,
+                  "y": -34.928726,
+                  "text": "Adelaide",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 151.781616,
+                  "y": -32.928012,
+                  "text": "Newcastle",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 147.329406,
+                  "y": -42.882002,
+                  "text": "Hobart",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 116.847839,
+                  "y": -20.738134,
+                  "text": "Karratha",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 145.772094,
+                  "y": -16.920194,
+                  "text": "Cairns",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 139.493408,
+                  "y": -20.727859,
+                  "text": "Mount\nIsa",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 114.614868,
+                  "y": -28.770066,
+                  "text": "Geraldton",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 121.473083,
+                  "y": -30.746556,
+                  "text": "Kalgoorlie",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 150.512695,
+                  "y": -23.377556,
+                  "text": "Rockhampton",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 151.666259,
+                  "y": -30.514949,
+                  "text": "Armidale",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 153.415832,
+                  "y": -28.001676,
+                  "text": "Gold\nCoast",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 115.72174,
+                  "y": -32.530605,
+                  "text": "Mandurah",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 117.8833,
+                  "y": -35.025498,
+                  "text": "Albany",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 144.283447,
+                  "y": -36.75869,
+                  "text": "Bendigo",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 141.451721,
+                  "y": -31.966143,
+                  "text": "Broken\nHill",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 137.584533,
+                  "y": -33.0386,
+                  "text": "Whyalla",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 146.054992,
+                  "y": -34.286722,
+                  "text": "Griffith",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 148.60382,
+                  "y": -32.247651,
+                  "text": "Dubbo",
+                  "type": "point",
+                  "align": "bl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 146.324157,
+                  "y": -36.357163,
+                  "text": "Wangaratta",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 149.098205,
+                  "y": -33.282323,
+                  "text": "Orange",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                }
+              ],
+              "enabled": true
+            },
+            "layers": {},
+            "basemap": "australia-lga-2018",
+            "legends": {
+              "color": {
+                "size": 170,
+                "title": "Share of the population aged 75 or older",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "inside-left-bottom",
+                "hideItems": [],
+                "interactive": true,
+                "labelCenter": "medium",
+                "labelFormat": "0.[0]%",
+                "orientation": "horizontal",
+                "customLabels": [],
+                "titleEnabled": true
+              },
+              "pattern": {
+                "size": 170,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "inside-left-top",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": false
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 91,
+              "type": "region",
+              "enabled": true,
+              "offsetX": 0,
+              "offsetY": 0,
+              "position": "top-right",
+              "innerBorders": false
+            },
+            "tooltip": {
+              "body": "<big><big><big>{{ FORMAT(_75_or_older, \"0.[0]%\") }}</big></big></big> of the population<br>is 75 years old or older.",
+              "title": "{{ lga_name }}<br>{{ states }}",
+              "sticky": true,
+              "enabled": true
+            },
+            "patterns": {
+              "map": {
+                "Northern Territory": {
+                  "gap": 5
+                }
+              },
+              "order": [],
+              "enabled": true,
+              "opacity": 19,
+              "colorType": "greyscale-3"
+            },
+            "zoomable": true,
+            "map-align": "center",
+            "colorscale": {
+              "map": [],
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [
+                {
+                  "color": "#fbe6c5",
+                  "position": 0
+                },
+                {
+                  "color": "#f5ba98",
+                  "position": 0.16666666666666666
+                },
+                {
+                  "color": "#ee8a82",
+                  "position": 0.3333333333333333
+                },
+                {
+                  "color": "#dc7176",
+                  "position": 0.5
+                },
+                {
+                  "color": "#c8586c",
+                  "position": 0.6666666666666666
+                },
+                {
+                  "color": "#9c3f5d",
+                  "position": 0.8333333333333334
+                },
+                {
+                  "color": "#70284a",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "customStops": [
+                null,
+                2.93,
+                5.12,
+                6.55,
+                7.8,
+                9.25,
+                10.96,
+                12.97,
+                null
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "natural-9",
+              "categoryLabels": []
+            },
+            "max-height": 650,
+            "map-padding": 0,
+            "map-key-attr": "LGA_NAME18",
+            "map-type-set": true,
+            "chart-type-set": true,
+            "max-map-height": 2000,
+            "min-label-zoom": 1,
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "1c1c1c1c1c",
+                "bold": false,
+                "size": 14,
+                "text": "Only <b>2.4%</b> of the population in the Northern Territory is 75 years or older...",
+                "align": "tl",
+                "width": 19.0625,
+                "italic": false,
+                "position": {
+                  "x": 129.84918033654034,
+                  "y": -16.3239829793475,
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": true,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": -31,
+                "dy": 67,
+                "id": "1d1d1d1d1d",
+                "bold": false,
+                "size": 14,
+                "text": "...but <b>6.9%</b> of the population in Victoria.",
+                "align": "br",
+                "width": 25.833333333333332,
+                "italic": false,
+                "position": {
+                  "x": 142.5374703193315,
+                  "y": -38.11623705930668,
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": true,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true
+              }
+            ],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 10,
+            "avoid-label-overlap": true,
+            "hide-region-borders": false
+          },
+          "axes": {
+            "keys": "LGA name",
+            "values": "75 or older",
+            "pattern": "States"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 675,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": true,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 212,
+              "height": 182,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 800,
+              "height": 688,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Most of Australia's oldest communities are in the southeast\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-zCcmU\" src=\"https://datawrapper.dwcdn.net/zCcmU/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"675\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"Most of Australia's oldest communities are in the southeast\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-zCcmU\" src=\"https://datawrapper.dwcdn.net/zCcmU/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"675\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:675px\" id=\"datawrapper-vis-zCcmU\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/zCcmU/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-zCcmU\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/zCcmU/full.png\" alt=\"Most of Australia's oldest communities are in the southeast (Choropleth map)\" /></noscript></div>"
+            },
+            "chart-height": 577
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "beige-background": false
+          }
+        },
+        "title": "Most of Australia's oldest communities are in the southeast",
+        "publicId": "zCcmU",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "zCcmU",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 5,
+        "publishedAt": "2026-05-06T12:00:28.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-05-06T07:30:56.000Z",
+        "lastModifiedAt": "2026-05-06T12:05:23.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "LGA code,75 or older,States,LGA name\n89399,5.35617196,Australian Capital Territory,Unincorporated ACT\n17200,,New South Wales,Sydney (C)\n11200,3.538175047,New South Wales,Brewarrina (A)\n11450,3.567731696,New South Wales,Camden (A)\n10750,4.006665759,New South Wales,Blacktown (C)\n11500,4.366952727,New South Wales,Campbelltown (C) (NSW)\n16350,4.368077304,New South Wales,Penrith (C)\n14900,4.397917262,New South Wales,Liverpool (C)\n16490,4.78396072,New South Wales,Queanbeyan-Palerang Regional (A)\n12380,5.016541005,New South Wales,Cumberland (A)\n17420,5.220010227,New South Wales,The Hills Shire (A)\n18400,5.224933677,New South Wales,Wollondilly (A)\n17000,5.323728741,New South Wales,Singleton (A)\n14170,5.365741917,New South Wales,Inner West (A)\n15650,5.434450754,New South Wales,Muswellbrook (A)\n16260,5.560718049,New South Wales,Parramatta (C)\n11750,5.71060541,New South Wales,Cobar (A)\n11150,5.714285714,New South Wales,Bourke (A)\n15050,5.828617054,New South Wales,Maitland (C)\n17100,5.896517922,New South Wales,Strathfield (A)\n18050,6.015209637,New South Wales,Waverley (A)\n13800,6.06573942,New South Wales,Hawkesbury (C)\n11700,6.144643828,New South Wales,Central Darling (A)\n11350,6.154328554,New South Wales,Byron (A)\n15300,6.160923007,New South Wales,Moree Plains (A)\n16550,6.219763699,New South Wales,Randwick (C)\n14700,6.298094882,New South Wales,Lane Cove (A)\n11720,6.301575394,New South Wales,Cessnock (C)\n18250,6.311199793,New South Wales,Willoughby (C)\n12850,6.314272893,New South Wales,Fairfield (C)\n15950,6.3715493,New South Wales,North Sydney (A)\n14300,6.52401616,New South Wales,Junee (A)\n11570,6.637700871,New South Wales,Canterbury-Bankstown (A)\n10500,6.736137582,New South Wales,Bayside (A)\n16700,6.801197523,New South Wales,Ryde (C)\n18710,6.823901211,New South Wales,Yass Valley (A)\n11600,6.859592712,New South Wales,Carrathool (A)\n17750,6.979987128,New South Wales,Wagga Wagga (C)\n15900,7.043503995,New South Wales,Newcastle (C)\n11520,7.090367841,New South Wales,Canada Bay (A)\n10470,7.091109175,New South Wales,Bathurst Regional (A)\n17900,7.290441794,New South Wales,Walgett (A)\n16900,7.310911747,New South Wales,Shellharbour (C)\n12930,7.346790326,New South Wales,Georges River (A)\n11300,7.347581995,New South Wales,Burwood (A)\n12390,7.354939593,New South Wales,Dubbo Regional (A)\n16150,7.472144355,New South Wales,Orange (C)\n15560,7.531273934,New South Wales,Murrumbidgee (A)\n12150,7.604850935,New South Wales,Coonamble (A)\n14000,7.611519213,New South Wales,Hornsby (A)\n19399,7.699805068,New South Wales,Unincorporated NSW\n15750,7.750285497,New South Wales,Narrabri (A)\n10300,7.784431138,New South Wales,Balranald (A)\n10900,7.897065143,New South Wales,Blue Mountains (C)\n17150,7.919830364,New South Wales,Sutherland Shire (A)\n10130,7.940478898,New South Wales,Armidale Regional (A)\n13450,7.958119057,New South Wales,Griffith (C)\n10850,7.968559425,New South Wales,Blayney (A)\n15990,7.990888449,New South Wales,Northern Beaches (A)\n16100,8.076141194,New South Wales,Oberon (A)\n14850,8.097592237,New South Wales,Lismore (C)\n10050,8.124666532,New South Wales,Albury (C)\n17040,8.146188988,New South Wales,Snowy Monaro Regional (A)\n18450,8.254399076,New South Wales,Wollongong (C)\n12700,8.415578903,New South Wales,Dungog (A)\n17620,8.448519041,New South Wales,Upper Hunter Shire (A)\n17650,8.449767132,New South Wales,Uralla (A)\n17310,8.455253354,New South Wales,Tamworth Regional (A)\n13340,8.472686734,New South Wales,Greater Hume Shire (A)\n14750,8.484054172,New South Wales,Leeton (A)\n15270,8.558076908,New South Wales,Mid-Western Regional (A)\n13310,8.627778492,New South Wales,Goulburn Mulwaree (A)\n11400,8.698841132,New South Wales,Cabonne (A)\n13550,8.769024525,New South Wales,Gunnedah (A)\n18200,8.80476393,New South Wales,Wentworth (A)\n18500,8.863892771,New South Wales,Woollahra (A)\n16200,9.13257397,New South Wales,Parkes (A)\n15350,9.305703496,New South Wales,Mosman (A)\n14650,9.312242291,New South Wales,Lake Macquarie (C)\n14500,9.34150197,New South Wales,Ku-ring-gai (A)\n11800,9.414185333,New South Wales,Coffs Harbour (C)\n17080,9.551764625,New South Wales,Snowy Valleys (A)\n14550,9.561164166,New South Wales,Kyogle (A)\n17950,9.56618465,New South Wales,Warren (A)\n11650,9.656712252,New South Wales,Central Coast (C) (NSW)\n15800,9.679606713,New South Wales,Narrandera (A)\n14350,9.742813918,New South Wales,Kempsey (A)\n14600,9.761316872,New South Wales,Lachlan (A)\n14200,9.822380107,New South Wales,Inverell (A)\n13910,9.842814371,New South Wales,Hilltops (A)\n15850,9.866502992,New South Wales,Narromine (A)\n10950,9.92248062,New South Wales,Bogan (A)\n14870,9.942143022,New South Wales,Lithgow (C)\n14950,10.1065449,New South Wales,Lockhart (A)\n14920,10.13539162,New South Wales,Liverpool Plains (A)\n12900,10.14536644,New South Wales,Forbes (A)\n14100,10.20026702,New South Wales,Hunters Hill (A)\n16400,10.22441175,New South Wales,Port Stephens (A)\n13850,10.27466938,New South Wales,Hay (A)\n14400,10.40793637,New South Wales,Kiama (A)\n16610,10.4240358,New South Wales,Richmond Valley (A)\n10600,10.47245306,New South Wales,Bellingen (A)\n17400,10.61571125,New South Wales,Tenterfield (A)\n11250,10.61845643,New South Wales,Broken Hill (C)\n17640,10.67129917,New South Wales,Upper Lachlan Shire (A)\n12730,10.68912373,New South Wales,Edward River (A)\n10800,10.8506363,New South Wales,Bland (A)\n12950,10.85161595,New South Wales,Gilgandra (A)\n10550,10.95834784,New South Wales,Bega Valley (A)\n12000,10.96521539,New South Wales,Coolamon (A)\n12350,11.14337283,New South Wales,Cowra (A)\n13660,11.32075472,New South Wales,Gwydir (A)\n17350,11.5268749,New South Wales,Temora (A)\n16950,11.52695744,New South Wales,Shoalhaven (C)\n13010,11.55450344,New South Wales,Glen Innes Severn (A)\n11730,11.55975378,New South Wales,Clarence Valley (A)\n18350,11.5637345,New South Wales,Wingecarribee (A)\n15520,11.67684436,New South Wales,Murray River (A)\n10250,11.84458188,New South Wales,Ballina (A)\n15700,11.85054279,New South Wales,Nambucca (A)\n17550,11.90297007,New South Wales,Tweed (A)\n18020,12.12545807,New South Wales,Warrumbungle Shire (A)\n12160,12.4788607,New South Wales,Cootamundra-Gundagai Regional (A)\n17850,12.79514997,New South Wales,Walcha (A)\n12870,12.80051459,New South Wales,Federation (A)\n10650,12.96,New South Wales,Berrigan (A)\n12750,12.99352793,New South Wales,Eurobodalla (A)\n16380,13.19018042,New South Wales,Port Macquarie-Hastings (A)\n18100,13.23000277,New South Wales,Weddin (A)\n15240,13.68344772,New South Wales,Mid-Coast (A)\n70540,0,Northern Territory,Belyuen (S)\n74680,0.1895477931,Northern Territory,West Daly (R)\n71300,0.6573859242,Northern Territory,East Arnhem (R)\n74660,0.944630141,Northern Territory,West Arnhem (R)\n74050,1.021524991,Northern Territory,Tiwi Islands (R)\n72330,1.25777071,Northern Territory,MacDonnell (R)\n73600,1.33279483,Northern Territory,Roper Gulf (R)\n72800,1.424091978,Northern Territory,Palmerston (C)\n70420,1.465599131,Northern Territory,Barkly (R)\n79399,1.49132321,Northern Territory,Unincorporated NT\n70620,1.70172536,Northern Territory,Central Desert (R)\n74550,2.313787639,Northern Territory,Victoria Daly (R)\n72300,2.660302805,Northern Territory,Litchfield (M)\n70200,3.141341417,Northern Territory,Alice Springs (T)\n71000,3.264725044,Northern Territory,Darwin (C)\n74560,3.275529865,Northern Territory,Wagait (S)\n72200,3.30415137,Northern Territory,Katherine (T)\n70700,5.547445255,Northern Territory,Coomalie (S)\n99399,6.375188456,Other Territories,Unincorp. Other Territories\n36070,0.2366863905,Queensland,Pormpuraaw (S)\n34420,0.5050505051,Queensland,Kowanyama (S)\n30250,0.5641748942,Queensland,Aurukun (S)\n32770,0.5897771953,Queensland,Doomadgee (S)\n35780,0.7587733165,Queensland,Northern Peninsula Area (R)\n37300,0.9462266328,Queensland,Weipa (T)\n35790,1.048296518,Queensland,Palm Island (S)\n35670,1.39275766,Queensland,Napranum (S)\n37600,1.551189245,Queensland,Yarrabah (S)\n35250,1.869918699,Queensland,Mornington (S)\n33980,1.915158479,Queensland,Isaac (R)\n36960,1.920062696,Queensland,Torres Strait Island (R)\n32330,1.953418482,Queensland,Cherbourg (S)\n36950,1.980962182,Queensland,Torres (S)\n34570,2.125,Queensland,Lockhart River (S)\n37570,2.243589744,Queensland,Wujal Wujal (S)\n37550,2.263779528,Queensland,Woorabinda (S)\n31950,2.542372881,Queensland,Burke (S)\n33830,2.685765443,Queensland,Hope Vale (S)\n34830,2.702702703,Queensland,Mapoon (S)\n35300,2.748050551,Queensland,Mount Isa (C)\n32750,2.749140893,Queensland,Diamantina (S)\n32270,2.972021881,Queensland,Central Highlands (R) (Qld)\n32450,3.413193305,Queensland,Cloncurry (S)\n30900,3.78250591,Queensland,Boulia (S)\n36150,3.856041131,Queensland,Quilpie (S)\n33360,4.040244749,Queensland,Gladstone (R)\n32250,4.097116844,Queensland,Carpentaria (S)\n33960,4.384477322,Queensland,Ipswich (C)\n32500,4.396570675,Queensland,Cook (S)\n34590,4.506546875,Queensland,Logan (C)\n34800,4.767726161,Queensland,McKinlay (S)\n32080,4.989152713,Queensland,Cairns (R)\n37010,5.005845195,Queensland,Townsville (C)\n37340,5.54911333,Queensland,Whitsunday (R)\n31000,5.596651308,Queensland,Brisbane (C)\n34770,5.710713154,Queensland,Mackay (R)\n30300,5.733944954,Queensland,Balonne (S)\n36300,5.925925926,Queensland,Richmond (S)\n30370,6.329471602,Queensland,Banana (S)\n35010,6.503147199,Queensland,Moreton Bay (R)\n32810,6.509258511,Queensland,Douglas (S)\n34710,6.5129683,Queensland,Longreach (R)\n34580,6.59461791,Queensland,Lockyer Valley (R)\n34860,6.845637584,Queensland,Maranoa (R)\n36370,6.866473648,Queensland,Rockhampton (R)\n37310,6.979904583,Queensland,Western Downs (R)\n36580,6.998741371,Queensland,Somerset (R)\n35600,7.00814901,Queensland,Murweh (S)\n32600,7.042253521,Queensland,Croydon (S)\n35800,7.042253521,Queensland,Paroo (S)\n31750,7.076923077,Queensland,Bulloo (S)\n33430,7.080535939,Queensland,Gold Coast (C)\n37400,7.111882047,Queensland,Winton (S)\n33610,7.611815909,Queensland,Goondiwindi (R)\n36250,7.678116047,Queensland,Redland (C)\n34530,7.807657965,Queensland,Livingstone (S)\n36910,8.210262236,Queensland,Toowoomba (R)\n32310,8.211943096,Queensland,Charters Towers (R)\n33200,8.504983389,Queensland,Flinders (S) (Qld)\n36510,8.526772256,Queensland,Scenic Rim (R)\n34880,8.574571051,Queensland,Mareeba (S)\n33100,8.575031526,Queensland,Etheridge (S)\n32260,8.880982748,Queensland,Cassowary Coast (R)\n30410,8.950508951,Queensland,Barcaldine (R)\n36720,9.048558588,Queensland,Sunshine Coast (R)\n30760,9.154175589,Queensland,Blackall-Tambo (R)\n33620,9.304808756,Queensland,Gympie (R)\n36630,9.575351311,Queensland,South Burnett (R)\n30450,10.15037594,Queensland,Barcoo (S)\n36660,10.2279138,Queensland,Southern Downs (R)\n36820,10.32649071,Queensland,Tablelands (R)\n31900,10.45901833,Queensland,Burdekin (S)\n35740,10.50059957,Queensland,Noosa (S)\n31820,10.52933567,Queensland,Bundaberg (R)\n35760,10.61420889,Queensland,North Burnett (R)\n33220,11.30144689,Queensland,Fraser Coast (R)\n33800,14.05445869,Queensland,Hinchinbrook (S)\n44000,0,South Australia,Maralinga Tjarutja (AC)\n46970,1.011633789,South Australia,Roxby Downs (M)\n40250,1.904391761,South Australia,Anangu Pitjantjatjara (AC)\n49399,4.240182129,South Australia,Unincorporated SA\n40150,4.925030097,South Australia,Adelaide Plains (DC)\n43650,5.293313367,South Australia,Light (RegC)\n45680,5.296896086,South Australia,Playford (C)\n40070,5.389692018,South Australia,Adelaide (C)\n44550,6.062180416,South Australia,Mount Barker (DC)\n47140,6.136110337,South Australia,Salisbury (C)\n46510,6.152416357,South Australia,Prospect (C)\n43710,6.24567474,South Australia,Lower Eyre Peninsula (DC)\n42250,6.360671016,South Australia,Grant (DC)\n41010,6.362579895,South Australia,Ceduna (DC)\n41750,6.448412698,South Australia,Elliston (DC)\n47490,6.797445255,South Australia,Streaky Bay (DC)\n40120,6.976511494,South Australia,Adelaide Hills (DC)\n46090,7.084114846,South Australia,Port Augusta (C)\n45890,7.239705652,South Australia,Port Adelaide Enfield (C)\n45340,7.282378656,South Australia,Onkaparinga (C)\n48640,7.538461538,South Australia,Wudinna (DC)\n45090,7.983635301,South Australia,Naracoorte and Lucindale (DC)\n44060,8.20028251,South Australia,Marion (C)\n41190,8.258928571,South Australia,Cleve (DC)\n48130,8.291898216,South Australia,Wakefield (DC)\n47700,8.364169518,South Australia,Tea Tree Gully (C)\n40310,8.552815635,South Australia,Barossa (DC)\n44620,8.593950504,South Australia,Mount Gambier (C)\n47630,8.59741784,South Australia,Tatiara (DC)\n48540,8.654511886,South Australia,Whyalla (C)\n41330,8.6695747,South Australia,Coober Pedy (DC)\n47980,8.834931647,South Australia,Unley (C)\n48340,8.90291504,South Australia,Wattle Range (DC)\n45040,9.0509002,South Australia,Murray Bridge (RC)\n46670,9.054204098,South Australia,Renmark Paringa (DC)\n41060,9.137149727,South Australia,Charles Sturt (C)\n46300,9.253974725,South Australia,Port Lincoln (C)\n42750,9.311659643,South Australia,Kangaroo Island (DC)\n48410,9.348805102,South Australia,West Torrens (C)\n41830,9.51536643,South Australia,Flinders Ranges (DC)\n42030,9.526539974,South Australia,Gawler (T)\n44340,9.537006847,South Australia,Mitcham (C)\n40520,9.712230216,South Australia,Berri and Barmera (DC)\n44210,9.720694964,South Australia,Mid Murray (DC)\n41140,9.794142615,South Australia,Clare and Gilbert Valleys (DC)\n47800,9.799226377,South Australia,The Coorong (DC)\n43790,9.827131057,South Australia,Loxton Waikerie (DC)\n42110,9.928400955,South Australia,Goyder (DC)\n46450,10.00907338,South Australia,Port Pirie City and Dists (M)\n45290,10.14950345,South Australia,Norwood Payneham St Peters (C)\n45120,10.17536263,South Australia,Northern Areas (DC)\n43220,10.3286385,South Australia,Kimba (DC)\n48260,10.4625,South Australia,Walkerville (M)\n47290,10.57692308,South Australia,Southern Mallee (DC)\n40700,10.64475292,South Australia,Burnside (C)\n40910,10.98827406,South Australia,Campbelltown (C) (SA)\n44830,11.27535235,South Australia,Mount Remarkable (DC)\n48750,11.5936827,South Australia,Yankalilla (DC)\n41960,11.65644172,South Australia,Franklin Harbour (DC)\n42600,11.83651663,South Australia,Holdfast Bay (C)\n41560,12.07195203,South Australia,Copper Coast (DC)\n43080,12.19512195,South Australia,Karoonda East Murray (DC)\n46860,12.4137931,South Australia,Robe (DC)\n43360,12.86377056,South Australia,Kingston (DC) (SA)\n47910,13.02738712,South Australia,Tumby Bay (DC)\n45540,13.04090101,South Australia,Peterborough (DC)\n40220,13.125752,South Australia,Alexandrina (DC)\n45400,13.29411765,South Australia,Orroroo/Carrieton (DC)\n40430,14.24112368,South Australia,Barunga West (DC)\n48830,14.4206994,South Australia,Yorke Peninsula (DC)\n48050,18.58389913,South Australia,Victor Harbor (C)\n60410,4.305516266,Tasmania,Brighton (M)\n65010,6.53418124,Tasmania,Southern Midlands (M)\n65610,6.706586826,Tasmania,West Coast (M)\n61210,6.759098787,Tasmania,Circular Head (M)\n64810,7.107607511,Tasmania,Sorell (M)\n63010,7.271795456,Tasmania,Huon Valley (M)\n63210,7.395091053,Tasmania,Kentish (M)\n61010,7.417840376,Tasmania,Central Highlands (M) (Tas.)\n62810,7.546341196,Tasmania,Hobart (C)\n61510,7.828089025,Tasmania,Derwent Valley (M)\n64010,7.878600732,Tasmania,Launceston (C)\n63610,8.052727747,Tasmania,Kingborough (M)\n60610,8.056265985,Tasmania,Burnie (C)\n62610,8.282432404,Tasmania,Glenorchy (C)\n64610,8.751953561,Tasmania,Northern Midlands (M)\n65810,9.052762775,Tasmania,West Tamar (M)\n61410,9.139031605,Tasmania,Clarence (C)\n62010,9.306930693,Tasmania,Flinders (M) (Tas.)\n62210,9.787600459,Tasmania,George Town (M)\n64210,9.80145132,Tasmania,Meander Valley (M)\n61610,9.831077127,Tasmania,Devonport (C)\n65410,10.03760486,Tasmania,Waratah/Wynyard (M)\n60810,10.2425016,Tasmania,Central Coast (M) (Tas.)\n61810,10.47633404,Tasmania,Dorset (M)\n63810,10.50867847,Tasmania,Latrobe (M) (Tas.)\n63410,10.68322981,Tasmania,King Island (M)\n60210,11.30725191,Tasmania,Break O'Day (M)\n62410,12.03824424,Tasmania,Glamorgan/Spring Bay (M)\n65210,12.5932063,Tasmania,Tasman (M)\n24600,2.676650555,Victoria,Melbourne (C)\n27260,2.759836887,Victoria,Wyndham (C)\n24650,2.926104491,Victoria,Melton (C)\n23270,4.064744658,Victoria,Hume (C)\n21610,4.124372655,Victoria,Casey (C)\n24330,4.318979539,Victoria,Maribyrnong (C)\n22490,4.468425934,Victoria,Golden Plains (S)\n27350,4.532242968,Victoria,Yarra (C)\n21450,4.591695718,Victoria,Cardinia (S)\n25900,4.828677953,Victoria,Port Phillip (C)\n27070,4.884945144,Victoria,Whittlesea (C)\n29399,4.994324631,Victoria,Unincorporated Vic\n25710,5.012750791,Victoria,Nillumbik (S)\n24850,5.501063322,Victoria,Mitchell (S)\n21180,5.835636183,Victoria,Brimbank (C)\n25150,6.045821564,Victoria,Moorabool (S)\n27170,6.285198299,Victoria,Wodonga (C)\n24130,6.314825506,Victoria,Macedon Ranges (S)\n27450,6.478032384,Victoria,Yarra Ranges (S)\n22670,6.601625436,Victoria,Greater Dandenong (C)\n26490,6.862745098,Victoria,Surf Coast (S)\n23670,6.885339557,Victoria,Knox (C)\n25250,6.938799679,Victoria,Moreland (C)\n22170,6.955826784,Victoria,Frankston (C)\n22310,7.000146955,Victoria,Glen Eira (C)\n23110,7.13343086,Victoria,Hobsons Bay (C)\n26350,7.144555397,Victoria,Stonnington (C)\n21890,7.294864299,Victoria,Darebin (C)\n24410,7.401440645,Victoria,Maroondah (C)\n25490,7.52079278,Victoria,Moyne (S)\n20570,7.539381763,Victoria,Ballarat (C)\n21110,7.583010824,Victoria,Boroondara (C)\n22620,7.801478496,Victoria,Greater Bendigo (C)\n25060,7.838426942,Victoria,Moonee Valley (C)\n22830,7.988210172,Victoria,Greater Shepparton (C)\n23350,8.059397641,Victoria,Indigo (S)\n23810,8.087505459,Victoria,Latrobe (C) (Vic.)\n23430,8.114270548,Victoria,Kingston (C) (Vic.)\n20660,8.154614035,Victoria,Banyule (C)\n26810,8.199639477,Victoria,Wellington (S)\n22750,8.212517475,Victoria,Greater Geelong (C)\n20830,8.22908083,Victoria,Baw Baw (S)\n24780,8.27043405,Victoria,Mildura (RC)\n24970,8.580358595,Victoria,Monash (C)\n25620,8.702814001,Victoria,Murrindindi (S)\n26980,8.723334023,Victoria,Whitehorse (C)\n26730,8.84568375,Victoria,Warrnambool (C)\n26610,8.852728946,Victoria,Swan Hill (RC)\n20910,9.078063297,Victoria,Bayside (C)\n24250,9.404969486,Victoria,Mansfield (S)\n25990,9.435224839,Victoria,Pyrenees (S)\n23190,9.773605743,Victoria,Horsham (RC)\n26170,9.935147423,Victoria,South Gippsland (S)\n21750,9.998145057,Victoria,Colac-Otway (S)\n22410,10.03354681,Victoria,Glenelg (S)\n20110,10.16856563,Victoria,Alpine (S)\n25430,10.29158651,Victoria,Mount Alexander (S)\n21830,10.29962547,Victoria,Corangamite (S)\n22910,10.3599374,Victoria,Hepburn (S)\n20260,10.3925707,Victoria,Ararat (RC)\n26700,10.58690513,Victoria,Wangaratta (RC)\n21370,10.78092605,Victoria,Campaspe (S)\n24210,10.79695547,Victoria,Manningham (C)\n26260,10.81987578,Victoria,Southern Grampians (S)\n24900,11.22807018,Victoria,Moira (S)\n26670,11.27483444,Victoria,Towong (S)\n20740,11.32433921,Victoria,Bass Coast (S)\n25810,11.37519733,Victoria,Northern Grampians (S)\n25340,11.52914648,Victoria,Mornington Peninsula (S)\n26430,11.75215657,Victoria,Strathbogie (S)\n21010,11.89000499,Victoria,Benalla (RC)\n22110,12.00016908,Victoria,East Gippsland (S)\n26890,12.21036188,Victoria,West Wimmera (S)\n23940,12.36673774,Victoria,Loddon (S)\n22250,12.96791444,Victoria,Gannawarra (S)\n27630,13.07425817,Victoria,Yarriambiack (S)\n21670,13.24890035,Victoria,Central Goldfields (S)\n22980,13.7079456,Victoria,Hindmarsh (S)\n21270,13.89614631,Victoria,Buloke (S)\n26080,21.15646259,Victoria,Queenscliffe (B)\n50250,0.4810221721,Western Australia,Ashburton (S)\n53220,0.6314055637,Western Australia,East Pilbara (S)\n52380,0.6993006993,Western Australia,Cue (S)\n55250,0.8138351984,Western Australia,Meekatharra (S)\n59250,0.8771929825,Western Australia,Wiluna (S)\n54310,0.911251981,Western Australia,Karratha (C)\n57280,1.043317485,Western Australia,Port Hedland (T)\n55390,1.153846154,Western Australia,Menzies (S)\n53920,1.33178923,Western Australia,Halls Creek (S)\n52800,1.450865643,Western Australia,Derby-West Kimberley (S)\n56620,1.485714286,Western Australia,Ngaanyatjarraku (S)\n59340,1.621695285,Western Australia,Wyndham-East Kimberley (S)\n55040,1.769331586,Western Australia,Leonora (S)\n54970,2.005012531,Western Australia,Laverton (S)\n50980,2.076063169,Western Australia,Broome (S)\n57000,2.413793103,Western Australia,Perenjori (S)\n56160,2.469135802,Western Australia,Murchison (S)\n54280,2.473786012,Western Australia,Kalgoorlie/Boulder (C)\n55810,2.643171806,Western Australia,Mount Magnet (S)\n51960,2.673325499,Western Australia,Coolgardie (S)\n57700,3.018856336,Western Australia,Serpentine-Jarrahdale (S)\n58470,3.50877193,Western Australia,Upper Gascoyne (S)\n53360,3.622431209,Western Australia,Exmouth (S)\n54830,3.845471481,Western Australia,Kwinana (C)\n58050,4.075247874,Western Australia,Swan (C)\n51400,4.080171797,Western Australia,Capel (S)\n55880,4.238921002,Western Australia,Mount Marshall (S)\n58760,4.262450957,Western Australia,Wanneroo (C)\n50210,4.3712898,Western Australia,Armadale (C)\n58570,4.740023522,Western Australia,Vincent (C)\n57080,4.869589345,Western Australia,Perth (C)\n59350,5.056179775,Western Australia,Yalgoo (S)\n57630,5.063291139,Western Australia,Sandstone (S)\n53640,5.083333333,Western Australia,Gnowangerup (S)\n51820,5.121588523,Western Australia,Cockburn (C)\n53780,5.227230599,Western Australia,Gosnells (C)\n54130,5.412599823,Western Australia,Jerramungup (S)\n57770,5.431309904,Western Australia,Shark Bay (S)\n57490,5.530259006,Western Australia,Rockingham (C)\n51540,5.634890004,Western Australia,Carnarvon (S)\n50630,5.719044975,Western Australia,Boddington (S)\n50280,5.899084838,Western Australia,Augusta-Margaret River (S)\n53990,5.930294906,Western Australia,Harvey (S)\n51610,5.948446794,Western Australia,Chapman Valley (S)\n54170,5.950339787,Western Australia,Joondalup (C)\n52520,6.13847252,Western Australia,Dalwallinu (S)\n51330,6.147188011,Western Australia,Canning (C)\n51680,6.171583588,Western Australia,Chittering (S)\n59030,6.209150327,Western Australia,Westonia (S)\n52940,6.259314456,Western Australia,Dowerin (S)\n54480,6.26118068,Western Australia,Kent (S)\n53080,6.302521008,Western Australia,Dundas (S)\n59360,6.362854686,Western Australia,Yilgarn (S)\n58190,6.532663317,Western Australia,Tammin (S)\n51470,6.554307116,Western Australia,Carnamah (S)\n55950,6.566604128,Western Australia,Mukinbudin (S)\n53800,6.615649812,Western Australia,Greater Geraldton (C)\n52660,6.616374836,Western Australia,Dardanup (S)\n58510,6.636545641,Western Australia,Victoria Park (T)\n54900,6.650831354,Western Australia,Lake Grace (S)\n58890,6.666666667,Western Australia,West Arthur (S)\n51890,6.688191882,Western Australia,Collie (S)\n50490,6.689956747,Western Australia,Belmont (C)\n53010,6.766917293,Western Australia,Dumbleyung (S)\n51080,6.768953069,Western Australia,Broomehill-Tambellup (S)\n55530,6.791569087,Western Australia,Mingenew (S)\n56090,6.964194373,Western Australia,Mundaring (S)\n59310,6.98757764,Western Australia,Wongan-Ballidu (S)\n57840,7.059146049,Western Australia,South Perth (C)\n53150,7.132831441,Western Australia,East Fremantle (T)\n50350,7.17942236,Western Australia,Bassendean (T)\n56860,7.228915663,Western Australia,Nungarin (S)\n51120,7.234042553,Western Australia,Bruce Rock (S)\n50420,7.322781662,Western Australia,Bayswater (C)\n56730,7.394334329,Western Australia,Northam (S)\n53290,7.486818981,Western Australia,Esperance (S)\n52310,7.529411765,Western Australia,Cuballing (S)\n52170,7.538480184,Western Australia,Cottesloe (T)\n55600,7.582139848,Western Australia,Moora (S)\n55460,7.667161961,Western Australia,Merredin (S)\n54200,7.668690844,Western Australia,Kalamunda (C)\n58260,7.678883072,Western Australia,Three Springs (S)\n54340,7.743691242,Western Australia,Katanning (S)\n55670,7.863501484,Western Australia,Morawa (S)\n54690,7.881773399,Western Australia,Koorda (S)\n57910,7.903546869,Western Australia,Stirling (C)\n59320,7.906976744,Western Australia,Woodanilling (S)\n53430,8.078110925,Western Australia,Fremantle (C)\n55740,8.089123038,Western Australia,Mosman Park (T)\n58540,8.096280088,Western Australia,Victoria Plains (S)\n54760,8.14717477,Western Australia,Kulin (S)\n54620,8.168028005,Western Australia,Kondinin (S)\n51260,8.272972768,Western Australia,Busselton (C)\n58330,8.322117541,Western Australia,Toodyay (S)\n51310,8.341705061,Western Australia,Cambridge (T)\n57210,8.360250808,Western Australia,Plantagenet (S)\n56580,8.451701403,Western Australia,Nedlands (C)\n56790,8.457880435,Western Australia,Northampton (S)\n53710,8.483033932,Western Australia,Goomalling (S)\n52870,8.498769483,Western Australia,Donnybrook-Balingup (S)\n59170,8.514851485,Western Australia,Williams (S)\n52450,8.579465541,Western Australia,Cunderdin (S)\n55180,8.615958731,Western Australia,Manjimup (S)\n56460,8.627608347,Western Australia,Narrogin (S)\n52030,8.775510204,Western Australia,Coorow (S)\n51190,8.883200607,Western Australia,Bunbury (C)\n56930,8.949191686,Western Australia,Peppermint Grove (S)\n57980,8.990783143,Western Australia,Subiaco (C)\n56300,9.018759019,Western Australia,Nannup (S)\n52240,9.08230842,Western Australia,Cranbrook (S)\n53570,9.102977432,Western Australia,Gingin (S)\n57420,9.114249037,Western Australia,Ravensthorpe (S)\n55320,9.350288837,Western Australia,Melville (C)\n56230,9.418792921,Western Australia,Murray (S)\n50840,9.430379747,Western Australia,Bridgetown-Greenbushes (S)\n50080,9.539326729,Western Australia,Albany (C)\n58820,9.544159544,Western Australia,Waroona (S)\n54550,9.695719443,Western Australia,Kojonup (S)\n52100,9.796999117,Western Australia,Corrigin (S)\n52730,9.814963797,Western Australia,Denmark (S)\n50910,9.87394958,Western Australia,Brookton (S)\n59100,9.943977591,Western Australia,Wickepin (S)\n50770,10.15314804,Western Australia,Boyup Brook (S)\n52590,10.28781384,Western Australia,Dandaragan (S)\n58610,10.52631579,Western Australia,Wagin (S)\n55110,10.71767236,Western Australia,Mandurah (C)\n57140,10.81081081,Western Australia,Pingelly (S)\n57350,11.11111111,Western Australia,Quairading (S)\n54060,11.32604429,Western Australia,Irwin (S)\n54410,11.63179916,Western Australia,Kellerberrin (S)\n56370,11.71597633,Western Australia,Narembeen (S)\n59370,11.86013986,Western Australia,York (S)\n58400,11.93181818,Western Australia,Trayning (S)\n50560,11.94539249,Western Australia,Beverley (S)\n51750,12.10791636,Western Australia,Claremont (T)\n58680,13.44339623,Western Australia,Wandering (S)\n59330,16.2601626,Western Australia,Wyalkatchem (S)\n"
+}

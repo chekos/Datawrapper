@@ -1,0 +1,647 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "AREA": {
+                "type": "text"
+              },
+              "VAR_ID": {
+                "type": "text",
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              },
+              "Column 1": {
+                "type": "text",
+                "number-append": "",
+                "number-format": "auto",
+                "number-divisor": 0,
+                "number-prepend": ""
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "SMHI",
+            "source-url": "https://opendata-view.smhi.se/klim-stat_arstidstart/wfs?layers=arstidstart_var&service=wfs&request=getcapabilities",
+            "intro": "Meteorological spring is when the average temperature is <b>above 0 degrees for 7 days in a row</b>. \n",
+            "byline": "Anna Thieme",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "computed-columns": [
+              {
+                "name": "Column 1",
+                "formula": ""
+              }
+            ]
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "labels": {
+              "max": 16,
+              "type": "places",
+              "places": [
+                {
+                  "x": 18.8300059,
+                  "y": 68.3501695,
+                  "text": "Abisko",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 12.8371665,
+                  "y": 55.39609,
+                  "text": "",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 18.0697631,
+                  "y": 59.3247831,
+                  "text": "Stockholm",
+                  "type": "capital",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 17.3062133,
+                  "y": 62.3903694,
+                  "text": "Sundsvall",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 12.9995727,
+                  "y": 55.6047297,
+                  "text": "Malmö",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": false,
+                  "inverted": true
+                },
+                {
+                  "x": 20.2642822,
+                  "y": 63.8261341,
+                  "text": "Umeå",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 14.6365356,
+                  "y": 63.179151,
+                  "text": "Östersund",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 14.1641235,
+                  "y": 57.7818399,
+                  "text": "Jönköping",
+                  "type": "point",
+                  "align": "br",
+                  "custom": false,
+                  "visible": false,
+                  "inverted": false
+                },
+                {
+                  "x": 15.6253051,
+                  "y": 58.4103452,
+                  "text": "Linköping",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": false,
+                  "inverted": false
+                },
+                {
+                  "x": 17.6412963,
+                  "y": 59.8599884,
+                  "text": "Uppsala",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": false,
+                  "inverted": false
+                },
+                {
+                  "x": 11.9668579,
+                  "y": 57.707082,
+                  "text": "Gothenburg",
+                  "type": "point",
+                  "align": "tl",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                },
+                {
+                  "x": 20.22583,
+                  "y": 67.8548438,
+                  "text": "Kiruna",
+                  "type": "point",
+                  "align": "tr",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": true
+                }
+              ],
+              "enabled": true
+            },
+            "layers": {
+              "extent": {
+                "exclude": [],
+                "padding": false
+              },
+              "innerborders": ""
+            },
+            "basemap": "custom_upload",
+            "legends": {
+              "color": {
+                "size": 170,
+                "title": "Month when meteorological spring arrives",
+                "labels": "custom",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": true,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "inside-left-top",
+                "hideItems": [],
+                "interactive": true,
+                "labelCenter": "medium",
+                "orientation": "vertical",
+                "customLabels": [
+                  "February",
+                  "March",
+                  "April",
+                  "May"
+                ],
+                "titleEnabled": true
+              },
+              "pattern": {
+                "size": 170,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "above",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left",
+              "innerBorders": false
+            },
+            "tooltip": {
+              "body": "In this area, meteorological spring arrives between <b>  {{ date_start }}  </b> and <b> {{ date_stop }} </b>",
+              "title": "",
+              "sticky": true,
+              "enabled": true
+            },
+            "patterns": {
+              "map": {},
+              "order": [],
+              "enabled": false,
+              "opacity": 50,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": false,
+            "map-align": "center",
+            "colorscale": {
+              "map": [],
+              "mode": "discrete",
+              "stops": "custom",
+              "colors": [
+                {
+                  "color": "#238443",
+                  "position": 0
+                },
+                {
+                  "color": "#33813a",
+                  "position": 0.217
+                },
+                {
+                  "color": "#96d386",
+                  "position": 0.47327044025157233
+                },
+                {
+                  "color": "#c2e699",
+                  "position": 0.7405660377358491
+                },
+                {
+                  "color": "#d6ffe3",
+                  "position": 0.9921383647798742
+                }
+              ],
+              "palette": 0,
+              "rangeMax": "148",
+              "rangeMin": "147",
+              "stopCount": 4,
+              "customStops": [
+                null,
+                "148",
+                "150",
+                "159",
+                160,
+                null,
+                "",
+                ""
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": []
+            },
+            "max-height": 650,
+            "map-padding": 0,
+            "map-key-attr": "VAR_ID",
+            "map-type-set": true,
+            "basemapRegions": "all",
+            "chart-type-set": true,
+            "max-map-height": 650,
+            "min-label-zoom": 1,
+            "basemapFilename": "varen.geojson",
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "1c1c1c1c1c",
+                "bold": false,
+                "size": 12,
+                "text": "Falsterbo",
+                "align": "tl",
+                "color": "#494949",
+                "width": 8.833333333333341,
+                "italic": false,
+                "position": {
+                  "x": 10.628064934755605,
+                  "y": 55.73515817007357
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 100,
+                "dy": -8,
+                "id": "1d1d1d1d1d",
+                "bold": false,
+                "size": 14,
+                "text": "February 15",
+                "align": "tl",
+                "color": "#5e5e5e",
+                "width": 16.051282051282012,
+                "italic": false,
+                "position": {
+                  "x": 13.158612345788606,
+                  "y": 55.32347471006343
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 119,
+                "dy": -9,
+                "id": "1e1e1e1e1e",
+                "bold": false,
+                "size": 14,
+                "text": "March 1",
+                "align": "tl",
+                "color": "#5e5e5e",
+                "width": 11.64957264957265,
+                "italic": false,
+                "position": {
+                  "x": 14.648930143827355,
+                  "y": 56.01091367156731
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 114,
+                "dy": -9,
+                "id": "1f1f1f1f1f",
+                "bold": false,
+                "size": 14,
+                "text": "March 15",
+                "align": "tl",
+                "color": "#5e5e5e",
+                "width": 12.26923076923078,
+                "italic": false,
+                "position": {
+                  "x": 16.94916320007559,
+                  "y": 58.24136397840259
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 115,
+                "dy": -6,
+                "id": "1g1g1g1g1g",
+                "bold": false,
+                "size": 14,
+                "text": "April 1",
+                "align": "tl",
+                "color": "#5e5e5e",
+                "width": 9.717948717948737,
+                "italic": false,
+                "position": {
+                  "x": 17.660163081225132,
+                  "y": 62.12344414731071
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 100,
+                "dy": -9,
+                "id": "1h1h1h1h1h",
+                "bold": false,
+                "size": 14,
+                "text": "April 15\n ",
+                "align": "tl",
+                "color": "#5e5e5e",
+                "width": 9.106837606837622,
+                "italic": false,
+                "position": {
+                  "x": 22.34273187914206,
+                  "y": 65.60421460151372
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 107,
+                "dy": -9,
+                "id": "1i1i1i1i1i",
+                "bold": false,
+                "size": 14,
+                "text": "May 1",
+                "align": "tl",
+                "color": "#5e5e5e",
+                "width": 8.927350427350445,
+                "italic": false,
+                "position": {
+                  "x": 22.776151254750346,
+                  "y": 68.36930437776472
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": -182,
+                "dy": -45,
+                "id": "1j1j1j1j1j",
+                "bold": false,
+                "size": 15,
+                "text": "In this area, astronomical spring and meteorological spring arrive on the same day\n",
+                "align": "tl",
+                "width": 16.81066822977727,
+                "italic": true,
+                "position": {
+                  "x": 12.466905189290102,
+                  "y": 59.410154221474734
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 2,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 4,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true
+              }
+            ],
+            "basemapProjection": "geoAzimuthalEqualArea",
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 10,
+            "avoid-label-overlap": true,
+            "basemapShowExtraOptions": false
+          },
+          "axes": {
+            "keys": "VAR_ID",
+            "values": "FARG"
+          },
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 746,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 226,
+              "border": {
+                "width": 0
+              },
+              "height": 197,
+              "include": "full",
+              "colorMode": "rgb",
+              "ligatures": true,
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 853,
+              "height": 745,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Arrival of meteorological spring in Sweden 1991-2020\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-v7eyK\" src=\"https://datawrapper.dwcdn.net/v7eyK/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"746\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Arrival of meteorological spring in Sweden 1991-2020\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-v7eyK\" src=\"https://datawrapper.dwcdn.net/v7eyK/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"746\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:746px\" id=\"datawrapper-vis-v7eyK\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/v7eyK/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-v7eyK\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/v7eyK/full.png\" alt=\"Arrival of meteorological spring in Sweden 1991-2020 (Choropleth map)\" /></noscript></div>"
+            },
+            "chart-height": 0
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Arrival of meteorological spring in Sweden 1991-2020",
+        "publicId": "v7eyK",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "v7eyK",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:42:56.000Z",
+        "lastModifiedAt": "2026-09-28T06:22:09.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "DATE_STOP,FARG,VAR_ID,DATE_START\nMarch 24,149,1,March 20\nMarch 30,149,2,March 25\nMarch 19,149,13,March 15\nMarch 14,149,14,March 10\nApril 24,158,15,April 20\nMarch 9,149,21,March 5\nMarch 14,149,24,March 10\nApril 30,158,29,April 25\nMarch 4,149,30,March 1\nFebruary 28,147,46,February 25\nFebruary 24,147,47,February 20\nApril 19,158,50,April 15\nFebruary 19,147,53,February 15\nApril 14,158,55,April 10\nMay 4,160,56,May 1\nMay 14,160,58,May 10\nMay 9,160,62,May 5\nMay 4,160,65, May 1\nApril 9 ,158,71,April 5\nApril 4,158,76,April 1\nMarch 24,149,85,March 20\n"
+}

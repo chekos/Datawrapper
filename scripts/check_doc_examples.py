@@ -63,7 +63,7 @@ SAMPLE_URL = re.compile(
 )
 # A block "builds a chart" when it calls a chart class, such as ``dw.ColumnChart(``.
 BUILDS_CHART = re.compile(
-    r"(?<!class )\b(?:dw\.|datawrapper\.)?[A-Z]\w*(?:Chart|Plot)\("
+    r"(?<!class )\b(?:dw\.|datawrapper\.)?[A-Z]\w*(?:Chart|Plot|Map)\("
 )
 # Names the docs use for "your own data". A block that stops only because one of
 # these is not defined is skipped, not failed. The list may only get shorter.

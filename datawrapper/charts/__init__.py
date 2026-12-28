@@ -8,6 +8,7 @@ from .arrow import (
 from .bar import BarChart, BarOverlay
 from .base import BaseChart
 from .bullet_bar import BulletBarChart
+from .choropleth import ChoroplethMap
 from .column import ColumnChart
 from .donut import DonutChart
 from .dot import DotPlot
@@ -134,6 +135,7 @@ __all__ = (
     "BarOverlay",
     "BaseChart",
     "BulletBarChart",
+    "ChoroplethMap",
     "ColumnChart",
     "ColumnFormat",
     "ColumnFormatList",

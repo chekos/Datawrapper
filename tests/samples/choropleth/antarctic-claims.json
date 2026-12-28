@@ -1,0 +1,257 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "ID": {
+                "type": "text"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "Anna Thieme ",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "labels": {
+              "max": 1,
+              "type": "column",
+              "places": [],
+              "enabled": true
+            },
+            "basemap": "antarctica",
+            "legends": {
+              "color": {
+                "size": 178,
+                "title": "Sectors claimed <br> by country",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "inside-left-bottom",
+                "hideItems": [],
+                "interactive": false,
+                "labelCenter": "medium",
+                "labelFormat": "0.0",
+                "orientation": "vertical",
+                "customLabels": [],
+                "titleEnabled": true
+              },
+              "pattern": {
+                "size": 170,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "above",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left",
+              "innerBorders": false
+            },
+            "tooltip": {
+              "body": "",
+              "title": "{{ id }}",
+              "sticky": true,
+              "enabled": true,
+              "migrated": true
+            },
+            "patterns": {
+              "map": {},
+              "order": [],
+              "enabled": false,
+              "opacity": 50,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": false,
+            "map-align": "center",
+            "colorscale": {
+              "map": {
+                "UK": "#f25a48",
+                "Chile": "#18a1cd",
+                "France": "#ffcb76",
+                "Norway": "#fed9e0",
+                "Australia": "#aad1d2",
+                "unclaimed": "#e0e0e0",
+                "New Zealand": "#5db5a1",
+                "Argentine - UK": "#de995c",
+                "Chile - Argentina": "#90b5a5",
+                "Argentine - Chile - UK": "#d8b090"
+              },
+              "mode": "continuous",
+              "stops": "quantiles",
+              "colors": [
+                {
+                  "color": "#f0f9e8",
+                  "position": 0
+                },
+                {
+                  "color": "#ccebc5",
+                  "position": 0.2
+                },
+                {
+                  "color": "#a8ddb5",
+                  "position": 0.4
+                },
+                {
+                  "color": "#7bccc4",
+                  "position": 0.6
+                },
+                {
+                  "color": "#43a2ca",
+                  "position": 0.8
+                },
+                {
+                  "color": "#0868ac",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": 87,
+              "rangeMin": 26,
+              "stopCount": 5,
+              "customStops": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [
+                "UK",
+                "Chile",
+                "France",
+                "Norway",
+                "Australia",
+                "unclaimed",
+                "New Zealand",
+                "Argentine - UK",
+                "Chile - Argentina",
+                "Argentine - Chile - UK"
+              ],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "map-padding": 0,
+            "map-key-attr": "sovereignt",
+            "map-key-auto": true,
+            "map-type-set": true,
+            "map-key-stops": "1, ",
+            "chart-type-set": true,
+            "max-map-height": 650,
+            "min-label-zoom": 1.5,
+            "zoom-button-pos": "br",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 10,
+            "avoid-label-overlap": true
+          },
+          "axes": {
+            "keys": "ID",
+            "labels": "ID",
+            "values": "ID"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 658,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Territorial claims in Antarctica\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-Dgj6o\" src=\"https://datawrapper.dwcdn.net/Dgj6o/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"658\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Territorial claims in Antarctica\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-Dgj6o\" src=\"https://datawrapper.dwcdn.net/Dgj6o/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"658\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:658px\" id=\"datawrapper-vis-Dgj6o\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Dgj6o/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Dgj6o\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Dgj6o/full.png\" alt=\"Territorial claims in Antarctica (Choropleth map)\" /></noscript></div>"
+            },
+            "chart-height": 650,
+            "embed-heights": {
+              "100": 613,
+              "200": 588,
+              "300": 563,
+              "400": 563,
+              "500": 563,
+              "700": 563,
+              "800": 563,
+              "900": 563,
+              "1000": 563
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Territorial claims in Antarctica",
+        "publicId": "Dgj6o",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "Dgj6o",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:43:13.000Z",
+        "lastModifiedAt": "2026-09-28T06:22:13.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "ID;Value\nArgentine - Chile - UK;26\nAustralia;45\nNew Zealand;76\nChile;29\nNorway;40\nFrance;86\nunclaimed;45\nArgentine - UK;33\nChile - Argentina;81\nUK;87\n"
+}

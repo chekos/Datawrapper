@@ -96,7 +96,7 @@ uv run python scripts/capture_sample.py CHART_ID FOLDER NAME
 Name each sample after what the chart shows, in lower case with dashes (`nuclear-power`);
 the dry run prints the chart's title so you can choose the name before you capture. The CSV
 is saved with plain line endings and a final newline.
-`FOLDER` is the class name in lower snake case without "Chart" or "Plot" (a class
+`FOLDER` is the class name in lower snake case without "Chart", "Plot" or "Map" (a class
 called `GroupedBarChart` uses `grouped_bar`); the script warns that it is a new folder. The script removes
 account identifiers, writes `<name>.json` and `<name>.csv`, and adds the sample to
 `tests/samples/manifest.json` with its source link. The saved JSON is a document of the

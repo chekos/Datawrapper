@@ -186,6 +186,7 @@ LIBRARY_ONLY_COUNTS = {
     "DualAxisChart": 5,
     "WaterfallChart": 5,
     "TableChart": 4,
+    "ChoroplethMap": 4,
 }
 
 

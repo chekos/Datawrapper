@@ -1,0 +1,382 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "code": {
+                "type": "text"
+              },
+              "country": [],
+              "internet usage": {
+                "type": "number"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Our World in Data",
+            "source-url": "https://ourworldindata.org/internet",
+            "intro": "2015 survey estimating the share of the populations who has used the Internet in \"the last 3 months\" (via a computer, mobile phone, personal digital assistant, games machine, digital TV etc.). The bigger the square, the bigger the population of a country.",
+            "byline": "Lisa Charlotte Rost, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "labels": {
+              "max": 1,
+              "type": "places",
+              "places": [],
+              "enabled": false
+            },
+            "layers": {},
+            "basemap": "worldmap-square",
+            "legends": {
+              "color": {
+                "size": 290,
+                "title": "",
+                "labels": "ruler",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "above",
+                "hideItems": [],
+                "interactive": true,
+                "labelCenter": "medium",
+                "labelFormat": "0%",
+                "orientation": "horizontal",
+                "customLabels": [
+                  "Group A",
+                  "Group B",
+                  "Group C",
+                  "Group D",
+                  "Group E"
+                ],
+                "titleEnabled": false
+              },
+              "pattern": {
+                "size": 170,
+                "title": "",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "above",
+                "interactive": false,
+                "orientation": "horizontal",
+                "titleEnabled": false,
+                "useColorLegendPosition": true
+              },
+              "combined": {
+                "orientation": "horizontal"
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left",
+              "innerBorders": false
+            },
+            "tooltip": {
+              "body": "<big><b>{{ internet_usage }}%</b></big><br> \nof individuals used<br>\nthe internet in 2015.",
+              "title": "{{ country }}",
+              "sticky": true,
+              "enabled": true,
+              "migrated": true
+            },
+            "patterns": {
+              "map": {},
+              "order": [],
+              "enabled": false,
+              "opacity": 50,
+              "colorType": "auto-contrast"
+            },
+            "zoomable": true,
+            "map-align": "right",
+            "colorscale": {
+              "map": {},
+              "mode": "discrete",
+              "stops": "pretty",
+              "colors": [
+                {
+                  "color": "#c13e2e",
+                  "position": 0
+                },
+                {
+                  "color": "#fb8171",
+                  "position": 0.25
+                },
+                {
+                  "color": "#e9e0c8",
+                  "position": 0.5
+                },
+                {
+                  "color": "#7cb5c0",
+                  "position": 0.75
+                },
+                {
+                  "color": "#00768d",
+                  "position": 1
+                }
+              ],
+              "palette": 0,
+              "rangeMax": 98.32360965,
+              "rangeMin": 1.083733116,
+              "stopCount": 5,
+              "customStops": [
+                null,
+                20,
+                40,
+                60,
+                80,
+                null,
+                98.32,
+                null,
+                ""
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "quantiles-5",
+              "categoryLabels": {}
+            },
+            "max-height": 650,
+            "map-padding": 0,
+            "map-key-attr": "id",
+            "map-key-auto": false,
+            "map-type-set": "true",
+            "map-key-stops": "",
+            "chart-type-set": true,
+            "max-map-height": 424,
+            "min-label-zoom": "1.9",
+            "zoom-button-pos": "bl",
+            "map-label-format": "0,0.[00]",
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 42,
+                "dy": -49,
+                "id": "1c1c1c1c1c",
+                "bold": false,
+                "size": 14,
+                "text": "Brazil",
+                "align": "tl",
+                "width": 5.284090909090908,
+                "italic": false,
+                "position": {
+                  "x": -60.64738520519011,
+                  "y": -28.74578071610658
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveRight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "1d1d1d1d1d",
+                "bold": true,
+                "size": 13,
+                "text": "U.S.",
+                "align": "mc",
+                "width": 9.73913043478261,
+                "italic": false,
+                "position": {
+                  "x": -68.49899288567087,
+                  "y": 18.34791792777957
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "1e1e1e1e1e",
+                "bold": true,
+                "size": 13,
+                "text": "India",
+                "align": "mc",
+                "width": 20.52173913043478,
+                "italic": false,
+                "position": {
+                  "x": 45.05406303927597,
+                  "y": -11.804588447771286
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "1f1f1f1f1f",
+                "bold": true,
+                "size": 13,
+                "text": "China",
+                "align": "mc",
+                "width": 20.869565217391305,
+                "italic": false,
+                "position": {
+                  "x": 60.1303162270514,
+                  "y": 26.68797288271917
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "range-annotations": [],
+            "hide-empty-regions": false,
+            "mapViewCropPadding": 10,
+            "avoid-label-overlap": true
+          },
+          "axes": {
+            "keys": "code",
+            "values": "internet usage"
+          },
+          "publish": {
+            "embed-width": 704,
+            "embed-height": 592,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "186",
+              "height": "153",
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 704,
+              "height": 577,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Share of people using the internet\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-TNscZ\" src=\"https://datawrapper.dwcdn.net/TNscZ/7/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"592\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Share of people using the internet\" aria-label=\"Choropleth map\" id=\"datawrapper-chart-TNscZ\" src=\"https://datawrapper.dwcdn.net/TNscZ/7/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"704\" height=\"592\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:592px\" id=\"datawrapper-vis-TNscZ\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/TNscZ/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-TNscZ\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/TNscZ/full.png\" alt=\"Share of people using the internet (Choropleth map)\" /></noscript></div>"
+            },
+            "chart-height": 459,
+            "embed-heights": {
+              "100": 806,
+              "200": 620,
+              "300": 561,
+              "400": 544,
+              "500": 502,
+              "700": 485,
+              "800": 485,
+              "900": 485,
+              "1000": 485
+            },
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Share of people using the internet",
+        "publicId": "TNscZ",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "TNscZ",
+        "type": "d3-maps-choropleth",
+        "lastEditStep": 5,
+        "publishedAt": "2021-02-22T10:00:19.000Z",
+        "publicVersion": 7,
+        "forkable": true,
+        "isFork": false,
+        "createdAt": "2020-09-30T13:51:53.000Z",
+        "lastModifiedAt": "2026-11-10T15:09:21.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "code;internet usage;country\nABW;88.66;Aruba\nAFG;8.26;Afghanistan\nAGO;12.40;Angola\nALB;63.25;Albania\nAND;96.91;Andorra\nARE;91.24;United Arab Emirates\nARG;69.40;Argentina\nARM;58.25;Armenia\nATG;65.20;Antigua and Barbuda\nAUS;84.56;Australia\nAUT;83.93;Austria\nAZE;77.00;Azerbaijan\nBDI;4.87;Burundi\nBEL;85.05;Belgium\nBEN;6.79;Benin\nBFA;11.39;Burkina Faso\nBGD;14.40;Bangladesh\nBGR;56.66;Bulgaria\nBHR;93.48;Bahrain\nBHS;78.00;Bahamas\nBIH;65.07;Bosnia and Herzegovina\nBLR;62.23;Belarus\nBLZ;41.59;Belize\nBMU;98.32;Bermuda\nBOL;45.10;Bolivia\nBRA;59.08;Brazil\nBRB;76.11;Barbados\nBRN;71.20;Brunei\nBTN;39.80;Bhutan\nBWA;27.50;Botswana\nCAF;4.56;Central African Republic\nCAN;88.47;Canada\nCHE;87.48;Switzerland\nCHL;64.29;Chile\nCHN;50.30;China\nCIV;21.00;Cote d'Ivoire\nCMR;20.68;Cameroon\nCOD;3.80;Democratic Republic of Congo\nCOG;7.62;Congo\nCOL;55.90;Colombia\nCOM;7.46;Comoros\nCPV;43.02;Cape Verde\nCRI;59.76;Costa Rica\nCUB;37.31;Cuba\nCYM;77.00;Cayman Islands\nCYP;71.72;Cyprus\nCZE;81.30;Czech Republic\nDEU;87.59;Germany\nDJI;11.92;Djibouti\nDMA;67.60;Dominica\nDNK;96.33;Denmark\nDOM;54.22;Dominican Republic\nDZA;38.20;Algeria\nECU;48.94;Ecuador\nEGY;37.82;Egypt\nERI;1.08;Eritrea\nESP;78.69;Spain\nEST;88.41;Estonia\nETH;11.60;Ethiopia\nFIN;92.65;Finland\nFJI;46.33;Fiji\nFRA;84.69;France\nFRO;94.20;Faeroe Islands\nFSM;31.50;Micronesia (country)\nGAB;23.50;Gabon\nGBR;92.00;United Kingdom\nGEO;47.57;Georgia\nGHA;23.48;Ghana\nGIN;4.70;Guinea\nGMB;17.12;Gambia\nGNB;3.54;Guinea-Bissau\nGNQ;21.32;Equatorial Guinea\nGRC;66.84;Greece\nGRD;53.81;Grenada\nGRL;67.60;Greenland\nGTM;27.10;Guatemala\nGUM;73.14;Guam\nGUY;38.20;Guyana\nHKG;84.95;Hong Kong\nHND;20.36;Honduras\nHRV;69.80;Croatia\nHTI;12.20;Haiti\nHUN;72.83;Hungary\nIDN;21.98;Indonesia\nIND;26.00;India\nIRL;80.12;Ireland\nIRN;45.33;Iran\nIRQ;17.22;Iraq\nISL;98.20;Iceland\nISR;77.35;Israel\nITA;65.57;Italy\nJAM;42.22;Jamaica\nJOR;53.40;Jordan\nJPN;91.06;Japan\nKAZ;70.83;Kazakhstan\nKEN;45.62;Kenya\nKGZ;30.25;Kyrgyzstan\nKHM;19.00;Cambodia\nKIR;13.00;Kiribati\nKNA;75.70;Saint Kitts and Nevis\nKOR;89.65;South Korea\nKWT;82.08;Kuwait\nLAO;18.20;Laos\nLBN;74.00;Lebanon\nLBR;5.90;Liberia\nLBY;19.02;Libya\nLCA;52.35;Saint Lucia\nLIE;96.64;Liechtenstein\nLKA;29.99;Sri Lanka\nLSO;16.07;Lesotho\nLTU;71.38;Lithuania\nLUX;97.33;Luxembourg\nLVA;79.20;Latvia\nMAC;77.60;Macao\nMAR;57.08;Morocco\nMCO;93.36;Monaco\nMDA;49.84;Moldova\nMDG;4.17;Madagascar\nMDV;54.46;Maldives\nMEX;57.43;Mexico\nMHL;19.28;Marshall Islands\nMKD;70.38;Macedonia\nMLI;10.34;Mali\nMLT;76.18;Malta\nMMR;21.80;Myanmar\nMNE;68.12;Montenegro\nMNG;21.44;Mongolia\nMOZ;9.00;Mozambique\nMRT;15.20;Mauritania\nMUS;50.14;Mauritius\nMWI;9.30;Malawi\nMYS;71.06;Malaysia\nNAM;22.31;Namibia\nNCL;74.00;New Caledonia\nNER;2.22;Niger\nNGA;47.44;Nigeria\nNIC;19.70;Nicaragua\nNLD;93.10;Netherlands\nNOR;96.81;Norway\nNPL;17.58;Nepal\nNZL;88.22;New Zealand\nOMN;74.17;Oman\nOWID_WRL;43.90;World\nPAK;18.00;Pakistan\nPAN;51.21;Panama\nPER;40.90;Peru\nPHL;40.70;Philippines\nPNG;7.90;Papua New Guinea\nPOL;68.00;Poland\nPRI;79.47;Puerto Rico\nPRT;68.63;Portugal\nPRY;48.44;Paraguay\nPSE;57.42;Palestine\nPYF;64.56;French Polynesia\nQAT;92.88;Qatar\nROU;55.76;Romania\nRUS;70.10;Russia\nRWA;18.00;Rwanda\nSAU;69.62;Saudi Arabia\nSDN;26.61;Sudan\nSEN;21.69;Senegal\nSGP;82.10;Singapore\nSLB;10.00;Solomon Islands\nSLE;2.50;Sierra Leone\nSLV;26.92;El Salvador\nSOM;1.76;Somalia\nSRB;65.32;Serbia\nSSD;17.93;South Sudan\nSTP;25.82;Sao Tome and Principe\nSUR;42.76;Suriname\nSVK;77.63;Slovakia\nSVN;73.10;Slovenia\nSWE;90.61;Sweden\nSWZ;30.38;Swaziland\nSYC;58.12;Seychelles\nSYR;29.98;Syria\nTCD;2.70;Chad\nTGO;7.12;Togo\nTHA;39.32;Thailand\nTJK;18.98;Tajikistan\nTKM;15.00;Turkmenistan\nTLS;13.40;Timor\nTON;45.00;Tonga\nTTO;69.20;Trinidad and Tobago\nTUN;48.52;Tunisia\nTUR;53.74;Turkey\nTUV;42.70;Tuvalu\nTZA;5.36;Tanzania\nUGA;19.22;Uganda\nUKR;48.88;Ukraine\nURY;64.60;Uruguay\nUSA;74.45;United States\nUZB;42.80;Uzbekistan\nVCT;51.77;Saint Vincent and the Grenadines\nVEN;61.87;Venezuela\nVIR;54.84;United States Virgin Islands\nVNM;52.72;Vietnam\nVUT;22.35;Vanuatu\nWSM;25.41;Samoa\nYEM;25.10;Yemen\nZAF;51.92;South Africa\nZMB;21.00;Zambia\nZWE;16.36;Zimbabwe\n"
+}
