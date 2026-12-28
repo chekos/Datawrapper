@@ -227,12 +227,12 @@ class TestColumnChartGet:
             assert chart.bar_padding == 30
             assert chart.y_grid_format == "+1a"
 
-    def test_get_unemployment_sample(self):
-        """Test get() with unemployment.json sample data."""
+    def test_get_working_hours_sample(self):
+        """Test get() with working-hours.json sample data."""
         # Load sample data
-        sample_json = load_sample_json("unemployment.json")
+        sample_json = load_sample_json("working-hours.json")
         chart_metadata = sample_json["chart"]["crdt"]["data"]
-        sample_csv = load_sample_csv("unemployment.csv")
+        sample_csv = load_sample_csv("working-hours.csv")
 
         mock_client = Mock()
         mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"

@@ -51,7 +51,7 @@ change is committed.
 | Chart export | Width sent as the height | `TestExportPNG::test_export_png_with_all_parameters` (`'800' == '600'`) |
 | Chart export | Color `mode` ignored | `TestExportHeightUnitMode::test_png_mode_default_and_override` |
 | Chart export | `inch` rejected as a unit | Not caught at first. Added the `inch` case to `TestExportHeightUnitMode::test_unit_default_and_override`; now fails with `Invalid unit: inch` |
-| Chart serialize | Chart language ignored | `test_roundtrip_samples.py::test_sample_survives_round_trip[column-unemployment]` |
+| Chart serialize | Chart language ignored | `test_roundtrip_samples.py::test_sample_survives_round_trip[column-working-hours]` |
 | Chart serialize | Theme written only when empty | `test_base_serialization.py::test_base_chart_serialization_includes_root_metadata` and 3 more |
 | Chart deserialize | `get()` forgot to set `chart_id` | `test_chart_get_method.py::TestBaseChartGet::test_get_client_creation` and 3 more |
 | Chart deserialize | `get()` skipped the chart-type check | `TestChartGetIntegration::test_chart_type_mismatch_error` |

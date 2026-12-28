@@ -111,7 +111,7 @@ def test_roundtrip_preserves_number_formatting():
 
 def test_roundtrip_keeps_unmodeled_publish_blocks():
     """Publish blocks BaseChart does not model are kept, not replaced wholesale."""
-    api_response = load_sample(SAMPLES_DIR / "column" / "unemployment.json")
+    api_response = load_sample(SAMPLES_DIR / "column" / "working-hours.json")
     assert "edit-in-datawrapper" in api_response["metadata"]["publish"]["blocks"]
 
     blocks = roundtrip(BaseChart, api_response)["publish"]["blocks"]

@@ -24,7 +24,7 @@ EXERCISES = (
 
 # How many samples have no recorded source. This number may only go DOWN:
 # when you find where a sample came from, fill in its source and lower it.
-NOT_RECORDED_COUNT = 31
+NOT_RECORDED_COUNT = 30
 
 entries = json.loads((SAMPLES / "manifest.json").read_text(encoding="utf-8"))["samples"]
 

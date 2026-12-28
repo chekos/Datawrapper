@@ -535,13 +535,13 @@
       }
     },
     {
-      "path": "column/unemployment.json",
+      "path": "column/working-hours.json",
       "type": "column-chart",
-      "source": "not recorded (captured before the manifest existed)",
-      "source_url": null,
-      "version": null,
-      "captured": null,
-      "rows": 57,
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/1kvHa/2/",
+      "version": 2,
+      "captured": "2026-12-28",
+      "rows": 6,
       "exercises": {
         "text_annotations": 0,
         "range_annotations": 0,
