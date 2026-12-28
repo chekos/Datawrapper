@@ -75,6 +75,12 @@ from .models.arrow_markers import (
 )
 from .models.colors import ColorStop
 from .models.locator import MapLayers, MapView
+from .models.locator_inset import (
+    HighlightedRegion,
+    InsetBoundary,
+    LocatorInset,
+    RegionHighlight,
+)
 from .models.locator_key import (
     CustomIcon,
     LocatorKey,
@@ -217,7 +223,9 @@ __all__ = (
     "GridLabelPosition",
     "GroupedBarChart",
     "GroupedColumnChart",
+    "HighlightedRegion",
     "IconText",
+    "InsetBoundary",
     "Line",
     "LineChart",
     "LineDash",
@@ -226,6 +234,7 @@ __all__ = (
     "LineSymbol",
     "LineValueLabel",
     "LineWidth",
+    "LocatorInset",
     "LocatorKey",
     "LocatorKeyItem",
     "LocatorMap",
@@ -279,6 +288,7 @@ __all__ = (
     "RangeAnnotation",
     "RangePattern",
     "RangePlot",
+    "RegionHighlight",
     "RegionReport",
     "RegressionMethod",
     "ReplaceFlagsType",

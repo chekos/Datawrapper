@@ -42,11 +42,15 @@ from datawrapper import (
 from datawrapper.charts import (
     AreaChart,
     CustomIcon,
+    HighlightedRegion,
+    InsetBoundary,
+    LocatorInset,
     LocatorKey,
     LocatorKeyItem,
     LocatorMap,
     MapLayers,
     MapView,
+    RegionHighlight,
     ScatterCustomLine,
 )
 from datawrapper.charts.arrow import (
@@ -336,6 +340,12 @@ CLASS_VALUE_OVERRIDES[("LocatorMap", "key")] = LocatorKey(
             highlight=False,
         )
     ],
+)
+CLASS_VALUE_OVERRIDES[("LocatorMap", "inset")] = LocatorInset(
+    enabled=True, bounds=InsetBoundary(name="Oslo")
+)
+CLASS_VALUE_OVERRIDES[("LocatorMap", "highlight")] = RegionHighlight(
+    enabled=True, region=HighlightedRegion(name="Oslo")
 )
 CLASS_VALUE_OVERRIDES[("LocatorMap", "custom_icons")] = [CustomIcon(id="a", path="M0z")]
 for _name in ("stored_markers", "highlighted_series", "highlighted_values"):

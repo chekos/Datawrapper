@@ -655,6 +655,22 @@ For practical workflow guidance, examples, and migration notes, see the
    :members:
    :show-inheritance:
 
+.. autoclass:: datawrapper.HighlightedRegion
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.InsetBoundary
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.LocatorInset
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.RegionHighlight
+   :members:
+   :show-inheritance:
+
 .. autoclass:: datawrapper.OtherMarker
    :members:
    :show-inheritance:

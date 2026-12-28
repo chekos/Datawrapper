@@ -185,6 +185,25 @@ A point entry with no `icon` gets a circle, and an arrow entry with no `icon_nam
 thin arrow. `custom_icons` lists `CustomIcon`
 shapes of your own for the editor to offer.
 
+## The inset map
+
+A `LocatorInset` puts a small map in a corner to show where the main one is.
+
+```python
+import datawrapper as dw
+
+chart = dw.LocatorMap(
+    title="Where the march went",
+    inset=dw.LocatorInset(enabled=True, kind="globe", position="top-right", size=150),
+)
+```
+
+`kind="boundary"` outlines a region given as `bounds`, an `InsetBoundary` with
+OpenStreetMap's values. The library does not look regions up. The simplest way to
+get one is to pick the region in Datawrapper's editor, load the map, and reuse its
+`chart.inset.bounds`. `kind="custom"` is for a shape imported in the editor, which
+the library cannot upload.
+
 ## Key settings
 
 - `view` is a `MapView`: `longitude`, `latitude`, `zoom`, `pitch` (tilt), `bearing`
