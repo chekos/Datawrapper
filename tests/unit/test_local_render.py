@@ -18,6 +18,7 @@ spec.loader.exec_module(tool)
 
 EXAMPLE = SCRIPTS / "examples" / "local_cases_table.json"
 MAP_EXAMPLE = SCRIPTS / "examples" / "local_cases_map.json"
+SYMBOL_EXAMPLE = SCRIPTS / "examples" / "local_cases_symbol_map.json"
 BASEMAP_URL = "../../lib/basemaps/us-states.abc123.json"
 
 
@@ -151,6 +152,18 @@ class TestCaseFile:
         assert loaded.column_format["Rate"] == {"type": "number"}
         assert loaded.settings("crop")["mapView"] == "crop"
         assert loaded.compare_with["crop, hide empty"] == "crop"
+
+    def test_the_symbol_map_example_needs_no_embed_chart(self):
+        loaded = tool.CaseFile.from_path(SYMBOL_EXAMPLE)
+        assert tool.pick_embed_chart(None, loaded.chart_type) == "twPGo"
+        assert loaded.axes == {
+            "lat": "lat",
+            "lon": "lon",
+            "area": "Population",
+            "values": "Change",
+        }
+        assert loaded.settings("arrows")["symbol-shape"] == "arrow"
+        assert loaded.settings("clusters")["clustering"]["enabled"] is True
 
     @pytest.mark.parametrize(
         ("overrides", "message"),
