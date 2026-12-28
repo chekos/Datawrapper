@@ -567,6 +567,10 @@ class SymbolMap(MapBase):
                 for row in rows
             ],
             negatives_drawn=self.symbol_shape == "arrow",
+            sizes_are_numbers=any(
+                entry.column == self.size_column and entry.type == "number"
+                for entry in formats
+            ),
         )
         if not check_bounds:
             report = check.run()

@@ -108,6 +108,8 @@ class PointCheck:
         rows: The latitude, longitude and size of each row, as written. The size
             is ``None`` when sizes are not to be checked.
         negatives_drawn: Whether sizes below zero are drawn, as on arrow maps.
+        sizes_are_numbers: Whether the size column is declared as numbers, so
+            Datawrapper cannot take it for text.
 
     Examples:
         >>> PointCheck([("59.9", "10.7", "0")]).run().hidden_sizes
@@ -116,6 +118,7 @@ class PointCheck:
 
     rows: Sequence[tuple[str, str, str | None]]
     negatives_drawn: bool = False
+    sizes_are_numbers: bool = False
 
     def run(
         self, client: Datawrapper | None = None, basemap: str | None = None
@@ -157,7 +160,8 @@ class PointCheck:
                 hidden.append(number)
         sizes_reason: str | None = None
         written = [size for *_, size in self.rows if size and size.strip()]
-        if written and all(read_size_cell(size) is None for size in written):
+        unread = all(read_size_cell(size) is None for size in written)
+        if written and unread and not self.sizes_are_numbers:
             hidden = []
             sizes_reason = (
                 "no size is a plain number or percentage, so Datawrapper likely reads "

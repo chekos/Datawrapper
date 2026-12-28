@@ -49,3 +49,19 @@ def test_a_column_set_to_text_is_not_checked() -> None:
 
     assert report.hidden_sizes == []
     assert report.cannot_check_sizes
+
+
+def test_a_column_set_to_numbers_keeps_its_unreadable_sizes() -> None:
+    """Datawrapper cannot take a declared number column for text."""
+    chart = SymbolMap(
+        data=[{"lat": 59.9, "lon": 10.7, "size": "n/a"}],
+        latitude_column="lat",
+        longitude_column="lon",
+        size_column="size",
+        transformations={"column-format": [{"column": "size", "type": "number"}]},
+    )
+
+    report = chart.check_points()
+
+    assert report.hidden_sizes == [1]
+    assert report.cannot_check_sizes is None
