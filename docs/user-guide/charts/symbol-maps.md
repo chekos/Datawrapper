@@ -30,6 +30,54 @@ chart = dw.SymbolMap(
 chart.create()
 ```
 
+## A detailed example
+
+Stepped colors for the change and sizes for the population, with both legends,
+an outline, a tooltip and a map cropped to the cities, with room around them:
+
+```python
+import pandas as pd
+
+from datawrapper import (
+    MapColorLegend,
+    MapColorScale,
+    MapSizeLegend,
+    MapSymbolStroke,
+    SymbolMap,
+)
+
+cities = pd.DataFrame(
+    {
+        "city": ["Boston", "Hartford", "Providence", "Portland", "Burlington"],
+        "lat": [42.36, 41.76, 41.82, 43.66, 44.48],
+        "lon": [-71.06, -72.68, -71.41, -70.26, -73.21],
+        "population": [654, 121, 190, 68, 45],
+        "change": [1.2, -0.4, 0.8, 2.5, 3.1],
+    }
+)
+
+chart = SymbolMap(
+    title="Cities of New England",
+    data=cities,
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    size_column="population",
+    color_column="change",
+    max_size=40,
+    symbol_opacity=0.9,
+    symbol_stroke=MapSymbolStroke(color="#ffffff", opacity=1),
+    color_scale=MapColorScale(colors=["#f0f9e8", "#254b8c"], custom_stops=[0, 1, 2]),
+    color_legend=MapColorLegend(title="Change, in percent", position="above"),
+    size_legend=MapSizeLegend(title="People, in thousands", position="above"),
+    tooltip_title="{{ city }}",
+    tooltip_body="{{ population }} thousand people",
+    map_view="crop",
+    crop_padding=50,
+)
+print(chart.check_points().unreadable_coordinates)
+```
+
 ## The data
 
 One row is one place. It needs a latitude and a longitude, as numbers in two columns. Any other columns can size or color the symbols, or fill in tooltips.

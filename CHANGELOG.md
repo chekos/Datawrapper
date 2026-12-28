@@ -50,6 +50,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `MapClustering` and `MapClusterTooltip` set up clustering.
   It also takes place labels, an inset map and a reader search box (`MapSearch`).
   `check_points()` lists the rows of the data that will not be drawn.
+  Settings with no known effect that maps save also have fields.
 
   A symbol map saved with Datawrapper's older settings (radii, cluster settings,
   color key) has them converted when it is loaded, as Datawrapper does when it

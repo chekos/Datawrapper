@@ -26,7 +26,13 @@ from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
 from .models.colors import FROM_DATAWRAPPER
-from .models.kept_settings import KeptSetting, read_amount, read_flag, read_text
+from .models.kept_settings import (
+    KeptSetting,
+    read_amount,
+    read_flag,
+    read_object,
+    read_text,
+)
 from .models.maps import (
     MapColorLegend,
     MapColorScale,
@@ -196,6 +202,9 @@ class MapBase(BaseChart):
         ),
         "uploaded_extent_padding": KeptSetting(
             read_flag, ("layers", "extent", "padding")
+        ),
+        "uploaded_extent_exclude": KeptSetting(
+            read_object, ("layers", "extent", "exclude")
         ),
         "uploaded_inner_borders": KeptSetting(read_text, ("layers", "innerborders")),
         "chart_type_set": KeptSetting(read_flag, ("chart-type-set",)),
@@ -422,6 +431,12 @@ class MapBase(BaseChart):
         default=None,
         alias="uploaded-extent-padding",
         description="Saved as layers.extent.padding. No effect is known",
+    )
+    #: Parts of a base map left out when framing it
+    uploaded_extent_exclude: JsonObject | None = Field(
+        default=None,
+        alias="uploaded-extent-exclude",
+        description="Saved as layers.extent.exclude. No effect is known",
     )
     #: The layer of an uploaded base map to draw as borders inside it
     uploaded_inner_borders: str | None = Field(
