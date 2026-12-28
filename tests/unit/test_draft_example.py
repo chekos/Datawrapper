@@ -114,6 +114,16 @@ def test_leaves_out_settings_that_change_nothing():
     assert "time=" not in draft("table/art-museums")
 
 
+def test_leaves_out_what_datawrapper_starts_with():
+    table = draft("table/nintendo-consoles")
+    place_labels = draft("symbol/asian-cities")
+
+    for setting in ("alignment_vertical=", "sortable=True", "flag_style="):
+        assert setting not in table
+    assert "mini_chart=dw.MiniColumn(" in table
+    assert "inverted=False" not in place_labels
+
+
 def test_writes_the_file_and_will_not_replace_it(tmp_path, capsys):
     path = tmp_path / "area" / "tate.py"
     assert draft_example.main(["area/tate"], examples=tmp_path) == 0

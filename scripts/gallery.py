@@ -66,6 +66,13 @@ TECHNIQUES = (
     "custom lines",
     "log scale",
     "totals",
+    "heatmap",
+    "mini charts",
+    "search box",
+    "place labels",
+    "inset map",
+    "clusters",
+    "patterns",
 )
 """The only values a ``Shows:`` line may hold."""
 

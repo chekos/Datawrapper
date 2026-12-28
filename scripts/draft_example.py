@@ -58,6 +58,37 @@ EDIT_HISTORY = frozenset(
 )
 """Fields inside settings that record edits and uploads, not how a chart looks."""
 
+STARTING_VALUES: dict[type[BaseModel], dict[str, object]] = {
+    dw.TableColumn: {
+        "alignment": "auto",
+        "alignment_vertical": "middle",
+        "use_category_colors": False,
+        "flag_style": "1x1",
+        "min_width": 30.0,
+        "replace_flags": False,
+        "show_on_desktop": True,
+        "show_on_mobile": True,
+        "sortable": True,
+    },
+    dw.TableTextStyle: {
+        "bold": False,
+        "italic": False,
+        "underline": False,
+        "font_size": 1.0,
+    },
+    dw.MapPlaceLabel: {"inverted": False},
+    dw.MapColorLegend: {
+        "labels": "ranges",
+        "offset_x": 0.0,
+        "offset_y": 0.0,
+        "orientation": "horizontal",
+        "reverse": False,
+    },
+    dw.MapColorScale: {"category_palette": 0},
+}
+"""What Datawrapper draws when these settings are left out, so a draft leaves them out.
+The text style is only that of a table's columns. Its header starts out bold."""
+
 COLUMN_LISTS = ("changes", "column_format", "columns", "transformations")
 """Fields that are trimmed by hand, so they are never put back whole."""
 
@@ -256,6 +287,7 @@ class CodeWriter:
         """
         chosen: dict[str, Any] = {}
         refused: set[str] = set()
+        model = self._without_starting_values(model)
         for name, info in type(model).model_fields.items():
             if name in skip or info.exclude:
                 continue
@@ -282,6 +314,45 @@ class CodeWriter:
             chosen[name] = value
         return chosen | self._switched_on_by_others(model, chosen, skip | refused)
 
+    def _without_starting_values(self, model: BaseModel) -> BaseModel:
+        """Empty the settings that say what Datawrapper would do anyway.
+
+        Args:
+            model: A chart or one of its settings objects.
+
+        Returns:
+            A copy without those settings, or ``model`` if it has none.
+
+        Example:
+            >>> column = dw.TableColumn(column="Year", sortable=True)
+            >>> CodeWriter(chart)._without_starting_values(column)  # doctest: +SKIP
+            TableColumn(column='Year', sortable=None, ...)
+        """
+        starts = STARTING_VALUES.get(type(model), {})
+        if isinstance(model, dw.TableTextStyle):
+            return model
+        empty: dict[str, Any] = {
+            name: None
+            for name, start in starts.items()
+            if getattr(model, name) == start
+        }
+        if isinstance(model, dw.TableColumn):
+            if not model.fixed_width:
+                empty |= dict.fromkeys(("fixed_width", "width", "min_width"))
+            if model.border_left in (None, "none"):
+                empty |= dict.fromkeys(("border_left", "border_left_color"))
+            plain = STARTING_VALUES[dw.TableTextStyle].items()
+            empty["style"] = model.style.model_copy(
+                update={k: None for k, v in plain if getattr(model.style, k) == v}
+            )
+        if isinstance(model, dw.MapColorLegend) and model.labels != "custom":
+            empty |= dict.fromkeys(("label_min", "label_center", "label_max"))
+        if isinstance(model, dw.MapColorScale):
+            smooth = model.mode in (None, "continuous")
+            unused = ("stops", "stop_count") if smooth else ("interpolation",)
+            empty |= dict.fromkeys(unused)
+        return model.model_copy(update=empty) if empty else model
+
     def _changes_nothing(self, name: str, value: object, default: object) -> bool:
         """Say whether a value that is not the default still has no effect.
 
@@ -299,8 +370,9 @@ class CodeWriter:
         """
         if default == "" and isinstance(value, str):
             return not value.strip()
-        if default is None and value in ([], ["", ""]):
-            return True
+        if default is None and value in ("", [], {}, ["", ""]):
+            # A blank legend label is not the same as none: that would say "medium".
+            return not name.startswith("label_")
         if (name, value) in (("ignored", False), ("number_format", "auto")):
             return True
         in_order = list(range(len(self.columns)))

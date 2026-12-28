@@ -4,7 +4,9 @@ import copy
 import sys
 from functools import cache
 from pathlib import Path
+from types import SimpleNamespace
 
+import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -175,3 +177,71 @@ def test_an_emptied_edit_brings_back_the_uploaded_cell(value, shown):
     settings = {"data": {"changes": [{"row": 1, "column": 1, "value": value}]}}
 
     assert gallery_differences._table(chart, settings)[1][1] == shown
+
+
+@pytest.mark.parametrize("empty", [None, float("nan"), pd.NA, pd.NaT])
+def test_every_kind_of_empty_cell_is_the_same(empty):
+    assert gallery_differences._table_differences([["A"], [empty]], [["A"], [""]]) == {}
+
+
+@pytest.mark.parametrize(
+    ("setting", "was", "now", "expected"),
+    [
+        ("visualize.columns.Year.sortable", True, None, True),
+        ("visualize.columns.Year.sortable", None, True, True),
+        ("visualize.columns.Year.sortable", False, None, False),
+        ("visualize.columns.Year.sortable", True, False, False),
+        ("visualize.columns.Year.alignment", "right", None, False),
+        ("visualize.header.style.bold", False, None, False),
+        ("visualize.legends.color.reverse", True, None, False),
+    ],
+)
+def test_leaving_out_what_datawrapper_starts_with_is_fine(setting, was, now, expected):
+    assert gallery_differences._is_starting_value(setting, was, now) is expected
+
+
+def table_columns(**columns):
+    """Give what is left of a table's column settings, for data with a column A."""
+    chart = SimpleNamespace(data=pd.DataFrame({"A": [1]}))
+    settings = {"visualize": {"columns": columns}}
+    gallery_differences._drop_unused_table_parts(settings, chart)
+    return settings["visualize"]["columns"]
+
+
+def test_column_settings_that_do_nothing_are_not_compared():
+    loose = {"fixedWidth": False, "width": 0.2, "borderLeft": "none", "minWidth": 30}
+
+    assert table_columns(A=loose, Gone={"sortable": False}) == {"A": {}}
+
+
+def test_column_settings_that_do_something_are_compared():
+    fixed = {"fixedWidth": True, "width": 0.2, "borderLeft": "1px"}
+    fixed["borderLeftColor"] = "#333333"
+
+    assert table_columns(A=dict(fixed)) == {"A": fixed}
+
+
+@pytest.mark.parametrize(
+    ("scale", "kept"),
+    [
+        ({"mode": "continuous", "stops": "custom", "interpolation": "natural-9"}, 2),
+        ({"mode": "discrete", "stops": "custom", "interpolation": "natural-9"}, 2),
+    ],
+)
+def test_only_the_color_steps_or_the_smooth_scale_are_compared(scale, kept):
+    settings = {"visualize": {"colorscale": scale}}
+    gallery_differences._drop_unused_map_parts(settings)
+
+    assert len(scale) == kept
+    assert ("stops" in scale) == (scale["mode"] == "discrete")
+
+
+@pytest.mark.parametrize("labels", ["ranges", "custom"])
+def test_words_in_the_color_key_only_count_when_shown(labels):
+    key = {"labels": labels, "labelMin": "low", "title": "", "titleEnabled": True}
+    gallery_differences._drop_unused_map_parts(
+        {"visualize": {"legends": {"color": key}}}
+    )
+
+    assert ("labelMin" in key) == (labels == "custom")
+    assert "titleEnabled" not in key
