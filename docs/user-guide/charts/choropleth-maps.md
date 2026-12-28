@@ -37,6 +37,8 @@ If the keys do not match the base map, Datawrapper draws a gray map and gives no
 
 On a new map the key column is sent as text, so codes with leading zeros, such as `01001`, are kept. Read such a column from your file as text too (for example `pd.read_csv(path, dtype={"fips": str})`), because a number cannot keep the zeros. To give the key column another format, list it in `transformations`.
 
+When you load a map with `get_chart()`, its data is saved back as written. A column holding text such as `20.50` is read as text, so convert it (for example with `pd.to_numeric`) before doing arithmetic.
+
 ## Key settings
 
 Every setting here is left to Datawrapper unless you set it.

@@ -1,5 +1,7 @@
 """Tests for :class:`datawrapper.ChoroplethMap`."""
 
+import csv
+import io
 from unittest.mock import Mock
 
 import pandas as pd
@@ -7,6 +9,7 @@ import pytest
 from pydantic import ValidationError
 
 import datawrapper as dw
+from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts.models.settings import JsonObject
 from tests.utils.roundtrip import build_chart, load_sample, round_trip, sample_names
 
@@ -347,3 +350,53 @@ def test_unknown_stored_choice_is_kept() -> None:
 def test_second_save_of_data_is_the_same(name: str) -> None:
     """Reading a saved map and saving again changes nothing."""
     assert round_trip(dw.ChoroplethMap, "choropleth", name).unstable() == {}
+
+
+def cells(text: str) -> list[list[str]]:
+    """Split chart data into rows of cells, whatever its delimiter.
+
+    A blank line counts as a row of empty cells.
+
+    Args:
+        text: The chart data.
+
+    Returns:
+        The rows, with the header first.
+
+    Examples:
+        >>> cells("a;b\\n\\n1;2\\n")
+        [['a', 'b'], ['', ''], ['1', '2']]
+    """
+    delimiter = ChartDataReader().guess_delimiter(text)
+    rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter))
+    return [row or [""] * len(rows[0]) for row in rows]
+
+
+@pytest.mark.parametrize("name", SAMPLES)
+def test_sample_data_is_saved_as_written(name: str) -> None:
+    """Every row and cell of a loaded map is uploaded as it was."""
+    chart, _ = load(name)
+    _, original = load_sample("choropleth", name)
+    data = chart.serialize_data()
+    assert data is not None
+    assert cells(data) == cells(original)
+
+
+def test_loaded_numeric_keys_survive_an_empty_cell() -> None:
+    """A row without a key does not turn ``36061`` into ``36061.0``."""
+    response, _ = load_sample("choropleth", "unemployment")
+    chart = build_chart(dw.ChoroplethMap, response, "fips,rate\n36061,1\n,2\n")
+    assert chart.serialize_data() == "fips,rate\n36061,1\n,2\n"
+
+
+@pytest.mark.parametrize("stored", ["full", None])
+def test_chosen_view_wins_on_a_loaded_map(stored: str | None) -> None:
+    """Asking for the full map is obeyed, even when it was the saved view."""
+    response, csv_data = load_sample("choropleth", "unemployment")
+    if stored is None:
+        del response["metadata"]["visualize"]["mapView"]
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.hide_empty_regions = True
+    chart.map_view = "full"
+    assert saved(chart)["mapView"] == "full"

@@ -5,9 +5,11 @@ Datawrapper base map from a table.
 """
 
 from collections.abc import Sequence
-from typing import Literal, Self, get_args
+from typing import ClassVar, Literal, Self, get_args
 
 from pydantic import ConfigDict, Field, PrivateAttr, field_validator
+
+from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
 from .models.settings import (
@@ -83,6 +85,9 @@ class ChoroplethMap(BaseChart):
     default. Settings the class has no field for, such as colors and legends,
     are kept as they are when a map is loaded and saved.
 
+    The data of a loaded map is kept as written, row by row and cell by cell, so
+    a column of numbers such as ``"20.50"`` is read as text.
+
     On a new map the key column is saved as text, so that leading zeros (as in
     ``01001``) are kept. Give the column another format in ``transformations``
     to change that.
@@ -122,6 +127,14 @@ class ChoroplethMap(BaseChart):
             ]
         },
     )
+
+    #: Keeps every row and cell, so that saving a loaded map never rewrites a
+    #: region key (a number column with an empty cell would turn "36061" into
+    #: "36061.0") or moves the rows that data corrections point at
+    data_reader: ClassVar[ChartDataReader] = ChartDataReader(exact=True)
+
+    #: Set once ``map_view`` is assigned, so a view you asked for is never changed
+    _view_assigned: bool = PrivateAttr(default=False)
 
     #: Set once this object has created its map, which stays a new map
     _created_here: bool = PrivateAttr(default=False)
@@ -325,6 +338,26 @@ class ChoroplethMap(BaseChart):
             for item in value
         ]
 
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a value, noting when ``map_view`` is chosen.
+
+        Args:
+            name: The name of the attribute.
+            value: The new value.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart = ChoroplethMap()
+            >>> chart.map_view = "full"
+            >>> chart._view_assigned
+            True
+        """
+        super().__setattr__(name, value)
+        if name == "map_view":
+            self._view_assigned = True
+
     def create(
         self, access_token: str | None = None, folder_id: int | None = None
     ) -> Self:
@@ -384,7 +417,8 @@ class ChoroplethMap(BaseChart):
         turned_on = self.hide_empty_regions and not stored.get_bool(
             "hide-empty-regions"
         )
-        if turned_on and self.map_view == stored.get("mapView"):
+        chosen = self._view_assigned and self.map_view is not None
+        if turned_on and not chosen and self.map_view == stored.get("mapView"):
             visualize["mapView"] = "crop"
 
         tooltip: JsonObject = {
