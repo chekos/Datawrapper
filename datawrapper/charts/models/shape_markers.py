@@ -21,6 +21,7 @@ from .marker_base import (
     MarkerPart,
     Position,
     check_position,
+    plain_values,
     read_json,
     setting,
 )
@@ -90,6 +91,47 @@ class ShapeMarker(DetailedMarker):
     exact_shape: bool | None = None
     #: The symbol the editor shows for the marker in its list
     icon: MarkerIcon | None = None
+
+    @field_validator("feature", "coordinates", mode="before")
+    @classmethod
+    def _make_plain(cls, value: object) -> object:
+        """Take tuples and numpy values, such as shapely's ``mapping()`` gives.
+
+        Args:
+            value: The shape or places being set.
+
+        Returns:
+            The same content as plain lists and numbers.
+
+        Examples:
+            >>> LineMarker._make_plain(((1, 2), (3, 4)))
+            [[1, 2], [3, 4]]
+        """
+        return plain_values(value)
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Change a field, refusing to take a shape away.
+
+        Args:
+            name: The field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If the value is not one the field takes, or it would
+                leave the marker with no shape.
+
+        Examples:
+            >>> route = LineMarker(coordinates=[(1, 2), (3, 4)])
+            >>> route.size = 2
+            >>> route.size
+            2.0
+        """
+        if name == "feature" and value is None and self.feature is not None:
+            raise ValueError("A shape needs `coordinates` or a GeoJSON `feature`.")
+        super().__setattr__(name, value)
 
     @field_validator("feature")
     @classmethod

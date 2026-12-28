@@ -128,6 +128,30 @@ class ArrowMarker(DetailedMarker):
     #: How the arrow bends
     curve: ArrowCurve | None = None
 
+    def __setattr__(self, name: str, value: object) -> None:
+        """Change a field, refusing to take an end away.
+
+        Args:
+            name: The field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If the value is not one the field takes, or it would
+                leave the arrow without a tail or a tip.
+
+        Examples:
+            >>> arrow = ArrowMarker(tail=(0, 0), tip=(1, 1))
+            >>> arrow.tip = (2, 2)
+            >>> arrow.tip
+            (2.0, 2.0)
+        """
+        if name in ("tail", "tip") and value is None and getattr(self, name):
+            raise ValueError("An arrow needs both `tail` and `tip`.")
+        super().__setattr__(name, value)
+
     @field_validator("tail", "tip")
     @classmethod
     def _check_end(cls, place: Position | None) -> Position | None:

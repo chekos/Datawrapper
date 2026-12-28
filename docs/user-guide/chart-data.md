@@ -134,7 +134,9 @@ A locator map has no table. Its data is a list of markers, which `get_chart()` g
 you as `chart.markers` (see [LocatorMap](charts/locator-maps.md)). Each is a `PointMarker`,
 `AreaMarker`, `LineMarker`, `ArrowMarker` or `MarkerGroup`, or an `OtherMarker` for a
 kind the library does not know. `update()` uploads
-the markers only if you changed them. To remove all of them, set `chart.markers = []`.
+the markers only if you changed them. To remove all of them, set `chart.markers = []`. If a map's marker file cannot be read,
+loading it warns and `markers` is empty. The file is left alone unless you set
+`chart.markers = []`, which replaces it.
 
 `BaseChart` also reads and saves a locator map. There `chart.data` is the text of the
 marker file (JSON), exactly as Datawrapper has it, and a table is refused. A map with

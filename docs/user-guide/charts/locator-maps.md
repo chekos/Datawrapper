@@ -198,11 +198,12 @@ chart = dw.LocatorMap(
 )
 ```
 
-`kind="boundary"` outlines a region given as `bounds`, an `InsetBoundary` with
-OpenStreetMap's values. The library does not look regions up. The simplest way to
-get one is to pick the region in Datawrapper's editor, load the map, and reuse its
-`chart.inset.bounds`. `kind="custom"` is for a shape imported in the editor, which
-the library cannot upload.
+A globe works from the library. A region's outline does not: a map that sets
+`kind="boundary"` with `bounds` through the API is published without the outline.
+Datawrapper keeps the outline's shape in a separate file that only its editor writes,
+so choose the region in Datawrapper's editor. A map you load keeps the `kind` and
+`bounds` it has. `kind="custom"` is for a shape imported in the editor, which the
+library cannot upload either.
 
 ## A detailed example
 

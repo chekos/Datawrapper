@@ -36,6 +36,24 @@ def read_list(reader: SettingsReader, key: str) -> list[JsonValue] | None:
     return None if value is None else list(value)
 
 
+def _wrap_longitude(value: float) -> float:
+    """Bring a longitude that has gone round the world back into range.
+
+    Args:
+        value: Degrees east, such as the -346 some saved circles hold.
+
+    Returns:
+        The same place from -180 to 180.
+
+    Examples:
+        >>> _wrap_longitude(-346.0)
+        14.0
+    """
+    if -180 <= value <= 180:
+        return value
+    return round((value + 180) % 360 - 180, 6)
+
+
 class MapView(SavedSection):
     """The part of the world a locator map shows.
 
@@ -200,7 +218,8 @@ class MapView(SavedSection):
     def around(cls, positions: Iterable[Position]) -> Self | None:
         """Make a view that shows every one of some places.
 
-        A little room is left around them. Places on both sides of the date line
+        A little room is left around them. A longitude saved past 180 or -180 is
+        brought back into that range. Places on both sides of the date line
         are not handled; set the view yourself for those.
 
         Args:
@@ -214,7 +233,7 @@ class MapView(SavedSection):
             >>> view.longitude, view.latitude, view.zoom
             (10.0, 59.9, 12.0)
         """
-        places = list(positions)
+        places = [(_wrap_longitude(p[0]), p[1]) for p in positions]
         if not places:
             return None
         west, east = min(p[0] for p in places), max(p[0] for p in places)

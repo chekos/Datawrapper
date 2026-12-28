@@ -112,7 +112,8 @@ def test_a_hand_made_update_does_not_empty_a_map():
 
 def test_an_unreadable_marker_file_is_not_replaced():
     metadata, _ = load_sample("locator", "amsterdam-sights")
-    chart = build_chart(LocatorMap, metadata, "not json")
+    with pytest.warns(UserWarning, match="could not be read"):
+        chart = build_chart(LocatorMap, metadata, "not json")
     assert chart.markers == []
     assert chart.serialize_data() == "not json"
     chart.markers = [OtherMarker(settings={"type": "x"})]
