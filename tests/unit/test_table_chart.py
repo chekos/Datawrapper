@@ -2,7 +2,6 @@
 
 import csv as csv_module
 import json
-import logging
 import warnings
 from copy import deepcopy
 from io import StringIO
@@ -660,28 +659,21 @@ def test_changing_one_column_leaves_every_other_setting(name):
     assert columns_saved(chart) == expected
 
 
-CLEAR: JsonObject = {"metadata": {"visualize": {"columns": None}}}
-CLEAR_ROWS: JsonObject = {"metadata": {"visualize": {"rows": None}}}
-CLEAR_BOTH: JsonObject = {"metadata": {"visualize": {"columns": None, "rows": None}}}
-
-
 def sent_requests() -> list[tuple[str, object]]:
     """Give the writing requests made, in order.
 
     Returns:
-        For each, its method and, for an update of settings, the saved columns
-        or the whole body when it only clears them.
+        For each, its method and, for an update of settings, the columns sent.
 
     Examples:
-        ``sent_requests()[0]`` is ``("PATCH", CLEAR)`` after clearing.
+        ``sent_requests()[0]`` is ``("PATCH", {"a": None})`` after removing a.
     """
     sent: list[tuple[str, object]] = []
     for call in responses.calls:
         method = str(call.request.method)
         if method == "PATCH":
             body = json.loads(call.request.body)
-            if body != CLEAR:
-                body = body["metadata"]["visualize"].get("columns", "no columns")
+            body = body["metadata"]["visualize"].get("columns", "no columns")
             sent.append((method, body))
         elif method != "GET":
             sent.append((method, None))
@@ -689,15 +681,14 @@ def sent_requests() -> list[tuple[str, object]]:
 
 
 @responses.activate
-def test_updating_a_loaded_table_clears_columns_first():
-    """A removed column: clear, send the columns whole, then upload the data."""
+def test_updating_a_loaded_table_nulls_a_removed_column():
+    """A removed column: one request with ``null`` for it, then the data."""
     serve({"columns": {"a": {"width": 0.3}, "b": {"width": 0.4}}}, "a,b\n1,2\n")
     chart = TableChart.get("abc12", access_token="test-token")
     del chart.columns[0]
     chart.update()
     assert sent_requests() == [
-        ("PATCH", CLEAR),
-        ("PATCH", {"b": {"width": 0.4}}),
+        ("PATCH", {"a": None, "b": {"width": 0.4}}),
         ("PUT", None),
     ]
 
@@ -712,34 +703,34 @@ def test_updating_a_loaded_table_clears_columns_first():
     ],
 )
 @responses.activate
-def test_nothing_is_cleared_when_nothing_saved_is_left_out(change):
+def test_nothing_is_nulled_when_nothing_saved_is_left_out(change):
     """Adding or changing settings needs only the one request."""
     serve({"columns": {"a": {"width": 0.3, "style": {"bold": True}}}}, "a,b\n1,2\n")
     chart = TableChart.get("abc12", access_token="test-token")
     change(chart)
     chart.update()
-    assert CLEAR not in [body for _, body in sent_requests()]
+    assert "null" not in json.dumps(patched()[0]["columns"])
     assert [method for method, _ in sent_requests()] == ["PATCH", "PUT"]
 
 
 @responses.activate
-def test_removing_a_setting_deep_inside_a_column_clears():
-    """A missing name at any depth needs a clear."""
+def test_removing_a_setting_deep_inside_a_column_nulls_it():
+    """A missing name at any depth is sent as ``null``."""
     serve({"columns": {"a": {"style": {"bold": True, "italic": True}}}}, "a\n1\n")
     chart = TableChart.get("abc12", access_token="test-token")
     chart.columns[0].style.italic = None
     chart.update()
-    assert sent_requests()[0] == ("PATCH", CLEAR)
+    assert patched()[0]["columns"]["a"]["style"] == {"bold": True, "italic": None}
 
 
 @responses.activate
-def test_removing_every_column_entry_clears_them():
-    """An empty list still clears what was saved."""
+def test_removing_every_column_entry_nulls_them():
+    """An empty list still removes what was saved."""
     serve({"columns": {"a": {"width": 0.3}}}, "a\n1\n")
     chart = TableChart.get("abc12", access_token="test-token")
     chart.columns.clear()
     chart.update()
-    assert sent_requests()[:2] == [("PATCH", CLEAR), ("PATCH", {})]
+    assert sent_requests()[0] == ("PATCH", {"a": None})
 
 
 @responses.activate
@@ -764,12 +755,12 @@ def test_a_hand_set_chart_id_without_columns_keeps_the_saved_ones():
 @responses.activate
 def test_a_hand_set_chart_id_with_columns_given_replaces_them(columns):
     """Giving the list, even an empty one, replaces what is saved."""
-    serve({}, "a\n1\n")
+    serve({"columns": {"z": {"width": 0.5}}}, "a\n1\n")
     chart = TableChart(columns=columns)
     chart.chart_id = "abc12"
     chart.update(access_token="test-token")
-    assert sent_requests()[0] == ("PATCH", CLEAR)
-    assert len(sent_requests()) == 2
+    assert [call.request.method for call in responses.calls] == ["GET", "PATCH"]
+    assert patched()[0]["columns"]["z"] is None
 
 
 @responses.activate
@@ -782,7 +773,7 @@ def test_columns_saved_by_create_can_be_removed():
     chart.create(access_token="test-token")
     chart.columns.clear()
     chart.update()
-    assert sent_requests()[-2:] == [("PATCH", CLEAR), ("PATCH", {})]
+    assert sent_requests()[-1] == ("PATCH", {"a": None})
 
 
 @responses.activate
@@ -837,82 +828,57 @@ def patched() -> list[JsonObject]:
     ]
 
 
-@pytest.mark.parametrize(
-    ("put_back", "said"),
-    [(200, "settings saved before were sent back"), (500, "may still be empty")],
-)
+@pytest.mark.parametrize("failure", [500, TimeoutError("slow")])
 @responses.activate
-def test_a_failed_save_after_a_clear_sends_the_old_settings_back(
-    put_back, said, caplog
-):
-    """One try to restore, and a warning that says how it went."""
-    answer_writes(200, 500, put_back)
+def test_a_failed_save_sends_nothing_more(failure):
+    """There is one request, so a failure leaves nothing half done to repair."""
+    answer_writes(failure)
     serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
     chart = TableChart.get("abc12", access_token="test-token")
     del chart.columns[0]
-    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
+    with pytest.raises((FailedRequestError, TimeoutError)):
         chart.update()
-    assert patched()[2:] == [{"columns": OLD_COLUMNS}]
-    assert said in caplog.text
-    assert ("PUT", None) not in sent_requests()
+    assert [method for method, _ in sent_requests()] == ["PATCH"]
 
 
 @responses.activate
-def test_a_failed_save_with_nothing_saved_before_warns(caplog):
-    """A fresh object has nothing to send back; calling again saves."""
-    answer_writes(200, 500)
-    serve({}, "a\n1\n")
-    chart = TableChart(columns=[TableColumn(column="a", sortable=False)])
+def test_a_failed_read_before_a_save_sends_nothing():
+    """Without knowing what is saved, nothing is written."""
+    responses.add(responses.GET, CHART_URL, status=500)
+    chart = TableChart(columns=[TableColumn(column="a")])
     chart.chart_id = "abc12"
-    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
+    with pytest.raises(FailedRequestError):
         chart.update(access_token="test-token")
-    assert "may still be empty" in caplog.text
-    assert len(patched()) == 2
-    chart.update(access_token="test-token")
-    assert patched()[-1]["columns"] == {"a": {"sortable": False}}
+    assert sent_requests() == []
 
 
 @responses.activate
-def test_the_call_after_a_failed_save_clears_again():
-    """A save that timed out may have been applied, so nothing is assumed."""
+def test_the_call_after_a_failed_save_reads_what_is_saved():
+    """A save that timed out may have been applied, so the chart is read again."""
     answer_writes(TimeoutError("slow"))
     serve({"columns": {"a": {}}}, "a,b\n1,2\n")
     chart = TableChart.get("abc12", access_token="test-token")
     chart.columns.append(TableColumn(column="b"))
     with pytest.raises(TimeoutError):
         chart.update()
+    applied = {"metadata": {"visualize": {"columns": {"a": {}, "b": {}}}}}
+    responses.replace(responses.GET, CHART_URL, json=applied)
     del chart.columns[1]
     chart.update()
-    assert patched()[1] == {"columns": None}
-
-
-@pytest.mark.parametrize("failure", [500, TimeoutError("slow")])
-@responses.activate
-def test_a_failed_clear_warns_and_sends_nothing_more(failure, caplog):
-    """The update stops, and the warning does not claim to know what happened."""
-    answer_writes(failure)
-    serve({}, "a\n1\n")
-    chart = TableChart(columns=[TableColumn(column="a")])
-    chart.chart_id = "abc12"
-    errors = (FailedRequestError, TimeoutError)
-    with caplog.at_level(logging.WARNING), pytest.raises(errors):
-        chart.update(access_token="test-token")
-    assert "may or may not have been cleared" in caplog.text
-    assert sent_requests() == [("PATCH", CLEAR)]
+    assert patched()[1]["columns"] == {"a": {}, "b": None}
 
 
 @responses.activate
-def test_a_failed_data_upload_leaves_the_new_settings(caplog):
+def test_a_failed_data_upload_leaves_the_new_settings():
     """Nothing is sent back and nothing claims the columns are gone."""
     responses.add(responses.PUT, f"{CHART_URL}/data", status=500)
     serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
     chart = TableChart.get("abc12", access_token="test-token")
     del chart.columns[0]
-    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
+    with pytest.raises(FailedRequestError):
         chart.update()
-    assert patched() == [{"columns": None}, patched()[1]]
-    assert patched()[1]["columns"] == {"b": {"width": 0.4}}
-    assert "cleared" not in caplog.text
+    assert len(patched()) == 1
+    assert patched()[0]["columns"] == {"a": None, "b": {"width": 0.4}}
 
 
 def test_a_saved_entry_that_is_not_a_dictionary_still_loads():
@@ -941,19 +907,17 @@ def written_rows() -> list[object]:
     """Give the settings sent by each writing request about rows, in order.
 
     Returns:
-        For each, its method and, for an update of settings, the whole body when
-        it only clears them, or else the saved rows.
+        For each, its method and, for an update of settings, the rows sent.
 
     Examples:
-        ``written_rows()[0]`` is ``("PATCH", CLEAR_ROWS)`` after clearing.
+        ``written_rows()[0]`` is ``("PATCH", {"row-0": None})`` after removing it.
     """
     sent: list[object] = []
     for call in responses.calls:
         method = str(call.request.method)
         if method == "PATCH":
             body = json.loads(call.request.body)
-            if body not in (CLEAR_ROWS, CLEAR_BOTH):
-                body = body["metadata"]["visualize"].get("rows", "no rows")
+            body = body["metadata"]["visualize"].get("rows", "no rows")
             sent.append((method, body))
         elif method != "GET":
             sent.append((method, None))
@@ -1136,26 +1100,30 @@ def test_a_saved_row_past_the_end_never_blocks():
 
 
 @responses.activate
-def test_updating_a_loaded_table_clears_rows_first():
-    """Clear, send the rows whole, then upload the data."""
+def test_updating_a_loaded_table_nulls_a_removed_row():
+    """One request with ``null`` for the row, then the data."""
     rows = {"row--1": {"sticky": False}, "row-0": {"sticky": True}}
     serve({"rows": {**rows, "row-1": {"sticky": True}}}, "a\n1\n2\n")
     chart = TableChart.get("abc12", access_token="test-token")
     del chart.rows[1]
     chart.update()
-    assert written_rows() == [("PATCH", CLEAR_ROWS), ("PATCH", rows), ("PUT", None)]
+    sent = written_rows()
+    assert [entry[0] for entry in sent] == ["PATCH", "PUT"]
+    assert sum(value is None for value in sent[0][1].values()) == 1
 
 
 @responses.activate
-def test_columns_and_rows_are_cleared_in_one_request():
-    """Both lists are cleared together, then sent together."""
+def test_columns_and_rows_are_nulled_in_one_request():
+    """Both lists lose their entries together."""
     serve({"columns": {"a": {}}, "rows": {"row-0": {}}}, "a\n1\n")
     chart = TableChart.get("abc12", access_token="test-token")
     chart.columns.clear()
     chart.rows.clear()
     chart.update()
-    assert written_rows() == [("PATCH", CLEAR_BOTH), ("PATCH", {}), ("PUT", None)]
-    assert last_sent()["columns"] == {}
+    assert [call.request.method for call in responses.calls][-2:] == ["PATCH", "PUT"]
+    assert patched() == [patched()[0]]
+    assert patched()[0]["columns"] == {"a": None}
+    assert patched()[0]["rows"] == {"row-0": None}
 
 
 @responses.activate
@@ -1177,7 +1145,7 @@ def test_rows_saved_by_create_can_be_removed():
     chart.create(access_token="test-token")
     chart.rows.clear()
     chart.update()
-    assert written_rows()[-2:] == [("PATCH", CLEAR_ROWS), ("PATCH", {})]
+    assert written_rows()[-1] == ("PATCH", {"row-0": None})
 
 
 @pytest.mark.parametrize(
@@ -1281,8 +1249,8 @@ def test_clearing_width_returns_the_column_to_automatic_width():
     chart.columns[0].width = None
     assert chart.columns[0].fixed_width is None
     chart.update()
-    assert patched() == [{"columns": None}, patched()[1]]
-    assert patched()[1]["columns"] == {"a": {}}
+    assert patched() == [patched()[0]]
+    assert patched()[0]["columns"] == {"a": {"width": None, "fixedWidth": None}}
 
 
 @pytest.mark.parametrize("width", [0.0, -0.1, 1.5, 25.0])
@@ -1350,31 +1318,14 @@ def test_a_switch_set_by_the_user_is_left_alone(when):
 
 
 @responses.activate
-def test_only_the_list_that_lost_something_is_cleared():
+def test_only_the_list_that_lost_something_is_nulled():
     """Removing a row leaves the column settings in place."""
     serve({"columns": {"a": {}}, "rows": {"row-0": {"sticky": True}}}, "a\n1\n")
     chart = TableChart.get("abc12", access_token="test-token")
     chart.rows.clear()
     chart.update()
-    assert patched()[0] == {"rows": None}
-
-
-@responses.activate
-def test_a_failed_save_sends_the_old_columns_and_rows_back(caplog):
-    """Both lists that were cleared are restored in one request."""
-    old: JsonObject = {
-        "columns": {"a": {"width": 0.3}},
-        "rows": {"row--1": {"sticky": False}, "row-0": {"sticky": True}},
-    }
-    answer_writes(200, 500, 200)
-    serve(old, "a\n1\n")
-    chart = TableChart.get("abc12", access_token="test-token")
-    chart.columns.clear()
-    chart.rows.clear()
-    with caplog.at_level(logging.WARNING), pytest.raises(FailedRequestError):
-        chart.update()
-    assert patched()[2] == old
-    assert "columns and rows settings were cleared" in caplog.text
+    assert patched()[0]["rows"] == {"row-0": None}
+    assert patched()[0]["columns"] == {"a": {}}
 
 
 @pytest.mark.parametrize(
@@ -1563,17 +1514,18 @@ def test_bar_settings_of_a_column_without_bars_stay():
 
 
 @responses.activate
-def test_removing_a_bar_clears_columns_first():
+def test_removing_a_bar_nulls_its_settings():
     """Leaving the settings out alone would keep the bars."""
     serve({"columns": {"a": {"showAsBar": True, "width": 0.3}}}, "a\n1\n")
     chart = TableChart.get("abc12", access_token="test-token")
     chart.columns[0].bar = None
     chart.update()
-    assert sent_requests() == [
-        ("PATCH", CLEAR),
-        ("PATCH", {"a": {"width": 0.3}}),
-        ("PUT", None),
-    ]
+    assert [method for method, _ in sent_requests()] == ["PATCH", "PUT"]
+    sent = patched()[0]["columns"]["a"]
+    assert {key: value for key, value in sent.items() if value is not None} == {
+        "width": 0.3
+    }
+    assert None in sent.values()
 
 
 @pytest.mark.parametrize(
@@ -1672,34 +1624,18 @@ def test_clearing_a_row_setting_clears_its_switch(setting, switch, value):
 
 
 @responses.activate
-def test_a_failed_save_of_a_hand_set_chart_sends_back_what_it_read():
-    """With no saved copy, the settings are read before they are cleared."""
-    answer_writes(200, 500, 200)
-    serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
-    chart = TableChart(columns=[TableColumn(column="a", sortable=False)])
-    chart.chart_id = "abc12"
-    with pytest.raises(FailedRequestError):
-        chart.update(access_token="test-token")
-    assert responses.calls[0].request.method == "GET"
-    assert patched()[-1] == {"columns": OLD_COLUMNS}
-
-
-@responses.activate
 def test_a_changed_chart_id_is_not_compared_with_the_old_chart():
-    """The other chart's settings are read, cleared and replaced."""
+    """The other chart's settings are read and replaced."""
     other = "https://api.datawrapper.de/v3/charts/xyz34"
     theirs: JsonObject = {"columns": {"z": {"width": 0.5}}}
     serve({"columns": OLD_COLUMNS}, "a,b\n1,2\n")
     responses.add(responses.GET, other, json={"metadata": {"visualize": theirs}})
     responses.add(responses.PATCH, other, json={"id": "xyz34"})
-    responses.add(responses.PATCH, other, status=500)
-    responses.add(responses.PATCH, other, json={"id": "xyz34"})
+    responses.add(responses.PUT, f"{other}/data", status=204)
     chart = TableChart.get("abc12", access_token="test-token")
     chart.chart_id = "xyz34"
-    with pytest.raises(FailedRequestError):
-        chart.update()
-    assert patched()[0] == {"columns": None}
-    assert patched()[-1] == theirs
+    chart.update()
+    assert patched()[0]["columns"] == {**OLD_COLUMNS, "z": None}
 
 
 @pytest.mark.parametrize("number", [np.int64(2), np.uint8(2)])
@@ -1852,17 +1788,18 @@ def test_mini_chart_settings_of_a_column_without_one_stay():
 
 
 @responses.activate
-def test_removing_a_mini_chart_clears_columns_first():
+def test_removing_a_mini_chart_nulls_its_settings():
     """Leaving the settings out alone would keep the mini chart."""
     serve({"columns": {"a": deepcopy(OLD_MINI)}}, "a\n1\n")
     chart = TableChart.get("abc12", access_token="test-token")
     chart.columns[0].mini_chart = None
     chart.update()
-    assert sent_requests() == [
-        ("PATCH", CLEAR),
-        ("PATCH", {"a": {"width": 0.3}}),
-        ("PUT", None),
-    ]
+    assert [method for method, _ in sent_requests()] == ["PATCH", "PUT"]
+    sent = patched()[0]["columns"]["a"]
+    assert {key: value for key, value in sent.items() if value is not None} == {
+        "width": 0.3
+    }
+    assert None in sent.values()
 
 
 @pytest.mark.parametrize(
@@ -2109,7 +2046,7 @@ def test_a_table_built_from_saved_json_reads_the_chart_it_is_pointed_at(given_to
         chart.chart_id = "abc12"
     chart.update(access_token="test-token")
     assert responses.calls[0].request.method == "GET"
-    assert patched()[0] == {"columns": None}
+    assert patched()[0]["columns"] == {"a": {"width": 0.5}, "b": None}
 
 
 @pytest.mark.parametrize(

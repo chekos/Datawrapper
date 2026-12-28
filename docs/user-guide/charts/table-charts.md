@@ -412,9 +412,9 @@ To remove a column's or row's settings, take its entry out of `columns` or `rows
 
 Renaming an entry, by changing a column's `column` or a row's `row`, drops the settings saved under the old name or number that this library has no field for.
 
-Datawrapper keeps whatever a save leaves out. So when something saved is no longer there, `update()` makes two requests: the first clears the column or row settings and the second sends them all. If the second one fails, the settings saved before are sent back once, and a warning says whether that worked. Call `update()` again to save your changes. The data is uploaded after the settings.
+Datawrapper keeps whatever a save leaves out. So when something saved is no longer there, `update()` sends `null` for it, in the same request as your other changes. If that request fails, call `update()` again: it reads the chart first, because the change may or may not have been saved. The data is uploaded after the settings.
 
-A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones. `update()` first reads the saved settings, so it can send them back if the save fails. Changing the `chart_id` of a loaded table works the same way.
+A new `TableChart` object given a `chart_id` leaves the saved column and row settings alone unless you give it `columns` or `rows`; if you do, they replace the saved ones. `update()` first reads the saved settings, to know which ones to remove. Changing the `chart_id` of a loaded table works the same way.
 
 A table loaded with `get_chart()` keeps the heatmap and legend settings this library has no field for when you save it again.
 
