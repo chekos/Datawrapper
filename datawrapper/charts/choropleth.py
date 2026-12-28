@@ -236,9 +236,13 @@ class ChoroplethMap(BaseChart):
     #: Set when the map was read with patterns switched on and no column for them
     _no_column_as_read: bool = PrivateAttr(default=False)
 
-    #: The pattern column and its values when the map was last saved
-    _patterns_saved: tuple[str, frozenset[tuple[str, ...]]] | None = PrivateAttr(
-        default=None
+    #: The patterns that came with a map read from Datawrapper
+    _patterns_as_read: MapPatterns | None = PrivateAttr(default=None)
+
+    #: The patterns, their column and its values when they were last saved
+    #: switched on
+    _patterns_saved: tuple[MapPatterns, str, frozenset[tuple[str, ...]]] | None = (
+        PrivateAttr(default=None)
     )
 
     #: The type of datawrapper chart to create
@@ -588,7 +592,9 @@ class ChoroplethMap(BaseChart):
                 and patterns.get_dict("map")
                 and not self._column_as_read
             )
-            self._list_unstyled_values()
+            if self.patterns is not None and self.patterns._from_datawrapper:
+                self._patterns_as_read = self.patterns
+                self._list_unstyled_values()
         # A legend borrowed from another map is not this map's own, so check it.
         legends = SettingsReader(visualize).section("legends")
         if legends.has("color") and getattr(
@@ -607,11 +613,9 @@ class ChoroplethMap(BaseChart):
 
         Examples:
             >>> chart = ChoroplethMap(
-            ...     metadata={"visualize": {"patterns": {"enabled": True}}},
-            ...     patterns=MapPatterns(),
-            ...     pattern_column="a",
-            ...     data=[{"a": "x"}],
+            ...     patterns=MapPatterns(), pattern_column="a", data=[{"a": "x"}]
             ... )
+            >>> chart._list_unstyled_values()
             >>> chart.patterns.styles
             {'x': None}
         """
@@ -925,10 +929,11 @@ class ChoroplethMap(BaseChart):
         """Refuse patterns that Datawrapper would not draw.
 
         Two mistakes draw no stripes and no message: patterns without a pattern
-        column, and a value of that column that has no pattern. The second is
-        not checked while a loaded map keeps its own patterns and pattern column,
-        or for a value the column already held when the map was last saved, so
-        that removing a pattern works.
+        column in the data, and a value of that column that has no pattern.
+        Neither a missing column nor a missing value is checked while a loaded
+        map keeps its own patterns and pattern column. A value the column already
+        held when these patterns were last saved is not checked either, so that
+        removing a pattern works.
 
         Args:
             saved: The ``patterns`` settings about to be saved.
@@ -937,8 +942,9 @@ class ChoroplethMap(BaseChart):
             None.
 
         Raises:
-            ValueError: If patterns are switched on with no ``pattern_column``, or
-                a value of the column is not named in ``patterns.styles``.
+            ValueError: If patterns are switched on with no ``pattern_column``,
+                the data has no such column, or a value of the column is not named
+                in ``patterns.styles``.
 
         Examples:
             >>> ChoroplethMap(patterns=MapPatterns())._check_patterns({})
@@ -946,7 +952,7 @@ class ChoroplethMap(BaseChart):
         patterns = self.patterns
         if patterns is None or not saved.get("enabled"):
             return
-        loaded = patterns._from_datawrapper
+        loaded = patterns is self._patterns_as_read
         column = self.pattern_column
         if not column:
             if saved.get("map") and not (loaded and self._no_column_as_read):
@@ -957,8 +963,16 @@ class ChoroplethMap(BaseChart):
             return
         if loaded and column == self._column_as_read:
             return
+        frame = pd.DataFrame(self.data)
+        if saved.get("map") and len(frame.columns) and column not in frame.columns:
+            raise ValueError(
+                f"The pattern_column {column!r} is not a column of the data, so no "
+                "stripes would be drawn."
+            )
+        accepted: frozenset[tuple[str, ...]] = frozenset()
         before = self._patterns_saved
-        accepted = before[1] if before and before[0] == column else frozenset()
+        if before and before[0] is patterns and before[1] == column:
+            accepted = before[2]
         missing = [
             names[0]
             for names in _pattern_values(self.data, column)
@@ -976,6 +990,8 @@ class ChoroplethMap(BaseChart):
     def _note_pattern_values(self) -> None:
         """Remember the values of the pattern column that were just saved.
 
+        Stripes saved switched off were not checked, so an earlier note is kept.
+
         Returns:
             None.
 
@@ -984,13 +1000,13 @@ class ChoroplethMap(BaseChart):
             ...     patterns=MapPatterns(), pattern_column="a", data=[{"a": "x"}]
             ... )
             >>> chart._note_pattern_values()
-            >>> chart._patterns_saved
+            >>> chart._patterns_saved[1:]
             ('a', frozenset({('x',)}))
         """
-        self._patterns_saved = None
-        if self.patterns is not None and self.pattern_column:
-            values = _pattern_values(self.data, self.pattern_column)
-            self._patterns_saved = (self.pattern_column, frozenset(values))
+        patterns, column = self.patterns, self.pattern_column
+        if patterns is not None and patterns.enabled and column:
+            values = _pattern_values(self.data, column)
+            self._patterns_saved = (patterns, column, frozenset(values))
 
     def _label_settings(self) -> tuple[object, ...]:
         """Give the settings that decide which step labels a legend needs.

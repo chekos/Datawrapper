@@ -1677,3 +1677,64 @@ def test_removing_the_pattern_legend_leaves_the_color_legend() -> None:
     sent = mocked_update(chart)["visualize"]["legends"]
     assert sent["pattern"] is None or sent["pattern"]["size"] is None
     assert sent["color"] == original["visualize"]["legends"]["color"]
+
+
+def test_a_pattern_column_missing_from_the_data_is_refused() -> None:
+    """A misspelled column draws no stripes, so it is named."""
+    chart = striped(
+        pattern_column="knd", patterns=dw.MapPatterns(styles={"a": dw.MapPattern()})
+    )
+    with pytest.raises(ValueError, match="'knd' is not a column"):
+        chart.serialize_model()
+
+
+def test_patterns_switched_on_after_saving_are_checked() -> None:
+    """Values saved while the stripes were off were never checked."""
+    chart = striped(patterns=dw.MapPatterns(enabled=False))
+    connected(chart)
+    chart.create()
+    patterns_of(chart).enabled = True
+    with pytest.raises(ValueError, match="'a', 'b'"):
+        chart.update()
+
+
+def test_switching_patterns_off_and_on_keeps_a_removal() -> None:
+    """A removed pattern stays removable while the stripes are off."""
+    chart = striped(
+        patterns=dw.MapPatterns(styles={"a": dw.MapPattern(), "b": dw.MapPattern()})
+    )
+    connected(chart)
+    chart.create()
+    del patterns_of(chart).styles["b"]
+    for enabled in (True, False, True):
+        patterns_of(chart).enabled = enabled
+        chart.update()
+
+
+def test_replaced_patterns_are_checked_after_saving() -> None:
+    """New patterns have to fit, even for values saved before."""
+    chart = striped(patterns=dw.MapPatterns(styles={"a": dw.MapPattern(), "b": None}))
+    connected(chart)
+    chart.create()
+    chart.patterns = dw.MapPatterns(styles={"A": dw.MapPattern()})
+    with pytest.raises(ValueError, match="'a', 'b'"):
+        chart.update()
+
+
+def test_patterns_borrowed_from_another_map_are_checked() -> None:
+    """Another map's patterns are not this map's own."""
+    chart, _ = load("passport-power")
+    chart.patterns = patterns_of(load("australian-ages")[0])
+    with pytest.raises(ValueError, match="'No'"):
+        mocked_update(chart)
+
+
+def test_patterns_passed_with_saved_settings_are_left_alone() -> None:
+    """Only patterns read from Datawrapper get the unstyled values listed."""
+    patterns = dw.MapPatterns(styles={"a": dw.MapPattern()})
+    chart = striped(
+        patterns=patterns, metadata={"visualize": {"patterns": {"enabled": True}}}
+    )
+    assert list(patterns.styles) == ["a"]
+    with pytest.raises(ValueError, match="'b'"):
+        chart.serialize_model()
