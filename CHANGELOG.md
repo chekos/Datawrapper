@@ -36,6 +36,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   settings for which no effect is known. A loaded map keeps each as it was saved until it is
   changed.
 
+- Maps: a new `SymbolMap` class for Datawrapper symbol maps (`d3-maps-symbols`), which puts
+  symbols on a base map from latitudes and longitudes (#745). `get_chart()` returns it for symbol
+  maps, which used to load as a plain `BaseChart`. It sets the base map, the latitude,
+  longitude, size, color and address columns, tooltips, cropping, zoom, size, alignment,
+  borders and text annotations.
+
 - Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,
   sorting, row numbers, stripes, the compact and phone card layouts, Markdown, merged empty cells,
   a pinned first column and the header row, with `TableHeader` and `TableTextStyle` for the

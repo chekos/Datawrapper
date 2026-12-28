@@ -1,0 +1,134 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Lat": {
+                "type": "number"
+              },
+              "Lon": {
+                "type": "number"
+              },
+              "Title": {
+                "type": "text"
+              },
+              "Latitude": {
+                "type": "auto"
+              },
+              "Longitude": [],
+              "Number of Farmer Markets": []
+            }
+          },
+          "describe": {
+            "source-name": "NY Data",
+            "source-url": "https://data.ny.gov/Economic-Development/Farmers-Markets-in-New-York-State-Map/gfni-eg8a",
+            "intro": "This map shows the number of farmers markets in each NY county that occurs at some point during the year.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "basemap": "new-york-counties",
+            "tooltip": {
+              "body": "{{ Number_of_Farmer_Markets }}",
+              "title": "{{ Title }}",
+              "fields": {
+                "Lat": "Lat",
+                "Lon": "Lon",
+                "Title": "Title",
+                "Latitude": "Latitude",
+                "Longitude": "Longitude",
+                "Number_of_Farmer_Markets": "Number of Farmer Markets"
+              }
+            },
+            "zoomable": true,
+            "tolerance": "0",
+            "iterations": "1",
+            "max-radius": "15",
+            "map-padding": "15",
+            "fixed-radius": "5",
+            "map-key-auto": true,
+            "map-type-set": "true",
+            "show-map-key": false,
+            "symbol-color": 4,
+            "symbol-shape": "circle",
+            "cluster-count": true,
+            "map-key-stops": "1, ",
+            "cluster-radius": 9,
+            "map-key-format": ".1f",
+            "cluster-symbols": "none",
+            "hexbin-gridsize": 15,
+            "map-key-position": "br",
+            "cluster-color-aggr": "none",
+            "cluster-aggregation": "none"
+          },
+          "axes": {
+            "lat": "Lat",
+            "lon": "Lon",
+            "area": "Number of Farmer Markets"
+          },
+          "publish": {
+            "embed-width": 408,
+            "embed-height": 495,
+            "blocks": {},
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"New York Counties Farmer Markets\" aria-label=\"Symbol map\" id=\"datawrapper-chart-0EAVv\" src=\"https://datawrapper.dwcdn.net/0EAVv/4/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"495\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"New York Counties Farmer Markets\" aria-label=\"Symbol map\" id=\"datawrapper-chart-0EAVv\" src=\"https://datawrapper.dwcdn.net/0EAVv/4/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"408\" height=\"495\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:495px\" id=\"datawrapper-vis-0EAVv\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/0EAVv/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-0EAVv\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/0EAVv/full.png\" alt=\"New York Counties Farmer Markets (Symbol map)\" /></noscript></div>"
+            },
+            "chart-height": 378,
+            "embed-heights": {
+              "100": 689,
+              "200": 554,
+              "300": 537,
+              "400": 495,
+              "500": 495,
+              "700": 478,
+              "800": 478,
+              "900": 478,
+              "1000": 478
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {},
+          "json_error": null
+        },
+        "title": "New York Counties Farmer Markets",
+        "publicId": "0EAVv",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "0EAVv",
+        "type": "d3-maps-symbols",
+        "lastEditStep": 5,
+        "publishedAt": "2019-07-09T12:15:17.000Z",
+        "publicVersion": 4,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2019-07-09T08:55:51.000Z",
+        "lastModifiedAt": "2022-08-23T13:21:45.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Lat;Lon;Title;Latitude;Longitude;Number of Farmer Markets\n42.6511674;-73.754968;Albany;42.70149;-74.03254;31\n42.2446061;-78.0419281;Allegany;42.25359;-77.79036;7\n40.8504855;-73.8404036;Bronx;40.84009;-73.9166;23\n42.1455623;-75.8404114;Broome;42.12921;-75.90609;13\n42.2234823;-78.6477096;Cattaraugus;42.09601;-78.50618;9\n42.8093409;-76.5700777;Cayuga;42.93406;-76.56985;7\n37.146335;-96.2656966;Chautauqua;42.14495;-79.10996;10\n42.1384667;-76.7725493;Chemung;42.16027;-76.82182;4\n42.4784565;-75.6130279;Chenango;42.291625;-75.640573;6\n38.5896187;-89.420064;Clinton;44.98721;-73.44961;8\n2.8894434;-73.783892;Columbia;42.24866;-73.78369;6\n42.5842136;-76.0704906;Cortland;42.53812;-75.89662;7\n38.6920451;-75.4013315;Delaware;42.06673;-75.40725;7\n41.7194303;-73.7516205;Dutchess;41.851201;-73.555719;17\n42.1294712;-80.0852695;Erie;42.9223;-78.8969;36\n51.7967047;0.5793389;Essex;43.95838;-73.43036;6\n37.9765409;-88.9335327;Franklin;44.9867;-74.6755;25\n40.4714305;-90.1845556;Fulton;43.17396;-74.51806;3\n43.0102726;-78.1780196;Genesee;42.99905;-78.18151;5\n39.3573664;-90.3898985;Greene;42.30634;-73.85043;5\n43.255205;-79.868202;Hamilton;43.78247;-74.26541;2\n43.4911326;-74.9481252;Herkimer;43.10057;-74.7755;10\n38.3010487;-88.9344303;Jefferson;43.91954;-75.58686;7\n45.0605346;-64.5945765;Kings;40.64081;-74.01836;47\n43.7344277;-75.440289;Lewis;43.71844;-75.41148;6\n40.8682487;-88.5631125;Livingston;42.72139;-77.87262;5\n43.074761;-89.3837613;Madison;42.92975;-75.85456;6\n38.2722313;-90.1792484;Monroe;43.29471;-77.94344;59\n32.3669656;-86.3006485;Montgomery;42.90515;-74.57222;5\n40.7412643;-73.5877699;Nassau;40.70922;-73.7216;21\n40.7127281;-74.0060152;New York;40.84622;-73.93847;47\n43.2042439;-78.7676017;Niagara;43.27537;-78.64954;19\n43.2144051;-75.4039155;Oneida;43.48178;-75.34404;12\n43.015598;-76.2257127;Onondaga;43.13779;-76.22602;16\n50.000678;-86.000977;Ontario;42.8857;-77.27849;7\n33.7500378;-117.8704931;Orange;41.33775;-74.35873;12\n45.4810323;-75.5100002;Orleans;43.220217;-78.38851;8\n41.6789932;-88.3550216;Oswego;43.3111;-76.40499;4\n42.5984272;-75.0142701;Otsego;42.70001;-74.92526;7\n41.2025915;-89.2676414;Putnam;41.41403;-73.93809;2\n40.6524927;-73.7914214;Queens;40.75201;-73.92583;25\n42.7091389;-73.5107732;Rensselaer;42.74208;-73.68525;18\n37.5385087;-77.43428;Richmond;40.64159;-74.07791;2\n41.1519319;-74.0357266;Rockland;41.19639;-73.96645;4\n43.0833231;-73.8712155;Saratoga;42.96962;-74.02911;18\n42.8142432;-73.9395687;Schenectady;42.81378;-73.94032;8\n42.5757217;-74.4390277;Schoharie;42.58123;-74.39189;6\n40.1370869;-90.5697373;Schuyler;42.34629;-76.84783;3\n42.7831619;-76.8386051;Seneca;42.91008;-76.80086;2\n42.2359045;-77.3750862;Steuben;42.33353;-77.31842;11\n46.0415605;17.988914;St. Lawrence;44.55387;-75.13583;11\n52.2411558;1.0466542;Suffolk;40.69992;-73.3245;30\n41.7156311;-74.7804323;Sullivan;41.47847;-74.91539;10\n42.1333395;-76.3309339;Tioga;42.23249;-76.33317;7\n41.9767403;-77.1908079;Tompkins;42.38185;-76.39376;11\n54.5742134;-6.9481979;Ulster;41.65312;-73.96193;7\n40.8442828;-90.6168408;Warren;43.4926;-73.85734;4\n38.8948932;-77.0365529;Washington;43.02833;-73.38093;8\n38.4251958;-88.4197678;Wayne;43.1391;-77.28549;6\n41.1763139;-73.7907554;Westchester;40.9125;-73.82372;20\n43.1700264;-107.5685348;Wyoming;42.74311;-78.13256;3\n42.6444444;-77.112177;Yates;42.57687;-77.03609;2\n"
+}

@@ -188,6 +188,11 @@ Table Chart
    :inherited-members:
    :show-inheritance:
 
+.. autoclass:: SymbolMap
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Waterfall Chart
 ---------------
 .. autoclass:: WaterfallChart

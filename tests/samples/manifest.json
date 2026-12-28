@@ -2451,6 +2451,198 @@
       }
     },
     {
+      "path": "symbol/asian-cities.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/OHuaf/4/",
+      "version": 4,
+      "captured": "2026-12-28",
+      "rows": 50,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 199,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/city-density.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/rCMHk/4/",
+      "version": 4,
+      "captured": "2026-12-28",
+      "rows": 317,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 76,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/city-growth.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/twPGo/4/",
+      "version": 4,
+      "captured": "2026-12-28",
+      "rows": 348,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 182,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/earthquakes.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Tuz2v/3/",
+      "version": 3,
+      "captured": "2026-12-28",
+      "rows": 38,
+      "exercises": {
+        "text_annotations": 4,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 157,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/european-warming.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/RwEQC/6/",
+      "version": 6,
+      "captured": "2026-12-28",
+      "rows": 507,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 112,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/farmers-markets.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/0EAVv/4/",
+      "version": 4,
+      "captured": "2026-12-28",
+      "rows": 62,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 29,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/german-students.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/zw1Ms/13/",
+      "version": 13,
+      "captured": "2026-12-28",
+      "rows": 112,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 98,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/marriage-age.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/FCSTb/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 2729,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 155,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/new-york-birthplaces.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/o9ZEU/6/",
+      "version": 6,
+      "captured": "2026-12-28",
+      "rows": 118,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 149,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/polling-stations.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/dxv2q/5/",
+      "version": 5,
+      "captured": "2026-12-28",
+      "rows": 1105,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 120,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/texas-population.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/8gJDx/3/",
+      "version": 3,
+      "captured": "2026-12-28",
+      "rows": 254,
+      "exercises": {
+        "text_annotations": 1,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 130,
+        "key_settings": []
+      }
+    },
+    {
+      "path": "symbol/us-unemployment.json",
+      "type": "d3-maps-symbols",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/C7fmY/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 387,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 100,
+        "key_settings": []
+      }
+    },
+    {
       "path": "table/art-museums.json",
       "type": "tables",
       "source": "Datawrapper published example",

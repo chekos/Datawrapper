@@ -119,6 +119,7 @@ from .stacked_bar import StackedBarChart
 from .stacked_column import (
     StackedColumnChart,
 )
+from .symbol_map import SymbolMap
 from .table import (
     MiniColumn,
     MiniLine,
@@ -234,6 +235,7 @@ __all__ = (
     "StrokeType",
     "StrokeWidth",
     "SymbolDisplay",
+    "SymbolMap",
     "SymbolShape",
     "SymbolStyle",
     "TableBar",

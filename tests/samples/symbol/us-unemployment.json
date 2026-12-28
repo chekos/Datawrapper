@@ -1,0 +1,302 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "auto-geocode": false,
+            "column-order": [
+              0,
+              4,
+              5,
+              1,
+              2,
+              3
+            ],
+            "column-format": {
+              "LAT": {
+                "type": "number"
+              },
+              "LON": {
+                "type": "number"
+              },
+              "city": {
+                "type": "text"
+              },
+              "Change": {
+                "type": "number"
+              },
+              "July 2025": {
+                "type": "auto"
+              }
+            },
+            "upload-method": "upload"
+          },
+          "describe": {
+            "source-name": "U.S. Bureau of Labor Statistics",
+            "source-url": "https://www.bls.gov/web/metro/laummtch.htm",
+            "intro": "Unemployment Rates for Metropolitan Areas, change between July 2025 and 2026",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/C7fmY",
+              "auto": false
+            },
+            "labels": {
+              "max": 21,
+              "type": "places",
+              "places": [],
+              "enabled": false
+            },
+            "layers": {},
+            "basemap": "us-states",
+            "legends": {
+              "size": {
+                "type": "stacked",
+                "title": "Change in unemployment rate",
+                "enabled": false,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "inside-right-top",
+                "showValues": true,
+                "titleWidth": 145,
+                "labelFormat": "0%",
+                "titleEnabled": true,
+                "labelPosition": "right",
+                "titlePosition": "above",
+                "valuesSetting": "auto",
+                "divergingTitle": {
+                  "negative": "",
+                  "positive": ""
+                }
+              },
+              "color": {
+                "size": 170,
+                "title": "",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "above",
+                "hideItems": [],
+                "interactive": false,
+                "labelCenter": "medium",
+                "orientation": "horizontal",
+                "customLabels": [],
+                "titleEnabled": false
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left",
+              "innerBorders": false
+            },
+            "tooltip": {
+              "body": "July 2025: <b>{{ july_2025 }}%</b>\n\nJuly 2026: <b>{{ july_2026 }}%</b>\n",
+              "title": "{{ city }}:<br><big><big>{{ FORMAT(change, \"+0.[0]\") }}%</big></big>",
+              "sticky": true,
+              "enabled": true
+            },
+            "max-size": 28,
+            "zoomable": true,
+            "map-align": "center",
+            "clustering": {
+              "size": 24,
+              "type": "noverlap",
+              "color": 0,
+              "enabled": false,
+              "gridSize": 15,
+              "showCount": true,
+              "tolerance": 0,
+              "iterations": 4,
+              "aggregation": "none"
+            },
+            "colorscale": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "customStops": [],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "fixed-size": 10,
+            "map-padding": 0,
+            "map-type-set": true,
+            "symbol-color": "#c66c57",
+            "symbol-shape": "arrow",
+            "symbol-stroke": {
+              "mode": "fixed",
+              "color": "#000000",
+              "enabled": true,
+              "opacity": 0.5
+            },
+            "blend-multiply": false,
+            "chart-type-set": true,
+            "clusterTooltip": {
+              "body": "",
+              "title": "",
+              "sticky": true,
+              "enabled": false
+            },
+            "max-map-height": 650,
+            "min-label-zoom": 1,
+            "symbol-opacity": 0.85,
+            "zoom-button-pos": "br",
+            "arrow-angle-type": "opposite",
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": -30,
+                "dy": -93,
+                "id": "LL38kpYBN1",
+                "bold": false,
+                "size": 12,
+                "text": "Yuma in Arizona saw the biggest increase (2.1%).",
+                "align": "tl",
+                "width": 15.312500000000002,
+                "italic": false,
+                "position": {
+                  "x": -115.64499618193626,
+                  "y": 35.351502649817064,
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              },
+              {
+                "bg": false,
+                "dx": -7,
+                "dy": -38,
+                "id": "SEhLOlbPwR",
+                "bold": false,
+                "size": 12,
+                "text": "Unemployment rose in every Connecticut city",
+                "align": "br",
+                "width": 15.312500000000002,
+                "italic": false,
+                "position": {
+                  "x": -73.96010683679388,
+                  "y": 42.89681630947554,
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "curveLeft",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false
+              }
+            ],
+            "range-annotations": [],
+            "mapViewCropPadding": 10,
+            "arrow-opposed-angle": 0,
+            "hide-region-borders": false,
+            "arrow-symmetric-angle": 5,
+            "symbol-color-negative": "#005ada",
+            "responsive-symbol-size": false
+          },
+          "axes": {
+            "lat": "LAT",
+            "lon": "LON",
+            "area": "Change",
+            "address": "city"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 529,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "chart-height": 402,
+            "force-attribution": false,
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Unemployment fell across most of the US, but rose across much of the South\" aria-label=\"Symbol map\" id=\"datawrapper-chart-C7fmY\" src=\"https://datawrapper.dwcdn.net/C7fmY/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"529\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Unemployment fell across most of the US, but rose across much of the South\" aria-label=\"Symbol map\" id=\"datawrapper-chart-C7fmY\" src=\"https://datawrapper.dwcdn.net/C7fmY/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"529\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:529px\" id=\"datawrapper-vis-C7fmY\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/C7fmY/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-C7fmY\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/C7fmY/full.png\" alt=\"Unemployment fell across most of the US, but rose across much of the South (Symbol map)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Unemployment <b style=\"border-bottom: 3px solid #005ada\">fell across most of the US</b>, but <b style=\"border-bottom: 3px solid #c18372\">rose across much of the South</b>",
+        "publicId": "C7fmY",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "C7fmY",
+        "type": "d3-maps-symbols",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-09-21T12:23:45.000Z",
+        "lastModifiedAt": "2026-09-21T12:47:01.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "city,Change,July 2025,July 2026,LAT,LON\n\"Dalton, GA\",-2.3,5.9,3.6,34.7691867,-84.9702475\n\"Kokomo, IN\",-2.2,7.1,4.9,40.4864444,-86.1336351\n\"Toledo, OH\",-2.2,6.2,4,41.6529143,-83.5378173\n\"Vineland, NJ\",-2.2,9.4,7.2,39.4862777,-75.0254256\n\"Mansfield, OH\",-1.7,5.4,3.7,40.75839,-82.5154471\n\"Dayton-Kettering-Beavercreek, OH\",-1.5,5,3.5,39.7260754,-84.0718563\n\"Sandusky, OH\",-1.5,4.9,3.4,41.4561002,-82.7115813\n\"Akron, OH\",-1.4,5,3.6,41.083064,-81.518485\n\"Eagle Pass, TX\",-1.4,9.7,8.3,28.709211,-100.4992936\n\"Flint, MI\",-1.4,7.2,5.8,43.0161693,-83.6900211\n\"Johnstown, PA\",-1.4,5.8,4.4,40.3267407,-78.9219698\n\"Lima, OH\",-1.4,5,3.6,40.7399785,-84.105006\n\"Springfield, OH\",-1.4,5.3,3.9,39.9234046,-83.810138\n\"Trenton-Princeton, NJ\",-1.4,6.2,4.8,40.2826126,-74.6862741\n\"Canton-Massillon, OH\",-1.3,4.9,3.6,40.79672,-81.52151\n\"Columbus, OH\",-1.3,4.5,3.2,39.9622601,-83.0007065\n\"Williamsport, PA\",-1.3,5.1,3.8,41.2411556,-77.0011096\n\"Atlantic City-Hammonton, NJ\",-1.2,6.6,5.4,39.5498398,-74.7330022\n\"Cleveland, OH\",-1.2,4.3,3.1,41.4996574,-81.6936772\n\"Decatur, IL\",-1.2,6.1,4.9,39.8454163,-88.9524151\n\"Rockford, IL\",-1.2,5.5,4.3,42.2713945,-89.093966\n\"Bloomington, IL\",-1.1,4.4,3.3,40.4797828,-88.9939147\n\"Champaign-Urbana, IL\",-1.1,4.7,3.6,40.1157948,-88.241194\n\"Cincinnati, OH-KY-IN\",-1.1,4.8,3.7,39.1031,-84.512\n\"Elkhart-Goshen, IN\",-1.1,5.2,4.1,41.5863861,-85.865229\n\"Gettysburg, PA\",-1.1,4.4,3.3,39.8308973,-77.231012\n\"Grand Island, NE\",-1.1,3.9,2.8,40.924271,-98.338685\n\"Kankakee, IL\",-1.1,5.2,4.1,41.1200325,-87.8611531\n\"Lafayette-West Lafayette, IN\",-1.1,4.7,3.6,40.4729654,-86.9467261\n\"Lansing-East Lansing, MI\",-1.1,5.9,4.8,42.758778,-84.4759785\n\"Lebanon, PA\",-1.1,4.5,3.4,40.3429683,-76.4233816\n\"Muskegon-Norton Shores, MI\",-1.1,6.3,5.2,43.1691698,-86.2058909\n\"New York-Newark-Jersey City, NY-NJ\",-1.1,5.4,4.3,40.16706,-74.49987\n\"Peoria, IL\",-1.1,4.9,3.8,40.6938609,-89.5891008\n\"Weirton-Steubenville, WV-OH\",-1.1,5.6,4.5,40.3978457,-80.6220184\n\"Altoona, PA\",-1,4.6,3.6,40.5193586,-78.3968299\n\"Bay City, MI\",-1,6.4,5.4,43.5962107,-83.8881711\n\"Davenport-Moline-Rock Island, IA-IL\",-1,4.9,3.9,40.00032,-89.25037\n\"Erie, PA\",-1,4.7,3.7,42.1294712,-80.0852695\n\"Harrisburg-Carlisle, PA\",-1,4.5,3.5,40.20148,-77.18887\n\"Lancaster, PA\",-1,4,3,40.0379958,-76.3056707\n\"Merced, CA\",-1,10.1,9.1,37.3029568,-120.4843269\n\"Reading, PA\",-1,5,4,40.335345,-75.9279495\n\"Saginaw, MI\",-1,6.9,5.9,43.4200387,-83.9490365\n\"Springfield, IL\",-1,4.6,3.6,39.7990175,-89.6439575\n\"State College, PA\",-1,4,3,40.7944504,-77.8616386\n\"York-Hanover, PA\",-1,4.7,3.7,39.856169,-76.9492226\n\"Allentown-Bethlehem-Easton, PA-NJ\",-0.9,5,4.1,40.16706,-74.49987\n\"Asheville, NC\",-0.9,4.2,3.3,35.595363,-82.5508407\n\"Battle Creek, MI\",-0.9,6.7,5.8,42.3192548,-85.1824269\n\"Chambersburg, PA\",-0.9,4.3,3.4,39.9375112,-77.6612586\n\"Monroe, MI\",-0.9,6,5.1,41.9145037,-83.3968252\n\"Olympia-Lacey-Tumwater, WA\",-0.9,4.4,3.5,47.00732,-122.90931\n\"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD\",-0.9,5.1,4.2,39.00039,-76.74997\n\"Pittsburgh, PA\",-0.9,4.6,3.7,40.4406968,-80.0025666\n\"Rome, GA\",-0.9,4,3.1,34.257038,-85.1646726\n\"Youngstown-Warren, OH\",-0.9,5.7,4.8,41.2615569,-80.6754482\n\"Bellingham, WA\",-0.8,4.4,3.6,48.7544012,-122.478836\n\"Kalamazoo-Portage, MI\",-0.8,5.4,4.6,42.2386714,-85.6155714\n\"Longview-Kelso, WA\",-0.8,5.1,4.3,46.1174041,-122.8968621\n\"Los Angeles-Long Beach-Anaheim, CA\",-0.8,5.8,5,33.782237,-118.1519248\n\"Muncie, IN\",-0.8,5,4.2,40.1936892,-85.3865271\n\"Myrtle Beach-Conway-North Myrtle Beach, SC\",-0.8,5.2,4.4,33.81601,-78.68002\n\"Niles, MI\",-0.8,5.7,4.9,41.8297694,-86.2541768\n\"Rocky Mount, NC\",-0.8,5.7,4.9,35.9423833,-77.7956949\n\"South Bend-Mishawaka, IN-MI\",-0.8,5,4.2,41.6828653,-86.1983756\n\"Visalia, CA\",-0.8,11.1,10.3,36.3302284,-119.292058\n\"Wheeling, WV-OH\",-0.8,4.8,4,40.1069506,-80.8525981\n\"Yakima, WA\",-0.8,5.2,4.4,46.601557,-120.510842\n\"Ann Arbor, MI\",-0.7,4.9,4.2,42.2813722,-83.7484616\n\"Bakersfield-Delano, CA\",-0.7,9.3,8.6,35.7731203,-119.2707764\n\"Bloomington, IN\",-0.7,4.4,3.7,39.1670396,-86.5342881\n\"Brownsville-Harlingen, TX\",-0.7,7.7,7,26.19063,-97.6961\n\"Florence, SC\",-0.7,5.4,4.7,34.1984435,-79.7671658\n\"Grand Rapids-Wyoming-Kentwood, MI\",-0.7,5,4.3,42.86947,-85.64475\n\"Greenville-Anderson-Greer, SC\",-0.7,4.4,3.7,34.93873,-82.22706\n\"Hilton Head Island-Bluffton-Port Royal, SC\",-0.7,4.5,3.8,32.37908,-80.69261\n\"Jackson, MI\",-0.7,5.9,5.2,42.2465036,-84.4016963\n\"Kennewick-Richland, WA\",-0.7,4.5,3.8,46.1742404,-119.0693344\n\"Mount Vernon-Anacortes, WA\",-0.7,4.5,3.8,48.419677,-122.338803\n\"Scranton--Wilkes-Barre, PA\",-0.7,5.4,4.7,41.2514633,-75.8400793\n\"Spokane-Spokane Valley, WA\",-0.7,4.2,3.5,47.6558471,-117.1978515\n\"Terre Haute, IN\",-0.7,4.4,3.7,39.4667025,-87.4139119\n\"Walla Walla, WA\",-0.7,4.3,3.6,46.0667277,-118.339345\n\"Bismarck, ND\",-0.6,2.5,1.9,46.808327,-100.783739\n\"Bremerton-Silverdale-Port Orchard, WA\",-0.6,4.1,3.5,47.68156,-117.303822\n\"Burlington, NC\",-0.6,4.4,3.8,36.0956918,-79.4377991\n\"Chico, CA\",-0.6,6.7,6.1,39.7284945,-121.8374777\n\"Columbia, SC\",-0.6,4.6,4,34.000754,-81.0352313\n\"Fresno, CA\",-0.6,8.3,7.7,36.7394421,-119.78483\n\"Gulfport-Biloxi, MS\",-0.6,4,3.4,30.382966,-89.102426\n\"Hanford-Corcoran, CA\",-0.6,9.2,8.6,36.220468,-119.71776\n\"Hattiesburg, MS\",-0.6,4.2,3.6,31.3271189,-89.2903392\n\"Midland, MI\",-0.6,5.3,4.7,43.6155825,-84.2472117\n\"Modesto, CA\",-0.6,7.6,7,37.6393419,-120.9968892\n\"San Jose-Sunnyvale-Santa Clara, CA\",-0.6,4.7,4.1,37.4079318,-122.008644\n\"Santa Cruz-Watsonville, CA\",-0.6,5.9,5.3,36.91023,-121.75689\n\"Spartanburg, SC\",-0.6,5,4.4,34.9498007,-81.9320157\n\"St. Louis, MO-IL(1)\",-0.6,4.4,3.8,40.00032,-89.25037\n\"Stockton-Lodi, CA\",-0.6,7,6.4,38.1145396,-121.3935151\n\"Sumter, SC\",-0.6,5.7,5.1,33.9204354,-80.3414693\n\"Traverse City, MI\",-0.6,4.4,3.8,44.7606481,-85.6165976\n\"Yuba City, CA\",-0.6,7.9,7.3,39.1404477,-121.6169108\n\"Anchorage, AK\",-0.5,3.8,3.3,61.2163129,-149.894852\n\"Athens-Clarke County, GA\",-0.5,3.5,3,33.9404278,-83.3730682\n\"Cape Girardeau, MO-IL\",-0.5,4.5,4,40.00032,-89.25037\n\"Charlotte-Concord-Gastonia, NC-SC\",-0.5,4.2,3.7,-27,-50\n\"Columbus, IN\",-0.5,4,3.5,39.2014405,-85.9213796\n\"Dover, DE\",-0.5,5.9,5.4,39.158168,-75.5243682\n\"Evansville, IN\",-0.5,3.9,3.4,37.970495,-87.5715641\n\"Fayetteville, NC\",-0.5,5.2,4.7,35.0525759,-78.878292\n\"Fort Wayne, IN\",-0.5,3.8,3.3,41.0799898,-85.1386015\n\"Greensboro-High Point, NC\",-0.5,4.6,4.1,36.0614642,-79.9604995\n\"Jackson, TN\",-0.5,4.4,3.9,35.6144446,-88.8177418\n\"Johnson City, TN\",-0.5,4,3.5,36.3167671,-82.352903\n\"Kansas City, MO-KS\",-0.5,4.3,3.8,39.0643317,-94.6078689\n\"Las Vegas-Henderson-North Las Vegas, NV\",-0.5,5.9,5.4,36.0425046,-115.0812298\n\"Lewiston, ID-WA\",-0.5,3.5,3,47.50012,-120.50147\n\"Manchester-Nashua, NH\",-0.5,3.5,3,42.7761497,-71.4994375\n\"Morristown, TN\",-0.5,4.1,3.6,36.2139814,-83.2948923\n\"Providence-Warwick, RI-MA\",-0.5,4.7,4.2,41.7240135,-71.4389225\n\"Springfield, MO\",-0.5,4.2,3.7,37.2081729,-93.2922715\n\"Valdosta, GA\",-0.5,4.1,3.6,30.8327022,-83.2784851\n\"Wenatchee-East Wenatchee, WA\",-0.5,3.7,3.2,47.4662075,-120.3343037\n\"Albany, GA\",-0.4,4.3,3.9,31.5782062,-84.1556809\n\"Augusta-Richmond County, GA-SC\",-0.4,4.4,4,33.3906446,-82.0286504\n\"Baton Rouge, LA\",-0.4,4.5,4.1,30.4494155,-91.1869659\n\"Billings, MT\",-0.4,3.3,2.9,45.7874957,-108.49607\n\"Casper, WY\",-0.4,3,2.6,42.8501191,-106.325138\n\"Chattanooga, TN-GA\",-0.4,3.7,3.3,34.93021,-85.343951\n\"Cleveland, TN\",-0.4,4.3,3.9,35.1595182,-84.8766115\n\"Corvallis, OR\",-0.4,4.9,4.5,44.5645659,-123.2620435\n\"Dubuque, IA\",-0.4,3.7,3.3,42.5006243,-90.6647985\n\"Greenville, NC\",-0.4,4.7,4.3,35.613224,-77.3724593\n\"Hammond, LA\",-0.4,5.5,5.1,30.5043583,-90.4611995\n\"Indianapolis-Carmel-Greenwood, IN\",-0.4,3.8,3.4,39.61366,-86.10665\n\"Jackson, MS\",-0.4,4,3.6,32.2998686,-90.1830408\n\"Joplin, MO-KS\",-0.4,4.3,3.9,38.50029,-98.50063\n\"Knoxville, TN\",-0.4,3.6,3.2,35.9603948,-83.9210261\n\"Michigan City-La Porte, IN\",-0.4,4.2,3.8,41.5996597,-86.7303198\n\"Monroe, LA\",-0.4,4.9,4.5,32.5025471,-92.116219\n\"Oxnard-Thousand Oaks-Ventura, CA\",-0.4,5.1,4.7,34.17056,-118.83759\n\"Reno, NV\",-0.4,4.4,4,39.5261788,-119.812658\n\"Riverside-San Bernardino-Ontario, CA\",-0.4,6.1,5.7,34.06334,-117.65089\n\"Salinas, CA\",-0.4,6.1,5.7,36.6744117,-121.655037\n\"San Francisco-Oakland-Fremont, CA\",-0.4,4.8,4.4,37.7740549,-122.2085434\n\"San Luis Obispo-Paso Robles, CA\",-0.4,4.9,4.5,35.5814197,-120.695475\n\"Santa Maria-Santa Barbara, CA\",-0.4,4.9,4.5,34.9389618,-120.4199532\n\"Santa Rosa-Petaluma, CA\",-0.4,4.7,4.3,38.2682907,-122.6348655\n\"St. Joseph, MO-KS\",-0.4,4.7,4.3,38.50029,-98.50063\n\"Tyler, TX\",-0.4,4.8,4.4,32.3512601,-95.3010624\n\"Waterloo-Cedar Falls, IA\",-0.4,4.2,3.8,42.5170453,-92.4314325\n\"Winston-Salem, NC\",-0.4,4.2,3.8,36.0998131,-80.2440518\n\"Albany, OR\",-0.3,5.8,5.5,44.6365071,-123.1059324\n\"Ames, IA\",-0.3,3.6,3.3,42.0267567,-93.6170448\n\"Carson City, NV\",-0.3,4.2,3.9,39.1663259,-119.7670374\n\"Charleston-North Charleston, SC\",-0.3,4,3.7,32.8546197,-79.9748103\n\"Cheyenne, WY\",-0.3,2.9,2.6,41.139981,-104.820246\n\"Clarksville, TN-KY\",-0.3,4.7,4.4,36.6231035,-87.4744554\n\"Columbia, MO\",-0.3,4.3,4,38.951883,-92.3337366\n\"Des Moines-West Des Moines, IA\",-0.3,3.7,3.4,40.8137156,-91.1585603\n\"Durham-Chapel Hill, NC\",-0.3,3.7,3.4,35.94986,-79.0014224\n\"Gainesville, GA\",-0.3,3,2.7,34.2978794,-83.8240663\n\"Hagerstown-Martinsburg, MD-WV\",-0.3,4.1,3.8,38.50038,-80.50009\n\"Helena, MT\",-0.3,2.9,2.6,46.5927425,-112.036277\n\"Huntington-Ashland, WV-KY-OH\",-0.3,5.1,4.8,40.25034,-83.00018\n\"Jefferson City, MO\",-0.3,3.7,3.4,38.577359,-92.1724265\n\"Jonesboro, AR\",-0.3,4.5,4.2,35.8348088,-90.7045297\n\"Lake Charles, LA\",-0.3,4.7,4.4,30.2305095,-93.2169807\n\"Lincoln, NE\",-0.3,2.9,2.6,40.8088861,-96.7077751\n\"Nashville-Davidson--Murfreesboro--Franklin, TN\",-0.3,3.3,3,36.166001,-86.777305\n\"New Orleans-Metairie, LA\",-0.3,4.8,4.5,29.9792698,-90.125009\n\"Portland-Vancouver-Hillsboro, OR-WA\",-0.3,5.2,4.9,47.50012,-120.50147\n\"Redding, CA\",-0.3,5.6,5.3,40.5863563,-122.391675\n\"Sacramento-Roseville-Folsom, CA\",-0.3,5.3,5,38.67796,-121.17606\n\"San Diego-Chula Vista-Carlsbad, CA\",-0.3,5,4.7,33.15809,-117.35059\n\"Shreveport-Bossier City, LA\",-0.3,4.5,4.2,32.4588171,-93.6789449\n\"Twin Falls, ID\",-0.3,3.5,3.2,42.5558542,-114.4700684\n\"Vallejo, CA\",-0.3,5.6,5.3,38.1040864,-122.2566367\n\"Warner Robins, GA\",-0.3,3.3,3,32.6200973,-83.606568\n\"Wilmington, NC\",-0.3,3.9,3.6,34.2352853,-77.9487284\n\"Atlanta-Sandy Springs-Roswell, GA\",-0.2,3.4,3.2,34.02316,-84.36159\n\"Baltimore-Columbia-Towson, MD\",-0.2,4.4,4.2,39.4015,-76.60191\n\"Bangor, ME\",-0.2,3.5,3.3,44.8016255,-68.7713289\n\"Bend, OR\",-0.2,5.1,4.9,44.0581728,-121.3153096\n\"Boise City, ID\",-0.2,3.5,3.3,43.6166163,-116.200886\n\"Boston-Cambridge-Newton, MA-NH\",-0.2,4.5,4.3,43.66702,-71.4998\n\"Bowling Green, KY\",-0.2,5.1,4.9,36.9929203,-86.4428677\n\"Brunswick-St. Simons, GA\",-0.2,3,2.8,31.1596219,-81.3869487\n\"Cedar Rapids, IA\",-0.2,3.9,3.7,41.9758872,-91.6704053\n\"Charleston, WV\",-0.2,4.2,4,38.3505995,-81.6332812\n\"Coeur d'Alene, ID\",-0.2,3.9,3.7,47.6742994,-116.7811531\n\"Fairbanks-College, AK\",-0.2,3.5,3.3,64.8591351,-147.8509658\n\"Great Falls, MT\",-0.2,3.2,3,47.5048851,-111.29189\n\"Hickory-Lenoir-Morganton, NC\",-0.2,3.9,3.7,35.74541,-81.68482\n\"Hinesville, GA\",-0.2,3.9,3.7,31.8477347,-81.5960705\n\"Hot Springs, AR\",-0.2,4.6,4.4,34.5038393,-93.0552437\n\"Houma-Bayou Cane-Thibodaux, LA\",-0.2,4,3.8,29.79576,-90.82287\n\"Kingsport-Bristol, TN-VA\",-0.2,3.9,3.7,37.54812,-77.44675\n\"Macon-Bibb County, GA\",-0.2,4,3.8,32.8091578,-83.7350392\n\"McAllen-Edinburg-Mission, TX\",-0.2,7,6.8,26.21591,-98.32529\n\"Memphis, TN-MS-AR\",-0.2,4.9,4.7,-34,-64\n\"Minot, ND\",-0.2,2.2,2,48.23251,-101.296273\n\"Missoula, MT\",-0.2,2.9,2.7,46.8701049,-113.995267\n\"Morgantown, WV\",-0.2,3.5,3.3,39.6296809,-79.9559437\n\"Napa, CA\",-0.2,4.4,4.2,38.2971367,-122.2855293\n\"Omaha, NE-IA\",-0.2,3.3,3.1,41.3011252,-95.8898709\n\"Paducah, KY-IL\",-0.2,5.1,4.9,40.00032,-89.25037\n\"Parkersburg-Vienna, WV\",-0.2,4.2,4,39.32702,-81.54846\n\"Pocatello, ID\",-0.2,4.2,4,42.8620287,-112.450627\n\"Raleigh-Cary, NC\",-0.2,3.4,3.2,35.7640481,-78.7435222\n\"Salem, OR\",-0.2,5.5,5.3,44.9391565,-123.033121\n\"Salt Lake City-Murray, UT\",-0.2,3.7,3.5,40.6378334,-111.8504761\n\"Savannah, GA\",-0.2,2.9,2.7,32.0790074,-81.0921335\n\"Slidell-Mandeville-Covington, LA\",-0.2,4.1,3.9,30.47547,-90.10091\n\"Wichita, KS\",-0.2,4.7,4.5,37.6922361,-97.3375448\n\"Alexandria, LA\",-0.1,4.1,4,31.3119463,-92.4453558\n\"Amherst Town-Northampton, MA\",-0.1,4.3,4.2,42.32509,-72.6412\n\"Beckley, WV\",-0.1,4.3,4.2,37.7781702,-81.1881557\n\"Boulder, CO\",-0.1,4.1,4,40.0149856,-105.270545\n\"Bozeman, MT\",-0.1,2.3,2.2,45.6794293,-111.044047\n\"Burlington-South Burlington, VT\",-0.1,2.5,2.4,44.4700204,-73.2256883\n\"Eugene-Springfield, OR\",-0.1,5.5,5.4,44.0553238,-123.0925354\n\"Fayetteville-Springdale-Rogers, AR\",-0.1,3.6,3.5,36.33202,-94.11854\n\"Fort Collins-Loveland, CO\",-0.1,3.9,3.8,40.4100694,-104.9992936\n\"Grand Forks, ND-MN\",-0.1,2.9,2.8,47.9317013,-97.0175792\n\"Grants Pass, OR\",-0.1,7.8,7.7,42.4393707,-123.3272489\n\"Jacksonville, NC\",-0.1,4.3,4.2,34.7509962,-77.4309829\n\"Lafayette, LA\",-0.1,3.9,3.8,30.2262187,-92.0178202\n\"Laredo, TX\",-0.1,4.9,4.8,27.5079211,-99.5069834\n\"Lawrence, KS\",-0.1,4.3,4.2,38.9719137,-95.2359403\n\"Lewiston-Auburn, ME\",-0.1,3.4,3.3,44.09785,-70.23117\n\"Lexington Park, MD\",-0.1,4,3.9,38.2658897,-76.4522844\n\"Lexington-Fayette, KY\",-0.1,4.5,4.4,38.0266291,-84.5047222\n\"Medford, OR\",-0.1,6.4,6.3,42.3264181,-122.8718605\n\"Owensboro, KY\",-0.1,4.8,4.7,37.7742152,-87.1133304\n\"Pinehurst-Southern Pines, NC\",-0.1,3.6,3.5,35.1600899,-79.4098575\n\"Salisbury, MD\",-0.1,4.6,4.5,38.366027,-75.6009964\n\"Sioux City, IA-NE-SD\",-0.1,3.6,3.5,16,30\n\"Washington-Arlington-Alexandria, DC-VA-MD-WV\",-0.1,4.1,4,38.50038,-80.50009\n\"Worcester, MA\",-0.1,4.9,4.8,42.2625621,-71.8018877\n\"Binghamton, NY\",0,4.3,4.3,42.098698,-75.9125187\n\"Columbus, GA-AL\",0,4,4,32.4839732,-84.9882384\n\"Elmira, NY\",0,4,4,42.082585,-76.71857\n\"Fargo, ND-MN\",0,2.6,2.6,46.8317305,-96.7914886\n\"Fond du Lac, WI\",0,3.2,3.2,43.7533414,-88.4493796\n\"Goldsboro, NC\",0,4.1,4.1,35.3848841,-77.9927651\n\"Harrisonburg, VA\",0,3.5,3.5,38.4493315,-78.8688833\n\"Iowa City, IA\",0,3.1,3.1,41.6612561,-91.5299106\n\"Kiryas Joel-Poughkeepsie-Newburgh, NY\",0,4,4,41.342038,-74.167924\n\"Little Rock-North Little Rock-Conway, AR\",0,4.2,4.2,35.0887,-92.4421\n\"Logan, UT-ID\",0,3.2,3.2,41.7528599,-111.7250852\n\"Louisville/Jefferson County, KY-IN\",0,4.8,4.8,38.2213139,-85.6920067\n\"Midland, TX\",0,3.4,3.4,31.9973662,-102.077948\n\"Ogden, UT\",0,3.5,3.5,41.2230048,-111.9738429\n\"Portland-South Portland, ME\",0,2.5,2.5,43.6350882,-70.2543178\n\"Provo-Orem-Lehi, UT\",0,3.7,3.7,40.39162,-111.85077\n\"Topeka, KS\",0,4.1,4.1,39.049011,-95.677556\n\"Watertown-Fort Drum, NY\",0,4.2,4.2,43.940549,-75.919406\n\"Abilene, TX\",0.1,3.8,3.9,32.44645,-99.7475905\n\"Albany-Schenectady-Troy, NY\",0.1,3.6,3.7,42.7583516,-73.7848031\n\"Appleton, WI\",0.1,3,3.1,44.2613967,-88.4069744\n\"Blacksburg-Christiansburg-Radford, VA\",0.1,4,4.1,37.13179,-80.57645\n\"Buffalo-Cheektowaga, NY\",0.1,4.3,4.4,42.9402016,-78.7307523\n\"Colorado Springs, CO\",0.1,4.2,4.3,38.8339578,-104.825348\n\"Denver-Aurora-Centennial, CO\",0.1,4,4.1,39.57916,-104.87692\n\"Fort Smith, AR-OK\",0.1,4.4,4.5,35.4256417,-94.386027\n\"Grand Junction, CO\",0.1,4.2,4.3,39.0672568,-108.56448\n\"Greeley, CO\",0.1,4.4,4.5,40.4233142,-104.7091322\n\"Green Bay, WI\",0.1,3,3.1,44.5126379,-88.0125794\n\"Idaho Falls, ID\",0.1,2.9,3,43.4909018,-112.0391744\n\"Ithaca, NY\",0.1,4.1,4.2,42.4374175,-76.5483724\n\"Kenosha, WI\",0.1,3.4,3.5,42.5846773,-87.8212263\n\"Kingston, NY\",0.1,3.9,4,41.96973,-74.06678\n\"La Crosse-Onalaska, WI-MN\",0.1,3,3.1,46.25024,-94.25055\n\"Manhattan, KS\",0.1,4.4,4.5,39.1836082,-96.5716694\n\"Milwaukee-Waukesha, WI\",0.1,3.7,3.8,43.0274907,-88.2683997\n\"Racine-Mount Pleasant, WI\",0.1,3.9,4,42.722941,-87.9503112\n\"Rapid City, SD\",0.1,1.8,1.9,44.0806041,-103.228023\n\"Sioux Falls, SD-MN\",0.1,1.8,1.9,46.25024,-94.25055\n\"Springfield, MA\",0.1,5.9,6,42.1018764,-72.5886727\n\"St. George, UT\",0.1,3.7,3.8,37.1098772,-113.5832063\n\"Staunton-Stuarts Draft, VA\",0.1,2.9,3,37.805392,-79.846572\n\"Texarkana, TX-AR\",0.1,4.7,4.8,33.42929,-94.04327\n\"Utica-Rome, NY\",0.1,4.1,4.2,43.0781621,-75.5147868\n\"Charlottesville, VA\",0.2,3.1,3.3,38.029306,-78.4766781\n\"Chicago, IL-IN\",0.2,4.7,4.9,41.881,-87.623177\n\"College Station-Bryan, TX\",0.2,4.1,4.3,30.6469203,-96.3020487\n\"Eau Claire, WI\",0.2,3,3.2,44.811349,-91.4984941\n\"El Paso, TX\",0.2,4.6,4.8,31.7601001,-106.4870476\n\"Glens Falls, NY\",0.2,3.2,3.4,43.309941,-73.644447\n\"Janesville-Beloit, WI\",0.2,3.5,3.7,42.7025807,-89.0065226\n\"Madison, WI\",0.2,2.7,2.9,43.07469,-89.3841663\n\"Miami-Fort Lauderdale-West Palm Beach, FL\",0.2,3.5,3.7,26.71534,-80.05337\n\"Oshkosh-Neenah, WI\",0.2,3.1,3.3,44.18582,-88.46261\n\"Rochester, NY\",0.2,4,4.2,43.157285,-77.615214\n\"Sheboygan, WI\",0.2,2.8,3,43.7508284,-87.71453\n\"Syracuse, NY\",0.2,3.9,4.1,43.0481221,-76.1474244\n\"Barnstable Town, MA\",0.3,3.9,4.2,41.6879526,-70.4060582\n\"El Centro, CA\",0.3,19.4,19.7,32.792,-115.563051\n\"Elizabethtown, KY\",0.3,5.4,5.7,37.693952,-85.8591285\n\"Houston-Pasadena-The Woodlands, TX\",0.3,4.8,5.1,30.15799,-95.48938\n\"Lynchburg, VA\",0.3,3.8,4.1,37.4137536,-79.1422464\n\"Mankato, MN\",0.3,3.6,3.9,44.1658533,-94.0028013\n\"Odessa, TX\",0.3,4,4.3,31.8457149,-102.367687\n\"Pueblo, CO\",0.3,5.8,6.1,38.263995,-104.6141867\n\"San Angelo, TX\",0.3,3.5,3.8,31.4649685,-100.4405094\n\"Victoria, TX\",0.3,4.5,4.8,28.7997547,-97.0064246\n\"Virginia Beach-Chesapeake-Norfolk, VA-NC\",0.3,3.6,3.9,35.50069,-80.00032\n\"Waco, TX\",0.3,4.3,4.6,31.5545147,-97.1325618\n\"Wausau, WI\",0.3,2.8,3.1,44.9597858,-89.6272791\n\"Auburn-Opelika, AL\",0.4,3.2,3.6,32.62784,-85.4451\n\"Austin-Round Rock-San Marcos, TX\",0.4,3.6,4,29.88327,-97.94139\n\"Corpus Christi, TX\",0.4,4.6,5,27.7635302,-97.4033191\n\"Dallas-Fort Worth-Arlington, TX\",0.4,4.2,4.6,32.73569,-97.10807\n\"Detroit-Warren-Dearborn, MI\",0.4,5.6,6,42.32226,-83.17631\n\"Duluth, MN-WI\",0.4,4.7,5.1,44.50024,-90.00041\n\"Kahului-Wailuku, HI\",0.4,2.4,2.8,20.9001998,-156.4812319\n\"Las Cruces, NM\",0.4,5.8,6.2,32.3140354,-106.779807\n\"Longview, TX\",0.4,4.8,5.2,32.5007031,-94.74049\n\"Lubbock, TX\",0.4,4,4.4,33.5855677,-101.8470215\n\"Pittsfield, MA\",0.4,4.1,4.5,42.4484778,-73.2541069\n\"Richmond, VA\",0.4,3.4,3.8,37.5385087,-77.43428\n\"Seattle-Tacoma-Bellevue, WA\",0.4,4.6,5,47.61038,-122.20068\n\"Tuscaloosa, AL\",0.4,3.9,4.3,33.2095614,-87.5675258\n\"Wichita Falls, TX\",0.4,4.1,4.5,33.9004572,-98.5020777\n\"Winchester, VA-WV\",0.4,3.2,3.6,38.50038,-80.50009\n\"Amarillo, TX\",0.5,3.4,3.9,35.20729,-101.8371192\n\"Beaumont-Port Arthur, TX\",0.5,5.6,6.1,29.93836,-93.9870696\n\"Florence-Muscle Shoals, AL\",0.5,3.5,4,34.74481,-87.66753\n\"Killeen-Temple, TX\",0.5,4.9,5.4,31.09823,-97.34278\n\"Panama City-Panama City Beach, FL\",0.5,4.1,4.6,30.1698381,-85.755833\n\"Phoenix-Mesa-Chandler, AZ\",0.5,4.3,4.8,33.3848625,-111.841096\n\"Roanoke, VA\",0.5,3.3,3.8,37.270973,-79.9414313\n\"Rochester, MN\",0.5,3.2,3.7,44.0234387,-92.4630182\n\"San Antonio-New Braunfels, TX\",0.5,4.2,4.7,29.4623452,-98.4320532\n\"Santa Fe, NM\",0.5,4.4,4.9,35.6876096,-105.938456\n\"Sherman-Denison, TX\",0.5,4.1,4.6,33.7228689,-96.5539884\n\"Albuquerque, NM\",0.6,4.9,5.5,35.0841034,-106.650985\n\"Cape Coral-Fort Myers, FL\",0.6,4.6,5.2,26.5983146,-81.8498092\n\"Decatur, AL\",0.6,2.5,3.1,34.6060203,-86.9838165\n\"Deltona-Daytona Beach-Ormond Beach, FL\",0.6,4.8,5.4,26.566366,-81.581989\n\"Flagstaff, AZ\",0.6,5.2,5.8,35.1987522,-111.651822\n\"Gadsden, AL\",0.6,3.2,3.8,34.0128323,-86.0030251\n\"Huntsville, AL\",0.6,2.5,3.1,34.729847,-86.5859011\n\"Jacksonville, FL\",0.6,4.3,4.9,30.3262247,-81.6579179\n\"Minneapolis-St. Paul-Bloomington, MN-WI\",0.6,3.8,4.4,44.50024,-90.00041\n\"Naples-Marco Island, FL\",0.6,4.4,5,26.83907,-82.297261\n\"North Port-Bradenton-Sarasota, FL\",0.6,4.4,5,27.074755,-82.175602\n\"Orlando-Kissimmee-Sanford, FL\",0.6,4.1,4.7,28.80055,-81.27312\n\"Palm Bay-Melbourne-Titusville, FL\",0.6,4.3,4.9,28.61222,-80.80755\n\"Port St. Lucie, FL\",0.6,4.7,5.3,27.2939333,-80.3503283\n\"Punta Gorda, FL\",0.6,5.2,5.8,26.9351529,-82.0512058\n\"Urban Honolulu, HI\",0.6,2.2,2.8,21.3936552,-157.975819\n\"Anniston-Oxford, AL\",0.7,3.5,4.2,33.6148372,-85.9276548\n\"Birmingham, AL\",0.7,2.8,3.5,33.5206824,-86.8024326\n\"Crestview-Fort Walton Beach-Destin, FL\",0.7,3.8,4.5,30.39353,-86.49578\n\"Daphne-Fairhope-Foley, AL\",0.7,2.5,3.2,30.40659,-87.6836\n\"Homosassa Springs, FL\",0.7,6.1,6.8,28.7508,-82.513889\n\"Lakeland-Winter Haven, FL\",0.7,5.1,5.8,28.02224,-81.73286\n\"Montgomery, AL\",0.7,3,3.7,32.3777111,-86.3090775\n\"Ocala, FL\",0.7,5.1,5.8,29.1871986,-82.1400923\n\"Sebastian-Vero Beach-West Vero Corridor, FL\",0.7,4.9,5.6,27.63775,-80.48576\n\"Sebring, FL\",0.7,6.1,6.8,27.4957453,-81.4410425\n\"St. Cloud, MN\",0.7,4.1,4.8,45.5616075,-94.1642004\n\"Tallahassee, FL\",0.7,4.4,5.1,30.4380832,-84.2809332\n\"Tampa-St. Petersburg-Clearwater, FL\",0.7,4.1,4.8,27.96585,-82.8001\n\"Tucson, AZ\",0.7,4.9,5.6,32.2228765,-110.974847\n\"Dothan, AL\",0.8,2.8,3.6,31.2237285,-85.3934375\n\"Farmington, NM\",0.8,5.6,6.4,36.7291152,-108.205445\n\"Mobile, AL\",0.8,3.6,4.4,30.6913462,-88.0437509\n\"Pensacola-Ferry Pass-Brent, FL\",0.8,4.3,5.1,30.4878656,-87.2245766\n\"Wildwood-The Villages, FL\",0.8,7.1,7.9,28.8527062,-82.0236011\n\"Gainesville, FL\",0.9,4.8,5.7,29.6519684,-82.3249846\n\"Oklahoma City, OK\",1.1,3.2,4.3,35.4729886,-97.5170536\n\"Prescott Valley-Prescott, AZ\",1.1,4.6,5.7,34.54002,-112.4685\n\"Sierra Vista-Douglas, AZ\",1.1,5.8,6.9,39.5514939,-104.761645\n\"Enid, OK\",1.2,3,4.2,36.3967623,-97.8791341\n\"Bridgeport-Stamford-Danbury, CT\",1.3,4.2,5.5,41.308873,-73.363661\n\"Norwich-New London-Willimantic, CT\",1.3,4.2,5.5,41.71065,-72.20813\n\"Tulsa, OK\",1.3,3.3,4.6,36.1563122,-95.9927516\n\"Hartford-West Hartford-East Hartford, CT\",1.4,4.4,5.8,41.78232,-72.61203\n\"New Haven, CT\",1.4,4.5,5.9,41.3082138,-72.9250518\n\"Lake Havasu City-Kingman, AZ\",1.5,5.4,6.9,35.18944,-114.05301\n\"Lawton, OK\",1.5,3.6,5.1,34.6051975,-98.3952279\n\"Waterbury-Shelton, CT\",1.7,4.7,6.4,41.5828258,-73.0529767\n\"Yuma, AZ\",2.1,16.8,18.9,32.7210307,-114.6203217\n"
+}

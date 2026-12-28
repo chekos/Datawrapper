@@ -1,0 +1,311 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "column-format": {
+              "Lat": {
+                "type": "number"
+              },
+              "Lon": {
+                "type": "number"
+              },
+              "pop": [],
+              "Title": {
+                "type": "text"
+              },
+              "percent": [],
+              "students": {
+                "type": "auto"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Eurostat 2016",
+            "source-url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Statistics_on_European_cities/de#Bildung_und_Besch.C3.A4ftigung",
+            "intro": "There were 2.807.000 students in Germany in 2016. Where were they based, and which cities have the highest share of students? <b>The size of the circle represents the number of students in these cities. The darker the circle, the higher the share of students.</b>",
+            "byline": "Lisa Charlotte Muth, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "labels": {
+              "max": 1,
+              "type": "places",
+              "places": [],
+              "enabled": false
+            },
+            "basemap": "germany-states",
+            "legends": {
+              "size": {
+                "type": "stacked",
+                "title": "students",
+                "values": [
+                  20000,
+                  50000,
+                  150000
+                ],
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "position": "inside-left-top",
+                "showValues": true,
+                "titleWidth": 215,
+                "labelFormat": "auto",
+                "titleEnabled": true,
+                "labelPosition": "below",
+                "titlePosition": "below",
+                "valuesSetting": "custom",
+                "divergingTitle": {
+                  "negative": "",
+                  "positive": ""
+                }
+              },
+              "color": {
+                "size": 100,
+                "title": "Share of students",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "inside-right-top",
+                "hideItems": [],
+                "interactive": false,
+                "labelCenter": "medium",
+                "labelFormat": "0%",
+                "orientation": "horizontal",
+                "customLabels": [],
+                "titleEnabled": true
+              }
+            },
+            "mapView": "full",
+            "miniMap": {
+              "size": 120,
+              "type": "region",
+              "enabled": false,
+              "offsetX": 1,
+              "offsetY": 1,
+              "position": "bottom-left"
+            },
+            "tooltip": {
+              "body": "<table>\n  <tr>\n    <td>Population: &emsp; </td>\n    <td>Students:</td>\n  </tr>\n  <tr>\n    <td><b>{{ FORMAT(pop, \"0,0\") }}</b></td>\n  </b>\n    <td><b>{{ FORMAT(students, \"0,0\") }}</b></td></tr>\n</table>\n<hr>\n<big><b>{{ percent }}% of the population are students.</big></b>",
+              "title": "<big>{{ title }}</big>",
+              "sticky": true,
+              "enabled": true,
+              "migrated": true
+            },
+            "max-size": 48,
+            "zoomable": true,
+            "map-align": "center",
+            "clustering": {
+              "size": 18,
+              "type": "noverlap",
+              "color": 0,
+              "enabled": false,
+              "gridSize": 15,
+              "showCount": true,
+              "tolerance": "0",
+              "iterations": "1",
+              "aggregation": "none",
+              "aggregationColor": "none"
+            },
+            "colorscale": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "quantiles",
+              "colors": [
+                {
+                  "color": "#b9f59c",
+                  "position": 0
+                },
+                {
+                  "color": "#326A80",
+                  "position": 0.6
+                },
+                {
+                  "color": "#294154",
+                  "position": 0.9966329863577178
+                }
+              ],
+              "palette": 0,
+              "rangeMax": 44.8,
+              "rangeMin": 0.1,
+              "stopCount": 5,
+              "customStops": [
+                null,
+                null,
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "fixed-size": 16,
+            "max-height": 650,
+            "map-padding": "0",
+            "map-key-auto": true,
+            "map-type-set": "true",
+            "show-map-key": true,
+            "symbol-color": 0,
+            "symbol-shape": "hexagon",
+            "symbol-stroke": {
+              "mode": "fixed",
+              "color": "#000000",
+              "enabled": true,
+              "opacity": 1
+            },
+            "blend-multiply": true,
+            "chart-type-set": true,
+            "clusterTooltip": {
+              "body": "",
+              "title": "",
+              "sticky": true,
+              "enabled": false
+            },
+            "max-map-height": 650,
+            "min-label-zoom": 1,
+            "symbol-opacity": 0.9,
+            "symbol-gradient": {
+              "stops": [
+                {
+                  "p": 0,
+                  "v": 0.1
+                },
+                {
+                  "p": 1,
+                  "v": 44.8
+                }
+              ],
+              "colors": [
+                {
+                  "c": "#FDFCC6",
+                  "p": 0
+                },
+                {
+                  "c": "#B8D487",
+                  "p": 0.33
+                },
+                {
+                  "c": "#73B048",
+                  "p": 0.66
+                },
+                {
+                  "c": "#1E8A00",
+                  "p": 1
+                }
+              ],
+              "domain": [
+                0,
+                1
+              ]
+            },
+            "zoom-button-pos": "br",
+            "arrow-angle-type": "symmetric",
+            "text-annotations": [],
+            "range-annotations": [],
+            "cluster-color-aggr": "none",
+            "mapViewCropPadding": 10,
+            "arrow-opposed-angle": 20,
+            "arrow-symmetric-angle": 65,
+            "symbol-color-negative": "#E31A1C",
+            "responsive-symbol-size": false
+          },
+          "axes": {
+            "lat": "Lat",
+            "lon": "Lon",
+            "area": "students",
+            "colors": "percent",
+            "values": "percent"
+          },
+          "publish": {
+            "embed-width": 496,
+            "embed-height": 823,
+            "blocks": {},
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": "132",
+              "height": "220",
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 500,
+              "height": 833,
+              "include": "full",
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Students in Germany:Where they live, how many they are.\" aria-label=\"Map\" id=\"datawrapper-chart-zw1Ms\" src=\"https://datawrapper.dwcdn.net/zw1Ms/13/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"823\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"Students in Germany:Where they live, how many they are.\" aria-label=\"Map\" id=\"datawrapper-chart-zw1Ms\" src=\"https://datawrapper.dwcdn.net/zw1Ms/13/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"496\" height=\"823\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:823px\" id=\"datawrapper-vis-zw1Ms\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/zw1Ms/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-zw1Ms\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/zw1Ms/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "chart-height": 650,
+            "embed-heights": {
+              "100": 1379.020834,
+              "200": 1060.020834,
+              "300": 985.020834,
+              "400": 942.020834,
+              "500": 926.020834,
+              "700": 909.020834,
+              "800": 892.020834,
+              "900": 892.020834,
+              "1000": 892.020834
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "archive-note": ""
+          }
+        },
+        "title": "Students in Germany:Where they live, how many they are.",
+        "publicId": "zw1Ms",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "zw1Ms",
+        "type": "d3-maps-symbols",
+        "lastEditStep": 5,
+        "publishedAt": "2023-08-09T10:53:44.000Z",
+        "publicVersion": 13,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2018-10-30T13:48:35.000Z",
+        "lastModifiedAt": "2025-01-30T09:49:15.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Lat;Lon;Title;students;pop;percent\n50.5862066;8.6742306;Gießen;37855;84455;44.8\n50.8117327;8.7757742;Marburg;26300;73836;35.6\n48.5236164;9.0535531;Tübingen;27947;87464;32.0\n51.5327604;9.9352051;Göttingen;34573;118914;29.1\n49.79245;9.932966;Würzburg;34687;124873;27.8\n49.5981187;11.003645;Erlangen;29491;108336;27.2\n49.872775;8.651177;Darmstadt;41078;155353;26.4\n49.4093582;8.694724;Heidelberg;37600;156267;24.1\n48.5748229;13.4609744;Passau;11833;50566;23.4\n50.776351;6.083862;Aachen;54589;245885;22.2\n49.0195333;12.0974869;Regensburg;31411;145465;21.6\n50.9281717;11.5879359;Jena;22327;109527;20.4\n50.8749804;8.0227233;Siegen;20064;102355;19.6\n47.659216;9.1750718;Konstanz;16496;82859;19.9\n54.095791;13.3815238;Greifswald;10857;57286;19.0\n51.9501317;7.6133017;Münster;56719;310039;18.3\n49.9427202;11.5763079;Bayreuth;12954;72148;18.0\n50.0012314;8.2762513;Mainz;37821;209779;18.0\n49.7596208;6.6441878;Trier;19171;114914;16.7\n49.234362;6.996379;Saarbrücken;30838;178151;17.3\n49.4432174;7.7689951;Kaiserslautern;16901;98520;17.2\n49.8926723;10.8876149;Bamberg;12611;73331;17.2\n51.4818111;7.2196635;Bochum;56908;364742;15.6\n52.266837;8.049741;Osnabrück;24609;162403;15.2\n51.7189596;8.7648698;Paderborn;21610;148126;14.6\n47.9960901;7.8494005;Freiburg im Breisgau;32943;226393;14.6\n52.4009309;13.0591397;Potsdam;24648;167745;14.7\n51.3076867;9.4624705;Kassel;28173;197984;14.2\n54.3216753;10.1371858;Kiel;33411;246306;13.6\n49.0068705;8.4034195;Karlsruhe;41722;307755;13.6\n50.3533278;7.5943951;Koblenz;14121;112586;12.5\n53.248706;10.407855;Lüneburg;9110;74072;12.3\n50.5521486;9.676511;Fulda;8050;67253;12.0\n48.3973944;9.9932755;Ulm;14697;122636;12.0\n51.457087;7.011429;Essen;68123;582624;11.7\n50.735851;7.10066;Bonn;37119;318809;11.6\n52.3412273;14.549452;Frankfurt (Oder);6492;58092;11.2\n52.010877;8.540868;Bielefeld;37043;333090;11.1\n54.7833021;9.4333264;Flensburg;9237;85942;10.7\n52.1521636;9.9513046;Hildesheim;10513;101667;10.3\n48.8956194;9.1895147;Ludwigsburg;9170;92973;9.9\n53.1389753;8.2146017;Oldenburg;16289;165711;9.8\n47.8539273;12.127262;Rosenheim;5936;61844;9.6\n50.7752776;7.1895507;Sankt Augustin;5312;55709;9.5\n50.938361;6.959974;Köln;98504;1060582;9.3\n51.434999;6.759562;Duisburg;44887;491231;9.1\n48.3668041;10.8986971;Augsburg;25753;286374;9.0\n48.7784485;9.1800132;Stuttgart;55599;623738;8.9\n51.5142273;7.4652789;Dortmund;51037;586181;8.7\n47.7267063;10.3168835;Kempten (Allgäu);5876;66947;8.8\n50.1106444;8.6820917;Frankfurt am Main;63747;732688;8.7\n49.489591;8.467236;Mannheim;26241;305780;8.6\n51.5;12;Halle an der Saale;20403;236991;8.6\n52.3744779;9.7385532;Hannover;45243;532163;8.5\n52.2646577;10.5236066;Braunschweig;20500;251364;8.2\n51.0493286;13.7381437;Dresden;44162;543825;8.1\n48.1371079;11.5753822;München;117971;1450381;8.1\n51.2254018;6.7763137;Düsseldorf;48982;612178;8.0\n48.0632739;8.494588;Villingen-Schwenningen;6658;84674;7.9\n52.1315889;11.6399609;Magdeburg;18645;235723;7.9\n48.4716556;7.944378;Offenburg;4584;58465;7.8\n48.536217;12.1516551;Landshut;5391;69211;7.8\n50.9802813;11.3290855;Weimar;4896;64131;7.6\n54.0924445;12.1286127;Rostock;14281;206011;6.9\n51.7567447;14.3357307;Cottbus;6729;99687;6.8\n51.3406321;12.3747329;Leipzig;37257;560472;6.6\n48.3954965;10.00589;Neu-Ulm;3710;57237;6.5\n53.0758196;8.8071646;Bremen;36324;557464;6.5\n49.142291;9.218655;Heilbronn;7620;122567;6.2\n53.5278793;8.106301;Wilhelmshaven;4689;75995;6.2\n51.264018;7.1780374;Wuppertal;21511;350046;6.1\n50.0499945;10.233302;Schweinfurt;3151;51969;6.1\n53.550341;10.000654;Hamburg;98412;1787408;5.5\n48.7427584;9.3071685;Esslingen am Neckar;4882;91271;5.3\n48.4919508;9.2114144;Reutlingen;5852;114310;5.1\n48.8908846;8.7029532;Pforzheim;6140;122247;5.0\n52.5170365;13.3888599;Berlin;176253;3520031;5.0\n51.3746778;7.6999713;Iserlohn;4554;93537;4.9\n50.7185043;12.4939267;Zwickau;4401;91123;4.8\n49.9740542;9.1493636;Aschaffenburg;3333;68986;4.8\n49.453872;11.077298;Nürnberg;24370;509975;4.8\n50.9777974;11.0287364;Erfurt;9923;210118;4.7\n48.7630165;11.4250395;Ingolstadt;6276;132438;4.7\n50.8322608;12.9252977;Chemnitz;11410;248645;4.6\n53.866444;10.684738;Lübeck;9261;216253;4.3\n47.6505715;9.4797531;Friedrichshafen;2408;59108;4.1\n54.3159851;13.0904622;Stralsund;2227;58041;3.8\n50.0820384;8.2416556;Wiesbaden;10369;276218;3.8\n52.4108261;12.5497933;Brandenburg an der Havel;2614;71574;3.7\n53.5574458;13.2602781;Neubrandenburg;2032;63602;3.2\n51.1946983;6.4353641;Mönchengladbach;8072;259996;3.1\n51.3331205;6.5623343;Krefeld;6460;225144;2.9\n51.1563185;14.991018;Görlitz;1495;55255;2.7\n52.4205588;10.7861682;Wolfsburg;3346;124045;2.7\n49.487297;8.3900658;Ludwigshafen am Rhein;4368;164718;2.7\n52.1503721;10.3593147;Salzgitter;2521;101079;2.5\n50.5525346;8.5074406;Wetzlar;1225;51649;2.4\n51.3582945;7.473296;Hagen;4340;189044;2.3\n51.5110321;7.0960124;Gelsenkirchen;6007;260368;2.3\n51.4370171;7.335124;Witten;2206;96700;2.3\n51.4272925;6.8829192;Mülheim an der Ruhr;3494;170936;2.0\n51.6143815;7.1978546;Recklinghausen;2329;114330;2.0\n51.6616271;7.8216831;Hamm;3083;179397;1.7\n51.8311104;12.2429261;Dessau-Roßlau;1365;82919;1.6\n50.8772301;12.0796208;Gera;928;96011;1.0\n51.521581;6.929204;Bottrop;1134;117143;1.0\n51.1981778;6.6916476;Neuss;1300;155414;0.8\n49.3165553;8.433615;Speyer;402;50284;0.8\n50.9929303;7.1277379;Bergisch Gladbach;643;111366;0.6\n50.1055002;8.7610698;Offenbach am Main;693;123734;0.6\n51.0324743;6.9881194;Leverkusen;688;163487;0.4\n49.477263;10.989616;Fürth;103;124171;0.1\n"
+}
