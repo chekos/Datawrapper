@@ -631,6 +631,18 @@ For practical workflow guidance, examples, and migration notes, see the
    :members:
    :show-inheritance:
 
+.. autoclass:: datawrapper.ArrowMarker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.ArrowCurve
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.ArrowTaper
+   :members:
+   :show-inheritance:
+
 .. autoclass:: datawrapper.OtherMarker
    :members:
    :show-inheritance:

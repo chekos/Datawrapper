@@ -68,6 +68,11 @@ from .models import (
     Transform,
     Visualize,
 )
+from .models.arrow_markers import (
+    ArrowCurve,
+    ArrowMarker,
+    ArrowTaper,
+)
 from .models.colors import ColorStop
 from .models.locator import MapLayers, MapView
 from .models.maps import (
@@ -170,8 +175,11 @@ __all__ = (
     "AreaFill",
     "AreaMarker",
     "ArrowChart",
+    "ArrowCurve",
     "ArrowHead",
+    "ArrowMarker",
     "ArrowRangeAnnotation",
+    "ArrowTaper",
     "ArrowTextAnnotation",
     "BarChart",
     "BarOverlay",
