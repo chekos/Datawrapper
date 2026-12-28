@@ -3,7 +3,7 @@ import warnings
 from collections.abc import Mapping
 from copy import deepcopy
 from functools import reduce
-from typing import Any, ClassVar, Literal, TypeVar, get_args
+from typing import Any, ClassVar, Literal, Self, get_args
 
 import pandas as pd
 from IPython.display import IFrame
@@ -29,12 +29,6 @@ from datawrapper.charts.models.settings import (
 )
 from datawrapper.charts.removals import SavedSettings
 from datawrapper.exceptions import FailedRequestError, InvalidRequestError
-
-#: Stands for the chart class a method is called on, so ``ColumnChart.get()`` is
-#: typed as a ``ColumnChart``. Python 3.10 has no ``typing.Self``, and the
-#: package does not list ``typing_extensions`` as a dependency, so a bound
-#: TypeVar does the same job.
-_ChartT = TypeVar("_ChartT", bound="BaseChart")
 
 
 def _deep_merge(base: JsonObject, overlay: JsonObject) -> JsonObject:
@@ -801,9 +795,7 @@ class BaseChart(BaseModel):
                 )
 
     @classmethod
-    def get(
-        cls: type[_ChartT], chart_id: str, access_token: str | None = None
-    ) -> _ChartT:
+    def get(cls, chart_id: str, access_token: str | None = None) -> Self:
         """Fetch an existing chart from the Datawrapper API.
 
         Args:
@@ -881,8 +873,8 @@ class BaseChart(BaseModel):
         return instance
 
     def create(
-        self: _ChartT, access_token: str | None = None, folder_id: int | None = None
-    ) -> _ChartT:
+        self, access_token: str | None = None, folder_id: int | None = None
+    ) -> Self:
         """Create a new chart via the Datawrapper API.
 
         Args:
@@ -934,7 +926,7 @@ class BaseChart(BaseModel):
         self._note_written_settings()
         return self
 
-    def update(self: _ChartT, access_token: str | None = None) -> _ChartT:
+    def update(self, access_token: str | None = None) -> Self:
         """Update an existing chart via the Datawrapper API.
 
         This sends the title, type, theme, data, language and metadata. It does
@@ -1074,9 +1066,9 @@ class BaseChart(BaseModel):
         return saved.removed_from(self._written_by_fields(), self.raw_metadata)
 
     def publish(
-        self: _ChartT,
+        self,
         access_token: str | None = None,
-    ) -> _ChartT:
+    ) -> Self:
         """Publish the chart via the Datawrapper API.
 
         Args:
@@ -1595,7 +1587,7 @@ class BaseChart(BaseModel):
 
         return result
 
-    def duplicate(self: _ChartT, access_token: str | None = None) -> _ChartT:
+    def duplicate(self, access_token: str | None = None) -> Self:
         """Duplicate the chart and create a new editable copy via the Datawrapper API.
 
         Args:
@@ -1630,7 +1622,7 @@ class BaseChart(BaseModel):
         # Fetch the full chart data using the class's get method
         return self.__class__.get(chart_id=new_chart_id, access_token=access_token)
 
-    def fork(self: _ChartT, access_token: str | None = None) -> _ChartT:
+    def fork(self, access_token: str | None = None) -> Self:
         """Fork the chart and create an editable copy via the Datawrapper API.
 
         Args:

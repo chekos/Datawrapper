@@ -12,7 +12,7 @@ import operator
 import re
 import warnings
 from copy import deepcopy
-from typing import ClassVar, Literal, SupportsIndex, TypeVar, get_args
+from typing import ClassVar, Literal, Self, SupportsIndex, get_args
 
 import pandas as pd
 from pydantic import (
@@ -34,10 +34,6 @@ from .models.settings import InitData, SettingsReader, drop_none, writable_secti
 from .models.transforms import Transform
 
 logger = logging.getLogger(__name__)
-
-#: Stands for the table class ``get()`` is called on. Python 3.10 has no
-#: ``typing.Self``.
-_TableT = TypeVar("_TableT", bound="TableChart")
 
 #: A color as Datawrapper saves it: a hex string or a number from the theme's palette.
 ColorValue = str | int
@@ -3830,9 +3826,7 @@ class TableChart(BaseChart):
             raise ValueError(_unknown_column("sort_by", sort_by, names))
 
     @classmethod
-    def get(
-        cls: type[_TableT], chart_id: str, access_token: str | None = None
-    ) -> _TableT:
+    def get(cls, chart_id: str, access_token: str | None = None) -> Self:
         """Fetch a table and remember which chart its settings came from.
 
         Args:
