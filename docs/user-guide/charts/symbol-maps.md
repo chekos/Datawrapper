@@ -212,7 +212,8 @@ chart = SymbolMap(
 Datawrapper leaves a row it cannot place off the map, without any message.
 `check_points()` lists those rows, counted from 1: blank or unreadable
 coordinates, a latitude or longitude that is not possible (often the two are
-swapped), and, except on arrow maps, a size that is blank, 0 or below zero.
+swapped), and a size that is blank, not a number, 0 or below zero (arrow maps
+draw numbers below zero).
 
 ```python
 from datawrapper import SymbolMap
@@ -225,6 +226,20 @@ chart = SymbolMap(
 )
 print(chart.check_points().unreadable_coordinates)
 ```
+
+What Datawrapper does with sizes depends on how it reads the whole column, and
+this was seen in test drawings:
+
+- In a column of numbers or percentages, a cell such as `n/a`, `$50` or `5 km`
+  is not drawn, and neither is `0%`.
+- A column written wholly with currency signs or units (`$100`, `100 km`) is read
+  as text. Every row is then drawn at `fixed_size`, and `cannot_check_sizes` says
+  so.
+- How many odd cells turn a number column into a text column is not known. For
+  a column that mixes many of both, treat `hidden_sizes` as a warning.
+
+A comma in a coordinate is read as a decimal comma, so `59,9` is 59.9. A size
+written `1,200` was drawn as 1.2, so write sizes without thousands separators.
 
 `check_points(check_bounds=True)` also asks Datawrapper for the rectangle around
 the base map and lists the rows outside it. That is a hint only: a map's

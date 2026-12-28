@@ -5,6 +5,7 @@ longitude in a table, on one of Datawrapper's base maps.
 """
 
 import os
+from dataclasses import replace
 from typing import ClassVar, Literal
 
 from pydantic import ConfigDict, Field, PrivateAttr
@@ -38,6 +39,7 @@ from .models.symbols import (
     MapSymbolStroke,
     convert_old_symbol_settings,
 )
+from .models.transforms import Transform
 
 #: Where the two headings of an arrow size legend are saved, in ``metadata``
 _ARROW_TITLES = ("visualize", "legends", "size", "divergingTitle")
@@ -552,19 +554,35 @@ class SymbolMap(MapBase):
         latitude = header.index(self.latitude_column)
         longitude = header.index(self.longitude_column)
         size = None
-        if self.size_column and self.symbol_shape != "arrow":
+        formats = Transform.model_validate(self.transformations).column_format
+        text_sizes = any(
+            entry.column == self.size_column and entry.type == "text"
+            for entry in formats
+        )
+        if self.size_column and not text_sizes:
             size = header.index(self.size_column)
         check = PointCheck(
             [
                 (row[latitude], row[longitude], None if size is None else row[size])
                 for row in rows
-            ]
+            ],
+            negatives_drawn=self.symbol_shape == "arrow",
         )
         if not check_bounds:
-            return check.run()
-        kept = self._client._access_token if self._client else None
-        token = access_token or kept or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
-        return check.run(Datawrapper(access_token=token), self.basemap)
+            report = check.run()
+        else:
+            kept = self._client._access_token if self._client else None
+            token = access_token or kept or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
+            report = check.run(Datawrapper(access_token=token), self.basemap)
+        if text_sizes:
+            return replace(
+                report,
+                cannot_check_sizes=(
+                    "the size column is set to be read as text, so every row is "
+                    "drawn at the same size"
+                ),
+            )
+        return report
 
     def _write_layers(self, visualize: JsonObject) -> None:
         """Write the groups of settings that have a class of their own.

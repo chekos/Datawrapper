@@ -632,10 +632,10 @@ def test_check_points_lists_the_rows_that_will_not_draw() -> None:
 
 
 def test_check_points_keeps_negative_numbers_of_arrows() -> None:
-    """Arrow maps draw them."""
+    """Arrow maps draw them, but not 0, as other maps do not."""
     report = point_map(size_column="size", symbol_shape="arrow").check_points()
 
-    assert report.hidden_sizes == []
+    assert report.hidden_sizes == [3]
 
 
 @pytest.mark.parametrize(
