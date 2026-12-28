@@ -87,6 +87,9 @@ from .models.range_annotations import (
     YRangeAnnotation,
 )
 from .models.regions import RegionReport
+from .models.symbols import (
+    MapSymbolStroke,
+)
 from .models.text_annotations import (
     ConnectorLine,
     RowTextAnnotation,
@@ -188,6 +191,7 @@ __all__ = (
     "MapPatternLegend",
     "MapPatterns",
     "MapPlaceLabel",
+    "MapSymbolStroke",
     "MiniColumn",
     "MiniLine",
     "MultipleColumnChart",

@@ -9,8 +9,26 @@ from typing import ClassVar, Literal
 from pydantic import ConfigDict, Field
 
 from .map_base import MapBase
-from .models.settings import JsonObject
-from .models.symbols import convert_old_symbol_settings
+from .models.colors import ColorValue, read_color
+from .models.kept_settings import (
+    KeptSetting,
+    SavedSection,
+    read_flag,
+    read_length,
+    read_one_of,
+    read_share,
+)
+from .models.settings import (
+    InitData,
+    JsonObject,
+    SettingsReader,
+    writable_section,
+)
+from .models.symbols import (
+    MapSymbolShape,
+    MapSymbolStroke,
+    convert_old_symbol_settings,
+)
 
 
 class SymbolMap(MapBase):
@@ -20,6 +38,11 @@ class SymbolMap(MapBase):
     the base map with ``basemap``, the columns with the places' coordinates with
     ``latitude_column`` and ``longitude_column``, and, to size or color the
     symbols by data, ``size_column`` and ``color_column``.
+
+    ``symbol_shape`` is the shape of the symbols and ``symbol_color`` their color,
+    which a ``color_column`` overrides. Without a ``size_column`` every symbol is
+    ``fixed_size`` wide and ``max_size`` does nothing. With one, the symbol of the
+    largest number is ``max_size`` wide and ``fixed_size`` does nothing.
 
     A setting left as ``None`` is not saved, so Datawrapper uses its own
     default. Settings the class has no field for are kept as they are when a map
@@ -69,6 +92,24 @@ class SymbolMap(MapBase):
         "color_column": "values",
         "address_column": "address",
         "legacy_colors_column": "colors",
+    }
+
+    _OTHER_SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        **MapBase._OTHER_SETTINGS,
+        "symbol_shape": KeptSetting(read_one_of(MapSymbolShape), ("symbol-shape",)),
+        "symbol_color": KeptSetting(read_color, ("symbol-color",)),
+        "symbol_color_negative": KeptSetting(read_color, ("symbol-color-negative",)),
+        "symbol_opacity": KeptSetting(read_share, ("symbol-opacity",)),
+        "blend_multiply": KeptSetting(read_flag, ("blend-multiply",)),
+        "max_size": KeptSetting(read_length, ("max-size",)),
+        "fixed_size": KeptSetting(read_length, ("fixed-size",)),
+        "responsive_symbol_size": KeptSetting(read_flag, ("responsive-symbol-size",)),
+    }
+
+    #: The groups of settings that have a class of their own: the class, and the
+    #: names that lead to its dictionary in ``visualize``
+    _SECTIONS: ClassVar[dict[str, tuple[type[SavedSection], tuple[str, ...]]]] = {
+        "symbol_stroke": (MapSymbolStroke, ("symbol-stroke",)),
     }
 
     #: The type of datawrapper chart to create
@@ -141,6 +182,158 @@ class SymbolMap(MapBase):
             "use color_column"
         ),
     )
+
+    #
+    # Symbols
+    #
+
+    #: The shape of the symbols
+    symbol_shape: MapSymbolShape | None = Field(
+        default=None,
+        alias="symbol-shape",
+        description=(
+            "circle, square, hexagon, diamond, triangle_up, triangle_down, marker, "
+            "spike or arrow"
+        ),
+    )
+
+    #: The color of the symbols, or of arrows that point up
+    symbol_color: ColorValue | None = Field(
+        default=None,
+        alias="symbol-color",
+        description=(
+            "The color of the symbols: text such as #c71e1d, or a number from the "
+            "theme's palette. A color_column overrides it. For arrows, the color of "
+            "those for numbers above zero"
+        ),
+    )
+
+    #: The color of arrows for numbers below zero
+    symbol_color_negative: ColorValue | None = Field(
+        default=None,
+        alias="symbol-color-negative",
+        description="The color of arrows for numbers below zero",
+    )
+
+    #: How solid the symbols are, from 0 to 1
+    symbol_opacity: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        alias="symbol-opacity",
+        allow_inf_nan=False,
+        description="How solid the symbols are, from 0 to 1",
+    )
+
+    #: Whether overlapping symbols darken each other
+    blend_multiply: bool | None = Field(
+        default=None,
+        alias="blend-multiply",
+        description="Whether overlapping symbols darken each other",
+    )
+
+    #: The width of the largest symbol, on a map with a size column
+    max_size: float | None = Field(
+        default=None,
+        ge=0,
+        alias="max-size",
+        allow_inf_nan=False,
+        description=(
+            "The size of the symbol of the largest number. Only for a map with a "
+            "size_column"
+        ),
+    )
+
+    #: The width of every symbol, on a map without a size column
+    fixed_size: float | None = Field(
+        default=None,
+        ge=0,
+        alias="fixed-size",
+        allow_inf_nan=False,
+        description="The size of every symbol. Only for a map without a size_column",
+    )
+
+    #: Whether symbols shrink on narrow screens
+    responsive_symbol_size: bool | None = Field(
+        default=None,
+        alias="responsive-symbol-size",
+        description=(
+            "Whether the largest size shrinks, by at most half, on screens narrower "
+            "than 450 pixels"
+        ),
+    )
+
+    #: The outline around each symbol
+    symbol_stroke: MapSymbolStroke | None = Field(
+        default=None,
+        alias="symbol-stroke",
+        description=(
+            "The outline around each symbol. None leaves the one the map already "
+            "has, or none"
+        ),
+    )
+
+    def _write_layers(self, visualize: JsonObject) -> None:
+        """Write the groups of settings that have a class of their own.
+
+        Args:
+            visualize: The ``visualize`` settings being built. They are changed in
+                place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> visualize: JsonObject = {}
+            >>> SymbolMap(symbol_stroke={"enabled": False})._write_layers(visualize)
+            >>> visualize
+            {'symbol-stroke': {'enabled': False}}
+        """
+        for field, (_, path) in self._SECTIONS.items():
+            group = getattr(self, field)
+            if group is None:
+                continue
+            saved = SettingsReader(visualize)
+            for name in path:
+                saved = saved.section(name)
+            section = dict(saved.as_dict())
+            group.write(section)
+            if not path:
+                visualize.update(section)
+            elif section:
+                writable_section(visualize, *path[:-1])[path[-1]] = section
+
+    @classmethod
+    def deserialize_model(cls, api_response: JsonObject) -> InitData:
+        """Parse a Datawrapper API response into symbol map settings.
+
+        Args:
+            api_response: The JSON response from the chart metadata endpoint.
+
+        Returns:
+            Dictionary that can be used to initialize the model.
+
+        Examples:
+            >>> read = SymbolMap.deserialize_model(
+            ...     {"metadata": {"visualize": {"symbol-stroke": {"opacity": "1"}}}}
+            ... )
+            >>> read["symbol_stroke"].opacity
+            1.0
+        """
+        init_data = super().deserialize_model(api_response)
+        visualize = SettingsReader(api_response).section("metadata")
+        visualize = SettingsReader(
+            cls._convert_old_settings(visualize.section("visualize").as_dict())
+        )
+        for field, (section_class, path) in cls._SECTIONS.items():
+            saved = visualize
+            for name in path:
+                saved = saved.section(name)
+            group = section_class.read(saved.as_dict())
+            # Nothing to say when none of its settings are saved.
+            if any(value is not None for value in group.model_dump().values()):
+                init_data[field] = group
+        return init_data
 
     @classmethod
     def _convert_old_settings(cls, visualize: JsonObject) -> JsonObject:

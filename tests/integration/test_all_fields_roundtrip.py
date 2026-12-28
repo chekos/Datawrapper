@@ -32,6 +32,7 @@ from datawrapper import (
     MapPatternLegend,
     MapPatterns,
     MapPlaceLabel,
+    MapSymbolStroke,
 )
 from datawrapper.charts import AreaChart, ScatterCustomLine
 from datawrapper.charts.arrow import (
@@ -252,6 +253,10 @@ for _name in ("color_scale", "color_legend", "place_labels", "inset_map"):
     CLASS_VALUE_OVERRIDES[("SymbolMap", _name)] = CLASS_VALUE_OVERRIDES[
         ("ChoroplethMap", _name)
     ]
+CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_opacity")] = 0.5
+CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_stroke")] = MapSymbolStroke(
+    enabled=False, mode="same", color="#c71e1d", opacity=0.5
+)
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",
     size=200.0,

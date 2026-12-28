@@ -7,9 +7,18 @@ value only when it means something different from what is saved.
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import ClassVar, Self, cast, get_args
 
-from .colors import read_number, whole
-from .settings import JsonObject, JsonValue, SettingsReader, writable_section
+from pydantic import BaseModel, ConfigDict
+
+from .colors import FROM_DATAWRAPPER, read_choice, read_number, whole
+from .settings import (
+    InitData,
+    JsonObject,
+    JsonValue,
+    SettingsReader,
+    writable_section,
+)
 
 
 def read_text(reader: SettingsReader, key: str) -> str | None:
@@ -67,6 +76,79 @@ def read_amount(reader: SettingsReader, key: str) -> int | float | None:
     return None if number is None else whole(number)
 
 
+def read_share(reader: SettingsReader, key: str) -> int | float | None:
+    """Read a saved share of a whole, from 0 to 1.
+
+    Args:
+        reader: The settings that hold the value.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The number, or ``None`` when it is not one from 0 to 1.
+
+    Examples:
+        >>> read_share(SettingsReader({"a": "0.5"}), "a")
+        0.5
+        >>> read_share(SettingsReader({"a": 3}), "a") is None
+        True
+    """
+    number = read_amount(reader, key)
+    return number if number is not None and 0 <= number <= 1 else None
+
+
+def read_length(reader: SettingsReader, key: str) -> int | float | None:
+    """Read a saved number that cannot be below zero.
+
+    Args:
+        reader: The settings that hold the value.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The number, or ``None`` when it is missing or below zero.
+
+    Examples:
+        >>> read_length(SettingsReader({"a": -1}), "a") is None
+        True
+    """
+    number = read_amount(reader, key)
+    return number if number is not None and number >= 0 else None
+
+
+def read_one_of(choices: object) -> Callable[[SettingsReader, str], str | None]:
+    """Make a reader for a setting with a fixed set of values.
+
+    Args:
+        choices: The ``Literal`` type that lists the values.
+
+    Returns:
+        A function that reads the value, or ``None`` when it is not one of them.
+
+    Examples:
+        >>> from typing import Literal
+        >>> read = read_one_of(Literal["a", "b"])
+        >>> read(SettingsReader({"k": "a"}), "k")
+        'a'
+    """
+
+    def read(reader: SettingsReader, key: str) -> str | None:
+        """Read the setting.
+
+        Args:
+            reader: The settings that hold the value.
+            key: The setting's name in Datawrapper's JSON.
+
+        Returns:
+            The value, or ``None``.
+
+        Examples:
+            >>> from typing import Literal
+            >>> read_one_of(Literal["a"])(SettingsReader({}), "k")
+        """
+        return read_choice(reader, key, get_args(choices))
+
+    return read
+
+
 @dataclass(frozen=True)
 class KeptSetting:
     """Where a setting is saved, and how it is read.
@@ -118,3 +200,106 @@ class KeptSetting:
         """
         if self.read(SettingsReader(settings)) != value:
             writable_section(settings, *self.path[:-1])[self.path[-1]] = value
+
+
+def saved_form(value: object) -> JsonValue:
+    """Give a field's value the way Datawrapper saves it.
+
+    Args:
+        value: The value of a field.
+
+    Returns:
+        A new plain value: a whole number loses a needless ``.0`` and a list is
+        copied.
+
+    Examples:
+        >>> saved_form([1.0, 2.5])
+        [1, 2.5]
+    """
+    if isinstance(value, float):
+        return whole(value)
+    if isinstance(value, list | tuple):
+        return [saved_form(item) for item in value]
+    return cast(JsonValue, value)
+
+
+class SavedSection(BaseModel):
+    """A group of map settings that Datawrapper saves in one dictionary.
+
+    A class built on this one lists where each of its fields is saved in
+    ``_SETTINGS``. A field left as ``None`` is not saved. A loaded dictionary
+    keeps the settings the class has no field for, and a value that already means
+    the same is not rewritten.
+
+    Examples:
+        >>> class Search(SavedSection):
+        ...     _SETTINGS = {"enabled": KeptSetting(read_flag, ("enabled",))}
+        ...     enabled: bool | None = None
+        >>> section = {"other": 1}
+        >>> Search(enabled=True).write(section)
+        >>> section
+        {'other': 1, 'enabled': True}
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: Where each field is saved, and how it is read
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {}
+
+    def write(self, section: JsonObject) -> None:
+        """Write the settings into the saved dictionary.
+
+        Args:
+            section: The saved dictionary. It is changed in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> section: JsonObject = {}
+            >>> SavedSection().write(section)
+            >>> section
+            {}
+        """
+        for field, setting in self._SETTINGS.items():
+            value = getattr(self, field)
+            if value is not None:
+                setting.write(section, saved_form(value))
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read the saved settings.
+
+        Every field is in the answer, as ``None`` when it is missing or cannot be
+        read, so that loading a map fills nothing in.
+
+        Args:
+            data: The saved dictionary.
+
+        Returns:
+            The values to build the group from.
+
+        Examples:
+            >>> SavedSection.deserialize_model({"other": 1})
+            {}
+        """
+        reader = SettingsReader(data)
+        return {field: setting.read(reader) for field, setting in cls._SETTINGS.items()}
+
+    @classmethod
+    def read(cls, data: JsonObject) -> Self:
+        """Build the group from what Datawrapper saved, checking nothing further.
+
+        Args:
+            data: The saved dictionary.
+
+        Returns:
+            The group of settings.
+
+        Examples:
+            >>> SavedSection.read({})
+            SavedSection()
+        """
+        return cls.model_validate(cls.deserialize_model(data), context=FROM_DATAWRAPPER)

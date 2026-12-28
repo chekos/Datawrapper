@@ -1,10 +1,115 @@
 """The settings that only symbol maps have."""
 
-from pydantic import JsonValue
+from typing import ClassVar, Literal
 
-from .colors import read_number, whole
+from pydantic import Field, JsonValue, model_validator
+
+from .colors import ColorValue, read_color, read_number, whole
+from .kept_settings import KeptSetting, SavedSection, read_flag, read_one_of, read_share
 from .maps import convert_old_map_settings, is_set, rename_tooltip_text
 from .settings import JsonObject, SettingsReader
+
+#: The shape of a symbol map's symbols
+MapSymbolShape = Literal[
+    "circle",
+    "square",
+    "hexagon",
+    "diamond",
+    "triangle_up",
+    "triangle_down",
+    "marker",
+    "spike",
+    "arrow",
+]
+
+#: Whether a symbol's outline takes the symbol's color or one of its own
+MapStrokeMode = Literal["same", "fixed"]
+
+
+class MapSymbolStroke(SavedSection):
+    """The outline around each symbol of a symbol map.
+
+    Give one to ``SymbolMap(symbol_stroke=...)``. The outline is shown unless you
+    set ``enabled=False``; a map with no saved outline has none. ``mode`` is
+    ``same`` (the symbol's own color) or ``fixed`` (``color``). Giving ``color``
+    sets ``mode`` to ``fixed``, unless you give ``mode`` yourself. ``opacity``
+    runs from 0 (not seen) to 1 (solid).
+
+    Examples:
+        >>> stroke = MapSymbolStroke(color="#ffffff")
+        >>> stroke.enabled, stroke.mode
+        (True, 'fixed')
+    """
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "enabled": KeptSetting(read_flag, ("enabled",)),
+        "mode": KeptSetting(read_one_of(MapStrokeMode), ("mode",)),
+        "color": KeptSetting(read_color, ("color",)),
+        "opacity": KeptSetting(read_share, ("opacity",)),
+    }
+
+    #: Whether to draw the outline
+    enabled: bool | None = Field(default=True, description="Whether to show it")
+
+    #: Where the outline's color comes from
+    mode: MapStrokeMode | None = Field(default=None, description="same or fixed")
+
+    #: The color of a ``fixed`` outline
+    color: ColorValue | None = Field(
+        default=None, description="Its color: text such as #ffffff, or a number"
+    )
+
+    #: How solid the outline is, from 0 to 1
+    opacity: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        allow_inf_nan=False,
+        description="How solid it is, from 0 to 1",
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_in_partners(cls, data: object) -> object:
+        """Fill in the mode that a given color needs.
+
+        Args:
+            data: The values the outline is built from.
+
+        Returns:
+            The values, with ``mode`` added when ``color`` is given without it.
+
+        Examples:
+            >>> MapSymbolStroke(color="#000000", mode="same").mode
+            'same'
+        """
+        if isinstance(data, dict) and data.get("color") is not None:
+            return {"mode": "fixed", **data}
+        return data
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, filling in the mode a color needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> stroke = MapSymbolStroke()
+            >>> stroke.color = "#000000"
+            >>> stroke.mode
+            'fixed'
+        """
+        super().__setattr__(name, value)
+        if name == "color" and value is not None:
+            super().__setattr__("mode", "fixed")
+
 
 #: The old top-level settings that ``cluster-symbols`` brings with it
 _OLD_CLUSTER_KEYS = (

@@ -42,6 +42,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   maps, which used to load as a plain `BaseChart`. It sets the base map, the latitude,
   longitude, size, color and address columns, tooltips, cropping, zoom, size, alignment,
   borders and text annotations.
+  It also sets the symbols' shape, color, opacity and size, and their outline (`MapSymbolStroke`).
 
   A symbol map saved with Datawrapper's older settings (radii, cluster settings,
   color key) has them converted when it is loaded, as Datawrapper does when it

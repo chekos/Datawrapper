@@ -55,6 +55,43 @@ Publishing a map publishes its points and its data table, so check that the plac
 
 A setting left as `None` is not saved, so Datawrapper uses its own default. A new map made with this class may therefore look plainer than one made in Datawrapper's editor, which switches some things on for you. Settings the class has no field for are kept as they are when a map is loaded and saved.
 
+## Shapes, colors and sizes
+
+`symbol_shape` is `circle`, `square`, `hexagon`, `diamond`, `triangle_up`,
+`triangle_down`, `marker`, `spike` or `arrow`. `symbol_color` is a color such as
+`#c71e1d`, or a number from the theme's palette, and `symbol_opacity` runs from 0
+to 1. `blend_multiply=True` darkens the places where symbols overlap.
+
+```python
+from datawrapper import MapSymbolStroke, SymbolMap
+
+chart = SymbolMap(
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    size_column="population",
+    symbol_shape="circle",
+    symbol_color="#c71e1d",
+    symbol_opacity=0.8,
+    max_size=40,
+    symbol_stroke=MapSymbolStroke(color="#ffffff", opacity=1),
+)
+```
+
+Two settings size the symbols, and they work in opposite cases:
+
+- With a `size_column`, `max_size` is the size of the symbol of the largest
+  number, and `fixed_size` does nothing. A row whose size is 0, blank or negative
+  is not drawn (arrows keep negative numbers).
+- Without one, every symbol is `fixed_size`, and `max_size` does nothing.
+
+`responsive_symbol_size=True` shrinks `max_size`, by at most half, on screens
+narrower than 450 pixels. A `color_column` overrides `symbol_color`.
+
+A map with no saved outline has none. `MapSymbolStroke` shows one; its `mode` is
+`same` (a shade of the symbol's color) or `fixed`, which giving a `color` chooses.
+`enabled=False` turns the outline off.
+
 ## Maps made by older versions of Datawrapper
 
 A map saved long ago can still use settings Datawrapper has since renamed. It
