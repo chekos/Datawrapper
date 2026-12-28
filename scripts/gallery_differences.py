@@ -46,10 +46,10 @@ EVERY_EXAMPLE = "every example"
 # Setting to (original, example). None means the chart does not have the setting.
 Differences = dict[str, tuple[object, object]]
 
-# Bookkeeping that never changes how a chart looks. Edited cells are compared as part
-# of the data, not as settings.
+# Bookkeeping that never changes how a chart looks, and the links and buttons under it.
+# Edited cells are compared as part of the data, not as settings.
 IGNORED = re.compile(
-    r"^(custom|publish\.blocks|data\.changes)\b|\.sharing\.|\.(id|_index)$"
+    r"^(custom|publish|data\.changes)\b|\.sharing\.|\.(id|_index)$"
     r"|^data\.(upload-method|external-|use-datawrapper-cdn)"
     r"|^data\.column-format\..+\.(type|ignore)$"
 )
@@ -193,6 +193,9 @@ def _settings(chart: BaseChart) -> dict[str, Any]:
         "language": model.get("language"),
         **model["metadata"],
     }
+    order = settings.get("data", {}).get("column-order")
+    if order == list(range(len(order or []))):
+        del settings["data"]["column-order"]  # The columns stay where they are.
     visualize = settings.get("visualize", {})
     for key in ID_KEYED_LISTS:
         if isinstance(visualize.get(key), dict):
@@ -389,6 +392,8 @@ def _plain(value: object) -> str:
     """
     if isinstance(value, float) and value.is_integer():
         value = int(value)
+    if isinstance(value, str) and re.fullmatch(r"-?\d+\.0+", value):
+        value = value.split(".")[0]
     text = re.sub(r"\s+", " ", html.unescape(str(value)).replace("\xa0", " "))
     text = re.sub(r"(\s*<br\s*/?>\s*)+$", "", text)
     return re.sub(r"\s*(<[^>]+>)\s*", r"\1", text).strip()

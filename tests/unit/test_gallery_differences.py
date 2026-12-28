@@ -124,6 +124,7 @@ class TestSame:
             ("1994/08/01 20:41", "1994/08/01"),
             ("Over &gt;25&nbsp;years<br>", "Over >25 years"),
             ([1.0, 2.0], [1.0, 2.001]),
+            ("0.0", "0"),
         ],
     )
     def test_values_that_mean_the_same(self, one, other):
