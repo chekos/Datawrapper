@@ -114,6 +114,20 @@ class TestFind:
         assert self.compare(change)["data"][1].endswith(" rows of 4")
 
 
+def test_notices_a_wrong_label_where_the_original_repeats_the_name():
+    key = "scatter/life-expectancy"
+    setting = "visualize.color-category.categoryLabels.China"
+    chart = copy.deepcopy(gallery.run_example(EXAMPLES[key]))
+    chart.category_labels = {"China": "Wrong country"}
+    found = gallery_differences.ExampleDifferences(key, chart).find()
+    assert found[setting] == ("China", "Wrong country")
+
+    for fine in ({}, {"China": "China"}):
+        chart.category_labels = fine
+        found = gallery_differences.ExampleDifferences(key, chart).find()
+        assert setting not in found
+
+
 class TestSame:
     @pytest.mark.parametrize(
         ("one", "other"),

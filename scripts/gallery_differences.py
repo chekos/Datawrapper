@@ -98,18 +98,21 @@ class ExampleDifferences:
         before, after = _settings(self.original), _settings(self.chart)
         _put_notes_in_same_order(before, after)
         old, new = flatten(before), flatten(after)
-        table = _table(self.original, before)
-        in_data = {_plain(cell) for row in table for cell in row}
+        table, new_table = _table(self.original, before), _table(self.chart, after)
+        in_data = {_plain(cell) for row in [*table, *new_table] for cell in row}
         found: Differences = {}
         for key in sorted(old.keys() | new.keys()):
             named = NAMED_AFTER_DATA.match(key)
             if IGNORED.search(key) or (named and _plain(named[1]) not in in_data):
                 continue
-            if key.startswith(LABELS) and _plain(old.get(key)) == _plain(named[1]):
-                continue  # A label that repeats the name is what you get without one.
-            if not _same(old.get(key), new.get(key)):
+            was, now = old.get(key), new.get(key)
+            if named and key.startswith(LABELS):
+                # A label that repeats the name is what you get without one.
+                name = _plain(named[1])
+                was, now = (None if _plain(v) == name else v for v in (was, now))
+            if not _same(was, now):
                 found[key] = (old.get(key), new.get(key))
-        return found | _table_differences(table, _table(self.chart, after))
+        return found | _table_differences(table, new_table)
 
     def explain(
         self, accepted: dict[str, dict[str, str]]
