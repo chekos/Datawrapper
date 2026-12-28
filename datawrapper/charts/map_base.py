@@ -30,7 +30,7 @@ from .models.maps import (
     MapColorScale,
     MapInset,
     MapPlaceLabel,
-    convert_old_legend,
+    convert_old_map_settings,
     inset_is_hidden,
 )
 from .models.settings import (
@@ -537,10 +537,12 @@ class MapBase(BaseChart):
             convert.
 
         Examples:
-            >>> MapBase._convert_old_settings({"zoomable": True})
+            >>> from datawrapper import ChoroplethMap
+            >>> ChoroplethMap._convert_old_settings({"zoomable": True})
             {'zoomable': True}
         """
-        return convert_old_legend(visualize)
+        chart_type = cls.model_fields["chart_type"].default
+        return convert_old_map_settings(visualize, chart_type)
 
     def model_post_init(self, context: object, /) -> None:
         """Convert the old settings of a loaded map and note how it was read.
@@ -715,7 +717,16 @@ class MapBase(BaseChart):
             if getattr(self, field) is not None
         }
         if tooltip:
-            writable_section(visualize, "tooltip").update(tooltip)
+            saved_tooltip = writable_section(visualize, "tooltip")
+            saved_tooltip.update(tooltip)
+            # Datawrapper takes a tooltip with no ``enabled`` for an old one and
+            # makes it stay open after a click, whatever is saved.
+            if (
+                self.tooltip_sticky is False
+                and "enabled" not in saved_tooltip
+                and (saved_tooltip.get("title") or saved_tooltip.get("body"))
+            ):
+                saved_tooltip["enabled"] = True
 
         # Written when there is some, or to empty a list that was saved.
         if self.text_annotations or stored.has("text-annotations"):

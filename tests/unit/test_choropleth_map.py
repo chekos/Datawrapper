@@ -1950,3 +1950,134 @@ def test_clearing_the_label_count_keeps_the_other_label_settings() -> None:
         "type": "column",
         "max": None,
     }
+
+
+OLD_MAP_KEY: JsonObject = {
+    "basemap": "us-states",
+    "map-key-position": "br",
+    "map-key-title": "Rate",
+    "map-key-format": ".1f",
+    "tooltip": {
+        "title": "{{ State_name }}",
+        "body": "{{ Rate }}%",
+        "fields": {"State_name": "State name", "Rate": "Rate"},
+    },
+}
+
+
+def old_key_map() -> dw.ChoroplethMap:
+    """Build a loaded map that still uses the oldest saved forms."""
+    response = {
+        "type": "d3-maps-choropleth",
+        "metadata": {"visualize": deepcopy(OLD_MAP_KEY)},
+    }
+    chart = dw.ChoroplethMap(**dw.ChoroplethMap.deserialize_model(response))
+    chart.chart_id = "abc12"
+    chart._note_written_settings()
+    return chart
+
+
+def test_the_old_map_key_and_tooltip_are_converted_on_load() -> None:
+    """Both are read the way Datawrapper draws them."""
+    chart = old_key_map()
+
+    assert chart.tooltip_enabled is True
+    assert chart.tooltip_sticky is True
+    assert chart.tooltip_title == "{{ state_name }}"
+    assert chart.tooltip_body == "{{ rate }}%"
+    legend = chart.color_legend
+    assert legend is not None
+    assert (legend.position, legend.title, legend.format) == (
+        "inside-right-bottom",
+        "Rate",
+        "0.0",
+    )
+
+
+def test_changing_an_old_legend_takes_effect_and_keeps_the_rest() -> None:
+    """The old keys are removed, so that Datawrapper does not use them."""
+    chart = old_key_map()
+    assert chart.color_legend is not None
+    chart.color_legend.title = "New title"
+
+    sent = mocked_update(chart)["visualize"]
+
+    assert sent["legends"]["color"]["title"] == "New title"
+    assert sent["legends"]["color"]["position"] == "inside-right-bottom"
+    assert sent["zoom-button-pos"] == "br"
+    assert sent["map-key-position"] is None
+    assert sent["map-key-title"] is None
+    assert sent["map-key-format"] is None
+    assert sent["tooltip"]["fields"] is None
+
+
+def test_a_second_save_of_an_old_map_removes_nothing_more() -> None:
+    """The old keys are only sent as removed once."""
+    chart = old_key_map()
+    mocked_update(chart)
+
+    again = mocked_update(chart)["visualize"]
+
+    assert "map-key-position" not in again
+    assert "fields" not in again["tooltip"]
+
+
+@pytest.mark.parametrize(
+    ("extra", "shown"),
+    [
+        ({"map-key-position": "hidden"}, False),
+        (
+            {"map-key-position": "hidden", "map-key-auto": False, "map-key-stops": ""},
+            True,
+        ),
+        ({"map-key-position": "tl"}, True),
+    ],
+)
+def test_a_hidden_old_map_key_stays_hidden(extra: JsonObject, shown: bool) -> None:
+    """Datawrapper hides an old choropleth legend only when it was set to hidden."""
+    chart = dw.ChoroplethMap(metadata={"visualize": extra})
+
+    assert chart.raw_metadata["visualize"]["legends"]["color"]["enabled"] is shown
+
+
+def test_an_old_map_key_next_to_legends_is_only_dropped() -> None:
+    """Datawrapper ignores the old key when ``legends`` exists."""
+    chart = dw.ChoroplethMap(
+        metadata={"visualize": {"map-key-position": "tl", "legends": {"color": {}}}}
+    )
+
+    assert chart.raw_metadata["visualize"] == {
+        "legends": {"color": {}},
+        "min-label-zoom": 1.5,
+    }
+
+
+def test_an_old_gradient_becomes_the_color_scale() -> None:
+    """A new color scale would otherwise be overwritten by the old gradient."""
+    gradient = {
+        "colors": [{"c": "#000000", "p": 0}, {"c": "#ffffff", "p": 1}],
+        "stops": [{"p": 0, "v": 1}, {"p": 0.5, "v": 5}, {"p": 1, "v": 9}],
+    }
+    chart = dw.ChoroplethMap(metadata={"visualize": {"gradient": gradient}})
+
+    scale = chart.raw_metadata["visualize"]["colorscale"]
+    assert (scale["rangeMin"], scale["rangeCenter"], scale["rangeMax"]) == (1, 5, 9)
+    assert scale["interpolation"] == "quantiles-3"
+    assert "gradient" not in chart.raw_metadata["visualize"]
+
+
+def test_a_tooltip_without_old_fields_is_not_rewritten() -> None:
+    """A tooltip this library wrote without ``enabled`` loads as it was saved."""
+    visualize: JsonObject = {"tooltip": {"title": "{{ a }}", "sticky": False}}
+    chart = dw.ChoroplethMap(metadata={"visualize": visualize})
+
+    assert chart.raw_metadata["visualize"] == visualize
+
+
+def test_a_tooltip_that_must_not_stay_open_is_switched_on_by_name() -> None:
+    """Without ``enabled`` Datawrapper would make it stay open again."""
+    chart = dw.ChoroplethMap(tooltip_title="{{ a }}", tooltip_sticky=False)
+
+    tooltip = chart.serialize_model()["metadata"]["visualize"]["tooltip"]
+
+    assert tooltip == {"title": "{{ a }}", "sticky": False, "enabled": True}
