@@ -102,3 +102,140 @@
 "visualize.valueLabelsDifferences.*" = "The labels show people, not percentages, which is what you get without it."
 "visualize.waterfall-color-category.*" = "A setting for the color key, which is switched off."
 "visualize.y-grid-*" = "The grid lines are switched off."
+
+["grouped_bar/meat-consumption"]
+"data" = "The example keeps the three meats the chart draws and adds 'countries' to the group names with pandas."
+"data.column-order" = "The example puts the columns in this order with pandas."
+
+["grouped_bar/motorway-accidents"]
+"axes.groups" = "Names the column that already heads each group. The pictures are the same without it."
+"visualize.base-color" = "Both kinds of bar have their own color, so the base color is not used."
+"visualize.color-category.categoryOrder" = "The same order as the data."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["grouped_bar/nuclear-power"]
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.text-annotations[0].position.rowIndex" = "The note stays beside China, which is another row once the data is sorted."
+"cell[*][*]" = "The same rows, sorted with pandas. The country column also gets a name, which is never shown."
+
+["grouped_bar/social-security"]
+"visualize.base-color" = "Both kinds of bar have their own color, so the base color is not used."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["grouped_bar/students-ai"]
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.reverse-order" = "The example sorts the rows with pandas, smallest first."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+"visualize.tick-position" = "The grid is switched off, so there are no numbers to place."
+"cell[*][*]" = "The same rows, sorted with pandas. The first column also gets a name, which is never shown."
+
+["split_bar/milk-impact"]
+"data" = "The example keeps the four columns the chart shows, and renames and sorts them with pandas."
+"data.column-format.*.number-format" = "The labels show the same numbers without these formats."
+"data.column-order" = "The example puts the columns in this order with pandas."
+"visualize.color-category.categoryOrder" = "The same order as the columns."
+"visualize.color-category.map.Carbon Emissions (kg CO2eq)" = "The example renames the column with pandas, so the color goes by the new name."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/movie-return"]
+"data" = "The example drops the hidden column, and renames the columns and the first label with pandas."
+"visualize.color-category.map.*" = "The example renames the columns with pandas, so the colors go by the new names."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/nobel-age"]
+"data" = "The example keeps the age groups and the three prizes the chart shows, and names the first column."
+"data.column-order" = "The example puts the columns in this order with pandas."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/nobel-gender"]
+"data" = "The example drops the hidden column and sorts the rows with pandas."
+"data.column-order" = "The example puts the columns in this order with pandas."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.swap-labels" = "Off is what you get without it."
+"visualize.text-annotations[0].position.rowIndex" = "The note stays beside Economics, which is another row once the data is sorted."
+
+["bar/european-turnout"]
+"axes.groups" = "Grouping is switched off, so the grouping column is not used."
+"visualize.base-color" = "Every bar has its own color, so the base color is not used."
+"visualize.color-category.categoryOrder" = "Listed group by group. The color key comes out in the same order."
+"visualize.highlighted-series" = "The same six countries in another order."
+
+["bullet_bar/commute-by-travel-mode"]
+"data.column-format.*.number-append" = "The example renames the columns with pandas, so the unit goes by the new names."
+"visualize.color-category.categoryOrder" = "The same order as the columns."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.sort-bars" = "The original sorts by the thin bars. The library cannot say that, so the example sorts the rows with pandas."
+"visualize.swap-labels" = "Off is what you get without it."
+"cell[*][*]" = "The same rows, sorted with pandas."
+
+["bullet_bar/olympics-excitement"]
+"axes.groups" = "The example names the column to group by. The original leaves that to Datawrapper."
+"data.column-order" = "The example puts the columns in this order with pandas."
+"visualize.color-by-column" = "The example sets the two bar colors directly."
+"visualize.custom-range" = "The original has a color where the end of the axis goes, which does nothing."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+"data" = "The example leaves out the two columns the original hides."
+
+["bullet_bar/project-budget-overruns"]
+"visualize.color-by-column" = "The two bar colors come out the same without it."
+"visualize.reverse-order" = "The example sorts the rows with pandas, smallest first."
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+"cell[*][*]" = "Two projects with the same planned cost are in the order the original draws them."
+
+["bullet_bar/web-tracking-reach"]
+"data.column-format.*" = "The example renames the columns with pandas and leaves out one that is not drawn, so the formats go by the new names."
+"visualize.date-label-format" = "The chart has no dates."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+"visualize.value-label-format" = "The library cannot set the axis format on its own, and with a percent sign here the axis would show it twice."
+"data" = "The example keeps the three columns the chart draws."
+
+["split_bar/population-pyramid"]
+"visualize.color-category.map.*" = "The example renames the columns with pandas, so the colors go by the new names."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/social-networks"]
+"axes.groups" = "The original groups by a column that does not exist."
+"data.column-format.*.number-format" = "The labels have their own format."
+"visualize.base-color" = "Every column has its own color, so the base color is not used."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/time-alone"]
+"data" = "The original hides the column of uncollected information. The example drops it with pandas."
+"data.column-format.Information not collected.number-append" = "A format for the column the original hides."
+"data.column-format.With non*household members.number-append" = "The example renames the column with pandas, so the format goes by the new name."
+"visualize.color-category.map.Information not collected" = "A color for the column the original hides."
+"visualize.color-category.map.With non*household members" = "The example renames the column with pandas, so the color goes by the new name."
+"visualize.show-category-labels" = "The pictures are the same without it, apart from the highlighting."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["stacked_bar/candy"]
+"visualize.base-color" = "Every column has its own color, so the base color is not used."
+"visualize.color-category.categoryOrder" = "The same order as the columns."
+"visualize.custom-grid-lines" = "The grid is switched off, so no grid lines are drawn."
+"visualize.date-label-format" = "The chart has no dates."
+
+["stacked_bar/capitals"]
+"data.column-format.2016_perc*.number-append" = "Formats for columns that are not in the data."
+"visualize.date-label-format" = "The chart has no dates."
+
+["stacked_bar/sugar"]
+"axes.groups" = "Grouping is switched off."
+"data.column-format.*Per 100 g.number-*" = "Formats for columns that are not in the data."
+"data.column-format.Column 1.number-*" = "A format for a column that is not in the data."
+"data.column-format.Sucrose.number-append" = "A format for a column that is not in the data."
+"visualize.date-label-format" = "The chart has no dates."
+"visualize.sort-by" = "Sorting is switched off."

@@ -393,13 +393,12 @@ def _plain(value: object) -> str:
         >>> _plain("Over &gt;25&nbsp; years<br>"), _plain(2020.0)
         ('Over >25 years', '2020')
     """
-    if isinstance(value, float) and value.is_integer():
-        value = int(value)
-    if isinstance(value, str) and re.fullmatch(r"-?\d+\.0+", value):
-        value = value.split(".")[0]
     text = re.sub(r"\s+", " ", html.unescape(str(value)).replace("\xa0", " "))
     text = re.sub(r" ?<br ?/?> ?", "\n", text)
-    return re.sub(r" ?(<[^<>]+>) ?", r"\1", text).strip()
+    text = re.sub(r" ?(<[^<>]+>) ?", r"\1", text).strip()
+    if re.fullmatch(r"-?\d+\.\d+", text):
+        text = text.rstrip("0").rstrip(".")
+    return text
 
 
 def _table(chart: BaseChart, settings: dict[str, Any]) -> list[list[object]]:

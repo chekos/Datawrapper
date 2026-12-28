@@ -139,6 +139,7 @@ class TestSame:
             ("Over &gt;25&nbsp;years<br>", "Over >25 years"),
             ([1.0, 2.0], [1.0, 2.001]),
             ("0.0", "0"),
+            ("  27.40", "27.4"),
             ("Total <br> <br />", "Total"),
             ("One <b>two</b> three", "One<b>two</b>three"),
         ],
