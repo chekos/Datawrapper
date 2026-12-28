@@ -35,6 +35,7 @@ from .models.settings import (
     SettingsReader,
     writable_section,
 )
+from .models.shape_markers import AreaMarker, LineMarker
 
 #: The looks of a locator map: light, earth, gray and dark
 LocatorStyle = Literal["dw-light", "dw-earth", "dw-white", "dw-white-invert"]
@@ -47,6 +48,8 @@ ScaleUnit = Literal["metric", "imperial"]
 MARKER_CLASSES: dict[str, type[Marker]] = {
     PointMarker.KIND: PointMarker,
     MarkerGroup.KIND: MarkerGroup,
+    AreaMarker.KIND: AreaMarker,
+    LineMarker.KIND: LineMarker,
 }
 
 
@@ -430,8 +433,34 @@ class LocatorMap(BaseChart):
                     number += 1
                 marker.id = f"m{number}"
                 used.add(marker.id)
+        self._check_ids()
         self._check_groups()
         return [marker.to_json() for marker in self.markers]
+
+    def _check_ids(self) -> None:
+        """Refuse a new marker whose name another marker has.
+
+        Datawrapper draws shapes wrongly, or not at all, when two share an ``id``.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If a new marker repeats an ``id``.
+
+        Examples:
+            >>> LocatorMap()._check_ids()
+        """
+        seen: dict[str, bool] = {}
+        for marker in self.markers:
+            if marker.id is None:
+                continue
+            if marker.id in seen and (marker.is_new or seen[marker.id]):
+                raise ValueError(
+                    f"Two markers have the id {marker.id!r}. Give each its own, or "
+                    "leave `id` unset."
+                )
+            seen[marker.id] = marker.is_new
 
     def _check_groups(self) -> None:
         """Warn about a new marker in a group the map does not have.

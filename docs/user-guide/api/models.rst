@@ -623,6 +623,14 @@ For practical workflow guidance, examples, and migration notes, see the
    :members:
    :show-inheritance:
 
+.. autoclass:: datawrapper.AreaMarker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.LineMarker
+   :members:
+   :show-inheritance:
+
 .. autoclass:: datawrapper.OtherMarker
    :members:
    :show-inheritance:

@@ -93,6 +93,51 @@ chart.markers += dw.PointMarker.from_dataframe(
 )
 ```
 
+## Areas and lines
+
+`AreaMarker` fills or outlines a shape and `LineMarker` draws a route. Give the
+places as `coordinates`, each one longitude then latitude, or give GeoJSON.
+
+```python
+import datawrapper as dw
+
+park = dw.AreaMarker(
+    title="Central Park",
+    coordinates=[
+        (-73.981, 40.768),
+        (-73.958, 40.800),
+        (-73.949, 40.797),
+        (-73.973, 40.764),
+        (-73.981, 40.768),
+    ],
+    fill="#15607a",
+    fill_opacity=0.2,
+    stroke="#15607a",
+    stroke_width=2,
+)
+
+route = dw.LineMarker.from_geojson(
+    {"type": "LineString", "coordinates": [[-73.99, 40.76], [-73.95, 40.775]]},
+    color="#c71e1d",
+    width=3,
+    dasharray="1,2",
+)
+```
+
+- An area's ring ends where it starts. A list of rings makes holes: the first ring
+  is the outside.
+- `from_geojson` takes a geometry, a `Feature` or a `FeatureCollection`. The shape
+  is kept in `feature`.
+- An area has `fill`, `fill_opacity`, `stroke`, `stroke_width`, `stroke_opacity`,
+  `stroke_dasharray`, `pattern` (with `pattern_line_width` and `pattern_line_gap`),
+  and `show_fill` and `show_stroke`.
+- A line has `color`, `width`, `opacity` and `dasharray`.
+- Dashes are `"none"`, `"0.2,1"`, `"1,1"`, `"1,2"` or `"1,2.2"`. Datawrapper stops
+  drawing shapes at any other value, so the library refuses it.
+
+A large shape makes a large marker file. Datawrapper's editor stops at about 2 MB,
+so simplify detailed boundaries first.
+
 ## Key settings
 
 - `view` is a `MapView`: `longitude`, `latitude`, `zoom`, `pitch` (tilt), `bearing`
