@@ -16,6 +16,7 @@ extensions = [
     "myst_parser",
     "parameter_table",
     "enum_table",
+    "gallery_pages",
 ]
 
 templates_path = ["_templates"]

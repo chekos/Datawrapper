@@ -1,0 +1,221 @@
+"""Custom Sphinx extension for the chart gallery.
+
+Before Sphinx reads the sources, it writes one Markdown page for each example in
+``docs/gallery/examples/`` to ``docs/gallery/<folder>/<name>.md`` (those pages are
+ignored by git). It also adds three directives:
+
+* ``gallery-index``: every example as a grid of cards, grouped by chart family.
+* ``gallery-example area/migration``: one example's live chart and code.
+* ``gallery-strip AreaChart``: a small row of cards for one chart class.
+
+It only reads files. It never runs an example and never uses the network.
+"""
+
+import sys
+from pathlib import Path
+from typing import Any
+
+from docutils import nodes
+from sphinx import addnodes
+from sphinx.application import Sphinx
+from sphinx.util.docutils import SphinxDirective
+
+sys.path.append(str(Path(__file__).resolve().parents[2] / "scripts"))
+
+import gallery  # noqa: E402
+from gallery_markdown import OUT_OF_DATE, chart_frame, write_pages  # noqa: E402
+
+
+class GalleryDirective(SphinxDirective):
+    """Shared helpers for the gallery directives."""
+
+    def note_files(self, example: gallery.GalleryExample) -> None:
+        """Tell Sphinx to rebuild this page when an example changes.
+
+        Args:
+            example: An example shown on the page.
+        """
+        self.env.note_dependency(str(example.path))
+        self.env.note_dependency(str(gallery.PUBLISHED))
+
+    def link(self, example: gallery.GalleryExample) -> nodes.reference:
+        """Make an empty link to an example's gallery page.
+
+        Args:
+            example: The example.
+
+        Returns:
+            The link, with no content yet.
+        """
+        uri = self.env.app.builder.get_relative_uri(
+            self.env.docname, f"gallery/{example.key}"
+        )
+        return nodes.reference("", "", internal=True, refuri=uri)
+
+    def grid(
+        self, examples: list[gallery.GalleryExample], extra: str
+    ) -> nodes.container:
+        """Make a grid of cards.
+
+        Args:
+            examples: The examples to show.
+            extra: One more style class for the grid.
+
+        Returns:
+            The grid.
+        """
+        grid = nodes.container(classes=["gallery-grid", extra])
+        for example in examples:
+            self.note_files(example)
+            link = self.link(example)
+            picture = f"/gallery/thumbnails/{example.key}.png"
+            link += nodes.image(
+                uri=picture,
+                alt=f"Preview of the chart: {example.title}",
+                loading="lazy",
+            )
+            link += nodes.inline("", example.title, classes=["gallery-card-title"])
+            card = nodes.paragraph(classes=["gallery-card"])
+            card += link
+            grid += card
+        return grid
+
+
+class GalleryIndexDirective(GalleryDirective):
+    """Every example as cards, grouped by chart family."""
+
+    def run(self) -> list[nodes.Node]:
+        """Build one section of cards for each family that has examples.
+
+        Returns:
+            The sections.
+        """
+        examples = gallery.find_examples()
+        sections: list[nodes.Node] = []
+        for family, classes in gallery.FAMILIES.items():
+            chosen = sorted(
+                (e for e in examples if e.chart.name in classes),
+                key=lambda e: (classes.index(e.chart.name), e.title),
+            )
+            if not chosen:
+                continue
+            section = nodes.section(ids=[nodes.make_id(family)])
+            section["names"].append(nodes.fully_normalize_name(family))
+            section += nodes.title(family, family)
+            section += self.grid(chosen, "gallery-index")
+            section += self.contents(chosen)
+            self.state.document.note_implicit_target(section, section)
+            sections.append(section)
+        return sections
+
+    def contents(self, examples: list[gallery.GalleryExample]) -> nodes.compound:
+        """List pages in the site's menu without showing the list on this page.
+
+        Args:
+            examples: The examples in one family.
+
+        Returns:
+            A hidden table of contents, so the menu groups the pages by family.
+        """
+        pages = [f"gallery/{e.key}" for e in examples]
+        tree = addnodes.toctree(
+            parent=self.env.docname,
+            entries=[(None, page) for page in pages],
+            includefiles=pages,
+            maxdepth=1,
+            caption=None,
+            glob=False,
+            hidden=True,
+            includehidden=False,
+            numbered=0,
+            titlesonly=True,
+        )
+        return nodes.compound("", tree, classes=["toctree-wrapper"])
+
+
+class GalleryStripDirective(GalleryDirective):
+    """A small row of cards for one chart class."""
+
+    required_arguments = 1
+
+    def run(self) -> list[nodes.Node]:
+        """Build the row.
+
+        Returns:
+            The row of cards.
+        """
+        name = self.arguments[0]
+        chosen = [e for e in gallery.find_examples() if e.chart.name == name]
+        if not chosen:
+            raise self.error(f"There are no gallery examples for {name!r}.")
+        return [self.grid(chosen, "gallery-strip")]
+
+
+class GalleryExampleDirective(GalleryDirective):
+    """One example's live chart and code, for the guide pages."""
+
+    required_arguments = 1
+
+    def run(self) -> list[nodes.Node]:
+        """Build the chart, the code and a link to the gallery page.
+
+        Returns:
+            The content.
+        """
+        folder, _, name = self.arguments[0].partition("/")
+        try:
+            example = gallery.load_example(gallery.EXAMPLES / folder / f"{name}.py")
+        except gallery.GalleryError as error:
+            raise self.error(str(error)) from error
+        self.note_files(example)
+        content: list[nodes.Node] = []
+        published = example.published
+        if published:
+            frame = chart_frame(
+                example.title, example.chart.name, published.url, published.id
+            )
+            content.append(nodes.raw("", frame, format="html"))
+            if published.out_of_date:
+                note = nodes.paragraph()
+                note += nodes.emphasis(OUT_OF_DATE, OUT_OF_DATE)
+                content.append(note)
+        code = nodes.literal_block(example.code, example.code)
+        code["language"] = "python"
+        content.append(code)
+        more = nodes.paragraph()
+        link = self.link(example)
+        link += nodes.inline("", "See this example in the gallery")
+        more += link
+        content.append(more)
+        return content
+
+
+def build_pages(app: Sphinx) -> None:
+    """Write the example pages before Sphinx looks for source files.
+
+    Args:
+        app: The Sphinx application.
+    """
+    write_pages(Path(app.srcdir) / "gallery", gallery.find_examples())
+
+
+def setup(app: Sphinx) -> dict[str, Any]:
+    """Setup the Sphinx extension.
+
+    Args:
+        app: The Sphinx application.
+
+    Returns:
+        What Sphinx may do in parallel.
+    """
+    app.connect("builder-inited", build_pages)
+    app.add_directive("gallery-index", GalleryIndexDirective)
+    app.add_directive("gallery-strip", GalleryStripDirective)
+    app.add_directive("gallery-example", GalleryExampleDirective)
+    app.add_css_file("gallery.css")
+
+    return {
+        "version": "0.1",
+        "parallel_read_safe": True,
+        "parallel_write_safe": True,
+    }

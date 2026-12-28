@@ -30,73 +30,9 @@ The chart this code makes:
 
 ## A detailed example
 
-A split bar chart gives each data column its own panel, so you can compare a few numbers across the same rows without piling them into one cluster. This example, drawn from [Datawrapper's split bar chart examples](https://www.datawrapper.de/docs/examples-of-datawrapper-split-bar-charts), shows how often U.K. university students use AI programs when studying. It mirrors the panels, uses custom colors for the two groups, ends the axis at 35 percent, formats the values as percentages and adds two text notes placed by the panel and row they point at.
+A split bar chart gives each data column its own panel, so you can compare a few numbers across the same rows without piling them into one cluster. This example recreates [a split bar chart published by Datawrapper](https://datawrapper.dwcdn.net/cnbJ1/1/) about how often U.K. university students use AI when studying. It mirrors the panels, uses custom colors for the two groups, ends the axis at 35 percent, formats the values as percentages and adds two text notes placed by the panel and row they point at.
 
-<iframe title="The AI gender imbalance" aria-label="Split Bars" id="datawrapper-chart-otzUM" src="https://datawrapper.dwcdn.net/otzUM/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-# Percent of students, by how often they use AI programs when studying
-df = pd.DataFrame(
-    {
-        "Frequency": [
-            "Every day",
-            "Every few days",
-            "About once a week",
-            "Once or twice a month",
-            "Less often than once a month",
-            "Never",
-        ],
-        "Male": [10, 18, 15, 15, 21, 18],
-        "Female": [6, 9, 12, 15, 28, 26],
-    }
-)
-
-chart = dw.SplitBarChart(
-    # Chart title and introductory text
-    title="The AI gender imbalance",
-    intro="How often U.K. university students said they use AI programs or features when studying:",
-    # Data source attribution
-    source_name="YouGov",
-    source_url="https://yougov.co.uk/society/articles/52855-how-are-uk-students-really-using-ai",
-    # Data from pandas DataFrame
-    data=df,
-    # One color for each panel (each column after the first)
-    color_category={"Male": "#b8e0eb", "Female": "#c56e53"},
-    # Flip the first panel to face the second
-    mirror_bars=True,
-    # Thicker bars, with the value labels written as percentages
-    thick_bars=True,
-    value_label_format="0%",
-    value_label_alignment="right",
-    label_alignment="right",
-    # End the value axis at 35 percent
-    custom_range=["", 35],
-    # Notes placed by the panel (column) and row they point at
-    text_annotations=[
-        {
-            "text": "Only <b>27%</b> of female students use AI at least once a week...",
-            "x": "28.7767",
-            "column": "Female",
-            "row_index": 0,
-            "row_offset": -14,
-            "align": "tl",
-        },
-        {
-            "text": "...compared to <b>43%</b> of male students.",
-            "x": "31.8220",
-            "column": "Male",
-            "row_index": 0,
-            "row_offset": -14,
-            "align": "tr",
-        },
-    ],
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-example} split_bar/ai-gender-gap
 ```
 
 ## The data

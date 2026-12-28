@@ -14,3 +14,6 @@ claus
 fo
 januar
 nd
+
+# A misspelling in a sample chart, which its gallery example copies
+carribean

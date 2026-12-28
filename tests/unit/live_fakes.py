@@ -17,6 +17,7 @@ import live_find_strays  # noqa: E402
 import live_harness  # noqa: E402
 import live_smoke  # noqa: E402
 import make_example_chart  # noqa: E402
+import publish_gallery  # noqa: E402
 
 __all__ = [
     "FakeRequests",
@@ -28,6 +29,7 @@ __all__ = [
     "live_harness",
     "live_smoke",
     "make_example_chart",
+    "publish_gallery",
 ]
 
 
@@ -52,6 +54,7 @@ class FakeTransport:
         self.types: dict[str, str] = {}
         self.data: dict[str, bytes] = {}
         self.published: set[str] = set()
+        self.versions: dict[str, int] = {}
         self.extra_rows: list[dict] = []
         self.hidden: set[str] = set()
 
@@ -114,6 +117,7 @@ class FakeTransport:
             return live_harness.Reply(200, self.data[parts[1]])
         if parts[-1] == "publish" and method == "POST":
             self.published.add(parts[1])
+            self.versions[parts[1]] = self.versions.get(parts[1], 0) + 1
             return live_harness.Reply(200, self._chart_json(parts[1], wrap=True))
         if parts[-2:] == ["export", "png"]:
             chart = self.charts[parts[1]]
@@ -147,6 +151,7 @@ class FakeTransport:
             "language": "en-US",
             "theme": "datawrapper",
             "forkable": True,
+            "publicVersion": self.versions.get(cid, 0),
             "publicUrl": f"https://datawrapper.dwcdn.net/{cid}/1/"
             if cid in self.published
             else None,

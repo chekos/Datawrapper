@@ -29,57 +29,9 @@ The chart this code makes:
 
 ## A detailed example
 
-A pie chart shows one number column as slices of a whole. This example, built from [a pie chart in Datawrapper's own how-to guide](https://www.datawrapper.de/docs/how-to-create-a-pie-chart), shows how land in Germany is used. It gives each kind of land its own color, puts the color key on the right with the number beside each name, and leaves the slice names off the pie itself.
+A pie chart shows one number column as slices of a whole. This example recreates [a pie chart published by Datawrapper](https://datawrapper.dwcdn.net/oMYwQ/7/) about how land in Germany is used. It gives each kind of land its own color, puts the color key on the right with the number beside each name, and leaves the slice names off the pie itself.
 
-<iframe title="Land use in Germany" aria-label="Pie Chart" id="datawrapper-chart-sKG6w" src="https://datawrapper.dwcdn.net/sKG6w/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-# Square kilometers of land
-df = pd.DataFrame(
-    {
-        "Kind of land": [
-            "Housing & traffic",
-            "Other land",
-            "Agriculture",
-            "Forest",
-            "Water",
-        ],
-        "square km": [49254, 11300, 182637, 106170, 8219],
-    }
-)
-
-chart = dw.PieChart(
-    # Chart title
-    title="Land use in Germany",
-    # Data source attribution
-    source_name="Umweltbundesamt",
-    source_url="https://www.umweltbundesamt.de/daten/flaeche-boden-land-oekosysteme/flaeche/struktur-der-flaechennutzung#textpart-1",
-    # Data from pandas DataFrame
-    data=df,
-    # One color for each kind of land
-    color_by_column=True,
-    color_category={
-        "Housing & traffic": "#bf9988",
-        "Other land": "#989898",
-        "Agriculture": "#97cb7c",
-        "Forest": "#458556",
-        "Water": "#62a0bd",
-    },
-    # Show the color key on the right, with the number beside each name
-    show_color_key=True,
-    color_key_position="right",
-    color_key_values=True,
-    # Leave the names off the slices, since the color key has them
-    label_text_slices=False,
-    # Let the pie fill a little more of the space
-    inside_labels_size=88,
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-example} pie/land-use-germany
 ```
 
 ## The data

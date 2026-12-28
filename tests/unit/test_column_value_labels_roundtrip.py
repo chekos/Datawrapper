@@ -18,7 +18,7 @@ def test_hover_labels_that_are_switched_off_keep_show_hover():
 
 
 def test_value_labels_without_a_format_do_not_gain_an_empty_format():
-    stored, written = saved_value_labels("unemployment")
+    stored, written = saved_value_labels("working-hours")
     assert "format" not in stored
     assert written == stored
 

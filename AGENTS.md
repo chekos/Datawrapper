@@ -131,6 +131,14 @@ Update it with every user-facing API or behavior change, and build it with
 `.readthedocs.yaml`, not by a GitHub Actions deploy step — a push to `main`
 triggers a Read the Docs build automatically.
 
+The chart gallery is built from one Python file per chart,
+`docs/gallery/examples/<folder>/<name>.py`, named after a sample in
+`tests/samples/`. That file is the only copy of the code: the gallery pages, the
+guide pages (with the `gallery-example` directive) and the tests all read it.
+`docs/_ext/gallery_pages.py` writes the gallery pages during the docs build, so
+do not edit or commit them. If you change an example, set `out_of_date` to `true`
+for it in `docs/gallery/published.json`.
+
 ## Changelog
 
 For user-facing behavior, compatibility, or security changes, add a concise

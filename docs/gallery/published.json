@@ -1,0 +1,98 @@
+{
+  "area/migration": {
+    "id": "sBGlG",
+    "version": 2,
+    "fingerprint": "1d84-4e9e-df3b",
+    "out_of_date": false
+  },
+  "arrow/inequality": {
+    "id": "W0zuU",
+    "version": 3,
+    "fingerprint": "1d7f-0f51-ba98",
+    "out_of_date": false
+  },
+  "bar/happiness-scores": {
+    "id": "Fk2y7",
+    "version": 2,
+    "fingerprint": "bc67-6dcf-73b9",
+    "out_of_date": false
+  },
+  "column/working-hours": {
+    "id": "smskc",
+    "version": 2,
+    "fingerprint": "340d-7122-6d2f",
+    "out_of_date": false
+  },
+  "dual_axis/perth-rainfall-temperature": {
+    "id": "CtkDD",
+    "version": 2,
+    "fingerprint": "f035-03f4-80a9",
+    "out_of_date": false
+  },
+  "election_donut/european-parliament-seats": {
+    "id": "bGKwb",
+    "version": 2,
+    "fingerprint": "2d5a-c664-f84f",
+    "out_of_date": false
+  },
+  "line/land-temps": {
+    "id": "9Qlvu",
+    "version": 2,
+    "fingerprint": "61f6-7b25-e415",
+    "out_of_date": false
+  },
+  "multiple_column/population": {
+    "id": "qjyDH",
+    "version": 3,
+    "fingerprint": "9afc-e171-bb91",
+    "out_of_date": false
+  },
+  "multiple_line/bike-sales": {
+    "id": "HUSuF",
+    "version": 2,
+    "fingerprint": "4c75-92d5-9ec1",
+    "out_of_date": false
+  },
+  "pie/land-use-germany": {
+    "id": "sKG6w",
+    "version": 2,
+    "fingerprint": "ba15-9e3a-5878",
+    "out_of_date": false
+  },
+  "range/pay-gap-custom-axis": {
+    "id": "7v9F1",
+    "version": 2,
+    "fingerprint": "cc70-d3af-e3dc",
+    "out_of_date": false
+  },
+  "scatter/life-expectancy": {
+    "id": "O4zib",
+    "version": 2,
+    "fingerprint": "3c2f-9e3a-8f04",
+    "out_of_date": false
+  },
+  "split_bar/ai-gender-gap": {
+    "id": "otzUM",
+    "version": 2,
+    "fingerprint": "bc9c-96f3-d643",
+    "out_of_date": false
+  },
+  "stacked_bar/media-trust": {
+    "id": "VVR4V",
+    "version": 2,
+    "fingerprint": "c24c-8412-bb36",
+    "out_of_date": false
+  },
+  "stacked_column/government-spending": {
+    "id": "aC038",
+    "version": 2,
+    "fingerprint": "0070-f0c5-917c",
+    "out_of_date": false
+  },
+  "waterfall/german-population": {
+    "id": "SPEj4",
+    "version": 2,
+    "fingerprint": "d03b-7063-0550",
+    "out_of_date": false
+  }
+}

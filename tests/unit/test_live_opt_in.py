@@ -19,6 +19,7 @@ from tests.unit.live_fakes import (
     live_harness,
     live_smoke,
     make_example_chart,
+    publish_gallery,
 )
 
 ROOT = Path(__file__).parent.parent.parent
@@ -33,6 +34,7 @@ MUST_REQUIRE_YES = {
     "live_find_strays.py",
     "live_smoke.py",
     "make_example_chart.py",
+    "publish_gallery.py",
 }
 # Scripts that go to the network but only read, so they need no --yes.
 # local_render.py only downloads public chart pages and never takes a token.
@@ -63,6 +65,9 @@ def runners(tmp_path):
         "make_example_chart --detailed": lambda f: make_example_chart.main(
             ["range-plots", "--detailed"], transport=f
         ),
+        "publish_gallery": lambda f: publish_gallery.main(
+            ["area/migration"], transport=f
+        ),
         "live_find_strays --delete": lambda f: live_find_strays.main(
             ["--delete"], transport=f
         ),
@@ -79,6 +84,7 @@ def runners(tmp_path):
         "make_example_chart",
         "make_example_chart --reuse-id",
         "make_example_chart --detailed",
+        "publish_gallery",
         "live_find_strays --delete",
     ],
 )
@@ -112,6 +118,7 @@ def test_example_page_code_never_runs_without_yes(monkeypatch):
         live_find_strays,
         live_smoke,
         make_example_chart,
+        publish_gallery,
     ],
 )
 def test_help_makes_no_request(module, capsys):

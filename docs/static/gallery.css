@@ -1,0 +1,76 @@
+/* The chart gallery. The theme limits pages to 800px; only the index is wider. */
+.wy-nav-content:has(.gallery-index) {
+  max-width: 1100px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.gallery-strip {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 220px));
+}
+
+.rst-content .gallery-grid p.gallery-card {
+  margin: 0;
+}
+
+.gallery-card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  overflow: hidden;
+  color: #333;
+}
+
+.gallery-card > a:hover {
+  border-color: #2980b9;
+}
+
+.gallery-card > a:focus-visible {
+  outline: 3px solid #2980b9;
+  outline-offset: 2px;
+}
+
+.rst-content .gallery-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: 10px;
+  background: #fff;
+  margin: 0;
+}
+
+.gallery-card-title {
+  display: block;
+  padding: 8px 10px;
+  border-top: 1px solid #eee;
+  line-height: 1.35;
+}
+
+.gallery-data {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.gallery-data th,
+.gallery-data td {
+  white-space: nowrap;
+}
+
+.gallery-original {
+  margin-bottom: 12px;
+}
+
+.gallery-original summary {
+  cursor: pointer;
+}
