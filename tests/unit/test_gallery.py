@@ -3,6 +3,7 @@
 import ast
 import dataclasses
 import json
+import re
 import struct
 import sys
 from functools import cache
@@ -15,7 +16,7 @@ for folder in (ROOT / "scripts", ROOT / "docs" / "_ext"):
     sys.path.append(str(folder))
 
 import gallery  # noqa: E402
-import gallery_pages  # noqa: E402
+import gallery_markdown  # noqa: E402
 
 from tests.registry import CLASS_NAMES  # noqa: E402
 
@@ -139,8 +140,7 @@ class TestPublished:
         second = gallery.fingerprint(gallery.run_example(example))
 
         assert first == second
-        assert len(first) == 12
-        assert int(first, 16) >= 0
+        assert re.fullmatch(r"[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}", first)
 
     def test_fingerprint_changes_with_settings_and_data(self):
         chart = gallery.run_example(EXAMPLES[0])
@@ -162,15 +162,15 @@ class TestFamilies:
 class TestPages:
     @each_example
     def test_page_holds_the_code_exactly(self, example):
-        page = gallery_pages.render_page(example)
+        page = gallery_markdown.render_page(example)
 
         assert f"```python\n{example.code.rstrip(chr(10))}\n```\n" in page
-        assert f"# {gallery_pages.escape_markdown(example.title)}\n" in page
+        assert f"# {gallery_markdown.escape_markdown(example.title)}\n" in page
         assert example.published.url in page
-        assert (gallery_pages.OUT_OF_DATE in page) is example.published.out_of_date
+        assert (gallery_markdown.OUT_OF_DATE in page) is example.published.out_of_date
 
     def test_frame_escapes_its_text(self):
-        frame = gallery_pages.chart_frame(
+        frame = gallery_markdown.chart_frame(
             'A "quoted" <b>', "BarChart", "https://x/?a=1&b=2", "abc"
         )
 
@@ -183,14 +183,14 @@ class TestPages:
         example = gallery.load_example(gallery.EXAMPLES / "pie" / "land-use-germany.py")
         example = dataclasses.replace(example, data_path=data)
 
-        table, rows = gallery_pages.data_table(example)
+        table, rows = gallery_markdown.data_table(example)
 
         assert rows == 1
         assert "<td>&lt;script&gt;x&lt;/script&gt;</td>" in table
         assert "<script>" not in table
 
     def test_original_chart_is_not_loaded_until_opened(self):
-        panel = gallery_pages.original_frame(EXAMPLES[0])
+        panel = gallery_markdown.original_frame(EXAMPLES[0])
 
         assert f'data-src="{EXAMPLES[0].original}"' in panel
         assert f' src="{EXAMPLES[0].original}"' not in panel
@@ -200,10 +200,10 @@ class TestPages:
         stale.parent.mkdir()
         stale.write_text("old")
 
-        gallery_pages.write_pages(tmp_path, EXAMPLES[:1])
+        gallery_markdown.write_pages(tmp_path, EXAMPLES[:1])
         page = tmp_path / f"{EXAMPLES[0].key}.md"
         written = page.stat().st_mtime_ns
-        gallery_pages.write_pages(tmp_path, EXAMPLES[:1])
+        gallery_markdown.write_pages(tmp_path, EXAMPLES[:1])
 
         assert page.stat().st_mtime_ns == written
         assert not stale.exists()

@@ -377,19 +377,22 @@ def run_example(example: GalleryExample) -> BaseChart:
 def fingerprint(chart: BaseChart) -> str:
     """Summarize what a chart would upload, in 12 characters.
 
-    Two charts with the same settings and data get the same value.
+    Two charts with the same settings and data get the same value. It is written in
+    groups of four so that secret scanners do not mistake it for a key.
 
     Args:
         chart: The chart.
 
     Returns:
-        The first 12 hex characters of a SHA-256 of its settings and data.
+        The first 12 hex characters of a SHA-256 of its settings and data, such as
+        ``"1d84-4e9e-df3b"``.
 
     Example:
         >>> from datawrapper.charts import BarChart
-        >>> len(fingerprint(BarChart(title="A")))
-        12
+        >>> len(fingerprint(BarChart(title="A")).split("-"))
+        3
     """
     model: Any = chart.serialize_model()
     text = json.dumps(model, sort_keys=True) + "\n" + (chart.serialize_data() or "")
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return "-".join((digest[:4], digest[4:8], digest[8:12]))
