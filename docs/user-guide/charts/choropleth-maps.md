@@ -28,7 +28,9 @@ chart = dw.ChoroplethMap(
 chart.create()
 ```
 
-<!-- EMBED: the published map made by the simple example goes here -->
+The map this code makes:
+
+<iframe title="Library visits per resident in northern New England" aria-label="Map" id="datawrapper-chart-7xQnE" src="https://datawrapper.dwcdn.net/7xQnE/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="480" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ## A detailed example
 
@@ -94,7 +96,9 @@ west = dw.ChoroplethMap(
 west.create()
 ```
 
-<!-- EMBED: the published map made by the detailed example goes here -->
+The map this code makes:
+
+<iframe title="Where library visits rose in the West" aria-label="Map" id="datawrapper-chart-npXa3" src="https://datawrapper.dwcdn.net/npXa3/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="620" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ## The data
 
