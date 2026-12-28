@@ -5,6 +5,7 @@ forecasts for the final quarter, picked out in a darker color.
 
 Original: https://datawrapper.dwcdn.net/1kvHa/
 Shows: highlighting, value labels
+Differs: The original uses the International Labour Organization's own colors and fonts.
 """
 
 import pandas as pd

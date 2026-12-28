@@ -4,7 +4,6 @@ Four small line charts tell a story in numbered steps: bike sales, e-bike sales,
 
 Original: https://datawrapper.dwcdn.net/1yhSd/1/
 Shows: small multiples, notes, highlighted ranges, custom colors, symbols
-Differs: The y axes are scaled and labeled differently from the original.
 """
 
 from functools import partial
@@ -72,7 +71,9 @@ chart = dw.MultipleLineChart(
             column="Bike and E-bike sales", title="Bikes and e-bikes sold, combined"
         ),
     ],
+    # Two charts side by side, or one on phones
     grid_column=2,
+    grid_column_mobile=1,
     grid_row_height_mode="ratio",
     grid_row_height_ratio=0.57,
     # Euros and bikes need their own scales

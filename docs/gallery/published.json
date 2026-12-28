@@ -1,98 +1,98 @@
 {
   "area/migration": {
     "id": "sBGlG",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "1d844e9edf3b",
+    "out_of_date": false
   },
   "arrow/inequality": {
     "id": "W0zuU",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 3,
+    "fingerprint": "1d7f0f51ba98",
+    "out_of_date": false
   },
   "bar/happiness-scores": {
     "id": "Fk2y7",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "bc676dcf73b9",
+    "out_of_date": false
   },
   "column/working-hours": {
     "id": "smskc",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "340d71226d2f",
+    "out_of_date": false
   },
   "dual_axis/perth-rainfall-temperature": {
     "id": "CtkDD",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "f03503f480a9",
+    "out_of_date": false
   },
   "election_donut/european-parliament-seats": {
     "id": "bGKwb",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "2d5ac664f84f",
+    "out_of_date": false
   },
   "line/land-temps": {
     "id": "9Qlvu",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "61f67b25e415",
+    "out_of_date": false
   },
   "multiple_column/population": {
     "id": "qjyDH",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 3,
+    "fingerprint": "9afce171bb91",
+    "out_of_date": false
   },
   "multiple_line/bike-sales": {
     "id": "HUSuF",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "4c7592d59ec1",
+    "out_of_date": false
   },
   "pie/land-use-germany": {
     "id": "sKG6w",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "ba159e3a5878",
+    "out_of_date": false
   },
   "range/pay-gap-custom-axis": {
     "id": "7v9F1",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "cc70d3afe3dc",
+    "out_of_date": false
   },
   "scatter/life-expectancy": {
     "id": "O4zib",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "3c2f9e3a8f04",
+    "out_of_date": false
   },
   "split_bar/ai-gender-gap": {
     "id": "otzUM",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "bc9c96f3d643",
+    "out_of_date": false
   },
   "stacked_bar/media-trust": {
     "id": "VVR4V",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "c24c8412bb36",
+    "out_of_date": false
   },
   "stacked_column/government-spending": {
     "id": "aC038",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "0070f0c5917c",
+    "out_of_date": false
   },
   "waterfall/german-population": {
     "id": "SPEj4",
-    "version": 1,
-    "fingerprint": null,
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "d03b70630550",
+    "out_of_date": false
   }
 }

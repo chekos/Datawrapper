@@ -46,7 +46,7 @@ from datawrapper.charts.removals import SavedSettings  # noqa: E402
 from datawrapper.exceptions import FailedRequestError  # noqa: E402
 
 DEFAULT_BACKUP_DIR = Path(tempfile.gettempdir()) / "gallery-backups"
-THUMBNAIL_WIDTH = 480
+THUMBNAIL_WIDTH = 600
 
 
 def choose(names: list[str], *, allow_new: bool) -> list[gallery.GalleryExample]:

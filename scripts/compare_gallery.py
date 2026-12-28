@@ -48,11 +48,14 @@ EXAMPLES = ROOT / "docs" / "gallery" / "examples"
 MANIFEST = ROOT / "tests" / "samples" / "manifest.json"
 DEFAULT_PNG_DIR = Path(tempfile.gettempdir()) / "gallery-pngs"
 
-# Published charts whose page can be borrowed when the original's own page cannot.
+# Published charts to draw on instead of the original's own page, which is too old to
+# read or cannot understand the way settings are saved today.
 BORROWED_PAGES = {
     "column-chart": "r8CFr",
     "d3-arrow-plot": "B9EKi",
     "d3-lines": "XskMo",
+    "multiple-columns": "qjyDH",
+    "multiple-lines": "HUSuF",
 }
 
 # The parts of ``metadata.data`` that change the table before it is drawn.
@@ -290,6 +293,31 @@ def _draw_on_page(
     return html, shots
 
 
+def _update_scales(chart: dict[str, Any]) -> None:
+    """Save the older form of ``independentYScales`` the way Datawrapper does today.
+
+    Datawrapper makes the same change itself when an older chart is published again.
+
+    Args:
+        chart: The saved chart, changed in place.
+
+    Returns:
+        None.
+
+    Example:
+        >>> chart = {"metadata": {"visualize": {"independentYScales": True}}}
+        >>> _update_scales(chart)
+        >>> chart["metadata"]["visualize"]["independentYScales"]
+        {'enabled': True, 'rounded': True}
+    """
+    visualize = chart["metadata"]["visualize"]
+    if isinstance(visualize.get("independentYScales"), bool):
+        visualize["independentYScales"] = {
+            "enabled": visualize["independentYScales"],
+            "rounded": visualize.get("independentYScalesRounded", True),
+        }
+
+
 def draw(comparison: Comparison, chart: BaseChart, png_dir: Path, width: int) -> None:
     """Draw the original and the example, and say whether they look the same.
 
@@ -307,6 +335,7 @@ def draw(comparison: Comparison, chart: BaseChart, png_dir: Path, width: int) ->
     """
     folder, stem = comparison.name.split("/")
     original, table = load_sample(folder, stem)
+    _update_scales(original)
     ours = chart.serialize_model()
     page_id = original_id(comparison.name) or ""
     chrome = local_render.Chrome.find(None, width)
@@ -317,7 +346,7 @@ def draw(comparison: Comparison, chart: BaseChart, png_dir: Path, width: int) ->
         ("original", original, table),
         ("example", ours, chart.serialize_data() or ""),
     )
-    for candidate in (page_id, BORROWED_PAGES.get(str(original["type"]), "")):
+    for candidate in (BORROWED_PAGES.get(str(original["type"]), ""), page_id):
         if not candidate:
             continue
         try:

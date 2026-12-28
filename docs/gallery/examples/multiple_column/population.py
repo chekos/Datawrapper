@@ -4,7 +4,6 @@ One small column chart per city, sorted and annotated, with projections to 2035.
 
 Original: https://datawrapper.dwcdn.net/ZEBmw/
 Shows: small multiples, sorting, notes, highlighted ranges, custom colors
-Differs: Each city gets its own scale instead of one shared scale, which also pushes the Paris note out of view.
 """
 
 from functools import partial
@@ -48,7 +47,7 @@ chart = dw.MultipleColumnChart(
         for column, (city, country) in countries.items()
     ],
     sort=True,
-    # Ask for one shared scale, so the cities can be compared
+    # One shared scale, so the cities can be compared
     independent_y_scales=False,
     # Pick out one year in every panel
     color_by_column=True,

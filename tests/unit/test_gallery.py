@@ -110,12 +110,12 @@ class TestExamples:
         assert addresses == [f"{gallery.SAMPLE_URL}/{example.key}.csv"]
 
     @each_example
-    def test_thumbnail_is_small_and_480_wide(self, example):
+    def test_thumbnail_is_small_and_600_wide(self, example):
         picture = example.thumbnail_path.read_bytes()
 
         assert picture[:8] == b"\x89PNG\r\n\x1a\n"
-        assert struct.unpack(">I", picture[16:20])[0] == 480
-        assert len(picture) < 60_000
+        assert struct.unpack(">I", picture[16:20])[0] == 600
+        assert len(picture) < 120_000
 
 
 class TestPublished:

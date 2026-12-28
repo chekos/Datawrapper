@@ -33,13 +33,6 @@ chart = dw.ArrowChart(
     end_column="Gini after taxes",
     arrow_key=True,
     label_alignment="right",
-    # Three decimals in the tooltips; the labels on the chart show one
-    transformations=dw.Transform(
-        column_format=[
-            dw.ColumnFormat(column="Gini before taxes", number_format="n3"),
-            dw.ColumnFormat(column="Gini after taxes", number_format="n3"),
-        ],
-    ),
     # Color only the two countries the headline names
     color_by_column=True,
     color_column="Country",
@@ -48,7 +41,9 @@ chart = dw.ArrowChart(
     sort_ranges=True,
     sort_by="end",
     range_value_labels="both",
-    value_label_format="0.[0]",
+    # The differences are small, so show three decimals
+    value_label_format="0.000",
+    axis_label_format="0.000",
     # An axis that does not start at zero spreads the arrows out
     range_extent="custom",
     custom_range=[0.15, 0.6],
