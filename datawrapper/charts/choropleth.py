@@ -7,6 +7,7 @@ Datawrapper base map from a table.
 import csv
 import io
 import os
+from collections.abc import Sequence
 from typing import ClassVar, Literal, get_args
 
 import pandas as pd
@@ -17,7 +18,12 @@ from datawrapper.__main__ import Datawrapper
 from .map_base import MapAlignment, MapBase, MapView, ZoomButtonPosition
 from .models.colors import FROM_DATAWRAPPER
 from .models.kept_settings import KeptSetting, read_flag, read_text
-from .models.maps import MapLegendOrientation, MapPatternLegend, MapPatterns
+from .models.maps import (
+    MapLegendOrientation,
+    MapPatternLegend,
+    MapPatterns,
+    MapPlaceLabel,
+)
 from .models.regions import RegionCheck, RegionReport
 from .models.settings import InitData, JsonObject, SettingsReader, writable_section
 from .models.transforms import Transform
@@ -271,6 +277,17 @@ class ChoroplethMap(MapBase):
     #
     # Labels and legends
     #
+
+    #: Place names drawn on the map
+    # Dictionaries are turned into label objects by the inherited validator.
+    place_labels: Sequence[MapPlaceLabel] = Field(
+        default_factory=list,
+        alias="place-labels",
+        description=(
+            "Place names drawn on the map. An empty list removes the saved ones. "
+            "Not to be used with label_column"
+        ),
+    )
 
     #: Whether to leave out labels that would cover one another
     avoid_label_overlap: bool | None = Field(
