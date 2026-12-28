@@ -4,7 +4,7 @@ A symbol map puts a symbol, such as a circle, at each place in a table of latitu
 
 ## A simple example
 
-The block below puts a dot on three New England towns. `basemap` picks the map, and the two column settings say where each place's coordinates are. `map_view="crop"` cuts the map down to the area around the places.
+The block below puts a dot on three New England towns. `basemap` picks the map, and the two column settings say where each place's coordinates are. `map_view="crop"` cuts the map down to the area around the places. A crop can cut off symbols near its edge, so look at the result; `crop_padding=15` keeps them all in view here.
 
 ```python
 import pandas as pd
@@ -24,11 +24,14 @@ chart = dw.SymbolMap(
     latitude_column="lat",
     longitude_column="lon",
     map_view="crop",
+    crop_padding=15,
     tooltip_enabled=True,
     tooltip_title="{{ Town }}",
 )
 chart.create()
 ```
+
+<iframe title="Three towns in northern New England" aria-label="Symbol map" id="datawrapper-chart-YKZEu" src="https://datawrapper.dwcdn.net/YKZEu/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 
 ## A detailed example
 
@@ -73,10 +76,12 @@ chart = SymbolMap(
     tooltip_title="{{ city }}",
     tooltip_body="{{ population }} thousand people",
     map_view="crop",
-    crop_padding=50,
+    crop_padding=15,
 )
 print(chart.check_points().unreadable_coordinates)
 ```
+
+<iframe title="Cities of New England" aria-label="Symbol map" id="datawrapper-chart-mXJUR" src="https://datawrapper.dwcdn.net/mXJUR/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 
 ## The data
 
