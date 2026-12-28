@@ -2,11 +2,13 @@
 
 Before Sphinx reads the sources, it writes one Markdown page for each example in
 ``docs/gallery/examples/`` to ``docs/gallery/<folder>/<name>.md`` (those pages are
-ignored by git). It also adds three directives:
+ignored by git). It also adds four directives:
 
 * ``gallery-index``: every example as a grid of cards, grouped by chart family.
 * ``gallery-example area/migration``: one example's live chart and code.
 * ``gallery-strip AreaChart``: a small row of cards for one chart class.
+* ``chart-picker``: one picture card for each chart class, grouped by family,
+  linking to the class's guide page. It is used on the home page.
 
 It only reads files. It never runs an example and never uses the network.
 """
@@ -26,6 +28,10 @@ import gallery  # noqa: E402
 from gallery_markdown import OUT_OF_DATE, chart_frame, write_pages  # noqa: E402
 
 
+HOME_HEADINGS = {"Tables": "Tables and maps", "Maps": "Tables and maps"}
+"""Families shown under a shared heading on the home page, as they are small."""
+
+
 class GalleryDirective(SphinxDirective):
     """Shared helpers for the gallery directives."""
 
@@ -38,24 +44,41 @@ class GalleryDirective(SphinxDirective):
         self.env.note_dependency(str(example.path))
         self.env.note_dependency(str(gallery.PUBLISHED))
 
-    def link(self, example: gallery.GalleryExample) -> nodes.reference:
-        """Make an empty link to an example's gallery page.
+    def link(self, page: str) -> nodes.reference:
+        """Make an empty link to a page of the documentation.
 
         Args:
-            example: The example.
+            page: The page, such as ``"gallery/area/migration"``.
 
         Returns:
             The link, with no content yet.
         """
-        uri = self.env.app.builder.get_relative_uri(
-            self.env.docname, f"gallery/{example.key}"
-        )
+        uri = self.env.app.builder.get_relative_uri(self.env.docname, page)
         return nodes.reference("", "", internal=True, refuri=uri)
+
+    def card(self, page: str, picture: str, alt: str, title: str) -> nodes.paragraph:
+        """Make a card: a picture and a title that link to a page.
+
+        Args:
+            page: The page to link to.
+            picture: The picture, as a path from the documentation folder.
+            alt: Words that describe the picture.
+            title: The text under the picture.
+
+        Returns:
+            The card.
+        """
+        link = self.link(page)
+        link += nodes.image(uri=picture, alt=alt, loading="lazy")
+        link += nodes.inline("", title, classes=["gallery-card-title"])
+        card = nodes.paragraph(classes=["gallery-card"])
+        card += link
+        return card
 
     def grid(
         self, examples: list[gallery.GalleryExample], extra: str
     ) -> nodes.container:
-        """Make a grid of cards.
+        """Make a grid of cards for gallery examples.
 
         Args:
             examples: The examples to show.
@@ -67,18 +90,27 @@ class GalleryDirective(SphinxDirective):
         grid = nodes.container(classes=["gallery-grid", extra])
         for example in examples:
             self.note_files(example)
-            link = self.link(example)
-            picture = f"/gallery/thumbnails/{example.key}.png"
-            link += nodes.image(
-                uri=picture,
-                alt=f"Preview of the chart: {example.title}",
-                loading="lazy",
+            grid += self.card(
+                f"gallery/{example.key}",
+                f"/gallery/thumbnails/{example.key}.png",
+                f"Preview of the chart: {example.title}",
+                example.title,
             )
-            link += nodes.inline("", example.title, classes=["gallery-card-title"])
-            card = nodes.paragraph(classes=["gallery-card"])
-            card += link
-            grid += card
         return grid
+
+    def section(self, title: str) -> nodes.section:
+        """Start a section with a heading that can be linked to.
+
+        Args:
+            title: The heading.
+
+        Returns:
+            The section, holding only its heading.
+        """
+        section = nodes.section(ids=[nodes.make_id(title)])
+        section["names"].append(nodes.fully_normalize_name(title))
+        section += nodes.title(title, title)
+        return section
 
 
 class GalleryIndexDirective(GalleryDirective):
@@ -99,9 +131,7 @@ class GalleryIndexDirective(GalleryDirective):
             )
             if not chosen:
                 continue
-            section = nodes.section(ids=[nodes.make_id(family)])
-            section["names"].append(nodes.fully_normalize_name(family))
-            section += nodes.title(family, family)
+            section = self.section(family)
             section += self.grid(chosen, "gallery-index")
             section += self.contents(chosen)
             self.state.document.note_implicit_target(section, section)
@@ -151,6 +181,39 @@ class GalleryStripDirective(GalleryDirective):
         return [self.grid(chosen, "gallery-strip")]
 
 
+class ChartPickerDirective(GalleryDirective):
+    """One picture card for each chart class, grouped by chart family."""
+
+    def run(self) -> list[nodes.Node]:
+        """Build one section of cards for each heading on the home page.
+
+        Returns:
+            The sections.
+        """
+        entries = {entry.name: entry for entry in gallery.ENTRIES}
+        headings: dict[str, list[str]] = {}
+        for family, classes in gallery.FAMILIES.items():
+            headings.setdefault(HOME_HEADINGS.get(family, family), []).extend(classes)
+        sections: list[nodes.Node] = []
+        for heading, classes in headings.items():
+            grid = nodes.container(classes=["gallery-grid", "chart-picker"])
+            for name in classes:
+                entry = entries[name]
+                picture = f"/chart-types/{entry.stem}.png"
+                self.env.note_dependency(picture.lstrip("/"))
+                grid += self.card(
+                    f"user-guide/charts/{entry.docs_page.stem}",
+                    picture,
+                    f"Example of {'an' if name[0] in 'AEIOU' else 'a'} {name}",
+                    name,
+                )
+            section = self.section(heading)
+            section += grid
+            self.state.document.note_implicit_target(section, section)
+            sections.append(section)
+        return sections
+
+
 class GalleryExampleDirective(GalleryDirective):
     """One example's live chart and code, for the guide pages."""
 
@@ -183,7 +246,7 @@ class GalleryExampleDirective(GalleryDirective):
         code["language"] = "python"
         content.append(code)
         more = nodes.paragraph()
-        link = self.link(example)
+        link = self.link(f"gallery/{example.key}")
         link += nodes.inline("", "See this example in the gallery")
         more += link
         content.append(more)
@@ -212,6 +275,7 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_directive("gallery-index", GalleryIndexDirective)
     app.add_directive("gallery-strip", GalleryStripDirective)
     app.add_directive("gallery-example", GalleryExampleDirective)
+    app.add_directive("chart-picker", ChartPickerDirective)
     app.add_css_file("gallery.css")
 
     return {
