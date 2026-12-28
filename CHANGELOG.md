@@ -23,8 +23,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `TableColumn` for each column to set: text style, alignment, format, width, left border,
   visibility, sorting, flags and category colors. `rows` does the same with a `TableRow` for
   each row to set: text style, top and bottom borders, number format, pinning, and moving to the
-  top or bottom. When something saved was removed, `update()` clears the saved column or row
-  settings and then sends them whole, so that it goes away. A column's `bar` takes a
+  top or bottom. When something saved was removed, `update()` sends `null` for it, so that it
+  goes away. A column's `bar` takes a
   `TableBar` to draw its numbers as bars: color, negative color, slim style, range, background
   and color by category. A column's `mini_chart` takes a `MiniLine` or `MiniColumn` to draw
   neighboring columns as one small chart. Datawrapper uses the first column's settings, so
@@ -374,11 +374,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   with a warning. A setting that `TableChart` has a field for is now changed through that
   field, not through `raw_metadata` (#747).
 
-- Saving a table with `update()` can take two requests. When a column or row setting that
-  was saved is gone, or when you give `columns` or `rows` to a table you did not load, the
-  first request clears the saved column or row settings and the second sends them all. If
-  the second fails, the earlier settings are sent back once and a warning says whether that
-  worked (#747).
+- Saving a table with `update()` can read the chart first: when you give `columns` or `rows`
+  to a table you did not load, or when the last save failed, it needs to know what is saved
+  to remove what you left out (#747).
 
 - Line charts now save the label margin as Datawrapper's `labelMargin` object (`custom`,
   `autoMobile` and `size`) and no longer write the deprecated `label-margin` number, which

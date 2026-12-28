@@ -28,7 +28,6 @@ from pydantic import (
 
 from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
-from datawrapper.exceptions import FailedRequestError
 
 from .base import BaseChart, JsonObject
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
@@ -208,9 +207,9 @@ _HEATMAP_COLORS = (
     "#254b8c",
 )
 
-#: Settings Datawrapper has to drop before an update, so that what was removed
-#: goes away.
-_REPLACED_WHOLE = ("columns", "rows")
+#: Settings that hold one entry per column or row. A saved name that is no longer
+#: sent gets ``null``, so that what was removed goes away.
+_ENTRY_SETTINGS = ("columns", "rows")
 
 #: The settings of a column that hold a color for each category.
 _COLOR_MAPS = ("background_colors", "text_colors")
@@ -267,31 +266,36 @@ def _text_color(value: object, info: ValidationInfo) -> object:
     return value
 
 
-def _is_missing(saved: JsonValue, sent: JsonValue) -> bool:
-    """Say whether something saved is left out of what is about to be sent.
+def _missing_paths(
+    saved: JsonValue, sent: JsonValue, path: tuple[str, ...]
+) -> list[tuple[str, ...]]:
+    """Name what is saved and left out of what is about to be sent.
 
     Args:
         saved: The settings Datawrapper holds.
-        sent: The settings about to be sent in their place.
+        sent: The settings about to be sent.
+        path: The names that lead to these settings.
 
     Returns:
-        ``True`` when a saved name, at any depth, is not sent. A saved ``null``
-        does not count.
+        The path of each saved name, at any depth, that is not sent. A saved
+        ``null`` does not count.
 
     Examples:
-        >>> _is_missing({"a": {"width": 0.3}}, {"a": {}})
-        True
-        >>> _is_missing({"a": {}}, {"a": {"width": 0.3}, "b": {}})
-        False
+        >>> _missing_paths({"a": {"width": 0.3}, "b": {}}, {"a": {}}, ("columns",))
+        [('columns', 'a', 'width'), ('columns', 'b')]
     """
-    if not isinstance(saved, dict):
-        return False
-    if not isinstance(sent, dict):
-        return bool(saved)
-    return any(
-        value is not None and (name not in sent or _is_missing(value, sent[name]))
-        for name, value in saved.items()
-    )
+    if not isinstance(saved, dict) or not isinstance(sent, dict):
+        return []
+    missing: list[tuple[str, ...]] = []
+    for name, value in saved.items():
+        if value is None:
+            continue
+        here = (*path, name)
+        if name in sent:
+            missing += _missing_paths(value, sent[name], here)
+        else:
+            missing.append(here)
+    return missing
 
 
 def _read_color(reader: SettingsReader, key: str) -> ColorValue | None:
@@ -3462,6 +3466,10 @@ class TableChart(BaseChart):
     #: Set when a save failed, so what Datawrapper holds is not known for sure
     _saved_is_unsure: bool = PrivateAttr(default=False)
 
+    #: The ``visualize`` settings read for the save in progress, when this object
+    #: has no copy it can rely on
+    _read_for_save: JsonObject | None = PrivateAttr(default=None)
+
     #: The column settings the chart was built with from Datawrapper, if any
     _loaded_columns: JsonObject = PrivateAttr(default_factory=JsonObject)
 
@@ -3875,22 +3883,18 @@ class TableChart(BaseChart):
     def update(self, access_token: str | None = None) -> "TableChart":
         """Update the table in Datawrapper and remember what was saved there.
 
-        Datawrapper keeps any setting a save leaves out, so a removed column or
-        row setting would stay. When something saved is no longer there, or when
-        ``columns`` or ``rows`` was given to a chart this object never read or
-        saved, that one is first cleared and then sent whole, in two requests.
-        Both are also cleared on the call after a failed save. Otherwise they are
-        only sent. Before clearing a chart this object never read or saved (or
-        whose ``chart_id`` was changed), its settings are read, so that they can
-        be sent back if the second request fails.
-        For such a chart, a ``heatmap`` that was not given keeps the saved one,
-        with any value set on it in place laid on top. A legend with custom labels
-        is checked against it before anything is sent.
+        Datawrapper keeps any setting a save leaves out. So each column or row
+        setting that is saved and no longer there is sent as ``null``, in the
+        same request as everything else. Before that, the chart's settings are
+        read in three cases: this object never read or saved the chart (or its
+        ``chart_id`` was changed) and was given ``columns`` or ``rows``; the last
+        save failed, so what is saved is unknown; or its ``heatmap`` is needed.
+        For a chart it never read or saved, a ``heatmap`` that was not given
+        keeps the saved one, with any value set on it in place laid on top. A
+        legend with custom labels is checked against it before anything is sent.
 
-        If the second request fails after a clear, the settings saved before are
-        sent back once. A warning says whether that worked. Call ``update()``
-        again to save your changes. The data is uploaded last, so a failed upload
-        leaves the new settings saved.
+        The data is uploaded last, so a failed upload leaves the new settings
+        saved. If saving the settings fails, call ``update()`` again.
 
         Args:
             access_token: Optional Datawrapper API access token.
@@ -3914,24 +3918,18 @@ class TableChart(BaseChart):
         # Both are prepared first, so a mistake raises before anything is sent.
         data = self.serialize_data()
         self._warn_about_mini_charts()
-        cleared = self._settings_to_clear()
-        before: JsonObject = JsonObject()
-        if cleared or self._needs_saved_heatmap():
-            before = self._settings_before(client, url)
-            if not self._has_saved_copy():
-                self._target_settings = before
+        read: JsonObject | None = None
+        if self._needs_saved_entries() or self._needs_saved_heatmap():
+            read = self._read_saved(client, url)
         try:
-            if self._target_settings is not None:
-                # Checked against the chart's own settings before any are cleared.
-                self.serialize_model()
-            if cleared:
-                self._clear_settings(client, url, cleared)
+            if read is not None:
+                self._read_for_save = read
+                if not self._has_saved_copy():
+                    self._target_settings = read
             try:
                 self._send_update(client, chart_id, None)
             except Exception:
                 self._saved_is_unsure = True
-                if cleared:
-                    self._put_back(client, url, cleared, before)
                 raise
             self._saved_is_unsure = False
             self._remember_saved()
@@ -3941,7 +3939,9 @@ class TableChart(BaseChart):
             ):
                 self._take_on_saved_heatmap()
         finally:
+            self._read_for_save = None
             self._target_settings = None
+        self._note_written_settings()
         if data is not None:
             # As in BaseChart, users of the object-oriented API are not warned.
             with warnings.catch_warnings():
@@ -3996,26 +3996,40 @@ class TableChart(BaseChart):
             context=_FROM_DATAWRAPPER,
         )
 
-    def _settings_to_clear(self) -> list[str]:
-        """Name the settings that have to be cleared before they are sent.
+    def _sent_visualize(self) -> SettingsReader:
+        """Give the ``visualize`` settings this table is about to send.
 
         Returns:
-            The names of the settings that sending alone would not replace.
+            A reader over them.
+
+        Raises:
+            ValueError: If a column setting cannot work.
 
         Examples:
-            >>> TableChart()._settings_to_clear()
-            []
+            >>> TableChart()._sent_visualize().get_dict("columns") is None
+            True
         """
         sent = SettingsReader(self.serialize_model())
-        visualize = sent.section("metadata").section("visualize")
-        saved = SettingsReader(self.raw_metadata).section("visualize").as_dict()
-        no_copy = not self._has_saved_copy() or self._saved_is_unsure
-        return [
-            key
-            for key in _REPLACED_WHOLE
-            if (entries := visualize.get_dict(key)) is not None
-            and (no_copy or _is_missing(saved.get(key), entries))
-        ]
+        return sent.section("metadata").section("visualize")
+
+    def _needs_saved_entries(self) -> bool:
+        """Say whether a save has to read the columns and rows that are saved.
+
+        Returns:
+            ``True`` when ``columns`` or ``rows`` will be sent and this object
+            does not know for sure what is saved there.
+
+        Raises:
+            ValueError: If a column setting cannot work.
+
+        Examples:
+            >>> TableChart()._needs_saved_entries()
+            False
+        """
+        if self._has_saved_copy() and not self._saved_is_unsure:
+            return False
+        sent = self._sent_visualize()
+        return any(sent.get_dict(key) is not None for key in _ENTRY_SETTINGS)
 
     def _has_saved_copy(self) -> bool:
         """Say whether this object holds the settings of the chart it updates.
@@ -4030,108 +4044,60 @@ class TableChart(BaseChart):
         """
         return bool(self.raw_metadata) and self.chart_id == self._saved_chart_id
 
-    def _settings_before(self, client: Datawrapper, url: str) -> JsonObject:
-        """Give the settings to send back if a save fails after a clear.
+    def _read_saved(self, client: Datawrapper, url: str) -> JsonObject:
+        """Read the chart's saved ``visualize`` settings from Datawrapper.
 
         Args:
             client: The API client to read with.
             url: The chart's address.
 
         Returns:
-            The saved ``visualize`` settings, read from Datawrapper when this
-            object holds no copy of them.
+            The settings.
 
         Raises:
             FailedRequestError: If Datawrapper answers the request with an error.
 
         Examples:
-            >>> chart._settings_before(client, url)  # doctest: +SKIP
+            >>> chart._read_saved(client, url)  # doctest: +SKIP
         """
-        if self._has_saved_copy():
-            metadata = SettingsReader(self.raw_metadata)
-        else:
-            response = client.get(url)
-            chart = SettingsReader(response if isinstance(response, dict) else {})
-            metadata = chart.section("metadata")
-        return metadata.section("visualize").as_dict()
+        response = client.get(url)
+        chart = SettingsReader(response if isinstance(response, dict) else {})
+        return chart.section("metadata").section("visualize").as_dict()
 
-    def _clear_settings(self, client: Datawrapper, url: str, keys: list[str]) -> None:
-        """Clear settings in Datawrapper.
+    def _removed_settings(self) -> list[tuple[str, ...]]:
+        """Name the saved settings that ``update()`` has to send as ``null``.
 
-        Args:
-            client: The API client to send with.
-            url: The chart's address.
-            keys: The names of the settings to clear.
+        To the settings every chart type shares, this adds what is saved under
+        ``columns`` and ``rows`` and no longer there.
 
         Returns:
-            None.
+            Their paths inside ``metadata``.
 
         Raises:
-            FailedRequestError: If Datawrapper answers the request with an error.
+            ValueError: If a column setting cannot work.
 
         Examples:
-            >>> chart._clear_settings(client, url, ["columns"])  # doctest: +SKIP
+            >>> TableChart()._removed_settings()
+            []
         """
-        try:
-            client.patch(url, data={"metadata": {"visualize": dict.fromkeys(keys)}})
-        except Exception:
-            self._saved_is_unsure = True
-            logger.warning(
-                "The request to clear the %s settings of table %s failed. They may "
-                "or may not have been cleared. Check the table and call update() "
-                "again.",
-                " and ".join(keys),
-                self.chart_id,
-            )
-            raise
-
-    def _put_back(
-        self, client: Datawrapper, url: str, keys: list[str], saved: JsonObject
-    ) -> None:
-        """Try once to send back settings that were cleared, and say how it went.
-
-        Args:
-            client: The API client to send with.
-            url: The chart's address.
-            keys: The names of the settings that were cleared.
-            saved: The ``visualize`` settings saved before the clear.
-
-        Returns:
-            None.
-
-        Examples:
-            >>> chart._put_back(client, url, ["columns"], {})  # doctest: +SKIP
-        """
-        before = {key: saved[key] for key in keys if saved.get(key)}
-        names = " and ".join(keys)
-        if before:
-            try:
-                client.patch(url, data={"metadata": {"visualize": before}})
-            # Request errors from ``requests`` are subclasses of ``OSError``.
-            except (FailedRequestError, OSError, ValueError):
-                logger.warning("Sending back the old settings also failed.")
-            else:
-                logger.warning(
-                    "Saving table %s failed after its %s settings were cleared. The "
-                    "settings saved before were sent back. Check the table and call "
-                    "update() again.",
-                    self.chart_id,
-                    names,
-                )
-                return
-        logger.warning(
-            "Saving table %s failed after its %s settings were cleared, and they "
-            "may still be empty. Call update() again.",
-            self.chart_id,
-            names,
-        )
+        saved = self._read_for_save
+        if saved is None:
+            if not self._has_saved_copy():
+                return super()._removed_settings()
+            saved = SettingsReader(self.raw_metadata).section("visualize").as_dict()
+        sent = self._sent_visualize()
+        removed = super()._removed_settings()
+        for key in _ENTRY_SETTINGS:
+            path = ("visualize", key)
+            removed += _missing_paths(saved.get(key), sent.get_dict(key), path)
+        return removed
 
     def _written_by_fields(self) -> JsonObject:
         """Give the settings every chart type shares, as this table writes them.
 
-        Only these are sent as ``null`` when removed. A table's own settings are
-        written by comparing them with what is saved, and ``columns`` and ``rows``
-        are cleared before they are sent, so ``update()`` handles removals there.
+        A table's own settings are written by comparing them with what is saved,
+        so they are left out here. ``_removed_settings`` adds what is removed from
+        ``columns`` and ``rows``.
 
         Returns:
             A copy of the shared settings, without anything from ``raw_metadata``.
