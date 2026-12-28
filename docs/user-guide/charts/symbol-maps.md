@@ -114,6 +114,30 @@ chart = SymbolMap(
 )
 ```
 
+## The size legend
+
+A map has no size legend until you give one. `MapSizeLegend` says where it sits
+(`position`), whether its symbols are side by side or inside one another
+(`layout="nested"`, for circles, squares and spikes), which numbers it shows
+(`values`) and what it is called (`title`).
+
+```python
+from datawrapper import MapSizeLegend, SymbolMap
+
+chart = SymbolMap(
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    size_column="population",
+    size_legend=MapSizeLegend(
+        title="People",
+        position="inside-right-bottom",
+        values=[500000, 2000000, 8000000],
+        format="0a",
+    ),
+)
+```
+
 ## Maps made by older versions of Datawrapper
 
 A map saved long ago can still use settings Datawrapper has since renamed. It

@@ -25,6 +25,7 @@ from .models.settings import (
     writable_section,
 )
 from .models.symbols import (
+    MapSizeLegend,
     MapSymbolShape,
     MapSymbolStroke,
     convert_old_symbol_settings,
@@ -113,6 +114,7 @@ class SymbolMap(MapBase):
     #: names that lead to its dictionary in ``visualize``
     _SECTIONS: ClassVar[dict[str, tuple[type[SavedSection], tuple[str, ...]]]] = {
         "symbol_stroke": (MapSymbolStroke, ("symbol-stroke",)),
+        "size_legend": (MapSizeLegend, ("legends", "size")),
     }
 
     #: The type of datawrapper chart to create
@@ -273,6 +275,16 @@ class SymbolMap(MapBase):
         description=(
             "The outline around each symbol. None leaves the one the map already "
             "has, or none"
+        ),
+    )
+
+    #: The key that shows what the sizes mean
+    size_legend: MapSizeLegend | None = Field(
+        default=None,
+        alias="size-legend",
+        description=(
+            "The key that shows what the sizes mean. None leaves the one the map "
+            "already has, or none"
         ),
     )
 

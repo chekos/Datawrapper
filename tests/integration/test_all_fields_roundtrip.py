@@ -32,6 +32,7 @@ from datawrapper import (
     MapPatternLegend,
     MapPatterns,
     MapPlaceLabel,
+    MapSizeLegend,
     MapSymbolStroke,
 )
 from datawrapper.charts import AreaChart, ScatterCustomLine
@@ -257,6 +258,22 @@ for _name in ("color_scale", "color_legend", "place_labels", "inset_map"):
 CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_opacity")] = 0.5
 CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_stroke")] = MapSymbolStroke(
     enabled=False, mode="same", color="#c71e1d", opacity=0.5
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "size_legend")] = MapSizeLegend(
+    enabled=False,
+    position="inside-left-top",
+    layout="nested",
+    values=[1.0, 2.5],
+    title="People",
+    title_position="above",
+    title_width=120.0,
+    format="0a",
+    label_position="below",
+    offset_x=2.0,
+    offset_y=3.0,
+    show_values=False,
+    positive_title="Up",
+    negative_title="Down",
 )
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",

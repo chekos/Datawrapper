@@ -2,11 +2,26 @@
 
 from typing import ClassVar, Literal
 
-from pydantic import Field, JsonValue, model_validator
+from pydantic import Field, JsonValue
 
 from .colors import ColorValue, read_color, read_number, whole
-from .kept_settings import KeptSetting, SavedSection, read_flag, read_one_of, read_share
-from .maps import convert_old_map_settings, is_set, rename_tooltip_text
+from .kept_settings import (
+    KeptSetting,
+    SavedSection,
+    read_amount,
+    read_flag,
+    read_length,
+    read_numbers,
+    read_one_of,
+    read_share,
+    read_text,
+)
+from .maps import (
+    MapLegendPosition,
+    convert_old_map_settings,
+    is_set,
+    rename_tooltip_text,
+)
 from .settings import JsonObject, SettingsReader
 
 #: The shape of a symbol map's symbols
@@ -26,6 +41,19 @@ MapSymbolShape = Literal[
 MapStrokeMode = Literal["same", "fixed"]
 
 
+#: How the symbols of a size legend are arranged
+MapSizeLegendLayout = Literal["stacked", "nested"]
+
+#: Whether the values of a size legend were chosen by Datawrapper or by hand
+MapSizeLegendValues = Literal["auto", "custom"]
+
+#: Where a size legend's title sits
+MapSizeLegendTitlePosition = Literal["left", "above", "below"]
+
+#: Where a size legend's labels sit
+MapSizeLegendLabelPosition = Literal["right", "below"]
+
+
 class MapSymbolStroke(SavedSection):
     """The outline around each symbol of a symbol map.
 
@@ -40,6 +68,8 @@ class MapSymbolStroke(SavedSection):
         >>> stroke.enabled, stroke.mode
         (True, 'fixed')
     """
+
+    _PARTNERS: ClassVar[dict[str, tuple[str, object]]] = {"color": ("mode", "fixed")}
 
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
         "enabled": KeptSetting(read_flag, ("enabled",)),
@@ -68,27 +98,146 @@ class MapSymbolStroke(SavedSection):
         description="How solid it is, from 0 to 1",
     )
 
-    @model_validator(mode="before")
-    @classmethod
-    def _fill_in_partners(cls, data: object) -> object:
-        """Fill in the mode that a given color needs.
 
-        Args:
-            data: The values the outline is built from.
+class MapSizeLegend(SavedSection):
+    """The key that shows what the sizes of a symbol map's symbols mean.
 
-        Returns:
-            The values, with ``mode`` added when ``color`` is given without it.
+    Give one to ``SymbolMap(size_legend=...)``. It is shown unless you set
+    ``enabled=False``; a map with no saved size legend has none.
 
-        Examples:
-            >>> MapSymbolStroke(color="#000000", mode="same").mode
-            'same'
-        """
-        if isinstance(data, dict) and data.get("color") is not None:
-            return {"mode": "fixed", **data}
-        return data
+    ``position`` puts it above, below or in a corner of the map. ``layout`` is
+    ``stacked`` (side by side) or ``nested`` (one inside another, for circles,
+    squares and spikes). ``values`` are the numbers to show a symbol for, chosen
+    by Datawrapper when not set; giving them sets ``values_setting`` to
+    ``custom``. Giving ``title`` turns on ``show_title``.
+
+    ``label_position`` is ``right`` or ``below`` (arrow legends always draw
+    their labels below). ``show_values``, ``positive_title`` and
+    ``negative_title`` are only for arrows. To change ``values``, assign the whole
+    list.
+
+    Examples:
+        >>> legend = MapSizeLegend(title="People", values=[1000, 5000])
+        >>> legend.show_title, legend.values_setting
+        (True, 'custom')
+    """
+
+    _PARTNERS: ClassVar[dict[str, tuple[str, object]]] = {
+        "title": ("show_title", True),
+        "values": ("values_setting", "custom"),
+    }
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "enabled": KeptSetting(read_flag, ("enabled",)),
+        "position": KeptSetting(read_one_of(MapLegendPosition), ("position",)),
+        "layout": KeptSetting(read_one_of(MapSizeLegendLayout), ("type",)),
+        "values": KeptSetting(read_numbers, ("values",)),
+        "values_setting": KeptSetting(
+            read_one_of(MapSizeLegendValues), ("valuesSetting",)
+        ),
+        "title": KeptSetting(read_text, ("title",)),
+        "show_title": KeptSetting(read_flag, ("titleEnabled",)),
+        "title_position": KeptSetting(
+            read_one_of(MapSizeLegendTitlePosition), ("titlePosition",)
+        ),
+        "title_width": KeptSetting(read_length, ("titleWidth",)),
+        "format": KeptSetting(read_text, ("labelFormat",)),
+        "label_position": KeptSetting(
+            read_one_of(MapSizeLegendLabelPosition), ("labelPosition",)
+        ),
+        "offset_x": KeptSetting(read_amount, ("offsetX",)),
+        "offset_y": KeptSetting(read_amount, ("offsetY",)),
+        "show_values": KeptSetting(read_flag, ("showValues",)),
+        "positive_title": KeptSetting(read_text, ("divergingTitle", "positive")),
+        "negative_title": KeptSetting(read_text, ("divergingTitle", "negative")),
+    }
+
+    #: Whether to show the legend
+    enabled: bool | None = Field(default=True, description="Whether to show it")
+
+    #: Where the legend sits
+    position: MapLegendPosition | None = Field(
+        default=None,
+        description="above, below or a corner of the map, such as inside-left-top",
+    )
+
+    #: How the symbols of the legend are arranged
+    layout: MapSizeLegendLayout | None = Field(
+        default=None, description="stacked or nested"
+    )
+
+    #: The numbers to show a symbol for
+    values: list[float] | None = Field(
+        default=None, description="The numbers to show a symbol for"
+    )
+
+    #: Whether Datawrapper's editor shows the values as chosen by hand
+    values_setting: MapSizeLegendValues | None = Field(
+        default=None, description="auto or custom"
+    )
+
+    #: The heading of the legend
+    title: str | None = Field(default=None, description="The heading of the legend")
+
+    #: Whether to show ``title``
+    show_title: bool | None = Field(
+        default=None, description="Whether to show the title"
+    )
+
+    #: Where the title sits
+    title_position: MapSizeLegendTitlePosition | None = Field(
+        default=None, description="left, above or below"
+    )
+
+    #: How wide the title may be, in pixels
+    title_width: float | None = Field(
+        default=None,
+        ge=0,
+        allow_inf_nan=False,
+        description="How wide the title may be, in pixels",
+    )
+
+    #: The number format of the labels
+    format: str | None = Field(
+        default=None, description="The number format of the labels, such as 0a"
+    )
+
+    #: Where the labels sit, seen from the symbols
+    label_position: MapSizeLegendLabelPosition | None = Field(
+        default=None, description="right or below"
+    )
+
+    #: How far a legend on the map sits from the side
+    offset_x: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The distance from the side, as a percentage of the map",
+    )
+
+    #: How far a legend on the map sits from the top or bottom
+    offset_y: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The distance from the top or bottom, as a percentage of the map",
+    )
+
+    #: Whether an arrow legend shows its numbers
+    show_values: bool | None = Field(
+        default=None, description="Whether an arrow legend shows its numbers"
+    )
+
+    #: The heading for arrows of numbers above zero
+    positive_title: str | None = Field(
+        default=None, description="The heading for arrows of numbers above zero"
+    )
+
+    #: The heading for arrows of numbers below zero
+    negative_title: str | None = Field(
+        default=None, description="The heading for arrows of numbers below zero"
+    )
 
     def __setattr__(self, name: str, value: object) -> None:
-        """Set a field, filling in the mode a color needs.
+        """Set a field, filling in or taking back the setting it needs.
 
         Args:
             name: The name of the field.
@@ -101,14 +250,14 @@ class MapSymbolStroke(SavedSection):
             ValidationError: If the value is not one the field takes.
 
         Examples:
-            >>> stroke = MapSymbolStroke()
-            >>> stroke.color = "#000000"
-            >>> stroke.mode
-            'fixed'
+            >>> legend = MapSizeLegend(values=[1])
+            >>> legend.values = None
+            >>> legend.values_setting
+            'auto'
         """
         super().__setattr__(name, value)
-        if name == "color" and value is not None:
-            super().__setattr__("mode", "fixed")
+        if name == "values" and not value and self.values_setting == "custom":
+            super().__setattr__("values_setting", "auto")
 
 
 #: The old top-level settings that ``cluster-symbols`` brings with it
