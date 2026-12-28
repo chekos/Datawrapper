@@ -1,0 +1,508 @@
+Lat;Lon;Title;Title;City;Country;Regional warming since 1960 (°C / century);city;regionalwarming;confidence;population
+38.246242;21.7350847;;;Pátrai;Greece;1.59 ± 0.26;Pátrai, Greece;1.59;0.26;168034
+35.3400127;25.1343475;;;Iráklion;Greece;1.64 ± 0.30;Iráklion, Greece;1.64;0.3;137154
+37.9841493;23.7279843;;;Athens;Greece;1.73 ± 0.23;Athens, Greece;1.73;0.23;123371
+37.9505732;23.6976677;;;Kallithéa;Greece;1.73 ± 0.23;Kallithéa, Greece;1.73;0.23;100641
+40.6444507;22.9420803;;;Peristérion;Greece;1.73 ± 0.23;Peristérion, Greece;1.73;0.23;139981
+39.6383092;22.4160706;;;Lárisa;Greece;1.80 ± 0.30;Lárisa, Greece;1.8;0.3;144651
+42.506514;27.3537499;;;Burgas;Bulgaria;1.82 ± 0.23;Burgas, Bulgaria;1.82;0.23;202766
+43.2069025;27.9150855;;;Varna;Bulgaria;1.82 ± 0.23;Varna, Bulgaria;1.82;0.23;335177
+42.4247421;25.6257235;;;Stara Zagora;Bulgaria;1.94 ± 0.26;Stara Zagora, Bulgaria;1.94;0.26;136781
+44.1724166;28.6208197;;;Constanta;Romania;1.94 ± 0.22;Constanta, Romania;1.94;0.22;303399
+34.7948912;32.9855894;;;Lemesos;Cyprus;1.95 ± 0.33;Lemesos, Cyprus;1.95;0.33;154000
+41.1105874;20.0794072;;;Elbasan;Albania;1.96 ± 0.31;Elbasan, Albania;1.96;0.31;100903
+41.3188294;19.4451631;;;Durrës;Albania;1.96 ± 0.31;Durrës, Albania;1.96;0.31;113249
+41.3279457;19.8185323;;;Tirana;Albania;1.96 ± 0.31;Tirana, Albania;1.96;0.31;418495
+43.8480413;25.9542057;;;Ruse;Bulgaria;1.98 ± 0.22;Ruse, Bulgaria;1.98;0.22;144936
+44.4361414;26.1027202;;;Bucharest;Romania;1.98 ± 0.22;Bucharest, Romania;1.98;0.22;1877155
+40.6403167;22.9352716;;;Thessaloníki;Greece;1.99 ± 0.30;Thessaloníki, Greece;1.99;0.3;315196
+51.8979282;-8.4705806;;;Cork;Ireland;2.01 ± 0.40;Cork, Ireland;2.01;0.4;124391
+45.1907635;33.3679049;;;Yevpatoriya;Ukraine;2.03 ± 0.24;Yevpatoriya, Ukraine;2.03;0.24;106202
+56.4605938;-2.97019;;;Dundee;United Kingdom;2.03 ± 0.34;Dundee, United Kingdom;2.03;0.34;147710
+45.3534002;36.4538645;;;Kerch;Ukraine;2.03 ± 0.29;Kerch, Ukraine;2.03;0.29;148932
+53.3497645;-6.2602732;;;Dublin;Ireland;2.07 ± 0.34;Dublin, Ireland;2.07;0.34;544107
+45.1031731;24.3647209;;;Ramnicu Valcea;Romania;2.10 ± 0.21;Ramnicu Valcea, Romania;2.1;0.21;107558
+43.409022;24.6180123;;;Pleven;Bulgaria;2.10 ± 0.26;Pleven, Bulgaria;2.1;0.26;118675
+46.5446244;24.5611947;;;Targu-Mures;Romania;2.10 ± 0.21;Targu-Mures, Romania;2.1;0.21;146863
+45.7973912;24.1519202;;;Sibiu;Romania;2.10 ± 0.21;Sibiu, Romania;2.1;0.21;151894
+44.8572343;24.8719422;;;Pitesti;Romania;2.10 ± 0.26;Pitesti, Romania;2.1;0.26;167669
+44.3190159;23.7965614;;;Craiova;Romania;2.10 ± 0.26;Craiova, Romania;2.1;0.26;304142
+42.1418541;24.7499297;;;Plovdiv;Bulgaria;2.12 ± 0.30;Plovdiv, Bulgaria;2.12;0.3;343424
+42.6978634;23.3221789;;;Sofia;Bulgaria;2.12 ± 0.30;Sofia, Bulgaria;2.12;0.3;1236047
+46.4852419;30.7433894;;;Odesa;Ukraine;2.12 ± 0.25;Odesa, Ukraine;2.12;0.25;1001558
+42.1359459;21.7177635;;;Kumanovo;Macedonia;2.13 ± 0.30;Kumanovo, Macedonia;2.13;0.3;76275
+44.81892;20.45998;;;Prizren;Serbia;2.13 ± 0.30;Prizren, Serbia;2.13;0.3;171464
+43.321504;21.8957301;;;Nis;Serbia;2.13 ± 0.30;Nis, Serbia;2.13;0.3;250000
+54.5964411;-5.9302761;;;Belfast;United Kingdom;2.13 ± 0.38;Belfast, United Kingdom;2.13;0.38;280211
+41.9960924;21.4316495;;;Skopje;Macedonia;2.13 ± 0.30;Skopje, Macedonia;2.13;0.3;546824
+44.7990015;20.4782072;;;Pristina;Serbia;2.13 ± 0.30;Pristina, Serbia;2.13;0.3;550000
+45.697274;27.1856921;;;Focsani;Romania;2.14 ± 0.21;Focsani, Romania;2.14;0.21;77313
+45.2656402;26.7905801;;;Buzau;Romania;2.14 ± 0.21;Buzau, Romania;2.14;0.21;130954
+46.5560493;26.9153557;;;Bacau;Romania;2.14 ± 0.21;Bacau, Romania;2.14;0.21;171396
+42.4415238;19.2621081;;;Podgorica;Montenegro;2.14 ± 0.25;Podgorica, Montenegro;2.14;0.25;185937
+44.9417468;26.0236504;;;Ploiesti;Romania;2.14 ± 0.21;Ploiesti, Romania;2.14;0.21;228851
+45.6523093;25.6102746;;;Brasov;Romania;2.14 ± 0.21;Brasov, Romania;2.14;0.21;276088
+40.4712427;17.2432278;;;Taranto;Italy;2.15 ± 0.26;Taranto, Italy;2.15;0.26;200331
+41.1257843;16.8620293;;;Bari;Italy;2.15 ± 0.26;Bari, Italy;2.15;0.26;325271
+44.6377673;22.6544316;;;Drobeta-Turnu Severin;Romania;2.16 ± 0.29;Drobeta-Turnu Severin, Romania;2.16;0.29;102346
+37.0646139;15.2907196;;;Syracuse;Italy;2.16 ± 0.26;Syracuse, Italy;2.16;0.26;143378
+38.1035389;15.6397556;;;Reggio di Calabria;Italy;2.16 ± 0.26;Reggio di Calabria, Italy;2.16;0.26;182793
+38.1937571;15.5542082;;;Messina;Italy;2.16 ± 0.26;Messina, Italy;2.16;0.26;237701
+51.6211442;-3.9467751;;;Swansea;United Kingdom;2.19 ± 0.35;Swansea, United Kingdom;2.19;0.35;300352
+45.11781;27.6672101;;;Braila;Romania;2.20 ± 0.22;Braila, Romania;2.2;0.22;213569
+45.4338215;28.0549395;;;Galati;Romania;2.20 ± 0.22;Galati, Romania;2.2;0.22;294087
+46.2936654;21.8937624;;;Arad;Romania;2.22 ± 0.24;Arad, Romania;2.22;0.24;169065
+28.469648;-16.2540884;;;Santa Cruz de Tenerife;Spain;2.22 ± 0.54;Santa Cruz de Tenerife, Spain;2.22;0.54;203638
+45.7538355;21.2257474;;;Timisoara;Romania;2.22 ± 0.24;Timisoara, Romania;2.22;0.24;315053
+28.128874;-15.4349448;;;Las Palmas;Spain;2.22 ± 0.54;Las Palmas, Spain;2.22;0.54;#N/A
+57.1482429;-2.0928095;;;Aberdeen;United Kingdom;2.24 ± 0.35;Aberdeen, United Kingdom;2.24;0.35;207932
+38.7549578;-9.2572448;;;Queluz;Portugal;2.26 ± 0.30;Queluz, Portugal;2.26;0.3;103399
+38.7595162;-9.223677;;;Amadora;Portugal;2.26 ± 0.30;Amadora, Portugal;2.26;0.3;177407
+38.7077507;-9.1365919;;;Lisbon;Portugal;2.26 ± 0.30;Lisbon, Portugal;2.26;0.3;517802
+38.5173637;-8.8963407;;;Setúbal;Portugal;2.26 ± 0.30;Setúbal, Portugal;2.26;0.3;#N/A
+47.7331985;22.765542;;;Satu Mare;Romania;2.29 ± 0.25;Satu Mare, Romania;2.29;0.25;112490
+47.6565584;23.5719843;;;Baia Mare;Romania;2.29 ± 0.25;Baia Mare, Romania;2.29;0.25;136553
+47.531399;21.6259782;;;Debrecen;Hungary;2.29 ± 0.25;Debrecen, Hungary;2.29;0.25;202520
+47.0549163;21.9285231;;;Oradea;Romania;2.29 ± 0.25;Oradea, Romania;2.29;0.25;206614
+46.7693367;23.5900604;;;Cluj-Napoca;Romania;2.29 ± 0.25;Cluj-Napoca, Romania;2.29;0.25;316748
+47.9557802;21.7167982;;;Nyíregyháza;Hungary;2.29 ± 0.25;Nyíregyháza, Hungary;2.29;0.25;#N/A
+40.2109801;-8.4292057;;;Coimbra;Portugal;2.30 ± 0.32;Coimbra, Portugal;2.3;0.32;106582
+41.5510583;-8.4280045;;;Braga;Portugal;2.30 ± 0.32;Braga, Portugal;2.3;0.32;121394
+41.1494512;-8.6107884;;;Porto;Portugal;2.30 ± 0.32;Porto, Portugal;2.3;0.32;214349
+53.8182212;-3.0564845;;;Blackpool;United Kingdom;2.30 ± 0.29;Blackpool, United Kingdom;2.3;0.29;239409
+53.407154;-2.991665;;;Liverpool;United Kingdom;2.30 ± 0.29;Liverpool, United Kingdom;2.3;0.29;552267
+53.4535471;-2.7343231;;;Saint Helens;United Kingdom;2.30 ± 0.29;Saint Helens, United Kingdom;2.3;0.29;#N/A
+44.0082482;20.9140472;;;Kragujevac;Serbia;2.33 ± 0.29;Kragujevac, Serbia;2.33;0.29;150850
+44.8178131;20.4568974;;;Belgrade;Serbia;2.33 ± 0.29;Belgrade, Serbia;2.33;0.29;1273651
+64.145981;-21.9422367;;;Reykjavík;Iceland;2.34 ± 0.46;Reykjavík, Iceland;2.34;0.46;#N/A
+50.725562;-3.5269108;;;Exeter;United Kingdom;2.35 ± 0.33;Exeter, United Kingdom;2.35;0.33;117763
+54.9770924;-1.6142059;;;Newcastle upon Tyne;United Kingdom;2.35 ± 0.35;Newcastle upon Tyne, United Kingdom;2.35;0.35;192382
+50.3712659;-4.1425658;;;Plymouth;United Kingdom;2.35 ± 0.33;Plymouth, United Kingdom;2.35;0.33;234982
+54.9063791;-1.375053;;;Sunderland;United Kingdom;2.35 ± 0.35;Sunderland, United Kingdom;2.35;0.35;335415
+55.953346;-3.1883739;;;Edinburgh;United Kingdom;2.35 ± 0.35;Edinburgh, United Kingdom;2.35;0.35;482005
+55.8611389;-4.2501672;;;Glasgow;United Kingdom;2.35 ± 0.35;Glasgow, United Kingdom;2.35;0.35;591620
+43.1538815;-8.5809418;;;A Coruña;Spain;2.37 ± 0.31;A Coruña, Spain;2.37;0.31;244038
+42.2376602;-8.7247205;;;Vigo;Spain;2.37 ± 0.31;Vigo, Spain;2.37;0.31;292901
+48.3905283;-4.4860088;;;Brest;France;2.38 ± 0.31;Brest, France;2.38;0.31;343985
+40.9651572;-5.6640182;;;Salamanca;Spain;2.39 ± 0.30;Salamanca, Spain;2.39;0.3;172739
+40.9286872;14.2006989;;;Giugliano in Campania;Italy;2.40 ± 0.33;Giugliano in Campania, Italy;2.4;0.33;123407
+40.6801561;14.7596754;;;Salerno;Italy;2.40 ± 0.33;Salerno, Italy;2.4;0.33;135056
+38.8780585;-6.9702048;;;Badajoz;Spain;2.40 ± 0.34;Badajoz, Spain;2.4;0.34;150244
+41.4623447;15.5430624;;;Foggia;Italy;2.40 ± 0.33;Foggia, Italy;2.4;0.33;151859
+40.8359336;14.2487826;;;Naples;Italy;2.40 ± 0.33;Naples, Italy;2.4;0.33;959470
+43.3416104;17.8030427;;;Mostar;Bosnia and Herzegovina;2.41 ± 0.30;Mostar, Bosnia and Herzegovina;2.41;0.3;104518
+36.1310804;-5.4487055;;;Algeciras;Spain;2.41 ± 0.45;Algeciras, Spain;2.41;0.45;120867
+36.5298292;-6.2925679;;;Cadiz;Spain;2.41 ± 0.45;Cadiz, Spain;2.41;0.45;129053
+36.6816936;-6.1377402;;;Jerez;Spain;2.41 ± 0.45;Jerez, Spain;2.41;0.45;#N/A
+46.9319894;26.3695046;;;Piatra Neamt;Romania;2.42 ± 0.29;Piatra Neamt, Romania;2.42;0.29;102688
+47.5327387;25.8173528;;;Suceava;Romania;2.42 ± 0.29;Suceava, Romania;2.42;0.29;105796
+46.9080769;19.6928133;;;Kecskemét;Hungary;2.42 ± 0.21;Kecskemét, Hungary;2.42;0.21;111269
+47.8523375;26.7613252;;;Botosani;Romania;2.42 ± 0.29;Botosani, Romania;2.42;0.29;114783
+47.7584953;27.9113897;;;Balti;Moldova;2.42 ± 0.29;Balti, Moldova;2.42;0.29;144507
+63.4305658;10.3951929;;;Trondheim;Norway;2.42 ± 0.35;Trondheim, Norway;2.42;0.35;147139
+48.1031517;20.7902158;;;Miskolc;Hungary;2.42 ± 0.21;Miskolc, Hungary;2.42;0.21;157639
+47.161494;27.5840504;;;Iasi;Romania;2.42 ± 0.29;Iasi, Romania;2.42;0.29;318012
+47.4983815;19.0404707;;;Budapest;Hungary;2.42 ± 0.21;Budapest, Hungary;2.42;0.21;1756056
+47.90966;33.38044;;;Kryvyy Rih;Ukraine;2.42 ± 0.23;Kryvyy Rih, Ukraine;2.42;0.23;652380
+47.8507859;35.1182867;;;Zaporizhzhya;Ukraine;2.42 ± 0.23;Zaporizhzhya, Ukraine;2.42;0.23;796217
+37.283689;-5.9226718;;;Dos Hermanas;Spain;2.43 ± 0.31;Dos Hermanas, Spain;2.43;0.31;132203
+37.2575874;-6.9484945;;;Huelva;Spain;2.43 ± 0.31;Huelva, Spain;2.43;0.31;145291
+37.3886303;-5.9953171;;;Sevilla;Spain;2.43 ± 0.31;Sevilla, Spain;2.43;0.31;703021
+36.508976;-4.88562;;;Marbella;Spain;2.44 ± 0.35;Marbella, Spain;2.44;0.35;140958
+46.6508682;32.6023028;;;Kherson;Ukraine;2.44 ± 0.23;Kherson, Ukraine;2.44;0.23;289697
+36.7213028;-4.4216366;;;Málaga;Spain;2.44 ± 0.35;Málaga, Spain;2.44;0.35;569005
+47.0244707;28.8322534;;;Chisinau;Moldova;2.44 ± 0.24;Chisinau, Moldova;2.44;0.24;635994
+46.8229765;29.48259;;;Tighina;Moldova;2.44 ± 0.24;Tighina, Moldova;2.44;0.24;#N/A
+42.5989995;-5.5682413;;;León;Spain;2.46 ± 0.30;León, Spain;2.46;0.3;125754
+43.3533424;-5.8795143;;;Oviedo;Spain;2.46 ± 0.30;Oviedo, Spain;2.46;0.3;220434
+43.5450394;-5.6626443;;;Gijón;Spain;2.46 ± 0.31;Gijón, Spain;2.46;0.31;272893
+52.5633345;-1.8187089;;;Sutton Coldfield;United Kingdom;2.47 ± 0.31;Sutton Coldfield, United Kingdom;2.47;0.31;107030
+51.8995685;-2.0711559;;;Cheltenham;United Kingdom;2.47 ± 0.31;Cheltenham, United Kingdom;2.47;0.31;116447
+52.5186579;-1.9923114;;;West Bromwich;United Kingdom;2.47 ± 0.31;West Bromwich, United Kingdom;2.47;0.31;135618
+51.8653705;-2.2458192;;;Gloucester;United Kingdom;2.47 ± 0.31;Gloucester, United Kingdom;2.47;0.31;150053
+52.5847949;-1.9822687;;;Walsall;United Kingdom;2.47 ± 0.31;Walsall, United Kingdom;2.47;0.31;172141
+52.1911849;-2.2206585;;;Worcester;United Kingdom;2.47 ± 0.31;Worcester, United Kingdom;2.47;0.31;184508
+51.5613683;-1.7856853;;;Swindon;United Kingdom;2.47 ± 0.31;Swindon, United Kingdom;2.47;0.31;185609
+52.5114727;-2.0820103;;;Dudley;United Kingdom;2.47 ± 0.31;Dudley, United Kingdom;2.47;0.31;199059
+52.5847651;-2.127567;;;Wolverhampton;United Kingdom;2.47 ± 0.31;Wolverhampton, United Kingdom;2.47;0.31;210319
+52.4796992;-1.9026911;;;Birmingham;United Kingdom;2.47 ± 0.31;Birmingham, United Kingdom;2.47;0.31;212157
+53.0162014;-2.1812607;;;Stoke-on-Trent;United Kingdom;2.47 ± 0.31;Stoke-on-Trent, United Kingdom;2.47;0.31;270726
+51.5882332;-2.9974967;;;Newport;United Kingdom;2.47 ± 0.31;Newport, United Kingdom;2.47;0.31;306844
+52.4081812;-1.510477;;;Coventry;United Kingdom;2.47 ± 0.31;Coventry, United Kingdom;2.47;0.31;325949
+51.4816546;-3.1791934;;;Cardiff;United Kingdom;2.47 ± 0.31;Cardiff, United Kingdom;2.47;0.31;335145
+51.4538022;-2.5972985;;;Bristol;United Kingdom;2.47 ± 0.31;Bristol, United Kingdom;2.47;0.31;535907
+42.343926;-3.696977;;;Burgos;Spain;2.48 ± 0.31;Burgos, Spain;2.48;0.31;176115
+48.6223502;22.3021255;;;Uzhhorod;Ukraine;2.49 ± 0.23;Uzhhorod, Ukraine;2.49;0.23;112447
+48.7172272;21.2496774;;;Kosice;Slovakia;2.49 ± 0.23;Kosice, Slovakia;2.49;0.23;239171
+48.0566374;37.9377778;;;Makiyivka;Ukraine;2.49 ± 0.29;Makiyivka, Ukraine;2.49;0.29;376610
+37.7728858;-3.7883289;;;Jaén;Spain;2.50 ± 0.39;Jaén, Spain;2.5;0.39;114448
+41.4672589;12.9035737;;;Latina;Italy;2.50 ± 0.31;Latina, Italy;2.5;0.31;126068
+43.4620412;-3.8099719;;;Santander;Spain;2.50 ± 0.29;Santander, Spain;2.5;0.29;172303
+37.183054;-3.6021928;;;Granada;Spain;2.50 ± 0.39;Granada, Spain;2.5;0.39;233764
+37.8849779;-4.7760131;;;Córdoba;Spain;2.50 ± 0.39;Córdoba, Spain;2.5;0.39;338704
+46.2546312;20.1486016;;;Szeged;Hungary;2.51 ± 0.27;Szeged, Hungary;2.51;0.27;161879
+45.2551338;19.8451756;;;Novi Sad;Serbia;2.51 ± 0.27;Novi Sad, Serbia;2.51;0.27;289128
+50.8220399;-0.1374061;;;Brighton;United Kingdom;2.52 ± 0.27;Brighton, United Kingdom;2.52;0.27;139001
+50.7401805;-1.9537738;;;Poole;United Kingdom;2.52 ± 0.27;Poole, United Kingdom;2.52;0.27;150092
+51.1103444;-0.1801094;;;Crawley;United Kingdom;2.52 ± 0.27;Crawley, United Kingdom;2.52;0.27;180508
+50.7446703;-1.8579809;;;Bournemouth;United Kingdom;2.52 ± 0.27;Bournemouth, United Kingdom;2.52;0.27;187503
+51.456659;-0.9696512;;;Reading;United Kingdom;2.52 ± 0.27;Reading, United Kingdom;2.52;0.27;218705
+50.8036831;-1.075614;;;Portsmouth;United Kingdom;2.52 ± 0.27;Portsmouth, United Kingdom;2.52;0.27;238137
+50.9025349;-1.404189;;;Southampton;United Kingdom;2.52 ± 0.27;Southampton, United Kingdom;2.52;0.27;253651
+37.5022355;15.08738;;;Catania;Italy;2.52 ± 0.31;Catania, Italy;2.52;0.31;313976
+38.1112268;13.3524434;;;Palermo;Italy;2.52 ± 0.31;Palermo, Italy;2.52;0.31;674085
+40.5400082;-3.6358494;;;Alcobendas;Spain;2.53 ± 0.30;Alcobendas, Spain;2.53;0.3;114102
+40.4587767;-3.4793343;;;Torrejón de Ardoz;Spain;2.53 ± 0.30;Torrejón de Ardoz, Spain;2.53;0.3;127497
+40.3492998;-3.8284295;;;Alcorcón;Spain;2.53 ± 0.30;Alcorcón, Spain;2.53;0.3;167747
+40.3081807;-3.7302679;;;Getafe;Spain;2.53 ± 0.30;Getafe, Spain;2.53;0.3;177473
+40.3281942;-3.76527;;;Leganés;Spain;2.53 ± 0.30;Leganés, Spain;2.53;0.3;187446
+40.282476;-3.7923422;;;Fuenlabrada;Spain;2.53 ± 0.30;Fuenlabrada, Spain;2.53;0.3;194420
+40.4818396;-3.3644973;;;Alcalá de Henares;Spain;2.53 ± 0.30;Alcalá de Henares, Spain;2.53;0.3;195108
+40.3238525;-3.8649214;;;Móstoles;Spain;2.53 ± 0.30;Móstoles, Spain;2.53;0.3;206101
+41.6521328;-4.728562;;;Valladolid;Spain;2.53 ± 0.30;Valladolid, Spain;2.53;0.3;300795
+40.4167047;-3.7035825;;;Madrid;Spain;2.53 ± 0.30;Madrid, Spain;2.53;0.3;3223334
+53.5415797;-2.1147831;;;Oldham;United Kingdom;2.55 ± 0.24;Oldham, United Kingdom;2.55;0.24;104782
+53.4794892;-2.2451148;;;Manchester;United Kingdom;2.55 ± 0.24;Manchester, United Kingdom;2.55;0.24;110506
+53.4310417;-1.355187;;;Rotherham;United Kingdom;2.55 ± 0.24;Rotherham, United Kingdom;2.55;0.24;117618
+53.407901;-2.160243;;;Stockport;United Kingdom;2.55 ± 0.24;Stockport, United Kingdom;2.55;0.24;139052
+54.5760419;-1.2344047;;;Middlesbrough;United Kingdom;2.55 ± 0.24;Middlesbrough, United Kingdom;2.55;0.24;142707
+53.7497193;-2.4797543;;;Blackburn;United Kingdom;2.55 ± 0.24;Blackburn, United Kingdom;2.55;0.24;146521
+53.6466645;-1.7822482;;;Huddersfield;United Kingdom;2.55 ± 0.24;Huddersfield, United Kingdom;2.55;0.24;149017
+53.9590555;-1.0815361;;;York;United Kingdom;2.55 ± 0.24;York, United Kingdom;2.55;0.24;153717
+53.577694;-2.4288874;;;Bolton;United Kingdom;2.55 ± 0.24;Bolton, United Kingdom;2.55;0.24;194189
+52.9212617;-1.4761491;;;Derby;United Kingdom;2.55 ± 0.24;Derby, United Kingdom;2.55;0.24;255394
+52.9534161;-1.1492773;;;Nottingham;United Kingdom;2.55 ± 0.24;Nottingham, United Kingdom;2.55;0.24;289301
+53.7589938;-2.7051618;;;Preston;United Kingdom;2.55 ± 0.24;Preston, United Kingdom;2.55;0.24;313332
+53.7435722;-0.3394758;;;Kingston upon Hull;United Kingdom;2.55 ± 0.24;Kingston upon Hull, United Kingdom;2.55;0.24;314018
+53.7944229;-1.7519186;;;Bradford;United Kingdom;2.55 ± 0.24;Bradford, United Kingdom;2.55;0.24;349561
+53.7974185;-1.5437941;;;Leeds;United Kingdom;2.55 ± 0.24;Leeds, United Kingdom;2.55;0.24;474632
+53.3806626;-1.4702278;;;Sheffield;United Kingdom;2.55 ± 0.24;Sheffield, United Kingdom;2.55;0.24;518090
+42.469613;14.2059269;;;Pescara;Italy;2.57 ± 0.28;Pescara, Italy;2.57;0.28;120717
+60.3943034;5.3258117;;;Bergen;Norway;2.58 ± 0.34;Bergen, Norway;2.58;0.34;213585
+42.8184538;-1.6442556;;;Pamplona;Spain;2.61 ± 0.24;Pamplona, Spain;2.61;0.24;53587
+58.9680427;5.7324722;;;Stavanger;Norway;2.61 ± 0.28;Stavanger, Norway;2.61;0.28;121610
+42.4661196;-2.4396676;;;Logroño;Spain;2.61 ± 0.24;Logroño, Spain;2.61;0.24;150927
+36.8414197;-2.4628135;;;Almería;Spain;2.61 ± 0.30;Almería, Spain;2.61;0.3;194952
+42.8465088;-2.6724025;;;Vitoria;Spain;2.61 ± 0.24;Vitoria, Spain;2.61;0.24;312656
+43.2630051;-2.9349915;;;Bilbao;Spain;2.61 ± 0.24;Bilbao, Spain;2.61;0.24;345116
+37.9923795;-1.1305431;;;Murcia;Spain;2.63 ± 0.28;Murcia, Spain;2.63;0.28;442123
+44.5391105;18.675193;;;Tuzla;Bosnia and Herzegovina;2.64 ± 0.30;Tuzla, Bosnia and Herzegovina;2.64;0.3;142486
+44.200713;17.9080954;;;Zenica;Bosnia and Herzegovina;2.64 ± 0.30;Zenica, Bosnia and Herzegovina;2.64;0.3;164423
+44.7719817;17.1898929;;;Banja Luka;Bosnia and Herzegovina;2.64 ± 0.30;Banja Luka, Bosnia and Herzegovina;2.64;0.3;221106
+43.8519774;18.3866868;;;Sarajevo;Bosnia and Herzegovina;2.64 ± 0.30;Sarajevo, Bosnia and Herzegovina;2.64;0.3;696731
+52.5725769;-0.2427336;;;Peterborough;United Kingdom;2.66 ± 0.23;Peterborough, United Kingdom;2.66;0.23;84230
+52.2034823;0.1235817;;;Cambridge;United Kingdom;2.66 ± 0.23;Cambridge, United Kingdom;2.66;0.23;110651
+42.5641417;12.6405466;;;Terni;Italy;2.66 ± 0.35;Terni, Italy;2.66;0.35;111478
+51.7345436;0.4724544;;;Chelmsford;United Kingdom;2.66 ± 0.23;Chelmsford, United Kingdom;2.66;0.23;111511
+50.2978791;18.9544466;;;Chorzow;Poland;2.66 ± 0.31;Chorzow, Poland;2.66;0.31;113430
+50.6668184;17.9236408;;;Opole;Poland;2.66 ± 0.31;Opole, Poland;2.66;0.31;118303
+51.8931303;0.9046293;;;Colchester;United Kingdom;2.66 ± 0.23;Colchester, United Kingdom;2.66;0.23;121859
+51.6553875;-0.3957425;;;Watford;United Kingdom;2.66 ± 0.23;Watford, United Kingdom;2.66;0.23;125707
+50.1247313;18.9869927;;;Tychy;Poland;2.66 ± 0.31;Tychy, Poland;2.66;0.31;126807
+50.3308692;19.2078918;;;Dabrowa Gornicza;Poland;2.66 ± 0.31;Dabrowa Gornicza, Poland;2.66;0.31;130601
+50.0955793;18.5419933;;;Rybnik;Poland;2.66 ± 0.31;Rybnik, Poland;2.66;0.31;137800
+50.2858001;18.8747933;;;Ruda Slaska;Poland;2.66 ± 0.31;Ruda Slaska, Poland;2.66;0.31;138132
+51.4924732;-1.1334181;;;Basildon;United Kingdom;2.66 ± 0.23;Basildon, United Kingdom;2.66;0.23;144859
+51.5111014;-0.5940682;;;Slough;United Kingdom;2.66 ± 0.23;Slough, United Kingdom;2.66;0.23;163777
+43.1119613;12.3890104;;;Perugia;Italy;2.66 ± 0.35;Perugia, Italy;2.66;0.35;166405
+50.3470387;18.9231857;;;Bytom;Poland;2.66 ± 0.31;Bytom, Poland;2.66;0.31;168398
+49.822118;19.0448936;;;Bielsko-Biala;Poland;2.66 ± 0.31;Bielsko-Biala, Poland;2.66;0.31;170479
+51.7520131;-1.2578499;;;Oxford;United Kingdom;2.66 ± 0.23;Oxford, United Kingdom;2.66;0.23;171380
+50.3086154;18.7863749;;;Zabrze;Poland;2.66 ± 0.31;Zabrze, Poland;2.66;0.31;173682
+52.0579495;1.1526345;;;Ipswich;United Kingdom;2.66 ± 0.23;Ipswich, United Kingdom;2.66;0.23;178835
+50.294113;18.6657306;;;Gliwice;Poland;2.66 ± 0.31;Gliwice, Poland;2.66;0.31;181310
+50.2780834;19.1342944;;;Sosnowiec;Poland;2.66 ± 0.31;Sosnowiec, Poland;2.66;0.31;204552
+51.891073;-0.4230304;;;Luton;United Kingdom;2.66 ± 0.23;Luton, United Kingdom;2.66;0.23;211228
+52.628606;1.29227;;;Norwich;United Kingdom;2.66 ± 0.23;Norwich, United Kingdom;2.66;0.23;213166
+52.2385239;-0.902493;;;Northampton;United Kingdom;2.66 ± 0.23;Northampton, United Kingdom;2.66;0.23;215173
+50.8120466;19.113213;;;Czestochowa;Poland;2.66 ± 0.31;Czestochowa, Poland;2.66;0.31;225301
+49.8349139;18.2820084;;;Ostrava;Czech Republic;2.66 ± 0.31;Ostrava, Czech Republic;2.66;0.31;291634
+51.5406319;0.7161147;;;Southend-on-Sea;United Kingdom;2.66 ± 0.23;Southend-on-Sea, United Kingdom;2.66;0.23;295310
+50.2598987;19.0215852;;;Katowice;Poland;2.66 ± 0.31;Katowice, Poland;2.66;0.31;302397
+51.5073219;-0.1276474;;;London;United Kingdom;2.66 ± 0.23;London, United Kingdom;2.66;0.23;8825001
+52.6361398;-1.1330789;;;Leicester;United Kingdom;2.66 ± 0.23;Leicester, United Kingdom;2.66;0.23;443760
+52.6361398;-1.1330789;;;Leicester;United Kingdom;2.66 ± 0.23;Leicester, United Kingdom;2.66;0.23;443760
+41.894802;12.4853384;;;Rome;Italy;2.66 ± 0.35;Rome, Italy;2.66;0.35;2318895
+50.0606742;19.9371393;;;Cracow;Poland;2.66 ± 0.31;Cracow, Poland;2.66;0.31;755471
+48.5317201;35.8703535;;;Pavlohrad;Ukraine;2.67 ± 0.26;Pavlohrad, Ukraine;2.67;0.26;115932
+49.5940567;17.251143;;;Olomouc;Czech Republic;2.68 ± 0.30;Olomouc, Czech Republic;2.68;0.3;100378
+51.2082088;16.1602275;;;Legnica;Poland;2.68 ± 0.27;Legnica, Poland;2.68;0.27;106033
+50.7659054;16.2825424;;;Walbrzych;Poland;2.68 ± 0.27;Walbrzych, Poland;2.68;0.27;113606
+49.1922443;16.6113382;;;Brno;Czech Republic;2.68 ± 0.30;Brno, Czech Republic;2.68;0.3;377973
+51.1089776;17.0326689;;;Wroclaw;Poland;2.68 ± 0.27;Wroclaw, Poland;2.68;0.27;632020
+48.2083537;16.3725042;;;Vienna;Austria;2.68 ± 0.30;Vienna, Austria;2.68;0.3;1691468
+49.1828008;-0.3690815;;;Caen;France;2.69 ± 0.24;Caen, France;2.69;0.24;108954
+49.4404591;1.0939658;;;Rouen;France;2.69 ± 0.24;Rouen, France;2.69;0.24;110933
+49.4938975;0.1079732;;;Le Havre;France;2.69 ± 0.24;Le Havre, France;2.69;0.24;175497
+40.7232643;8.5610074;;;Sassari;Italy;2.70 ± 0.27;Sassari, Italy;2.7;0.27;127529
+47.4739884;-0.5515588;;;Angers;France;2.70 ± 0.21;Angers, France;2.7;0.21;147571
+48.1113387;-1.6800198;;;Rennes;France;2.70 ± 0.21;Rennes, France;2.7;0.21;207178
+44.841225;-0.5800364;;;Bordeaux;France;2.70 ± 0.27;Bordeaux, France;2.7;0.27;239157
+47.2186371;-1.5541362;;;Nantes;France;2.70 ± 0.21;Nantes, France;2.7;0.21;284970
+45.8354243;1.2644847;;;Limoges;France;2.71 ± 0.36;Limoges, France;2.71;0.36;139150
+49.0928528;33.4308188;;;Kremenchuk;Ukraine;2.71 ± 0.22;Kremenchuk, Ukraine;2.71;0.22;227494
+48.2864702;25.9376532;;;Chernivtsi;Ukraine;2.71 ± 0.29;Chernivtsi, Ukraine;2.71;0.29;262276
+49.5897423;34.5507948;;;Poltava;Ukraine;2.71 ± 0.22;Poltava, Ukraine;2.71;0.22;284942
+51.3876562;0.5457712;;;Gillingham;United Kingdom;2.72 ± 0.21;Gillingham, United Kingdom;2.72;0.21;101187
+50.7733195;0.2591466;;;Eastbourne;United Kingdom;2.72 ± 0.21;Eastbourne, United Kingdom;2.72;0.21;118219
+38.9890121;-1.8548699;;;Albacete;Spain;2.73 ± 0.28;Albacete, Spain;2.73;0.28;172621
+48.3085337;38.0627285;;;Horlivka;Ukraine;2.73 ± 0.28;Horlivka, Ukraine;2.73;0.28;278550
+51.7567447;14.3357307;;;Cottbus;Germany;2.74 ± 0.24;Cottbus, Germany;2.74;0.24;84754
+47.687609;17.6346815;;;Gyor;Hungary;2.74 ± 0.25;Gyor, Hungary;2.74;0.25;128265
+52.4009309;13.0591397;;;Potsdam;Germany;2.74 ± 0.24;Potsdam, Germany;2.74;0.24;167745
+49.8038191;30.1116924;;;Bila Tserkva;Ukraine;2.74 ± 0.24;Bila Tserkva, Ukraine;2.74;0.24;203816
+49.2320162;28.467975;;;Vinnitsa;Ukraine;2.74 ± 0.24;Vinnitsa, Ukraine;2.74;0.24;370834
+48.1359085;17.1597441;;;Bratislava;Slovakia;2.74 ± 0.25;Bratislava, Slovakia;2.74;0.25;424428
+52.5170365;13.3888599;;;Berlin;Germany;2.74 ± 0.24;Berlin, Germany;2.74;0.24;3723914
+47.1910169;18.410811;;;Székesfehérvár;Hungary;2.74 ± 0.25;Székesfehérvár, Hungary;2.74;0.25;#N/A
+49.2392699;28.5109544;;;Vinnytsya;Ukraine;2.74 ± 0.24;Vinnytsya, Ukraine;2.74;0.24;352115
+42.6985304;2.8953121;;;Perpignan;France;2.75 ± 0.29;Perpignan, France;2.75;0.29;117419
+49.7477415;13.3775249;;;Plzen;Czech Republic;2.75 ± 0.30;Plzen, Czech Republic;2.75;0.3;170548
+43.5115555;16.4396801;;;Split;Croatia;2.75 ± 0.35;Split, Croatia;2.75;0.35;178102
+50.8322608;12.9252977;;;Chemnitz;Germany;2.75 ± 0.30;Chemnitz, Germany;2.75;0.3;248645
+51.0493286;13.7381437;;;Dresden;Germany;2.75 ± 0.30;Dresden, Germany;2.75;0.3;543825
+44.40726;8.9338624;;;Genoa;Italy;2.75 ± 0.24;Genoa, Italy;2.75;0.24;580223
+50.0874654;14.4212535;;;Prague;Czech Republic;2.75 ± 0.30;Prague, Czech Republic;2.75;0.3;1165581
+52.1503721;10.3593147;;;Salzgitter;Germany;2.76 ± 0.20;Salzgitter, Germany;2.76;0.2;101079
+52.1521636;9.9513046;;;Hildesheim;Germany;2.76 ± 0.20;Hildesheim, Germany;2.76;0.2;101667
+50.8772301;12.0796208;;;Gera;Germany;2.76 ± 0.26;Gera, Germany;2.76;0.26;104659
+47.9027336;1.9086066;;;Orléans;France;2.76 ± 0.21;Orléans, France;2.76;0.21;114167
+51.5327604;9.9352051;;;Göttingen;Germany;2.76 ± 0.20;Göttingen, Germany;2.76;0.2;118914
+52.4205588;10.7861682;;;Wolfsburg;Germany;2.76 ± 0.20;Wolfsburg, Germany;2.76;0.2;124045
+47.3900474;0.6889268;;;Tours;France;2.76 ± 0.21;Tours, France;2.76;0.21;134817
+48.0073498;0.1967379;;;Le Mans;France;2.76 ± 0.21;Le Mans, France;2.76;0.21;142626
+50.9777974;11.0287364;;;Erfurt;Germany;2.76 ± 0.26;Erfurt, Germany;2.76;0.26;210118
+52.1315889;11.6399609;;;Magdeburg;Germany;2.76 ± 0.20;Magdeburg, Germany;2.76;0.2;235723
+43.7009358;7.2683912;;;Nice;France;2.76 ± 0.30;Nice, France;2.76;0.3;343304
+52.3744779;9.7385532;;;Hannover;Germany;2.76 ± 0.20;Hanover, Germany;2.76;0.2;532163
+51.3406321;12.3747329;;;Leipzig;Germany;2.76 ± 0.26;Leipzig, Germany;2.76;0.26;560472
+52.2646577;10.5236066;;;Brunswick;Germany;2.76 ± 0.20;Brunswick, Germany;2.76;0.2;#N/A
+52.0621677;8.3593157;;;Halle;Germany;2.76 ± 0.26;Halle, Germany;2.76;0.26;#N/A
+50.8749804;8.0227233;;;Siegen;Germany;2.77 ± 0.20;Siegen, Germany;2.77;0.2;102355
+50.0123784;20.9880739;;;Tarnow;Poland;2.77 ± 0.20;Tarnow, Poland;2.77;0.2;117799
+50.1055002;8.7610698;;;Offenbach;Germany;2.77 ± 0.20;Offenbach, Germany;2.77;0.2;119192
+41.6147605;0.6267842;;;Lleida;Spain;2.77 ± 0.16;Lleida, Spain;2.77;0.16;137735
+49.872775;8.651177;;;Darmstadt;Germany;2.77 ± 0.20;Darmstadt, Germany;2.77;0.2;155353
+50.0374531;22.0047174;;;Rzeszow;Poland;2.77 ± 0.20;Rzeszow, Poland;2.77;0.2;158382
+50.8717883;20.6308354;;;Kielce;Poland;2.77 ± 0.20;Kielce, Poland;2.77;0.2;195942
+51.3076867;9.4624705;;;Kassel;Germany;2.77 ± 0.20;Kassel, Germany;2.77;0.2;197984
+54.0924445;12.1286127;;;Rostock;Germany;2.77 ± 0.14;Rostock, Germany;2.77;0.14;206011
+50.0012314;8.2762513;;;Mainz;Germany;2.77 ± 0.20;Mainz, Germany;2.77;0.2;209779
+51.4010698;21.1534113;;;Radom;Poland;2.77 ± 0.20;Radom, Poland;2.77;0.2;213715
+50.0820384;8.2416556;;;Wiesbaden;Germany;2.77 ± 0.20;Wiesbaden, Germany;2.77;0.2;276218
+49.4447888;32.0587805;;;Cherkasy;Ukraine;2.77 ± 0.23;Cherkasy, Ukraine;2.77;0.23;279074
+51.250559;22.5701022;;;Lublin;Poland;2.77 ± 0.20;Lublin, Poland;2.77;0.2;342039
+41.840047;-1.169509;;;Zaragoza;Spain;2.77 ± 0.16;Zaragoza, Spain;2.77;0.16;663023
+50.1106444;8.6820917;;;Frankfurt am Main;Germany;2.77 ± 0.20;Frankfurt, Germany;2.77;0.2;732688
+48.5211059;32.2495592;;;Kirovohrad;Ukraine;2.77 ± 0.23;Kirovohrad, Ukraine;2.77;0.23;249454
+44.8372737;11.6186451;;;Ferrara;Italy;2.78 ± 0.20;Ferrara, Italy;2.78;0.2;132582
+44.4161414;12.2017617;;;Ravenna;Italy;2.78 ± 0.20;Ravenna, Italy;2.78;0.2;159087
+43.1257311;5.9304919;;;Toulon;France;2.78 ± 0.26;Toulon, France;2.78;0.26;164532
+44.6458885;10.9255707;;;Modena;Italy;2.78 ± 0.20;Modena, Italy;2.78;0.2;184850
+43.880598;11.0969262;;;Prato;Italy;2.78 ± 0.20;Prato, Italy;2.78;0.2;191810
+44.8013678;10.3280833;;;Parma;Italy;2.78 ± 0.20;Parma, Italy;2.78;0.2;193627
+43.7698712;11.2555757;;;Florence;Italy;2.78 ± 0.20;Florence, Italy;2.78;0.2;349296
+44.4936714;11.3430347;;;Bologna;Italy;2.78 ± 0.20;Bologna, Italy;2.78;0.2;387515
+43.6044622;1.4442469;;;Toulouse;France;2.78 ± 0.34;Toulouse, France;2.78;0.34;441802
+43.2961743;5.3699525;;;Marseille;France;2.78 ± 0.26;Marseille, France;2.78;0.26;850726
+44.2226017;12.0409384;;;Forlì;Italy;2.78 ± 0.20;Forlì, Italy;2.78;0.2;#N/A
+43.5426309;10.3160295;;;Leghorn;Italy;2.78 ± 0.20;Leghorn, Italy;2.78;0.2;#N/A
+51.9383336;15.5049951;;;Zielona Gora;Poland;2.79 ± 0.24;Zielona Gora, Poland;2.79;0.24;118433
+52.7309926;15.2400451;;;Gorzow Wielkopolski;Poland;2.79 ± 0.24;Gorzow Wielkopolski, Poland;2.79;0.24;124430
+52.4082663;16.9335199;;;Poznan;Poland;2.79 ± 0.24;Poznan, Poland;2.79;0.24;540365
+49.841952;24.0315921;;;Lvov;Ukraine;2.79 ± 0.15;Lvov, Ukraine;2.79;0.15;717803
+45.4464036;8.619655;;;Novara;Italy;2.80 ± 0.24;Novara, Italy;2.8;0.24;104332
+46.0664228;11.1257601;;;Trento;Italy;2.80 ± 0.18;Trento, Italy;2.8;0.18;117367
+45.6944947;9.6698727;;;Bergamo;Italy;2.80 ± 0.18;Bergamo, Italy;2.8;0.18;119834
+45.5834418;9.2735257;;;Monza;Italy;2.80 ± 0.18;Monza, Italy;2.8;0.18;122813
+45.5399392;10.2204897;;;Brescia;Italy;2.80 ± 0.18;Brescia, Italy;2.8;0.18;196575
+48.3059078;14.286198;;;Linz;Austria;2.80 ± 0.24;Linz, Austria;2.8;0.24;203012
+45.4384958;10.9924122;;;Verona;Italy;2.80 ± 0.18;Verona, Italy;2.8;0.18;258059
+45.0677551;7.6824892;;;Turin;Italy;2.80 ± 0.24;Turin, Italy;2.8;0.24;870456
+45.4667971;9.1904984;;;Milan;Italy;2.80 ± 0.24;Milan, Italy;2.8;0.24;1236837
+51.7577649;18.083346;;;Kalisz;Poland;2.81 ± 0.33;Kalisz, Poland;2.81;0.33;101307
+52.6510589;19.0641019;;;Wloclawek;Poland;2.81 ± 0.33;Wloclawek, Poland;2.81;0.33;111086
+52.5464521;19.7008606;;;Plock;Poland;2.81 ± 0.33;Plock, Poland;2.81;0.33;120338
+48.7630165;11.4250395;;;Ingolstadt;Germany;2.81 ± 0.24;Ingolstadt, Germany;2.81;0.24;132438
+53.0210671;18.618612;;;Torun;Poland;2.81 ± 0.33;Torun, Poland;2.81;0.33;199469
+49.453872;11.077298;;;Nürnberg;Germany;2.81 ± 0.24;Nuremberg, Germany;2.81;0.24;509975
+49.0195333;12.0974869;;;Ratisbon;Germany;2.81 ± 0.24;Ratisbon, Germany;2.81;0.24;#N/A
+48.6937223;6.1834097;;;Nancy;France;2.82 ± 0.18;Nancy, France;2.82;0.18;105421
+49.5981187;11.003645;;;Erlangen;Germany;2.82 ± 0.24;Erlangen, Germany;2.82;0.24;108336
+48.4919508;9.2114144;;;Reutlingen;Germany;2.82 ± 0.24;Reutlingen, Germany;2.82;0.24;114310
+49.7596208;6.6441878;;;Trier;Germany;2.82 ± 0.18;Trier, Germany;2.82;0.18;114914
+49.1196964;6.1763552;;;Metz;France;2.82 ± 0.18;Metz, France;2.82;0.18;120738
+48.8908846;8.7029532;;;Pforzheim;Germany;2.82 ± 0.24;Pforzheim, Germany;2.82;0.24;122247
+49.142291;9.218655;;;Heilbronn;Germany;2.82 ± 0.24;Heilbronn, Germany;2.82;0.24;122567
+48.3973944;9.9932755;;;Ulm;Germany;2.82 ± 0.24;Ulm, Germany;2.82;0.24;122636
+49.477263;10.989616;;;Fürth;Germany;2.82 ± 0.24;Fürth, Germany;2.82;0.24;124171
+49.79245;9.932966;;;Würzburg;Germany;2.82 ± 0.24;Würzburg, Germany;2.82;0.24;124873
+39.2169525;9.1128513;;;Cagliari;Italy;2.82 ± 0.33;Cagliari, Italy;2.82;0.33;154272
+49.4093582;8.694724;;;Heidelberg;Germany;2.82 ± 0.24;Heidelberg, Germany;2.82;0.24;156267
+49.234362;6.996379;;;Saarbrücken;Germany;2.82 ± 0.18;Saarbrücken, Germany;2.82;0.18;178151
+48.584614;7.7507127;;;Strasbourg;France;2.82 ± 0.18;Strasbourg, France;2.82;0.18;271782
+49.489591;8.467236;;;Mannheim;Germany;2.82 ± 0.18;Mannheim, Germany;2.82;0.18;305780
+49.0068705;8.4034195;;;Karlsruhe;Germany;2.82 ± 0.18;Karlsruhe, Germany;2.82;0.18;307755
+48.7784485;9.1800132;;;Stuttgart;Germany;2.82 ± 0.24;Stuttgart, Germany;2.82;0.24;623738
+52.2319237;21.0067265;;;Warsaw;Poland;2.82 ± 0.26;Warsaw, Poland;2.82;0.26;1702139
+49.479236;8.439117;;;Ludwigshafen;Germany;2.82 ± 0.18;Ludwigshafen, Germany;2.82;0.18;163196
+51.451283;6.62843;;;Moers;Germany;2.83 ± 0.22;Moers, Germany;2.83;0.22;104529
+51.1798706;7.1943544;;;Remscheid;Germany;2.83 ± 0.22;Remscheid, Germany;2.83;0.22;109499
+50.9929303;7.1277379;;;Bergisch Gladbach;Germany;2.83 ± 0.22;Bergisch Gladbach, Germany;2.83;0.22;111366
+50.3533278;7.5943951;;;Koblenz;Germany;2.83 ± 0.22;Koblenz, Germany;2.83;0.22;112586
+50.8579855;5.6969882;;;Maastricht;Netherlands;2.83 ± 0.22;Maastricht, Netherlands;2.83;0.22;122397
+47.2695152;11.3971372;;;Innsbruck;Austria;2.83 ± 0.31;Innsbruck, Austria;2.83;0.31;132236
+46.5218269;6.6327025;;;Lausanne;Switzerland;2.83 ± 0.24;Lausanne, Switzerland;2.83;0.24;137810
+45.7733105;4.8869339;;;Villeurbanne;France;2.83 ± 0.24;Villeurbanne, France;2.83;0.24;145150
+51.1981778;6.6916476;;;Neuss;Germany;2.83 ± 0.22;Neuss, Germany;2.83;0.22;155414
+45.1875602;5.7357819;;;Grenoble;France;2.83 ± 0.24;Grenoble, France;2.83;0.24;155637
+51.1712468;7.0838996;;;Solingen;Germany;2.83 ± 0.22;Solingen, Germany;2.83;0.22;158726
+51.0324743;6.9881194;;;Leverkusen;Germany;2.83 ± 0.22;Leverkusen, Germany;2.83;0.22;163487
+49.2577886;4.031926;;;Reims;France;2.83 ± 0.17;Reims, France;2.83;0.17;179992
+51.5139932;6.8493228;;;Oberhausen;Germany;2.83 ± 0.22;Oberhausen, Germany;2.83;0.22;210934
+51.3331205;6.5623343;;;Krefeld;Germany;2.83 ± 0.22;Krefeld, Germany;2.83;0.22;225144
+50.776351;6.083862;;;Aachen;Germany;2.83 ± 0.22;Aachen, Germany;2.83;0.22;245885
+51.1946983;6.4353641;;;Mönchengladbach;Germany;2.83 ± 0.22;Mönchengladbach, Germany;2.83;0.22;259996
+48.3668041;10.8986971;;;Augsburg;Germany;2.83 ± 0.31;Augsburg, Germany;2.83;0.31;286374
+50.735851;7.10066;;;Bonn;Germany;2.83 ± 0.22;Bonn, Germany;2.83;0.22;318809
+51.264018;7.1780374;;;Wuppertal;Germany;2.83 ± 0.22;Wuppertal, Germany;2.83;0.22;350046
+45.7578137;4.8320114;;;Lyon;France;2.83 ± 0.24;Lyon, France;2.83;0.24;484344
+51.434999;6.759562;;;Duisburg;Germany;2.83 ± 0.22;Duisburg, Germany;2.83;0.22;491231
+51.4582235;7.0158171;;;Essen;Germany;2.83 ± 0.22;Essen, Germany;2.83;0.22;582624
+51.2254018;6.7763137;;;Düsseldorf;Germany;2.83 ± 0.22;Düsseldorf, Germany;2.83;0.22;612178
+50.938361;6.959974;;;Köln;Germany;2.83 ± 0.22;Cologne, Germany;2.83;0.22;1060582
+48.1371079;11.5753822;;;Munich;Germany;2.83 ± 0.31;Munich, Germany;2.83;0.31;1260391
+50.6451381;5.5734203;;;Liège;Belgium;2.83 ± 0.22;Liège, Belgium;2.83;0.22;182597
+51.4272925;6.8829192;;;Mülheim;Germany;2.83 ± 0.22;Mülheim, Germany;2.83;0.22;171000
+46.2017559;6.1466014;;;Geneva;Switzerland;2.83 ± 0.24;Geneva, Switzerland;2.83;0.24;198979
+50.4665284;4.8661892;;;Namur;Belgium;2.84 ± 0.20;Namur, Belgium;2.84;0.2;110175
+48.8356649;2.240206;;;Boulogne-Billancourt;France;2.84 ± 0.23;Boulogne-Billancourt, France;2.84;0.23;114205
+51.2085526;3.226772;;;Brugge;Belgium;2.84 ± 0.20;Brugge, Belgium;2.84;0.2;117260
+57.0482206;9.9193939;;;Aalborg;Denmark;2.84 ± 0.23;Aalborg, Denmark;2.84;0.23;122219
+49.8941708;2.2956951;;;Amiens;France;2.84 ± 0.23;Amiens, France;2.84;0.23;133448
+45.7774551;3.0819427;;;Clermont-Ferrand;France;2.84 ± 0.26;Clermont-Ferrand, France;2.84;0.26;139860
+45.4401467;4.3873058;;;Saint-Étienne;France;2.84 ± 0.26;Saint-Étienne, France;2.84;0.26;171260
+50.4120332;4.4436244;;;Charleroi;Belgium;2.84 ± 0.20;Charleroi, Belgium;2.84;0.2;204150
+50.6305089;3.0706414;;;Lille;France;2.84 ± 0.20;Lille, France;2.84;0.2;227560
+51.0538286;3.7250121;;;Gent;Belgium;2.84 ± 0.20;Gent, Belgium;2.84;0.2;231493
+56.1496278;10.2134046;;;Århus;Denmark;2.84 ± 0.23;Århus, Denmark;2.84;0.23;336411
+39.4699014;-0.3759513;;;Valencia;Spain;2.84 ± 0.24;Valencia, Spain;2.84;0.24;888109
+50.8465573;4.351697;;;Brussels;Belgium;2.84 ± 0.20;Brussels, Belgium;2.84;0.2;1019022
+48.8566101;2.3514992;;;Paris;France;2.84 ± 0.23;Paris, France;2.84;0.23;2206488
+51.2211097;4.3997081;;;Antwerp;Belgium;2.84 ± 0.20;Antwerp, Belgium;2.84;0.2;498473
+47.7467;7.3389275;;;Mulhouse;France;2.85 ± 0.25;Mulhouse, France;2.85;0.25;109588
+46.9482713;7.4514512;;;Bern;Switzerland;2.85 ± 0.25;Bern, Switzerland;2.85;0.25;121631
+47.5581077;7.5878261;;;Basel;Switzerland;2.85 ± 0.25;Basel, Switzerland;2.85;0.25;164488
+37.6267868;-1.0006184;;;Cartagena;Spain;2.85 ± 0.24;Cartagena, Spain;2.85;0.24;214468
+47.9960901;7.8494005;;;Freiburg;Germany;2.85 ± 0.25;Freiburg, Germany;2.85;0.25;215966
+54.5164982;18.5402738;;;Gdynia;Poland;2.85 ± 0.35;Gdynia, Poland;2.85;0.35;244458
+55.6052931;13.0001566;;;Malmö;Sweden;2.85 ± 0.15;Malmö, Sweden;2.85;0.15;278523
+47.3769434;8.5414061;;;Zurich;Switzerland;2.85 ± 0.25;Zurich, Switzerland;2.85;0.25;341730
+53.1219648;18.0002529;;;Bydgoszcz;Poland;2.85 ± 0.35;Bydgoszcz, Poland;2.85;0.35;354006
+54.347629;18.6452324;;;Gdansk;Poland;2.85 ± 0.35;Gdansk, Poland;2.85;0.35;461557
+43.6170137;13.5170982;;;Ancona;Italy;2.86 ± 0.30;Ancona, Italy;2.86;0.3;100779
+51.4370171;7.335124;;;Witten;Germany;2.86 ± 0.20;Witten, Germany;2.86;0.2;101247
+54.19092;16.17707;;;Koszalin;Poland;2.86 ± 0.13;Koszalin, Poland;2.86;0.13;106097
+52.7818369;6.9008745;;;Emmen;Netherlands;2.86 ± 0.20;Emmen, Netherlands;2.86;0.2;107775
+51.6143815;7.1978546;;;Recklinghausen;Germany;2.86 ± 0.20;Recklinghausen, Germany;2.86;0.2;114330
+47.237953;6.0243246;;;Besançon;France;2.86 ± 0.19;Besançon, France;2.86;0.19;116914
+51.521581;6.929204;;;Bottrop;Germany;2.86 ± 0.20;Bottrop, Germany;2.86;0.2;117143
+41.5398348;2.4448926;;;Mataró;Spain;2.86 ± 0.24;Mataró, Spain;2.86;0.24;125822
+41.1172364;1.2546057;;;Tarragona;Spain;2.86 ± 0.24;Tarragona, Spain;2.86;0.24;131300
+51.7189596;8.7648698;;;Paderborn;Germany;2.86 ± 0.20;Paderborn, Germany;2.86;0.2;148126
+44.0593886;12.5684371;;;Rimini;Italy;2.86 ± 0.30;Rimini, Italy;2.86;0.3;148329
+47.3215806;5.0414701;;;Dijon;France;2.86 ± 0.19;Dijon, France;2.86;0.19;151212
+51.5380394;7.219985;;;Herne;Germany;2.86 ± 0.20;Herne, Germany;2.86;0.2;155851
+52.2233632;6.8705957;;;Enschede;Netherlands;2.86 ± 0.20;Enschede, Netherlands;2.86;0.2;158553
+53.1389753;8.2146017;;;Oldenburg;Germany;2.86 ± 0.20;Oldenburg, Germany;2.86;0.2;159218
+52.266837;8.049741;;;Osnabrück;Germany;2.86 ± 0.20;Osnabrück, Germany;2.86;0.2;162403
+51.6616271;7.8216831;;;Hamm;Germany;2.86 ± 0.20;Hamm, Germany;2.86;0.2;179397
+51.3582945;7.473296;;;Hagen;Germany;2.86 ± 0.20;Hagen, Germany;2.86;0.2;189044
+55.3997225;10.3852104;;;Odense;Denmark;2.86 ± 0.21;Odense, Denmark;2.86;0.21;200703
+41.5421013;2.1138977;;;Sabadell;Spain;2.86 ± 0.24;Sabadell, Spain;2.86;0.24;209088
+41.4493539;2.248254;;;Badalona;Spain;2.86 ± 0.24;Badalona, Spain;2.86;0.24;215741
+41.5697302;2.0132071;;;Terrassa;Spain;2.86 ± 0.24;Terrassa, Spain;2.86;0.24;215774
+51.5110321;7.0960124;;;Gelsenkirchen;Germany;2.86 ± 0.20;Gelsenkirchen, Germany;2.86;0.2;260368
+51.9501317;7.6133017;;;Muenster;Germany;2.86 ± 0.20;Münster, Germany;2.86;0.2;270184
+52.010877;8.540868;;;Bielefeld;Germany;2.86 ± 0.20;Bielefeld, Germany;2.86;0.2;333090
+51.4818111;7.2196635;;;Bochum;Germany;2.86 ± 0.20;Bochum, Germany;2.86;0.2;364742
+53.4301818;14.5509623;;;Szczecin;Poland;2.86 ± 0.13;Szczecin, Poland;2.86;0.13;404461
+51.5142273;7.4652789;;;Dortmund;Germany;2.86 ± 0.20;Dortmund, Germany;2.86;0.2;586181
+55.6867243;12.5700724;;;Copenhagen;Denmark;2.86 ± 0.21;Copenhagen, Denmark;2.86;0.21;1153615
+41.3828939;2.1774322;;;Barcelona;Spain;2.86 ± 0.24;Barcelona, Spain;2.86;0.24;1614777
+46.0762962;18.228147;;;Pécs;Hungary;2.87 ± 0.35;Pécs, Hungary;2.87;0.35;145011
+55.7127529;21.1350469;;;Klaipeda;Lithuania;2.87 ± 0.27;Klaipeda, Lithuania;2.87;0.27;152818
+57.7072326;11.9670171;;;Göteborg;Sweden;2.87 ± 0.27;Göteborg, Sweden;2.87;0.27;491630
+53.5522264;8.5865509;;;Bremerhaven;Germany;2.88 ± 0.21;Bremerhaven, Germany;2.88;0.21;114025
+54.1558708;19.4044583;;;Elblag;Poland;2.88 ± 0.31;Elblag, Poland;2.88;0.31;119308
+43.5298424;5.4474738;;;Aix-en-Provence;France;2.88 ± 0.31;Aix-en-Provence, France;2.88;0.31;141438
+43.8374249;4.3600687;;;Nîmes;France;2.88 ± 0.31;Nîmes, France;2.88;0.31;142205
+53.7754106;20.4812248;;;Olsztyn;Poland;2.88 ± 0.31;Olsztyn, Poland;2.88;0.31;173718
+53.866444;10.684738;;;Lübeck;Germany;2.88 ± 0.21;Lübeck, Germany;2.88;0.21;216253
+54.3227085;10.135555;;;Kiel;Germany;2.88 ± 0.21;Kiel, Germany;2.88;0.21;246306
+43.6112422;3.8767337;;;Montpellier;France;2.88 ± 0.31;Montpellier, France;2.88;0.31;257351
+53.0758196;8.8071646;;;Bremen;Germany;2.88 ± 0.21;Bremen, Germany;2.88;0.21;557464
+53.550341;10.000654;;;Hamburg;Germany;2.88 ± 0.21;Hamburg, Germany;2.88;0.21;1787408
+47.7981346;13.0464806;;;Salzburg;Austria;2.89 ± 0.29;Salzburg, Austria;2.89;0.29;152367
+50.6196175;26.2513165;;;Rivne;Ukraine;2.90 ± 0.20;Rivne, Ukraine;2.9;0.2;243934
+52.0458265;5.6702011;;;Ede;Netherlands;2.94 ± 0.22;Ede, Netherlands;2.94;0.22;111575
+51.8075316;4.6677478;;;Dordrecht;Netherlands;2.94 ± 0.22;Dordrecht, Netherlands;2.94;0.22;118899
+52.1518157;4.4811089;;;Leiden;Netherlands;2.94 ± 0.22;Leiden, Netherlands;2.94;0.22;121562
+52.5145652;6.0977204;;;Zwolle;Netherlands;2.94 ± 0.22;Zwolle, Netherlands;2.94;0.22;123861
+52.0622891;4.4877546;;;Zoetermeer;Netherlands;2.94 ± 0.22;Zoetermeer, Netherlands;2.94;0.22;124025
+52.3238421;4.7152612;;;Haarlemmermeer;Netherlands;2.94 ± 0.22;Haarlemmermeer, Netherlands;2.94;0.22;144152
+52.4689235;4.7737835;;;Zaanstad;Netherlands;2.94 ± 0.22;Zaanstad, Netherlands;2.94;0.22;151418
+52.0056642;5.8762345;;;Arnhem;Netherlands;2.94 ± 0.22;Arnhem, Netherlands;2.94;0.22;152293
+52.1637739;5.3965879;;;Amersfoort;Netherlands;2.94 ± 0.22;Amersfoort, Netherlands;2.94;0.22;152481
+52.3837057;4.6435597;;;Haarlem;Netherlands;2.94 ± 0.22;Haarlem, Netherlands;2.94;0.22;156645
+52.2156457;5.9639485;;;Apeldoorn;Netherlands;2.94 ± 0.22;Apeldoorn, Netherlands;2.94;0.22;158099
+51.8425748;5.8389606;;;Nijmegen;Netherlands;2.94 ± 0.22;Nijmegen, Netherlands;2.94;0.22;170681
+51.5644477;4.7512296;;;Breda;Netherlands;2.94 ± 0.22;Breda, Netherlands;2.94;0.22;180937
+52.4417513;5.2092943;;;Almere;Netherlands;2.94 ± 0.22;Almere, Netherlands;2.94;0.22;196932
+51.5737091;5.0439311;;;Tilburg;Netherlands;2.94 ± 0.22;Tilburg, Netherlands;2.94;0.22;211648
+51.4485569;5.4501225;;;Eindhoven;Netherlands;2.94 ± 0.22;Eindhoven, Netherlands;2.94;0.22;223209
+53.132398;23.1591679;;;Bialystok;Poland;2.94 ± 0.23;Bialystok, Poland;2.94;0.23;293407
+53.6834599;23.8342648;;;Hrodna;Belarus;2.94 ± 0.23;Hrodna, Belarus;2.94;0.23;317365
+52.0809517;5.1276803;;;Utrecht;Netherlands;2.94 ± 0.22;Utrecht, Netherlands;2.94;0.22;334176
+52.093751;23.6851851;;;Brest;Belarus;2.94 ± 0.17;Brest, Belarus;2.94;0.17;343985
+52.0799838;4.3113461;;;The Hague;Netherlands;2.94 ± 0.22;The Hague, Netherlands;2.94;0.22;474292
+51.927798;4.4886233;;;Rotterdam;Netherlands;2.94 ± 0.22;Rotterdam, Netherlands;2.94;0.22;623652
+52.3745403;4.8979755;;;Amsterdam;Netherlands;2.94 ± 0.22;Amsterdam, Netherlands;2.94;0.22;821752
+55.9340823;23.3157775;;;Siauliai;Lithuania;2.95 ± 0.25;Siauliai, Lithuania;2.95;0.25;130587
+54.8982139;23.9044817;;;Kaunas;Lithuania;2.95 ± 0.25;Kaunas, Lithuania;2.95;0.25;295269
+53.2217925;6.5582453;;;Groningen;Netherlands;2.96 ± 0.25;Groningen, Netherlands;2.96;0.25;200336
+39.5695818;2.6500745;;;Palma;Spain;2.97 ± 0.26;Palma, Spain;2.97;0.26;401270
+59.9133301;10.7389701;;;Oslo;Norway;2.97 ± 0.32;Oslo, Norway;2.97;0.32;634293
+50.2598298;28.6692345;;;Zhytomyr;Ukraine;2.98 ± 0.25;Zhytomyr, Ukraine;2.98;0.25;266106
+47.0702563;15.4385716;;;Graz;Austria;2.98 ± 0.32;Graz, Austria;2.98;0.32;283869
+59.4372155;24.7453688;;;Tallinn;Estonia;2.99 ± 0.26;Tallinn, Estonia;2.99;0.26;426538
+50.9009105;34.8087695;;;Sumy;Ukraine;3.00 ± 0.26;Sumy, Ukraine;3;0.26;264753
+60.2241869;24.6603626;;;Espoo;Finland;3.01 ± 0.28;Espoo, Finland;3.01;0.28;272193
+60.1674086;24.9425683;;;Helsinki;Finland;3.01 ± 0.28;Helsinki, Finland;3.01;0.28;631695
+55.8712267;26.5159337;;;Daugavpils;Latvia;3.02 ± 0.25;Daugavpils, Latvia;3.02;0.25;94196
+45.5488306;11.5478825;;;Vicenza;Italy;3.02 ± 0.21;Vicenza, Italy;3.02;0.21;112576
+55.7344985;24.3578055;;;Panevezys;Lithuania;3.02 ± 0.25;Panevezys, Lithuania;3.02;0.25;117395
+45.6500335;13.7706559;;;Trieste;Italy;3.02 ± 0.21;Trieste, Italy;3.02;0.21;204327
+45.4077172;11.8734455;;;Padova;Italy;3.02 ± 0.21;Padova, Italy;3.02;0.21;210115
+45.4371908;12.3345898;;;Venice;Italy;3.02 ± 0.21;Venice, Italy;3.02;0.21;262629
+54.6870458;25.2829111;;;Vilnius;Lithuania;3.02 ± 0.25;Vilnius, Lithuania;3.02;0.25;544386
+50.4501071;30.5240501;;;Kiev;Ukraine;3.03 ± 0.24;Kiev, Ukraine;3.03;0.24;2900920
+58.3801207;26.72245;;;Tartu;Estonia;3.04 ± 0.29;Tartu, Estonia;3.04;0.29;101092
+59.6110992;16.5463679;;;Västerås;Sweden;3.04 ± 0.32;Västerås, Sweden;3.04;0.32;133324
+59.8594126;17.64112;;;Uppsala;Sweden;3.04 ± 0.32;Uppsala, Sweden;3.04;0.32;186364
+59.8594126;17.64112;;;Uppsala;Sweden;3.04 ± 0.32;Uppsala, Sweden;3.04;0.32;186364
+60.4517531;22.2670522;;;Turku;Finland;3.04 ± 0.29;Turku, Finland;3.04;0.29;186756
+56.9493977;24.1051846;;;Riga;Latvia;3.04 ± 0.26;Riga, Latvia;3.04;0.26;640527
+59.3251172;18.0710935;;;Stockholm;Sweden;3.05 ± 0.25;Stockholm, Sweden;3.05;0.25;789024
+52.7893039;27.5318168;;;Salihorsk;Belarus;3.07 ± 0.17;Salihorsk, Belarus;3.07;0.17;101614
+52.1114306;26.1026086;;;Pinsk;Belarus;3.07 ± 0.17;Pinsk, Belarus;3.07;0.17;138202
+65.0118734;25.4716809;;;Oulu;Finland;3.07 ± 0.30;Oulu, Finland;3.07;0.3;199526
+61.4980214;23.7603118;;;Tampere;Finland;3.07 ± 0.27;Tampere, Finland;3.07;0.27;226696
+45.3269357;14.4409841;;;Rijeka;Croatia;3.10 ± 0.29;Rijeka, Croatia;3.1;0.29;128624
+46.049865;14.5068921;;;Ljubljana;Slovenia;3.10 ± 0.29;Ljubljana, Slovenia;3.1;0.29;279631
+45.813177;15.977048;;;Zagreb;Croatia;3.10 ± 0.29;Zagreb, Croatia;3.1;0.29;790017
+52.0475464;29.2667179;;;Mazyr;Belarus;3.15 ± 0.21;Mazyr, Belarus;3.15;0.21;112137
+51.4930039;31.2986895;;;Chernihiv;Ukraine;3.20 ± 0.26;Chernihiv, Ukraine;3.2;0.26;285821
+52.4238936;31.0131698;;;Gomel;Belarus;3.20 ± 0.26;Gomel, Belarus;3.2;0.26;535229
+53.902334;27.5618791;;;Minsk;Belarus;3.23 ± 0.21;Minsk, Belarus;3.23;0.21;1974819
+54.5119008;30.4254486;;;Orsha;Belarus;3.33 ± 0.28;Orsha, Belarus;3.33;0.28;115938

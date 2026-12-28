@@ -25,6 +25,9 @@ import pytest
 from pydantic import BaseModel
 
 from datawrapper import (
+    MapArrowStyle,
+    MapClustering,
+    MapClusterTooltip,
     MapColorLegend,
     MapColorScale,
     MapInset,
@@ -32,6 +35,9 @@ from datawrapper import (
     MapPatternLegend,
     MapPatterns,
     MapPlaceLabel,
+    MapSearch,
+    MapSizeLegend,
+    MapSymbolStroke,
 )
 from datawrapper.charts import AreaChart, ScatterCustomLine
 from datawrapper.charts.arrow import (
@@ -194,6 +200,7 @@ CLASS_VALUE_OVERRIDES[("ChoroplethMap", "color_scale")] = MapColorScale(
     category_colors={"p": "#c71e1d", "q": 2},
     category_order=["q", "p"],
     category_labels={"p": "Pea"},
+    exclude_from_key=["q"],
 )
 CLASS_VALUE_OVERRIDES[("ChoroplethMap", "color_legend")] = MapColorLegend(
     enabled=False,
@@ -247,6 +254,58 @@ CLASS_VALUE_OVERRIDES[("ChoroplethMap", "pattern_legend")] = MapPatternLegend(
     title="Status",
     show_title=False,
 )
+# The settings that maps share take the same values on every map class.
+for _name in ("color_scale", "color_legend", "place_labels", "inset_map"):
+    CLASS_VALUE_OVERRIDES[("SymbolMap", _name)] = CLASS_VALUE_OVERRIDES[
+        ("ChoroplethMap", _name)
+    ]
+CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_opacity")] = 0.5
+CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_stroke")] = MapSymbolStroke(
+    enabled=False, mode="same", color="#c71e1d", opacity=0.5
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "size_legend")] = MapSizeLegend(
+    enabled=False,
+    position="inside-left-top",
+    layout="nested",
+    values=[1.0, 2.5],
+    title="People",
+    title_position="above",
+    title_width=120.0,
+    format="0a",
+    label_position="below",
+    offset_x=2.0,
+    offset_y=3.0,
+    show_values=False,
+    positive_title="Up",
+    negative_title="Down",
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "arrows")] = MapArrowStyle(
+    angle_type="opposite", opposed_angle=25.0, symmetric_angle=40.0
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "clustering")] = MapClustering(
+    enabled=False,
+    kind="hexbin",
+    aggregation="sum",
+    color_aggregation="first",
+    color="#c71e1d",
+    size=30.0,
+    grid_size=20.0,
+    iterations=2.0,
+    tolerance=-0.5,
+    show_count=True,
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "cluster_tooltip")] = MapClusterTooltip(
+    sticky=True, title="A", body="B", migrated=True
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "search")] = MapSearch(
+    column="a",
+    additional_columns=["b"],
+    placeholder="Find",
+    position="bottom-left",
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_gradient")] = {"domain": [0, 1]}
+for _name in ("ChoroplethMap", "SymbolMap"):
+    CLASS_VALUE_OVERRIDES[(_name, "uploaded_extent_exclude")] = {"a": True}
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",
     size=200.0,

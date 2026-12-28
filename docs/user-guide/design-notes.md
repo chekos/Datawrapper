@@ -42,7 +42,7 @@ chained. The chart classes call the older client methods inside, and they hide
 those methods' warnings so people using the chart classes never see them.
 
 The chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `BulletBarChart`,
-`ChoroplethMap`, `ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
+`ChoroplethMap`, `SymbolMap`, `ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
 `GroupedBarChart`, `GroupedColumnChart`, `LineChart`, `MultipleColumnChart`,
 `MultipleDonutChart`, `MultipleLineChart`, `MultiplePieChart`, `PieChart`,
 `RangePlot`, `ScatterPlot`, `SplitBarChart`, `StackedBarChart`,
@@ -167,6 +167,23 @@ def deserialize_model(cls, api_response: JsonObject) -> InitData:
   new class should add none, and lowering it is always welcome.
 - `serialize_model()` is a `JsonObject` (not a `TypedDict`): every class adds its own
   keys to the payload, so a fixed outer shape would add casts and no safety.
+
+## Maps
+
+Maps that draw on one of Datawrapper's base maps share `MapBase`, in
+`datawrapper/charts/map_base.py`. It is not a chart type, so it is not registered or
+exported. It reads and writes the base map, the color scale and its key, place labels,
+the inset map, tooltips, cropping and zoom, size and borders, and text annotations.
+
+A map class built on it adds its own settings in three class attributes
+(`_COLUMN_AXES`, `_VISUALIZE_KEYS` and `_OTHER_SETTINGS`) and overrides
+`_write_own_settings`, `_write_layers`, `_turn_on_labels`, `_note_loaded`,
+`_note_saved` or `_convert_old_settings` where it differs.
+
+Some saved settings are numbers or yes-or-no values written as text. A class that must
+not rewrite them uses `KeptSetting` and the readers beside it, in
+`datawrapper/charts/models/kept_settings.py`. These do not depend on `MapBase`, so a
+chart class that is not built on it can use them too.
 
 ## Annotations
 

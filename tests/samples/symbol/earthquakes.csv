@@ -1,0 +1,39 @@
+time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource
+2026-10-14T04:50:59.720Z,54.9935,-160.4145,49.214,3.4,ml,26,202,1.029,0.67,us,us6000u27i,2026-10-14T05:29:30.040Z,"38 km S of Sand Point, Alaska",earthquake,6.92,29.186,0.074,24,reviewed,us,us
+2026-10-14T03:53:48.898Z,60.996,-151.068,65.6,3.2,ml,187,51,0.2,1.2,ak,aka2026uioapb,2026-10-14T05:23:23.040Z,"8 km SSE of Tyonek, Alaska",earthquake,1.7,1.9521,0.1,131,automatic,ak,ak
+2026-10-14T03:11:09.258Z,-20.3552,-70.2699,44.914,4.9,mwr,67,97,0.155,1.01,us,us6000u272,2026-10-14T05:26:37.813Z,"16 km WSW of La Tirana, Chile",earthquake,3.94,4.405,0.045,48,reviewed,us,us
+2026-10-14T03:02:14.593Z,5.0056,-27.5843,10,4.8,mb,47,60,10.646,0.9,us,us6000u273,2026-10-14T03:30:00.040Z,"North Atlantic Ocean",earthquake,10.98,1.875,0.085,43,reviewed,us,us
+2026-10-14T02:59:27.574Z,-5.4957,152.3942,10,4.7,mb,29,128,1.316,0.84,us,us6000u271,2026-10-14T04:32:22.040Z,"128 km S of Kokopo, Papua New Guinea",earthquake,9.7,1.915,0.123,20,reviewed,us,us
+2026-10-14T02:12:14.885Z,-4.4488,152.9436,10,4.6,mb,20,152,0.819,0.63,us,us6000u26u,2026-10-14T02:40:37.040Z,"75 km E of Kokopo, Papua New Guinea",earthquake,10.95,1.926,0.133,17,reviewed,us,us
+2026-10-14T00:36:45.416Z,-29.219,-71.9168,10,5,mb,84,102,0.914,0.72,us,us6000u26f,2026-10-14T04:33:43.892Z,"98 km NW of Coquimbo, Chile",earthquake,3.97,1.736,0.038,218,reviewed,us,us
+2026-10-14T00:30:47.706Z,-29.2155,-71.8024,21.947,5.1,mb,77,91,0.856,0.77,us,us6000u26c,2026-10-14T04:06:08.836Z,"93 km NNW of Coquimbo, Chile",earthquake,4.67,3.705,0.035,262,reviewed,us,us
+2026-10-13T23:54:43.556Z,31.716,-104.2952,8.98,2.6,mb_lg,30,69,0.181,0.22,us,us6000u268,2026-10-14T03:28:00.040Z,"51 km S of Whites City, New Mexico",earthquake,1.08,7.683,0.12,30,reviewed,us,us
+2026-10-13T23:29:55.680Z,18.562666666667,-67.003,21.72,2.83,md,16,237,0.07765,0.11,pr,pr71536653,2026-10-13T23:43:55.880Z,"7 km NNE of Isabela, Puerto Rico",earthquake,0.45,0.44,0.0821171198669,8,reviewed,pr,pr
+2026-10-13T23:26:52.460Z,-21.8365,-68.7527,124.331,4.4,mb,26,61,0.456,0.64,us,us6000u265,2026-10-14T03:03:21.040Z,"70 km NNE of Calama, Chile",earthquake,12.5,9.954,0.169,10,reviewed,us,us
+2026-10-13T22:39:00.232Z,32.3762,-104.478,10,3.6,ml,44,73,0.2,0.37,us,us6000u25y,2026-10-14T02:39:33.511Z,"23 km WSW of Carlsbad, New Mexico",earthquake,2.04,2.006,0.064,117,reviewed,us,us
+2026-10-13T21:24:21.135Z,6.7888,-73.0065,162.209,4.8,mb,63,38,0.894,0.62,us,us6000u25i,2026-10-14T00:28:05.318Z,"5 km NW of Cepitá, Colombia",earthquake,7.76,5.498,0.03,347,reviewed,us,us
+2026-10-13T19:27:58.120Z,19.310166666667,-155.00016666667,34.29,2.72,ml,55,224,0.08637,0.12,hv,hv75055482,2026-10-13T20:01:40.040Z,"19 km SSW of Leilani Estates, Hawaii",earthquake,0.52,0.41,0.14995948279808,44,reviewed,hv,hv
+2026-10-13T18:45:03.231Z,-5.4832,152.1364,20.842,6,mww,83,34,1.284,0.7,us,us6000u24c,2026-10-13T21:10:14.489Z,"126 km S of Kokopo, Papua New Guinea",earthquake,5.94,4.617,0.043,52,reviewed,us,us
+2026-10-13T18:36:38.928Z,1.6816,-76.3106,10,4.4,mb,25,129,1.76,1.24,us,us6000u24a,2026-10-13T23:52:16.513Z,"20 km WSW of Palestina, Colombia",earthquake,5.75,1.941,0.134,16,reviewed,us,us
+2026-10-13T18:28:09.450Z,35.779666900635,-121.46183013916,-0.31999999284744,2.57,md,54,194,0.1694,0.25,nc,nc75448936,2026-10-13T18:34:43.950Z,"28 km SSE of Lopez Point, CA",earthquake,0.79,3.00999999,0.15,44,automatic,nc,nc
+2026-10-13T16:28:14.303Z,-5.4162,152.1142,28.4,5.1,mb,54,89,1.218,0.71,us,us6000u23d,2026-10-13T16:58:34.040Z,"119 km S of Kokopo, Papua New Guinea",earthquake,9.74,5.469,0.053,117,reviewed,us,us
+2026-10-13T15:55:16.640Z,18.4615,-68.8911,117,3.87,md,16,166,0.5124,0.45,pr,pr2026286000,2026-10-13T16:37:35.396Z,"9 km ENE of La Romana, Dominican Republic",earthquake,2.74,1.75,0.19,12,reviewed,pr,pr
+2026-10-13T15:21:44.242Z,5.3478,125.5183,65.699,4.8,mb,59,102,1.712,0.73,us,us6000u21y,2026-10-13T17:53:10.040Z,"8 km SE of Sarangani, Philippines",earthquake,9.82,4.685,0.058,92,reviewed,us,us
+2026-10-13T14:36:10.660Z,-5.4448,152.1255,18.521,5.3,mb,56,89,1.246,0.7,us,us6000u21s,2026-10-13T14:54:13.040Z,"122 km S of Kokopo, Papua New Guinea",earthquake,8.72,4.313,0.045,163,reviewed,us,us
+2026-10-13T14:24:13.863Z,60.663,-150.985,55.5,2.5,ml,90,47,0.1,0.7,ak,aka2026uhnbig,2026-10-13T18:35:53.670Z,"15 km NNE of Ridgeway, Alaska",earthquake,2.3,3.544,0.1,55,automatic,ak,ak
+2026-10-13T13:55:45.280Z,36.025166666667,-117.78083333333,1.72,2.71,ml,32,38,0.01262,0.16,ci,ci41347047,2026-10-13T14:29:11.950Z,"15 km NE of Little Lake, CA",earthquake,0.16,0.21,0.1689933983224,81,reviewed,ci,ci
+2026-10-13T12:51:32.169Z,7.7902,-81.6085,10,4.5,mb,43,132,2.182,1.1,us,us6000u21d,2026-10-13T19:08:49.040Z,"26 km SSW of Zapotillo, Panama",earthquake,6.93,1.922,0.106,26,reviewed,us,us
+2026-10-13T12:23:07.248Z,-0.4085,-19.4308,10,6.8,mww,98,74,9.022,0.77,us,us6000u214,2026-10-13T15:39:33.040Z,"central Mid-Atlantic Ridge",earthquake,8.61,1.839,0.038,68,reviewed,us,us
+2026-10-13T12:12:46.978Z,36.5385,70.8791,188.82,4.3,mb,47,89,2.47,0.83,us,us6000u211,2026-10-13T14:27:46.040Z,"36 km S of Jurm, Afghanistan",earthquake,7.25,7.856,0.09,35,reviewed,us,us
+2026-10-13T12:05:41.519Z,51.6162,159.9496,10,4.9,mb,118,120,2.034,1.12,us,us6000u20z,2026-10-13T13:02:11.040Z,"180 km SE of Vilyuchinsk, Russia",earthquake,7.97,1.882,0.047,144,reviewed,us,us
+2026-10-13T11:41:02.180Z,19.118,-68.4885,21.94,3.37,md,10,189,0.6089,0.26,pr,pr71536588,2026-10-13T12:22:47.680Z,"54 km NNE of Otra Banda, Dominican Republic",earthquake,1.33,18.74,0.097506565535334,4,reviewed,pr,pr
+2026-10-13T10:41:08.310Z,18.534833333333,-66.975166666667,16.8,2.72,md,11,221,0.06745,0.19,pr,pr71536583,2026-10-13T11:10:29.150Z,"6 km NE of Isabela, Puerto Rico",earthquake,0.71,0.46,0.046471459983366,7,reviewed,pr,pr
+2026-10-13T10:15:48.040Z,40.286998748779,-124.50350189209,9.4300003051758,2.66,md,21,276,0.1231,0.17,nc,nc75448751,2026-10-13T10:37:20.682Z,"19 km WSW of Petrolia, CA",earthquake,2.46,0.75,0.11,17,automatic,nc,nc
+2026-10-13T10:06:58.730Z,40.470832824707,-124.88416290283,18.280000686646,2.47,md,16,299,0.4423,0.17,nc,nc75448746,2026-10-13T10:08:25.545Z,"53 km WNW of Petrolia, CA",earthquake,9.43,2.72000003,0.13,3,automatic,nc,nc
+2026-10-13T09:48:28.205Z,-9.9266,118.8246,35,4.5,mb,28,123,4.966,0.67,us,us6000u20i,2026-10-13T10:20:27.040Z,"71 km SW of Tambolaka, Indonesia",earthquake,10.82,1.958,0.135,16,reviewed,us,us
+2026-10-13T09:41:12.899Z,38.5166,68.8922,10,4.7,mb,64,62,1.821,0.7,us,us6000u20g,2026-10-13T10:57:06.040Z,"9 km NE of Boshkengash, Tajikistan",earthquake,5.55,1.289,0.081,46,reviewed,us,us
+2026-10-13T08:38:28.325Z,-28.556,-12.5205,10,5.3,mb,37,63,27.968,1.03,us,us6000u207,2026-10-13T08:57:57.040Z,"southern Mid-Atlantic Ridge",earthquake,10.55,1.873,0.072,64,reviewed,us,us
+2026-10-13T08:28:51.577Z,62.296,-151.351,98.9,3,ml,168,36,0.4,0.9,ak,aka2026uhbeyn,2026-10-14T02:53:26.816Z,"34 km N of Skwentna, Alaska",earthquake,1.9,2.3649,0.2,112,automatic,ak,ak
+2026-10-13T08:15:04.080Z,38.8294,104.9421,10,4.6,mb,64,87,3.035,1.27,us,us6000u200,2026-10-13T13:40:25.040Z,"63 km W of Bayan Hot, China",earthquake,8.74,1.869,0.065,70,reviewed,us,us
+2026-10-13T06:51:32.555Z,56.827,-155.658,1.2,2.8,ml,52,140,0.9,0.8,ak,aka2026ugxyux,2026-10-13T06:53:50.003Z,"91 km W of Akhiok, Alaska",earthquake,3.3,2.0449,0.2,33,automatic,ak,ak
+2026-10-13T06:39:04.944Z,7.7685,-81.4531,10,4.7,mb,37,140,2.117,0.8,us,us6000u1zh,2026-10-13T07:36:35.040Z,"14 km WNW of Río Grande, Panama",earthquake,7.73,1.915,0.057,92,reviewed,us,us

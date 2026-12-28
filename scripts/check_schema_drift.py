@@ -195,6 +195,10 @@ DECIDED: dict[tuple[str, str], str] = (
             "the first item is always saved blank; MapColorScale.custom_stops "
             "holds the rest"
         ),
+        ("SymbolMap", "colorscale.customStops[0]"): (
+            "the first item is always saved blank; MapColorScale.custom_stops "
+            "holds the rest"
+        ),
         ("TableChart", "heatmap.palette"): NO_EFFECT_ON_TABLE,
         ("TableChart", "heatmap.map.probe-key"): NO_EFFECT_ON_TABLE,
         ("TableChart", "heatmap.categoryOrder[0]"): NO_EFFECT_ON_TABLE,
@@ -296,6 +300,19 @@ PROBE_FIELDS: dict[tuple[str, str], tuple[tuple[tuple[str, ...], Json], ...]] = 
         (("rangeCenter",), "3"),
     ),
     ("ChoroplethMap", "legends"): ((("color", "hideItems"), [1]),),
+    ("SymbolMap", "colorscale"): (
+        (("stops",), "custom"),
+        (("stopCount",), 2),
+        (("customStops",), ["", 1]),
+        (("rangeMin",), "1"),
+        (("rangeMax",), "2"),
+        (("rangeCenter",), "3"),
+    ),
+    ("SymbolMap", "legends"): ((("color", "hideItems"), [1]),),
+    ("SymbolMap", "labels"): (
+        (("type",), "places"),
+        (("places",), [{"text": PROBE_TEXT, "x": 1, "y": 1, "visible": True}]),
+    ),
     # A map draws place names or column labels, never both.
     # Only a place that shows turns the labels on.
     ("ChoroplethMap", "labels"): (

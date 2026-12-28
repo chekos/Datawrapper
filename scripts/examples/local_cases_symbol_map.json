@@ -1,0 +1,53 @@
+{
+  "chart_type": "d3-maps-symbols",
+  "csv": "City,lat,lon,Population,Change\nSeattle,47.61,-122.33,755,12\nPortland,45.52,-122.68,635,-3\nSan Francisco,37.77,-122.42,808,-7\nLos Angeles,34.05,-118.24,3821,-2\nLas Vegas,36.17,-115.14,660,8\nPhoenix,33.45,-112.07,1650,14\nDenver,39.74,-104.99,716,4\nDallas,32.78,-96.8,1302,6\nHouston,29.76,-95.37,2314,3\nChicago,41.88,-87.63,2664,-5\nAtlanta,33.75,-84.39,511,7\nNew York,40.71,-74.01,8258,-6\nNewark,40.74,-74.17,305,2\nJersey City,40.72,-74.04,291,5\nBoston,42.36,-71.06,654,1\nMiami,25.76,-80.19,455,9\n",
+  "axes": {"lat": "lat", "lon": "lon", "area": "Population", "values": "Change"},
+  "column_format": {
+    "City": {"type": "text"},
+    "lat": {"type": "number"},
+    "lon": {"type": "number"},
+    "Population": {"type": "number"},
+    "Change": {"type": "number"}
+  },
+  "baseline": {
+    "basemap": "us-states",
+    "mapView": "full",
+    "symbol-shape": "circle",
+    "symbol-color": 0,
+    "symbol-opacity": 0.9,
+    "max-size": 40,
+    "fixed-size": 10,
+    "symbol-stroke": {"enabled": true, "mode": "fixed", "color": "#000000", "opacity": 1},
+    "colorscale": {
+      "mode": "continuous",
+      "colors": [
+        {"color": "#f9ddda", "position": 0},
+        {"color": "#573b88", "position": 1}
+      ]
+    },
+    "legends": {
+      "color": {"enabled": true, "title": "Change", "titleEnabled": true, "position": "above"},
+      "size": {"enabled": true, "title": "People", "titleEnabled": true, "position": "inside-right-bottom", "type": "stacked"}
+    }
+  },
+  "cases": {
+    "no size legend": {"legends": {"size": {"enabled": false}}},
+    "bigger": {"max-size": 70},
+    "no outline": {"symbol-stroke": {"enabled": false}},
+    "arrows": {
+      "symbol-shape": "arrow",
+      "symbol-color": "#1d81a2",
+      "symbol-color-negative": "#c71e1d",
+      "arrow-angle-type": "symmetric",
+      "arrow-symmetric-angle": 45,
+      "legends": {"size": {"divergingTitle": {"positive": "Up", "negative": "Down"}}}
+    },
+    "arrows, no size legend": {"symbol-shape": "arrow", "legends": {"size": {"enabled": false}}},
+    "clusters": {
+      "clustering": {"enabled": true, "type": "noverlap", "aggregation": "sum", "aggregationColor": "mean", "color": "#98aeb5", "size": 40, "showCount": true, "gridSize": 15, "iterations": 4, "tolerance": 0}
+    }
+  },
+  "compare_with": {
+    "arrows, no size legend": "arrows"
+  }
+}

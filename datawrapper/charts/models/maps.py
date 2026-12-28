@@ -8,6 +8,7 @@ in a corner that shows where the map is, :class:`MapPatterns` and
 :class:`MapPatternLegend`, the key that explains the stripes.
 """
 
+import re
 from typing import ClassVar, Literal, Self, get_args
 
 from pydantic import (
@@ -127,6 +128,267 @@ def convert_old_legend(visualize: JsonObject) -> JsonObject:
     return new
 
 
+#: The number formats of the old ``map-key-format`` setting, by their new form
+_OLD_FORMATS = {
+    "f": "0",
+    ".1f": "0.0",
+    ".2f": "0.00",
+    ".3f": "0.000",
+    ".0%": "0%",
+    ".1%": "0.0%",
+    ".2%": "0.00%",
+    ".0s": "0a",
+    ".1s": "0.0a",
+    ".2s": "0.00a",
+    ".3s": "0.000a",
+}
+
+#: A column name in the text of an old tooltip, such as ``{{ name }}``
+_OLD_TOOLTIP_NAME = re.compile(r"{{ *([a-zA-Z0-9_]+) *}}")
+
+
+def _placeholder(name: str) -> str:
+    """Turn a column name into the name a tooltip refers to it by.
+
+    Args:
+        name: The column name.
+
+    Returns:
+        The name in lower case, with spaces and dashes as underscores, as
+        Datawrapper writes it.
+
+    Examples:
+        >>> _placeholder("Number of Farmer Markets"), _placeholder("2019 total")
+        ('number_of_farmer_markets', '_2019_total')
+    """
+    text = re.sub(r"\s+", "_", name.lower())
+    text = re.sub(r"[^A-Za-z0-9_-]+", "", text).replace("-", "_")
+    text = re.sub(r"__+", "_", text).strip("_")
+    text = re.sub(r"^(\d)", r"_\1", text)
+    return re.sub(r"^(and|or|in|true|false)$", r"\1_", text)
+
+
+def rename_tooltip_text(text: str, fields: JsonObject) -> str:
+    """Give an old tooltip's text the names Datawrapper uses now.
+
+    Args:
+        text: The old title or text.
+        fields: The old ``fields`` setting: each name used in the text, and the
+            column it stands for.
+
+    Returns:
+        The text with each known name replaced.
+
+    Examples:
+        >>> rename_tooltip_text("{{ Total }} markets", {"Total": "Total markets"})
+        '{{ total_markets }} markets'
+    """
+
+    def rename(match: re.Match[str]) -> str:
+        column = fields.get(match.group(1))
+        if not column:
+            return match.group(0)
+        return "{{ " + _placeholder(str(column)) + " }}"
+
+    return _OLD_TOOLTIP_NAME.sub(rename, text)
+
+
+def convert_old_tooltip(tooltip: JsonObject) -> JsonObject:
+    """Turn a tooltip saved without ``enabled`` into the current form.
+
+    Datawrapper switches such a tooltip on when it has a title or text, makes it
+    stay open after a click, and renames the columns in it using ``fields``.
+
+    Args:
+        tooltip: The saved ``tooltip`` settings. They are not changed.
+
+    Returns:
+        The new settings.
+
+    Examples:
+        >>> convert_old_tooltip({"title": "{{ Name }}", "fields": {"Name": "Name"}})
+        {'enabled': True, 'sticky': True, 'body': '', 'title': '{{ name }}', 'migrated': True}
+    """
+    new: JsonObject = {"enabled": False, "sticky": True, "body": "", "title": ""}
+    title, body = tooltip.get("title"), tooltip.get("body")
+    if title or body:
+        fields = tooltip.get("fields")
+        for name, value in (("body", body), ("title", title)):
+            text = str(value) if value else ""
+            new[name] = (
+                rename_tooltip_text(text, fields) if isinstance(fields, dict) else text
+            )
+        new["migrated"] = True
+        new["enabled"] = True
+    return new
+
+
+def _old_gradient_scale(gradient: JsonValue, categories: JsonValue) -> JsonObject:
+    """Build a color scale from the old ``gradient`` and ``categories`` settings.
+
+    Args:
+        gradient: The old ``gradient`` setting, if any.
+        categories: The old ``categories`` setting, if any.
+
+    Returns:
+        The ``colorscale`` Datawrapper draws from them.
+
+    Examples:
+        >>> scale = _old_gradient_scale(None, {"Yes": "#000000"})
+        >>> scale["map"], scale["mode"]
+        ({'Yes': '#000000'}, 'continuous')
+    """
+    no_colors: list[JsonValue] = []
+    no_order: list[JsonValue] = []
+    no_labels: JsonObject = {}
+    mapping = categories if isinstance(categories, dict) else {}
+    scale: JsonObject = {
+        "mode": "continuous",
+        "stops": "quantiles",
+        "interpolation": "equidistant",
+        "colors": no_colors,
+        "rangeMin": "",
+        "rangeMax": "",
+        "rangeCenter": "",
+        "stopCount": 5,
+        "palette": 0,
+        "categoryOrder": no_order,
+        "categoryLabels": no_labels,
+        "map": mapping,
+    }
+    if not isinstance(gradient, dict):
+        return scale
+    colors = gradient.get("colors")
+    if isinstance(colors, list):
+        scale["colors"] = [
+            {"color": stop.get("c"), "position": stop.get("p")}
+            for stop in colors
+            if isinstance(stop, dict)
+        ]
+    stops = gradient.get("stops")
+    if not isinstance(stops, list):
+        return scale
+    entries = [stop for stop in stops if isinstance(stop, dict)]
+    for name, position in (("rangeMin", 0), ("rangeMax", 1)):
+        for stop in entries:
+            if stop.get("p") == position:
+                scale[name] = stop.get("v")
+                break
+    if len(stops) == 3:
+        for stop in entries:
+            where = stop.get("p")
+            if isinstance(where, int | float) and abs(where - 0.5) < 0.03:
+                scale["rangeCenter"] = stop.get("v")
+                break
+        scale["interpolation"] = "quantiles-3"
+    elif len(stops) > 3:
+        scale["interpolation"] = "quantiles-5" if len(stops) < 6 else "quantiles-6"
+    return scale
+
+
+def is_set(value: object) -> bool:
+    """Say whether Datawrapper's drawing code takes a saved value as present.
+
+    It is JavaScript, where an empty list or dictionary counts as present.
+
+    Args:
+        value: The saved value.
+
+    Returns:
+        ``False`` for ``None``, ``False``, zero and empty text.
+
+    Examples:
+        >>> is_set({}), is_set([]), is_set("")
+        (True, True, False)
+    """
+    return value not in (None, False, 0, "")
+
+
+def convert_old_map_settings(visualize: JsonObject, chart_type: str) -> JsonObject:
+    """Turn a map's old settings into current ones, as Datawrapper does.
+
+    Datawrapper converts an old map this way each time it draws it. A current
+    setting saved next to an old one would be overwritten or lost, so the old
+    ones are converted once, when the map is loaded. These are converted:
+
+    * ``gradient`` and ``categories`` become ``colorscale``.
+    * A ``tooltip`` saved with ``fields`` and without ``enabled`` (see
+      :func:`convert_old_tooltip`).
+    * ``map-key-position``, with ``map-key-title`` and ``map-key-format``,
+      becomes the color legend.
+    * ``legend`` becomes ``legends``.
+
+    Args:
+        visualize: The map's ``visualize`` settings. They are not changed.
+        chart_type: The Datawrapper chart type, which decides whether an old
+            color legend shows.
+
+    Returns:
+        New settings, or ``visualize`` itself when there is nothing to convert.
+
+    Examples:
+        >>> new = convert_old_map_settings(
+        ...     {"map-key-position": "tr", "map-key-title": "Rate"},
+        ...     "d3-maps-choropleth",
+        ... )
+        >>> new["legends"]["color"]["position"], new["min-label-zoom"]
+        ('inside-right-top', 1.5)
+    """
+    new = dict(visualize)
+    changed = False
+    # Datawrapper builds a new color scale over any that is saved.
+    if is_set(new.get("gradient")) or is_set(new.get("categories")):
+        new["colorscale"] = _old_gradient_scale(
+            new.pop("gradient", None), new.pop("categories", None)
+        )
+        changed = True
+    tooltip = new.get("tooltip")
+    # Only ``fields`` marks a tooltip as old. A map built with this library can
+    # hold a tooltip with no ``enabled``, which must not be rewritten.
+    if isinstance(tooltip, dict) and "enabled" not in tooltip and "fields" in tooltip:
+        new["tooltip"] = convert_old_tooltip(tooltip)
+        changed = True
+    position = new.get("map-key-position")
+    if position:
+        if chart_type == "d3-maps-choropleth":
+            shown = position != "hidden" or (
+                new.get("map-key-auto") is False and new.get("map-key-stops") == ""
+            )
+        else:
+            shown = new.get("show-map-key") is not False
+        legend: JsonObject = {
+            "enabled": shown,
+            "orientation": "vertical",
+            "position": position if shown else "mt",
+            "title": new.pop("map-key-title", None) or "",
+            "size": 100,
+            "offsetY": 0,
+            "offsetX": 0,
+            "labels": "ranges",
+            "reverse": False,
+            "interactive": False,
+        }
+        number_format = new.pop("map-key-format", None)
+        if isinstance(number_format, str):
+            legend["labelFormat"] = _OLD_FORMATS.get(number_format, number_format)
+        new["legend"] = legend
+        del new["map-key-position"]
+        new.setdefault("min-label-zoom", 1.5)
+        changed = True
+    converted = convert_old_legend(new)
+    if "legends" in new:
+        # Datawrapper ignores ``legend`` when there is a ``legends``.
+        if position:
+            del converted["legend"]
+    elif converted is not new:
+        changed = True
+        legends = SettingsReader(converted).section("legends").section("color")
+        # The zoom buttons of an old map stay where they were.
+        if legends.get_str("position") == "inside-right-bottom":
+            converted.setdefault("zoom-button-pos", "br")
+    return converted if changed else visualize
+
+
 class MapColorScale(ColorScale):
     """How the values of a map become colors.
 
@@ -148,7 +410,8 @@ class MapColorScale(ColorScale):
     **Categories.** A value column of text gets one color for each kind of text,
     whatever ``mode`` says. ``category_colors`` gives the color of each, as text
     or a palette number, ``category_order`` the order they are listed in, and
-    ``category_labels`` the text shown for each. A category with no color of its
+    ``category_labels`` the text shown for each, and ``exclude_from_key`` names the
+    ones to leave out of the legend. A category with no color of its
     own takes one from a list in the chart's theme, and ``category_palette``
     picks which list.
 
@@ -199,6 +462,11 @@ class MapColorScale(ColorScale):
     #: The text shown for each category
     category_labels: dict[str, str] | None = Field(
         default=None, description="The text shown for each category"
+    )
+
+    #: The categories left out of the legend
+    exclude_from_key: list[str] | None = Field(
+        default=None, description="The categories to leave out of the legend"
     )
 
     #: The boundary settings as read from Datawrapper, which are not checked
@@ -271,12 +539,16 @@ class MapColorScale(ColorScale):
         labels: dict[str, JsonValue] | None = None
         if self.category_labels is not None:
             labels = {name: label for name, label in self.category_labels.items()}
+        hidden: list[JsonValue] | None = None
+        if self.exclude_from_key is not None:
+            hidden = [name for name in self.exclude_from_key]
         return {
             **values,
             "map": colors,
             "palette": self.category_palette,
             "categoryOrder": order,
             "categoryLabels": labels,
+            "excludeFromKey": hidden,
         }
 
     def write(self, section: JsonObject) -> None:
@@ -348,6 +620,11 @@ class MapColorScale(ColorScale):
             if isinstance(label, str)
         }
         palette = read_number(scale, "palette")
+        hidden = [
+            name
+            for name in scale.get_list("excludeFromKey") or []
+            if isinstance(name, str)
+        ]
         return {
             **super().deserialize_model(data),
             "category_palette": int(palette)
@@ -359,6 +636,7 @@ class MapColorScale(ColorScale):
             "category_colors": read_color_map(scale, "map") or None,
             "category_order": order or None,
             "category_labels": labels or None,
+            "exclude_from_key": hidden or None,
         }
 
 

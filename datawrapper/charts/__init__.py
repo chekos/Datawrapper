@@ -77,6 +77,7 @@ from .models.maps import (
     MapPatterns,
     MapPlaceLabel,
 )
+from .models.points import PointReport
 from .models.range_annotations import (
     RangeAnnotation,
     RangePattern,
@@ -87,6 +88,14 @@ from .models.range_annotations import (
     YRangeAnnotation,
 )
 from .models.regions import RegionReport
+from .models.symbols import (
+    MapArrowStyle,
+    MapClustering,
+    MapClusterTooltip,
+    MapSearch,
+    MapSizeLegend,
+    MapSymbolStroke,
+)
 from .models.text_annotations import (
     ConnectorLine,
     RowTextAnnotation,
@@ -119,6 +128,7 @@ from .stacked_bar import StackedBarChart
 from .stacked_column import (
     StackedColumnChart,
 )
+from .symbol_map import SymbolMap
 from .table import (
     MiniColumn,
     MiniLine,
@@ -180,6 +190,9 @@ __all__ = (
     "LineValueLabel",
     "LineWidth",
     "Logo",
+    "MapArrowStyle",
+    "MapClusterTooltip",
+    "MapClustering",
     "MapColorLegend",
     "MapColorScale",
     "MapInset",
@@ -187,6 +200,9 @@ __all__ = (
     "MapPatternLegend",
     "MapPatterns",
     "MapPlaceLabel",
+    "MapSearch",
+    "MapSizeLegend",
+    "MapSymbolStroke",
     "MiniColumn",
     "MiniLine",
     "MultipleColumnChart",
@@ -206,6 +222,7 @@ __all__ = (
     "NumberFormat",
     "PieChart",
     "PlotHeightMode",
+    "PointReport",
     "Publish",
     "PublishBlocks",
     "RangeAnnotation",
@@ -234,6 +251,7 @@ __all__ = (
     "StrokeType",
     "StrokeWidth",
     "SymbolDisplay",
+    "SymbolMap",
     "SymbolShape",
     "SymbolStyle",
     "TableBar",

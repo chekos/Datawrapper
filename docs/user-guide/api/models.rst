@@ -383,6 +383,83 @@ This is the small map in a corner of a :class:`ChoroplethMap`.
    :show-inheritance:
    :member-order: bysource
 
+Map Symbol Stroke
+-----------------
+.. currentmodule:: datawrapper.charts
+
+This is the outline around the symbols of a :class:`SymbolMap`.
+
+.. autoclass:: MapSymbolStroke
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Map Size Legend
+---------------
+.. currentmodule:: datawrapper.charts
+
+This is the legend that explains the symbol sizes of a :class:`SymbolMap`.
+
+.. autoclass:: MapSizeLegend
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Map Arrow Style
+---------------
+.. currentmodule:: datawrapper.charts
+
+This is how the arrows of a :class:`SymbolMap` lean.
+
+.. autoclass:: MapArrowStyle
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Map Clustering
+--------------
+.. currentmodule:: datawrapper.charts
+
+This gathers the close symbols of a :class:`SymbolMap`.
+
+.. autoclass:: MapClustering
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Map Cluster Tooltip
+-------------------
+.. currentmodule:: datawrapper.charts
+
+This is the tooltip of a cluster of a :class:`SymbolMap`.
+
+.. autoclass:: MapClusterTooltip
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Map Search
+----------
+.. currentmodule:: datawrapper.charts
+
+This is the reader search box of a :class:`SymbolMap`.
+
+.. autoclass:: MapSearch
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+Point Report
+------------
+.. currentmodule:: datawrapper.charts
+
+This is what :meth:`SymbolMap.check_points` found.
+
+.. autoclass:: PointReport
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Map Patterns
 ------------
 .. currentmodule:: datawrapper.charts

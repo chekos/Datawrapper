@@ -52,7 +52,12 @@ drawn HTML (for example a purely visual change made by a style sheet) reads as
 window (``--width`` by 900 pixels), so a change below that is missed unless it
 also changes the HTML.
 
-A map (``"d3-maps-choropleth"``) can only use the base map of the borrowed
+A large map can take longer to draw than Chrome is given, and then reads as
+``NOTHING DRAWN`` or blank now and then, although it draws on another run. This
+was seen with a borrowed arrow map (``C7fmY``). Run it again, and look at the
+PNGs before trusting that verdict.
+
+A map (such as ``"d3-maps-choropleth"`` or ``"d3-maps-symbols"``) can only use the base map of the borrowed
 chart. A case file that names no ``basemap`` gets that one. To use another, pass
 ``--embed-chart`` with a published map that uses it. Uploaded base maps are not
 supported.
@@ -97,7 +102,11 @@ from pathlib import Path
 CDN = "https://datawrapper.dwcdn.net"
 
 # A public published chart of each type, used when --embed-chart is not given.
-DEFAULT_EMBED_CHARTS = {"tables": "uFSM1", "d3-maps-choropleth": "hCywk"}
+DEFAULT_EMBED_CHARTS = {
+    "tables": "uFSM1",
+    "d3-maps-choropleth": "hCywk",
+    "d3-maps-symbols": "twPGo",
+}
 
 MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 

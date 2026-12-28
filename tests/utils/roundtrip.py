@@ -31,7 +31,8 @@ from typing import Any
 from unittest.mock import Mock, patch
 
 from datawrapper.charts.base import BaseChart
-from datawrapper.charts.models.maps import convert_old_legend
+from datawrapper.charts.models.maps import convert_old_map_settings
+from datawrapper.charts.models.symbols import convert_old_symbol_settings
 
 SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 
@@ -238,10 +239,10 @@ def fold_table_spellings(value: Any) -> Any:
 
 
 def fold_map_spellings(value: Any) -> Any:
-    """Write a map's old ``legend`` setting the current way.
+    """Write a map's old settings the current way.
 
-    ``ChoroplethMap`` saves it as ``legends``, as Datawrapper does when it draws
-    an old map. Tables also have a ``legend``, so only maps are folded.
+    The map classes convert them on load, as Datawrapper does when it draws an
+    old map. Tables also have a ``legend``, so only maps are folded.
 
     Args:
         value: A chart as ``{"metadata": {...}}``. It is not changed.
@@ -257,7 +258,12 @@ def fold_map_spellings(value: Any) -> Any:
     """
     try:
         visualize = value["metadata"]["visualize"]
-        converted = convert_old_legend(visualize) if "basemap" in visualize else None
+        if "basemap" not in visualize:
+            converted = None
+        elif value.get("type") == "d3-maps-symbols" or "symbol-shape" in visualize:
+            converted = convert_old_symbol_settings(visualize)
+        else:
+            converted = convert_old_map_settings(visualize, "d3-maps-choropleth")
     except (KeyError, TypeError):
         return value
     if converted is None or converted is visualize:

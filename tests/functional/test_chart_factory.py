@@ -32,6 +32,7 @@ from datawrapper.charts import (
     SplitBarChart,
     StackedBarChart,
     StackedColumnChart,
+    SymbolMap,
     TableChart,
     WaterfallChart,
 )
@@ -806,6 +807,29 @@ def test_get_chart_table():
 
     assert type(result) is TableChart
     assert result.striped is True
+
+
+def test_get_chart_symbol_map():
+    """Test get_chart returns SymbolMap for symbol maps."""
+    chart_metadata = {
+        "id": "symb1",
+        "type": "d3-maps-symbols",
+        "title": "A map",
+        "metadata": {
+            "axes": {"lat": "a", "lon": "b"},
+            "visualize": {"basemap": "us-states"},
+        },
+    }
+    mock_client = _mock_api_client(chart_metadata, "a,b\n40.70,-74.00\n")
+
+    with (
+        patch("datawrapper.Datawrapper", return_value=mock_client),
+        patch("datawrapper.charts.base.Datawrapper", return_value=mock_client),
+    ):
+        result = get_chart(chart_id="symb1", access_token="test-token")
+
+    assert type(result) is SymbolMap
+    assert (result.latitude_column, result.longitude_column) == ("a", "b")
 
 
 def test_get_chart_locator_map_falls_back_to_base_chart():

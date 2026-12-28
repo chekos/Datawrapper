@@ -22,6 +22,7 @@ from datawrapper.charts import (
     ScatterPlot,
     SplitBarChart,
     StackedBarChart,
+    SymbolMap,
     TableChart,
     WaterfallChart,
 )
@@ -66,6 +67,8 @@ def test_self_sizing_charts(chart_class):
         WaterfallChart,
         # The published map page lists supportsFitHeight for choropleth maps.
         ChoroplethMap,
+        # The published map page lists supportsFitHeight for symbol maps.
+        SymbolMap,
     ],
 )
 def test_fixed_height_charts(chart_class):

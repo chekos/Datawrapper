@@ -18,10 +18,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   cropping, zoom, size, alignment, borders and text annotations. The key column of a new map is
   sent as text, so leading zeros survive. `color_scale` takes a `MapColorScale` for smooth, stepped and
   category colors, with your own boundaries given as a plain list; `ColorStop` places a color on
-  the scale. `color_legend` takes a `MapColorLegend` for the key: position, size, direction,
+  the scale, and `exclude_from_key` leaves categories out of the key. `color_legend` takes a `MapColorLegend` for the key: position, size, direction,
   title, labels, number format and hidden steps. A stepped scale needs one custom label per step.
-  A map that still uses the old `legend` setting has it turned into `legends` when loaded, as
-  Datawrapper does. `place_labels` takes a `MapPlaceLabel` for each place name, and `label_column`
+  A map that still uses an old saved form (`legend`, `map-key-position`, `gradient`, or a
+  tooltip saved with `fields`) has it turned into the current one when loaded, as Datawrapper
+  does, so that later changes take effect. `place_labels` takes a `MapPlaceLabel` for each place name, and `label_column`
   or place labels turn that kind of label on. `inset_map` takes a `MapInset` for the small map in
   a corner; a flat one on a map that is neither cropped nor zoomable raises an error. `patterns`
   takes a `MapPatterns` for stripes over regions, with a `MapPattern` (direction, line width, gap
@@ -36,6 +37,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   settings for which no effect is known. A loaded map keeps each as it was saved until it is
   changed.
 
+- Maps: a new `SymbolMap` class for Datawrapper symbol maps (`d3-maps-symbols`), which puts
+  symbols on a base map from latitudes and longitudes (#745). `get_chart()` returns it for symbol
+  maps, which used to load as a plain `BaseChart`. It sets the base map, the latitude, longitude,
+  size, color and address columns, tooltips, cropping, zoom, size, alignment, borders and text
+  annotations. It also sets the symbols' shape, color, opacity and size, and their outline
+  (`MapSymbolStroke`). Symbols can be colored by data with `MapColorScale` and `MapColorLegend`,
+  and `MapColorScale` has a new `exclude_from_key` setting. `MapSizeLegend` sets up the size
+  legend. `MapArrowStyle` sets how arrows lean. `MapClustering` and `MapClusterTooltip` set up
+  clustering. It also takes place labels, an inset map and a reader search box (`MapSearch`).
+  `check_points()` lists the rows of the data that will not be drawn. Settings with no known
+  effect that maps save also have fields.
+
+  A symbol map saved with Datawrapper's older settings (radii, cluster settings,
+  color key) has them converted when it is loaded, as Datawrapper does when it
+  draws it.
 - Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,
   sorting, row numbers, stripes, the compact and phone card layouts, Markdown, merged empty cells,
   a pinned first column and the header row, with `TableHeader` and `TableTextStyle` for the

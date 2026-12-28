@@ -53,6 +53,7 @@ PINNED = {
     "split_bar": (163, 0),
     "stacked_bar": (70, 0),
     "stacked_column": (140, 0),
+    "symbol": (171, 0),
     "table": (203, 0),
     "waterfall": (99, 0),
 }
@@ -83,6 +84,7 @@ PINNED_BY_FIELD = {
     "split_bar": 67,
     "stacked_bar": 38,
     "stacked_column": 78,
+    "symbol": 171,
     "waterfall": 93,
     "table": 114,
 }
