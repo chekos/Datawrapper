@@ -59,4 +59,5 @@ datawrapper/charts/dual_axis.py
 datawrapper/charts/table.py
 datawrapper/charts/choropleth.py
 datawrapper/charts/map_base.py
+datawrapper/charts/symbol_map.py
 datawrapper/charts/models/kept_settings.py

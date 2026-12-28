@@ -1,0 +1,60 @@
+# SymbolMap
+
+A symbol map puts a symbol, such as a circle, at each place in a table of latitudes and longitudes.
+
+## A simple example
+
+The block below puts a dot on three New England towns. `basemap` picks the map, and the two column settings say where each place's coordinates are. `map_view="crop"` cuts the map down to the area around the places.
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.SymbolMap(
+    title="Three towns in northern New England",
+    source_name="Made-up data for this example",
+    data=pd.DataFrame(
+        {
+            "Town": ["Portland", "Concord", "Burlington"],
+            "lat": [43.66, 43.21, 44.48],
+            "lon": [-70.26, -71.54, -73.21],
+        }
+    ),
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    map_view="crop",
+    tooltip_enabled=True,
+    tooltip_title="{{ Town }}",
+)
+chart.create()
+```
+
+## The data
+
+One row is one place. It needs a latitude and a longitude, as numbers in two columns. Any other columns can size or color the symbols, or fill in tooltips.
+
+```{warning}
+A row that cannot be placed is not drawn, and nothing says so. That happens to a row with a blank latitude or longitude, a place outside the base map, or latitude and longitude swapped round. It also happens to a row whose size is 0, blank or negative.
+
+Publishing a map publishes its points and its data table, so check that the places are safe to share. Borders and place names can be disputed, so look at the base map you pick.
+```
+
+## Key settings
+
+| Setting | What it does |
+| --- | --- |
+| `basemap` | Datawrapper's name for the map to draw on, such as `"us-states"` or `"world-2019"`. |
+| `latitude_column`, `longitude_column` | The columns with each place's coordinates. When not set, Datawrapper looks for columns named like `lat` and `lon`. |
+| `size_column` | The column that sizes the symbols. |
+| `color_column` | The column that colors the symbols. |
+| `address_column` | A column of addresses, only used in the text read out by screen readers. It does not place anything. |
+| `legacy_colors_column` | A column choice some older maps hold. Nothing reads it. |
+| `tooltip_enabled`, `tooltip_title`, `tooltip_body` | The box of details that shows over a symbol, such as `"{{ Town }}"`. |
+| `map_view`, `zoomable` | Whether to cut the map to the places, and whether readers can zoom. |
+
+A setting left as `None` is not saved, so Datawrapper uses its own default. A new map made with this class may therefore look plainer than one made in Datawrapper's editor, which switches some things on for you. Settings the class has no field for are kept as they are when a map is loaded and saved.
+
+## Reference
+
+See the [API reference](../api/chart-classes.rst) for every field.

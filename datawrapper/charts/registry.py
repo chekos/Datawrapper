@@ -31,6 +31,7 @@ from .scatter import ScatterPlot
 from .split_bar import SplitBarChart
 from .stacked_bar import StackedBarChart
 from .stacked_column import StackedColumnChart
+from .symbol_map import SymbolMap
 from .table import TableChart
 from .waterfall import WaterfallChart
 
@@ -60,6 +61,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "waterfall": WaterfallChart,
     "tables": TableChart,
     "d3-maps-choropleth": ChoroplethMap,
+    "d3-maps-symbols": SymbolMap,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

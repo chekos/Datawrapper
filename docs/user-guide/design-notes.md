@@ -42,7 +42,7 @@ chained. The chart classes call the older client methods inside, and they hide
 those methods' warnings so people using the chart classes never see them.
 
 The chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `BulletBarChart`,
-`ChoroplethMap`, `ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
+`ChoroplethMap`, `SymbolMap`, `ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
 `GroupedBarChart`, `GroupedColumnChart`, `LineChart`, `MultipleColumnChart`,
 `MultipleDonutChart`, `MultipleLineChart`, `MultiplePieChart`, `PieChart`,
 `RangePlot`, `ScatterPlot`, `SplitBarChart`, `StackedBarChart`,

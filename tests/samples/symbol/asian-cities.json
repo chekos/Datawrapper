@@ -1,0 +1,447 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "auto-geocode": false,
+            "column-format": {
+              "LAT": {
+                "type": "number"
+              },
+              "LON": {
+                "type": "number"
+              },
+              "City": {
+                "type": "text"
+              },
+              "Population": {
+                "type": "number"
+              }
+            },
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "WorldAtlas",
+            "source-url": "https://www.worldatlas.com/articles/the-largest-cities-in-asia.html",
+            "intro": "Top 20 metropolitan areas by population size. The five largest cities in the world are all in Asia.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/rtHBu",
+              "auto": false
+            },
+            "labels": {
+              "max": 39,
+              "type": "places",
+              "places": [
+                {
+                  "x": 100.83273,
+                  "y": 14.8971921,
+                  "text": "Thailand",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 117.8902853,
+                  "y": -2.4833826,
+                  "text": "Indonesia",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 122.7312101,
+                  "y": 12.7503486,
+                  "text": "Philippines",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 139.2394179,
+                  "y": 36.5748441,
+                  "text": "Japan",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 127.6961188,
+                  "y": 36.638392,
+                  "text": "South Korea",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 104.999927,
+                  "y": 35.000074,
+                  "text": "China",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": true,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -3.2739257,
+                  "y": 54.6992335,
+                  "text": "United\nKingdom",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -99.997558,
+                  "y": 22.4922572,
+                  "text": "Mexico",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -4.8339843,
+                  "y": 39.3342974,
+                  "text": "Spain",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -100.43701,
+                  "y": 39.7916548,
+                  "text": "United\nStates\nof America",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -7.8881835,
+                  "y": 40.0276144,
+                  "text": "Portugal",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": -73.784179,
+                  "y": 2.89915269,
+                  "text": "Colombia",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 38.6499023,
+                  "y": 10.206813,
+                  "text": "Ethiopia",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 4.65820312,
+                  "y": 50.6390102,
+                  "text": "Belgium",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 10.415039,
+                  "y": 51.0828218,
+                  "text": "Germany",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 78.6621093,
+                  "y": 22.3500758,
+                  "text": "India",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 1.88964843,
+                  "y": 46.6041671,
+                  "text": "France",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 54.5581054,
+                  "y": 32.6393748,
+                  "text": "Iran",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 7.99804687,
+                  "y": 9.60074993,
+                  "text": "Nigeria",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 29.2675781,
+                  "y": 26.2540096,
+                  "text": "Egypt",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 34.9145507,
+                  "y": 38.9594087,
+                  "text": "Turkey",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                },
+                {
+                  "x": 71.2573242,
+                  "y": 30.3349538,
+                  "text": "Pakistan",
+                  "type": "country",
+                  "align": "mc",
+                  "custom": false,
+                  "visible": true,
+                  "inverted": false
+                }
+              ],
+              "enabled": true
+            },
+            "layers": {},
+            "basemap": "world-2019",
+            "legends": {
+              "size": {
+                "type": "nested",
+                "enabled": true,
+                "offsetX": 35,
+                "offsetY": 4,
+                "position": "inside-left-bottom",
+                "titleWidth": 170,
+                "labelFormat": "auto",
+                "titleEnabled": false,
+                "labelPosition": "right",
+                "titlePosition": "above",
+                "valuesSetting": "auto"
+              },
+              "color": {
+                "size": 170,
+                "title": "",
+                "labels": "ranges",
+                "enabled": true,
+                "offsetX": 0,
+                "offsetY": 0,
+                "reverse": false,
+                "labelMax": "high",
+                "labelMin": "low",
+                "position": "above",
+                "hideItems": [],
+                "interactive": false,
+                "labelCenter": "medium",
+                "orientation": "horizontal",
+                "customLabels": []
+              }
+            },
+            "mapView": "crop",
+            "miniMap": {
+              "size": 200,
+              "enabled": true,
+              "offsetX": 0,
+              "offsetY": 0,
+              "position": "bottom-left",
+              "innerBorders": false
+            },
+            "tooltip": {
+              "body": "<span style=\"font-size:14px;\"> {{ city }}, {{ country }}</span>\n<hr>\n<span style=\"float:right;text-align:right;\">\n<span style=\"font-size:10px;\">Metro population:</span><span style=\"font-size:15px;\"> {{ FORMAT(population, \"0.[0]a\") }}</span>\n</span>",
+              "title": "",
+              "sticky": true,
+              "enabled": true
+            },
+            "max-size": 50,
+            "outlines": false,
+            "zoomable": true,
+            "map-align": "center",
+            "clustering": {
+              "size": 24,
+              "type": "noverlap",
+              "color": 0,
+              "enabled": false,
+              "gridSize": 15,
+              "showCount": true,
+              "tolerance": 0,
+              "iterations": 4,
+              "aggregation": "none"
+            },
+            "colorscale": {
+              "map": {},
+              "mode": "continuous",
+              "stops": "equidistant",
+              "colors": [],
+              "palette": 0,
+              "rangeMax": "",
+              "rangeMin": "",
+              "stopCount": 5,
+              "customStops": [],
+              "rangeCenter": "",
+              "categoryOrder": [],
+              "interpolation": "equidistant",
+              "categoryLabels": {}
+            },
+            "fixed-size": 10,
+            "max-height": 650,
+            "map-padding": 0,
+            "map-type-set": true,
+            "symbol-color": "#ff842d",
+            "symbol-shape": "circle",
+            "symbol-stroke": {
+              "mode": "same",
+              "color": "#000000",
+              "enabled": false,
+              "opacity": 1
+            },
+            "blend-multiply": true,
+            "chart-type-set": true,
+            "clusterTooltip": {
+              "body": "",
+              "title": "",
+              "sticky": true,
+              "enabled": false
+            },
+            "max-map-height": 650,
+            "min-label-zoom": 1,
+            "symbol-opacity": 0.9,
+            "zoom-button-pos": "br",
+            "text-annotations": [],
+            "range-annotations": [],
+            "mapViewCropPadding": 15,
+            "responsive-symbol-size": true,
+            "basemapShowExtraOptions": false
+          },
+          "axes": {
+            "lat": "LAT",
+            "lon": "LON",
+            "area": "Population",
+            "address": "City"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 635,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The largest cities in Asia\" aria-label=\"Map\" id=\"datawrapper-chart-OHuaf\" src=\"https://datawrapper.dwcdn.net/OHuaf/4/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"635\" data-external=\"1\"></iframe><script type=\"text/javascript\">!function(){\"use strict\";window.addEventListener(\"message\",(function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data[\"datawrapper-height\"][t]+\"px\";e[r].style.height=i}}}))}();\n</script>",
+              "embed-method-iframe": "<iframe title=\"The largest cities in Asia\" aria-label=\"Map\" id=\"datawrapper-chart-OHuaf\" src=\"https://datawrapper.dwcdn.net/OHuaf/4/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"635\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:635px\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/OHuaf/embed.js?v=4\" charset=\"utf-8\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/OHuaf/full.png\" alt=\"\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "chart-height": 539,
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "date": "",
+            "monet": "",
+            "bfs-id": "",
+            "caption": "",
+            "subhead": "",
+            "copyright": "",
+            "graphic-number": ""
+          }
+        },
+        "title": "The largest cities in Asia",
+        "publicId": "OHuaf",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "OHuaf",
+        "type": "d3-maps-symbols",
+        "lastEditStep": 5,
+        "publishedAt": "2024-04-12T15:48:34.000Z",
+        "publicVersion": 4,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-04-12T15:07:59.000Z",
+        "lastModifiedAt": "2024-04-12T15:48:34.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Rank\tCity\tLAT\tLON\tCountry\tMetro Population (Millions)\tPopulation\n1\tTokyo\t35.6821936\t139.762221\tJapan\t38.2\t38200000\n2\tDelhi\t28.6273928\t77.1716954\tIndia\t27.1\t27100000\n3\tShanghai\t31.2323437\t121.4691024\tChina\t25.2\t25200000\n4\tBeijing\t39.9057136\t116.3912972\tChina\t22\t22000000\n5\tMumbai\t19.0815772\t72.8866275\tIndia\t21.6\t21600000\n6\tOsaka\t34.661629\t135.4999268\tJapan\t20.4\t20400000\n7\tDhaka\t23.7644025\t90.389015\tBangladesh\t18.9\t18900000\n8\tKarachi\t24.8546842\t67.0207055\tPakistan\t17.6\t17600000\n9\tKolkata\t22.5726459\t88.3638953\tIndia\t15.1\t15100000\n10\tChongqing\t30.05518\t107.8748712\tChina\t14.1\t14100000\n11\tGuangzhou\t23.1301964\t113.2592945\tChina\t13.6\t13600000\n12\tManila\t14.5906346\t120.9799964\tPhilippines\t13.3\t13300000\n13\tTianjin\t39.1175488\t117.1913008\tChina\t11.9\t11900000\n14\tShenzhen\t22.5445741\t114.0545429\tChina\t10.9\t10900000\n15\tBangalore\t12.9767936\t77.590082\tIndia\t10.8\t10800000\n16\tJakarta\t-6.175247\t106.8270488\tIndonesia\t10.6\t10600000\n17\tChennai\t13.0836939\t80.270186\tIndia\t10.4\t10400000\n18\tSeoul\t37.5666791\t126.9782914\tSouth Korea\t9.8\t9800000\n19\tBangkok\t13.7524938\t100.4935089\tThailand\t9.6\t9600000\n20\tHyderabad\t17.360589\t78.4740613\tIndia\t9.4\t9400000\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+}

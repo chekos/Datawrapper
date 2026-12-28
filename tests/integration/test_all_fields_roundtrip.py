@@ -247,6 +247,11 @@ CLASS_VALUE_OVERRIDES[("ChoroplethMap", "pattern_legend")] = MapPatternLegend(
     title="Status",
     show_title=False,
 )
+# The settings that maps share take the same values on every map class.
+for _name in ("color_scale", "color_legend", "place_labels", "inset_map"):
+    CLASS_VALUE_OVERRIDES[("SymbolMap", _name)] = CLASS_VALUE_OVERRIDES[
+        ("ChoroplethMap", _name)
+    ]
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",
     size=200.0,
