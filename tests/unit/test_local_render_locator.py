@@ -79,8 +79,8 @@ def test_rejects_bad_markers(tmp_path, extra):
 
 def test_only_a_locator_map_may_reach_the_map_server():
     html = locator_page().rewrite("locator-map", "", {})
-    assert "tiles.dwcdn.net" in html
-    assert "tiles.dwcdn.net" not in tool.CONTENT_POLICY
+    assert tool.LOCATOR_CONTENT_POLICY in html
+    assert tool.CONTENT_POLICY not in html
     assert tool.SLOW_PICTURE in html
     assert '\\"json\\": true' in html
 
@@ -88,14 +88,16 @@ def test_only_a_locator_map_may_reach_the_map_server():
 def test_the_inset_shapes_are_borrowed_with_the_page(tmp_path):
     page = locator_page(inset=True)
 
+    shapes = '{"type":"Topology","arcs":[[[1,2],[3,4]]]}'
+
     def fetch(url):
-        return b"{}" if url.endswith(".json") else page.html.encode()
+        return shapes.encode() if url.endswith(".json") else page.html.encode()
 
     site = tool.Site(tmp_path, fetch=fetch)
     site.load_embed("ab1CD")
-    assert site.inset is not None
+    assert site.inset == shapes
     site.add("0", "<p>", "{}", tool.MARKER_FILE)
-    assert (tmp_path / "t" / "0" / "minimap-geometry.json").exists()
+    assert (tmp_path / "t" / "0" / "minimap-geometry.json").read_text() == shapes
 
 
 @pytest.mark.parametrize(
