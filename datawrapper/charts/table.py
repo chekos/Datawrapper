@@ -4126,6 +4126,24 @@ class TableChart(BaseChart):
             names,
         )
 
+    def _written_by_fields(self) -> JsonObject:
+        """Give the settings every chart type shares, as this table writes them.
+
+        Only these are sent as ``null`` when removed. A table's own settings are
+        written by comparing them with what is saved, and ``columns`` and ``rows``
+        are cleared before they are sent, so ``update()`` handles removals there.
+
+        Returns:
+            A copy of the shared settings, without anything from ``raw_metadata``.
+
+        Examples:
+            >>> TableChart(custom={"a": 1})._written_by_fields()["custom"]
+            {'a': 1}
+        """
+        bare = self.model_copy(update={"raw_metadata": {}})
+        model = SettingsReader(BaseChart.serialize_model(bare))
+        return deepcopy(model.section("metadata").as_dict())
+
     def _remember_saved(self) -> None:
         """Keep the settings just sent, to compare the next save with.
 

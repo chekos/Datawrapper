@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `update()` now removes what you take out of a chart you read or saved: an entry in a
+  dictionary (such as one color, label or line), a column choice, or a setting set back to
+  `None`. Before, Datawrapper kept the old value.
+
 ## [3.0.0] - 2026-12-21
 
 ### Added
