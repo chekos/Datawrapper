@@ -7,8 +7,9 @@ Datawrapper base map from a table.
 import csv
 import io
 import os
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from copy import deepcopy
+from dataclasses import dataclass
 from typing import ClassVar, Literal, Self, get_args
 
 import pandas as pd
@@ -18,11 +19,12 @@ from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
-from .models.colors import FROM_DATAWRAPPER
+from .models.colors import FROM_DATAWRAPPER, read_number, whole
 from .models.maps import (
     MapColorLegend,
     MapColorScale,
     MapInset,
+    MapLegendOrientation,
     MapPatternLegend,
     MapPatterns,
     MapPlaceLabel,
@@ -83,6 +85,158 @@ _VISUALIZE_KEYS = {
     "hide_region_borders": "hide-region-borders",
 }
 
+
+def _read_text(reader: SettingsReader, key: str) -> str | None:
+    """Read a saved setting that holds text.
+
+    Args:
+        reader: The settings that hold the value.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The text, or ``None`` when the value is not text.
+
+    Examples:
+        >>> _read_text(SettingsReader({"a": "x"}), "a")
+        'x'
+    """
+    return reader.get_str(key)
+
+
+def _read_flag(reader: SettingsReader, key: str) -> bool | None:
+    """Read a saved yes or no, which some maps hold as text.
+
+    Args:
+        reader: The settings that hold the value.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        ``True`` or ``False``, or ``None`` when the value is neither.
+
+    Examples:
+        >>> _read_flag(SettingsReader({"a": "true"}), "a")
+        True
+    """
+    text = reader.get_str(key)
+    if text in ("true", "false"):
+        return text == "true"
+    return reader.get_bool(key)
+
+
+def _read_amount(reader: SettingsReader, key: str) -> int | float | None:
+    """Read a saved number, which some maps hold as text.
+
+    Args:
+        reader: The settings that hold the value.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The number, or ``None`` when there is none.
+
+    Examples:
+        >>> _read_amount(SettingsReader({"a": "1.9", "b": 2.0}), "a")
+        1.9
+    """
+    number = read_number(reader, key)
+    return None if number is None else whole(number)
+
+
+def _read_orientation(reader: SettingsReader, key: str) -> str | None:
+    """Read which way legends run.
+
+    Args:
+        reader: The settings that hold the value.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        ``"horizontal"`` or ``"vertical"``, or ``None``.
+
+    Examples:
+        >>> _read_orientation(SettingsReader({"a": "vertical"}), "a")
+        'vertical'
+    """
+    value = reader.get_str(key)
+    return value if value in get_args(MapLegendOrientation) else None
+
+
+@dataclass(frozen=True)
+class _Setting:
+    """Where a setting is saved in ``visualize``, and how it is read.
+
+    Attributes:
+        read_value: Reads the value from the dictionary that holds it.
+        path: The names that lead to it.
+
+    Examples:
+        >>> setting = _Setting(_read_amount, ("labels", "max"))
+        >>> setting.read(SettingsReader({"labels": {"max": "3"}}))
+        3
+    """
+
+    read_value: Callable[[SettingsReader, str], object]
+    path: tuple[str, ...]
+
+    def read(self, visualize: SettingsReader) -> object:
+        """Read the setting.
+
+        Args:
+            visualize: The ``visualize`` settings.
+
+        Returns:
+            The value, or ``None`` when it is missing or cannot be read.
+
+        Examples:
+            >>> _Setting(_read_text, ("x-grid",)).read(SettingsReader({}))
+        """
+        for name in self.path[:-1]:
+            visualize = visualize.section(name)
+        return self.read_value(visualize, self.path[-1])
+
+    def write(self, visualize: JsonObject, value: JsonValue) -> None:
+        """Write the setting, unless what is saved already means the same.
+
+        Args:
+            visualize: The ``visualize`` settings. They are changed in place.
+            value: The value to save.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> visualize: JsonObject = {"min-label-zoom": "1.9"}
+            >>> _Setting(_read_amount, ("min-label-zoom",)).write(visualize, 1.9)
+            >>> visualize
+            {'min-label-zoom': '1.9'}
+        """
+        if self.read(SettingsReader(visualize)) != value:
+            writable_section(visualize, *self.path[:-1])[self.path[-1]] = value
+
+
+#: Settings that keep the way they were saved until they are changed, by field name
+_OTHER_SETTINGS = {
+    "avoid_label_overlap": _Setting(_read_flag, ("avoid-label-overlap",)),
+    "label_format": _Setting(_read_text, ("map-label-format",)),
+    "min_label_zoom": _Setting(_read_amount, ("min-label-zoom",)),
+    "max_labels": _Setting(_read_amount, ("labels", "max")),
+    "combined_legend_orientation": _Setting(
+        _read_orientation, ("legends", "combined", "orientation")
+    ),
+    "tooltip_migrated": _Setting(_read_flag, ("tooltip", "migrated")),
+    "basemap_filename": _Setting(_read_text, ("basemapFilename",)),
+    "basemap_projection": _Setting(_read_text, ("basemapProjection",)),
+    "basemap_regions": _Setting(_read_text, ("basemapRegions",)),
+    "basemap_show_extra_options": _Setting(_read_flag, ("basemapShowExtraOptions",)),
+    "uploaded_extent_padding": _Setting(_read_flag, ("layers", "extent", "padding")),
+    "uploaded_inner_borders": _Setting(_read_text, ("layers", "innerborders")),
+    "chart_type_set": _Setting(_read_flag, ("chart-type-set",)),
+    "map_type_set": _Setting(_read_flag, ("map-type-set",)),
+    "max_height": _Setting(_read_amount, ("max-height",)),
+    "x_grid": _Setting(_read_text, ("x-grid",)),
+    "map_key_auto": _Setting(_read_flag, ("map-key-auto",)),
+    "map_key_format": _Setting(_read_text, ("map-key-format",)),
+    "map_key_stops": _Setting(_read_text, ("map-key-stops",)),
+    "map_key_title": _Setting(_read_text, ("map-key-title",)),
+}
 
 #: The values that mean "no format was chosen" for each column format setting.
 _DEFAULT_FORMATS: dict[str, tuple[str | int, ...]] = {
@@ -487,6 +641,170 @@ class ChoroplethMap(BaseChart):
     )
 
     #
+    # Labels and legends
+    #
+
+    #: Whether to leave out labels that would cover one another
+    avoid_label_overlap: bool | None = Field(
+        default=None,
+        alias="avoid-label-overlap",
+        description=(
+            "Whether to leave out column labels that would overlap. Datawrapper's "
+            "own is True"
+        ),
+    )
+
+    #: The number format of labels from a column of numbers, such as ``"0.0"``
+    label_format: str | None = Field(
+        default=None,
+        alias="label-format",
+        description="The number format of labels from a column of numbers",
+    )
+
+    #: How far a reader has to zoom in before column labels show
+    min_label_zoom: int | float | None = Field(
+        default=None,
+        alias="min-label-zoom",
+        allow_inf_nan=False,
+        description="The zoom level from which a zoomable map shows column labels",
+    )
+
+    #: A label count that maps save, with no known effect
+    max_labels: int | float | None = Field(
+        default=None,
+        alias="max-labels",
+        allow_inf_nan=False,
+        description="Saved as labels.max. No effect is known",
+    )
+
+    #: How the color and pattern legends are placed when they share a position
+    combined_legend_orientation: MapLegendOrientation | None = Field(
+        default=None,
+        alias="combined-legend-orientation",
+        description=(
+            "Side by side ('horizontal') or stacked ('vertical'), for color and "
+            "pattern legends in the same position"
+        ),
+    )
+
+    #: Saved on tooltips converted from an older form, with no known effect
+    tooltip_migrated: bool | None = Field(
+        default=None,
+        alias="tooltip-migrated",
+        description="Saved as tooltip.migrated. No effect is known",
+    )
+
+    #
+    # Uploaded base maps
+    #
+
+    #: A file name saved with an uploaded base map
+    basemap_filename: str | None = Field(
+        default=None,
+        alias="basemap-filename",
+        description="A file name saved with uploaded base maps. No effect is known",
+    )
+
+    #: A projection name saved with an uploaded base map
+    basemap_projection: str | None = Field(
+        default=None,
+        alias="basemap-projection",
+        description="A projection name saved with uploaded maps. No effect is known",
+    )
+
+    #: A word saved with an uploaded base map, such as ``"all"``
+    basemap_regions: str | None = Field(
+        default=None,
+        alias="basemap-regions",
+        description="Saved as basemapRegions. No effect is known",
+    )
+
+    #: A yes or no saved with some maps, with no known effect
+    basemap_show_extra_options: bool | None = Field(
+        default=None,
+        alias="basemap-show-extra-options",
+        description="Saved as basemapShowExtraOptions. No effect is known",
+    )
+
+    #: A yes or no saved with an uploaded base map, with no known effect
+    uploaded_extent_padding: bool | None = Field(
+        default=None,
+        alias="uploaded-extent-padding",
+        description="Saved as layers.extent.padding. No effect is known",
+    )
+
+    #: The layer of an uploaded base map to draw as borders inside it
+    uploaded_inner_borders: str | None = Field(
+        default=None,
+        alias="uploaded-inner-borders",
+        description="The layer of an uploaded base map to draw as inner borders",
+    )
+
+    #
+    # Editor notes and older settings
+    #
+
+    #: A note that a chart type was chosen in Datawrapper's editor
+    chart_type_set: bool | None = Field(
+        default=None,
+        alias="chart-type-set",
+        description="Saved as chart-type-set. No effect is known",
+    )
+
+    #: A note that a map type was chosen in Datawrapper's editor
+    map_type_set: bool | None = Field(
+        default=None,
+        alias="map-type-set",
+        description="Saved as map-type-set. No effect is known",
+    )
+
+    #: A height that maps save besides ``max_map_height``
+    max_height: int | float | None = Field(
+        default=None,
+        alias="max-height",
+        allow_inf_nan=False,
+        description="Not max_map_height. No effect is known",
+    )
+
+    #: A grid setting that some maps hold
+    x_grid: str | None = Field(
+        default=None,
+        alias="x-grid",
+        description="Saved as x-grid, such as 'off'. No effect is known",
+    )
+
+    #: Part of the old legend settings
+    map_key_auto: bool | None = Field(
+        default=None,
+        alias="map-key-auto",
+        description="Part of the old legend settings. No effect is known on its own",
+    )
+
+    #: The number format of the old legend
+    map_key_format: str | None = Field(
+        default=None,
+        alias="map-key-format",
+        description="The old legend's number format. No effect is known on its own",
+    )
+
+    #: Lines of ``value,name`` that turn numbers into named categories
+    map_key_stops: str | None = Field(
+        default=None,
+        alias="map-key-stops",
+        description=(
+            "Lines of 'value,name'. When they name every value of a number column, "
+            "the map is drawn by category"
+        ),
+    )
+
+    #: The title of the old legend
+    map_key_title: str | None = Field(
+        default=None,
+        alias="map-key-title",
+        description="The old legend's title. No effect is known on its own",
+    )
+
+    #
     # Annotations
     #
 
@@ -740,8 +1058,7 @@ class ChoroplethMap(BaseChart):
             raise ValueError("Set basemap to check the regions of a map.")
         if not self.key_column:
             raise ValueError("Set key_column to check the regions of a map.")
-        transforms = Transform.model_validate(self.transformations)
-        if transforms.transpose or not transforms.horizontal_header:
+        if not self._first_row_names_columns():
             return RegionReport(
                 basemap=self.basemap,
                 basemap_key=None,
@@ -760,6 +1077,24 @@ class ChoroplethMap(BaseChart):
         kept = self._client._access_token if self._client else None
         token = access_token or kept or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
         return check.run(Datawrapper(access_token=token))
+
+    def _first_row_names_columns(self) -> bool:
+        """Say whether the data's column names are the ones Datawrapper will use.
+
+        Returns:
+            ``False`` when rows and columns are swapped, or the first row is not
+            read as column names.
+
+        Examples:
+            >>> ChoroplethMap()._first_row_names_columns()
+            True
+            >>> ChoroplethMap(
+            ...     transformations={"transpose": True}
+            ... )._first_row_names_columns()
+            False
+        """
+        transforms = Transform.model_validate(self.transformations)
+        return not transforms.transpose and transforms.horizontal_header
 
     def _region_rows(self) -> list[tuple[str, str | None]]:
         """Give each row's key and value, as Datawrapper receives them.
@@ -898,6 +1233,11 @@ class ChoroplethMap(BaseChart):
         self._write_labels(visualize, stored)
         if not self._noting:
             self._check_inset(self._after_removals(visualize))
+
+        for field, setting in _OTHER_SETTINGS.items():
+            value = getattr(self, field)
+            if value is not None:
+                setting.write(visualize, value)
 
         tooltip: JsonObject = {
             name: getattr(self, field)
@@ -1074,7 +1414,8 @@ class ChoroplethMap(BaseChart):
         Two mistakes draw no stripes and no message: patterns without a pattern
         column in the data, and a value of that column that has no pattern.
         Neither a missing column nor a missing value is checked while a loaded
-        map keeps its own patterns and pattern column. A value the column already
+        map keeps its own patterns and pattern column, or when rows and columns
+        are swapped or the first row is not read as column names. A value the column already
         held when these patterns were last saved is not checked either, so that
         removing a pattern works.
 
@@ -1105,6 +1446,9 @@ class ChoroplethMap(BaseChart):
                 )
             return
         if loaded and column == self._column_as_read:
+            return
+        # The data's column names are not Datawrapper's, so nothing can be checked.
+        if not self._first_row_names_columns():
             return
         frame = pd.DataFrame(self.data)
         if saved.get("map") and len(frame.columns) and column not in frame.columns:
@@ -1349,6 +1693,8 @@ class ChoroplethMap(BaseChart):
                 "hide_region_borders": visualize.get_bool("hide-region-borders"),
             }
         )
+        for field, setting in _OTHER_SETTINGS.items():
+            settings[field] = setting.read(visualize)
         init_data.update(drop_none(settings))
 
         scale = visualize.get_dict("colorscale")

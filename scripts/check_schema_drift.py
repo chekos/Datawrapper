@@ -136,21 +136,6 @@ NO_ANNOTATION_COLUMN = (
     "no sample stores it; only SplitBarChart models annotation column"
 )
 NO_EFFECT_ON_TABLE = "drawing it locally showed no effect on a table (#747)"
-NO_EFFECT_ON_MAP = "drawing it locally showed no effect on a choropleth map (#744)"
-# These change the picture, so they are candidates for a field in a later release.
-NO_MAP_FIELD_YET = (
-    "drawing it locally showed it changes the map; no field in 3.0.0, and a loaded "
-    "map keeps it (raw_metadata sets it)"
-)
-# The local drawing script draws no legends, so these rest on reading the code.
-NO_MAP_LEGEND_FIELD_YET = (
-    "Datawrapper's drawing code reads it to place the legend; no field in 3.0.0, "
-    "and a loaded map keeps it (raw_metadata sets it)"
-)
-HOVER_ONLY = (
-    "it acts when a reader points at the legend, which a still picture cannot show; "
-    "no field in 3.0.0, and a loaded map keeps it"
-)
 DECIDED: dict[tuple[str, str], str] = (
     {
         (
@@ -206,18 +191,6 @@ DECIDED: dict[tuple[str, str], str] = (
         ): "live check: no effect; kept per maintainer decision",
         ("DualAxisChart", "y-grid-label-align"): STORED_BY_SAMPLES,
         ("WaterfallChart", "highlighted-series"): STORED_BY_SAMPLES,
-        ("ChoroplethMap", "map-label-format"): NO_MAP_FIELD_YET,
-        ("ChoroplethMap", "avoid-label-overlap"): NO_MAP_FIELD_YET,
-        ("ChoroplethMap", "min-label-zoom"): NO_MAP_FIELD_YET,
-        ("ChoroplethMap", "legends.color.offsetX"): NO_MAP_LEGEND_FIELD_YET,
-        ("ChoroplethMap", "legends.color.offsetY"): NO_MAP_LEGEND_FIELD_YET,
-        ("ChoroplethMap", "legends.pattern.offsetX"): NO_MAP_LEGEND_FIELD_YET,
-        ("ChoroplethMap", "legends.pattern.offsetY"): NO_MAP_LEGEND_FIELD_YET,
-        ("ChoroplethMap", "legends.combined.orientation"): NO_MAP_LEGEND_FIELD_YET,
-        ("ChoroplethMap", "legends.color.interactive"): HOVER_ONLY,
-        ("ChoroplethMap", "legends.pattern.interactive"): HOVER_ONLY,
-        ("ChoroplethMap", "colorscale.palette"): NO_EFFECT_ON_MAP,
-        ("ChoroplethMap", "labels.max"): NO_EFFECT_ON_MAP,
         ("ChoroplethMap", "colorscale.customStops[0]"): (
             "the first item is always saved blank; MapColorScale.custom_stops "
             "holds the rest"
