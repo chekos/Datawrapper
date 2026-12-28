@@ -15,6 +15,7 @@ from .kept_settings import (
     read_one_of,
     read_share,
     read_text,
+    read_texts,
 )
 from .maps import (
     MapLegendPosition,
@@ -233,6 +234,65 @@ class MapClusterTooltip(SavedSection):
     migrated: bool | None = Field(
         default=None,
         description="Saved on one converted from an older form. No effect is known",
+    )
+
+
+class MapSearch(SavedSection):
+    """The box above a symbol map in which a reader looks for a place.
+
+    Give one to ``SymbolMap(search=...)``. It is shown unless you set
+    ``enabled=False``; a map with no saved search box has none. ``column`` is the
+    column of text the reader searches, the first one when not set. Giving
+    ``additional_columns`` to search too turns on ``search_additional``.
+    ``position`` is such as ``top-left`` or ``bottom-left``; one that starts with
+    ``bottom`` puts the box under the map. To change ``additional_columns``,
+    assign the whole list.
+
+    Examples:
+        >>> search = MapSearch(column="City", additional_columns=["State"])
+        >>> search.enabled, search.search_additional
+        (True, True)
+    """
+
+    _PARTNERS: ClassVar[dict[str, tuple[str, object]]] = {
+        "additional_columns": ("search_additional", True)
+    }
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "enabled": KeptSetting(read_flag, ("enabled",)),
+        "column": KeptSetting(read_text, ("columns", "main")),
+        "additional_columns": KeptSetting(read_texts, ("columns", "additional")),
+        "search_additional": KeptSetting(read_flag, ("searchAdditional",)),
+        "placeholder": KeptSetting(read_text, ("placeholder",)),
+        "position": KeptSetting(read_text, ("position",)),
+    }
+
+    #: Whether to show the search box
+    enabled: bool | None = Field(default=True, description="Whether to show it")
+
+    #: The column of text a reader searches
+    column: str | None = Field(
+        default=None, description="The column of text a reader searches"
+    )
+
+    #: Other columns to search
+    additional_columns: list[str] | None = Field(
+        default=None, description="Other columns to search"
+    )
+
+    #: Whether to search ``additional_columns``
+    search_additional: bool | None = Field(
+        default=None, description="Whether to search additional_columns"
+    )
+
+    #: The words shown in the empty box
+    placeholder: str | None = Field(
+        default=None, description="The words shown in the empty box"
+    )
+
+    #: Where the box sits
+    position: str | None = Field(
+        default=None, description="Where the box sits, such as top-left"
     )
 
 

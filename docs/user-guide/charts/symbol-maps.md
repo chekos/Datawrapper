@@ -186,6 +186,27 @@ chart = SymbolMap(
 )
 ```
 
+## Place names, inset map and search box
+
+`place_labels` puts names such as cities on the map, and `inset_map` a small map
+in a corner that shows where the map is. Both work as on
+[choropleth maps](choropleth-maps.md); a flat inset needs a cropped or zoomable
+map. `MapSearch` adds a box in which a reader looks for a place by a column of
+text.
+
+```python
+from datawrapper import MapInset, MapPlaceLabel, MapSearch, SymbolMap
+
+chart = SymbolMap(
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    place_labels=[MapPlaceLabel(text="Chicago", longitude=-87.63, latitude=41.88)],
+    inset_map=MapInset(kind="globe", position="top-right"),
+    search=MapSearch(column="city", placeholder="Find a city"),
+)
+```
+
 ## Maps made by older versions of Datawrapper
 
 A map saved long ago can still use settings Datawrapper has since renamed. It

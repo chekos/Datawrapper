@@ -383,3 +383,24 @@ def read_numbers(reader: SettingsReader, key: str) -> list[int | float] | None:
     numbers = [read_amount(SettingsReader({"item": item}), "item") for item in items]
     found = [number for number in numbers if number is not None]
     return found if len(found) == len(items) else None
+
+
+def read_texts(reader: SettingsReader, key: str) -> list[str] | None:
+    """Read a saved list of texts.
+
+    Args:
+        reader: The settings that hold the list.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        The texts, or ``None`` when the value is not a list of texts.
+
+    Examples:
+        >>> read_texts(SettingsReader({"a": ["x"], "b": [1]}), "b") is None
+        True
+    """
+    items = reader.get_list(key)
+    if items is None:
+        return None
+    texts = [item for item in items if isinstance(item, str)]
+    return texts if len(texts) == len(items) else None

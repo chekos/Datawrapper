@@ -35,6 +35,7 @@ from datawrapper import (
     MapPatternLegend,
     MapPatterns,
     MapPlaceLabel,
+    MapSearch,
     MapSizeLegend,
     MapSymbolStroke,
 )
@@ -295,6 +296,12 @@ CLASS_VALUE_OVERRIDES[("SymbolMap", "clustering")] = MapClustering(
 )
 CLASS_VALUE_OVERRIDES[("SymbolMap", "cluster_tooltip")] = MapClusterTooltip(
     sticky=True, title="A", body="B", migrated=True
+)
+CLASS_VALUE_OVERRIDES[("SymbolMap", "search")] = MapSearch(
+    column="a",
+    additional_columns=["b"],
+    placeholder="Find",
+    position="bottom-left",
 )
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",
