@@ -161,6 +161,30 @@ arrow = dw.ArrowMarker(
   takes `flow_weight` and `taper`, an `ArrowTaper`.
 - `gradient`, `bidirectional`, `opacity` and `curve` work on both.
 
+## The map key
+
+A `LocatorKey` explains the symbols. Each `LocatorKeyItem` has a `type`
+(`"point"`, `"line"`, `"area"`, `"arrow"` or `"none"`), a `text` and a `color`.
+
+```python
+import datawrapper as dw
+
+key = dw.LocatorKey(
+    enabled=True,
+    title="Legend",
+    items=[
+        dw.LocatorKeyItem(type="line", text="Route", color="#c71e1d"),
+        dw.LocatorKeyItem(type="area", text="Park", color="#15607a", fill_opacity=0.2),
+        dw.LocatorKeyItem(type="point", text="Stop", color="#333333"),
+    ],
+)
+chart = dw.LocatorMap(title="The march", key=key)
+```
+
+A point entry with no `icon` gets a circle, and an arrow entry with no `icon_name` a
+thin arrow. `custom_icons` lists `CustomIcon`
+shapes of your own for the editor to offer.
+
 ## Key settings
 
 - `view` is a `MapView`: `longitude`, `latitude`, `zoom`, `pitch` (tilt), `bearing`

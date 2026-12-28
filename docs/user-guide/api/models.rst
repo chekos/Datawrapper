@@ -643,6 +643,18 @@ For practical workflow guidance, examples, and migration notes, see the
    :members:
    :show-inheritance:
 
+.. autoclass:: datawrapper.CustomIcon
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.LocatorKey
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.LocatorKeyItem
+   :members:
+   :show-inheritance:
+
 .. autoclass:: datawrapper.OtherMarker
    :members:
    :show-inheritance:

@@ -75,6 +75,11 @@ from .models.arrow_markers import (
 )
 from .models.colors import ColorStop
 from .models.locator import MapLayers, MapView
+from .models.locator_key import (
+    CustomIcon,
+    LocatorKey,
+    LocatorKeyItem,
+)
 from .models.maps import (
     MapColorLegend,
     MapColorScale,
@@ -192,6 +197,7 @@ __all__ = (
     "ColumnFormatList",
     "ConnectorLine",
     "ConnectorLineType",
+    "CustomIcon",
     "CustomRangeMixin",
     "CustomTicksMixin",
     "DataChange",
@@ -220,6 +226,8 @@ __all__ = (
     "LineSymbol",
     "LineValueLabel",
     "LineWidth",
+    "LocatorKey",
+    "LocatorKeyItem",
     "LocatorMap",
     "Logo",
     "MapArrowStyle",

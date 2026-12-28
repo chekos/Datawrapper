@@ -41,6 +41,9 @@ from datawrapper import (
 )
 from datawrapper.charts import (
     AreaChart,
+    CustomIcon,
+    LocatorKey,
+    LocatorKeyItem,
     LocatorMap,
     MapLayers,
     MapView,
@@ -318,6 +321,23 @@ CLASS_VALUE_OVERRIDES[("LocatorMap", "view")] = MapView(
     longitude=10.0, latitude=59.9, zoom=8
 )
 CLASS_VALUE_OVERRIDES[("LocatorMap", "layers")] = MapLayers(roads=False)
+CLASS_VALUE_OVERRIDES[("LocatorMap", "key")] = LocatorKey(
+    enabled=True,
+    items=[
+        LocatorKeyItem(
+            id="k1",
+            type="line",
+            text="Route",
+            color="#000000",
+            pattern=False,
+            icon_text="",
+            stroke="none",
+            fill_opacity=1,
+            highlight=False,
+        )
+    ],
+)
+CLASS_VALUE_OVERRIDES[("LocatorMap", "custom_icons")] = [CustomIcon(id="a", path="M0z")]
 for _name in ("stored_markers", "highlighted_series", "highlighted_values"):
     CLASS_VALUE_OVERRIDES[("LocatorMap", _name)] = ["a"]
 for _name in ("ChoroplethMap", "SymbolMap"):
