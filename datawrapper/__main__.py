@@ -138,6 +138,72 @@ class Datawrapper:
             raise RateLimitError(response)
         raise FailedRequestError(response)
 
+    def _get_response(
+        self, url: str, params: dict[str, Any] | None = None, timeout: int = 15
+    ) -> r.Response:
+        """Make a GET request and hand back the answer unread.
+
+        Args:
+            url (str): The URL to request.
+            params (dict, optional): Parameters to pass to the request, by default None
+            timeout (int, optional): The timeout for the request in seconds, by default 15
+
+        Returns:
+            requests.Response: The successful response.
+
+        Raises:
+            RateLimitError: If the API responds with status 429.
+            FailedRequestError: If the API responds with any other error status.
+
+        Examples:
+            Needs an access token::
+
+                Datawrapper()._get_response("https://...")
+        """
+        # Set headers
+        headers = self._get_auth_header()
+        headers["accept"] = "*/*"
+
+        # Make the request
+        response = r.get(
+            url=url,
+            headers=headers,
+            params=params,
+            timeout=timeout,
+        )
+
+        # Check if the request was successful
+        if response.ok:
+            return response
+        logger.error(f"Get request failed with status code {response.status_code}.")
+        if response.status_code == 429:
+            raise RateLimitError(response)
+        raise FailedRequestError(response)
+
+    def _get_text(self, url: str) -> str:
+        """Fetch the body of a GET request as text, whatever its content type.
+
+        The body is read as UTF-8. ``requests`` would otherwise read a ``text/*``
+        answer with no charset as Latin-1 and garble names in other alphabets.
+
+        Args:
+            url (str): The URL to request.
+
+        Returns:
+            str: The body as it was sent.
+
+        Raises:
+            RateLimitError: If the API responds with status 429.
+            FailedRequestError: If the API responds with any other error status.
+            UnicodeDecodeError: If the body is not UTF-8.
+
+        Examples:
+            Needs an access token::
+
+                Datawrapper()._get_text("https://...")
+        """
+        return self._get_response(url).content.decode("utf-8-sig")
+
     def get(
         self, url: str, params: dict[str, Any] | None = None, timeout: int = 15
     ) -> ApiResponse:
@@ -155,33 +221,15 @@ class Datawrapper:
             RateLimitError: If the API responds with status 429.
             FailedRequestError: If the API responds with any other error status.
         """
-        # Set headers
-        headers = self._get_auth_header()
-        headers["accept"] = "*/*"
-
-        # Make the request
-        response = r.get(
-            url=url,
-            headers=headers,
-            params=params,
-            timeout=timeout,
-        )
-
-        # Check if the request was successful
-        if response.ok:
-            # Return the data as json if the mimetype is json
-            if "json" in response.headers["content-type"]:
-                return response.json()
-            # If it's a csv, read the text into a dataframe
-            if "text/csv" in response.headers["content-type"]:
-                return self._data_reader.read(response.text)
-            # Otherwise just return the content
-            return response.content
-        # If not, raise an exception
-        logger.error(f"Get request failed with status code {response.status_code}.")
-        if response.status_code == 429:
-            raise RateLimitError(response)
-        raise FailedRequestError(response)
+        response = self._get_response(url, params=params, timeout=timeout)
+        # Return the data as json if the mimetype is json
+        if "json" in response.headers["content-type"]:
+            return response.json()
+        # If it's a csv, read the text into a dataframe
+        if "text/csv" in response.headers["content-type"]:
+            return self._data_reader.read(response.text)
+        # Otherwise just return the content
+        return response.content
 
     def patch(
         self,

@@ -541,6 +541,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Loading a locator map with `get_chart()` or `BaseChart.get()` no longer reads its
+  markers as a CSV table, which gave an empty table, an error or a very long wait.
+  `chart.data` is now the text of the marker file (JSON), exactly as Datawrapper has
+  it, and `update()` uploads it only if you changed it (#922).
+
 - `update()` now removes what you take out of a chart you read or saved: an entry in a
   dictionary (such as one color, label or line), a column choice, or a setting set back to
   `None`. Before, Datawrapper kept the old value.

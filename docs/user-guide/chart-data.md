@@ -128,6 +128,26 @@ chart.data.empty  # True
 Set `chart.data` to your data and call `update()` to add it. Calling `update()` on a
 chart whose data is still empty leaves the data it has alone.
 
+## Locator maps
+
+A locator map has no table. Its data is a list of markers in JSON, so `chart.data` is
+the text of that file, as Datawrapper has it:
+
+```python
+import json
+
+chart = dw.get_chart("abc12")
+markers = json.loads(chart.data)["markers"]
+markers[0]["title"] = "New name"
+chart.data = json.dumps({"markers": markers})
+chart.update()
+```
+
+`update()` uploads the markers only if `chart.data` changed. To remove all of them,
+set it to `'{"markers": []}'`. A map with no markers yet may load with empty text.
+Keep `chart.data` as JSON text: a DataFrame would be uploaded as CSV, which is not a
+marker file.
+
 ## Reading data yourself
 
 The library does this with a small class, `ChartDataReader`. You can use it to read
