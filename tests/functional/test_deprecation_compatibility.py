@@ -16,7 +16,7 @@ def test_update_chart_warning_documents_compatibility_for_maps():
         with pytest.warns(DeprecationWarning) as warnings_record:
             client.update_chart(
                 "map123",
-                chart_type="locator-map",
+                chart_type="made-up-map",
                 metadata={"visualize": {"basemap": "world"}},
             )
 
@@ -29,14 +29,14 @@ def test_update_chart_warning_documents_compatibility_for_maps():
 def test_base_chart_accepts_unsupported_map_type_as_forward_compatible_shim():
     """BaseChart should support map types that lack a dedicated class."""
     chart = BaseChart(
-        chart_type="locator-map",
+        chart_type="made-up-map",
         title="Map example",
         custom={"source": "issue-522"},
     )
 
-    assert chart.chart_type == "locator-map"
+    assert chart.chart_type == "made-up-map"
     serialized = chart.serialize_model()
-    assert serialized["type"] == "locator-map"
+    assert serialized["type"] == "made-up-map"
     assert serialized["title"] == "Map example"
 
 
@@ -46,7 +46,7 @@ def test_base_chart_preserves_raw_metadata_for_unsupported_types():
         {
             "id": "map123",
             "title": "Map example",
-            "type": "locator-map",
+            "type": "made-up-map",
             "metadata": {
                 "visualize": {
                     "basemap": "usa-states",
@@ -67,7 +67,7 @@ def test_base_chart_preserves_raw_metadata_for_unsupported_types():
 @pytest.mark.parametrize("method_name", ["create", "update", "publish"])
 def test_base_chart_methods_do_not_emit_internal_legacy_warnings(method_name):
     """Object-oriented calls should not leak warnings from legacy client internals."""
-    chart = BaseChart(chart_type="locator-map", title="Map example")
+    chart = BaseChart(chart_type="made-up-map", title="Map example")
     chart._client = Datawrapper()
 
     if method_name == "create":
@@ -121,7 +121,7 @@ def test_base_chart_methods_do_not_emit_internal_legacy_warnings(method_name):
 
     mock_method.assert_called_once()
     sent = mock_method.call_args.kwargs
-    assert sent.get("chart_type", "locator-map") == "locator-map"
+    assert sent.get("chart_type", "made-up-map") == "made-up-map"
     assert sent.get("title", "Map example") == "Map example"
     if method_name != "create":
         assert sent["chart_id"] == "map123"

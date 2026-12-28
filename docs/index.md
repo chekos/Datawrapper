@@ -42,6 +42,7 @@ user-guide/charts/split-bar-charts.md
 user-guide/charts/grouped-column-charts.md
 user-guide/charts/pie-charts.md
 user-guide/charts/line-charts.md
+user-guide/charts/locator-maps.md
 user-guide/charts/multiple-column-charts.md
 user-guide/charts/multiple-donut-charts.md
 user-guide/charts/multiple-line-charts.md

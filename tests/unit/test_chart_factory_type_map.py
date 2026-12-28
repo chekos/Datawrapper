@@ -32,6 +32,6 @@ def test_known_type_returns_its_class(served_type, chart_type, expected):
 
 def test_unknown_type_falls_back_to_base_chart_with_warning(served_type):
     """A type without its own class warns and falls back to BaseChart."""
-    served_type["type"] = "locator-map"
-    with pytest.warns(UserWarning, match="locator-map"):
+    served_type["type"] = "made-up-map"
+    with pytest.warns(UserWarning, match="made-up-map"):
         assert get_chart("abc12", access_token="t") is BaseChart

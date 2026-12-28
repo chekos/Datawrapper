@@ -1,0 +1,207 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "daten.berlin.de",
+            "source-url": "https://daten.berlin.de/datensaetze/weihnachtsm%C3%A4rkte",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  13.4057420642,
+                  52.655194938
+                ],
+                "left": [
+                  13.0889000763,
+                  52.5088397437
+                ],
+                "right": [
+                  13.722584052,
+                  52.5088397437
+                ],
+                "bottom": [
+                  13.4057420642,
+                  52.3619955591
+                ]
+              },
+              "bbox": [
+                [
+                  13.035796276907604,
+                  52.32610123067127
+                ],
+                [
+                  13.789215861748431,
+                  52.6747651474798
+                ]
+              ],
+              "zoom": 9.3788363479,
+              "pitch": 0,
+              "center": [
+                13.4057420642,
+                52.5088397437
+              ],
+              "height": 76,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 0
+            },
+            "scale": false,
+            "style": "dw-white",
+            "locked": true,
+            "compass": false,
+            "miniMap": {
+              "opt": "boundary",
+              "size": 160,
+              "color": "#ffffff",
+              "label": "Germany",
+              "bounds": {
+                "bbox": "{\"type\":\"Polygon\",\"coordinates\":[[[5.86631528756038,47.2701113740907],[5.86631528756038,55.0991609780864],[15.0419318856165,55.0991609780864],[15.0419318856165,47.2701113740907],[5.86631528756038,47.2701113740907]]]}",
+                "name": "Deutschland",
+                "bbox2": [
+                  5.86631528756038,
+                  47.2701113740907,
+                  15.0419318856165,
+                  55.0991609780864
+                ],
+                "label": "Germany",
+                "level": 0,
+                "osm_id": 51477,
+                "name_de": "Deutschland",
+                "name_en": "Germany",
+                "min_zoom": 1,
+                "land_area": "",
+                "localname": "",
+                "parent_id": 0,
+                "admin_level": 2
+              },
+              "enabled": true,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "top-right"
+            },
+            "mapLabel": false,
+            "highlight": {
+              "color": "#dddddd",
+              "region": {
+                "bbox": "{\"type\":\"Polygon\",\"coordinates\":[[[13.0883499783011,52.3382599733598],[13.0883499783011,52.6755099546788],[13.761159981621,52.6755099546788],[13.761159981621,52.3382599733598],[13.0883499783011,52.3382599733598]]]}",
+                "name": "Berlin",
+                "bbox2": [
+                  13.0883499783011,
+                  52.3382599733598,
+                  13.761159981621,
+                  52.6755099546788
+                ],
+                "label": "Berlin",
+                "level": 0,
+                "osm_id": 62422,
+                "name_de": "Berlin",
+                "name_en": "Berlin",
+                "min_zoom": 5,
+                "land_area": "",
+                "parent_id": 51477,
+                "admin_level": 4
+              },
+              "stroke": "#cfe5ea",
+              "enabled": true
+            },
+            "scaleUnit": "metric",
+            "projection": "mercator",
+            "visibility": {
+              "green": false,
+              "roads": true,
+              "urban": false,
+              "water": false,
+              "building": true,
+              "glaciers": false,
+              "mountains": false,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": false
+            },
+            "searchPlace": "",
+            "importMarkers": true,
+            "defaultMapSize": 588,
+            "highlightRegion": true
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 588,
+            "embed-height": 516,
+            "blocks": {},
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Berlin Christmas markets, 2019\" aria-label=\"Locator map\" id=\"datawrapper-chart-qfxhN\" src=\"https://datawrapper.dwcdn.net/qfxhN/5/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"516\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Berlin Christmas markets, 2019\" aria-label=\"Locator map\" id=\"datawrapper-chart-qfxhN\" src=\"https://datawrapper.dwcdn.net/qfxhN/5/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"588\" height=\"516\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:516px\" id=\"datawrapper-vis-qfxhN\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/qfxhN/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-qfxhN\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/qfxhN/full.png\" alt=\"Berlin Christmas markets, 2019 (Locator map)\" /></noscript></div>"
+            },
+            "embed-heights": {
+              "100": 615,
+              "200": 540,
+              "300": 540,
+              "400": 515,
+              "500": 515,
+              "700": 515,
+              "800": 515,
+              "900": 515,
+              "1000": 515
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Berlin Christmas markets, 2019",
+        "publicId": "qfxhN",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "qfxhN",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2026-07-02T08:56:49.000Z",
+        "publicVersion": 5,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2019-11-19T14:28:04.000Z",
+        "lastModifiedAt": "2026-07-02T08:59:28.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

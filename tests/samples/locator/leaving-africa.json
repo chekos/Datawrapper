@@ -1,0 +1,154 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "National Geographic",
+            "source-url": "https://education.nationalgeographic.org/resource/global-human-journey/",
+            "intro": "Around 60,000 years ago, groups of modern humans started leaving Africa. Here's where they went.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  -142.8888206322,
+                  87.3032835619
+                ],
+                "left": [
+                  -36.5870224141,
+                  5.8278201692
+                ],
+                "right": [
+                  110.8093811496,
+                  5.8278201692
+                ],
+                "bottom": [
+                  37.1111793677,
+                  -52.7321951209
+                ]
+              },
+              "zoom": 2.2581476441,
+              "pitch": 0,
+              "center": [
+                37.1111793678,
+                19.9822606586
+              ],
+              "height": 102.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 0
+            },
+            "scale": false,
+            "style": "dw-light",
+            "locked": false,
+            "compass": false,
+            "miniMap": {
+              "opt": "globe",
+              "size": 165,
+              "label": "",
+              "bounds": {
+                "name": "",
+                "label": "",
+                "localname": "",
+                "admin_level": 100
+              },
+              "enabled": false,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "bottom-right"
+            },
+            "mapLabel": false,
+            "scaleUnit": "metric",
+            "projection": "globe",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": true,
+              "water": true,
+              "building": true,
+              "glaciers": false,
+              "mountains": false,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": false
+            },
+            "defaultMapSize": 550,
+            "highlightRegion": false
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 320,
+            "embed-height": 459,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Leaving Africa\" aria-label=\"Locator map\" id=\"datawrapper-chart-Z6As1\" src=\"https://datawrapper.dwcdn.net/Z6As1/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"459\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Leaving Africa\" aria-label=\"Locator map\" id=\"datawrapper-chart-Z6As1\" src=\"https://datawrapper.dwcdn.net/Z6As1/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"320\" height=\"459\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:459px\" id=\"datawrapper-vis-Z6As1\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Z6As1/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Z6As1\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Z6As1/full.png\" alt=\"Leaving Africa (Locator map)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Leaving Africa",
+        "publicId": "Z6As1",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "Z6As1",
+        "type": "locator-map",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-09-21T08:11:50.000Z",
+        "lastModifiedAt": "2026-09-21T08:11:51.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

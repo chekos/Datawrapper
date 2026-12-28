@@ -1225,6 +1225,226 @@
       }
     },
     {
+      "path": "locator/amsterdam-sights.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Nrrfx/3/",
+      "version": 3,
+      "captured": "2026-12-28",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 35,
+        "key_settings": []
+      },
+      "markers": {
+        "point": 4
+      }
+    },
+    {
+      "path": "locator/belgium.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/GuWz7/9/",
+      "version": 9,
+      "captured": "2026-12-28",
+      "rows": 10,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 76,
+        "key_settings": []
+      },
+      "markers": {
+        "area": 3,
+        "point": 7
+      }
+    },
+    {
+      "path": "locator/berlin-christmas-markets.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/qfxhN/5/",
+      "version": 5,
+      "captured": "2026-12-28",
+      "rows": 98,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 65,
+        "key_settings": []
+      },
+      "markers": {
+        "area": 2,
+        "point": 96
+      }
+    },
+    {
+      "path": "locator/berlin-street-trees.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/6qH7X/3/",
+      "version": 3,
+      "captured": "2026-12-28",
+      "rows": 34,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 121,
+        "key_settings": []
+      },
+      "markers": {
+        "area": 1,
+        "line": 16,
+        "point": 17
+      }
+    },
+    {
+      "path": "locator/camp-fire.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/LNHJM/10/",
+      "version": 10,
+      "captured": "2026-12-28",
+      "rows": 9,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 61,
+        "key_settings": []
+      },
+      "markers": {
+        "area": 5,
+        "point": 4
+      }
+    },
+    {
+      "path": "locator/circles.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/ILayA/2/",
+      "version": 2,
+      "captured": "2026-12-28",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 46,
+        "key_settings": []
+      },
+      "markers": {
+        "area": 3
+      }
+    },
+    {
+      "path": "locator/hong-kong-money.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/tkWU2/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 43,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 35,
+        "key_settings": []
+      },
+      "markers": {
+        "area": 10,
+        "arrow": 15,
+        "group": 4,
+        "point": 14
+      }
+    },
+    {
+      "path": "locator/leaving-africa.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/Z6As1/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 10,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 31,
+        "key_settings": []
+      },
+      "markers": {
+        "arrow": 5,
+        "point": 5
+      }
+    },
+    {
+      "path": "locator/liechtenstein-to-trento.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/uWA40/3/",
+      "version": 3,
+      "captured": "2026-12-28",
+      "rows": 3,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 45,
+        "key_settings": []
+      },
+      "markers": {
+        "line": 1,
+        "point": 2
+      }
+    },
+    {
+      "path": "locator/los-angeles-population.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/bjzQW/6/",
+      "version": 6,
+      "captured": "2026-12-28",
+      "rows": 19,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 29,
+        "key_settings": []
+      },
+      "markers": {
+        "area": 9,
+        "point": 10
+      }
+    },
+    {
+      "path": "locator/mount-yotei.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/h3yJ1/1/",
+      "version": 1,
+      "captured": "2026-12-28",
+      "rows": 4,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 57,
+        "key_settings": []
+      },
+      "markers": {
+        "point": 4
+      }
+    },
+    {
       "path": "multiple_column/jobs.json",
       "type": "multiple-columns",
       "source": "Copy of a Datawrapper published example",

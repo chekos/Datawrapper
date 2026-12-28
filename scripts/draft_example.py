@@ -415,7 +415,7 @@ class DraftWriter:
             None.
 
         Raises:
-            DraftError: If there is no such sample.
+            DraftError: If there is no such sample, or it has no table.
 
         Example:
             >>> DraftWriter("bar/happiness-scores").name
@@ -424,6 +424,11 @@ class DraftWriter:
         folder, _, name = key.partition("/")
         if folder not in SAMPLE_CLASSES or name not in sample_names(folder):
             raise DraftError(f"there is no sample {key!r} (use folder/name)")
+        if not (SAMPLES_DIR / f"{key}.csv").exists():
+            raise DraftError(
+                f"{key} has no table (a locator map has markers); write its example "
+                "by hand"
+            )
         self.key = key
         self.folder = folder
         self.name = name

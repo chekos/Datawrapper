@@ -99,7 +99,7 @@ FAMILIES: dict[str, tuple[str, ...]] = {
         "ElectionDonutChart",
     ),
     "Tables": ("TableChart",),
-    "Maps": ("ChoroplethMap", "SymbolMap"),
+    "Maps": ("ChoroplethMap", "SymbolMap", "LocatorMap"),
 }
 """Gallery groups in the order they are shown, with the chart classes in each."""
 

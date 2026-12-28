@@ -43,7 +43,7 @@ those methods' warnings so people using the chart classes never see them.
 
 The chart classes are `AreaChart`, `ArrowChart`, `BarChart`, `BulletBarChart`,
 `ChoroplethMap`, `SymbolMap`, `ColumnChart`, `DonutChart`, `DotPlot`, `DualAxisChart`, `ElectionDonutChart`,
-`GroupedBarChart`, `GroupedColumnChart`, `LineChart`, `MultipleColumnChart`,
+`GroupedBarChart`, `GroupedColumnChart`, `LineChart`, `LocatorMap`, `MultipleColumnChart`,
 `MultipleDonutChart`, `MultipleLineChart`, `MultiplePieChart`, `PieChart`,
 `RangePlot`, `ScatterPlot`, `SplitBarChart`, `StackedBarChart`,
 `StackedColumnChart`, `TableChart` and `WaterfallChart`.

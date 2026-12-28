@@ -1,0 +1,159 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  4.8904943826,
+                  52.3790339755
+                ],
+                "left": [
+                  4.8600892718,
+                  52.3671421535
+                ],
+                "right": [
+                  4.9208994934,
+                  52.3671421535
+                ],
+                "bottom": [
+                  4.8904943826,
+                  52.3552471295
+                ]
+              },
+              "zoom": 12.760214129,
+              "pitch": 0,
+              "center": [
+                4.8904943826,
+                52.3671421535
+              ],
+              "height": 64,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 0
+            },
+            "scale": false,
+            "style": "dw-white-invert",
+            "locked": false,
+            "compass": false,
+            "miniMap": {
+              "opt": "globe",
+              "size": 165,
+              "color": "#ffffff",
+              "label": "",
+              "bounds": {
+                "id": -1,
+                "name": "",
+                "label": "",
+                "localname": "",
+                "admin_level": 100
+              },
+              "enabled": false,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "bottom-right"
+            },
+            "mapLabel": true,
+            "scaleUnit": "metric",
+            "projection": "mercator",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": true,
+              "water": true,
+              "building": true,
+              "glaciers": false,
+              "mountains": false,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": true
+            },
+            "searchPlace": "",
+            "defaultMapSize": 756,
+            "highlightRegion": false
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 446,
+            "blocks": {},
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Amsterdam Sightseeing\" aria-label=\"Locator map\" id=\"datawrapper-chart-Nrrfx\" src=\"https://datawrapper.dwcdn.net/Nrrfx/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Amsterdam Sightseeing\" aria-label=\"Locator map\" id=\"datawrapper-chart-Nrrfx\" src=\"https://datawrapper.dwcdn.net/Nrrfx/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-Nrrfx\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/Nrrfx/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-Nrrfx\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/Nrrfx/full.png\" alt=\"Amsterdam Sightseeing (Locator map)\" /></noscript></div>"
+            },
+            "embed-heights": {
+              "100": 621,
+              "200": 571,
+              "300": 546,
+              "400": 546,
+              "500": 546,
+              "700": 546,
+              "800": 546,
+              "900": 546,
+              "1000": 546
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "Amsterdam Sightseeing",
+        "publicId": "Nrrfx",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "Nrrfx",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2019-02-12T15:22:15.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2018-12-06T11:34:46.000Z",
+        "lastModifiedAt": "2026-06-02T11:12:08.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

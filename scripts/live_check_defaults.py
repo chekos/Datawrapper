@@ -73,7 +73,9 @@ def default_csv(entry: ChartEntry) -> Path:
     Raises:
         live_harness.LiveError: If the class has no sample data.
     """
-    files = sorted(entry.sample_dir.glob("*.csv"))
+    files = sorted(entry.sample_dir.glob("*.csv")) or sorted(
+        entry.sample_dir.glob("*.markers")
+    )
     if not files:
         raise live_harness.LiveError(f"No sample .csv for {entry.name}. Pass --csv.")
     return files[0]
@@ -104,15 +106,18 @@ def library_defaults(
 
     Args:
         entry: The registry entry.
-        csv: The data as text (comma or tab separated).
+        csv: The data as text (comma or tab separated). A locator map's marker
+            file is not read: its settings do not depend on it.
 
     Returns:
         The ``visualize`` settings and the ``axes`` settings (empty if none).
     """
     from io import StringIO
 
-    frame = pd.read_csv(StringIO(csv), sep=None, engine="python")
-    metadata = entry.chart_class(title="defaults check", data=frame).serialize_model()[
+    table = {}
+    if entry.chart_type not in entry.chart_class.text_data_chart_types:
+        table["data"] = pd.read_csv(StringIO(csv), sep=None, engine="python")
+    metadata = entry.chart_class(title="defaults check", **table).serialize_model()[
         "metadata"
     ]
     return dict(metadata.get("visualize") or {}), dict(metadata.get("axes") or {})
@@ -194,6 +199,8 @@ def run(
     """
     visualize, axes = library_defaults(entry, csv)
     chart_id = live.create_chart(entry.chart_type, csv, label=f"{entry.name} defaults")
+    if entry.chart_type in entry.chart_class.text_data_chart_types:
+        live.patch_metadata(chart_id, "data", {"json": True})
     picture_a = live.render_hash(chart_id)
     if visualize:
         live.set_visualize(chart_id, visualize)
@@ -206,6 +213,8 @@ def run(
     second = live.create_chart(
         entry.chart_type, csv, label=f"{entry.name} defaults walk"
     )
+    if entry.chart_type in entry.chart_class.text_data_chart_types:
+        live.patch_metadata(second, "data", {"json": True})
 
     def apply(setting: Setting) -> None:
         section, key = setting

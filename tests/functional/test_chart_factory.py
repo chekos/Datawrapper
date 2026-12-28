@@ -832,16 +832,15 @@ def test_get_chart_symbol_map():
     assert (result.latitude_column, result.longitude_column) == ("a", "b")
 
 
-def test_get_chart_locator_map_falls_back_to_base_chart():
-    """Locator maps have no dedicated class and must not raise a type mismatch."""
+def test_get_chart_unknown_type_falls_back_to_base_chart():
+    """A type with no dedicated class must not raise a type mismatch."""
     chart_metadata = {
         "id": "split123",
-        "type": "locator-map",
+        "type": "made-up-map",
         "title": "A map",
         "metadata": {"visualize": {}},
     }
-    mock_client = _mock_api_client(chart_metadata, "")
-    mock_client._get_text.return_value = '{"markers": []}'
+    mock_client = _mock_api_client(chart_metadata, "a,b\n1,2\n")
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -851,8 +850,8 @@ def test_get_chart_locator_map_falls_back_to_base_chart():
         result = get_chart(chart_id="split123", access_token="test-token")
 
     assert type(result) is BaseChart
-    assert result.chart_type == "locator-map"
-    assert result.data == '{"markers": []}'
+    assert result.chart_type == "made-up-map"
+    assert list(result.data.columns) == ["a", "b"]
 
 
 def test_get_chart_multiple_donut_chart():

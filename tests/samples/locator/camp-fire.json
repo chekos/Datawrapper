@@ -1,0 +1,202 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "USGS Wildfire Hazards",
+            "source-url": "https://rmgsc.cr.usgs.gov/outgoing/GeoMAC/current_year_fire_data/California/Camp/",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/LNHJM",
+              "auto": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  -121.37945913173364,
+                  39.82586996163516
+                ],
+                "left": [
+                  -121.66497315454714,
+                  39.84839223957579
+                ],
+                "right": [
+                  -121.40015281974588,
+                  39.60566484889705
+                ],
+                "bottom": [
+                  -121.68566684255966,
+                  39.62825916269835
+                ]
+              },
+              "bbox": [
+                -121.55573991772124,
+                39.48010519676998,
+                -121.50938605657322,
+                39.97328359489307
+              ],
+              "zoom": 10,
+              "pitch": 0,
+              "center": [
+                -121.53256298714734,
+                39.72713535967344
+              ],
+              "height": 97,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 50
+            },
+            "scale": true,
+            "style": "dw-light",
+            "locked": true,
+            "upload": {
+              "maxSize": 2000000,
+              "maxMarkers": 100
+            },
+            "compass": true,
+            "miniMap": {
+              "opt": "boundary",
+              "size": 215,
+              "color": "#ffffff",
+              "label": "\n  California  ",
+              "bounds": {
+                "bbox": "{\"type\":\"Polygon\",\"coordinates\":[[[-124.482003074096,32.529523534486],[-124.482003074096,42.0094989390749],[-114.130781640611,42.0094989390749],[-114.130781640611,32.529523534486],[-124.482003074096,32.529523534486]]]}",
+                "name": "California",
+                "bbox2": [
+                  -124.482003074096,
+                  32.529523534486,
+                  -114.130781640611,
+                  42.0094989390749
+                ],
+                "label": "California",
+                "level": 0,
+                "osm_id": 165475,
+                "name_de": "Kalifornien",
+                "name_en": "California",
+                "min_zoom": 1,
+                "land_area": "",
+                "localname": "",
+                "parent_id": 148838,
+                "admin_level": 4
+              },
+              "enabled": true,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "top-right"
+            },
+            "mapLabel": false,
+            "scaleUnit": "metric",
+            "projection": "mercator",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": true,
+              "water": true,
+              "building": true,
+              "glaciers": false,
+              "mountains": true,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": true
+            },
+            "searchPlace": "",
+            "importMarkers": true,
+            "defaultMapSize": 672,
+            "highlightRegion": false,
+            "maxMountainsPitch": 20
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 672,
+            "embed-height": 746,
+            "blocks": {
+              "embed": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 178,
+              "height": 198,
+              "include": "full",
+              "visible": true,
+              "colorMode": "rgb",
+              "restrictCustomExport": false
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"In less than 12 hours, the Camp Fire in California has burned nearly 55,000 acres\" aria-label=\"Locator map\" id=\"datawrapper-chart-LNHJM\" src=\"https://datawrapper.dwcdn.net/LNHJM/10/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"In less than 12 hours, the Camp Fire in California has burned nearly 55,000 acres\" aria-label=\"Locator map\" id=\"datawrapper-chart-LNHJM\" src=\"https://datawrapper.dwcdn.net/LNHJM/10/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"\" height=\"\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:px\" id=\"datawrapper-vis-LNHJM\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/LNHJM/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-LNHJM\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/LNHJM/full.png\" alt=\"In less than 12 hours, the Camp Fire in California has burned nearly 55,000 acres (Locator map)\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "embed-heights": {
+              "100": 970,
+              "200": 820,
+              "300": 770,
+              "400": 770,
+              "500": 745,
+              "700": 745,
+              "800": 720,
+              "900": 720,
+              "1000": 720
+            },
+            "force-attribution": false
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "chart-description": ""
+          }
+        },
+        "title": "In less than 12 hours, the Camp Fire in California has burned nearly 55,000 acres",
+        "publicId": "LNHJM",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "LNHJM",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2025-01-30T09:51:11.000Z",
+        "publicVersion": 10,
+        "forkable": true,
+        "isFork": false,
+        "createdAt": "2018-11-29T10:04:02.000Z",
+        "lastModifiedAt": "2026-06-05T05:59:25.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

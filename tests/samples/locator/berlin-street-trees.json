@@ -1,0 +1,296 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "Geofabrik GmbH, OSM Mitwirkende | Data: ODbL 1.0",
+            "source-url": "http://interactive.zeit.de/german-streetnames/",
+            "intro": "",
+            "byline": "Aya Tanikawa",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": true
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "auto": true
+            },
+            "key": {
+              "items": [
+                {
+                  "id": "1c1c1c1c1c",
+                  "icon": {
+                    "id": "circle-out-1",
+                    "path": "M1000 350a500 500 0 0 0-500-500 500 500 0 0 0-500 500 500 500 0 0 0 500 500 500 500 0 0 0 500-500z",
+                    "scale": 1.3,
+                    "width": 1000,
+                    "height": 700,
+                    "outline": 1,
+                    "horiz-adv-x": 1000
+                  },
+                  "text": "Tree Quater (Baumviertel) ",
+                  "type": "point",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#333333",
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "#fff"
+                },
+                {
+                  "id": 7,
+                  "text": "Linden (Linde) <br>53 streets, 40km ",
+                  "type": "line",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#ffee5f",
+                  "strokeWidth": 3,
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "",
+                  "strokeDasharray": "none"
+                },
+                {
+                  "id": 4,
+                  "text": "Birch (Birke) <br> 49 streets, 25km ",
+                  "type": "line",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#377eb8",
+                  "strokeWidth": 3,
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "",
+                  "strokeDasharray": "none"
+                },
+                {
+                  "id": 5,
+                  "text": "Oak (Eiche) <br> 26 streets, 23km",
+                  "type": "line",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#a65628",
+                  "strokeWidth": 3,
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "",
+                  "strokeDasharray": "none"
+                },
+                {
+                  "id": 6,
+                  "text": "Maple (Ahorn) <br> 21 streets,12km",
+                  "type": "line",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#e41a1c",
+                  "strokeWidth": 3,
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "",
+                  "strokeDasharray": "none"
+                },
+                {
+                  "id": 1,
+                  "text": "Chestnut (Kastanie) <br> 20 streets, 13km",
+                  "type": "line",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#ff7f00",
+                  "strokeWidth": 3,
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "",
+                  "strokeDasharray": "none"
+                },
+                {
+                  "id": 2,
+                  "text": "Ash (Esche)  <br>17 streets, 7.9km",
+                  "type": "line",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#984ea3",
+                  "strokeWidth": 3,
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "",
+                  "strokeDasharray": "none"
+                },
+                {
+                  "id": 9,
+                  "text": "Poplar (Pappel) <br> 12 streets, 5.3km",
+                  "type": "line",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#f781bf",
+                  "strokeWidth": 3,
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "",
+                  "strokeDasharray": "none"
+                },
+                {
+                  "id": 3,
+                  "text": "Others <br> (Street count: Hazel: 9, Pine: 9, Prunes: 8, Elm: 7, Plane: 5, Black locust: 3, Hornbeam: 2, Whitebeam: 1) ",
+                  "type": "line",
+                  "stroke": "null",
+                  "fillOpacity": 1,
+                  "markerColor": "#4daf4a",
+                  "strokeWidth": 3,
+                  "markerSymbol": "",
+                  "markerPattern": false,
+                  "markerTextColor": "",
+                  "strokeDasharray": "none"
+                }
+              ],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  13.4209165335,
+                  52.6902197154
+                ],
+                "left": [
+                  13.0837522554,
+                  52.518110678
+                ],
+                "right": [
+                  13.7580808116,
+                  52.518110678
+                ],
+                "bottom": [
+                  13.4209165335,
+                  52.3453247901
+                ]
+              },
+              "bbox": [
+                13.030611274266704,
+                52.29361234192413,
+                13.806033331151752,
+                52.68993138821651
+              ],
+              "zoom": 9.2891481881,
+              "pitch": 0,
+              "center": [
+                13.4209165335,
+                52.518110678
+              ],
+              "height": 84,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 0
+            },
+            "scale": true,
+            "style": "dw-white",
+            "locked": true,
+            "upload": {
+              "maxSize": 2000000,
+              "maxMarkers": 100
+            },
+            "compass": true,
+            "miniMap": {
+              "opt": "globe",
+              "size": 165,
+              "label": "",
+              "bounds": {
+                "id": -1,
+                "name": "",
+                "label": "",
+                "localname": "",
+                "admin_level": 100
+              },
+              "enabled": false,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "bottom-right"
+            },
+            "mapLabel": false,
+            "addRegion": true,
+            "scaleUnit": "metric",
+            "projection": "mercator",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": false,
+              "water": false,
+              "building": false,
+              "glaciers": false,
+              "mountains": false,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": false
+            },
+            "searchPlace": "",
+            "importMarkers": true,
+            "defaultMapSize": 766,
+            "highlightRegion": true,
+            "maxMountainsPitch": 20
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 696,
+            "embed-height": 618,
+            "blocks": {
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Where are all the sTREEts ??  in Berlin?\" aria-label=\"Locator map\" id=\"datawrapper-chart-6qH7X\" src=\"https://datawrapper.dwcdn.net/6qH7X/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"618\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Where are all the sTREEts ??  in Berlin?\" aria-label=\"Locator map\" id=\"datawrapper-chart-6qH7X\" src=\"https://datawrapper.dwcdn.net/6qH7X/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"696\" height=\"618\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:618px\" id=\"datawrapper-vis-6qH7X\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/6qH7X/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-6qH7X\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/6qH7X/full.png\" alt=\"Locator map\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "tags": "",
+            "poll-label": "",
+            "chart-description": ""
+          }
+        },
+        "title": "Where are all the s<b style=\"color:#879b89;\">TREE</b>ts ??  in Berlin? ",
+        "publicId": "6qH7X",
+        "language": "en-GB",
+        "theme": "datawrapper",
+        "id": "6qH7X",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2026-03-25T09:29:21.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2021-11-25T11:54:23.000Z",
+        "lastModifiedAt": "2026-07-02T10:22:27.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

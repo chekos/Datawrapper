@@ -188,6 +188,7 @@ LIBRARY_ONLY_COUNTS = {
     "TableChart": 4,
     "ChoroplethMap": 4,
     "SymbolMap": 4,
+    "LocatorMap": 4,
 }
 
 

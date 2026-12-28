@@ -1,0 +1,218 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [
+                {
+                  "id": "1c1c1c1c1c",
+                  "icon": {
+                    "id": "square",
+                    "path": "M0 850h1000v-1000h-1000z",
+                    "scale": 0.75,
+                    "horiz-adv-x": 1000
+                  },
+                  "text": "Everything pink is <b>Belgium</b>. Although you can't tell, it's an island of Belgium  isolated <b> inside of the Netherlands<b>",
+                  "markerColor": "#ffcbd3",
+                  "markerSymbol": "",
+                  "markerTextColor": "#fff"
+                },
+                {
+                  "id": 1,
+                  "icon": {
+                    "id": "square",
+                    "path": "M0 850h1000v-1000h-1000z",
+                    "scale": 0.75,
+                    "horiz-adv-x": 1000
+                  },
+                  "text": "And all the grey is the <b>Netherlands</b>. Yep, even those little squares <i>inside</i> of the pink!",
+                  "markerColor": "#f5f6f5",
+                  "markerSymbol": "",
+                  "markerTextColor": "#000"
+                },
+                {
+                  "id": 2,
+                  "icon": {
+                    "id": "circle",
+                    "path": "M857 350q0-117-57-215t-156-156-215-58-216 58-155 156-58 215 58 215 155 156 216 58 215-58 156-156 57-215z",
+                    "scale": 0.75,
+                    "horiz-adv-x": 857.1
+                  },
+                  "text": "Here we see a small Dutch enclave within the Belgian encave. Notice how the borders pass <b>through</b> one building!",
+                  "markerColor": "#000000",
+                  "markerSymbol": "",
+                  "markerTextColor": "#000"
+                }
+              ],
+              "style": "grid",
+              "title": "So what's going on here?",
+              "enabled": true,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "zoom": 16.775935735211526,
+              "pitch": 60,
+              "center": [
+                4.931634514275515,
+                51.43964634288315
+              ],
+              "height": 40,
+              "bearing": -60
+            },
+            "scale": false,
+            "style": "dw-white",
+            "locked": false,
+            "upload": {
+              "maxSize": 2000000,
+              "maxMarkers": 100
+            },
+            "compass": false,
+            "miniMap": {
+              "opt": "boundary",
+              "size": 143,
+              "color": "#ffffff",
+              "label": "Nether-\nlands",
+              "bounds": {
+                "bbox": "{\"type\":\"Polygon\",\"coordinates\":[[[-70.2695876473917,11.7769999695193],[-70.2695876473917,53.7253320954111],[7.22749847673677,53.7253320954111],[7.22749847673677,11.7769999695193],[-70.2695876473917,11.7769999695193]]]}",
+                "name": "Nederland",
+                "bbox2": [
+                  2.92,
+                  50.96,
+                  7.43,
+                  53.85
+                ],
+                "label": "Niederlande",
+                "level": 0,
+                "osm_id": 2323309,
+                "name_de": "Niederlande",
+                "name_en": "The Netherlands",
+                "min_zoom": 0,
+                "land_area": "",
+                "localname": "",
+                "parent_id": 0,
+                "admin_level": 2
+              },
+              "enabled": false,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "top-right"
+            },
+            "mapLabel": false,
+            "highlight": {
+              "color": "#ffcbd3",
+              "region": {
+                "bbox": "{\"type\":\"Polygon\",\"coordinates\":[[[2.38891369304099,49.4969820492554],[2.38891369304099,51.5516666402878],[6.40809694972006,51.5516666402878],[6.40809694972006,49.4969820492554],[2.38891369304099,49.4969820492554]]]}",
+                "name": "BelgiÃ« / Belgique / Belgien",
+                "bbox2": [
+                  2.38891369304099,
+                  49.4969820492554,
+                  6.40809694972006,
+                  51.5516666402878
+                ],
+                "label": "Belgium",
+                "level": 0,
+                "osm_id": 52411,
+                "name_de": "Belgien",
+                "name_en": "Belgium",
+                "min_zoom": 2,
+                "land_area": "",
+                "parent_id": 0,
+                "admin_level": 2
+              },
+              "stroke": "#222222",
+              "enabled": true
+            },
+            "scaleUnit": "metric",
+            "visibility": {
+              "green": false,
+              "roads": false,
+              "urban": false,
+              "water": false,
+              "building": false,
+              "glaciers": false,
+              "mountains": false,
+              "building3d": true,
+              "boundary_state": false,
+              "boundary_country": false
+            },
+            "searchPlace": "",
+            "importMarkers": false,
+            "defaultMapSize": 600,
+            "maxMountainsPitch": 20
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 369,
+            "blocks": {},
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"\" aria-label=\"Locator map\" id=\"datawrapper-chart-GuWz7\" src=\"https://datawrapper.dwcdn.net/GuWz7/9/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"369\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"\" aria-label=\"Locator map\" id=\"datawrapper-chart-GuWz7\" src=\"https://datawrapper.dwcdn.net/GuWz7/9/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"369\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:369px\" id=\"datawrapper-vis-GuWz7\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/GuWz7/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-GuWz7\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/GuWz7/full.png\" alt=\"Locator map\" /></noscript></div>"
+            },
+            "embed-heights": {
+              "100": 477,
+              "200": 477,
+              "300": 477,
+              "400": 477,
+              "500": 477,
+              "700": 477,
+              "800": 477,
+              "900": 477,
+              "1000": 477
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "",
+        "publicId": "GuWz7",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "GuWz7",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2025-01-30T09:47:02.000Z",
+        "publicVersion": 9,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2018-10-11T10:16:10.000Z",
+        "lastModifiedAt": "2025-01-30T12:59:17.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}
