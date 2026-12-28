@@ -28,8 +28,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Maps: a first `ChoroplethMap` class for Datawrapper choropleth maps (`d3-maps-choropleth`). It
   sets the base map and its kind of key, the key, value, label and pattern columns, tooltips,
   cropping, zoom, size, alignment, borders and text annotations. The key column of a new map is
-  sent as text, so leading zeros survive. Colors, legends, place labels, the inset map and pattern
-  styles have no fields yet; a loaded map keeps them. `get_chart()` now returns it for choropleth
+  sent as text, so leading zeros survive. `color_scale` takes a `MapColorScale` for smooth, stepped and
+  category colors, with your own boundaries given as a plain list; `ColorStop` places a color on
+  the scale. Legends, place labels, the inset map and pattern styles have no fields yet; a loaded
+  map keeps them. `get_chart()` now returns it for choropleth
   maps (#744).
 
 - Tables: a new `TableChart` class for Datawrapper tables (`tables`). It sets paging, search,

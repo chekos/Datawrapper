@@ -24,6 +24,7 @@ import pandas as pd
 import pytest
 from pydantic import BaseModel
 
+from datawrapper import MapColorScale
 from datawrapper.charts import AreaChart, ScatterCustomLine
 from datawrapper.charts.arrow import (
     ArrowRangeAnnotation,
@@ -173,6 +174,18 @@ CLASS_VALUE_OVERRIDES[("TableChart", "heatmap")] = TableHeatmap(
     interpolation="natural-9",
     mode="discrete",
     value_tooltips=True,
+)
+CLASS_VALUE_OVERRIDES[("ChoroplethMap", "color_scale")] = MapColorScale(
+    colors=["#ffffff", "#c71e1d"],
+    custom_stops=[1.0, 2.5],
+    range_min=-5.0,
+    range_max=10.5,
+    range_center=0.0,
+    interpolation="quantiles-3",
+    mode="discrete",
+    category_colors={"p": "#c71e1d", "q": 2},
+    category_order=["q", "p"],
+    category_labels={"p": "Pea"},
 )
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",

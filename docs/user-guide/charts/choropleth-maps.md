@@ -64,9 +64,61 @@ For example, this note sits on the map near Austin:
 chart.text_annotations = [dw.TextAnnotation(text="Austin", x=-97.7, y=30.3)]
 ```
 
+## Colors
+
+Without `color_scale`, Datawrapper uses its own colors. Give a `MapColorScale` to choose them.
+
+A smooth scale runs through your colors from the lowest value to the highest:
+
+```python
+chart.color_scale = dw.MapColorScale(colors=["#feebe2", "#f768a1", "#7a0177"])
+```
+
+A stepped scale gives each class one color. With your own boundaries, list only the numbers where one class ends and the next starts; the number of steps is worked out for you. These two boundaries make the classes "below 4", "4 to 5" and "5 and above":
+
+```python
+chart.color_scale = dw.MapColorScale(
+    colors=["#feebe2", "#f768a1", "#7a0177"],
+    custom_stops=[4, 5],
+)
+```
+
+To let Datawrapper pick the boundaries, set `stops` to `"equidistant"`, `"quantiles"`, `"pretty"` or `"natural"`, and say how many steps with `stop_count`.
+
+A value column of text gets one color for each category:
+
+```python
+chart.color_scale = dw.MapColorScale(
+    category_colors={"yes": "#15607a", "no": "#c71e1d"},
+    category_order=["yes", "no"],
+    category_labels={"yes": "In favor", "no": "Against"},
+)
+```
+
+| Setting | What it does |
+| --- | --- |
+| `colors` | At least two colors, such as `"#c71e1d"`, spread evenly from low to high. Use `dw.ColorStop(color=..., position=...)` to place each one, from 0 (low) to 1 (high). |
+| `mode` | `"continuous"` (smooth) or `"discrete"` (steps). |
+| `interpolation` | How a smooth scale spreads its colors over the numbers. |
+| `stops`, `stop_count`, `custom_stops` | How a stepped scale picks its boundaries, how many steps it has, or your own boundaries. |
+| `range_min`, `range_max` | The numbers at the two ends of the scale. They do nothing with your own boundaries. |
+| `range_center` | The number that gets the middle color of a smooth scale. |
+| `category_colors`, `category_order`, `category_labels` | The color, order and legend text of each category. |
+
+On a map you loaded, change one thing and the rest stays as it was:
+
+```python
+chart = dw.get_chart("abc12")
+chart.color_scale.colors[0].color = "#ffffff"
+del chart.color_scale.category_colors["no"]
+chart.update()
+```
+
+To add or take away a color of the scale, assign the whole `colors` list.
+
 ### Settings without a field yet
 
-Colors, legends, place labels, the small inset map and pattern styles have no fields yet. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
+Legends, place labels, the small inset map and pattern styles have no fields yet. A map you load with `get_chart()` keeps them as they were when you save it, including maps drawn on a base map you uploaded yourself. You can change them through `raw_metadata`.
 
 ## Reference
 
