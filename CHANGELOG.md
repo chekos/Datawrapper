@@ -39,17 +39,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Maps: a new `SymbolMap` class for Datawrapper symbol maps (`d3-maps-symbols`), which puts
   symbols on a base map from latitudes and longitudes (#745). `get_chart()` returns it for symbol
-  maps, which used to load as a plain `BaseChart`. It sets the base map, the latitude,
-  longitude, size, color and address columns, tooltips, cropping, zoom, size, alignment,
-  borders and text annotations.
-  It also sets the symbols' shape, color, opacity and size, and their outline (`MapSymbolStroke`).
-  Symbols can be colored by data with `MapColorScale` and `MapColorLegend`, and `MapColorScale`
-  has a new `exclude_from_key` setting.
-  `MapSizeLegend` sets up the size legend.
-  `MapArrowStyle` sets how arrows lean.
-  `MapClustering` and `MapClusterTooltip` set up clustering.
-  It also takes place labels, an inset map and a reader search box (`MapSearch`).
-  `check_points()` lists the rows of the data that will not be drawn.
+  maps, which used to load as a plain `BaseChart`. It sets the base map, the latitude, longitude,
+  size, color and address columns, tooltips, cropping, zoom, size, alignment, borders and text
+  annotations. It also sets the symbols' shape, color, opacity and size, and their outline
+  (`MapSymbolStroke`). Symbols can be colored by data with `MapColorScale` and `MapColorLegend`,
+  and `MapColorScale` has a new `exclude_from_key` setting. `MapSizeLegend` sets up the size
+  legend. `MapArrowStyle` sets how arrows lean. `MapClustering` and `MapClusterTooltip` set up
+  clustering. It also takes place labels, an inset map and a reader search box (`MapSearch`).
+  `check_points()` lists the rows of the data that will not be drawn. Settings with no known
+  effect that maps save also have fields.
 
   A symbol map saved with Datawrapper's older settings (radii, cluster settings,
   color key) has them converted when it is loaded, as Datawrapper does when it

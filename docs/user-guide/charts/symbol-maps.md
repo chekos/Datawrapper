@@ -4,7 +4,7 @@ A symbol map puts a symbol, such as a circle, at each place in a table of latitu
 
 ## A simple example
 
-The block below puts a dot on three New England towns. `basemap` picks the map, and the two column settings say where each place's coordinates are. `map_view="crop"` cuts the map down to the area around the places.
+The block below puts a dot on three New England towns. `basemap` picks the map, and the two column settings say where each place's coordinates are. `map_view="crop"` cuts the map down to the area around the places. A crop can cut off symbols near its edge, so look at the result; `crop_padding=15` keeps them all in view here.
 
 ```python
 import pandas as pd
@@ -24,11 +24,62 @@ chart = dw.SymbolMap(
     latitude_column="lat",
     longitude_column="lon",
     map_view="crop",
-    tooltip_enabled=True,
-    tooltip_title="{{ Town }}",
+    crop_padding=15,
 )
 chart.create()
 ```
+
+<iframe title="Three towns in northern New England" aria-label="Symbol map" id="datawrapper-chart-YKZEu" src="https://datawrapper.dwcdn.net/YKZEu/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+
+## A detailed example
+
+Stepped colors for the change and sizes for the population, with both legends,
+an outline, a tooltip and a map cropped to the cities, with room around them:
+
+```python
+import pandas as pd
+
+from datawrapper import (
+    MapColorLegend,
+    MapColorScale,
+    MapSizeLegend,
+    MapSymbolStroke,
+    SymbolMap,
+)
+
+cities = pd.DataFrame(
+    {
+        "city": ["Boston", "Hartford", "Providence", "Portland", "Burlington"],
+        "lat": [42.36, 41.76, 41.82, 43.66, 44.48],
+        "lon": [-71.06, -72.68, -71.41, -70.26, -73.21],
+        "population": [654, 121, 190, 68, 45],
+        "change": [1.2, -0.4, 0.8, 2.5, 3.1],
+    }
+)
+
+chart = SymbolMap(
+    title="Cities of New England",
+    data=cities,
+    basemap="us-states",
+    latitude_column="lat",
+    longitude_column="lon",
+    size_column="population",
+    color_column="change",
+    max_size=40,
+    symbol_opacity=0.9,
+    symbol_stroke=MapSymbolStroke(color="#ffffff", opacity=1),
+    color_scale=MapColorScale(colors=["#f0f9e8", "#254b8c"], custom_stops=[0, 1, 2]),
+    color_legend=MapColorLegend(title="Change, in percent", position="above"),
+    size_legend=MapSizeLegend(title="People, in thousands", position="above"),
+    tooltip_title="{{ city }}",
+    tooltip_body="{{ population }} thousand people",
+    map_view="crop",
+    crop_padding=15,
+)
+print(chart.check_points().unreadable_coordinates)
+```
+
+<iframe title="Cities of New England" aria-label="Symbol map" id="datawrapper-chart-mXJUR" src="https://datawrapper.dwcdn.net/mXJUR/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 
 ## The data
 
@@ -88,7 +139,9 @@ Two settings size the symbols, and they work in opposite cases:
 `responsive_symbol_size=True` shrinks `max_size`, by at most half, on screens
 narrower than 450 pixels. A `color_column` overrides `symbol_color`.
 
-A map with no saved outline has none. `MapSymbolStroke` shows one; its `mode` is
+A new map saves no settings of its own until you set them, so it has no outline
+and no size legend. Datawrapper finds latitude and longitude columns by their
+names when none are chosen. A map with no saved outline has none. `MapSymbolStroke` shows one; its `mode` is
 `same` (a shade of the symbol's color) or `fixed`, which giving a `color` chooses.
 `enabled=False` turns the outline off.
 

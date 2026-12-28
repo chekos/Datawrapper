@@ -6,7 +6,7 @@ A lightweight Python wrapper for the Datawrapper API
 
 * A class for each chart type (bar, bullet bar, dual axis, election donut, grouped bar, split bar, stacked bar, arrow, dot plot, range plot, stacked column, grouped column, column, line, area, multiple column, multiple line, scatter, pie, donut, multiple pie, multiple donut, waterfall, table, choropleth map and symbol map) that builds a chart from a `pandas.DataFrame`, then creates, updates, publishes and deletes it
 * [Choropleth maps](https://datawrapper.readthedocs.io/en/latest/user-guide/charts/choropleth-maps.html) that color the regions of any Datawrapper base map, with a check for names in your data that do not match the map
-* [Symbol maps](https://datawrapper.readthedocs.io/en/latest/user-guide/charts/symbol-maps.html) that put symbols on a map from latitudes and longitudes
+* [Symbol maps](https://datawrapper.readthedocs.io/en/latest/user-guide/charts/symbol-maps.html) that put symbols, spikes or arrows at latitudes and longitudes, with a check for rows that will not be drawn
 * Fetch an existing chart with `get_chart()`, change it and save it
 * Export charts as PNG, SVG or PDF, with another theme if you like, and in several sizes at once
 * Work with symbol maps, locator maps and newer chart types through `BaseChart` and the client methods

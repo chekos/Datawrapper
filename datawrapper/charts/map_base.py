@@ -26,7 +26,13 @@ from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
 from .models.colors import FROM_DATAWRAPPER
-from .models.kept_settings import KeptSetting, read_amount, read_flag, read_text
+from .models.kept_settings import (
+    KeptSetting,
+    read_amount,
+    read_flag,
+    read_object,
+    read_text,
+)
 from .models.maps import (
     MapColorLegend,
     MapColorScale,
@@ -35,6 +41,7 @@ from .models.maps import (
     convert_old_map_settings,
     inset_is_hidden,
 )
+from .models.range_annotations import RangeAnnotation
 from .models.settings import (
     InitData,
     JsonObject,
@@ -196,6 +203,9 @@ class MapBase(BaseChart):
         ),
         "uploaded_extent_padding": KeptSetting(
             read_flag, ("layers", "extent", "padding")
+        ),
+        "uploaded_extent_exclude": KeptSetting(
+            read_object, ("layers", "extent", "exclude")
         ),
         "uploaded_inner_borders": KeptSetting(read_text, ("layers", "innerborders")),
         "chart_type_set": KeptSetting(read_flag, ("chart-type-set",)),
@@ -423,6 +433,12 @@ class MapBase(BaseChart):
         alias="uploaded-extent-padding",
         description="Saved as layers.extent.padding. No effect is known",
     )
+    #: Parts of a base map left out when framing it
+    uploaded_extent_exclude: JsonObject | None = Field(
+        default=None,
+        alias="uploaded-extent-exclude",
+        description="Saved as layers.extent.exclude. No effect is known",
+    )
     #: The layer of an uploaded base map to draw as borders inside it
     uploaded_inner_borders: str | None = Field(
         default=None,
@@ -496,6 +512,50 @@ class MapBase(BaseChart):
         alias="text-annotations",
         description="Text placed on the map: x is the longitude, y the latitude",
     )
+
+    #: Series picked out in the editor, saved by maps but not drawn
+    highlighted_series: list[str] = Field(
+        default_factory=list,
+        alias="highlighted-series",
+        description="Saved as highlighted-series. No effect on a map is known",
+    )
+    #: Values picked out in the editor, saved by maps but not drawn
+    highlighted_values: list[str | int | float] = Field(
+        default_factory=list,
+        alias="highlighted-values",
+        description="Saved as highlighted-values. No effect on a map is known",
+    )
+    #: Shaded ranges, saved by maps but not drawn
+    # Dictionaries are turned into annotation objects by the validator below.
+    range_annotations: Sequence[RangeAnnotation | JsonObject] = Field(
+        default_factory=list,
+        alias="range-annotations",
+        description="Saved as range-annotations. No effect on a map is known",
+    )
+
+    @field_validator("range_annotations", mode="before")
+    @classmethod
+    def convert_range_annotations(cls, value: object) -> object:
+        """Turn dictionary annotations into annotation objects.
+
+        Args:
+            value: A list of annotation objects or dictionaries.
+
+        Returns:
+            The list with each dictionary turned into a ``RangeAnnotation``.
+            Anything that is not a list is returned unchanged.
+
+        Examples:
+            >>> [note] = MapBase.convert_range_annotations([{"type": "y"}])
+            >>> note.type
+            'y'
+        """
+        if not isinstance(value, list | tuple):
+            return value
+        return [
+            RangeAnnotation.model_validate(item) if isinstance(item, dict) else item
+            for item in value
+        ]
 
     @field_validator("text_annotations", mode="before")
     @classmethod
@@ -756,6 +816,16 @@ class MapBase(BaseChart):
                 and (saved_tooltip.get("title") or saved_tooltip.get("body"))
             ):
                 saved_tooltip["enabled"] = True
+
+        # Written only when there is some; update() removes one that was emptied.
+        if self.highlighted_series:
+            visualize["highlighted-series"] = [name for name in self.highlighted_series]
+        if self.highlighted_values:
+            visualize["highlighted-values"] = [item for item in self.highlighted_values]
+        if self.range_annotations:
+            visualize["range-annotations"] = ModelListSerializer.serialize(
+                self.range_annotations, RangeAnnotation
+            )
 
         # Written when there is some, or to empty a list that was saved.
         if self.text_annotations or stored.has("text-annotations"):
@@ -1276,6 +1346,20 @@ class MapBase(BaseChart):
             init_data["place_labels"] = [
                 MapPlaceLabel.read(place) for place in places if isinstance(place, dict)
             ]
+
+        series = visualize.get_list("highlighted-series")
+        if series and all(isinstance(name, str) for name in series):
+            init_data["highlighted_series"] = series
+        values = visualize.get_list("highlighted-values")
+        if values and all(
+            isinstance(item, str | int | float) and not isinstance(item, bool)
+            for item in values
+        ):
+            init_data["highlighted_values"] = values
+        if visualize.get("range-annotations"):
+            init_data["range_annotations"] = RangeAnnotation.deserialize_model(
+                visualize.get_entries("range-annotations")
+            )
 
         if visualize.has("text-annotations"):
             init_data["text_annotations"] = (

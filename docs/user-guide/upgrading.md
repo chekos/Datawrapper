@@ -184,6 +184,16 @@ chart.raw_metadata["visualize"]["searchable"] = True
 chart.searchable = True
 ```
 
+### `get_chart()` returns `SymbolMap` for symbol maps
+
+A symbol map (`d3-maps-symbols`) used to load as a plain `BaseChart`, with a warning.
+It now loads as a [SymbolMap](charts/symbol-maps.md). Code that tests
+`type(chart) is BaseChart` will no longer see these maps, and settings the class has
+fields for are written from those fields. A change you make to them in `raw_metadata`
+is now ignored. A map that still uses Datawrapper's old radius, cluster or color key
+settings is saved with the current ones instead, and a map keeps the text of its data
+when it loads.
+
 ### `get_chart()` returns `ChoroplethMap` for choropleth maps
 
 A choropleth map (`d3-maps-choropleth`) used to load as a plain `BaseChart`, with a
@@ -475,7 +485,10 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
 - **Maps:** the new `ChoroplethMap` class builds and edits choropleth maps, with color
   scales, legends, patterns, place labels, an inset map and `check_regions()`, which lists
   the names in your data that are not on the map. See
-  [ChoroplethMap](charts/choropleth-maps.md).
+  [ChoroplethMap](charts/choropleth-maps.md). The new `SymbolMap` class puts symbols,
+  spikes or arrows on a base map, with size and color legends, clustering, a search
+  box and `check_points()`, which lists the rows that will not be drawn. See
+  [SymbolMap](charts/symbol-maps.md).
 - **Tables:** the new `TableChart` class builds and edits Datawrapper tables, with
   column and row settings, bars, mini charts and heatmaps. See
   [TableChart](charts/table-charts.md).

@@ -19,8 +19,10 @@ from .models.kept_settings import (
     SavedSection,
     read_flag,
     read_length,
+    read_object,
     read_one_of,
     read_share,
+    read_text,
 )
 from .models.points import PointCheck, PointReport
 from .models.settings import (
@@ -123,6 +125,10 @@ class SymbolMap(MapBase):
         "max_size": KeptSetting(read_length, ("max-size",)),
         "fixed_size": KeptSetting(read_length, ("fixed-size",)),
         "responsive_symbol_size": KeptSetting(read_flag, ("responsive-symbol-size",)),
+        "symbol_gradient": KeptSetting(read_object, ("symbol-gradient",)),
+        "outlines": KeptSetting(read_flag, ("outlines",)),
+        "show_map_key": KeptSetting(read_flag, ("show-map-key",)),
+        "cluster_color_aggregation": KeptSetting(read_text, ("cluster-color-aggr",)),
     }
 
     #: The groups of settings that have a class of their own: the class, and the
@@ -340,6 +346,39 @@ class SymbolMap(MapBase):
         description=(
             "The box in which a reader looks for a place. None leaves what the map "
             "already has, or none"
+        ),
+    )
+
+    #
+    # Settings with no known effect
+    #
+
+    #: A gradient that some maps hold
+    symbol_gradient: JsonObject | None = Field(
+        default=None,
+        alias="symbol-gradient",
+        description="Saved as symbol-gradient. No effect is known",
+    )
+
+    #: A yes or no that some maps hold
+    outlines: bool | None = Field(
+        default=None, description="Saved as outlines. No effect is known"
+    )
+
+    #: Part of the old legend settings
+    show_map_key: bool | None = Field(
+        default=None,
+        alias="show-map-key",
+        description="Part of the old legend settings. No effect is known on its own",
+    )
+
+    #: A choice saved with clustering by older maps
+    cluster_color_aggregation: str | None = Field(
+        default=None,
+        alias="cluster-color-aggregation",
+        description=(
+            "Saved as cluster-color-aggr. No effect is known; "
+            "clustering.color_aggregation is the current setting"
         ),
     )
 

@@ -303,6 +303,9 @@ CLASS_VALUE_OVERRIDES[("SymbolMap", "search")] = MapSearch(
     placeholder="Find",
     position="bottom-left",
 )
+CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_gradient")] = {"domain": [0, 1]}
+for _name in ("ChoroplethMap", "SymbolMap"):
+    CLASS_VALUE_OVERRIDES[(_name, "uploaded_extent_exclude")] = {"a": True}
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",
     size=200.0,

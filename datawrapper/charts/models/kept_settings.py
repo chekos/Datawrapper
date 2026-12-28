@@ -6,6 +6,7 @@ value only when it means something different from what is saved.
 """
 
 from collections.abc import Callable
+from copy import deepcopy
 from dataclasses import dataclass
 from typing import ClassVar, Self, cast, get_args
 
@@ -404,3 +405,21 @@ def read_texts(reader: SettingsReader, key: str) -> list[str] | None:
         return None
     texts = [item for item in items if isinstance(item, str)]
     return texts if len(texts) == len(items) else None
+
+
+def read_object(reader: SettingsReader, key: str) -> JsonObject | None:
+    """Read a saved dictionary that the library passes on as it is.
+
+    Args:
+        reader: The settings that hold the value.
+        key: The setting's name in Datawrapper's JSON.
+
+    Returns:
+        A copy of the dictionary, or ``None`` when the value is not one.
+
+    Examples:
+        >>> read_object(SettingsReader({"a": {"b": 1}}), "a")
+        {'b': 1}
+    """
+    value = reader.get_dict(key)
+    return None if value is None else deepcopy(value)
