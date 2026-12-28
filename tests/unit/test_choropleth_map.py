@@ -1155,6 +1155,39 @@ def test_both_kinds_of_label_are_refused() -> None:
     assert saved(places)["labels"]["type"] == "column"
 
 
+def test_editing_a_shown_label_turns_nothing_on() -> None:
+    """A typo fixed on a map with labels off leaves them off."""
+    response, csv_data = load_sample("choropleth", "minimum-wage")
+    response["metadata"]["visualize"]["labels"]["enabled"] = False
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.place_labels[0].text = "Seattle, Wash."
+    assert saved(chart)["labels"]["enabled"] is False
+
+
+def test_editing_a_leftover_label_keeps_column_labels() -> None:
+    """An unused place on a column map can be changed."""
+    response, csv_data = load_sample("choropleth", "unemployment")
+    response["metadata"]["visualize"]["labels"]["places"] = [place().serialize_model()]
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.place_labels[0].text = "Bergen"
+    labels = mocked_update(chart)["visualize"]["labels"]
+    assert (labels["type"], labels["places"][0]["text"]) == ("column", "Bergen")
+
+
+def test_a_leftover_label_column_does_not_block_a_new_place() -> None:
+    """A map that draws places can get another one."""
+    response, csv_data = load_sample("choropleth", "minimum-wage")
+    axes = response["metadata"]["axes"]
+    axes["labels"] = axes["keys"]
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    chart.place_labels = [*chart.place_labels, place()]
+    for _ in range(2):
+        assert mocked_update(chart)["visualize"]["labels"]["type"] == "places"
+
+
 def test_leftover_places_do_not_block_a_column_map() -> None:
     """A loaded column map with unused places can be saved and changed."""
     response, csv_data = load_sample("choropleth", "unemployment")

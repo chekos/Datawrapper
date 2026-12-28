@@ -706,12 +706,11 @@ class ChoroplethMap(BaseChart):
             >>> visualize["labels"]
             {'enabled': True, 'type': 'column'}
         """
-        places = [
-            MapPlaceLabel.model_validate(label).serialize_model()
-            if isinstance(label, dict)
-            else label.serialize_model()
+        labels_given = [
+            MapPlaceLabel.model_validate(label) if isinstance(label, dict) else label
             for label in self.place_labels
         ]
+        places = [label.serialize_model() for label in labels_given]
         read = stored.section("labels")
         saved = self._saved_settings
         noted = SettingsReader({} if saved is None else saved.written)
@@ -728,19 +727,32 @@ class ChoroplethMap(BaseChart):
             return
 
         read_places = read.get_list("places") or []
+        was_shown = [
+            place
+            for place in read_places
+            if isinstance(place, dict) and place.get("visible")
+        ]
         shown = [place for place in places if place.get("visible")]
-        new_places = any(place not in read_places for place in shown)
+        # Editing a label the map already shows does not ask for place labels.
+        new_places = any(
+            entry.get("visible")
+            and entry not in read_places
+            and label._saved not in was_shown
+            for label, entry in zip(labels_given, places, strict=True)
+        )
         axes = SettingsReader(self.raw_metadata).section("axes")
         new_column = bool(self.label_column) and self.label_column != (
             axes.get_str("labels")
         )
-        draws_places = (
-            read.get_str("type") == "places" and read.get_bool("enabled") is True
-        )
+        drawn = read.get_str("type") if read.get_bool("enabled") else None
+        # A column choice left over on a map that draws places is not asked for.
         if (
             self.label_column
             and shown
-            and (new_places or (new_column and draws_places))
+            and (
+                (new_places and (new_column or drawn == "column"))
+                or (new_column and drawn == "places")
+            )
         ):
             raise ValueError(
                 "Datawrapper draws labels from label_column or place_labels, not "
