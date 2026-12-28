@@ -2,8 +2,10 @@
 
 This module holds :class:`MapColorScale`, which controls how the values of a map
 become colors, :class:`MapColorLegend`, the key that explains them,
-:class:`MapPlaceLabel`, a place name on the map, and :class:`MapInset`, the small
-map in a corner that shows where the map is.
+:class:`MapPlaceLabel`, a place name on the map, :class:`MapInset`, the small map
+in a corner that shows where the map is, :class:`MapPatterns` and
+:class:`MapPattern`, the stripes drawn over regions, and
+:class:`MapPatternLegend`, the key that explains the stripes.
 """
 
 from typing import ClassVar, Literal, Self, get_args
@@ -65,6 +67,15 @@ MapInsetKind = Literal["region", "globe"]
 
 #: The corner of the map an inset sits in
 MapInsetPosition = Literal["top-left", "top-right", "bottom-left", "bottom-right"]
+
+#: Which way the lines of a pattern run
+MapPatternDirection = Literal["diagonal-up", "diagonal-down", "vertical", "horizontal"]
+
+#: How pattern lines are colored: to stand out from the region under them, in
+#: one of three greys (white, grey, black) or in the map's background color.
+MapPatternColor = Literal[
+    "auto-contrast", "greyscale-1", "greyscale-2", "greyscale-3", "background"
+]
 
 #: The positions of the old ``legend`` setting, by their names in ``legends``.
 _OLD_MAP_POSITIONS = {
@@ -832,3 +843,518 @@ def inset_is_hidden(visualize: JsonObject) -> bool:
     return (
         inset.get("type") != "globe" and not cropped and not visualize.get("zoomable")
     )
+
+
+class MapPattern(BaseModel):
+    """The stripes for one value of a map's pattern column.
+
+    Give them to ``MapPatterns(styles=...)``. Every setting is optional, and
+    Datawrapper's own are thin lines (1 pixel, 3 apart) that run up to the right.
+
+    ``direction`` is ``diagonal-up``, ``diagonal-down``, ``vertical`` or
+    ``horizontal``. ``width`` is the width of the lines and ``gap`` the space
+    between them, both from 1 to 10 pixels. ``label`` is the text in the pattern
+    legend, which otherwise shows the value itself.
+
+    Examples:
+        >>> MapPattern(direction="vertical", gap=4, label="Disputed").gap
+        4.0
+    """
+
+    model_config = ConfigDict(strict=True, validate_assignment=True, extra="forbid")
+
+    #: Which way the lines run
+    direction: MapPatternDirection | None = Field(
+        default=None,
+        description="diagonal-up, diagonal-down, vertical or horizontal",
+    )
+
+    #: The width of the lines in pixels
+    width: float | None = Field(
+        default=None, ge=1, le=10, description="The width of the lines, 1 to 10"
+    )
+
+    #: The space between the lines in pixels
+    gap: float | None = Field(
+        default=None, ge=1, le=10, description="The space between lines, 1 to 10"
+    )
+
+    #: The text shown in the pattern legend
+    label: str | None = Field(
+        default=None, description="The text shown in the pattern legend"
+    )
+
+    #: The pattern as Datawrapper saved it, or ``None`` for a new one
+    _saved: JsonObject | None = PrivateAttr(default=None)
+
+    @classmethod
+    def read(cls, data: JsonObject) -> Self:
+        """Build a pattern from the way Datawrapper saves it, keeping every setting.
+
+        Args:
+            data: One entry of ``patterns.map``.
+
+        Returns:
+            The pattern.
+
+        Examples:
+            >>> MapPattern.read({"type": "vertical"}).direction
+            'vertical'
+        """
+        pattern = cls.model_validate(cls.deserialize_model(data))
+        pattern._saved = dict(data)
+        return pattern
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved pattern.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a map fills nothing in.
+
+        Args:
+            data: One entry of ``patterns.map``.
+
+        Returns:
+            The values to build a :class:`MapPattern` from.
+
+        Examples:
+            >>> read = MapPattern.deserialize_model({"gap": "4", "width": 50})
+            >>> read["gap"], read["width"]
+            (4.0, None)
+        """
+        pattern = SettingsReader(data)
+        sizes = {
+            name: number if number is not None and 1 <= number <= 10 else None
+            for name in ("width", "gap")
+            for number in [read_number(pattern, name)]
+        }
+        return {
+            "direction": read_choice(pattern, "type", get_args(MapPatternDirection)),
+            "label": pattern.get_str("label"),
+            **sizes,
+        }
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set.
+
+        Examples:
+            >>> MapPattern(width=2)._saved_values()["width"]
+            2
+        """
+        return {
+            "type": self.direction,
+            "width": None if self.width is None else whole(self.width),
+            "gap": None if self.gap is None else whole(self.gap),
+            "label": self.label,
+        }
+
+    def serialize_model(self) -> JsonObject:
+        """Give the pattern as Datawrapper saves it.
+
+        A loaded pattern keeps what was not changed, including settings this
+        class has no field for.
+
+        Returns:
+            One entry of ``patterns.map``.
+
+        Examples:
+            >>> MapPattern(direction="horizontal", gap=4).serialize_model()
+            {'type': 'horizontal', 'gap': 4}
+        """
+        values = self._saved_values()
+        if self._saved is None:
+            return {key: value for key, value in values.items() if value is not None}
+        entry = dict(self._saved)
+        old = self.read(self._saved)._saved_values()
+        for key, value in values.items():
+            if value == old[key]:
+                continue
+            if value is None:
+                entry.pop(key, None)
+            else:
+                entry[key] = value
+        return entry
+
+
+class MapPatterns(BaseModel):
+    """Stripes drawn over some regions of a map, to show a second fact.
+
+    Give one to ``ChoroplethMap(patterns=...)``, with ``pattern_column`` naming
+    the column that says which regions get which stripes. ``styles`` gives a
+    :class:`MapPattern` for each value of that column. Name every value: give
+    ``None`` to the ones that get no stripes. Blank cells need no entry.
+
+    The stripes are shown unless you set ``enabled=False``. ``opacity`` is from
+    10 to 100 percent (Datawrapper's own is 50) and ``color`` says how the lines
+    are colored. ``order`` lists the values in the order the pattern legend shows
+    them.
+
+    Change one pattern with ``patterns.styles["Disputed"].gap = 5``, and remove
+    one with ``del patterns.styles["Disputed"]``.
+
+    A loaded map lists each value of its data that had no pattern as ``None``.
+
+    Examples:
+        >>> patterns = MapPatterns(
+        ...     styles={"Disputed": MapPattern(gap=5), "Settled": None}, opacity=40
+        ... )
+        >>> patterns.enabled
+        True
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: Whether to draw the stripes
+    enabled: bool | None = Field(default=True, description="Whether to draw them")
+
+    #: How strongly the stripes show, in percent
+    opacity: float | None = Field(
+        default=None, ge=10, le=100, description="Opacity in percent, 10 to 100"
+    )
+
+    #: How the lines are colored
+    color: MapPatternColor | None = Field(
+        default=None,
+        description="auto-contrast, greyscale-1, -2 or -3, or background",
+    )
+
+    #: The stripes for each value of the pattern column
+    styles: dict[str, MapPattern | None] = Field(
+        default_factory=dict,
+        description="The pattern for each value of the pattern column, or None",
+    )
+
+    #: The order of the values in the pattern legend
+    order: list[str] | None = Field(
+        default=None, description="The order of the values in the pattern legend"
+    )
+
+    #: Set on patterns read from Datawrapper
+    _from_datawrapper: bool = PrivateAttr(default=False)
+
+    @model_validator(mode="after")
+    def _note_what_was_read(self, info: ValidationInfo) -> Self:
+        """Remember that the patterns were read from Datawrapper.
+
+        Args:
+            info: What pydantic knows about the check.
+
+        Returns:
+            The patterns.
+
+        Examples:
+            >>> MapPatterns()._from_datawrapper
+            False
+        """
+        if is_saved(info):
+            self._from_datawrapper = True
+        return self
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set. Values with no stripes are left out of ``map``.
+
+        Raises:
+            ValueError: If a value in ``styles`` was given something that is not
+                a pattern.
+
+        Examples:
+            >>> patterns = MapPatterns(styles={"a": MapPattern(gap=4), "b": None})
+            >>> patterns._saved_values()["map"]
+            {'a': {'gap': 4}}
+        """
+        styles: dict[str, JsonValue] = {}
+        for name, style in self.styles.items():
+            if style is not None:
+                # A dictionary put into ``styles`` is checked here.
+                styles[name] = MapPattern.model_validate(style).serialize_model()
+        order: list[JsonValue] | None = None
+        if self.order is not None:
+            order = [name for name in self.order]
+        return {
+            "enabled": self.enabled,
+            "opacity": None if self.opacity is None else whole(self.opacity),
+            "colorType": self.color,
+            "map": styles,
+            "order": order,
+        }
+
+    def write(self, section: JsonObject) -> None:
+        """Write the patterns into the saved settings, keeping what is not modelled.
+
+        A setting that was not changed stays as it was saved. One that is
+        ``None`` is left alone; ``update()`` removes it if it was saved before.
+        ``map`` is replaced whole, so a removed pattern is gone.
+
+        Args:
+            section: The map's saved ``patterns`` dictionary. It is changed in
+                place.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If a value in ``styles`` is not a pattern.
+
+        Examples:
+            >>> section = {"map": {"a": {}, "b": {}}, "enabled": True}
+            >>> MapPatterns(styles={"a": MapPattern()}).write(section)
+            >>> section
+            {'map': {'a': {}}, 'enabled': True}
+        """
+        saved = self.model_validate(
+            self.deserialize_model(section), context=FROM_DATAWRAPPER
+        )
+        values, old = self._saved_values(), saved._saved_values()
+        for key, value in values.items():
+            if value is None or value == old[key]:
+                continue
+            # Nothing is saved and there is nothing to add.
+            if old[key] is None and value == []:
+                continue
+            section[key] = value
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read saved patterns.
+
+        Every setting is in the answer, as ``None`` (or empty, for ``styles``)
+        when it is missing or cannot be read, so that loading a map fills nothing
+        in.
+
+        Args:
+            data: The ``patterns`` dictionary as Datawrapper saves it.
+
+        Returns:
+            The values to build a :class:`MapPatterns` from.
+
+        Examples:
+            >>> read = MapPatterns.deserialize_model({"map": {"a": []}})
+            >>> read["styles"]["a"].serialize_model(), read["enabled"]
+            ({}, None)
+        """
+        patterns = SettingsReader(data)
+        styles = {}
+        for name, entry in (patterns.get_dict("map") or {}).items():
+            # An empty entry is saved as ``[]`` at times.
+            if isinstance(entry, dict) or entry == []:
+                styles[name] = MapPattern.read(entry if isinstance(entry, dict) else {})
+        opacity = read_number(patterns, "opacity")
+        order = [
+            name for name in patterns.get_list("order") or [] if isinstance(name, str)
+        ]
+        return {
+            "enabled": patterns.get_bool("enabled"),
+            "opacity": opacity
+            if opacity is not None and 10 <= opacity <= 100
+            else None,
+            "color": read_choice(patterns, "colorType", get_args(MapPatternColor)),
+            "styles": styles,
+            "order": order or None,
+        }
+
+
+class MapPatternLegend(BaseModel):
+    """The key that explains the patterns of a map.
+
+    Give one to ``ChoroplethMap(pattern_legend=...)``. Every setting is optional.
+    One that is left as ``None`` is not saved, so Datawrapper uses its own
+    default: a legend is shown together with the color legend.
+
+    ``position`` puts the legend above, below or in a corner of the map,
+    ``size`` sets its width in pixels (for a legend in a corner) and
+    ``orientation`` which way it runs. ``enabled=False`` hides it.
+
+    Datawrapper keeps the pattern legend with the color legend and ignores
+    ``position`` until ``follow_color_legend`` is off, so giving ``position``
+    turns it off, unless you give it yourself. Giving ``title`` turns on
+    ``show_title``. A shown legend with no title is headed by the pattern
+    column's name.
+
+    Examples:
+        >>> legend = MapPatternLegend(position="inside-right-bottom", title="Status")
+        >>> legend.follow_color_legend, legend.show_title
+        (False, True)
+    """
+
+    model_config = ConfigDict(
+        strict=True, validate_assignment=True, validate_default=True, extra="forbid"
+    )
+
+    #: Whether to show the legend
+    enabled: bool | None = Field(default=None, description="Whether to show it")
+
+    #: Where the legend sits
+    position: MapLegendPosition | None = Field(
+        default=None,
+        description="above, below or a corner of the map, such as inside-left-top",
+    )
+
+    #: Whether the legend stays with the color legend, whatever ``position`` says
+    follow_color_legend: bool | None = Field(
+        default=None, description="Whether it stays with the color legend"
+    )
+
+    #: The width of the legend in pixels
+    size: float | None = Field(
+        default=None,
+        gt=0,
+        allow_inf_nan=False,
+        description="The width of the legend in pixels",
+    )
+
+    #: Which way the legend runs
+    orientation: MapLegendOrientation | None = Field(
+        default=None, description="horizontal or vertical"
+    )
+
+    #: The heading of the legend
+    title: str | None = Field(default=None, description="The heading of the legend")
+
+    #: Whether to show ``title``
+    show_title: bool | None = Field(
+        default=None, description="Whether to show the title"
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_in_partners(cls, data: object) -> object:
+        """Fill in the settings that the given ones need.
+
+        A setting that is given, even as ``None``, is left as it is.
+
+        Args:
+            data: The values the legend is built from.
+
+        Returns:
+            The values, with the needed settings added.
+
+        Examples:
+            >>> MapPatternLegend(position="below").follow_color_legend
+            False
+        """
+        if not isinstance(data, dict):
+            return data
+        added: InitData = {}
+        if data.get("title") is not None:
+            added["show_title"] = True
+        if data.get("position") is not None:
+            added["follow_color_legend"] = False
+        return {**added, **data}
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field, filling in the setting it needs.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> legend = MapPatternLegend()
+            >>> legend.position = "below"
+            >>> legend.follow_color_legend
+            False
+        """
+        before = getattr(self, name, None)
+        super().__setattr__(name, value)
+        if value is None:
+            return
+        if name == "title":
+            super().__setattr__("show_title", True)
+        elif name == "position" and value != before:
+            super().__setattr__("follow_color_legend", False)
+
+    def _saved_values(self) -> dict[str, JsonValue]:
+        """Give each setting in the form Datawrapper saves it in.
+
+        Returns:
+            Datawrapper's name for each setting and its value, ``None`` when the
+            setting is not set.
+
+        Examples:
+            >>> MapPatternLegend(size=200)._saved_values()["size"]
+            200
+        """
+        return {
+            "enabled": self.enabled,
+            "position": self.position,
+            "useColorLegendPosition": self.follow_color_legend,
+            "size": None if self.size is None else whole(self.size),
+            "orientation": self.orientation,
+            "title": self.title,
+            "titleEnabled": self.show_title,
+        }
+
+    def write(self, section: JsonObject) -> None:
+        """Write the legend into the saved settings, keeping what is not modelled.
+
+        A setting that was not changed stays as it was saved. One that is
+        ``None`` is left alone; ``update()`` removes it if it was saved before.
+
+        Args:
+            section: The map's saved ``legends.pattern`` dictionary. It is changed
+                in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> section = {"offsetX": 7, "size": 170}
+            >>> MapPatternLegend(size=200).write(section)
+            >>> section
+            {'offsetX': 7, 'size': 200}
+        """
+        saved = self.model_validate(
+            self.deserialize_model(section), context=FROM_DATAWRAPPER
+        )
+        values, old = self._saved_values(), saved._saved_values()
+        for key, value in values.items():
+            if value is not None and value != old[key]:
+                section[key] = value
+
+    @classmethod
+    def deserialize_model(cls, data: JsonObject) -> InitData:
+        """Read a saved pattern legend.
+
+        Every setting is in the answer, as ``None`` when it is missing or cannot
+        be read, so that loading a map fills nothing in.
+
+        Args:
+            data: The ``legends.pattern`` dictionary as Datawrapper saves it.
+
+        Returns:
+            The values to build a :class:`MapPatternLegend` from.
+
+        Examples:
+            >>> read = MapPatternLegend.deserialize_model({"position": "below"})
+            >>> read["position"], read["follow_color_legend"]
+            ('below', None)
+        """
+        legend = SettingsReader(data)
+        return {
+            "enabled": legend.get_bool("enabled"),
+            "position": read_choice(legend, "position", get_args(MapLegendPosition)),
+            "follow_color_legend": legend.get_bool("useColorLegendPosition"),
+            "size": read_size(legend, "size"),
+            "orientation": read_choice(
+                legend, "orientation", get_args(MapLegendOrientation)
+            ),
+            "title": legend.get_str("title"),
+            "show_title": legend.get_bool("titleEnabled"),
+        }

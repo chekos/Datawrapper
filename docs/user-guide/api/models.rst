@@ -383,6 +383,28 @@ This is the small map in a corner of a :class:`ChoroplethMap`.
    :show-inheritance:
    :member-order: bysource
 
+Map Patterns
+------------
+.. currentmodule:: datawrapper.charts
+
+These are the stripes drawn over regions of a :class:`ChoroplethMap`, and the key
+that explains them.
+
+.. autoclass:: MapPatterns
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+.. autoclass:: MapPattern
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
+.. autoclass:: MapPatternLegend
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Table Legend
 ------------
 .. currentmodule:: datawrapper.charts

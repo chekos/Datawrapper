@@ -314,6 +314,8 @@ def test_created_map_keeps_sending_the_key_as_text() -> None:
 def test_removing_a_setting_sends_null() -> None:
     """A setting set back to ``None`` is removed in Datawrapper."""
     chart, _ = load("minimum-wage")
+    assert chart.patterns is not None
+    chart.patterns.enabled = False
     chart.pattern_column = None
     chart.tooltip_body = None
     sent = mocked_update(chart)
@@ -1283,6 +1285,461 @@ def test_clearing_an_inset_setting_sends_null() -> None:
     assert inset["position"] == "top-right"
 
 
+#: The samples that have patterns of their own.
+PATTERNED = ("australian-ages", "books-read", "minimum-wage", "passport-power")
+
+
+def striped(**settings: object) -> dw.ChoroplethMap:
+    """Build a new map with a pattern column that holds ``a``, ``b`` and a blank.
+
+    Args:
+        **settings: Other settings of the map.
+
+    Returns:
+        The map.
+
+    Examples:
+        >>> striped().pattern_column
+        'kind'
+    """
+    data = pd.DataFrame({"state": ["TX", "OH", "ME"], "kind": ["a", "b", None]})
+    values = {"data": data, "key_column": "state", "pattern_column": "kind"}
+    return dw.ChoroplethMap(**{**values, **settings})
+
+
+def connected(chart: dw.ChoroplethMap) -> Mock:
+    """Give a new map a mock client that can create and update it.
+
+    Args:
+        chart: A new map.
+
+    Returns:
+        The mock client.
+
+    Examples:
+        >>> connected(dw.ChoroplethMap())  # doctest: +SKIP
+    """
+    client = Mock()
+    client._access_token = "test-token"
+    client.create_chart.return_value = {"id": "abc12"}
+    chart._client = client
+    return client
+
+
+def patterns_of(chart: dw.ChoroplethMap) -> dw.MapPatterns:
+    """Give a map's patterns, which must be there.
+
+    Args:
+        chart: The map.
+
+    Returns:
+        The patterns.
+
+    Examples:
+        >>> patterns_of(load("passport-power")[0]).opacity
+        50.0
+    """
+    assert chart.patterns is not None
+    return chart.patterns
+
+
+def test_patterns_are_saved_under_datawrappers_names() -> None:
+    """Each pattern setting is written under its Datawrapper name."""
+    chart = striped(
+        patterns=dw.MapPatterns(
+            opacity=40,
+            color="greyscale-2",
+            styles={
+                "a": dw.MapPattern(direction="vertical", width=2, gap=4, label="A"),
+                "b": None,
+            },
+            order=["a"],
+        ),
+        pattern_legend=dw.MapPatternLegend(
+            position="below", size=200, orientation="vertical", title="Status"
+        ),
+    )
+    visualize = saved(chart)
+    assert visualize["patterns"] == {
+        "enabled": True,
+        "opacity": 40,
+        "colorType": "greyscale-2",
+        "map": {"a": {"type": "vertical", "width": 2, "gap": 4, "label": "A"}},
+        "order": ["a"],
+    }
+    assert visualize["legends"] == {
+        "pattern": {
+            "position": "below",
+            "useColorLegendPosition": False,
+            "size": 200,
+            "orientation": "vertical",
+            "title": "Status",
+            "titleEnabled": True,
+        }
+    }
+
+
+def test_both_legends_are_saved_together() -> None:
+    """Neither legend replaces the other."""
+    chart = striped(
+        color_legend=dw.MapColorLegend(position="below"),
+        pattern_legend=dw.MapPatternLegend(enabled=False),
+    )
+    assert saved(chart)["legends"] == {
+        "color": {"position": "below"},
+        "pattern": {"enabled": False},
+    }
+
+
+@pytest.mark.parametrize(
+    ("model", "settings"),
+    [
+        (dw.MapPattern, {"direction": "solid"}),
+        (dw.MapPattern, {"width": 11}),
+        (dw.MapPattern, {"gap": 0}),
+        (dw.MapPatterns, {"opacity": 9}),
+        (dw.MapPatterns, {"color": "#000000"}),
+        (dw.MapPatternLegend, {"position": "left"}),
+        (dw.MapPatternLegend, {"size": 0}),
+    ],
+)
+def test_unusable_pattern_settings_are_refused(model: type, settings: dict) -> None:
+    """A value Datawrapper does not take is refused."""
+    with pytest.raises(ValidationError):
+        model(**settings)
+
+
+@pytest.mark.parametrize("column", [None, ""])
+def test_patterns_need_a_pattern_column(column: str | None) -> None:
+    """Without a column there is nothing to draw them on."""
+    chart = striped(
+        pattern_column=column, patterns=dw.MapPatterns(styles={"a": dw.MapPattern()})
+    )
+    with pytest.raises(ValueError, match="pattern_column"):
+        chart.serialize_model()
+
+
+def test_every_value_needs_a_pattern_or_none() -> None:
+    """A value left out is named in the error; a blank cell needs no entry."""
+    chart = striped(patterns=dw.MapPatterns(styles={"a": dw.MapPattern()}))
+    with pytest.raises(ValueError, match="no pattern: 'b'"):
+        chart.serialize_model()
+    patterns_of(chart).styles["b"] = None
+    assert saved(chart)["patterns"]["map"] == {"a": {}}
+
+
+def test_whole_decimals_match_their_pattern() -> None:
+    """A column of numbers is matched as Datawrapper reads it."""
+    chart = striped(
+        data=[{"state": "TX", "kind": 1.0}, {"state": "OH", "kind": float("nan")}],
+        patterns=dw.MapPatterns(styles={"1": dw.MapPattern()}),
+    )
+    assert saved(chart)["patterns"]["map"] == {"1": {}}
+
+
+def test_switched_off_patterns_are_not_checked() -> None:
+    """Stripes that are not drawn need no column."""
+    chart = dw.ChoroplethMap(
+        patterns=dw.MapPatterns(enabled=False, styles={"a": dw.MapPattern()})
+    )
+    assert saved(chart)["patterns"]["enabled"] is False
+
+
+def test_a_dictionary_put_into_the_styles_is_checked() -> None:
+    """In-place edits are checked when saving."""
+    chart = striped(patterns=dw.MapPatterns(styles={"a": None, "b": None}))
+    patterns_of(chart).styles["a"] = {"gap": 4}  # ty: ignore[invalid-assignment]
+    assert saved(chart)["patterns"]["map"] == {"a": {"gap": 4}}
+    patterns_of(chart).styles["a"] = {"gap": 40}  # ty: ignore[invalid-assignment]
+    with pytest.raises(ValueError, match="less than or equal to 10"):
+        chart.serialize_model()
+
+
+def test_a_pattern_can_be_removed_from_a_created_map() -> None:
+    """The values a map was saved with no longer need an entry."""
+    chart = striped(
+        patterns=dw.MapPatterns(styles={"a": dw.MapPattern(), "b": dw.MapPattern()})
+    )
+    client = connected(chart)
+    chart.create()
+    del patterns_of(chart).styles["b"]
+    for expected in ({"a": {}, "b": None}, {"a": {}}):
+        chart.update()
+        sent = client.update_chart.call_args.kwargs["metadata"]["visualize"]
+        assert sent["patterns"]["map"] == expected
+    chart.data = pd.DataFrame({"state": ["TX"], "kind": ["new"]})
+    with pytest.raises(ValueError, match="'new'"):
+        chart.update()
+
+
+def test_a_failed_save_is_checked_again() -> None:
+    """Nothing is accepted until Datawrapper has saved it."""
+    chart = striped(patterns=dw.MapPatterns(styles={"a": dw.MapPattern(), "b": None}))
+    client = connected(chart)
+    client.create_chart.side_effect = RuntimeError("down")
+    with pytest.raises(RuntimeError):
+        chart.create()
+    del patterns_of(chart).styles["b"]
+    with pytest.raises(ValueError, match="'b'"):
+        chart.serialize_model()
+
+
+@pytest.mark.parametrize("name", SAMPLES)
+def test_sample_patterns_survive_repeated_updates(name: str) -> None:
+    """Two saves of an untouched map send the saved patterns and legends."""
+    chart, original = load(name)
+    visualize = convert_old_legend(original["visualize"])
+    for _ in range(2):
+        sent = mocked_update(chart)["visualize"]
+        assert sent.get("patterns") == visualize.get("patterns")
+        assert sent.get("legends") == visualize.get("legends")
+
+
+@pytest.mark.parametrize("name", PATTERNED)
+def test_changing_one_pattern_changes_nothing_else(name: str) -> None:
+    """Every other setting is saved as it was."""
+    chart, _ = load(name)
+    before = chart.serialize_model()
+    key, style = next(
+        (key, style) for key, style in patterns_of(chart).styles.items() if style
+    )
+    style.gap = 9
+    after = chart.serialize_model()
+    path = f"metadata.visualize.patterns.map.{key}"
+    old_gap = before["metadata"]["visualize"]["patterns"]["map"][key].get("gap")
+    assert after["metadata"]["visualize"]["patterns"]["map"][key]["gap"] == 9
+    assert lost(before, after) == (
+        [] if old_gap is None else [f"{path}.gap: {old_gap} -> 9"]
+    )
+    assert lost(after, before) == [
+        f"{path}.gap: 9 -> {old_gap}",
+    ]
+
+
+def test_removing_a_pattern_sends_null() -> None:
+    """The pattern goes, and stays gone."""
+    chart, original = load("minimum-wage")
+    del patterns_of(chart).styles["Number of employees"]
+    sent = mocked_update(chart)["visualize"]["patterns"]
+    assert sent["map"]["Number of employees"] is None
+    assert sent["opacity"] == original["visualize"]["patterns"]["opacity"]
+    again = mocked_update(chart)["visualize"]["patterns"]["map"]
+    assert "Number of employees" not in again
+
+
+@pytest.mark.parametrize("empty", [True, False])
+def test_removing_every_pattern(empty: bool) -> None:
+    """Emptying the styles, or setting each to None, removes them in Datawrapper."""
+    chart, _ = load("passport-power")
+    patterns = patterns_of(chart)
+    patterns.styles = {} if empty else dict.fromkeys(patterns.styles)
+    sent = mocked_update(chart)["visualize"]["patterns"]["map"]
+    assert not sent or set(sent.values()) == {None}
+
+
+def test_removing_a_category_color_a_pattern_and_a_place_label() -> None:
+    """All three are gone after one save."""
+    chart, _ = load("books-read")
+    chart.place_labels = [place()]
+    mocked_update(chart)
+    assert chart.color_scale is not None
+    assert chart.color_scale.category_colors is not None
+    color = next(iter(chart.color_scale.category_colors))
+    del chart.color_scale.category_colors[color]
+    del patterns_of(chart).styles["true"]
+    chart.place_labels = []
+    sent = mocked_update(chart)["visualize"]
+    assert sent["colorscale"]["map"][color] is None
+    assert sent["patterns"]["map"]["true"] is None
+    assert sent["labels"]["places"] == []
+
+
+def test_loaded_unstyled_values_are_listed_as_none() -> None:
+    """A loaded map says which values of its data had no stripes."""
+    chart, _ = load("passport-power")
+    assert patterns_of(chart).styles["No"] is None
+    assert patterns_of(chart).styles["Yes"] is not None
+
+
+def test_a_loaded_map_takes_new_data_without_new_patterns() -> None:
+    """The patterns a map came with are not checked against its data."""
+    chart, _ = load("passport-power")
+    chart.data = chart.data.assign(**{"Schengen Area": "Unknown"})
+    mocked_update(chart)
+
+
+def test_a_new_pattern_column_on_a_loaded_map_is_checked() -> None:
+    """Loaded patterns have to fit a column the user picks."""
+    chart, _ = load("passport-power")
+    chart.pattern_column = "Country"
+    with pytest.raises(ValueError, match="'AFG'"):
+        mocked_update(chart)
+
+
+def test_new_patterns_on_a_loaded_map_are_checked() -> None:
+    """Patterns the user passes in are checked."""
+    chart, _ = load("passport-power")
+    chart.patterns = dw.MapPatterns(styles={"Shengen Area": dw.MapPattern()})
+    with pytest.raises(ValueError, match="'Schengen Area'"):
+        mocked_update(chart)
+
+
+@pytest.mark.parametrize("name", PATTERNED)
+def test_sample_patterns_can_be_copied_into_a_new_map(name: str) -> None:
+    """A real map's own patterns pass the checks on a new one."""
+    loaded, original = load(name)
+    new = dw.ChoroplethMap(
+        data=loaded.data,
+        pattern_column=loaded.pattern_column,
+        patterns=loaded.patterns,
+        pattern_legend=loaded.pattern_legend,
+    )
+    visualize = saved(new)
+    assert lost(original["visualize"]["patterns"], visualize["patterns"]) == []
+    legend = dict(original["visualize"]["legends"]["pattern"])
+    del legend["offsetX"], legend["offsetY"], legend["interactive"]
+    assert lost(legend, visualize["legends"]["pattern"]) == []
+    new.pattern_column = None
+    with pytest.raises(ValueError, match="pattern_column"):
+        new.serialize_model()
+
+
+@pytest.mark.parametrize("enabled", [False, None])
+def test_editing_switched_off_patterns_keeps_them_off(enabled: bool | None) -> None:
+    """Changing a pattern or the legend does not switch patterns on."""
+    response, csv_data = load_sample("choropleth", "passport-power")
+    patterns = response["metadata"]["visualize"]["patterns"]
+    del patterns["enabled"]
+    if enabled is False:
+        patterns["enabled"] = False
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    patterns_of(chart).opacity = 80
+    chart.pattern_column = None
+    sent = saved(chart)["patterns"]
+    assert sent.get("enabled") is enabled
+    patterns_of(chart).enabled = True
+    with pytest.raises(ValueError, match="pattern_column"):
+        chart.serialize_model()
+
+
+def test_a_loaded_map_without_a_pattern_column_can_be_saved() -> None:
+    """Saved settings are not checked."""
+    response, csv_data = load_sample("choropleth", "passport-power")
+    del response["metadata"]["axes"]["pattern"]
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    patterns_of(chart).opacity = 80
+    mocked_update(chart)
+    mocked_update(chart)
+
+
+def test_odd_saved_patterns_are_kept() -> None:
+    """Empty lists and values outside the limits are saved as they were."""
+    stored = {
+        "enabled": True,
+        "opacity": 0,
+        "map": {"a": [], "b": {"width": 20, "excludeFromLegend": True}},
+    }
+    response, csv_data = load_sample("choropleth", "passport-power")
+    response["metadata"]["visualize"]["patterns"] = deepcopy(stored)
+    chart = build_chart(dw.ChoroplethMap, response, csv_data)
+    assert isinstance(chart, dw.ChoroplethMap)
+    assert saved(chart)["patterns"] == stored
+    style = patterns_of(chart).styles["b"]
+    assert style is not None
+    style.gap = 2
+    assert saved(chart)["patterns"]["map"]["b"] == {
+        "width": 20,
+        "excludeFromLegend": True,
+        "gap": 2,
+    }
+
+
+def test_moving_the_pattern_legend_stops_it_following() -> None:
+    """A chosen position takes effect, and an unchanged one switches nothing."""
+    chart, _ = load("minimum-wage")
+    legend = chart.pattern_legend
+    assert legend is not None
+    legend.position = legend.position
+    assert legend.follow_color_legend is True
+    legend.position = "above"
+    sent = mocked_update(chart)["visualize"]["legends"]
+    assert sent["pattern"]["useColorLegendPosition"] is False
+    assert sent["pattern"]["position"] == "above"
+    assert sent["color"]["position"] == "below"
+
+
+def test_removing_the_pattern_legend_leaves_the_color_legend() -> None:
+    """Only the pattern legend is dropped."""
+    chart, original = load("minimum-wage")
+    chart.pattern_legend = None
+    sent = mocked_update(chart)["visualize"]["legends"]
+    assert sent["pattern"] is None or sent["pattern"]["size"] is None
+    assert sent["color"] == original["visualize"]["legends"]["color"]
+
+
+def test_a_pattern_column_missing_from_the_data_is_refused() -> None:
+    """A misspelled column draws no stripes, so it is named."""
+    chart = striped(
+        pattern_column="knd", patterns=dw.MapPatterns(styles={"a": dw.MapPattern()})
+    )
+    with pytest.raises(ValueError, match="'knd' is not a column"):
+        chart.serialize_model()
+
+
+def test_patterns_switched_on_after_saving_are_checked() -> None:
+    """Values saved while the stripes were off were never checked."""
+    chart = striped(patterns=dw.MapPatterns(enabled=False))
+    connected(chart)
+    chart.create()
+    patterns_of(chart).enabled = True
+    with pytest.raises(ValueError, match="'a', 'b'"):
+        chart.update()
+
+
+def test_switching_patterns_off_and_on_keeps_a_removal() -> None:
+    """A removed pattern stays removable while the stripes are off."""
+    chart = striped(
+        patterns=dw.MapPatterns(styles={"a": dw.MapPattern(), "b": dw.MapPattern()})
+    )
+    connected(chart)
+    chart.create()
+    del patterns_of(chart).styles["b"]
+    for enabled in (True, False, True):
+        patterns_of(chart).enabled = enabled
+        chart.update()
+
+
+def test_replaced_patterns_are_checked_after_saving() -> None:
+    """New patterns have to fit, even for values saved before."""
+    chart = striped(patterns=dw.MapPatterns(styles={"a": dw.MapPattern(), "b": None}))
+    connected(chart)
+    chart.create()
+    chart.patterns = dw.MapPatterns(styles={"A": dw.MapPattern()})
+    with pytest.raises(ValueError, match="'a', 'b'"):
+        chart.update()
+
+
+def test_patterns_borrowed_from_another_map_are_checked() -> None:
+    """Another map's patterns are not this map's own."""
+    chart, _ = load("passport-power")
+    chart.patterns = patterns_of(load("australian-ages")[0])
+    with pytest.raises(ValueError, match="'No'"):
+        mocked_update(chart)
+
+
+def test_patterns_passed_with_saved_settings_are_left_alone() -> None:
+    """Only patterns read from Datawrapper get the unstyled values listed."""
+    patterns = dw.MapPatterns(styles={"a": dw.MapPattern()})
+    chart = striped(
+        patterns=patterns, metadata={"visualize": {"patterns": {"enabled": True}}}
+    )
+    assert list(patterns.styles) == ["a"]
+    with pytest.raises(ValueError, match="'b'"):
+        chart.serialize_model()
+
+
 def zoomable_inset_map() -> dw.ChoroplethMap:
     """Build a loaded map whose flat inset shows because the map is zoomable.
 
@@ -1322,3 +1779,13 @@ def test_clearing_zoom_under_a_flat_inset_is_refused() -> None:
     chart.zoomable = None
     with pytest.raises(ValueError, match="flat inset"):
         mocked_update(chart)
+
+
+def test_switching_patterns_off_and_dropping_the_column_is_saved() -> None:
+    """The check does not count an "enabled" that this save removes."""
+    chart, _ = load("passport-power")
+    patterns_of(chart).enabled = None
+    chart.pattern_column = None
+    metadata = mocked_update(chart)
+    assert metadata["visualize"]["patterns"]["enabled"] is None
+    assert metadata["axes"]["pattern"] is None

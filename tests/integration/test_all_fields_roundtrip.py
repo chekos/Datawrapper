@@ -24,7 +24,15 @@ import pandas as pd
 import pytest
 from pydantic import BaseModel
 
-from datawrapper import MapColorLegend, MapColorScale, MapInset, MapPlaceLabel
+from datawrapper import (
+    MapColorLegend,
+    MapColorScale,
+    MapInset,
+    MapPattern,
+    MapPatternLegend,
+    MapPatterns,
+    MapPlaceLabel,
+)
 from datawrapper.charts import AreaChart, ScatterCustomLine
 from datawrapper.charts.arrow import (
     ArrowRangeAnnotation,
@@ -221,6 +229,23 @@ CLASS_VALUE_OVERRIDES[("ChoroplethMap", "inset_map")] = MapInset(
     offset_x=2.0,
     offset_y=3.5,
     inner_borders=True,
+)
+CLASS_VALUE_OVERRIDES[("ChoroplethMap", "patterns")] = MapPatterns(
+    # The map tests cover patterns that are switched on, which need a column.
+    enabled=False,
+    opacity=40.0,
+    color="greyscale-2",
+    styles={"a": MapPattern(direction="vertical", width=2.0, gap=4.0, label="A")},
+    order=["a"],
+)
+CLASS_VALUE_OVERRIDES[("ChoroplethMap", "pattern_legend")] = MapPatternLegend(
+    enabled=False,
+    position="inside-right-top",
+    follow_color_legend=False,
+    size=120.0,
+    orientation="vertical",
+    title="Status",
+    show_title=False,
 )
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
     position="below",
