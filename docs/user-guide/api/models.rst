@@ -405,6 +405,17 @@ This is the legend that explains the symbol sizes of a :class:`SymbolMap`.
    :show-inheritance:
    :member-order: bysource
 
+Map Arrow Style
+---------------
+.. currentmodule:: datawrapper.charts
+
+This is how the arrows of a :class:`SymbolMap` lean.
+
+.. autoclass:: MapArrowStyle
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Map Patterns
 ------------
 .. currentmodule:: datawrapper.charts

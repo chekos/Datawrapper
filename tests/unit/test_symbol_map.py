@@ -429,3 +429,105 @@ def test_adding_a_size_legend_keeps_an_old_color_legend() -> None:
 
     assert legends["color"]["title"] == "Rate"
     assert legends["size"] == {"enabled": True, "position": "below"}
+
+
+def arrow_titles(visualize: dict) -> object:
+    """Give the headings of the size legend in saved settings."""
+    return visualize["legends"]["size"].get("divergingTitle")
+
+
+def test_a_new_arrow_legend_gets_both_headings() -> None:
+    """Without both, the newest maps draw no arrows."""
+    chart = SymbolMap(
+        symbol_shape="arrow",
+        size_column="swing",
+        size_legend=MapSizeLegend(positive_title="Gained"),
+    )
+
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+
+    assert arrow_titles(visualize) == {"positive": "Gained", "negative": ""}
+
+
+def test_a_circle_map_never_gains_arrow_headings() -> None:
+    """The headings are only added to arrow legends."""
+    chart = SymbolMap(symbol_shape="circle", size_legend=MapSizeLegend())
+
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+
+    assert "divergingTitle" not in visualize["legends"]["size"]
+
+
+def test_an_untouched_arrow_map_is_not_given_headings() -> None:
+    """A loaded map is saved as it was, even without them."""
+    saved = {"symbol-shape": "arrow", "legends": {"size": {"enabled": True}}}
+
+    chart = loaded_from(saved)
+
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+
+    assert visualize["legends"] == saved["legends"]
+
+
+def test_changing_an_arrow_legend_adds_the_headings() -> None:
+    """Once the legend is written again, both headings go with it."""
+    chart = loaded_from(
+        {"symbol-shape": "arrow", "legends": {"size": {"enabled": True}}}
+    )
+    assert chart.size_legend is not None
+    chart.size_legend.position = "above"
+
+    assert arrow_titles(sent_by_update(chart)) == {"positive": "", "negative": ""}
+
+
+def test_turning_a_circle_legend_into_arrows_adds_the_headings() -> None:
+    """Only the shape changes, and the headings are still needed."""
+    chart = loaded_from(
+        {"symbol-shape": "circle", "legends": {"size": {"enabled": True}}}
+    )
+    chart.size_column = "swing"
+    chart.symbol_shape = "arrow"
+
+    assert arrow_titles(sent_by_update(chart)) == {"positive": "", "negative": ""}
+
+
+@pytest.mark.parametrize("replace", [False, True])
+def test_a_removed_arrow_heading_is_saved_as_empty_text(replace: bool) -> None:
+    """Sending ``null`` would stop the arrows from drawing."""
+    visualize = deepcopy(sample_metadata("us-unemployment")["visualize"])
+    visualize["legends"]["size"]["enabled"] = True
+    visualize["legends"]["size"]["divergingTitle"] = {"positive": "A", "negative": "B"}
+    chart = loaded_from(visualize)
+    assert chart.size_legend is not None
+    if replace:
+        chart.size_legend = MapSizeLegend()
+    else:
+        chart.size_legend.positive_title = None
+        chart.size_legend.negative_title = None
+
+    sent = sent_by_update(chart)
+
+    assert arrow_titles(sent) == {"positive": "", "negative": ""}
+
+
+def test_a_new_arrow_map_needs_a_size_column() -> None:
+    """Datawrapper would otherwise pick a column by itself."""
+    with pytest.raises(ValueError, match="size_column"):
+        SymbolMap(symbol_shape="arrow").serialize_model()
+
+
+def test_a_loaded_arrow_map_without_a_size_column_still_saves() -> None:
+    """Only what you change is checked."""
+    chart = loaded_from({"symbol-shape": "arrow"})
+    chart.title = "New"
+
+    assert sent_by_update(chart)["symbol-shape"] == "arrow"
+
+
+def test_turning_a_loaded_map_into_arrows_needs_a_size_column() -> None:
+    """Changing the shape is checked."""
+    chart = loaded_from({"symbol-shape": "circle"})
+    chart.symbol_shape = "arrow"
+
+    with pytest.raises(ValueError, match="size_column"):
+        chart.serialize_model()

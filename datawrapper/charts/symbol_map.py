@@ -6,7 +6,9 @@ longitude in a table, on one of Datawrapper's base maps.
 
 from typing import ClassVar, Literal
 
-from pydantic import ConfigDict, Field
+from pydantic import ConfigDict, Field, PrivateAttr
+
+from datawrapper.__main__ import Datawrapper
 
 from .map_base import MapBase
 from .models.colors import ColorValue, read_color
@@ -25,11 +27,15 @@ from .models.settings import (
     writable_section,
 )
 from .models.symbols import (
+    MapArrowStyle,
     MapSizeLegend,
     MapSymbolShape,
     MapSymbolStroke,
     convert_old_symbol_settings,
 )
+
+#: Where the two headings of an arrow size legend are saved, in ``metadata``
+_ARROW_TITLES = ("visualize", "legends", "size", "divergingTitle")
 
 
 class SymbolMap(MapBase):
@@ -46,7 +52,9 @@ class SymbolMap(MapBase):
     largest number is ``max_size`` wide and ``fixed_size`` does nothing.
 
     ``color_scale`` and ``color_legend`` color the symbols by ``color_column``.
-    Arrows use neither.
+    Arrows use neither: they show the ``size_column``, pointing up in
+    ``symbol_color`` and down in ``symbol_color_negative``, and ``arrows`` says
+    how they lean. A new arrow map needs a ``size_column``.
 
     A setting left as ``None`` is not saved, so Datawrapper uses its own
     default. Settings the class has no field for are kept as they are when a map
@@ -115,7 +123,11 @@ class SymbolMap(MapBase):
     _SECTIONS: ClassVar[dict[str, tuple[type[SavedSection], tuple[str, ...]]]] = {
         "symbol_stroke": (MapSymbolStroke, ("symbol-stroke",)),
         "size_legend": (MapSizeLegend, ("legends", "size")),
+        "arrows": (MapArrowStyle, ()),
     }
+
+    #: The shape and size column of a loaded map, as they were read
+    _arrows_as_read: tuple[object, ...] | None = PrivateAttr(default=None)
 
     #: The type of datawrapper chart to create
     chart_type: Literal["d3-maps-symbols"] = Field(  # ty: ignore[incompatible-mutable-override]
@@ -288,6 +300,165 @@ class SymbolMap(MapBase):
         ),
     )
 
+    #: How arrows lean
+    arrows: MapArrowStyle | None = Field(
+        default=None,
+        description="How arrows lean. None leaves what the map already has",
+    )
+
+    def _note_loaded(self, visualize: JsonObject) -> None:
+        """Remember what a loaded map held, so that only changes are checked.
+
+        Args:
+            visualize: The ``visualize`` settings, with old settings converted.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> SymbolMap()._note_loaded({})
+        """
+        super()._note_loaded(visualize)
+        if "symbol-shape" in visualize:
+            self._arrows_as_read = (self.symbol_shape, self.size_column)
+
+    def _check_arrows(self) -> None:
+        """Refuse an arrow map with no column to draw the arrows from.
+
+        Without one, Datawrapper picks a column of numbers by itself. A loaded map
+        whose shape and size column are unchanged is left alone.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If an arrow map has no ``size_column``.
+
+        Examples:
+            >>> SymbolMap(symbol_shape="arrow")._check_arrows()
+            Traceback (most recent call last):
+            ...
+            ValueError: An arrow map needs size_column, the column of numbers that gives each arrow its length and direction.
+        """
+        if (
+            self.symbol_shape == "arrow"
+            and not self.size_column
+            and (self.symbol_shape, self.size_column) != self._arrows_as_read
+        ):
+            raise ValueError(
+                "An arrow map needs size_column, the column of numbers that gives "
+                "each arrow its length and direction."
+            )
+
+    def _draws_arrow_legend(self) -> bool:
+        """Say whether the map shows a size legend for arrows.
+
+        Returns:
+            ``True`` when the shape is ``arrow`` and there is a legend that is not
+            switched off.
+
+        Examples:
+            >>> SymbolMap(symbol_shape="arrow")._draws_arrow_legend()
+            False
+        """
+        legend = self.size_legend
+        return (
+            self.symbol_shape == "arrow"
+            and legend is not None
+            and legend.enabled is not False
+        )
+
+    def _write_arrow_titles(self, visualize: JsonObject) -> None:
+        """Give an arrow size legend both of its headings.
+
+        Datawrapper's newest maps draw the legend and no arrows unless both are
+        saved, even as empty text. They are added when the legend or the shape is
+        new or changed; a heading you take away is saved as empty text.
+
+        Args:
+            visualize: The ``visualize`` settings being built. They are changed in
+                place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> visualize: JsonObject = {"symbol-shape": "arrow"}
+            >>> chart = SymbolMap(symbol_shape="arrow", size_legend={})
+            >>> chart._write_arrow_titles(visualize)
+            >>> visualize["legends"]["size"]["divergingTitle"]
+            {'positive': '', 'negative': ''}
+        """
+        stored = SettingsReader(self.raw_metadata).section("visualize")
+        removed = [
+            path
+            for path in super()._removed_settings()
+            if path[: len(_ARROW_TITLES)] == _ARROW_TITLES
+        ]
+        written = SettingsReader(visualize)
+        if not removed and (
+            written.section("legends").get_dict("size")
+            == stored.section("legends").get_dict("size")
+            and self.symbol_shape == stored.get("symbol-shape")
+        ):
+            return
+        titles = writable_section(visualize, *_ARROW_TITLES[1:])
+        for name in ("positive", "negative"):
+            if _ARROW_TITLES in removed or (*_ARROW_TITLES, name) in removed:
+                titles[name] = ""
+            else:
+                titles.setdefault(name, "")
+
+    def _removed_settings(self) -> list[tuple[str, ...]]:
+        """Name the settings to remove, keeping the headings of arrow legends.
+
+        Returns:
+            Their paths inside ``metadata``. An arrow legend's headings are never
+            among them: they are saved as empty text instead.
+
+        Examples:
+            >>> SymbolMap()._removed_settings()
+            []
+        """
+        removed = super()._removed_settings()
+        if not self._draws_arrow_legend():
+            return removed
+        return [path for path in removed if path[: len(_ARROW_TITLES)] != _ARROW_TITLES]
+
+    def _send_update(
+        self, client: Datawrapper, chart_id: str, data: str | None
+    ) -> None:
+        """Send the map, and remember the arrow headings that were emptied.
+
+        Args:
+            client: The API client to send with.
+            chart_id: The map to update.
+            data: The CSV text to upload, or ``None`` to send only the settings.
+
+        Returns:
+            None.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers a request with an error.
+
+        Examples:
+            >>> SymbolMap()._send_update(client, "abc12", None)  # doctest: +SKIP
+        """
+        emptied: list[str] = []
+        if self._draws_arrow_legend():
+            removed = set(super()._removed_settings())
+            emptied = [
+                name
+                for name in ("positive", "negative")
+                if {_ARROW_TITLES, (*_ARROW_TITLES, name)} & removed
+            ]
+        super()._send_update(client, chart_id, data)
+        if emptied:
+            # Otherwise the old text stays here and the next save sends it again.
+            titles = writable_section(self.raw_metadata, *_ARROW_TITLES)
+            for name in emptied:
+                titles[name] = ""
+
     def _write_layers(self, visualize: JsonObject) -> None:
         """Write the groups of settings that have a class of their own.
 
@@ -317,6 +488,12 @@ class SymbolMap(MapBase):
                 visualize.update(section)
             elif section:
                 writable_section(visualize, *path[:-1])[path[-1]] = section
+        # What a save adds on its own is not a field's, so it is never removed.
+        if self._noting:
+            return
+        self._check_arrows()
+        if self._draws_arrow_legend():
+            self._write_arrow_titles(visualize)
 
     @classmethod
     def deserialize_model(cls, api_response: JsonObject) -> InitData:
