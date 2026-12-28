@@ -8,6 +8,8 @@ from typing import ClassVar, Literal
 
 from pydantic import ConfigDict, Field, PrivateAttr
 
+from datawrapper.__main__ import Datawrapper
+
 from .map_base import MapBase
 from .models.colors import ColorValue, read_color
 from .models.kept_settings import (
@@ -422,6 +424,40 @@ class SymbolMap(MapBase):
         if not self._draws_arrow_legend():
             return removed
         return [path for path in removed if path[: len(_ARROW_TITLES)] != _ARROW_TITLES]
+
+    def _send_update(
+        self, client: Datawrapper, chart_id: str, data: str | None
+    ) -> None:
+        """Send the map, and remember the arrow headings that were emptied.
+
+        Args:
+            client: The API client to send with.
+            chart_id: The map to update.
+            data: The CSV text to upload, or ``None`` to send only the settings.
+
+        Returns:
+            None.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers a request with an error.
+
+        Examples:
+            >>> SymbolMap()._send_update(client, "abc12", None)  # doctest: +SKIP
+        """
+        emptied: list[str] = []
+        if self._draws_arrow_legend():
+            removed = set(super()._removed_settings())
+            emptied = [
+                name
+                for name in ("positive", "negative")
+                if {_ARROW_TITLES, (*_ARROW_TITLES, name)} & removed
+            ]
+        super()._send_update(client, chart_id, data)
+        if emptied:
+            # Otherwise the old text stays here and the next save sends it again.
+            titles = writable_section(self.raw_metadata, *_ARROW_TITLES)
+            for name in emptied:
+                titles[name] = ""
 
     def _write_layers(self, visualize: JsonObject) -> None:
         """Write the groups of settings that have a class of their own.
