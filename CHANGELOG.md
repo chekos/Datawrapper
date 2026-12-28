@@ -39,6 +39,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   takes a `MapPatterns` for stripes over regions, with a `MapPattern` (direction, line width, gap
   and label) or `None` for each value of the pattern column, and `pattern_legend` a
   `MapPatternLegend`. Patterns with no pattern column, or a value with no entry, raise an error.
+  `check_regions()` returns a `RegionReport` of the rows that are not on the base map, the
+  regions with no data and repeated keys. It is the only part that asks Datawrapper about the
+  base map, and only when you call it.
   `get_chart()` now returns it for choropleth
   maps (#744).
 

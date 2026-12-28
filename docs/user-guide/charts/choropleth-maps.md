@@ -33,11 +33,57 @@ A map needs one row for each region, with at least two columns:
 - a **key**, which says which region the row is about. It might be a name, a postal code or a number code. Name this column with `key_column`.
 - a **value**, which colors the region. Numbers give a scale of colors and text gives one color for each kind of text. Name this column with `value_column`. Numbers must be plain: a value with a symbol in it, such as `$17`, is not drawn as a number.
 
-If the keys do not match the base map, Datawrapper draws a gray map and gives no error. Check the picture after you create a map.
+If the keys do not match the base map, Datawrapper draws a gray map and gives no error. [Check the regions](#checking-the-regions) before you create a map, and look at the picture afterwards.
 
 On a new map the key column is sent as text, so codes with leading zeros, such as `01001`, are kept. Read such a column from your file as text too (for example `pd.read_csv(path, dtype={"fips": str})`), because a number cannot keep the zeros. To give the key column another format, list it in `transformations`.
 
 When you load a map with `get_chart()`, its data is saved back as written. A column holding text such as `20.50` is read as text, so convert it (for example with `pd.to_numeric`) before doing arithmetic.
+
+## Finding a base map and its keys
+
+To find a base map's name, choose the map in Datawrapper's editor, or see the list its service gives at `https://api.datawrapper.de/v3/basemaps`. That list is large, about 3 MB. Then `https://api.datawrapper.de/v3/basemaps/us-states` shows the kinds of key one map has, under `meta.keys`, and `https://api.datawrapper.de/v3/basemaps/us-states/NAME` lists the keys of one kind.
+
+Choose the base map with care and look at it before you publish. Borders and place names can be disputed, and this library passes Datawrapper's maps on as they are. Check that a map's borders, names and date suit your story rather than treating them as neutral.
+
+## Checking the regions
+
+`check_regions()` compares your data with the base map and says what did not match:
+
+<!-- skip-example: check_regions() needs the network -->
+```python
+chart = dw.ChoroplethMap(
+    data=pd.DataFrame(
+        {"State": ["ohio ", "Texas", "Texas", "Narnia"], "Visits": [1, 2, 3, 4]}
+    ),
+    basemap="us-states",
+    basemap_key="NAME",
+    key_column="State",
+    value_column="Visits",
+)
+report = chart.check_regions()
+report.unmatched_rows  # ['Narnia']
+report.repeated_keys  # ['Texas']
+report.empty_regions  # ['Alabama', 'Georgia', 'Iowa', ...]
+```
+
+It reads your map's own base map from Datawrapper, so it needs the network. It only does so when you call it. Creating, saving and loading a map never do. You do not need an access token for Datawrapper's own base maps.
+
+A mismatch is not an error. Many maps have extra rows on purpose, such as a total beside the countries.
+
+| `RegionReport` field | What it holds |
+| --- | --- |
+| `unmatched_rows` | Keys in your data that are not on the map. |
+| `empty_regions` | Regions with no row, or whose value is blank, `null` or `-`. |
+| `repeated_keys` | Keys used by more than one row. Datawrapper draws the last one. |
+| `unknown_key`, `available_keys` | Your `basemap_key`, if the map has no such key, and the keys it does have. Datawrapper uses the first of them, and so does the check. |
+| `basemap_key` | The kind of key that was compared. |
+| `cannot_check` | Why the keys could not be compared, or `None` when they were. |
+
+Keys are compared as Datawrapper compares them. For most keys, capitals, spaces at either end, repeated spaces and the kind of dash make no difference. Some maps compare number codes as numbers, so `01001` matches `1001`.
+
+Look at `cannot_check` before you trust an empty list. Datawrapper lists no keys for some maps, such as `us-counties-2018`, or for maps drawn on a base map you uploaded yourself. Nothing is compared either when the chart swaps rows and columns (`transpose`), or does not read the first row as column names (the `horizontal-header` data setting is off).
+
+Spaces are **not** ignored in the values of the pattern column or in category names: `"yes "` and `"yes"` are two different values.
 
 ## Key settings
 

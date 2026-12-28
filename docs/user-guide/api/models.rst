@@ -405,6 +405,17 @@ that explains them.
    :show-inheritance:
    :member-order: bysource
 
+Region Report
+-------------
+.. currentmodule:: datawrapper.charts
+
+This is what :meth:`ChoroplethMap.check_regions` returns.
+
+.. autoclass:: RegionReport
+   :members:
+   :show-inheritance:
+   :member-order: bysource
+
 Table Legend
 ------------
 .. currentmodule:: datawrapper.charts

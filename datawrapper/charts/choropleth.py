@@ -4,6 +4,9 @@ This module holds :class:`ChoroplethMap`, which colors the regions of a
 Datawrapper base map from a table.
 """
 
+import csv
+import io
+import os
 from collections.abc import Sequence
 from copy import deepcopy
 from typing import ClassVar, Literal, Self, get_args
@@ -26,6 +29,7 @@ from .models.maps import (
     convert_old_legend,
     inset_is_hidden,
 )
+from .models.regions import RegionCheck, RegionReport
 from .models.settings import (
     InitData,
     JsonObject,
@@ -35,6 +39,7 @@ from .models.settings import (
     writable_section,
 )
 from .models.text_annotations import StoredConnectorTextAnnotation, TextAnnotation
+from .models.transforms import Transform
 from .removals import SavedSettings
 from .serializers import ModelListSerializer
 
@@ -157,6 +162,9 @@ class ChoroplethMap(BaseChart):
     over the regions named in ``pattern_column``, and ``pattern_legend`` a
     :class:`~datawrapper.MapPatternLegend` for the key to them. Settings the class
     has no field for are kept as they are when a map is loaded and saved.
+
+    A key that does not match the base map leaves its region gray, without any
+    message. :meth:`check_regions` lists what did not match.
 
     Datawrapper draws one kind of label: text from ``label_column``, or place
     labels. Giving either one turns it on.
@@ -692,6 +700,117 @@ class ChoroplethMap(BaseChart):
         self._old_legend = False
         self._note_pattern_values()
         return self
+
+    def check_regions(self, access_token: str | None = None) -> RegionReport:
+        """List what does not match between the data and the base map.
+
+        This asks Datawrapper for the keys of this map's base map, so it uses
+        the network. Nothing else about a map does so until you create, save or
+        load it. No access token is needed for Datawrapper's own base maps; one
+        is sent if you have it, the one the map was loaded with first.
+
+        Keys are compared the way Datawrapper compares them, with any
+        corrections made in its editor applied. A mismatch is not an error:
+        many maps have extra rows on purpose.
+
+        Args:
+            access_token: Optional Datawrapper API access token. If not given,
+                the token the map was loaded or saved with is used, or else
+                ``DATAWRAPPER_ACCESS_TOKEN`` when it is set.
+
+        Returns:
+            The rows that are not on the map, the regions with no data and the
+            repeated keys. ``cannot_check`` says why when the keys could not be
+            compared, as for an uploaded base map. It also does, without asking
+            Datawrapper, when the chart swaps the data's rows and columns or does
+            not read its first row as column names.
+
+        Raises:
+            ValueError: If ``basemap`` or ``key_column`` is not set, or the data
+                has no such column.
+            FailedRequestError: If Datawrapper answers with an error other than
+                not found.
+
+        Examples:
+            >>> chart = ChoroplethMap(basemap="us-states", key_column="state")
+            >>> chart.check_regions().unmatched_rows  # doctest: +SKIP
+            ['Narnia']
+        """
+        if not self.basemap:
+            raise ValueError("Set basemap to check the regions of a map.")
+        if not self.key_column:
+            raise ValueError("Set key_column to check the regions of a map.")
+        transforms = Transform.model_validate(self.transformations)
+        if transforms.transpose or not transforms.horizontal_header:
+            return RegionReport(
+                basemap=self.basemap,
+                basemap_key=None,
+                cannot_check=(
+                    "The column names of this map are not the first row of its data: "
+                    "rows and columns are swapped, or the first row is not read as "
+                    "names (the transpose and horizontal-header data settings)."
+                ),
+            )
+        check = RegionCheck(
+            basemap=self.basemap,
+            basemap_key=self.basemap_key,
+            rows=self._region_rows(),
+            numbers=self._key_column_type() != "text",
+        )
+        kept = self._client._access_token if self._client else None
+        token = access_token or kept or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
+        return check.run(Datawrapper(access_token=token))
+
+    def _region_rows(self) -> list[tuple[str, str | None]]:
+        """Give each row's key and value, as Datawrapper receives them.
+
+        Corrections made to cells in Datawrapper's editor are applied.
+
+        Returns:
+            The key and value of each row. The value is ``None`` without a value
+            column.
+
+        Raises:
+            ValueError: If the data has no ``key_column``.
+
+        Examples:
+            >>> ChoroplethMap(key_column="a", data=[{"a": "x"}])._region_rows()
+            [('x', None)]
+        """
+        table = list(csv.reader(io.StringIO(self.serialize_data() or ""))) or [[]]
+        # A correction names a cell of this table. Row 0 holds the column names.
+        for change in Transform.model_validate(self.transformations).changes:
+            if change.ignored:
+                continue
+            if change.row < len(table) and change.column < len(table[change.row]):
+                row = table[change.row]
+                if change.previous in (None, "", "undefined", row[change.column]):
+                    row[change.column] = change.value
+        header, *rows = table
+        if self.key_column not in header:
+            raise ValueError(
+                f"The key_column {self.key_column!r} is not a column of the data."
+            )
+        key = header.index(self.key_column)
+        value = header.index(self.value_column) if self.value_column in header else None
+        return [(row[key], None if value is None else row[value]) for row in rows]
+
+    def _key_column_type(self) -> str:
+        """Give the type Datawrapper will read the key column as.
+
+        Returns:
+            The column's saved format, ``"text"`` for a new map without one, or
+            ``"auto"``.
+
+        Examples:
+            >>> ChoroplethMap(key_column="a")._key_column_type()
+            'text'
+        """
+        formats = Transform.model_validate(self.transformations).column_format
+        for entry in formats:
+            if entry.column == self.key_column:
+                return entry.type
+        return "text" if not self.chart_id or self._created_here else "auto"
 
     def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary for the Datawrapper API.
