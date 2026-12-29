@@ -14,6 +14,11 @@
   grid-template-columns: repeat(auto-fill, minmax(160px, 220px));
 }
 
+/* Three across on a page of the usual width. */
+.gallery-related {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
 .rst-content .gallery-grid p.gallery-card {
   margin: 0;
 }
@@ -55,6 +60,49 @@
   padding: 8px 10px;
   border-top: 1px solid #eee;
   line-height: 1.35;
+}
+
+/* The buttons that show only the charts using one technique. */
+.gallery-filter:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gallery-filter button {
+  padding: 5px 12px;
+  border: 1px solid #2980b9;
+  border-radius: 4px;
+  background: #fff;
+  color: #1f6391;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.gallery-filter button span {
+  font-size: 12px;
+}
+
+.gallery-filter button[aria-pressed="true"] {
+  background: #1f6391;
+  color: #fff;
+}
+
+.gallery-filter button:focus-visible {
+  outline: 3px solid #2980b9;
+  outline-offset: 2px;
+}
+
+.rst-content .gallery-filter-status {
+  min-height: 24px;
+  margin-bottom: 8px;
+}
+
+.rst-content .gallery-card[hidden],
+.rst-content section[hidden] {
+  display: none;
 }
 
 .gallery-data {

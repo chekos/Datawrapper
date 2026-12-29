@@ -169,6 +169,60 @@ class TestFamilies:
 
         assert sorted(listed) == sorted(CLASS_NAMES)
 
+    def test_every_chart_class_has_an_example(self):
+        """A new chart class has to bring at least one gallery example."""
+        waiting = {"LocatorMap"}
+        missing = set(CLASS_NAMES) - {example.chart.name for example in EXAMPLES}
+
+        assert missing == waiting, (
+            "Add a gallery example for each new chart class. Step 8 of "
+            "docs/agents/new-chart-types.md explains how."
+        )
+
+
+class TestTechniques:
+    def test_buttons_are_for_known_techniques_that_charts_use(self):
+        used = {name for example in EXAMPLES for name in example.techniques}
+
+        assert set(gallery.FILTERS) <= set(gallery.TECHNIQUES)
+        assert set(gallery.FILTERS) <= used
+
+    def test_buttons_count_their_charts_and_start_hidden(self):
+        html = gallery_markdown.filter_buttons(EXAMPLES)
+        flags = sum("flags" in example.techniques for example in EXAMPLES)
+
+        assert f">All <span>{len(EXAMPLES)}</span>" in html
+        assert (
+            f'data-shows="shows-flags" aria-pressed="false">Flags <span>{flags}<'
+            in html
+        )
+        assert " hidden>" in html
+
+
+class TestRelated:
+    @each_example
+    def test_suggests_three_other_charts(self, example):
+        picks = gallery.related(example, EXAMPLES)
+        same_class = [p for p in picks if p.chart.name == example.chart.name]
+
+        assert len({pick.key for pick in picks} - {example.key}) == 3
+        assert len(same_class) <= 2
+
+    def test_a_rare_technique_counts_for_more(self):
+        """A chart with flags suggests another with flags, not one more bar chart."""
+        flags = [e for e in EXAMPLES if "flags" in e.techniques]
+
+        assert "flags" in gallery.related(flags[0], EXAMPLES)[0].techniques
+
+    def test_page_lists_them(self):
+        example, *others = EXAMPLES[:3]
+        keys = " ".join(other.key for other in others)
+
+        assert f"{{gallery-cards}} {keys}\n" in gallery_markdown.render_page(
+            example, others
+        )
+        assert "Related charts" not in gallery_markdown.render_page(example)
+
 
 class TestHomePage:
     def test_there_is_one_picture_for_each_chart_class(self):

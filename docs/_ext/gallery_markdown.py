@@ -155,6 +155,54 @@ def fenced(language: str, body: str) -> str:
     return f"{fence}{language}\n{body.rstrip(chr(10))}\n{fence}\n"
 
 
+def technique_class(name: str) -> str:
+    """Name the style class that marks a card as using a technique.
+
+    Args:
+        name: The technique, such as ``"small multiples"``.
+
+    Returns:
+        The class name.
+
+    Example:
+        >>> technique_class("small multiples")
+        'shows-small-multiples'
+    """
+    return f"shows-{name.replace(' ', '-')}"
+
+
+def filter_buttons(examples: list[gallery.GalleryExample]) -> str:
+    """Write the buttons that show only the charts using one technique.
+
+    They start hidden, because they do nothing until the page's script runs.
+
+    Args:
+        examples: Every example in the gallery.
+
+    Returns:
+        The HTML.
+
+    Example:
+        >>> 'data-shows="shows-flags"' in filter_buttons(gallery.find_examples())
+        True
+    """
+    buttons = [
+        '<button type="button" data-shows="" aria-pressed="true">'
+        f"All <span>{len(examples)}</span></button>"
+    ]
+    for name in gallery.FILTERS:
+        count = sum(name in example.techniques for example in examples)
+        buttons.append(
+            f'<button type="button" data-shows="{technique_class(name)}" '
+            f'aria-pressed="false">{name.capitalize()} <span>{count}</span></button>'
+        )
+    return (
+        '<div class="gallery-filter" role="group" '
+        f'aria-label="Show charts with" hidden>{"".join(buttons)}</div>'
+        '<p class="gallery-filter-status" role="status"></p>'
+    )
+
+
 def credit(example: gallery.GalleryExample) -> str:
     """Say where an example and its data came from.
 
@@ -179,11 +227,14 @@ def credit(example: gallery.GalleryExample) -> str:
     return " ".join(parts)
 
 
-def render_page(example: gallery.GalleryExample) -> str:
+def render_page(
+    example: gallery.GalleryExample, related: list[gallery.GalleryExample] | None = None
+) -> str:
     """Write the Markdown page for one example.
 
     Args:
         example: The example.
+        related: Charts to suggest at the bottom of the page. None shows no suggestions.
 
     Returns:
         The page.
@@ -222,6 +273,9 @@ def render_page(example: gallery.GalleryExample) -> str:
         f"Read more in the [{kind} guide]"
         f"(../../user-guide/charts/{example.chart.docs_page.name}).\n",
     ]
+    if related:
+        cards = " ".join(each.key for each in related)
+        parts += ["## Related charts\n", fenced(f"{{gallery-cards}} {cards}", "")]
     return "\n".join(parts)
 
 
@@ -242,7 +296,7 @@ def write_pages(folder: Path, examples: list[gallery.GalleryExample]) -> None:
     for example in examples:
         path = folder / example.folder / f"{example.name}.md"
         wanted.add(path)
-        text = render_page(example)
+        text = render_page(example, gallery.related(example, examples))
         if not path.is_file() or path.read_text(encoding="utf-8") != text:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")

@@ -2,9 +2,12 @@
 
 Before Sphinx reads the sources, it writes one Markdown page for each example in
 ``docs/gallery/examples/`` to ``docs/gallery/<folder>/<name>.md`` (those pages are
-ignored by git). It also adds four directives:
+ignored by git). It also adds five directives:
 
-* ``gallery-index``: every example as a grid of cards, grouped by chart family.
+* ``gallery-index``: every example as a grid of cards, grouped by chart family, with
+  buttons that show only the charts using one technique. ``docs/static/gallery.js`` runs
+  the buttons. Without JavaScript they stay hidden and every chart shows.
+* ``gallery-cards area/migration area/tate``: a small row of cards for named examples.
 * ``gallery-example area/migration``: one example's live chart and code.
 * ``gallery-strip AreaChart``: a small row of cards for one chart class, four at most.
 * ``chart-picker``: one picture card for each chart class, grouped by family,
@@ -25,7 +28,13 @@ from sphinx.util.docutils import SphinxDirective
 sys.path.append(str(Path(__file__).resolve().parents[2] / "scripts"))
 
 import gallery  # noqa: E402
-from gallery_markdown import OUT_OF_DATE, chart_frame, write_pages  # noqa: E402
+from gallery_markdown import (  # noqa: E402
+    OUT_OF_DATE,
+    chart_frame,
+    filter_buttons,
+    technique_class,
+    write_pages,
+)
 
 
 HOME_HEADINGS = {"Tables": "Tables and maps", "Maps": "Tables and maps"}
@@ -94,12 +103,15 @@ class GalleryDirective(SphinxDirective):
         grid = nodes.container(classes=["gallery-grid", extra])
         for example in examples:
             self.note_files(example)
-            grid += self.card(
+            card = self.card(
                 f"gallery/{example.key}",
                 f"/gallery/thumbnails/{example.key}.png",
                 f"Preview of the chart: {example.title}",
                 example.title,
             )
+            # The buttons on the front page find a chart's techniques in its classes.
+            card["classes"] += [technique_class(name) for name in example.techniques]
+            grid += card
         return grid
 
     def section(self, title: str) -> nodes.section:
@@ -127,7 +139,9 @@ class GalleryIndexDirective(GalleryDirective):
             The sections.
         """
         examples = gallery.find_examples()
-        sections: list[nodes.Node] = []
+        sections: list[nodes.Node] = [
+            nodes.raw("", filter_buttons(examples), format="html")
+        ]
         for family, classes in gallery.FAMILIES.items():
             chosen = sorted(
                 (e for e in examples if e.chart.name in classes),
@@ -183,6 +197,26 @@ class GalleryStripDirective(GalleryDirective):
         if not chosen:
             raise self.error(f"There are no gallery examples for {name!r}.")
         return [self.grid(chosen[:STRIP_LENGTH], "gallery-strip")]
+
+
+class GalleryCardsDirective(GalleryDirective):
+    """A small row of cards for the examples it names."""
+
+    required_arguments = 1
+    final_argument_whitespace = True
+
+    def run(self) -> list[nodes.Node]:
+        """Build the row, in the order the examples are named.
+
+        Returns:
+            The row of cards.
+        """
+        examples = {example.key: example for example in gallery.find_examples()}
+        names = self.arguments[0].split()
+        unknown = [name for name in names if name not in examples]
+        if unknown:
+            raise self.error(f"There are no gallery examples named {unknown}.")
+        return [self.grid([examples[name] for name in names], "gallery-related")]
 
 
 class ChartPickerDirective(GalleryDirective):
@@ -278,9 +312,11 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.connect("builder-inited", build_pages)
     app.add_directive("gallery-index", GalleryIndexDirective)
     app.add_directive("gallery-strip", GalleryStripDirective)
+    app.add_directive("gallery-cards", GalleryCardsDirective)
     app.add_directive("gallery-example", GalleryExampleDirective)
     app.add_directive("chart-picker", ChartPickerDirective)
     app.add_css_file("gallery.css")
+    app.add_js_file("gallery.js", loading_method="defer")
 
     return {
         "version": "0.1",

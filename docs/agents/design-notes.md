@@ -314,6 +314,7 @@ no exceptions.
 | Round trips | The sample round-trip test and the every-setting round-trip test pick the class up on their own. |
 | Docs page | `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`) with the sections "A simple example", "The data", "Key settings" and "Reference". |
 | Simple example | "A simple example" is the first `##` section of the page: one Python block of about 15 lines (never more than 20), a few rows of data written inline (no `http`, no `read_csv`), and `chart.create()` at the end. `scripts/check_doc_examples.py` must run it, not skip it. |
+| Gallery | At least one example in `docs/gallery/examples/<name>/`. See "Gallery examples" in `new-chart-types.md`. |
 | API reference | An `autoclass` entry in `docs/user-guide/api/chart-classes.rst`. |
 | Exports | The class is in `__all__` of both `datawrapper` and `datawrapper.charts`. |
 | Type checking | `tests/type_checking/test_type_rules.py` covers the class on its own. |
