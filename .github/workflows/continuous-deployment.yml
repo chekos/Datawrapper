@@ -127,7 +127,6 @@ jobs:
   build:
     name: Build release candidate
     runs-on: ubuntu-latest
-    needs: [check, test-python, coverage]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -163,7 +162,7 @@ jobs:
   release:
     name: PyPI release
     runs-on: ubuntu-latest
-    needs: [build]
+    needs: [check, test-python, coverage, build]
     # Release candidate tags (2.1.0rc1) only go to TestPyPI, never to production.
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags') && !contains(github.ref_name, 'rc')
     steps:
@@ -186,7 +185,7 @@ jobs:
   release-candidate:
     name: TestPyPI release candidate
     runs-on: ubuntu-latest
-    needs: [build]
+    needs: [check, test-python, coverage, build]
     if: github.event_name == 'workflow_dispatch' && inputs.target == 'testpypi'
     environment:
       name: testpypi
