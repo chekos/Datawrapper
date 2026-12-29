@@ -5,6 +5,42 @@
     "fingerprint": "1d84-4e9e-df3b",
     "out_of_date": false
   },
+  "area/plastic": {
+    "id": "xkRD8",
+    "version": 1,
+    "fingerprint": "fed4-c28d-96b3",
+    "out_of_date": false
+  },
+  "area/population": {
+    "id": "c2LkU",
+    "version": 1,
+    "fingerprint": "0d6f-8bd0-8ba0",
+    "out_of_date": false
+  },
+  "area/tate": {
+    "id": "MPFZc",
+    "version": 1,
+    "fingerprint": "9ae7-15c0-47ab",
+    "out_of_date": false
+  },
+  "arrow/babies": {
+    "id": "sO3Pe",
+    "version": 1,
+    "fingerprint": "ab30-c62e-6e9f",
+    "out_of_date": false
+  },
+  "arrow/english": {
+    "id": "SnoOS",
+    "version": 2,
+    "fingerprint": "db98-001e-468a",
+    "out_of_date": false
+  },
+  "arrow/ev": {
+    "id": "Q5Wf0",
+    "version": 1,
+    "fingerprint": "ea6d-21b9-09a9",
+    "out_of_date": false
+  },
   "arrow/inequality": {
     "id": "W0zuU",
     "version": 3,
@@ -47,22 +83,172 @@
     "fingerprint": "63c7-5b57-0ac1",
     "out_of_date": false
   },
+  "choropleth/antarctic-claims": {
+    "id": "FUzrc",
+    "version": 1,
+    "fingerprint": "2663-3651-89d1",
+    "out_of_date": false
+  },
+  "choropleth/australian-ages": {
+    "id": "LJtPA",
+    "version": 1,
+    "fingerprint": "2a21-3774-a045",
+    "out_of_date": false
+  },
+  "choropleth/books-read": {
+    "id": "C8U0c",
+    "version": 1,
+    "fingerprint": "d54e-96ec-f588",
+    "out_of_date": false
+  },
+  "choropleth/internet-use": {
+    "id": "JGbpz",
+    "version": 1,
+    "fingerprint": "7234-418b-0d58",
+    "out_of_date": false
+  },
+  "choropleth/italian-density": {
+    "id": "dzuki",
+    "version": 1,
+    "fingerprint": "237a-f90d-7736",
+    "out_of_date": false
+  },
+  "choropleth/minimum-wage": {
+    "id": "u6DjB",
+    "version": 1,
+    "fingerprint": "dec9-be09-bae4",
+    "out_of_date": false
+  },
+  "choropleth/passport-power": {
+    "id": "GIOnY",
+    "version": 1,
+    "fingerprint": "9433-6891-621f",
+    "out_of_date": false
+  },
+  "choropleth/thuringia-unemployment": {
+    "id": "0AfY6",
+    "version": 1,
+    "fingerprint": "0b70-ce86-c0de",
+    "out_of_date": false
+  },
+  "choropleth/unemployment": {
+    "id": "VP6ds",
+    "version": 1,
+    "fingerprint": "40e2-d734-605f",
+    "out_of_date": false
+  },
+  "choropleth/voter-turnout": {
+    "id": "Ye6VN",
+    "version": 1,
+    "fingerprint": "dedb-af7e-5384",
+    "out_of_date": false
+  },
   "column/working-hours": {
     "id": "smskc",
     "version": 2,
     "fingerprint": "340d-7122-6d2f",
     "out_of_date": false
   },
+  "donut/land-use-germany-labels": {
+    "id": "LvBl4",
+    "version": 1,
+    "fingerprint": "e6a4-81b4-266c",
+    "out_of_date": false
+  },
+  "donut/trump-tweeting-locations": {
+    "id": "65edY",
+    "version": 1,
+    "fingerprint": "0af1-8c91-d491",
+    "out_of_date": false
+  },
+  "dot/energy-emissions": {
+    "id": "heuNO",
+    "version": 1,
+    "fingerprint": "9493-339a-e449",
+    "out_of_date": false
+  },
+  "dot/germany-oldest": {
+    "id": "kcSDN",
+    "version": 1,
+    "fingerprint": "5ede-dcbd-be9b",
+    "out_of_date": false
+  },
+  "dot/japan-age": {
+    "id": "aiznD",
+    "version": 1,
+    "fingerprint": "a538-360d-4f7f",
+    "out_of_date": false
+  },
+  "dot/loneliness": {
+    "id": "Ilj5E",
+    "version": 1,
+    "fingerprint": "8a82-e1aa-53d3",
+    "out_of_date": false
+  },
+  "dual_axis/cafe-bills-weather": {
+    "id": "6yUCv",
+    "version": 1,
+    "fingerprint": "4140-a198-7c89",
+    "out_of_date": false
+  },
+  "dual_axis/candy-problems": {
+    "id": "lGm84",
+    "version": 1,
+    "fingerprint": "29f1-6db5-897b",
+    "out_of_date": false
+  },
+  "dual_axis/exxon-crash": {
+    "id": "mXRAA",
+    "version": 1,
+    "fingerprint": "8b25-2b38-4bfe",
+    "out_of_date": false
+  },
+  "dual_axis/global-deals": {
+    "id": "FNFSS",
+    "version": 1,
+    "fingerprint": "9db4-9cc8-5b4c",
+    "out_of_date": false
+  },
+  "dual_axis/green-hotel-guests": {
+    "id": "Rco6K",
+    "version": 1,
+    "fingerprint": "99a1-a663-adac",
+    "out_of_date": false
+  },
+  "dual_axis/lung-cancer-smoking": {
+    "id": "B1z5P",
+    "version": 1,
+    "fingerprint": "d212-b4b5-0bac",
+    "out_of_date": false
+  },
+  "dual_axis/nyc-april-warming": {
+    "id": "aiWI5",
+    "version": 1,
+    "fingerprint": "b691-491f-fa00",
+    "out_of_date": false
+  },
+  "dual_axis/nyc-summer-cooling": {
+    "id": "Qb7ZK",
+    "version": 1,
+    "fingerprint": "a5f3-978a-c2af",
+    "out_of_date": false
+  },
   "dual_axis/perth-rainfall-temperature": {
     "id": "CtkDD",
-    "version": 2,
-    "fingerprint": "f035-03f4-80a9",
+    "version": 3,
+    "fingerprint": "154f-e784-e1a3",
     "out_of_date": false
   },
   "election_donut/european-parliament-seats": {
     "id": "bGKwb",
     "version": 2,
     "fingerprint": "2d5a-c664-f84f",
+    "out_of_date": false
+  },
+  "election_donut/us-house-majority": {
+    "id": "cqSmo",
+    "version": 1,
+    "fingerprint": "f376-2de8-0de3",
     "out_of_date": false
   },
   "grouped_bar/meat-consumption": {
@@ -95,10 +281,52 @@
     "fingerprint": "9cc2-8de1-a774",
     "out_of_date": false
   },
+  "grouped_column/ai-dealmaking": {
+    "id": "ZsfhM",
+    "version": 1,
+    "fingerprint": "20fc-658b-b1d1",
+    "out_of_date": false
+  },
+  "grouped_column/continent-population-share": {
+    "id": "LQsq8",
+    "version": 1,
+    "fingerprint": "ad54-36f4-efd4",
+    "out_of_date": false
+  },
+  "grouped_column/fifa-revenue": {
+    "id": "ltjWp",
+    "version": 1,
+    "fingerprint": "0aa4-797f-c85c",
+    "out_of_date": false
+  },
+  "grouped_column/nurses-and-doctors": {
+    "id": "GsN61",
+    "version": 1,
+    "fingerprint": "624f-0848-5cc6",
+    "out_of_date": false
+  },
+  "grouped_column/olympic-gold-medals": {
+    "id": "RNMP9",
+    "version": 1,
+    "fingerprint": "bd69-b9d7-ad88",
+    "out_of_date": false
+  },
+  "line/cigarettes": {
+    "id": "av9UG",
+    "version": 1,
+    "fingerprint": "1411-1301-7952",
+    "out_of_date": false
+  },
   "line/land-temps": {
     "id": "9Qlvu",
     "version": 2,
     "fingerprint": "61f6-7b25-e415",
+    "out_of_date": false
+  },
+  "multiple_column/jobs": {
+    "id": "ncSfI",
+    "version": 1,
+    "fingerprint": "61e9-6c64-756e",
     "out_of_date": false
   },
   "multiple_column/population": {
@@ -107,10 +335,136 @@
     "fingerprint": "9afc-e171-bb91",
     "out_of_date": false
   },
+  "multiple_column/social-media": {
+    "id": "14llb",
+    "version": 1,
+    "fingerprint": "abe2-bf06-a535",
+    "out_of_date": false
+  },
+  "multiple_column/uk-spending": {
+    "id": "lLlp8",
+    "version": 1,
+    "fingerprint": "c183-a27a-a324",
+    "out_of_date": false
+  },
+  "multiple_donut/hydrogen-atoms": {
+    "id": "L0noR",
+    "version": 1,
+    "fingerprint": "0d80-3d89-f4e0",
+    "out_of_date": false
+  },
+  "multiple_donut/married-germans-berliners": {
+    "id": "VlOqo",
+    "version": 1,
+    "fingerprint": "2973-cf67-9c86",
+    "out_of_date": false
+  },
+  "multiple_donut/meat-dairy-vs-plant-based": {
+    "id": "zgDye",
+    "version": 1,
+    "fingerprint": "867a-1bd5-1e54",
+    "out_of_date": false
+  },
+  "multiple_donut/nonviolent-campaigns": {
+    "id": "rgBUG",
+    "version": 1,
+    "fingerprint": "201e-e8a5-277d",
+    "out_of_date": false
+  },
+  "multiple_donut/partners-told-i-love-you": {
+    "id": "MGH3L",
+    "version": 1,
+    "fingerprint": "b6df-713b-3d25",
+    "out_of_date": false
+  },
+  "multiple_donut/wealth-slices": {
+    "id": "SZRa6",
+    "version": 1,
+    "fingerprint": "6703-bf21-5ee4",
+    "out_of_date": false
+  },
+  "multiple_donut/website-background-loads": {
+    "id": "XEpNk",
+    "version": 1,
+    "fingerprint": "2524-5256-a7be",
+    "out_of_date": false
+  },
   "multiple_line/bike-sales": {
     "id": "HUSuF",
     "version": 2,
     "fingerprint": "4c75-92d5-9ec1",
+    "out_of_date": false
+  },
+  "multiple_line/food-prices": {
+    "id": "o29AN",
+    "version": 1,
+    "fingerprint": "1bbe-5e09-4a88",
+    "out_of_date": false
+  },
+  "multiple_line/german-age-groups": {
+    "id": "P6HVf",
+    "version": 1,
+    "fingerprint": "b98d-405e-fd86",
+    "out_of_date": false
+  },
+  "multiple_line/german-election-results": {
+    "id": "gAfvh",
+    "version": 1,
+    "fingerprint": "6133-9d13-38d6",
+    "out_of_date": false
+  },
+  "multiple_line/humanities-degrees": {
+    "id": "n2WPw",
+    "version": 1,
+    "fingerprint": "fc62-c6ac-b756",
+    "out_of_date": false
+  },
+  "multiple_line/memory-prices": {
+    "id": "qJYf2",
+    "version": 1,
+    "fingerprint": "f2b3-a867-645f",
+    "out_of_date": false
+  },
+  "multiple_line/tv-season-wait-times": {
+    "id": "vGxXK",
+    "version": 1,
+    "fingerprint": "0855-3a24-d8bd",
+    "out_of_date": false
+  },
+  "multiple_line/uk-house-prices": {
+    "id": "Uln9r",
+    "version": 1,
+    "fingerprint": "155b-ae90-2f5e",
+    "out_of_date": false
+  },
+  "multiple_pie/married-germans-berliners": {
+    "id": "dZopw",
+    "version": 1,
+    "fingerprint": "19a6-7283-f59a",
+    "out_of_date": false
+  },
+  "multiple_pie/monthly-expenses-new-york-vienna": {
+    "id": "e4GpQ",
+    "version": 1,
+    "fingerprint": "7249-d9da-5939",
+    "out_of_date": false
+  },
+  "multiple_pie/pies-googled-by-state": {
+    "id": "FPhMs",
+    "version": 1,
+    "fingerprint": "58e2-b794-ef7b",
+    "out_of_date": false
+  },
+  "multiple_pie/women-mps-europe": {
+    "id": "bCOz4",
+    "version": 1,
+    "fingerprint": "73dc-3cb8-ef46",
+    "out_of_date": false
+  },
+  "pie/browser-share": {
+    "id": "uDoLR",
+    "version": 1,
+    "fingerprint": "941d-c6a1-1a42",
     "out_of_date": false
   },
   "pie/land-use-germany": {
@@ -119,16 +473,100 @@
     "fingerprint": "ba15-9e3a-5878",
     "out_of_date": false
   },
+  "pie/race-relations-poll": {
+    "id": "JUFhe",
+    "version": 1,
+    "fingerprint": "910b-1971-7a59",
+    "out_of_date": false
+  },
+  "range/animal-hearing-ranges": {
+    "id": "4mbYq",
+    "version": 1,
+    "fingerprint": "18da-93a9-f5b2",
+    "out_of_date": false
+  },
+  "range/berlin-round-trip-prices": {
+    "id": "NFWkM",
+    "version": 1,
+    "fingerprint": "c3c4-0c72-4021",
+    "out_of_date": false
+  },
+  "range/berlin-summer-holidays": {
+    "id": "eOTiQ",
+    "version": 1,
+    "fingerprint": "06f8-a426-5784",
+    "out_of_date": false
+  },
+  "range/daylight-saving-opinions": {
+    "id": "DZmdu",
+    "version": 1,
+    "fingerprint": "71c7-b17a-8bed",
+    "out_of_date": false
+  },
+  "range/long-research-no-cure": {
+    "id": "qRTws",
+    "version": 1,
+    "fingerprint": "d32b-67d8-2043",
+    "out_of_date": false
+  },
   "range/pay-gap-custom-axis": {
     "id": "7v9F1",
     "version": 2,
     "fingerprint": "cc70-d3af-e3dc",
     "out_of_date": false
   },
+  "range/pay-gap-highlighted": {
+    "id": "br9y5",
+    "version": 1,
+    "fingerprint": "677e-de94-3448",
+    "out_of_date": false
+  },
+  "range/pleistocene-to-holocene": {
+    "id": "994T4",
+    "version": 1,
+    "fingerprint": "486e-67ac-ed3f",
+    "out_of_date": false
+  },
+  "range/uk-student-subjects": {
+    "id": "pabVv",
+    "version": 1,
+    "fingerprint": "d3d6-2536-0849",
+    "out_of_date": false
+  },
+  "range/vaccine-development": {
+    "id": "6dU0T",
+    "version": 1,
+    "fingerprint": "f598-678a-6298",
+    "out_of_date": false
+  },
+  "scatter/automation": {
+    "id": "gwHqd",
+    "version": 1,
+    "fingerprint": "bda3-fbc8-20d6",
+    "out_of_date": false
+  },
+  "scatter/elements": {
+    "id": "XKYr3",
+    "version": 1,
+    "fingerprint": "3734-bccc-9370",
+    "out_of_date": false
+  },
+  "scatter/german-students": {
+    "id": "vi4LE",
+    "version": 1,
+    "fingerprint": "49e0-d2d6-b23b",
+    "out_of_date": false
+  },
   "scatter/life-expectancy": {
     "id": "O4zib",
     "version": 2,
     "fingerprint": "3c2f-9e3a-8f04",
+    "out_of_date": false
+  },
+  "scatter/policy-poll": {
+    "id": "vmPx6",
+    "version": 1,
+    "fingerprint": "ff59-8a3d-9dd1",
     "out_of_date": false
   },
   "split_bar/ai-gender-gap": {
@@ -203,16 +641,196 @@
     "fingerprint": "5420-140a-2e5f",
     "out_of_date": false
   },
+  "stacked_column/chart-types": {
+    "id": "MLuaR",
+    "version": 1,
+    "fingerprint": "314d-4389-ee9e",
+    "out_of_date": false
+  },
   "stacked_column/government-spending": {
     "id": "aC038",
     "version": 2,
     "fingerprint": "0070-f0c5-917c",
     "out_of_date": false
   },
+  "stacked_column/government-spending-annotated": {
+    "id": "cseEn",
+    "version": 1,
+    "fingerprint": "039b-8fcb-05bd",
+    "out_of_date": false
+  },
+  "stacked_column/press-freedom": {
+    "id": "LUAhn",
+    "version": 1,
+    "fingerprint": "d26e-6b58-2dc8",
+    "out_of_date": false
+  },
+  "symbol/asian-cities": {
+    "id": "qFy7a",
+    "version": 1,
+    "fingerprint": "c77b-31c7-c3ec",
+    "out_of_date": false
+  },
+  "symbol/city-density": {
+    "id": "dbtc3",
+    "version": 1,
+    "fingerprint": "e81d-725b-3035",
+    "out_of_date": false
+  },
+  "symbol/city-growth": {
+    "id": "6zmBz",
+    "version": 1,
+    "fingerprint": "6b5c-3885-58fb",
+    "out_of_date": false
+  },
+  "symbol/earthquakes": {
+    "id": "gVFqq",
+    "version": 1,
+    "fingerprint": "c138-e1bd-a251",
+    "out_of_date": false
+  },
+  "symbol/european-warming": {
+    "id": "uxPzN",
+    "version": 1,
+    "fingerprint": "c0e8-3618-8440",
+    "out_of_date": false
+  },
+  "symbol/farmers-markets": {
+    "id": "lFBNn",
+    "version": 1,
+    "fingerprint": "46ce-4be3-2bfa",
+    "out_of_date": false
+  },
+  "symbol/german-students": {
+    "id": "lqM2Y",
+    "version": 1,
+    "fingerprint": "a934-477e-e1e5",
+    "out_of_date": false
+  },
+  "symbol/new-york-birthplaces": {
+    "id": "w9733",
+    "version": 1,
+    "fingerprint": "c5ba-9392-7a9a",
+    "out_of_date": false
+  },
+  "symbol/polling-stations": {
+    "id": "hrGwY",
+    "version": 1,
+    "fingerprint": "ba48-ad38-df68",
+    "out_of_date": false
+  },
+  "symbol/texas-population": {
+    "id": "VaqYA",
+    "version": 1,
+    "fingerprint": "4d05-75d6-95c2",
+    "out_of_date": false
+  },
+  "symbol/us-unemployment": {
+    "id": "KwFNu",
+    "version": 1,
+    "fingerprint": "8f84-f873-0a54",
+    "out_of_date": false
+  },
+  "table/art-museums": {
+    "id": "Ps27j",
+    "version": 1,
+    "fingerprint": "25d0-bed7-4bc4",
+    "out_of_date": false
+  },
+  "table/covid-country-cases": {
+    "id": "ZHrAy",
+    "version": 1,
+    "fingerprint": "1786-3192-fcf3",
+    "out_of_date": false
+  },
+  "table/covid-doubling-rate": {
+    "id": "KEyyK",
+    "version": 1,
+    "fingerprint": "ada0-b4db-1a4b",
+    "out_of_date": false
+  },
+  "table/eu-election-polls": {
+    "id": "LcGpN",
+    "version": 4,
+    "fingerprint": "f966-3d8d-cabe",
+    "out_of_date": false
+  },
+  "table/life-expectancy": {
+    "id": "LYj9i",
+    "version": 1,
+    "fingerprint": "6599-7316-7ffa",
+    "out_of_date": false
+  },
+  "table/nintendo-consoles": {
+    "id": "vTyNs",
+    "version": 3,
+    "fingerprint": "a07d-e4e4-144a",
+    "out_of_date": false
+  },
+  "table/population-growth": {
+    "id": "0cIqA",
+    "version": 1,
+    "fingerprint": "e142-fc34-3cd4",
+    "out_of_date": false
+  },
+  "table/presidential-elections": {
+    "id": "j7Zm3",
+    "version": 1,
+    "fingerprint": "25d0-e7f3-e8f6",
+    "out_of_date": false
+  },
+  "table/running-streak": {
+    "id": "sJSzS",
+    "version": 1,
+    "fingerprint": "7c7c-4604-da9c",
+    "out_of_date": false
+  },
+  "table/temperature-change": {
+    "id": "cF2gI",
+    "version": 1,
+    "fingerprint": "75f3-b355-c4ce",
+    "out_of_date": false
+  },
+  "table/unemployment-rate": {
+    "id": "lT959",
+    "version": 1,
+    "fingerprint": "18b6-c963-b7f1",
+    "out_of_date": false
+  },
+  "waterfall/fiction-inventory": {
+    "id": "sDvPa",
+    "version": 1,
+    "fingerprint": "e048-44ca-0c45",
+    "out_of_date": false
+  },
+  "waterfall/german-electricity": {
+    "id": "IESd2",
+    "version": 1,
+    "fingerprint": "45c9-b5dc-9b7f",
+    "out_of_date": false
+  },
   "waterfall/german-population": {
     "id": "SPEj4",
     "version": 2,
     "fingerprint": "d03b-7063-0550",
+    "out_of_date": false
+  },
+  "waterfall/hiring-departures": {
+    "id": "AIBFQ",
+    "version": 1,
+    "fingerprint": "0940-1950-c812",
+    "out_of_date": false
+  },
+  "waterfall/nintendo-cash": {
+    "id": "GA3PK",
+    "version": 1,
+    "fingerprint": "6a2e-06ba-9159",
+    "out_of_date": false
+  },
+  "waterfall/revenue-growth": {
+    "id": "pt8ZR",
+    "version": 1,
+    "fingerprint": "d342-7337-60fa",
     "out_of_date": false
   }
 }
