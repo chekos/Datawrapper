@@ -49,8 +49,6 @@ chart = dw.SymbolMap(
     symbol_stroke=dw.MapSymbolStroke(color="#000000", opacity=0.25),
     # Evenly spaced colors, with the middle one at zero
     color_scale=dw.MapColorScale(
-        # Without this the words under the key are not shown
-        mode="continuous",
         colors=[dw.ColorStop(color=c, position=i / 6) for i, c in enumerate(colors)],
         range_min=-6,
         range_max=6,

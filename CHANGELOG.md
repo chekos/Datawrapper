@@ -21,6 +21,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - `axis_label_format` on bullet bars formats the axis on its own.
   - `value_label_alignment` on stacked bars. No visible effect is known.
 
+- Maps: `show_labels=False` keeps the labels of a choropleth or symbol map but draws none, and
+  `MapPlaceLabel` takes `custom`, whether you added the label yourself, which has no visible
+  effect (#936).
+
+### Fixed
+
+- Maps: your own words in the key of a smooth color scale now show, and in the right place (#936).
+  Before, they were ignored without `MapColorScale(mode="continuous")`, and without a
+  `range_center` the last one was drawn outside the key. A map you load is not changed until you
+  change its scale or key.
+- Maps: `map_padding` is read when the map saved it as text (#936).
+
 ## [3.0.0] - 2026-12-21
 
 ### Added

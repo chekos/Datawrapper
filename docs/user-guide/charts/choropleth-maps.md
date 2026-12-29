@@ -253,7 +253,7 @@ With `"pretty"`, `"natural"` or `"quantiles"` boundaries the number of steps dra
 | `title`, `show_title` | The heading. Without a `title`, a shown heading is the value column's name. |
 | `labels` | `"ranges"`, `"ruler"` (stepped scales) or `"custom"`. |
 | `custom_labels`, `hide_items` | Your own labels for a stepped scale, and the steps to leave out. |
-| `label_min`, `label_center`, `label_max` | Your own labels for a smooth scale. |
+| `label_min`, `label_center`, `label_max` | Your own labels for a smooth scale. `label_center` shows only when the scale has a `range_center`. |
 | `format`, `reverse` | The number format of the labels, such as `"0.0"`, and whether to list high to low. |
 | `offset_x`, `offset_y` | Move a legend that sits on the map in from that edge, as a percentage of the map. No effect above or below the map, and `offset_x` has none in the center. When the color and pattern legends share a position, these move both. |
 | `interactive` | Lets readers point at the legend to pick out the matching regions. |
@@ -346,6 +346,7 @@ chart.place_labels = [
 | `align` | Where the text sits: `"t"`, `"m"` or `"b"` (top, middle, bottom) then `"l"`, `"c"` or `"r"` (left, center, right). The default is `"br"`, below and to the right. |
 | `visible` | `False` keeps the label but does not show it. |
 | `inverted` | Use light text, for a dark background. |
+| `custom` | Whether you added the label yourself. Datawrapper's editor appears to save `False` for places its slider picks. No visible effect; leave it alone unless you are copying a map exactly. |
 
 On a map you loaded, change the list and save. A label you take out is gone, and `chart.place_labels = []` removes them all:
 
@@ -353,6 +354,8 @@ On a map you loaded, change the list and save. A label you take out is gone, and
 del chart.place_labels[0]
 chart.update()
 ```
+
+To keep the labels but draw none of them, set `chart.show_labels = False`. It works for labels from a column too. If you load a map whose labels are off, adding a label turns them on, unless you set `show_labels` yourself.
 
 ## Inset map
 

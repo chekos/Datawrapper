@@ -87,11 +87,7 @@ chart = dw.ChoroplethMap(
     key_column="Country",
     value_column="All But Visa Required",
     color_scale=dw.MapColorScale(
-        mode="continuous",
         interpolation="equidistant",
-        # Halfway from 71 to 181. The colors stay the same, and naming the middle keeps
-        # the last legend label at the end of the color bar.
-        range_center=126,
         colors=[
             "#8c510a",
             "#d8b365",
@@ -106,8 +102,6 @@ chart = dw.ChoroplethMap(
         enabled=True,
         labels="custom",
         label_min="71",
-        # Left blank, or the word "medium" is printed under the middle of the bar
-        label_center="",
         label_max="181 destinations",
         position="above",
         size=300,

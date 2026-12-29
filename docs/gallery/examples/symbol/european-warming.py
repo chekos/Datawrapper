@@ -36,8 +36,6 @@ chart = dw.SymbolMap(
     symbol_stroke=dw.MapSymbolStroke(enabled=False),
     color_scale=dw.MapColorScale(
         colors=["#fcfcbe", "#fdc78d", "#fb8d67", "#e45563", "#ac337b"],
-        # Without this the words under the key are not shown
-        mode="continuous",
         interpolation="natural-9",
         range_min=1,
         range_max=3.5,
@@ -48,9 +46,6 @@ chart = dw.SymbolMap(
         size=159,
         labels="custom",
         label_min="1°C",
-        # The scale has no middle value, which moves the top label out of view. Saying
-        # it here as well draws it at the right end
-        label_center="3.5°C",
         label_max="3.5°C",
         position="inside-right-top",
         interactive=True,

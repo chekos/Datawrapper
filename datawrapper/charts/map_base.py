@@ -26,7 +26,7 @@ from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
-from .models.colors import FROM_DATAWRAPPER
+from .models.colors import FROM_DATAWRAPPER, read_number
 from .models.custom_basemap import CustomBasemap, ShapeUpload
 from .models.kept_settings import (
     KeptSetting,
@@ -191,7 +191,6 @@ class MapBase(BaseChart):
         "zoomable": "zoomable",
         "zoom_button_position": "zoom-button-pos",
         "max_map_height": "max-map-height",
-        "map_padding": "map-padding",
         "map_align": "map-align",
         "hide_region_borders": "hide-region-borders",
     }
@@ -200,6 +199,7 @@ class MapBase(BaseChart):
     _OTHER_SETTINGS: ClassVar[dict[str, KeptSetting]] = {
         "min_label_zoom": KeptSetting(read_amount, ("min-label-zoom",)),
         "max_labels": KeptSetting(read_amount, ("labels", "max")),
+        "map_padding": KeptSetting(read_amount, ("map-padding",)),
         "tooltip_migrated": KeptSetting(read_flag, ("tooltip", "migrated")),
         "basemap_filename": KeptSetting(read_text, ("basemapFilename",)),
         "basemap_projection": KeptSetting(read_text, ("basemapProjection",)),
@@ -248,6 +248,12 @@ class MapBase(BaseChart):
 
     #: Set while noting what the fields write, when nothing is checked
     _noting: bool = PrivateAttr(default=False)
+
+    #: The mode and middle value of a color scale read from Datawrapper
+    _scale_as_read: tuple[str | None, float | None] = PrivateAttr(default=(None, None))
+
+    #: Whether ``show_labels`` holds what was read, and not the user's own choice
+    _show_labels_as_read: bool = PrivateAttr(default=False)
 
     #: The settings that decide the step labels, as read from Datawrapper
     _labels_as_read: tuple[object, ...] | None = PrivateAttr(default=None)
@@ -313,6 +319,15 @@ class MapBase(BaseChart):
         default_factory=list,
         alias="place-labels",
         description="Place names drawn on the map. An empty list removes the saved ones",
+    )
+    #: Whether the labels are drawn
+    show_labels: bool | None = Field(
+        default=None,
+        alias="show-labels",
+        description=(
+            "Whether to draw the map's labels. False keeps them but draws none. "
+            "None leaves this as it is, and adding labels turns them on"
+        ),
     )
     #: The small map in a corner that shows where the map is
     inset_map: MapInset | None = Field(
@@ -605,6 +620,9 @@ class MapBase(BaseChart):
             ('custom_upload', 'geoMercator')
         """
         super().__setattr__(name, value)
+        if name == "show_labels":
+            # The user chose, so adding a label no longer turns them on.
+            self._show_labels_as_read = False
         if name == "custom_basemap" and self.custom_basemap is not None:
             self._use_custom_basemap()
 
@@ -815,6 +833,15 @@ class MapBase(BaseChart):
             >>> from datawrapper import ChoroplethMap
             >>> ChoroplethMap()._note_loaded({})
         """
+        read = SettingsReader(visualize).section("labels")
+        self._show_labels_as_read = (
+            self.show_labels is not None
+            and read.get_bool("enabled") == self.show_labels
+        )
+        # Only a scale read from Datawrapper has a note of its own boundaries.
+        scale = self.color_scale
+        if scale is not None and getattr(scale, "_as_read", None) is not None:
+            self._scale_as_read = (scale.mode, scale.range_center)
         # A legend borrowed from another map is not this map's own, so check it.
         legends = SettingsReader(visualize).section("legends")
         if legends.has("color") and getattr(
@@ -1066,6 +1093,68 @@ class MapBase(BaseChart):
             if color:
                 legends["color"] = color
                 visualize["legends"] = legends
+            self._complete_smooth_scale(visualize)
+
+    def _complete_smooth_scale(self, visualize: JsonObject) -> None:
+        """Save what a smooth scale needs for your own words to show in its key.
+
+        Datawrapper ignores the words when the scale has no ``mode``. It also needs
+        a middle value, which may be empty. Without one the last word lands outside
+        the key.
+
+        A loaded map whose scale and key are unchanged is left alone.
+
+        Args:
+            visualize: The ``visualize`` settings being built, with the scale and
+                the key written. They are changed in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> from datawrapper import ChoroplethMap
+            >>> visualize: JsonObject = {
+            ...     "legends": {"color": {"labels": "custom", "labelMax": "High"}}
+            ... }
+            >>> ChoroplethMap()._complete_smooth_scale(visualize)
+            >>> visualize["colorscale"]
+            {'mode': 'continuous', 'rangeCenter': ''}
+        """
+        settings = SettingsReader(visualize)
+        scale = settings.section("colorscale")
+        key = settings.section("legends").section("color")
+        given = self.color_scale
+        # What the scale was read with is still in the settings after it was removed.
+        # Settings that came another way, such as ``metadata``, were never removed.
+        mode_read, middle_read = self._scale_as_read
+        mode_removed = (
+            mode_read is not None
+            and scale.get_str("mode") == mode_read
+            and (given is None or given.mode is None)
+        )
+        middle_removed = (
+            middle_read is not None
+            and read_number(scale, "rangeCenter") == middle_read
+            and (given is None or given.range_center is None)
+        )
+        if (
+            (scale.get_str("mode") == "discrete" and not mode_removed)
+            or key.get_bool("enabled") is False
+            or key.get_str("labels") != "custom"
+        ):
+            return
+        stored = SettingsReader(self.raw_metadata).section("visualize")
+        if (
+            not (mode_removed or middle_removed)
+            and key.as_dict() == stored.section("legends").section("color").as_dict()
+            and scale.as_dict() == stored.section("colorscale").as_dict()
+        ):
+            return
+        written = writable_section(visualize, "colorscale")
+        if mode_removed or written.get("mode") is None:
+            written["mode"] = "continuous"
+        if middle_removed or written.get("rangeCenter") is None:
+            written["rangeCenter"] = ""
 
     def _write_layers(self, visualize: JsonObject) -> None:
         """Write settings of a map class that come after its colors.
@@ -1149,6 +1238,7 @@ class MapBase(BaseChart):
             entries: list[JsonValue] = []
             entries.extend(places)
             writable_section(visualize, "labels")["places"] = entries
+        # Like what turns labels on, this is never removed, only changed.
         if self._noting:
             return
 
@@ -1166,7 +1256,12 @@ class MapBase(BaseChart):
             and label._saved not in was_shown
             for label, entry in zip(labels_given, places, strict=True)
         )
-        self._turn_on_labels(visualize, read, bool(shown), new_places)
+        turned_on = self._turn_on_labels(visualize, read, bool(shown), new_places)
+        # A label added to a loaded map is drawn, unless the user said otherwise.
+        if self.show_labels is not None and not (
+            turned_on and self._show_labels_as_read and read.has("enabled")
+        ):
+            writable_section(visualize, "labels")["enabled"] = self.show_labels
 
     def _turn_on_labels(
         self,
@@ -1174,7 +1269,7 @@ class MapBase(BaseChart):
         read: SettingsReader,
         shows_places: bool,
         new_places: bool,
-    ) -> None:
+    ) -> bool:
         """Turn on the kind of label that was asked for.
 
         Args:
@@ -1185,7 +1280,7 @@ class MapBase(BaseChart):
             new_places: Whether a shown place label was added.
 
         Returns:
-            None.
+            Whether labels were turned on.
 
         Examples:
             >>> from datawrapper import ChoroplethMap
@@ -1193,6 +1288,7 @@ class MapBase(BaseChart):
             >>> ChoroplethMap()._turn_on_labels(
             ...     visualize, SettingsReader({}), False, False
             ... )
+            False
             >>> visualize
             {}
         """
@@ -1200,6 +1296,7 @@ class MapBase(BaseChart):
             labels = writable_section(visualize, "labels")
             labels["enabled"] = True
             labels["type"] = "places"
+        return new_places
 
     def _after_removals(self, visualize: JsonObject) -> JsonObject:
         """Give the settings as they will be once this save's removals are sent.
@@ -1458,6 +1555,7 @@ class MapBase(BaseChart):
                 "basemap": visualize.get_str("basemap"),
                 "basemap_key": visualize.get_str("map-key-attr"),
                 "tooltip_enabled": tooltip.get_bool("enabled"),
+                "show_labels": visualize.section("labels").get_bool("enabled"),
                 "tooltip_title": tooltip.get_str("title"),
                 "tooltip_body": tooltip.get_str("body"),
                 "tooltip_sticky": tooltip.get_bool("sticky"),
@@ -1468,7 +1566,6 @@ class MapBase(BaseChart):
                     visualize, "zoom-button-pos", ZoomButtonPosition
                 ),
                 "max_map_height": visualize.get_number("max-map-height"),
-                "map_padding": visualize.get_number("map-padding"),
                 "map_align": cls._read_choice(visualize, "map-align", MapAlignment),
                 "hide_region_borders": visualize.get_bool("hide-region-borders"),
             }
