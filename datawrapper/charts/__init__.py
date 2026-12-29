@@ -74,6 +74,7 @@ from .models.arrow_markers import (
     ArrowTaper,
 )
 from .models.colors import ColorStop
+from .models.custom_basemap import CustomBasemap
 from .models.locator import MapLayers, MapView
 from .models.locator_inset import (
     HighlightedRegion,
@@ -203,6 +204,7 @@ __all__ = (
     "ColumnFormatList",
     "ConnectorLine",
     "ConnectorLineType",
+    "CustomBasemap",
     "CustomIcon",
     "CustomRangeMixin",
     "CustomTicksMixin",

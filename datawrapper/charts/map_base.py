@@ -17,6 +17,7 @@ import csv
 import io
 from collections.abc import Sequence
 from copy import deepcopy
+from pathlib import Path
 from typing import ClassVar, Literal, Self, get_args
 
 from pydantic import ConfigDict, Field, PrivateAttr, field_validator
@@ -26,6 +27,7 @@ from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
 from .models.colors import FROM_DATAWRAPPER
+from .models.custom_basemap import CustomBasemap, ShapeUpload
 from .models.kept_settings import (
     KeptSetting,
     read_amount,
@@ -174,12 +176,16 @@ class MapBase(BaseChart):
     #: "36061.0") or moves the rows that data corrections point at
     data_reader: ClassVar[ChartDataReader] = ChartDataReader(exact=True)
 
+    #: Whether a custom base map with no ``basemap_key`` uses its first property
+    _FIRST_KEY: ClassVar[bool] = False
+
     #: The names of the column choices in ``axes``, by field name
     _COLUMN_AXES: ClassVar[dict[str, str]] = {}
 
     #: The names of the plain ``visualize`` settings, by field name
     _VISUALIZE_KEYS: ClassVar[dict[str, str]] = {
         "basemap": "basemap",
+        "basemap_key": "map-key-attr",
         "map_view": "mapView",
         "crop_padding": "mapViewCropPadding",
         "zoomable": "zoomable",
@@ -229,6 +235,11 @@ class MapBase(BaseChart):
     #: Set once this object has created its map, which stays a new map
     _created_here: bool = PrivateAttr(default=False)
 
+    #: The upload of the custom base map
+    _basemap_upload: ShapeUpload = PrivateAttr(
+        default_factory=lambda: ShapeUpload("map")
+    )
+
     #: The old settings of a loaded map that Datawrapper still holds
     _old_paths: list[tuple[str, ...]] = PrivateAttr(default_factory=list)
 
@@ -249,6 +260,26 @@ class MapBase(BaseChart):
     basemap: str | None = Field(
         default=None,
         description="Datawrapper's name for the base map, such as 'us-states'",
+    )
+    #: The kind of region key the base map is matched on, such as ``"NAME"``
+    basemap_key: str | None = Field(
+        default=None,
+        alias="basemap-key",
+        description=(
+            "The kind of region key the base map is matched on, such as 'NAME'. "
+            "The names differ from one base map to the next. For a custom_basemap, "
+            "the property of its shapes that names each one"
+        ),
+    )
+    #: Shapes of your own to draw in place of one of Datawrapper's base maps
+    custom_basemap: CustomBasemap | None = Field(
+        default=None,
+        alias="custom-basemap",
+        description=(
+            "Your own map: a CustomBasemap, or GeoJSON or TopoJSON as a dictionary "
+            "or file path. It is uploaded when the map is saved. It is not read "
+            "back from Datawrapper"
+        ),
     )
     #
     # Colors
@@ -409,17 +440,17 @@ class MapBase(BaseChart):
         alias="basemap-filename",
         description="A file name saved with uploaded base maps. No effect is known",
     )
-    #: A projection name saved with an uploaded base map
+    #: The projection an uploaded base map is drawn with
     basemap_projection: str | None = Field(
         default=None,
         alias="basemap-projection",
-        description="A projection name saved with uploaded maps. No effect is known",
+        description="The projection, such as 'geoMercator'. Uploaded maps need one",
     )
-    #: A word saved with an uploaded base map, such as ``"all"``
+    #: The layer of an uploaded base map that holds its shapes
     basemap_regions: str | None = Field(
         default=None,
         alias="basemap-regions",
-        description="Saved as basemapRegions. No effect is known",
+        description="Saved as basemapRegions, the layer of an uploaded base map",
     )
     #: A yes or no saved with some maps, with no known effect
     basemap_show_extra_options: bool | None = Field(
@@ -533,6 +564,122 @@ class MapBase(BaseChart):
         description="Saved as range-annotations. No effect on a map is known",
     )
 
+    @field_validator("custom_basemap", mode="before")
+    @classmethod
+    def convert_custom_basemap(cls, value: object) -> object:
+        """Read a dictionary or a file path as a custom base map.
+
+        Args:
+            value: A ``CustomBasemap``, a dictionary, a path or ``None``.
+
+        Returns:
+            The ``CustomBasemap``, or anything else unchanged.
+
+        Raises:
+            ValueError: If the shapes cannot be drawn.
+
+        Examples:
+            >>> MapBase.convert_custom_basemap(None) is None
+            True
+        """
+        if isinstance(value, dict | str | Path):
+            return CustomBasemap(value)
+        return value
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a value, pointing the map at a new custom base map.
+
+        Args:
+            name: The name of the attribute.
+            value: The new value.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> from datawrapper import ChoroplethMap
+            >>> chart = ChoroplethMap(basemap="us-states")
+            >>> ring = [[0, 0], [1, 0], [1, 1], [0, 0]]
+            >>> chart.custom_basemap = {"type": "Polygon", "coordinates": [ring]}
+            >>> chart.basemap, chart.basemap_projection
+            ('custom_upload', 'geoMercator')
+        """
+        super().__setattr__(name, value)
+        if name == "custom_basemap" and self.custom_basemap is not None:
+            self._use_custom_basemap()
+
+    def _use_custom_basemap(self) -> None:
+        """Set the settings that make Datawrapper draw the custom base map.
+
+        A projection you chose is kept. Without one, Datawrapper cannot export
+        the map, so it is Mercator.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> from datawrapper import ChoroplethMap
+            >>> ChoroplethMap().custom_basemap is None
+            True
+        """
+        assert self.custom_basemap is not None
+        self.basemap = "custom_upload"
+        self.basemap_regions = self.custom_basemap.layer
+        if self.basemap_projection is None:
+            self.basemap_projection = "geoMercator"
+
+    def _write_custom_basemap(self, visualize: JsonObject) -> None:
+        """Check the custom base map and name the property that keys it.
+
+        Args:
+            visualize: The ``visualize`` settings being built. They are changed in
+                place.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If ``basemap`` names another map, or ``basemap_key`` is
+                not a property of the shapes.
+
+        Examples:
+            >>> from datawrapper import ChoroplethMap
+            >>> visualize: JsonObject = {}
+            >>> ChoroplethMap()._write_custom_basemap(visualize)
+            >>> visualize
+            {}
+        """
+        if self.custom_basemap is None:
+            return
+        if self.basemap != "custom_upload":
+            raise ValueError(
+                f"You gave a custom_basemap and the basemap {self.basemap!r}. Set "
+                'basemap to "custom_upload", or custom_basemap to None.'
+            )
+        visualize["map-key-attr"] = self.custom_basemap.key_for(
+            self.basemap_key, first=self._FIRST_KEY
+        )
+
+    def _upload_basemap(self, client: Datawrapper, chart_id: str) -> None:
+        """Upload the custom base map if the chart does not have it yet.
+
+        Args:
+            client: The API client to send with.
+            chart_id: The map.
+
+        Returns:
+            None.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers with an error.
+
+        Examples:
+            >>> chart._upload_basemap(client, "abc12")  # doctest: +SKIP
+        """
+        if self.custom_basemap is not None:
+            content = self.custom_basemap.to_bytes()
+            self._basemap_upload.send(client, chart_id, content)
+
     @field_validator("range_annotations", mode="before")
     @classmethod
     def convert_range_annotations(cls, value: object) -> object:
@@ -644,6 +791,8 @@ class MapBase(BaseChart):
             >>> list(chart.raw_metadata["visualize"])
             ['legends']
         """
+        if self.custom_basemap is not None and self.basemap in (None, "custom_upload"):
+            self._use_custom_basemap()
         stored = SettingsReader(self.raw_metadata).section("visualize").as_dict()
         if "miniMap" in stored:
             self._inset_as_read = _inset_settings(stored)
@@ -717,6 +866,7 @@ class MapBase(BaseChart):
         # Datawrapper has dropped the old settings now.
         self._old_paths = []
         self._note_saved()
+        self._upload_basemap(client, chart_id)
 
     def create(
         self, access_token: str | None = None, folder_id: int | None = None
@@ -743,6 +893,8 @@ class MapBase(BaseChart):
         self._created_here = True
         self._old_paths = []
         self._note_saved()
+        if self.chart_id and self.custom_basemap is not None:
+            self._upload_basemap(self._get_client(access_token), self.chart_id)
         return self
 
     def _note_saved(self) -> None:
@@ -780,6 +932,7 @@ class MapBase(BaseChart):
             value = getattr(self, field)
             if value is not None:
                 visualize[name] = value
+        self._write_custom_basemap(visualize)
 
         self._write_own_settings(visualize, stored)
         self._write_colors(visualize)
@@ -1303,6 +1456,7 @@ class MapBase(BaseChart):
         settings.update(
             {
                 "basemap": visualize.get_str("basemap"),
+                "basemap_key": visualize.get_str("map-key-attr"),
                 "tooltip_enabled": tooltip.get_bool("enabled"),
                 "tooltip_title": tooltip.get_str("title"),
                 "tooltip_body": tooltip.get_str("body"),

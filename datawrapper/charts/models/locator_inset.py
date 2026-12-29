@@ -1,9 +1,13 @@
 """The inset map of a locator map, and the older region highlight."""
 
+import json
+import math
+from pathlib import Path
 from typing import ClassVar, Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
+from .custom_basemap import CustomBasemap
 from .kept_settings import (
     KeptSetting,
     SavedSection,
@@ -45,8 +49,8 @@ class InsetBoundary(MarkerPart):
     """A region from OpenStreetMap, such as a country or a state.
 
     Datawrapper's editor finds these when you pick a region. These values alone do
-    not draw it: the editor also saves the outline's shape in a separate file,
-    which the library cannot write. Choose the region in the editor.
+    not draw it: the outline's shape is kept in a separate file. Give the shape
+    as ``LocatorInset(outline=...)``, or choose the region in the editor.
 
     Examples:
         >>> InsetBoundary(osm_id=62422, name="Berlin").to_json()
@@ -130,11 +134,15 @@ class HighlightedRegion(InsetBoundary):
 class LocatorInset(SavedSection):
     """The small map in a corner that shows where the main map is.
 
-    ``kind="globe"`` draws a globe and works from the library. ``kind="boundary"``
-    draws the outline of ``bounds``, but only for a region chosen in Datawrapper's
-    editor: setting it through the API publishes the map without the outline,
-    because the editor keeps the shape in a separate file. ``kind="custom"`` draws
-    a shape imported in the editor, which the library cannot upload.
+    ``kind="globe"`` draws a globe. ``kind="boundary"`` draws the outline of a
+    region: give its shape as ``outline``, GeoJSON or TopoJSON polygons, and it
+    is uploaded when the map is saved. Giving ``outline`` sets ``kind`` to
+    ``"boundary"``, turns the inset on unless ``enabled`` is given, and works
+    out ``bounds``. Each polygon keeps its own border, so to outline a region
+    made of several, such as a country's states, pass it already merged into
+    one. Setting another ``kind`` drops the outline. Without ``outline``, a ``"boundary"`` inset only draws for a
+    region chosen in Datawrapper's editor. ``kind="custom"`` draws a shape
+    imported in the editor, which the library cannot upload.
 
     Examples:
         >>> section: JsonObject = {}
@@ -172,6 +180,129 @@ class LocatorInset(SavedSection):
     color: str | None = None
     #: The region a ``"boundary"`` inset outlines, as chosen in the editor
     bounds: InsetBoundary | None = None
+    #: The shape to outline: a ``CustomBasemap``, a dictionary or a file path.
+    #: It is uploaded, and not read back from Datawrapper
+    outline: CustomBasemap | None = None
+
+    @field_validator("outline", mode="before")
+    @classmethod
+    def convert_outline(cls, value: object) -> object:
+        """Read a dictionary or a file path as shapes.
+
+        Args:
+            value: A ``CustomBasemap``, a dictionary, a path or ``None``.
+
+        Returns:
+            The ``CustomBasemap``, or anything else unchanged.
+
+        Raises:
+            ValueError: If the shapes are not polygons in longitude and latitude.
+
+        Examples:
+            >>> LocatorInset.convert_outline(None) is None
+            True
+        """
+        if isinstance(value, dict | str | Path):
+            return CustomBasemap(value)
+        return value
+
+    def model_post_init(self, context: object, /) -> None:
+        """Set up the inset for an outline it was built with.
+
+        Args:
+            context: What pydantic was given to check with. It is not used.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If ``kind`` is not ``"boundary"`` and there is an outline.
+
+        Examples:
+            >>> ring = [[0, 0], [1, 0], [1, 1], [0, 0]]
+            >>> inset = LocatorInset(outline={"type": "Polygon", "coordinates": [ring]})
+            >>> inset.kind, inset.enabled, inset.bounds.bbox2
+            ('boundary', True, [0, 0, 1, 1])
+        """
+        if self.outline is None:
+            return
+        if self.kind not in (None, "boundary"):
+            raise ValueError(
+                f'An outline is drawn by kind="boundary", not {self.kind!r}.'
+            )
+        self._use_outline(keep_bounds=True)
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Set a field. A new outline brings new bounds.
+
+        Args:
+            name: The name of the field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValidationError: If the value is not one the field takes.
+
+        Examples:
+            >>> inset = LocatorInset(kind="globe")
+            >>> ring = [[0, 0], [1, 0], [1, 1], [0, 0]]
+            >>> inset.outline = {"type": "Polygon", "coordinates": [ring]}
+            >>> inset.kind
+            'boundary'
+        """
+        super().__setattr__(name, value)
+        if name == "outline" and self.outline is not None:
+            self._use_outline(keep_bounds=False)
+        elif name == "kind" and self.kind != "boundary" and self.outline:
+            super().__setattr__("outline", None)
+
+    def _use_outline(self, *, keep_bounds: bool) -> None:
+        """Set the settings that make Datawrapper draw the outline.
+
+        Args:
+            keep_bounds: Whether to keep ``bounds`` that are already there.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> ring = [[0, 0], [1, 0], [1, 1], [0, 0]]
+            >>> inset = LocatorInset(
+            ...     outline={"type": "Polygon", "coordinates": [ring]},
+            ...     bounds=InsetBoundary(name="Here"),
+            ... )
+            >>> inset.bounds.name
+            'Here'
+        """
+        assert self.outline is not None
+        self.kind = "boundary"
+        if self.enabled is None:
+            self.enabled = True
+        if keep_bounds and self.bounds is not None:
+            return
+        west, south, east, north = self.outline.bounds()
+        # West is greater than east across 180 degrees. A wide box gets points
+        # along its top and bottom, so no edge is read the other way round.
+        width = east - west + (360 if east < west else 0)
+        steps = max(1, math.ceil(width / 90))
+        across = [west + width * step / steps for step in range(1, steps)]
+        longitudes = [west, *(x - 360 if x > 180 else x for x in across), east]
+        ring = [
+            [west, south],
+            *([x, north] for x in longitudes),
+            *([x, south] for x in reversed(longitudes)),
+        ]
+        names = self.outline.values("name")
+        name = names[0] if len(names) == 1 else None
+        self.bounds = InsetBoundary(
+            bbox=json.dumps(
+                {"type": "Polygon", "coordinates": [ring]}, separators=(",", ":")
+            ),
+            bbox2=[west, south, east, north],
+            name=name if isinstance(name, str) else None,
+        )
 
     def write(self, section: JsonObject) -> None:
         """Write the inset into the saved dictionary.
