@@ -125,9 +125,9 @@ def _refuse_unknown(model: type[BaseModel], given: Iterable[object]) -> None:
     Examples:
         >>> class Dot(BaseModel):
         ...     size: int = 1
-        >>> _refuse_unknown(Dot, ["siz"])
+        >>> _refuse_unknown(Dot, ["sizes"])
         Traceback (most recent call last):
-        ValueError: Dot has no setting 'siz'. Did you mean 'size'?
+        ValueError: Dot has no setting 'sizes'. Did you mean 'size'?
     """
     names = _known_names(model)
     unknown = [str(name) for name in given if name not in names]
@@ -198,10 +198,10 @@ class KnownSettings(BaseModel):
         ...     size: int = 1
         >>> Dot(size=2).size
         2
-        >>> Dot.model_validate({"sise": 2})
+        >>> Dot.model_validate({"sizes": 2})
         Traceback (most recent call last):
         pydantic_core._pydantic_core.ValidationError: 1 validation error for Dot
-          Value error, Dot has no setting 'sise'. Did you mean 'size'? ...
+          Value error, Dot has no setting 'sizes'. Did you mean 'size'? ...
     """
 
     @model_validator(mode="before")
@@ -267,9 +267,9 @@ class KnownSettings(BaseModel):
             >>> class Dot(KnownSettings):
             ...     size: int = 1
             >>> dot = Dot()
-            >>> dot.sise = 2
+            >>> dot.sizes = 2
             Traceback (most recent call last):
-            ValueError: Dot has no setting 'sise'. Did you mean 'size'?
+            ValueError: Dot has no setting 'sizes'. Did you mean 'size'?
         """
         known = (
             name.startswith("_")
