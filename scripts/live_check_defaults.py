@@ -31,6 +31,7 @@ if str(ROOT) not in sys.path:
 import live_harness  # noqa: E402
 import pandas as pd  # noqa: E402
 
+from datawrapper.charts.models.settings import SettingsReader  # noqa: E402
 from tests.registry import ENTRIES, ChartEntry  # noqa: E402
 
 # A setting is a section name and a key, such as ("visualize", "base-color").
@@ -94,7 +95,7 @@ def read_text(path: Path) -> str:
         live_harness.LiveError: If the file cannot be read.
     """
     try:
-        return path.read_text()
+        return path.read_text(encoding="utf-8")
     except OSError as exc:
         raise live_harness.LiveError(f"Could not read {path}: {exc}") from None
 
@@ -117,10 +118,12 @@ def library_defaults(
     table = {}
     if entry.chart_type not in entry.chart_class.text_data_chart_types:
         table["data"] = pd.read_csv(StringIO(csv), sep=None, engine="python")
-    metadata = entry.chart_class(title="defaults check", **table).serialize_model()[
-        "metadata"
-    ]
-    return dict(metadata.get("visualize") or {}), dict(metadata.get("axes") or {})
+    saved = entry.chart_class(title="defaults check", **table).serialize_model()
+    metadata = SettingsReader(saved).section("metadata")
+    return (
+        dict(metadata.section("visualize").as_dict()),
+        dict(metadata.section("axes").as_dict()),
+    )
 
 
 def settings_to_try(

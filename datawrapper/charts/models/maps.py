@@ -536,16 +536,16 @@ class MapColorScale(ColorScale):
         # Built one by one so that each is a new, plain JSON value.
         colors: dict[str, JsonValue] | None = None
         if self.category_colors is not None:
-            colors = {name: color for name, color in self.category_colors.items()}
+            colors = dict(self.category_colors)
         order: list[JsonValue] | None = None
         if self.category_order is not None:
-            order = [name for name in self.category_order]
+            order = list(self.category_order)
         labels: dict[str, JsonValue] | None = None
         if self.category_labels is not None:
-            labels = {name: label for name, label in self.category_labels.items()}
+            labels = dict(self.category_labels)
         hidden: list[JsonValue] | None = None
         if self.exclude_from_key is not None:
-            hidden = [name for name in self.exclude_from_key]
+            hidden = list(self.exclude_from_key)
         return {
             **values,
             "map": colors,
@@ -1454,7 +1454,7 @@ class MapPatterns(KnownSettings):
                 styles[name] = MapPattern.model_validate(style).serialize_model()
         order: list[JsonValue] | None = None
         if self.order is not None:
-            order = [name for name in self.order]
+            order = list(self.order)
         return {
             "enabled": self.enabled,
             "opacity": None if self.opacity is None else whole(self.opacity),

@@ -35,9 +35,8 @@ def serialize_overlays(
         '#ff0000'
     """
     result: list[JsonObject] = []
-    for overlay in overlays:
-        if isinstance(overlay, dict):
-            overlay = BarOverlay.model_validate(overlay)
+    for item in overlays:
+        overlay = BarOverlay.model_validate(item) if isinstance(item, dict) else item
         if not isinstance(overlay, BarOverlay):
             raise ValueError("Overlays must be BarOverlay objects or dicts")
         result.append(overlay.model_dump(by_alias=True))

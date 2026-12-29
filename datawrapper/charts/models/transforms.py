@@ -186,13 +186,12 @@ class ColumnFormatList(KnownSettings):
             formats_list = []
             for col_name, col_config in data.items():
                 # Datawrapper sometimes saves "no format" as an empty list
-                if col_config == []:
-                    col_config = {}
-                if not isinstance(col_config, dict):
+                settings = {} if col_config == [] else col_config
+                if not isinstance(settings, dict):
                     raise ValueError(
-                        f"column_format values must be dictionaries, got {type(col_config).__name__} for column '{col_name}'"
+                        f"column_format values must be dictionaries, got {type(settings).__name__} for column '{col_name}'"
                     )
-                formats_list.append({"column": col_name, **col_config})
+                formats_list.append({"column": col_name, **settings})
             return {"formats": formats_list}
 
         # If it's a list, wrap it in the formats key

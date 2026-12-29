@@ -252,7 +252,9 @@ class TestHomePage:
 
     def test_menu_lists_every_guide_page(self):
         index = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
-        menus = re.findall(r"^```\{toctree\}\n(.*?)^```$", index, re.M | re.S)
+        menus = re.findall(
+            r"^```\{toctree\}\n(.*?)^```$", index, re.MULTILINE | re.DOTALL
+        )
         listed = {line for menu in menus for line in menu.splitlines()}
         pages = {f"user-guide/charts/{e.docs_page.name}" for e in ENTRIES}
 

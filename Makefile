@@ -4,12 +4,12 @@ UV ?= uv
 UV_PYTHON ?=
 PYTHON ?= python3
 PACKAGE ?= datawrapper
-COVERAGE_FAIL_UNDER ?= 80
+COVERAGE_FAIL_UNDER ?= 97
 WHEEL_DIR ?=
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
-.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-example schema-drift live-strays build-docs serve-docs hooks clean
+.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dead-code dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-example schema-drift live-strays build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -33,7 +33,7 @@ install-docs: ## Install dependencies for documentation
 
 all: verify ## Run the complete verification suite
 
-check: diff-check lint format-check type-check dependency-check workflow-check ## Run fast, non-mutating code checks
+check: diff-check lint format-check type-check dead-code dependency-check workflow-check ## Run fast, non-mutating code checks
 
 verify: check test doctest manifest-check build docs-check docs-examples ## Run all local CI checks (not linkcheck, which needs the network)
 
@@ -58,6 +58,9 @@ type-check: ## Check static types with ty
 
 type-regression: ## Check that the ty rules still catch mistakes (needs the dev group)
 	$(RUN) --group dev pytest tests/type_checking -m type_checking --no-cov -p no:randomly
+
+dead-code: ## Find code that is never used with Vulture
+	$(RUN) vulture
 
 dependency-check: ## Check dependency declarations with Deptry
 	$(RUN) deptry .

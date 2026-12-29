@@ -5,7 +5,7 @@ longitude then latitude.
 """
 
 from collections.abc import Iterator
-from typing import ClassVar, Literal, Self
+from typing import ClassVar, Literal, Self, cast
 
 from pydantic import Field, field_validator, model_validator
 
@@ -327,7 +327,7 @@ def _walk_places(value: object) -> Iterator[Position]:
             yield from _walk_places(value.get(key))
     elif isinstance(value, list | tuple):
         if len(value) >= 2 and all(isinstance(n, int | float) for n in value[:2]):
-            yield (value[0], value[1])
+            yield cast("Position", (value[0], value[1]))
         else:
             for item in value:
                 yield from _walk_places(item)

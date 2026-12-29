@@ -32,7 +32,7 @@ def test_create_sample_bar_chart_with_datawrapper():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "bar" / "european-turnout.json"
     )
-    with Path(sample_path).open() as f:
+    with Path(sample_path).open(encoding="utf-8") as f:
         sample_data = json.load(f)
 
     # Extract chart configuration from sample
@@ -250,7 +250,7 @@ def test_create_happiness_scores_bar_chart_with_datawrapper():
     sample_json_path = (
         Path(__file__).parent.parent / "samples" / "bar" / "happiness-scores.json"
     )
-    with Path(sample_json_path).open() as f:
+    with Path(sample_json_path).open(encoding="utf-8") as f:
         sample_data = json.load(f)
 
     # Extract chart configuration from sample

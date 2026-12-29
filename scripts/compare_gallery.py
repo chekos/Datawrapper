@@ -116,7 +116,7 @@ def run_example(path: Path) -> BaseChart:
     with network_blocked():
         # chart.create() is where every example ends.
         with contextlib.suppress(NetworkBlockedError):
-            exec(compile(path.read_text(), str(path), "exec"), names)  # noqa: S102
+            exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), names)  # noqa: S102
     chart = names.get("chart")
     if not isinstance(chart, BaseChart):
         raise ValueError(f"{path} leaves no chart in a variable named chart.")
@@ -271,7 +271,6 @@ def _draw_on_page(
             formats = (metadata.get("data") or {}).get("column-format") or {}
             rewritten = page.rewrite(
                 chart_type,
-                csv,
                 _annotations_as_lists(metadata["visualize"]),
                 metadata.get("axes") or {},
                 formats if isinstance(formats, dict) else {},

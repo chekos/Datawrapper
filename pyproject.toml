@@ -162,6 +162,14 @@ select = [
     "DOC201", # pydoclint - Returns section missing
     "DOC501", # pydoclint - Raises section missing
     "DOC102", # pydoclint - Args names an argument the function lacks
+    "ARG",  # flake8-unused-arguments - arguments that are never used
+    "C4",   # flake8-comprehensions - needless comprehensions
+    "C90",  # mccabe - functions with too many branches (limit below)
+    "PLR5501", # Use elif instead of else followed by if
+    "PLW1514", # Opening a text file without naming its encoding
+    "PLW2901", # Loop variable overwritten inside the loop
+    "FURB110", # Use `or` instead of a ternary that repeats itself
+    "FURB167", # Full names for regular expression flags
 ]
 ignore = [
     "E203",
@@ -185,6 +193,11 @@ ignore = [
 # arguments straight through, so `**kwargs: Any` is the honest type.
 allow-star-arg-any = true
 
+[tool.ruff.lint.mccabe]
+# The most complicated function today (find_charts) scores 22. Lower this number
+# when that function gets simpler. Do not raise it.
+max-complexity = 22
+
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
@@ -195,6 +208,7 @@ convention = "google"
     "D",       # Docstring style is not enforced in tests
     "DOC",     # Docstring sections are not enforced in tests
     "ANN",     # Annotations
+    "ARG",     # Stand-ins for real functions must accept arguments they ignore
     "S105",    # Possible hardcoded password
     "S106",    # Possible hardcoded password argument
     "S108",    # Temp directory
@@ -209,6 +223,12 @@ docstring-code-format = true
 [tool.ruff.lint.isort]
 known-first-party = ["datawrapper"]
 force-single-line = false
+
+# Finds code that is never used. Below 80 it also lists pydantic fields and public
+# methods, which it cannot tell are used by other people's programs.
+[tool.vulture]
+paths = ["datawrapper", "scripts", "docs/_ext"]
+min_confidence = 80
 
 [tool.deptry]
 extend_exclude = ["docs"]
@@ -234,7 +254,7 @@ DEP002 = ["chardet"]
 python-version = "3.11"
 
 [tool.ty.src]
-include = ["datawrapper"]
+include = ["datawrapper", "scripts"]
 exclude = [
     "tests/**",
     "build/**",
@@ -256,6 +276,9 @@ possibly-missing-attribute = "error"
 missing-type-argument = "error"
 no-matching-overload = "error"
 unsound-return = "error"
+unsound-assignment = "error"
+unsound-yield = "error"
+redundant-condition-strict = "error"
 possibly-unresolved-reference = "warn"
 unused-ignore-comment = "error"
 

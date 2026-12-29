@@ -84,7 +84,7 @@ def load_defaults(path: Path = SNAPSHOT) -> dict[str, set[str]]:
         >>> "d3-bars" in defaults and len(defaults) == 27
         True
     """
-    types = json.loads(path.read_text())["types"]
+    types = json.loads(path.read_text(encoding="utf-8"))["types"]
     return {name: set(body["defaultMetadata"]) for name, body in types.items()}
 
 

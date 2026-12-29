@@ -78,11 +78,11 @@ generated artifacts, and product changes in one PR.
 
 ## Type Checking
 
-Static types are checked with `ty` (`make type-check`), configured in
+Static types in `datawrapper/` and `scripts/` are checked with `ty` (`make type-check`), configured in
 `[tool.ty]` in `pyproject.toml`. Prefer precise type hints over `Any`; add
 `# ty: ignore[...]` comments only with a reason.
 
-`make type-regression` (also part of `make check`) runs `ty` on tiny valid and
+`make type-regression` (also part of `make test`) runs `ty` on tiny valid and
 invalid programs in `tests/type_checking/` using the real `[tool.ty.rules]`, so
 the rules cannot be silently weakened. It needs the `dev` group and skips when
 `ty` is missing. Adding or removing a rule in `pyproject.toml` requires
@@ -178,6 +178,9 @@ these limits (details in `RELEASING.md`, "Agent Boundaries"):
   without a project need. If a check is too slow or flaky, document the
   evidence in the PR and choose the strongest practical alternative instead of
   disabling it silently.
+- Limits only get stricter: test coverage must stay at 97% or more
+  (`COVERAGE_FAIL_UNDER` in the `Makefile`), and no function may be more complicated
+  than `max-complexity` in `pyproject.toml`. `make dead-code` finds unused code.
 - Copy `.env.example` to `.env` or use `make bootstrap` in a linked worktree.
   Do not commit generated build output, virtual environments, `.env` files,
   `.env.worktree`, credentials, API tokens, or recordings of API responses

@@ -11,7 +11,7 @@ import operator
 import re
 import warnings
 from copy import deepcopy
-from typing import ClassVar, Literal, Self, SupportsIndex, get_args
+from typing import ClassVar, Literal, Self, SupportsIndex, cast, get_args
 
 import pandas as pd
 from pydantic import (
@@ -1167,7 +1167,7 @@ class _MiniChart(KnownSettings):
             >>> MiniColumn(color=2)._drawn()["negative_color"]
             2
         """
-        values: dict[str, object] = self.model_dump(include={"type"})
+        values = cast("dict[str, object]", self.model_dump(include={"type"}))
         for name in (*_MINI_KEYS, *self._own_keys):
             value = getattr(self, name)
             default = _MINI_DEFAULTS.get(name, self.color or 0)

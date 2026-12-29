@@ -71,7 +71,7 @@ from collections.abc import Iterator
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import requests
 
@@ -80,6 +80,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from datawrapper.charts.base import BaseChart  # noqa: E402
+from datawrapper.charts.models.settings import (  # noqa: E402
+    JsonObject,
+    SettingsReader,
+)
 from datawrapper.charts.registry import CHART_CLASSES  # noqa: E402
 
 SCHEMA_URL = "https://www.datawrapper.de/developer/visualizations/schema.json"
@@ -388,7 +392,7 @@ def probe_value(spec: Json) -> tuple[bool, Json]:
         schema gives too little to go on.
     """
     value = _build(spec)
-    return (False, None) if value is NOTHING else (True, value)
+    return (False, None) if isinstance(value, _Nothing) else (True, value)
 
 
 def _build(spec: Json) -> Json | _Nothing:
@@ -458,7 +462,7 @@ def every_value(spec: Json, path: Path_ = ()) -> Iterator[tuple[Path_, Json]]:
         plain = option.get("type") in ("string", "number", "integer")
         if plain and "enum" not in option:
             value = _build(option)
-            if value is not NOTHING:
+            if not isinstance(value, _Nothing):
                 yield path, value
         yield from every_value(option, path)
     for value in spec.get("enum", []):
@@ -490,7 +494,7 @@ def value_at(value: Json, path: Path_) -> Json | _Nothing:
         1
     """
     for step in path:
-        if isinstance(value, dict) and step in value:
+        if isinstance(value, dict) and isinstance(step, str) and step in value:
             value = value[step]
         elif isinstance(value, list) and step == 0 and value:
             value = value[0]
@@ -518,8 +522,8 @@ def with_value(base: Json, path: Path_, value: Json) -> Json:
         return value
     step, rest = path[0], path[1:]
     inner = value_at(base, (step,))
-    changed = with_value(None if inner is NOTHING else inner, rest, value)
-    if step == 0:
+    changed = with_value(None if isinstance(inner, _Nothing) else inner, rest, value)
+    if isinstance(step, int):
         return [changed, *(base[1:] if isinstance(base, list) else [])]
     return {**(base if isinstance(base, dict) else {}), step: changed}
 
@@ -827,19 +831,18 @@ class DriftChecker:
         Returns:
             The ``visualize`` object the class writes out.
         """
-        response = {
-            "type": self.type_id,
-            "title": "probe",
-            "metadata": {"visualize": visualize, "axes": axes or {}},
-        }
+        metadata = {"visualize": visualize, "axes": axes or {}}
+        response = cast(
+            "JsonObject",
+            {"type": self.type_id, "title": "probe", "metadata": metadata},
+        )
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             init = self.chart_class.deserialize_model(response)
             init.pop("raw_metadata", None)
             chart = self.chart_class(**init)
             out = chart.serialize_model()
-        visualize_out = out.get("metadata", {}).get("visualize", {})
-        return visualize_out if isinstance(visualize_out, dict) else {}
+        return SettingsReader(out).section("metadata").section("visualize").as_dict()
 
     def check(self, schema_for_type: dict[str, Any]) -> ChartReport:
         """Try every ``visualize`` setting in the schema.

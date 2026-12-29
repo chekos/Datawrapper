@@ -25,7 +25,7 @@ class TestMultipleColumnPopulationSampleAnnotations:
             / "multiple_column"
             / "population.json"
         )
-        with Path(sample_path).open() as f:
+        with Path(sample_path).open(encoding="utf-8") as f:
             data = json.load(f)
             return data["chart"]["crdt"]["data"]
 
@@ -184,7 +184,7 @@ class TestMultipleColumnUKSpendingSampleAnnotations:
             / "multiple_column"
             / "uk-spending.json"
         )
-        with Path(sample_path).open() as f:
+        with Path(sample_path).open(encoding="utf-8") as f:
             data = json.load(f)
             return data["chart"]["crdt"]["data"]
 
@@ -238,7 +238,7 @@ class TestMultipleColumnEmptyAnnotationSamples:
         sample_path = (
             Path(__file__).parent.parent / "samples" / "multiple_column" / "jobs.json"
         )
-        with Path(sample_path).open() as f:
+        with Path(sample_path).open(encoding="utf-8") as f:
             data = json.load(f)
             return data["chart"]["crdt"]["data"]
 
@@ -251,7 +251,7 @@ class TestMultipleColumnEmptyAnnotationSamples:
             / "multiple_column"
             / "social-media.json"
         )
-        with Path(sample_path).open() as f:
+        with Path(sample_path).open(encoding="utf-8") as f:
             data = json.load(f)
             return data["chart"]["crdt"]["data"]
 

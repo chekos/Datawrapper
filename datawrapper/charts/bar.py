@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import ClassVar, Literal
+from typing import ClassVar, Literal, cast
 
 from pydantic import (
     ConfigDict,
@@ -127,7 +127,7 @@ class BarOverlay(KnownSettings):
         Returns:
             The overlay as a dictionary, without an unset ``invisible``.
         """
-        data: dict[str, object] = handler(self)
+        data = cast("dict[str, object]", handler(self))
         if data.get("invisible") is None:
             data.pop("invisible", None)
         return data
@@ -525,10 +525,13 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
 
         # The overlays, if any, as the dictionaries Datawrapper saves
         overlays: list[JsonValue] = []
-        for overlay_obj in self.overlays:
+        for overlay in self.overlays:
             # If the overlay is a dictionary, validate it and convert it to a BarOverlay object
-            if isinstance(overlay_obj, dict):
-                overlay_obj = BarOverlay.model_validate(overlay_obj)
+            overlay_obj = (
+                BarOverlay.model_validate(overlay)
+                if isinstance(overlay, dict)
+                else overlay
+            )
             # If the overlay is neither, raise an error
             if not isinstance(overlay_obj, BarOverlay):
                 raise ValueError("Overlays must be BarOverlay objects or dicts")

@@ -169,12 +169,11 @@ class ValueLabels(BaseSerializer):
                 else:
                     # Empty string or any other value means off
                     show = "off"
+            # Fallback: derive from value-labels-always field
+            elif reader.get("value-labels-always"):
+                show = "always"
             else:
-                # Fallback: derive from value-labels-always field
-                if reader.get("value-labels-always"):
-                    show = "always"
-                else:
-                    show = "hover"
+                show = "hover"
 
             result["show_value_labels"] = show
 
@@ -186,11 +185,10 @@ class ValueLabels(BaseSerializer):
                 "placement", "outside"
             )
 
-        else:
-            # Simple format field (line, arrow, stacked-bar)
-            if reader.has("value-label-format"):
-                result["value_labels_format"] = reader.get("value-label-format")
-            elif reader.has("value-labels-format"):
-                result["value_labels_format"] = reader.get("value-labels-format")
+        # Simple format field (line, arrow, stacked-bar)
+        elif reader.has("value-label-format"):
+            result["value_labels_format"] = reader.get("value-label-format")
+        elif reader.has("value-labels-format"):
+            result["value_labels_format"] = reader.get("value-labels-format")
 
         return result

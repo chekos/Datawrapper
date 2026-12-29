@@ -249,12 +249,9 @@ class RangeAnnotation(KnownSettings):
         Raises:
             ValueError: If the value is not valid.
         """
-        if isinstance(v, str):
-            valid_values = [e.value for e in StrokeType]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid stroke type: {v}. Must be one of {valid_values}"
-                )
+        valid_values = [e.value for e in StrokeType]
+        if v not in valid_values:
+            raise ValueError(f"Invalid stroke type: {v}. Must be one of {valid_values}")
         return v
 
     #: The stroke width of the annotation, if the display style is a line
@@ -275,12 +272,11 @@ class RangeAnnotation(KnownSettings):
         Raises:
             ValueError: If the value is not valid.
         """
-        if isinstance(v, int):
-            valid_values = [e.value for e in StrokeWidth]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid stroke width: {v}. Must be one of {valid_values}"
-                )
+        valid_values = [e.value for e in StrokeWidth]
+        if v not in valid_values:
+            raise ValueError(
+                f"Invalid stroke width: {v}. Must be one of {valid_values}"
+            )
         return v
 
     #: The stripes that fill the range (written only when set)

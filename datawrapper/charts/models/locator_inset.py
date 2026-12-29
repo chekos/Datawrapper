@@ -267,11 +267,11 @@ class LocatorInset(SavedSection):
             return CustomBasemap(value)
         return value
 
-    def model_post_init(self, context: object, /) -> None:
+    def model_post_init(self, _context: object, /) -> None:
         """Set up the inset for an outline it was built with.
 
         Args:
-            context: What pydantic was given to check with. It is not used.
+            _context: What pydantic was given to check with. It is not used.
 
         Returns:
             None.

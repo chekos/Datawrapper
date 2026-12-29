@@ -176,7 +176,7 @@ def choice_validator(
 
     @field_validator(*fields)
     @classmethod
-    def _validate(cls: type, value: object, info: ValidationInfo) -> object:
+    def _validate(_cls: type, value: object, info: ValidationInfo) -> object:
         return check_choice(str(info.field_name), value, enum, extra, allow_bool)
 
     return _validate
@@ -211,7 +211,7 @@ def range_validator(
 
     @field_validator(*fields)
     @classmethod
-    def _validate(cls: type, value: float, info: ValidationInfo) -> float:
+    def _validate(_cls: type, value: float, info: ValidationInfo) -> float:
         return check_number_range(str(info.field_name), value, minimum, maximum)
 
     return _validate
@@ -243,7 +243,7 @@ def pair_validator(*fields: str) -> Callable[..., object]:
     @field_validator(*fields)
     @classmethod
     def _validate(
-        cls: type, value: Sequence[object] | None, info: ValidationInfo
+        _cls: type, value: Sequence[object] | None, info: ValidationInfo
     ) -> Sequence[object] | None:
         return check_pair(str(info.field_name), value)
 

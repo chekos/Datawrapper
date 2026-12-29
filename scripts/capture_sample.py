@@ -577,8 +577,8 @@ def capture(
         data = fetch(f"{base}{version}/{served}").decode("utf-8")
     except UnicodeDecodeError as error:
         raise CaptureError("The data is not valid UTF-8 text.") from error
-    if has_markers:
-        markers = read_markers(data)
+    markers = read_markers(data) if has_markers else None
+    if markers is not None:
         data = data if data.endswith("\n") else data + "\n"
         rows = len(markers)
         problems = find_load_problems(chart, None)
@@ -603,7 +603,7 @@ def capture(
         "rows": rows,
         "exercises": describe(chart),
     }
-    if has_markers:
+    if markers is not None:
         entry["markers"] = count_markers(markers)
     if not dry_run:
         raw = {

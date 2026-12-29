@@ -171,10 +171,11 @@ def _annotations_as_lists(value: Any) -> Any:
                 dropped = (
                     ("_index",) if key == "custom-area-fills" else ("id", "_index")
                 )
-                child = [
-                    {k: v for k, v in a.items() if k not in dropped} for a in ordered
-                ]
-            out[key] = _annotations_as_lists(child)
+                out[key] = _annotations_as_lists(
+                    [{k: v for k, v in a.items() if k not in dropped} for a in ordered]
+                )
+            else:
+                out[key] = _annotations_as_lists(child)
         return out
     if isinstance(value, list):
         return [_annotations_as_lists(v) for v in value]

@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Annotated, Literal
+from typing import Annotated, Literal, cast
 
 from pydantic import (
     ConfigDict,
@@ -127,8 +127,7 @@ class MultipleLineAreaFill(KnownSettings):
             >>> MultipleLineAreaFill().serialize_model()["to"]
             '--zero-baseline--'
         """
-        serialized: JsonObject = self.model_dump(by_alias=True, exclude_none=True)
-        return serialized
+        return cast("JsonObject", self.model_dump(by_alias=True, exclude_none=True))
 
 
 class MultipleLineSymbols(KnownSettings):
@@ -203,10 +202,9 @@ class MultipleLineSymbols(KnownSettings):
             >>> MultipleLineSymbols().serialize_model()["size"]
             3.5
         """
-        serialized: JsonObject = self.model_dump(
-            by_alias=True, exclude_none=True, mode="json"
+        return cast(
+            "JsonObject", self.model_dump(by_alias=True, exclude_none=True, mode="json")
         )
-        return serialized
 
 
 class MultipleLineChart(

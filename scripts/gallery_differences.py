@@ -23,7 +23,7 @@ import re
 import sys
 import tomllib
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pandas as pd
 
@@ -256,7 +256,9 @@ def load_accepted(path: Path = DIFFERENCES) -> dict[str, dict[str, str]]:
         >>> load_accepted()["pie/land-use-germany"]  # doctest: +SKIP
         {'visualize.group.text': 'Nothing is grouped, so this name is not shown.'}
     """
-    return tomllib.loads(path.read_text(encoding="utf-8"))
+    return cast(
+        "dict[str, dict[str, str]]", tomllib.loads(path.read_text(encoding="utf-8"))
+    )
 
 
 def matches(setting: str, pattern: str) -> bool:
@@ -391,7 +393,8 @@ def _drop_unused_table_parts(settings: dict[str, Any], chart: BaseChart) -> None
     if not isinstance(columns, dict):
         return
     if not settings.get("data", {}).get("transpose"):
-        names = {str(name) for name in chart.data.columns}
+        frame: Any = chart.data
+        names = {str(name) for name in frame.columns}
         for name in columns.keys() - names:
             del columns[name]
     for column in columns.values():
@@ -686,7 +689,10 @@ def _table(chart: BaseChart, settings: dict[str, Any]) -> list[list[object]]:
         ['Year', 'Europe', 'Asia']
     """
     frame: Any = chart.data
-    rows = [list(frame.columns), *frame.astype(object).to_numpy().tolist()]
+    rows: list[list[object]] = [
+        list(frame.columns),
+        *frame.astype(object).to_numpy().tolist(),
+    ]
     saved = settings.get("data", {})
     if saved.get("transpose"):
         rows = [list(column) for column in zip(*rows, strict=True)]

@@ -414,7 +414,7 @@ class ColumnChart(
                 result["grid-lines"] = self.y_grid == GridDisplay.ON
             elif isinstance(self.y_grid, bool):
                 result["grid-lines"] = self.y_grid
-            elif isinstance(self.y_grid, str):
+            else:
                 result["grid-lines"] = self.y_grid.lower() == "on"
 
         return result

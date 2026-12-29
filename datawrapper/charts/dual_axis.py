@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import ClassVar, Literal
+from typing import ClassVar, Literal, cast
 
 from pydantic import (
     ConfigDict,
@@ -83,8 +83,7 @@ class DualAxisValueLabels(KnownSettings):
             >>> DualAxisValueLabels(prevent_overlap=False).serialize_model()
             {'enabled': False, 'placement': 'outside', 'preventOverlap': False}
         """
-        serialized: JsonObject = self.model_dump(by_alias=True, exclude_none=True)
-        return serialized
+        return cast("JsonObject", self.model_dump(by_alias=True, exclude_none=True))
 
 
 class DualAxisTextAnnotation(StoredConnectorTextAnnotation):

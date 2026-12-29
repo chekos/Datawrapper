@@ -78,7 +78,7 @@ def test_rejects_bad_markers(tmp_path, extra):
 
 
 def test_only_a_locator_map_may_reach_the_map_server():
-    html = locator_page().rewrite("locator-map", "", {})
+    html = locator_page().rewrite("locator-map", {})
     assert tool.LOCATOR_CONTENT_POLICY in html
     assert tool.CONTENT_POLICY not in html
     assert tool.SLOW_PICTURE in html

@@ -118,6 +118,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import cast
 
 CDN = "https://datawrapper.dwcdn.net"
 
@@ -270,7 +271,7 @@ class CaseFile:
             {'x': {}}
         """
         try:
-            raw = json.loads(path.read_text())
+            raw = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             raise RenderError(f"Could not read {path}: {exc}") from None
         if not isinstance(raw, dict) or not raw.get("chart_type"):
@@ -359,7 +360,7 @@ class CaseFile:
             raise RenderError(
                 "A locator map case file needs 'markers' (a list) or 'markers_path'."
             )
-        return markers
+        return cast("list[object]", markers)
 
     @staticmethod
     def _read_case_markers(
@@ -522,12 +523,11 @@ class EmbedPage:
         safe = re.fullmatch(r"\.\./\.\./(lib/[A-Za-z0-9_./-]+\.json)", str(url))
         if not safe or ".." in safe.group(1).split("/"):
             raise RenderError(f"Refusing the embed page's base map address: {url}")
-        return name, safe.group(1)
+        return str(name), str(safe.group(1))
 
     def rewrite(
         self,
         chart_type: str,
-        csv: str,
         visualize: Settings,
         axes: Settings | None = None,
         column_format: Settings | None = None,
@@ -536,12 +536,11 @@ class EmbedPage:
 
         A content policy is added at the top of the page. The title is fixed and the description, source, byline and notes are
         emptied, so that every case differs only in its settings. A map keeps the
-        borrowed chart's base map and its file.
+        borrowed chart's base map and its file. The page reads its data from
+        ``dataset.csv``, which the caller writes next to the page.
 
         Args:
             chart_type: The type the page's chart must have.
-            csv: The data as CSV text. The page reads it from ``dataset.csv``,
-                which the caller writes next to the page.
             visualize: The ``visualize`` settings.
             axes: Which data column plays which part. Empty if not given.
             column_format: Column name to its format. Empty if not given.
@@ -559,7 +558,7 @@ class EmbedPage:
             >>> props = {"chart": {"type": "tables", "metadata": {}}}
             >>> script = f"window.__DW_SVELTE_PROPS__ = JSON.parse({json.dumps(json.dumps(props))});\n"
             >>> '\\"striped\\": true' in EmbedPage(script).rewrite(
-            ...     "tables", "a", {"striped": True}
+            ...     "tables", {"striped": True}
             ... )
             True
         """
@@ -1252,7 +1251,6 @@ def render(
             """
             html = page.rewrite(
                 spec.chart_type,
-                spec.csv,
                 spec.settings(name),
                 spec.axes,
                 spec.column_format,
