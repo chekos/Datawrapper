@@ -104,6 +104,10 @@ from .models.range_annotations import (
     YRangeAnnotation,
 )
 from .models.regions import RegionReport
+from .models.shape_markers import (
+    AreaMarker,
+    LineMarker,
+)
 from .models.symbols import (
     MapArrowStyle,
     MapClustering,
@@ -164,6 +168,7 @@ __all__ = (
     "Annotate",
     "AreaChart",
     "AreaFill",
+    "AreaMarker",
     "ArrowChart",
     "ArrowHead",
     "ArrowRangeAnnotation",
@@ -203,6 +208,7 @@ __all__ = (
     "LineChart",
     "LineDash",
     "LineInterpolation",
+    "LineMarker",
     "LineSymbol",
     "LineValueLabel",
     "LineWidth",
