@@ -13,6 +13,14 @@ Chart information
    :members:
    :exclude-members: model_config
 
+Folders
+-------
+.. currentmodule:: datawrapper
+
+.. autoclass:: Folder
+   :members:
+   :exclude-members: model_config
+
 Annotations
 -----------
 .. currentmodule:: datawrapper.charts

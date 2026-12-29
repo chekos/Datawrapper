@@ -183,6 +183,7 @@ from datawrapper.exceptions import (
     RateLimitError,
 )
 from datawrapper.flags import get_country_flag
+from datawrapper.folder import Folder
 
 from .__main__ import Datawrapper
 
@@ -227,6 +228,7 @@ __all__ = [
     "DualAxisValueLabels",
     "ElectionDonutChart",
     "FailedRequestError",
+    "Folder",
     "GridDisplay",
     "GridDisplayMixin",
     "GridFormatMixin",
