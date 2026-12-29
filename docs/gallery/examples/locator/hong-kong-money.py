@@ -4,7 +4,6 @@ Arrows fan out from Hong Kong, thicker where more chips go. Labels give each sum
 
 Original: https://datawrapper.dwcdn.net/tkWU2/
 Shows: symbols, custom colors, place labels
-Differs: One arrow ends at longitude 180, not just past it, off the right edge of the map.
 """
 
 import requests
@@ -38,13 +37,10 @@ for marker in saved:
         else:
             shape["line_weight"] = marker["lineWeight"]
             shape["head"] = marker["head"]
-        # One arrow ends past 180 degrees east, off the map, which the library
-        # does not take. Stop it there.
-        tip_longitude, tip_latitude = marker["coordinates"]["tip"]
         markers.append(
             dw.ArrowMarker(
                 tail=marker["coordinates"]["tail"],
-                tip=(min(tip_longitude, 180), tip_latitude),
+                tip=marker["coordinates"]["tip"],
                 color=marker["color"],
                 opacity=marker["opacity"],
                 arrow_type=marker["arrowType"],

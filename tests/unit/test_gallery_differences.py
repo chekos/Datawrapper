@@ -180,7 +180,10 @@ class TestLocatorMaps:
         def change(chart):
             chart.inset.outline = None
 
-        assert self.compare(change) == {"visualize.miniMap.outline": ("a shape", None)}
+        with pytest.warns(UserWarning, match="was not given its shape"):
+            found = self.compare(change)
+
+        assert found == {"visualize.miniMap.outline": ("a shape", None)}
 
     def test_a_changed_marker_changes_the_fingerprint(self):
         chart = copy.deepcopy(gallery.run_example(EXAMPLES[self.KEY]))

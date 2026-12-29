@@ -510,6 +510,7 @@ class LocatorMap(BaseChart):
                 used.add(marker.id)
         self._check_ids()
         self._check_groups()
+        self._check_inset()
         return [marker.to_json() for marker in self.markers]
 
     def _check_ids(self) -> None:
@@ -564,6 +565,34 @@ class LocatorMap(BaseChart):
                     UserWarning,
                     stacklevel=2,
                 )
+
+    def _check_inset(self) -> None:
+        """Warn about an inset that Datawrapper will leave out.
+
+        A map loaded with a region chosen in Datawrapper's editor already has its
+        shape there, so it is not warned about.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> LocatorMap()._check_inset()
+        """
+        inset = self.inset
+        if inset is None or not inset.enabled or inset.kind != "boundary":
+            return
+        stored = SettingsReader(self.raw_metadata).section("visualize")
+        has_shape = stored.section("miniMap").has("bounds") or (
+            inset.bounds is not None and inset.bounds._saved is not None
+        )
+        if inset.outline is None and not has_shape:
+            warnings.warn(
+                "The inset outlines a region but was not given its shape, so "
+                "Datawrapper will leave the inset out. Pass the region's polygons as "
+                "LocatorInset(outline=...).",
+                UserWarning,
+                stacklevel=2,
+            )
 
     def serialize_data(self) -> str | None:
         """Give the marker file to upload.

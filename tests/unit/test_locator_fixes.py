@@ -1,10 +1,12 @@
 """Tests for faults found when the locator map classes were reviewed."""
 
 import json
+import warnings
 from unittest.mock import Mock, patch
 
 import numpy as np
 import pytest
+from pydantic import ValidationError
 
 from datawrapper import (
     AreaMarker,
@@ -268,3 +270,63 @@ def test_a_cleared_id_on_a_new_unknown_marker_is_not_restored():
 
     assert saved[0]["id"] == "a"
     assert saved[1]["id"] != "a"
+
+
+HONG_KONG, PACIFIC = (114.0, 22.0), (200.0, 10.0)
+
+
+def test_an_arrow_can_cross_180_degrees():
+    arrow = ArrowMarker(tail=HONG_KONG, tip=PACIFIC)
+    assert arrow.to_json()["coordinates"]["tip"] == [200.0, 10.0]
+
+
+def test_a_line_can_cross_180_degrees():
+    line = LineMarker(coordinates=[HONG_KONG, PACIFIC])
+    assert line.positions() == [HONG_KONG, PACIFIC]
+
+
+@pytest.mark.parametrize("longitude", [-361, 361, 1_000_000])
+def test_a_longitude_more_than_once_around_the_world_is_refused(longitude):
+    with pytest.raises(ValidationError, match="A longitude is from"):
+        ArrowMarker(tail=HONG_KONG, tip=(longitude, 10.0))
+
+
+def test_a_view_keeps_a_shape_across_180_degrees_together():
+    view = MapView.around([(170.0, 0.0), (200.0, 10.0)])
+    assert view is not None and view.fit is not None
+    assert view.longitude == -175.0
+    assert view.fit["left"] == [167.0, 5.0]
+    assert view.fit["right"] == [203.0, 5.0]
+
+
+SQUARE = {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 0]]]}
+
+
+def test_an_inset_with_no_shape_is_warned_about():
+    chart = LocatorMap(inset=LocatorInset(enabled=True, kind="boundary"))
+    with pytest.warns(UserWarning, match="was not given its shape"):
+        chart.serialize_data()
+
+
+@pytest.mark.parametrize(
+    "inset",
+    [
+        LocatorInset(outline=SQUARE),
+        LocatorInset(enabled=True, kind="globe"),
+        LocatorInset(enabled=False, kind="boundary"),
+    ],
+)
+def test_other_insets_are_not_warned_about(inset):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert LocatorMap(inset=inset).serialize_data() == '{"markers":[]}'
+
+
+def test_a_loaded_inset_is_not_warned_about():
+    """Its shape was saved by Datawrapper's editor."""
+    metadata, text = load_sample("locator", "camp-fire")
+    chart = build_chart(LocatorMap, metadata, text)
+    chart.markers[0].title = "Changed"
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert '"Changed"' in str(chart.serialize_data())

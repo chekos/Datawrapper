@@ -1129,6 +1129,3 @@
 "visualize.key.items*.markerTextColor" = "The key's symbols hold no text."
 "visualize.key.items*.stroke" = "No outline is what you get without it."
 "visualize.key.items*.type" = "The original names no kind of symbol, which draws every square in black. The example names one, so the squares are the pink and grey its text describes."
-
-["locator/hong-kong-money"]
-"markers*.coordinates.tip" = "One arrow ends just past 180 degrees east, which the library does not take. The example stops it at 180, off the edge of the map."

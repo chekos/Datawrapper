@@ -50,7 +50,10 @@ def plain_values(value: object) -> object:
 
 
 def check_position(position: object) -> Position:
-    """Check a place given as longitude and latitude.
+    """Check a place on a line, arrow or area, given as longitude and latitude.
+
+    A shape that crosses 180 degrees keeps counting past it: from Hong Kong at 114
+    to a place in the Pacific at 200, which is also -160.
 
     Args:
         position: Two numbers, longitude first.
@@ -73,7 +76,11 @@ def check_position(position: object) -> Position:
     ):
         raise ValueError(f"A place is [longitude, latitude], not {position!r}.")
     longitude, latitude = position[0], position[1]
-    check_longitude(longitude)
+    if not -360 <= longitude <= 360:
+        raise ValueError(
+            "A longitude is from -180 to 180, or up to 360 for a shape that crosses "
+            f"180 degrees, not {longitude}."
+        )
     check_latitude(latitude)
     return cast("Position", (longitude, latitude))
 

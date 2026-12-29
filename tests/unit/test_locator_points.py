@@ -79,11 +79,18 @@ def test_a_new_icon_always_has_a_name(settings, name):
     assert point(icon=MarkerIcon(**settings)).to_json()["icon"]["id"] == name
 
 
-def test_a_loaded_icon_without_a_name_is_left_alone():
-    marker = point(icon="circle").to_json()
-    marker["icon"] = {"enabled": False}
+@pytest.mark.parametrize(
+    ("saved", "name"),
+    [({"enabled": False}, "circle"), ({"path": "M0 0h10v10z", "scale": 2}, "custom")],
+)
+def test_a_loaded_icon_without_a_name_gets_one_when_saved(saved, name):
+    marker = point(icon="circle").to_json() | {"icon": saved}
 
-    assert PointMarker.read_json(marker).to_json()["icon"] == {"enabled": False}
+    icon = PointMarker.read_json(marker).to_json()["icon"]
+
+    assert icon["id"] == name
+    assert icon["path"]
+    assert saved.items() <= icon.items()
 
 
 @pytest.mark.parametrize(

@@ -34,12 +34,6 @@ looks = [
     ),
     dict(show_fill=False, stroke="#15607a", stroke_width=3, stroke_dasharray="1,1"),
 ]
-# The saved chart counts these longitudes once around the world, as -346 for 14
-for marker in saved:
-    for ring in marker["feature"]["geometry"]["coordinates"]:
-        for place in ring:
-            place[0] = (place[0] + 180) % 360 - 180
-
 areas = [
     dw.AreaMarker.from_geojson(marker["feature"], title=marker["title"], **look)
     for marker, look in zip(saved, looks)
