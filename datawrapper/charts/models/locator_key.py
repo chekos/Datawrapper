@@ -9,6 +9,7 @@ from .kept_settings import (
     SavedSection,
     read_amount,
     read_flag,
+    read_length,
     read_one_of,
     read_text,
 )
@@ -196,7 +197,7 @@ class LocatorKey(SavedSection):
         "title": setting(read_text, "title"),
         "style": setting(read_one_of(KeyStyle), "style"),
         "position": setting(read_one_of(KeyPosition), "position"),
-        "column_width": setting(read_amount, "columnWidth"),
+        "column_width": setting(read_length, "columnWidth"),
     }
 
     #: Whether the key shows

@@ -23,6 +23,8 @@ chart = dw.LocatorMap(
 chart.create()
 ```
 
+<iframe title="Around Central Park" aria-label="Locator map" id="datawrapper-chart-UMuXy" src="https://datawrapper.dwcdn.net/UMuXy/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+
 ## The data
 
 A locator map has no table. Its data is a list of markers, which the `markers` field
@@ -198,11 +200,72 @@ chart = dw.LocatorMap(
 )
 ```
 
-`kind="boundary"` outlines a region given as `bounds`, an `InsetBoundary` with
-OpenStreetMap's values. The library does not look regions up. The simplest way to
-get one is to pick the region in Datawrapper's editor, load the map, and reuse its
-`chart.inset.bounds`. `kind="custom"` is for a shape imported in the editor, which
-the library cannot upload.
+A globe works from the library. A region's outline does not: a map that sets
+`kind="boundary"` with `bounds` through the API is published without the outline.
+Datawrapper keeps the outline's shape in a separate file that only its editor writes,
+so choose the region in Datawrapper's editor. A map you load keeps the `kind` and
+`bounds` it has. `kind="custom"` is for a shape imported in the editor, which the
+library cannot upload either.
+
+## A detailed example
+
+This puts the pieces together: a route, an area, labeled stops from a table, a key,
+an inset globe and a few basemap settings.
+
+```python
+import datawrapper as dw
+import pandas as pd
+
+stops = pd.DataFrame(
+    {
+        "lon": [-73.981, -73.958],
+        "lat": [40.768, 40.800],
+        "name": ["Start", "Finish"],
+    }
+)
+
+chart = dw.LocatorMap(
+    title="Where the march went",
+    source_name="OpenStreetMap",
+    style="dw-white",
+    layers=dw.MapLayers(building=False),
+    scale=True,
+    inset=dw.LocatorInset(enabled=True, kind="globe", position="top-left"),
+    key=dw.LocatorKey(
+        enabled=True,
+        items=[
+            dw.LocatorKeyItem(type="line", text="Route", color="#c71e1d"),
+            dw.LocatorKeyItem(type="area", text="Park", color="#15607a"),
+        ],
+    ),
+    markers=[
+        dw.AreaMarker(
+            coordinates=[
+                (-73.981, 40.768),
+                (-73.958, 40.800),
+                (-73.949, 40.797),
+                (-73.973, 40.764),
+                (-73.981, 40.768),
+            ],
+            fill="#15607a",
+            fill_opacity=0.2,
+        ),
+        dw.LineMarker(
+            coordinates=[(-73.981, 40.768), (-73.958, 40.800)],
+            color="#c71e1d",
+            width=3,
+        ),
+    ],
+)
+chart.markers += dw.PointMarker.from_dataframe(
+    stops, longitude="lon", latitude="lat", title="name", icon="circle"
+)
+chart.create()
+```
+
+<iframe title="Where the march went" aria-label="Locator map" id="datawrapper-chart-4wi9I" src="https://datawrapper.dwcdn.net/4wi9I/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+
+No `view` is given, so the new map gets one that shows all its markers.
 
 ## Key settings
 

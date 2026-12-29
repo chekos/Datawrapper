@@ -1045,8 +1045,9 @@ class BaseChart(BaseModel):
 
         Text data (a locator map's marker file) is uploaded only when it differs
         from what this object last read or saved, so a change to the title leaves
-        the markers in Datawrapper alone. To remove all markers, set ``data`` to
-        ``'{"markers": []}'``; empty text changes nothing.
+        the markers in Datawrapper alone. Empty text changes nothing. To remove all
+        of a locator map's markers, set ``markers = []``. On a plain
+        ``BaseChart``, set ``data`` to ``'{"markers": []}'``.
 
         Args:
             access_token: Optional Datawrapper API access token.

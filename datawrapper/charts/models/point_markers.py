@@ -170,12 +170,18 @@ class MarkerIcon(MarkerPart):
     def __setattr__(self, name: str, value: object) -> None:
         """Change a field. A new built-in name brings its shape with it.
 
+        Another name cannot be assigned, because the old shape would still be
+        drawn. Make a new ``MarkerIcon`` with that ``id`` and its ``path``.
+
         Args:
             name: The field.
             value: Its new value.
 
         Returns:
             None.
+
+        Raises:
+            ValueError: If ``id`` is given a name that is not built in.
 
         Examples:
             >>> icon = MarkerIcon(id="circle")
@@ -184,6 +190,12 @@ class MarkerIcon(MarkerPart):
             'M0 850h1000v-1000h-1000z'
         """
         renamed = name == "id" and value != self.id
+        if renamed and isinstance(value, str) and value not in ICON_PATHS:
+            names = ", ".join(ICON_PATHS)
+            raise ValueError(
+                f"There is no built-in icon {value!r}. Use one of {names}, or make "
+                "a new MarkerIcon with this `id` and its `path`."
+            )
         super().__setattr__(name, value)
         if renamed and isinstance(value, str) and value in ICON_PATHS:
             self._use_built_in(value)
@@ -365,6 +377,31 @@ class PointMarker(DetailedMarker):
     wikidata: str | None = None
     #: The place an imported or searched marker started at, before it was moved
     original_coordinates: JsonValue = None
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Change a field, refusing to take a coordinate away.
+
+        Args:
+            name: The field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If the value is not one the field takes, or it would
+                leave the point without a place.
+
+        Examples:
+            >>> marker = PointMarker(longitude=1, latitude=2)
+            >>> marker.latitude = 3
+            >>> marker.latitude
+            3.0
+        """
+        removed = name in ("longitude", "latitude") and value is None
+        if removed and getattr(self, name) is not None:
+            raise ValueError("A point marker needs both `longitude` and `latitude`.")
+        super().__setattr__(name, value)
 
     @field_validator("icon")
     @classmethod

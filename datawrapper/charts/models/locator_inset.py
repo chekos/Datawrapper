@@ -9,6 +9,7 @@ from .kept_settings import (
     SavedSection,
     read_amount,
     read_flag,
+    read_length,
     read_one_of,
     read_text,
 )
@@ -43,8 +44,9 @@ def _read_label(reader: SettingsReader, key: str) -> str | bool | None:
 class InsetBoundary(MarkerPart):
     """A region from OpenStreetMap, such as a country or a state.
 
-    Datawrapper's editor finds these when you pick a region. The library does not
-    look them up: copy one from a map made in the editor, or give the values.
+    Datawrapper's editor finds these when you pick a region. These values alone do
+    not draw it: the editor also saves the outline's shape in a separate file,
+    which the library cannot write. Choose the region in the editor.
 
     Examples:
         >>> InsetBoundary(osm_id=62422, name="Berlin").to_json()
@@ -128,9 +130,11 @@ class HighlightedRegion(InsetBoundary):
 class LocatorInset(SavedSection):
     """The small map in a corner that shows where the main map is.
 
-    ``kind="globe"`` draws a globe. ``kind="boundary"`` draws the outline of
-    ``bounds``. ``kind="custom"`` draws a shape imported in Datawrapper's editor,
-    which the library cannot upload.
+    ``kind="globe"`` draws a globe and works from the library. ``kind="boundary"``
+    draws the outline of ``bounds``, but only for a region chosen in Datawrapper's
+    editor: setting it through the API publishes the map without the outline,
+    because the editor keeps the shape in a separate file. ``kind="custom"`` draws
+    a shape imported in the editor, which the library cannot upload.
 
     Examples:
         >>> section: JsonObject = {}
@@ -143,9 +147,9 @@ class LocatorInset(SavedSection):
         "enabled": setting(read_flag, "enabled"),
         "kind": setting(read_one_of(InsetKind), "opt"),
         "position": setting(read_one_of(InsetPosition), "position"),
-        "offset_x": setting(read_amount, "offsetX"),
-        "offset_y": setting(read_amount, "offsetY"),
-        "size": setting(read_amount, "size"),
+        "offset_x": setting(read_length, "offsetX"),
+        "offset_y": setting(read_length, "offsetY"),
+        "size": setting(read_length, "size"),
         "label": setting(read_text, "label"),
         "color": setting(read_text, "color"),
     }
@@ -166,7 +170,7 @@ class LocatorInset(SavedSection):
     label: str | None = None
     #: The inset's fill color
     color: str | None = None
-    #: The region a ``"boundary"`` inset outlines
+    #: The region a ``"boundary"`` inset outlines, as chosen in the editor
     bounds: InsetBoundary | None = None
 
     def write(self, section: JsonObject) -> None:

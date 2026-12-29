@@ -247,7 +247,8 @@ import datawrapper as dw
 
 # Forward-compatible object-oriented shim. This works for any non-empty
 # Datawrapper visualization type, including maps that do not yet have a
-# dedicated Python class.
+# dedicated Python class. "new-chart-type" is a placeholder: put the name
+# Datawrapper gives the type you want in its place.
 chart = dw.BaseChart(
     chart_type="new-chart-type",
     title="A new kind of chart",
@@ -261,6 +262,7 @@ need to pass raw Datawrapper metadata:
 
 ```python
 client = dw.Datawrapper()
+# "new-chart-type" is a placeholder here too.
 chart = client.create_chart(
     title="A new kind of chart",
     chart_type="new-chart-type",

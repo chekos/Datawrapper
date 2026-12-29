@@ -7,9 +7,10 @@ of markers, which the ``markers`` field reads and writes.
 
 import json
 import warnings
+from collections import Counter
 from collections.abc import Callable
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, ClassVar, Literal, Self, cast
 
 from pydantic import ConfigDict, Field, PrivateAttr, SerializeAsAny, field_validator
@@ -22,6 +23,7 @@ from .models.kept_settings import (
     KeptSetting,
     read_amount,
     read_flag,
+    read_length,
     read_one_of,
     read_text,
     saved_form,
@@ -81,7 +83,8 @@ class MarkerFile:
     Attributes:
         text: The file's text, empty for a map with no data yet.
         envelope: Everything in the file apart from the markers.
-        entries: The saved markers.
+        entries: The saved markers, or ``None`` when the file is to be replaced
+            whatever the markers are.
         readable: Whether the file held a list of markers.
 
     Examples:
@@ -91,7 +94,7 @@ class MarkerFile:
 
     text: str = ""
     envelope: JsonObject | None = None
-    entries: tuple[JsonValue, ...] | list[JsonValue] = ()
+    entries: tuple[JsonValue, ...] | list[JsonValue] | None = ()
     readable: bool = True
 
     @classmethod
@@ -139,6 +142,9 @@ class LocatorMap(BaseChart):
     is uploaded only when a marker was added, removed or changed. A setting left
     as ``None`` is not saved, so Datawrapper uses its own default.
 
+    Loading a map whose marker file cannot be read warns and gives no markers.
+    The file is left alone unless you set ``markers = []``, which replaces it.
+
     Examples:
         >>> chart = LocatorMap(
         ...     title="Where it happened",
@@ -172,7 +178,7 @@ class LocatorMap(BaseChart):
         "scale": setting(read_flag, "scale"),
         "scale_unit": setting(read_one_of(ScaleUnit), "scaleUnit"),
         "compass": setting(read_flag, "compass"),
-        "default_map_size": setting(read_amount, "defaultMapSize"),
+        "default_map_size": setting(read_length, "defaultMapSize"),
         "locked": setting(read_flag, "locked"),
         "search_place": setting(read_text, "searchPlace"),
         "max_mountains_pitch": setting(read_amount, "maxMountainsPitch"),
@@ -448,8 +454,37 @@ class LocatorMap(BaseChart):
             raise ValueError("Use a marker class, such as PointMarker.")
         return markers
 
+    def __setattr__(self, name: str, value: object) -> None:
+        """Change a field, noting when an unreadable marker file is given up.
+
+        Assigning a new empty list to ``markers`` asks for every marker to be
+        removed, even when the file could not be read.
+
+        Args:
+            name: The field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If the value is not one the field takes.
+
+        Examples:
+            >>> chart = LocatorMap()
+            >>> chart.markers = []
+            >>> chart.serialize_data()
+            '{"markers":[]}'
+        """
+        # `markers += []` assigns the same list back, which removes nothing.
+        emptied = name == "markers" and value == [] and value is not self.markers
+        super().__setattr__(name, value)
+        file = self._marker_file if emptied else None
+        if file is not None and not file.readable:
+            self._marker_file = replace(file, entries=None, readable=True)
+
     def _markers_json(self) -> list[JsonValue]:
-        """Give the markers as they are saved, naming the new ones.
+        """Give the markers as they are saved, naming those that need it.
 
         Returns:
             One dictionary per marker.
@@ -461,7 +496,7 @@ class LocatorMap(BaseChart):
         used = {marker.id for marker in self.markers if marker.id is not None}
         number = 0
         for marker in self.markers:
-            if marker.id is None and marker.is_new:
+            if marker.needs_name:
                 number += 1
                 while f"m{number}" in used:
                     number += 1
@@ -472,29 +507,35 @@ class LocatorMap(BaseChart):
         return [marker.to_json() for marker in self.markers]
 
     def _check_ids(self) -> None:
-        """Refuse a new marker whose name another marker has.
+        """Refuse to save two markers with one name.
 
         Datawrapper draws shapes wrongly, or not at all, when two share an ``id``.
+        Markers that already did in the loaded file are left as they are.
 
         Returns:
             None.
 
         Raises:
-            ValueError: If a new marker repeats an ``id``.
+            ValueError: If an ``id`` is repeated by a new marker, or more often
+                than in the file.
 
         Examples:
             >>> LocatorMap()._check_ids()
         """
-        seen: dict[str, bool] = {}
-        for marker in self.markers:
-            if marker.id is None:
-                continue
-            if marker.id in seen and (marker.is_new or seen[marker.id]):
+        saved = self._marker_file
+        in_file = Counter(
+            SettingsReader(entry).get_str("id")
+            for entry in (saved.entries if saved and saved.entries else ())
+            if isinstance(entry, dict)
+        )
+        new = {marker.id for marker in self.markers if marker.is_new}
+        counts = Counter(marker.id for marker in self.markers if marker.id is not None)
+        for name, count in counts.items():
+            if count > 1 and (name in new or count > in_file[name]):
                 raise ValueError(
-                    f"Two markers have the id {marker.id!r}. Give each its own, or "
-                    "leave `id` unset."
+                    f"Two markers have the id {name!r}. Give each its own, or set "
+                    "`id` to None to have one made up."
                 )
-            seen[marker.id] = marker.is_new
 
     def _check_groups(self) -> None:
         """Warn about a new marker in a group the map does not have.
@@ -539,7 +580,7 @@ class LocatorMap(BaseChart):
         entries = self._markers_json()
         saved = self._marker_file
         if saved is not None:
-            if entries == list(saved.entries):
+            if saved.entries is not None and entries == list(saved.entries):
                 return saved.text if saved.text.strip() else None
             if not saved.readable:
                 raise ValueError(
@@ -569,12 +610,22 @@ class LocatorMap(BaseChart):
             []
         """
         chart = cls(**cast("dict[str, Any]", settings))
-        chart._marker_file = MarkerFile.parse(data if isinstance(data, str) else "")
+        file = MarkerFile.parse(data if isinstance(data, str) else "")
         chart.markers = [
             read_marker(entry)
-            for entry in deepcopy(list(chart._marker_file.entries))
+            for entry in deepcopy(list(file.entries or ()))
             if isinstance(entry, dict)
         ]
+        # Kept after the markers, so that filling them in is not taken for a
+        # request to empty an unreadable file.
+        chart._marker_file = file
+        if not file.readable:
+            warnings.warn(
+                "This map's marker file could not be read, so `markers` is empty. "
+                "The file is left alone unless you set `markers = []`.",
+                UserWarning,
+                stacklevel=3,
+            )
         return chart
 
     def _note_saved_data(self) -> None:

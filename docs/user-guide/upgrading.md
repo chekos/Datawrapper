@@ -184,6 +184,14 @@ chart.raw_metadata["visualize"]["searchable"] = True
 chart.searchable = True
 ```
 
+### `get_chart()` returns `LocatorMap` for locator maps
+
+A locator map (`locator-map`) used to load as a plain `BaseChart`, with a warning. It
+now loads as a [LocatorMap](charts/locator-maps.md), whose markers are `chart.markers`;
+`chart.data` is empty. Code that tests `type(chart) is BaseChart`, or that reads the
+marker file from `chart.data`, has to change. Settings the class has fields for are
+written from those fields, so a change you make to them in `raw_metadata` is ignored.
+
 ### `get_chart()` returns `SymbolMap` for symbol maps
 
 A symbol map (`d3-maps-symbols`) used to load as a plain `BaseChart`, with a warning.
@@ -488,7 +496,9 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   [ChoroplethMap](charts/choropleth-maps.md). The new `SymbolMap` class puts symbols,
   spikes or arrows on a base map, with size and color legends, clustering, a search
   box and `check_points()`, which lists the rows that will not be drawn. See
-  [SymbolMap](charts/symbol-maps.md).
+  [SymbolMap](charts/symbol-maps.md). The new `LocatorMap` class puts points, areas,
+  lines and arrows on a map of anywhere in the world, with a key and an inset map. See
+  [LocatorMap](charts/locator-maps.md).
 - **Tables:** the new `TableChart` class builds and edits Datawrapper tables, with
   column and row settings, bars, mini charts and heatmaps. See
   [TableChart](charts/table-charts.md).

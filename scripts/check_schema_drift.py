@@ -228,6 +228,11 @@ DECIDED: dict[tuple[str, str], str] = (
             "ColumnChart",
             "sort-by",
         ): "live check: first and last draw the same picture (#828)",
+        ("LocatorMap", "style"): (
+            "the schema lists no values, so the made-up one is refused; the field takes "
+            "dw-light, dw-earth, dw-white and dw-white-invert, which Datawrapper draws "
+            "(the schema's description says dw-gray, which draws the light style)"
+        ),
         ("ColumnChart", "overlays[0].id"): NO_SAMPLE_STORES_IT,
         ("MultipleColumnChart", "overlays[0].id"): NO_SAMPLE_STORES_IT,
         ("ColumnChart", "valueLabels.preventOverlap"): "live check: no effect",

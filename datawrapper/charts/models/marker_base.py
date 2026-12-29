@@ -26,6 +26,29 @@ from .settings import JsonObject, JsonValue, SettingsReader, writable_section
 Position = tuple[float, float]
 
 
+def plain_values(value: object) -> object:
+    """Turn tuples and numpy values into the plain lists and numbers JSON has.
+
+    Args:
+        value: A number, a list, a dictionary or a numpy value.
+
+    Returns:
+        The same content with tuples and arrays as lists and numpy numbers as
+        plain numbers.
+
+    Examples:
+        >>> plain_values({"coordinates": ((1, 2), (3, 4))})
+        {'coordinates': [[1, 2], [3, 4]]}
+    """
+    if isinstance(value, dict):
+        return {key: plain_values(item) for key, item in value.items()}
+    if isinstance(value, list | tuple):
+        return [plain_values(item) for item in value]
+    # numpy arrays and numbers, without importing numpy
+    to_list = getattr(value, "tolist", None)
+    return value if to_list is None else plain_values(to_list())
+
+
 def check_position(position: object) -> Position:
     """Check a place given as longitude and latitude.
 
@@ -42,8 +65,9 @@ def check_position(position: object) -> Position:
         >>> check_position([-73.98, 40.77])
         (-73.98, 40.77)
     """
+    position = plain_values(position)
     if (
-        not isinstance(position, list | tuple)
+        not isinstance(position, list)
         or len(position) < 2
         or not all(isinstance(number, int | float) for number in position[:2])
     ):
@@ -203,6 +227,42 @@ class MarkerPart(BaseModel):
 
     #: The dictionary this was read from, when it came from Datawrapper
     _saved: JsonObject | None = PrivateAttr(default=None)
+
+    def __setattr__(self, name: str, value: object) -> None:
+        """Change a field, keeping the old value when the new one is refused.
+
+        Pydantic keeps a value that a check of the whole object turns down, so
+        the old values are put back.
+
+        Args:
+            name: The field.
+            value: Its new value.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If the value is not one the field takes.
+
+        Examples:
+            >>> tooltip = MarkerTooltip(text="Hi")
+            >>> tooltip.text = "Bye"
+            >>> tooltip.text
+            'Bye'
+        """
+        if name.startswith("_"):
+            super().__setattr__(name, value)
+            return
+        before = dict(self.__dict__)
+        fields_set = set(self.__pydantic_fields_set__)
+        try:
+            super().__setattr__(name, value)
+        except ValueError:
+            self.__dict__.clear()
+            self.__dict__.update(before)
+            self.__pydantic_fields_set__.clear()
+            self.__pydantic_fields_set__.update(fields_set)
+            raise
 
     @classmethod
     def read_json(cls, data: JsonObject) -> Self:
@@ -384,6 +444,17 @@ class Marker(MarkerPart):
         """Whether this marker was made here rather than read from Datawrapper."""
         return self._saved is None
 
+    @property
+    def needs_name(self) -> bool:
+        """Whether an ``id`` has to be made up when the map is saved.
+
+        That is a new marker without one, or a loaded marker whose ``id`` was
+        set to ``None``. A marker that was saved without one is left alone.
+        """
+        if self.id is not None:
+            return False
+        return self._saved is None or isinstance(self._saved.get("id"), str)
+
     def positions(self) -> list[Position]:
         """Give the places the marker covers, for working out a view.
 
@@ -473,6 +544,32 @@ class OtherMarker(Marker):
     #: The whole marker, as it is saved
     settings: JsonObject
 
+    def model_post_init(self, context: object) -> None:
+        """Use the ``id`` in ``settings`` for a new marker given no other.
+
+        Without this a made up name would be written over it. It runs only when
+        the marker is built, so setting ``id`` to ``None`` later asks for a new
+        name.
+
+        Args:
+            context: Pydantic's validation context.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> marker = OtherMarker(settings={"type": "x", "id": "a"})
+            >>> marker.id
+            'a'
+            >>> marker.id = None
+            >>> marker.id is None
+            True
+        """
+        super().model_post_init(context)
+        given = self.settings.get("id")
+        if self.id is None and isinstance(given, str):
+            self.__dict__["id"] = given
+
     @property
     def type(self) -> str:
         """The kind of marker, when the entry names one."""
@@ -508,12 +605,18 @@ class OtherMarker(Marker):
             {'type': 'x', 'id': 'm9'}
         """
         out = deepcopy(self.settings)
+        saved = SettingsReader(self._saved or {})
         for name, item in self._SETTINGS.items():
             value = getattr(self, name)
             if value is not None:
                 item.write(out, saved_form(value))
+            elif item.read(saved) is not None:
+                # It was loaded with this setting and it has been cleared.
+                out.pop(item.path[0], None)
         if self.visibility is not None:
             out["visibility"] = self.visibility.to_json()
+        elif saved.get_dict("visibility") is not None:
+            out.pop("visibility", None)
         return out
 
 
@@ -525,6 +628,7 @@ __all__ = [
     "MarkerVisibility",
     "OtherMarker",
     "Position",
+    "plain_values",
     "read_amount",
     "read_object",
 ]
