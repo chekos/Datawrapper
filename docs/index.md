@@ -22,6 +22,7 @@ caption: Getting started
 user-guide/quickstart.md
 user-guide/chart-operations.md
 user-guide/exporting.md
+user-guide/account-and-organization.md
 user-guide/upgrading.md
 ```
 
@@ -67,16 +68,6 @@ user-guide/charts/table-charts.md
 user-guide/charts/stacked-bar-charts.md
 user-guide/charts/stacked-column-charts.md
 ```
-
-```{toctree}
----
-maxdepth: 1
-hidden:
-caption: Advanced usage
----
-user-guide/advanced/account-and-organization.md
-```
-
 
 ```{toctree}
 ---

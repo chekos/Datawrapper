@@ -34,7 +34,7 @@ and the same `workspace` option. Without it Datawrapper answers `400`.
 
 ## Folders
 
-[`dw.Folder`](../api/models.rst) is one folder, in your own archive or in a team's. Like
+[`dw.Folder`](api/models.rst) is one folder, in your own archive or in a team's. Like
 the chart classes, it reads `DATAWRAPPER_ACCESS_TOKEN` unless you pass `access_token`,
 and keeps using that token for what you do with the folder.
 
@@ -64,7 +64,7 @@ for inner in folder.folders():
 ```
 
 `charts()` takes the search text and options of
-[`find_charts()`](../chart-operations.md#finding-charts), and like it gives up to 100
+[`find_charts()`](chart-operations.md#finding-charts), and like it gives up to 100
 charts unless you set `limit`. `folders()` lists only the folders directly inside.
 
 ### Making, renaming, moving and copying
@@ -91,7 +91,7 @@ inner.copy(folder.folder_id)  # with its charts
 
 To put a chart in a folder, use `chart.move(folder.folder_id)`, or
 `chart.create(folder_id=folder.folder_id)` for a new one. See
-[Choosing where a chart goes](../chart-operations.md#choosing-where-a-chart-goes).
+[Choosing where a chart goes](chart-operations.md#choosing-where-a-chart-goes).
 
 ### Deleting
 
