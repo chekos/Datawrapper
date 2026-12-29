@@ -138,6 +138,29 @@ route = dw.LineMarker.from_geojson(
 A large shape makes a large marker file. Datawrapper's editor stops at about 2 MB,
 so simplify detailed boundaries first.
 
+## Arrows
+
+An `ArrowMarker` points from `tail` to `tip`, each longitude then latitude.
+
+```python
+import datawrapper as dw
+
+arrow = dw.ArrowMarker(
+    tail=(-73.99, 40.79),
+    tip=(-73.95, 40.765),
+    color="#c71e1d",
+    arrow_type="line",
+    head="triangle",
+    line_weight="style2",
+    curve=dw.ArrowCurve(angle=-90, offset=0.3),
+)
+```
+
+- `arrow_type` is `"line"` or `"flow"`. A line arrow takes `line_weight`
+  (`"style0"` to `"style3"`) and `head` (`"lines"` or `"triangle"`). A flow arrow
+  takes `flow_weight` and `taper`, an `ArrowTaper`.
+- `gradient`, `bidirectional`, `opacity` and `curve` work on both.
+
 ## Key settings
 
 - `view` is a `MapView`: `longitude`, `latitude`, `zoom`, `pitch` (tilt), `bearing`

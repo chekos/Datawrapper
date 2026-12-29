@@ -17,6 +17,7 @@ from pydantic import ConfigDict, Field, PrivateAttr, SerializeAsAny, field_valid
 from datawrapper.__main__ import Datawrapper
 
 from .base import BaseChart
+from .models.arrow_markers import ArrowMarker
 from .models.kept_settings import (
     KeptSetting,
     read_amount,
@@ -48,6 +49,7 @@ ScaleUnit = Literal["metric", "imperial"]
 MARKER_CLASSES: dict[str, type[Marker]] = {
     PointMarker.KIND: PointMarker,
     MarkerGroup.KIND: MarkerGroup,
+    ArrowMarker.KIND: ArrowMarker,
     AreaMarker.KIND: AreaMarker,
     LineMarker.KIND: LineMarker,
 }

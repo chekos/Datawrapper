@@ -63,6 +63,7 @@ datawrapper/charts/symbol_map.py
 datawrapper/charts/locator_map.py
 datawrapper/charts/models/locator.py
 datawrapper/charts/models/marker_base.py
+datawrapper/charts/models/arrow_markers.py
 datawrapper/charts/models/shape_markers.py
 datawrapper/charts/models/point_markers.py
 datawrapper/charts/models/symbols.py
