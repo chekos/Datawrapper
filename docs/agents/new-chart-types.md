@@ -40,7 +40,8 @@ saves, draws what Datawrapper draws, and cannot skip any check without a test fa
    `capture_sample.py CHART_ID FOLDER NAME --dry-run`, which prints the chart's title, type and version, and keep
    only the ids of your type.
 4. **Ask about credits.** Live checks spend Datawrapper API credits. Ask the maintainer
-   how many charts you may create before you start.
+   how many charts you may create before you start. Ask separately about the gallery: each
+   gallery example is a chart that stays in the account for good.
 5. **Make a tracking issue** that says in plain words what the class will do, and one
    sub-issue per group of settings if the work is large.
 
@@ -382,6 +383,55 @@ make live-strays
 - Add a changelog entry under `Unreleased` in `CHANGELOG.md`.
 - If the change can break existing code, add a note to `docs/user-guide/upgrading.md`.
 
+### 8. Gallery examples
+
+Every chart class has at least one example in the gallery, and a test checks it
+(`test_every_chart_class_has_an_example`). Aim for one example for each sample, leaving out
+near-duplicates.
+
+1. **Draft it.** This writes a first version from the saved sample:
+
+   ```bash
+   uv run python scripts/draft_example.py funnel/sales-pipeline
+   ```
+
+   The file is `docs/gallery/examples/<folder>/<name>.py`, with the same folder and name as
+   the sample. It is the only copy of the code: the gallery page, the tests and the
+   publishing tool all read it.
+2. **Rewrite it by hand.** The draft is a list of settings. A reader should be able to
+   follow the finished example, so aim for under 80 lines, leave out leftovers and
+   defaults, use a loop for repeated settings and comment the interesting ones. It ends
+   with `chart.create()`.
+3. **Fill in the opening text.** It holds the title, one or two sentences, a link to the
+   original and a `Shows:` line. The words `Shows:` may use are listed as `TECHNIQUES` in
+   `scripts/gallery.py`. They decide which buttons find the chart and which related charts
+   its page suggests.
+4. **Compare it with the original.** This lists the settings that differ and draws both
+   charts side by side. Look at the picture:
+
+   ```bash
+   uv run python scripts/compare_gallery.py funnel/sales-pipeline
+   ```
+
+   Fix what is wrong. If a difference is fine, give the reason in
+   `docs/gallery/differences.toml`.
+5. **Add the class to `FAMILIES`** in `scripts/gallery.py`, which decides where it appears
+   on the front page. Put `gallery-strip` under "More examples" on the guide page.
+6. **Publish it.** Each new example makes one chart that stays in the account and uses an
+   API credit. The maintainer has to approve the number first. With a token set:
+
+   ```bash
+   uv run python scripts/publish_gallery.py funnel/sales-pipeline --new --yes
+   ```
+
+   It saves the small picture and records the chart in `docs/gallery/published.json`. The
+   tests fail for an example that is not published, so publish before merging. Then open
+   the live chart and look at it beside the original.
+
+To change an example later, edit its file and set `out_of_date` to `true` for it in
+`published.json`. Someone with a token then publishes it again with the same script, without
+`--new`, and the live chart is updated in place.
+
 ## Who runs the live steps
 
 A chat approval from the maintainer ("go ahead with live checks") applies to the lead
@@ -433,6 +483,8 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 - [ ] Docs page with "A simple example" (first section: about 15 lines, real Iowa data
       with its source, a chart no taller than 600 pixels, runs offline), "More examples",
       "The data", "Key settings" and "Reference"; `autoclass` entry.
+- [ ] At least one gallery example, compared with its original, published with the
+      maintainer's approval and looked at live.
 - [ ] `tests/type_checking/test_type_rules.py` covers the class; the number of `Any`
       type hints in `datawrapper/charts` did not go up (the pinned count is the baseline; see the limit above).
 - [ ] Doctests pass, and the module is in `tests/doctest_modules.txt` if it has `>>>`.

@@ -25,8 +25,10 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import math
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -75,6 +77,30 @@ TECHNIQUES = (
     "patterns",
 )
 """The only values a ``Shows:`` line may hold."""
+
+FILTERS = (
+    "notes",
+    "highlighting",
+    "highlighted ranges",
+    "value labels",
+    "tooltips",
+    "sorting",
+    "grouping",
+    "small multiples",
+    "totals",
+    "custom axis",
+    "custom lines",
+    "symbols",
+    "flags",
+    "heatmap",
+)
+"""The techniques that get a button on the gallery's front page.
+
+Left out are those nearly every chart uses, such as custom colors, and those only a few use.
+"""
+
+RELATED_COUNT = 3
+"""How many related charts an example's page shows."""
 
 FAMILIES: dict[str, tuple[str, ...]] = {
     "Bars": (
@@ -361,6 +387,62 @@ def find_examples(folder: Path = EXAMPLES) -> list[GalleryExample]:
     published = load_published()
     examples = [load_example(path, published) for path in folder.glob("*/*.py")]
     return sorted(examples, key=lambda example: example.key)
+
+
+def related(
+    example: GalleryExample, examples: list[GalleryExample]
+) -> list[GalleryExample]:
+    """Pick the charts to suggest at the bottom of an example's page.
+
+    Charts score for each technique they share with the example, and a rare technique
+    counts for more than a common one. The same chart class or family adds a little. At
+    most two of the picks are of the same class as the example, so that a reader also
+    sees another way to draw something similar.
+
+    Args:
+        example: The example whose page it is.
+        examples: Every example. It may include ``example`` itself.
+
+    Returns:
+        Up to ``RELATED_COUNT`` examples, the closest first.
+
+    Example:
+        >>> everything = find_examples()
+        >>> len(related(everything[0], everything))
+        3
+    """
+    uses = Counter(name for each in examples for name in each.techniques)
+    family = next(names for names in FAMILIES.values() if example.chart.name in names)
+
+    def score(other: GalleryExample) -> float:
+        """Say how close another example is to this one.
+
+        Args:
+            other: The other example.
+
+        Returns:
+            A number that is higher for a closer match.
+
+        Example:
+            >>> score(other)  # doctest: +SKIP
+            2.3
+        """
+        shared = set(example.techniques) & set(other.techniques)
+        points = sum(math.log(len(examples) / uses[name]) for name in sorted(shared))
+        if other.chart.name == example.chart.name:
+            return points + 1
+        return points + (0.5 if other.chart.name in family else 0)
+
+    others = [each for each in examples if each.key != example.key]
+    picks: list[GalleryExample] = []
+    for other in sorted(others, key=lambda each: (-score(each), each.key)):
+        same = [each for each in picks if each.chart.name == example.chart.name]
+        if other.chart.name == example.chart.name and len(same) == 2:
+            continue
+        picks.append(other)
+        if len(picks) == RELATED_COUNT:
+            break
+    return picks
 
 
 def run_example(example: GalleryExample) -> BaseChart:

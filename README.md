@@ -4,6 +4,15 @@ A Python library for building, publishing and managing [Datawrapper](https://www
 
 Build a chart from a `pandas.DataFrame` with a class for its type, then create, publish, update, export and delete it through the Datawrapper API. There is a class for each chart type, from bar, line and scatter charts to tables and maps. You can also fetch a chart you already made, change it and save it.
 
+<a href="https://datawrapper.readthedocs.io/en/latest/gallery/area/plastic.html"><img src="https://raw.githubusercontent.com/chekos/Datawrapper/main/docs/gallery/thumbnails/area/plastic.png" width="32%" alt="An area chart of plastic production"></a>
+<a href="https://datawrapper.readthedocs.io/en/latest/gallery/choropleth/unemployment.html"><img src="https://raw.githubusercontent.com/chekos/Datawrapper/main/docs/gallery/thumbnails/choropleth/unemployment.png" width="32%" alt="A map of unemployment by state"></a>
+<a href="https://datawrapper.readthedocs.io/en/latest/gallery/dual_axis/nyc-summer-cooling.html"><img src="https://raw.githubusercontent.com/chekos/Datawrapper/main/docs/gallery/thumbnails/dual_axis/nyc-summer-cooling.png" width="32%" alt="Columns and a line comparing energy use with temperature"></a>
+<a href="https://datawrapper.readthedocs.io/en/latest/gallery/range/vaccine-development.html"><img src="https://raw.githubusercontent.com/chekos/Datawrapper/main/docs/gallery/thumbnails/range/vaccine-development.png" width="32%" alt="A range plot of how long vaccines took to develop"></a>
+<a href="https://datawrapper.readthedocs.io/en/latest/gallery/table/running-streak.html"><img src="https://raw.githubusercontent.com/chekos/Datawrapper/main/docs/gallery/thumbnails/table/running-streak.png" width="32%" alt="A table colored as a heatmap of daily runs"></a>
+<a href="https://datawrapper.readthedocs.io/en/latest/gallery/grouped_column/ai-dealmaking.html"><img src="https://raw.githubusercontent.com/chekos/Datawrapper/main/docs/gallery/thumbnails/grouped_column/ai-dealmaking.png" width="32%" alt="Grouped columns of AI investment"></a>
+
+Every chart above was made with this library. Pick one to see its code, or browse [the whole gallery](https://datawrapper.readthedocs.io/en/latest/gallery/index.html).
+
 ## Installation
 
 Requires Python 3.11 or newer.
