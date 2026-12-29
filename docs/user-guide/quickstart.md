@@ -54,7 +54,12 @@ chart.update()
 ## Where to go next
 
 - [Working with charts](chart-operations.md): fetch, update, publish, duplicate and delete.
+- [Preparing and formatting data](data-and-formats.md): the shape of the table, dates and
+  number formats.
+- [Notes and highlights](annotations.md): notes, arrows, shaded areas and lines.
 - [Exporting charts](exporting.md): save a PNG, SVG or PDF.
+- [When something goes wrong](troubleshooting.md): what the errors mean, and what to check
+  when a chart looks wrong.
 - The chart pages, from [bar charts](charts/bar-charts.md) to
   [scatter plots](charts/scatter-plots.md), show the data each type expects and its key
   settings.

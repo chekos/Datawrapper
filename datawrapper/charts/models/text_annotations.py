@@ -668,7 +668,7 @@ class RowTextAnnotation(TextAnnotation):
     charts) are
     stacks of rows, not plots with a y axis. So instead of a ``y`` position,
     Datawrapper places the text with a ``row_index`` (the row the offset counts
-    from) and a ``row_offset`` (how many rows to move from there, negative is
+    from) and a ``row_offset`` (how many pixels to move from there, negative is
     up). ``x`` is a position on the value axis. ``group`` names the group of rows
     the text sits in, on a chart that groups its rows. ``y`` is only written when
     it is set.
@@ -697,18 +697,21 @@ class RowTextAnnotation(TextAnnotation):
         ),
     )
 
-    #: The row the offset counts from
+    #: The row the note belongs to, counting from 0 in the order of the data
     row_index: int | None = Field(
         default=None,
         alias="rowIndex",
-        description="The row, counting from the top, the offset counts from",
+        description=(
+            "The row the note belongs to, counting from 0 in the order of the data, "
+            "even when the chart is sorted"
+        ),
     )
 
-    #: How many rows to move from the row index (negative is up)
+    #: How many pixels to move from the row index (negative is up)
     row_offset: int | float | None = Field(
         default=None,
         alias="rowOffset",
-        description="How many rows to move from the row index (negative is up)",
+        description="How many pixels to move from the row index (negative is up)",
     )
 
     def _position(self) -> JsonObject:

@@ -54,8 +54,11 @@ Everything else is in the [documentation](https://datawrapper.readthedocs.io/).
 - [Gallery](https://datawrapper.readthedocs.io/en/latest/gallery/index.html): published Datawrapper charts remade with this library, each with its code
 - [Chart type guides](https://datawrapper.readthedocs.io/en/latest/): one page for every chart type, with the data it expects and its main settings
 - [Working with charts](https://datawrapper.readthedocs.io/en/latest/user-guide/chart-operations.html): fetch, update, publish, duplicate and delete charts
+- [Preparing and formatting data](https://datawrapper.readthedocs.io/en/latest/user-guide/data-and-formats.html): table shape, dates and number formats
+- [Notes and highlights](https://datawrapper.readthedocs.io/en/latest/user-guide/annotations.html): notes, arrows, shaded areas and lines
 - [Exporting charts](https://datawrapper.readthedocs.io/en/latest/user-guide/exporting.html): save PNG, SVG and PDF files
 - [Account, folders and themes](https://datawrapper.readthedocs.io/en/latest/user-guide/account-and-organization.html)
+- [When something goes wrong](https://datawrapper.readthedocs.io/en/latest/user-guide/troubleshooting.html): what the errors mean, and what to check when a chart looks wrong
 - [API reference](https://datawrapper.readthedocs.io/en/latest/user-guide/api/chart-classes.html)
 - [Using AI tools](https://datawrapper.readthedocs.io/en/latest/user-guide/ai-tools.html): a guide for AI assistants, also in the installed package as `datawrapper/AI_GUIDE.md`
 - [Upgrading](https://datawrapper.readthedocs.io/en/latest/user-guide/upgrading.html) and the [changelog](https://github.com/chekos/Datawrapper/blob/main/CHANGELOG.md): what is new and what could break existing code

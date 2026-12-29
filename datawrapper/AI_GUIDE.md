@@ -129,11 +129,15 @@ chart.update()
 - **Data in the wrong shape.** Most charts want one column for each series. If the data has
   one row for each date and series, reshape it first with `DataFrame.pivot()`. Rows and
   columns swap roles in `StackedColumnChart` and `GroupedColumnChart`, so read their
-  descriptions.
+  descriptions. The index of a DataFrame is not sent, so call `reset_index()` after `pivot()`.
 - **Numbers sent as text.** Remove `$`, `%` and thousands separators from the data. Add
   them back with a format, such as `dw.NumberFormat.ONE_DECIMAL`.
 - **Column names that do not match.** Names in settings such as `color_category` must
   match the data exactly. Most mismatches give no error.
+- **Shares from 0 to 1 with a percent format.** The format adds the sign but does not
+  multiply. Multiply by 100 first.
+- **Notes in the wrong place.** What `x` and `y` mean depends on the chart type. Bars use
+  `row_index`. Read the guide to notes below.
 - **Creating a chart again to fix it.** Every `create()` makes a new chart. Use `update()`.
 - **Trusting code that ran.** Datawrapper accepts charts that look wrong. Look at the PNG.
 - **Using the old client.** Do not call `Datawrapper().create_chart()`. Use the classes above.
@@ -146,5 +150,8 @@ returns what would be sent.
 - Index of all the documentation as plain text: `https://datawrapper.readthedocs.io/llms.txt`
 - [Working with charts](https://datawrapper.readthedocs.io/en/latest/user-guide/chart-operations.html):
   folders, live data, embed codes and deleting
+- [Preparing and formatting data](https://datawrapper.readthedocs.io/en/latest/user-guide/data-and-formats.html)
+- [Notes and highlights](https://datawrapper.readthedocs.io/en/latest/user-guide/annotations.html)
+- [When something goes wrong](https://datawrapper.readthedocs.io/en/latest/user-guide/troubleshooting.html)
 - [Gallery](https://datawrapper.readthedocs.io/en/latest/gallery/index.html): finished charts,
   each with its code

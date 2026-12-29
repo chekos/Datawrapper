@@ -45,8 +45,17 @@ GUIDES = {
     "user-guide/chart-operations.md": (
         "find, change, publish, move, copy and delete charts, live data, embed codes"
     ),
+    "user-guide/data-and-formats.md": (
+        "shape a table for a chart, write dates and numbers, hide or swap columns"
+    ),
+    "user-guide/annotations.md": (
+        "notes, arrows, shaded areas and lines, and how to place them on each chart type"
+    ),
     "user-guide/exporting.md": "save a chart as a PNG, SVG or PDF",
     "user-guide/account-and-organization.md": "folders, teams, workspaces and themes",
+    "user-guide/troubleshooting.md": (
+        "what each error means, and why a chart can save but look wrong"
+    ),
     "user-guide/upgrading.md": "what changed between versions",
 }
 """The guide pages in the index, with what each one covers."""
