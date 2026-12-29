@@ -63,7 +63,7 @@ PNG_WIDTH = 700
 MAX_HEIGHT = 600
 """The tallest a simple example's chart may be, in CSS pixels, at ``PNG_WIDTH``."""
 
-CODE_BLOCK = re.compile(r"^```python\s*$\n(.*?)^```", re.S | re.M)
+CODE_BLOCK = re.compile(r"^```python\s*$\n(.*?)^```", re.DOTALL | re.MULTILINE)
 
 
 class ExampleError(Exception):
@@ -142,17 +142,17 @@ def extract_example(text: str, heading: str) -> str:
         ...     print(error)
         The page has no "## The data" section.
     """
-    start = re.search(rf"^## {re.escape(heading)}\s*$", text, re.M)
+    start = re.search(rf"^## {re.escape(heading)}\s*$", text, re.MULTILINE)
     if not start:
         raise ExampleError(f'The page has no "## {heading}" section.')
     section = text[start.end() :]
-    following = re.search(r"^## ", section, re.M)
+    following = re.search(r"^## ", section, re.MULTILINE)
     if following:
         section = section[: following.start()]
     found = CODE_BLOCK.search(section)
     if not found:
         raise ExampleError(f'The "{heading}" section has no Python block.')
-    return found.group(1)
+    return str(found.group(1))
 
 
 def prepare_code(code: str, *, reuse_id: str | None) -> str:

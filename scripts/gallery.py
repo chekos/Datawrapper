@@ -304,7 +304,7 @@ def load_published(path: Path = PUBLISHED) -> dict[str, PublishedChart]:
         'sBGlG'
     """
     entries = json.loads(path.read_text(encoding="utf-8"))
-    charts = {}
+    charts: dict[str, PublishedChart] = {}
     for key, entry in entries.items():
         try:
             charts[key] = PublishedChart(**entry)

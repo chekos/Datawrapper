@@ -145,12 +145,11 @@ class ConnectorLine(KnownSettings):
         Raises:
             ValueError: If the value is not valid.
         """
-        if isinstance(v, str):
-            valid_values = [e.value for e in ConnectorLineType]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid connector line type: {v}. Must be one of {valid_values}"
-                )
+        valid_values = [e.value for e in ConnectorLineType]
+        if v not in valid_values:
+            raise ValueError(
+                f"Invalid connector line type: {v}. Must be one of {valid_values}"
+            )
         return v
 
     #: Whether or not to show a circle at the end of the connector line
@@ -175,12 +174,11 @@ class ConnectorLine(KnownSettings):
         Raises:
             ValueError: If the value is not valid.
         """
-        if isinstance(v, int):
-            valid_values = [e.value for e in StrokeWidth]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid stroke width: {v}. Must be one of {valid_values}"
-                )
+        valid_values = [e.value for e in StrokeWidth]
+        if v not in valid_values:
+            raise ValueError(
+                f"Invalid stroke width: {v}. Must be one of {valid_values}"
+            )
         return v
 
     #: The arrow head of the connector line
@@ -217,7 +215,7 @@ class ConnectorLine(KnownSettings):
                     f"Invalid circle style: {v.value}. Must be either 'solid' or 'dashed'"
                 )
         # Handle string inputs
-        elif isinstance(v, str) and v not in ["solid", "dashed"]:
+        elif v not in ["solid", "dashed"]:
             raise ValueError(
                 f"Invalid circle style: {v}. Must be either 'solid' or 'dashed'"
             )
@@ -403,12 +401,11 @@ class TextAnnotation(KnownSettings):
         Raises:
             ValueError: If the value is not valid.
         """
-        if isinstance(v, str):
-            valid_values = [e.value for e in TextAlign]
-            if v not in valid_values:
-                raise ValueError(
-                    f"Invalid text alignment: {v}. Must be one of {valid_values}"
-                )
+        valid_values = [e.value for e in TextAlign]
+        if v not in valid_values:
+            raise ValueError(
+                f"Invalid text alignment: {v}. Must be one of {valid_values}"
+            )
         return v
 
     #: The color of the text

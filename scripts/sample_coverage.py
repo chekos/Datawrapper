@@ -298,14 +298,14 @@ def written_trees(
         >>> "metadata" in written_trees(AreaChart, "area")[0]
         True
     """
-    trees = []
+    trees: list[dict[str, object]] = []
     for name in sample_names(folder):
         metadata, csv = load_sample(folder, name)
         with contextlib.suppress(Exception):
             chart = build_chart(chart_class, metadata, csv)
             if not keep_raw:
                 chart.raw_metadata = {}
-            trees.append(chart.serialize_model())
+            trees.append({**chart.serialize_model()})
     return trees
 
 

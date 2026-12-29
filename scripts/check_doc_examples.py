@@ -47,7 +47,7 @@ import sys
 import tempfile
 import traceback
 import urllib.request
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -57,10 +57,10 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-FENCE = re.compile(r"^```(?:python|py)\s*$\n(.*?)^```\s*$", re.S | re.M)
+FENCE = re.compile(r"^```(?:python|py)\s*$\n(.*?)^```\s*$", re.DOTALL | re.MULTILINE)
 SKIP_COMMENT = re.compile(r"<!--\s*skip-example:\s*(.*?)\s*-->\s*$")
 SAMPLE_URL = re.compile(
-    r"^https://raw\.githubusercontent\.com/chekos/[Dd]atawrapper/main/", re.I
+    r"^https://raw\.githubusercontent\.com/chekos/[Dd]atawrapper/main/", re.IGNORECASE
 )
 # A block "builds a chart" when it calls a chart class, such as ``dw.ColumnChart(``.
 BUILDS_CHART = re.compile(
@@ -137,7 +137,7 @@ def extract_blocks(path: Path) -> list[Block]:
         >>> [(b.line, b.code, b.skip_reason) for b in extract_blocks(p)]
         [(2, 'x = 1\n', 'needs a file')]
     """
-    text = path.read_text()
+    text = path.read_text(encoding="utf-8")
     blocks = []
     for match in FENCE.finditer(text):
         line = text.count("\n", 0, match.start()) + 1
@@ -149,12 +149,12 @@ def extract_blocks(path: Path) -> list[Block]:
     return blocks
 
 
-def _blocked(*args: object, **kwargs: object) -> None:
+def _blocked(*_args: object, **_kwargs: object) -> None:
     """Stand in for any function that would use the network.
 
     Args:
-        *args: Ignored.
-        **kwargs: Ignored.
+        *_args: Ignored.
+        **_kwargs: Ignored.
 
     Raises:
         NetworkBlockedError: Always.
@@ -162,14 +162,14 @@ def _blocked(*args: object, **kwargs: object) -> None:
     raise NetworkBlockedError("network is blocked while checking docs examples")
 
 
-def _get_sample(url: str, *args: object, **kwargs: object) -> object:
+def _get_sample(url: str, *_args: object, **_kwargs: object) -> object:
     """Stand in for ``requests.get``: answer for sample files, block the rest.
 
     Args:
         url: The address. Only files under ``tests/samples`` on this repository's
             ``main`` branch are answered, from the local checkout.
-        *args: Ignored.
-        **kwargs: Ignored.
+        *_args: Ignored.
+        **_kwargs: Ignored.
 
     Returns:
         A response that holds the local file.
@@ -198,7 +198,7 @@ def _get_sample(url: str, *args: object, **kwargs: object) -> object:
 
 
 @contextmanager
-def network_blocked() -> Iterator[None]:
+def network_blocked() -> Generator[None]:
     """Block web requests, and read this repository's sample URLs locally.
 
     Yields:
@@ -222,7 +222,7 @@ def network_blocked() -> Iterator[None]:
         """
         if isinstance(source, str) and SAMPLE_URL.match(source):
             source = str(ROOT / SAMPLE_URL.sub("", source))
-        return real_read_csv(source, *args, **kwargs)  # ty: ignore[invalid-argument-type]
+        return real_read_csv(source, *args, **kwargs)  # ty: ignore[no-matching-overload] Passed on as given
 
     with (
         mock.patch("requests.sessions.Session.request", _blocked),

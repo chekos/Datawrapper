@@ -19,7 +19,7 @@ def policy_poll_json():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "scatter" / "policy-poll.json"
     )
-    with Path(sample_path).open() as f:
+    with Path(sample_path).open(encoding="utf-8") as f:
         data = json.load(f)
         return data["chart"]["crdt"]["data"]
 
@@ -30,7 +30,7 @@ def policy_poll_csv():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "scatter" / "policy-poll.csv"
     )
-    with Path(sample_path).open() as f:
+    with Path(sample_path).open(encoding="utf-8") as f:
         return f.read()
 
 

@@ -160,7 +160,7 @@ def _is_hidden(marker: dict[str, Any]) -> bool:
         True
     """
     screens = marker.get("visibility") or {}
-    return (
+    return bool(
         marker["type"] == "group"
         or marker.get("visible") is False
         or screens.get("enabled") is False

@@ -897,9 +897,8 @@ class BaseChart(KnownSettings):
         if isinstance(self.data, pd.DataFrame):
             if self.data.empty:
                 return None
-        else:
-            if not bool(self.data):
-                return None
+        elif not bool(self.data):
+            return None
 
         # Convert to CSV
         if isinstance(self.data, pd.DataFrame):
@@ -1643,7 +1642,7 @@ class BaseChart(KnownSettings):
         )
 
         charts = response if isinstance(response, list) else []
-        if not any([self._note_info(chart) for chart in charts]) and self.info:
+        if not any(self._note_info(chart) for chart in charts) and self.info:
             moved: dict[str, int | str | None] = {"folder_id": folder_id}
             if team_id is not None:
                 moved["team_id"] = team_id

@@ -33,6 +33,7 @@ import sys
 import tempfile
 import warnings
 from pathlib import Path
+from typing import cast
 
 ROOT = Path(__file__).resolve().parent.parent
 for _folder in (ROOT, ROOT / "scripts"):
@@ -44,6 +45,10 @@ import live_harness  # noqa: E402
 
 from datawrapper.charts import LocatorMap  # noqa: E402
 from datawrapper.charts.base import BaseChart  # noqa: E402
+from datawrapper.charts.models.settings import (  # noqa: E402
+    JsonObject,
+    writable_section,
+)
 from datawrapper.charts.removals import SavedSettings  # noqa: E402
 from datawrapper.exceptions import FailedRequestError  # noqa: E402
 
@@ -86,9 +91,7 @@ def choose(names: list[str], *, allow_new: bool) -> list[gallery.GalleryExample]
     return chosen
 
 
-def back_up(
-    live: live_harness.LiveSession, chart_id: str, folder: Path
-) -> dict[str, object]:
+def back_up(live: live_harness.LiveSession, chart_id: str, folder: Path) -> JsonObject:
     """Save a chart's current settings and data before it is changed.
 
     Args:
@@ -115,10 +118,10 @@ def back_up(
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{chart_id}.json").write_bytes(saved.content)
     (folder / f"{chart_id}.csv").write_bytes(data.content)
-    return saved.json()["metadata"]
+    return cast("JsonObject", saved.json()["metadata"])
 
 
-def replace_chart(chart: BaseChart, chart_id: str, metadata: dict[str, object]) -> None:
+def replace_chart(chart: BaseChart, chart_id: str, metadata: JsonObject) -> None:
     """Save an example into its live chart, clearing settings it does not have.
 
     Args:
@@ -132,7 +135,7 @@ def replace_chart(chart: BaseChart, chart_id: str, metadata: dict[str, object]) 
     Example:
         >>> replace_chart(chart, "sBGlG", metadata)  # doctest: +SKIP
     """
-    before = {
+    before: JsonObject = {
         section: metadata[section]
         for section in ("visualize", "axes", "custom")
         if isinstance(metadata.get(section), dict)
@@ -146,19 +149,20 @@ def replace_chart(chart: BaseChart, chart_id: str, metadata: dict[str, object]) 
     # because a table object only knows what it saved itself. The id is set afterwards,
     # because a map without one saves its key column as text, as a new map does.
     new = chart.serialize_model()
+    new_metadata = writable_section(new, "metadata")
     chart.chart_id = chart_id
-    gone = SavedSettings(chart_id, before).removed_from(new["metadata"], {})
-    SavedSettings.send_as_null(new["metadata"], gone)
+    gone = SavedSettings(chart_id, before).removed_from(new_metadata, {})
+    SavedSettings.send_as_null(new_metadata, gone)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
         chart._get_client().update_chart(
             chart_id=chart_id,
-            title=new["title"],
-            chart_type=new["type"],
-            theme=new["theme"],
+            title=str(new["title"]),
+            chart_type=str(new["type"]),
+            theme=str(new["theme"]),
             data=chart.serialize_data(),
-            language=new["language"],
-            metadata=new["metadata"],
+            language=str(new["language"]),
+            metadata=new_metadata,
         )
         if isinstance(chart, LocatorMap):
             chart._upload_outline(chart._get_client(), chart_id)

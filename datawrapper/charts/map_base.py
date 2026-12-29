@@ -802,11 +802,11 @@ class MapBase(BaseChart):
         chart_type = cls.model_fields["chart_type"].default
         return convert_old_map_settings(visualize, chart_type)
 
-    def model_post_init(self, context: object, /) -> None:
+    def model_post_init(self, _context: object, /) -> None:
         """Convert the old settings of a loaded map and note how it was read.
 
         Args:
-            context: What pydantic was given to check with. It is not used.
+            _context: What pydantic was given to check with. It is not used.
 
         Returns:
             None.
@@ -1019,9 +1019,9 @@ class MapBase(BaseChart):
 
         # Written only when there is some; update() removes one that was emptied.
         if self.highlighted_series:
-            visualize["highlighted-series"] = [name for name in self.highlighted_series]
+            visualize["highlighted-series"] = list(self.highlighted_series)
         if self.highlighted_values:
-            visualize["highlighted-values"] = [item for item in self.highlighted_values]
+            visualize["highlighted-values"] = list(self.highlighted_values)
         if self.range_annotations:
             visualize["range-annotations"] = ModelListSerializer.serialize(
                 self.range_annotations, RangeAnnotation
@@ -1286,8 +1286,8 @@ class MapBase(BaseChart):
     def _turn_on_labels(
         self,
         visualize: JsonObject,
-        read: SettingsReader,
-        shows_places: bool,
+        read: SettingsReader,  # noqa: ARG002 - ChoroplethMap uses it
+        shows_places: bool,  # noqa: ARG002 - ChoroplethMap uses it
         new_places: bool,
     ) -> bool:
         """Turn on the kind of label that was asked for.

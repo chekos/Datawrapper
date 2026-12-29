@@ -34,6 +34,7 @@ import os
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import requests
 
@@ -52,7 +53,7 @@ NOTE = (
 )
 
 
-def fetch_json(session: requests.Session, path: str) -> object:
+def fetch_json(session: requests.Session, path: str) -> Any:  # noqa: ANN401 - Any JSON
     """Fetch one JSON document from the Datawrapper API.
 
     Args:
@@ -89,10 +90,10 @@ def find_workspace(session: requests.Session) -> str:
     workspaces = me.get("workspaces") or []
     if not workspaces:
         raise SystemExit("This account has no workspaces. Pass --workspace SLUG.")
-    return workspaces[0]["slug"]
+    return str(workspaces[0]["slug"])
 
 
-def plain_title(definition: dict) -> str:
+def plain_title(definition: dict[str, Any]) -> str:
     """Pick a plain-text title out of a chart type definition.
 
     Args:
@@ -111,7 +112,9 @@ def plain_title(definition: dict) -> str:
     return title if isinstance(title, str) and title else str(definition["id"])
 
 
-def build_snapshot(session: requests.Session, fetched_on: str, workspace: str) -> dict:
+def build_snapshot(
+    session: requests.Session, fetched_on: str, workspace: str
+) -> dict[str, Any]:
     """Fetch every chart type and keep only the parts the tests need.
 
     Args:
@@ -128,7 +131,7 @@ def build_snapshot(session: requests.Session, fetched_on: str, workspace: str) -
     """
     listing = fetch_json(session, f"/workspaces/{workspace}/visualizations")
     entries = listing["list"] if isinstance(listing, dict) else listing
-    types: dict[str, dict] = {}
+    types: dict[str, dict[str, Any]] = {}
     for entry in entries:
         type_id = entry["id"]
         definition = fetch_json(
@@ -143,7 +146,7 @@ def build_snapshot(session: requests.Session, fetched_on: str, workspace: str) -
     return {"note": f"{NOTE} Fetched {fetched_on}.", "types": types}
 
 
-def render(snapshot: dict) -> str:
+def render(snapshot: dict[str, Any]) -> str:
     """Write a snapshot as stable text: sorted keys, indented, one final newline.
 
     Args:
@@ -181,7 +184,7 @@ def flatten(value: object, prefix: str = "") -> dict[str, object]:
     return {prefix[:-1]: value}
 
 
-def summarize_changes(old: dict, new: dict) -> list[str]:
+def summarize_changes(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     """Describe, in short lines, what differs between two snapshots.
 
     Args:

@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, ClassVar, Literal
+from typing import Any, ClassVar, Literal, cast
 
 from pydantic import (
     ConfigDict,
@@ -98,12 +98,14 @@ class MultipleColumnPanel(KnownSettings):
         Returns:
             The serialized data as a dictionary.
         """
-        serialized: JsonObject = self.model_dump(
-            by_alias=True,
-            exclude={"column"},
-            exclude_none=True,
+        return cast(
+            "JsonObject",
+            self.model_dump(
+                by_alias=True,
+                exclude={"column"},
+                exclude_none=True,
+            ),
         )
-        return serialized
 
 
 class MultipleColumnTextAnnotation(TextAnnotation):

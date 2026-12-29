@@ -276,7 +276,9 @@ def test_class_has_a_docs_page(entry: ChartEntry) -> None:
         + ", ".join(f'"{h}"' for h in REQUIRED_DOCS_HEADINGS)
         + " (copy an existing page), and list it in the docs table of contents."
     )
-    headings = set(re.findall(r"^## (.+?)\s*$", page.read_text(), re.MULTILINE))
+    headings = set(
+        re.findall(r"^## (.+?)\s*$", page.read_text(encoding="utf-8"), re.MULTILINE)
+    )
     missing = tuple(h for h in REQUIRED_DOCS_HEADINGS if h not in headings)
     lacks = GRANDFATHERED_NO_DOCS_SECTIONS.get(entry.name, ())
     assert missing == lacks, (
@@ -290,7 +292,7 @@ def test_class_has_a_docs_page(entry: ChartEntry) -> None:
 def test_docs_page_opens_with_a_short_simple_example(entry: ChartEntry) -> None:
     """The simple example is first, short, written inline and has no download."""
     page: Path = entry.docs_page
-    problems = simple_example_problems(page.read_text())
+    problems = simple_example_problems(page.read_text(encoding="utf-8"))
     assert not problems, f"docs/user-guide/charts/{page.name}: " + " ".join(problems)
 
 
@@ -298,7 +300,7 @@ def test_docs_page_opens_with_a_short_simple_example(entry: ChartEntry) -> None:
 def test_simple_example_is_run_by_the_docs_checker(entry: ChartEntry) -> None:
     """scripts/check_doc_examples.py runs the simple example; it is not skipped."""
     page: Path = entry.docs_page
-    text = page.read_text()
+    text = page.read_text(encoding="utf-8")
     assert f"## {SIMPLE_EXAMPLE}" in text, f"{page.name} has no '## {SIMPLE_EXAMPLE}'."
     line = text.count("\n", 0, text.index(f"## {SIMPLE_EXAMPLE}")) + 1
     outcomes = cde.check_file(page)

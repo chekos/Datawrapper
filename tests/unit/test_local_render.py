@@ -180,7 +180,7 @@ class TestCaseFile:
 
 class TestRewrite:
     def test_swaps_settings_and_blanks_text(self):
-        html = embed_page().rewrite("tables", "a,b", {"striped": True})
+        html = embed_page().rewrite("tables", {"striped": True})
         props = props_of(html)
         metadata = props["chart"]["metadata"]
         assert metadata["visualize"]["striped"] is True
@@ -193,24 +193,24 @@ class TestRewrite:
         assert html.endswith("</script><p>end</p>")
 
     def test_settings_text_cannot_close_the_script(self):
-        html = embed_page().rewrite("tables", "a", {"note": "</script>"})
+        html = embed_page().rewrite("tables", {"note": "</script>"})
         assert html.count("</script>") == 1
         assert props_of(html)["chart"]["metadata"]["visualize"]["note"] == "</script>"
 
     def test_rejects_another_chart_type(self):
         with pytest.raises(tool.RenderError, match="--embed-chart"):
-            embed_page("d3-bars").rewrite("tables", "a", {})
+            embed_page("d3-bars").rewrite("tables", {})
 
     @pytest.mark.parametrize("props", ["{}", "[]", '{"chart": {}}', "not json"])
     def test_rejects_unreadable_settings(self, props):
         script = f"window.__DW_SVELTE_PROPS__ = JSON.parse({json.dumps(props)});\n"
         with pytest.raises(tool.RenderError, match="could not be read"):
-            tool.EmbedPage(script).rewrite("tables", "a", {})
+            tool.EmbedPage(script).rewrite("tables", {})
 
     @pytest.mark.parametrize("doctype", ["<!DOCTYPE html>", ""])
     def test_adds_the_content_policy_before_everything(self, doctype):
         page = tool.EmbedPage(doctype + embed_page().html)
-        html = page.rewrite("tables", "a", {})
+        html = page.rewrite("tables", {})
         assert html.startswith(
             f'{doctype}<meta http-equiv="Content-Security-Policy" content="'
         )
@@ -218,7 +218,7 @@ class TestRewrite:
 
     def test_rejects_a_page_without_settings(self):
         with pytest.raises(tool.RenderError, match="no chart settings"):
-            tool.EmbedPage("<p></p>").rewrite("tables", "a", {})
+            tool.EmbedPage("<p></p>").rewrite("tables", {})
 
     def test_site_downloads_the_versioned_page_and_its_code(self, tmp_path):
         replies = {
@@ -240,7 +240,6 @@ class TestMaps:
         props = props_of(
             map_page().rewrite(
                 "d3-maps-choropleth",
-                "a",
                 {},
                 {"keys": "State", "values": "Rate"},
                 {"Rate": {"type": "number"}},
@@ -256,15 +255,13 @@ class TestMaps:
         }
 
     def test_axes_and_formats_are_empty_by_default(self):
-        metadata = props_of(embed_page().rewrite("tables", "a", {}))["chart"][
-            "metadata"
-        ]
+        metadata = props_of(embed_page().rewrite("tables", {}))["chart"]["metadata"]
         assert metadata["axes"] == {}
         assert metadata["data"]["column-format"] == {}
 
     def test_rejects_another_base_map(self):
         with pytest.raises(tool.RenderError) as caught:
-            map_page().rewrite("d3-maps-choropleth", "a", {"basemap": "world-2019"})
+            map_page().rewrite("d3-maps-choropleth", {"basemap": "world-2019"})
         message = str(caught.value)
         assert "'world-2019'" in message
         assert "'us-states'" in message

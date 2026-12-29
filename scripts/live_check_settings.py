@@ -107,7 +107,7 @@ def load_case_file(path: Path) -> CaseFile:
         {'one': {'k': 2}}
     """
     try:
-        raw = json.loads(path.read_text())
+        raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise live_harness.LiveError(f"Could not read {path}: {exc}") from None
     if not isinstance(raw, dict) or not raw.get("chart_type"):

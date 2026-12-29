@@ -16,7 +16,7 @@ def european_turnout_sample():
     sample_path = (
         Path(__file__).parent.parent / "samples" / "bar" / "european-turnout.json"
     )
-    with Path(sample_path).open() as f:
+    with Path(sample_path).open(encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -364,13 +364,13 @@ class TestSampleDeserialization:
         sample_path = (
             Path(__file__).parent.parent / "samples" / "bar" / "happiness-scores.json"
         )
-        with Path(sample_path).open() as f:
+        with Path(sample_path).open(encoding="utf-8") as f:
             chart_metadata = json.load(f)["chart"]["crdt"]["data"]
 
         csv_path = (
             Path(__file__).parent.parent / "samples" / "bar" / "happiness-scores.csv"
         )
-        with Path(csv_path).open() as f:
+        with Path(csv_path).open(encoding="utf-8") as f:
             sample_csv = f.read()
 
         # Mock the Datawrapper client

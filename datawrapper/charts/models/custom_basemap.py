@@ -473,7 +473,7 @@ class CustomBasemap(BaseModel):
             raise ValueError("A base map must be a GeoJSON or TopoJSON object.")
         try:
             # A copy made of plain JSON values: tuples become lists.
-            data: JsonObject = json.loads(json.dumps(loaded, allow_nan=False))
+            data = cast("JsonObject", json.loads(json.dumps(loaded, allow_nan=False)))
         except (TypeError, ValueError) as error:
             raise ValueError(f"The shapes are not valid JSON: {error}") from error
         if data.get("type") == "Topology":
@@ -487,7 +487,7 @@ class CustomBasemap(BaseModel):
             objects: JsonObject = {
                 layer: {"type": "GeometryCollection", "geometries": geometries}
             }
-            arcs: list[JsonValue] = json.loads(json.dumps(reader.arcs))
+            arcs = cast("list[JsonValue]", json.loads(json.dumps(reader.arcs)))
             topology = {"type": "Topology", "objects": objects, "arcs": arcs}
         super().__init__(topology=topology, layer=layer)
         size = len(self.to_bytes())
@@ -528,7 +528,7 @@ class CustomBasemap(BaseModel):
             except UnicodeDecodeError as error:
                 raise ValueError(f"Cannot read {path.name!r}. {_WRONG_FILE}") from error
         try:
-            data: JsonValue = json.loads(text)
+            data = cast("JsonValue", json.loads(text))
         except json.JSONDecodeError as error:
             raise ValueError(
                 f"This is not valid JSON: {error}. {_WRONG_FILE}"
@@ -674,8 +674,10 @@ class CustomBasemap(BaseModel):
                     # Each point is saved as the step from the one before it.
                     scale, move = transform["scale"], transform["translate"]
                     x, y = x + point[0], y + point[1]
-                    point = [x * scale[0] + move[0], y * scale[1] + move[1]]
-                points.append(_position(point))
+                    place = [x * scale[0] + move[0], y * scale[1] + move[1]]
+                else:
+                    place = point
+                points.append(_position(place))
             decoded.append(points)
         return decoded
 

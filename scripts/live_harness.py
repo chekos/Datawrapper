@@ -398,14 +398,14 @@ class LiveSession:
         self,
         exc_type: type[BaseException] | None,
         exc: BaseException | None,
-        tb: TracebackType | None,
+        _tb: TracebackType | None,
     ) -> None:
         """Delete every chart made, then report any that could not be deleted.
 
         Args:
             exc_type: The error type, if one is in flight.
             exc: The error, if one is in flight.
-            tb: The traceback, if one is in flight.
+            _tb: The traceback, if one is in flight.
 
         Raises:
             LiveError: If some charts could not be deleted and no other error

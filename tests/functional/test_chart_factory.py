@@ -729,9 +729,9 @@ def _mock_api_client(chart_metadata: dict, csv: str) -> MagicMock:
 def test_get_chart_multiple_column_sample_without_mocked_get():
     """A real multiple-columns chart resolves to MultipleColumnChart end to end."""
     samples = Path(__file__).parent.parent / "samples" / "multiple_column"
-    with Path(samples / "jobs.json").open() as f:
+    with Path(samples / "jobs.json").open(encoding="utf-8") as f:
         chart_metadata = json.load(f)["chart"]["crdt"]["data"]
-    with Path(samples / "jobs.csv").open() as f:
+    with Path(samples / "jobs.csv").open(encoding="utf-8") as f:
         csv = f.read()
     mock_client = _mock_api_client(chart_metadata, csv)
 
@@ -750,9 +750,9 @@ def test_get_chart_multiple_column_sample_without_mocked_get():
 def test_get_chart_multiple_line_sample_without_mocked_get():
     """A real multiple-lines chart resolves to MultipleLineChart end to end."""
     samples = Path(__file__).parent.parent / "samples" / "multiple_line"
-    with Path(samples / "bike-sales.json").open() as f:
+    with Path(samples / "bike-sales.json").open(encoding="utf-8") as f:
         chart_metadata = json.load(f)["chart"]["crdt"]["data"]
-    with Path(samples / "bike-sales.csv").open() as f:
+    with Path(samples / "bike-sales.csv").open(encoding="utf-8") as f:
         csv = f.read()
     mock_client = _mock_api_client(chart_metadata, csv)
 
@@ -771,9 +771,9 @@ def test_get_chart_multiple_line_sample_without_mocked_get():
 def test_get_chart_multiple_pie_sample_without_mocked_get():
     """A real multiple-pies chart resolves to MultiplePieChart end to end."""
     samples = Path(__file__).parent.parent / "samples" / "multiple_pie"
-    with Path(samples / "women-mps-europe.json").open() as f:
+    with Path(samples / "women-mps-europe.json").open(encoding="utf-8") as f:
         chart_metadata = json.load(f)["chart"]["crdt"]["data"]
-    with Path(samples / "women-mps-europe.csv").open() as f:
+    with Path(samples / "women-mps-europe.csv").open(encoding="utf-8") as f:
         csv = f.read()
     mock_client = _mock_api_client(chart_metadata, csv)
 

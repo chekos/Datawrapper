@@ -124,28 +124,27 @@ def compare_dict_values(
                         actual_val, expected_val, full_path, ignore_missing
                     )
                 )
+            # Compare values
+            elif expected_val == actual_val:
+                results.append(
+                    {
+                        "path": full_path,
+                        "status": "match",
+                        "expected": expected_val,
+                        "actual": actual_val,
+                        "message": f"✓ {full_path}: values match",
+                    }
+                )
             else:
-                # Compare values
-                if expected_val == actual_val:
-                    results.append(
-                        {
-                            "path": full_path,
-                            "status": "match",
-                            "expected": expected_val,
-                            "actual": actual_val,
-                            "message": f"✓ {full_path}: values match",
-                        }
-                    )
-                else:
-                    results.append(
-                        {
-                            "path": full_path,
-                            "status": "mismatch",
-                            "expected": expected_val,
-                            "actual": actual_val,
-                            "message": f"✗ {full_path}: expected {expected_val}, got {actual_val}",
-                        }
-                    )
+                results.append(
+                    {
+                        "path": full_path,
+                        "status": "mismatch",
+                        "expected": expected_val,
+                        "actual": actual_val,
+                        "message": f"✗ {full_path}: expected {expected_val}, got {actual_val}",
+                    }
+                )
 
     # Check for extra keys in actual
     for key in actual:

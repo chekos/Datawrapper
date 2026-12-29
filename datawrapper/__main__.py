@@ -2161,7 +2161,7 @@ class Datawrapper:
 
         return self.delete(
             f"{self._WORKSPACES_URL}/{workspace_slug}/teams/{team_id}",
-            data=_data if _data else None,
+            data=_data or None,
             extra_headers={"content-type": "application/json"} if _data else None,
         )
 

@@ -47,7 +47,7 @@ def test_the_schema_carries_the_description(entry):
 
 def test_the_guide_lists_every_chart_with_its_own_summary():
     listed = re.findall(
-        r"^- `(\w+)`: (An? .+)$", GUIDE.read_text(encoding="utf-8"), re.M
+        r"^- `(\w+)`: (An? .+)$", GUIDE.read_text(encoding="utf-8"), re.MULTILINE
     )
     expected = {e.name: e.chart_class.__doc__.partition("\n")[0] for e in ENTRIES}
     assert dict(listed) == expected

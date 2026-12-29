@@ -56,6 +56,20 @@ INVALID = {
         "def untyped() -> Any: return 'text'\n"
         "def answer() -> int:\n    return untyped()\n"
     ),
+    "unsound-assignment": (
+        "from typing import Any\n"
+        "def untyped() -> Any: return 'text'\n"
+        "count: int = untyped()\n"
+    ),
+    "unsound-yield": (
+        "from collections.abc import Iterator\n"
+        "from typing import Any\n"
+        "def untyped() -> Any: return 'text'\n"
+        "def counts() -> Iterator[int]:\n    yield untyped()\n"
+    ),
+    "redundant-condition-strict": (
+        "def accept(value: int) -> None:\n    if isinstance(value, int): print(value)\n"
+    ),
     "possibly-unresolved-reference": (
         "if bool(input()):\n    value = 1\nprint(value)\n"
     ),
@@ -88,6 +102,15 @@ VALID = {
     "unsound-return": (
         "def untyped() -> int: return 1\ndef answer() -> int:\n    return untyped()\n"
     ),
+    "unsound-assignment": ("def untyped() -> int: return 1\ncount: int = untyped()\n"),
+    "unsound-yield": (
+        "from collections.abc import Iterator\n"
+        "def counts() -> Iterator[int]:\n    yield 1\n"
+    ),
+    "redundant-condition-strict": (
+        "def accept(value: int | str) -> None:\n"
+        "    if isinstance(value, int): print(value)\n"
+    ),
     "possibly-unresolved-reference": (
         "if bool(input()):\n    value = 1\nelse:\n    value = 2\nprint(value)\n"
     ),
@@ -115,12 +138,14 @@ def run_ty(
         ``run_ty(tmp_path, "count: int = 1")`` exits with code 0.
     """
     config = (ROOT / "pyproject.toml").read_text()
-    # The configuration only checks files under ``datawrapper/``. A program
+    # The configuration checks ``datawrapper/`` and ``scripts/``. A program
     # that imports the real package lives in another folder so it cannot
     # shadow it, and the copied configuration is pointed at that folder.
     folder = "consumer" if use_package else "datawrapper"
     if use_package:
-        config = config.replace('include = ["datawrapper"]', 'include = ["consumer"]')
+        config = config.replace(
+            'include = ["datawrapper", "scripts"]', 'include = ["consumer"]'
+        )
         assert 'include = ["consumer"]' in config
     (tmp_path / "pyproject.toml").write_text(config)
     (tmp_path / folder).mkdir()
