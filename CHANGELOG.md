@@ -74,6 +74,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `Datawrapper.update_description()` can clear a field, and no longer shows a hidden title again
+  (#1037). Empty text, such as `source_name=""`, and a `number_divisor` of `0` are now sent; before,
+  they were ignored. The title setting changes only when you pass `hide_title`. If you relied on a
+  call without it to show a hidden title, pass `hide_title=False`. A call with nothing to change
+  now raises `InvalidRequestError`.
 - `create()`, `update()` and `dw.get_chart()` no longer raise the library's own deprecation
   warnings for `add_data()` and `get_chart()`, which people could not get rid of (#1016).
 - A color can be a number from the theme's palette wherever Datawrapper allows one (#1014). Before,
