@@ -10,6 +10,8 @@ import re
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 sys.path.append(str(Path(__file__).resolve().parents[2] / "scripts"))
 
 import gallery  # noqa: E402
@@ -102,7 +104,7 @@ def data_table(example: gallery.GalleryExample) -> tuple[str, int]:
     frame = example.chart.chart_class.data_reader.read(text)
 
     def cell(tag: str, value: object) -> str:
-        shown = "" if value != value else str(value)  # NaN is not equal to itself
+        shown = "" if pd.isna(value) else str(value)
         return f"<{tag}>{html.escape(' '.join(shown.split()))}</{tag}>"
 
     head = "".join(cell("th", column) for column in frame.columns)

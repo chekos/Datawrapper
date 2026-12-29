@@ -227,6 +227,16 @@ class TestPages:
         assert "<td>&lt;script&gt;x&lt;/script&gt;</td>" in table
         assert "<script>" not in table
 
+    def test_an_empty_text_cell_is_left_blank(self, tmp_path):
+        data = tmp_path / "data.csv"
+        data.write_text("Name\tValue\nA\t\n\t2\n")
+        example = gallery.load_example(gallery.EXAMPLES / "table" / "art-museums.py")
+        example = dataclasses.replace(example, data_path=data)
+
+        table, _ = gallery_markdown.data_table(example)
+
+        assert "<tr><td>A</td><td></td></tr><tr><td></td><td>2</td></tr>" in table
+
     def test_original_chart_is_not_loaded_until_opened(self):
         panel = gallery_markdown.original_frame(EXAMPLES[0])
 
