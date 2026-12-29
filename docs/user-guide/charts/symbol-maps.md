@@ -4,82 +4,45 @@ A symbol map puts a symbol, such as a circle, at each place in a table of latitu
 
 ## A simple example
 
-The block below puts a dot on three New England towns. `basemap` picks the map, and the two column settings say where each place's coordinates are. `map_view="crop"` cuts the map down to the area around the places. A crop can cut off symbols near its edge, so look at the result; `crop_padding=15` keeps them all in view here.
+This map puts a circle on each of Iowa's five largest cities. `basemap` picks the map, two settings name the columns with each city's coordinates, and `size_column` makes the circles of bigger cities larger.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "City": ["Des Moines", "Cedar Rapids", "Davenport", "Sioux City", "Ankeny"],
+        "Population": [213096, 137904, 100938, 86875, 76727],
+        "lat": [41.573, 41.964, 41.557, 42.495, 41.730],
+        "lon": [-93.610, -91.679, -90.604, -96.389, -93.601],
+    }
+)
+
 chart = dw.SymbolMap(
-    title="Three towns in northern New England",
-    source_name="Made-up data for this example",
-    data=pd.DataFrame(
-        {
-            "Town": ["Portland", "Concord", "Burlington"],
-            "lat": [43.66, 43.21, 44.48],
-            "lon": [-70.26, -71.54, -73.21],
-        }
-    ),
-    basemap="us-states",
+    title="Iowa's five largest cities, by population in 2024",
+    source_name="U.S. Census Bureau",
+    data=df,
+    basemap="iowa-counties",
     latitude_column="lat",
     longitude_column="lon",
-    map_view="crop",
-    crop_padding=15,
+    size_column="Population",
 )
 chart.create()
 ```
 
-<iframe title="Three towns in northern New England" aria-label="Symbol map" id="datawrapper-chart-YKZEu" src="https://datawrapper.dwcdn.net/YKZEu/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+The map this code makes:
 
-## A detailed example
+<iframe title="Iowa's five largest cities, by population in 2024" aria-label="Symbol map" id="datawrapper-chart-YKZEu" src="https://datawrapper.dwcdn.net/YKZEu/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 
-Stepped colors for the change and sizes for the population, with both legends,
-an outline, a tooltip and a map cropped to the cities, with room around them:
+## More examples
 
-```python
-import pandas as pd
+The gallery has more symbol maps, each with its code.
 
-from datawrapper import (
-    MapColorLegend,
-    MapColorScale,
-    MapSizeLegend,
-    MapSymbolStroke,
-    SymbolMap,
-)
-
-cities = pd.DataFrame(
-    {
-        "city": ["Boston", "Hartford", "Providence", "Portland", "Burlington"],
-        "lat": [42.36, 41.76, 41.82, 43.66, 44.48],
-        "lon": [-71.06, -72.68, -71.41, -70.26, -73.21],
-        "population": [654, 121, 190, 68, 45],
-        "change": [1.2, -0.4, 0.8, 2.5, 3.1],
-    }
-)
-
-chart = SymbolMap(
-    title="Cities of New England",
-    data=cities,
-    basemap="us-states",
-    latitude_column="lat",
-    longitude_column="lon",
-    size_column="population",
-    color_column="change",
-    max_size=40,
-    symbol_opacity=0.9,
-    symbol_stroke=MapSymbolStroke(color="#ffffff", opacity=1),
-    color_scale=MapColorScale(colors=["#f0f9e8", "#254b8c"], custom_stops=[0, 1, 2]),
-    color_legend=MapColorLegend(title="Change, in percent", position="above"),
-    size_legend=MapSizeLegend(title="People, in thousands", position="above"),
-    tooltip_title="{{ city }}",
-    tooltip_body="{{ population }} thousand people",
-    map_view="crop",
-    crop_padding=15,
-)
-print(chart.check_points().unreadable_coordinates)
+```{gallery-strip} SymbolMap
 ```
 
-<iframe title="Cities of New England" aria-label="Symbol map" id="datawrapper-chart-mXJUR" src="https://datawrapper.dwcdn.net/mXJUR/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
@@ -314,4 +277,8 @@ current settings and removes the old ones:
 
 ## Reference
 
-See the [API reference](../api/chart-classes.rst) for every field.
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
+
+```{eval-rst}
+.. parameter-table:: datawrapper.charts.SymbolMap
+```
