@@ -7,7 +7,7 @@ from pydantic import (
     model_validator,
 )
 
-from datawrapper.charts.models.known_settings import KnownSettings
+from datawrapper.charts.models.known_settings import FROM_DATAWRAPPER, KnownSettings
 
 from .base import BaseChart, JsonObject
 from .enums import (
@@ -584,13 +584,17 @@ class Line(KnownSettings):
         symbols_obj = config.section("symbols")
         symbols = None
         if symbols_obj.get_bool("enabled", False):
-            symbols = LineSymbol.model_validate(symbols_obj.as_dict())
+            symbols = LineSymbol.model_validate(
+                symbols_obj.as_dict(), context=FROM_DATAWRAPPER
+            )
 
         # Parse value labels - only create object if enabled in API
         value_labels_obj = config.section("valueLabels")
         value_labels = None
         if value_labels_obj.get_bool("enabled", False):
-            value_labels = LineValueLabel.model_validate(value_labels_obj.as_dict())
+            value_labels = LineValueLabel.model_validate(
+                value_labels_obj.as_dict(), context=FROM_DATAWRAPPER
+            )
 
         # Build the initialization dict, only including values present in API response
         init_dict: InitData = {
@@ -1076,7 +1080,8 @@ class LineChart(
 
         # Convert dicts to AreaFill objects
         init_data["area_fills"] = [
-            AreaFill.model_validate(fill_dict) for fill_dict in area_fills_data
+            AreaFill.model_validate(fill_dict, context=FROM_DATAWRAPPER)
+            for fill_dict in area_fills_data
         ]
 
         # Settings the shared mixins and serializers read

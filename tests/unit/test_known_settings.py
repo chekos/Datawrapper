@@ -216,3 +216,33 @@ def test_a_fetched_panel_keeps_a_setting_the_library_does_not_know():
         chart = MultipleColumnChart(**MultipleColumnChart.deserialize_model(saved))
     panels = chart.serialize_model()["metadata"]["visualize"]["panels"]
     assert panels["a"]["brandNew"] == 1
+
+
+@pytest.mark.parametrize("path", FIRST_SAMPLES)
+def test_saved_settings_can_be_read_without_fetching_the_chart(path):
+    saved = json.loads(path.read_text(encoding="utf-8"))["chart"]["crdt"]["data"]
+    saved["metadata"]["visualize"] = _add_unknown(saved["metadata"]["visualize"])
+    settings = SAMPLE_CLASSES[path.parent.name].deserialize_model(saved)
+    assert settings["title"] == saved["title"]
+
+
+def test_saved_line_settings_can_be_read_without_fetching_the_chart():
+    switched_on = {"enabled": True, "brandNew": 1}
+    settings = LineChart.deserialize_model(
+        {
+            "type": "d3-lines",
+            "metadata": {
+                "visualize": {
+                    "lines": {
+                        "a": {"symbols": switched_on, "valueLabels": switched_on}
+                    },
+                    "custom-area-fills": [{"from": "a", "to": "b", "brandNew": 1}],
+                }
+            },
+        }
+    )
+    line = settings["lines"][0]
+    line = line if isinstance(line, dict) else line.model_dump()
+    assert line["symbols"]
+    assert line["value_labels"]
+    assert settings["area_fills"][0].from_column == "a"
