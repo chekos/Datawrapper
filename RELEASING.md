@@ -77,6 +77,10 @@ Releases publish to PyPI from the `release` job in
 `.github/workflows/continuous-deployment.yml`, authenticating with the
 `PYPI_API_TOKEN` repository secret.
 
+A tag on a commit that already passed every check on `main` is built and published
+without running them again, so wait for `main` to pass before you tag. If the commit
+did not pass there, the checks run first and a failure stops the release.
+
 ## Release Candidates
 
 Release candidates go to [TestPyPI](https://test.pypi.org/project/datawrapper/),
@@ -84,8 +88,9 @@ not production PyPI. Tags containing `rc` (for example `2.1.0rc1`) are skipped b
 the production `release` job.
 
 1. Once the maintainer has named the version, tag the commit you want to test, for
-   example `2.1.0rc1`, and push the tag. CI runs the checks and tests; nothing is
-   published.
+   example `2.1.0rc1`, and push the tag. Tag a commit on `main` whose checks have
+   passed: the workflow then builds the package without repeating them. Otherwise it
+   runs them first. Pushing the tag publishes nothing.
 2. Open the Actions tab (or dispatch the workflow with `gh api`), run "Continuous
    deployment" on that tag, and choose the `testpypi` target. The
    `release-candidate` job uploads through the `testpypi` environment.
