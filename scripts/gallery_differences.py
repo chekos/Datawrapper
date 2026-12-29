@@ -66,7 +66,7 @@ LABELS = "visualize.color-category.categoryLabels."
 # Values that mean "not set". False is not one of them, because Datawrapper turns some
 # settings on when they are missing.
 EMPTY = (None, "", {}, [], ["", ""])
-# What Datawrapper draws when a table column or a map leaves the setting out. Its editor
+# What Datawrapper draws when a chart, a table column or a map leaves the setting out. Its editor
 # often saves these values anyway, so having one is the same as not having it.
 STARTING_VALUES: dict[str, object] = {
     "visualize.columns.*.alignment": "auto",
@@ -119,6 +119,9 @@ STARTING_VALUES: dict[str, object] = {
     "visualize.symbol-color": 0.0,
     "visualize.symbol-shape": "circle",
     "visualize.tooltip.sticky": True,
+    "visualize.connect-bars": False,
+    "visualize.label-colors": False,
+    "visualize.value-label-alignment": "left",
     "visualize.zoom-button-pos": "br",
     "visualize.zoomable": False,
 }

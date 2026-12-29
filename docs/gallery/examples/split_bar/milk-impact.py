@@ -3,8 +3,7 @@
 Side-by-side bars compare the carbon emissions, land use and water use of five kinds of milk, sorted by emissions.
 
 Original: https://datawrapper.dwcdn.net/bNcFM/
-Shows: small multiples, custom colors, sorting
-Differs: The original highlights cow's milk and fades the other rows.
+Shows: small multiples, highlighting, custom colors, sorting
 """
 
 import pandas as pd
@@ -20,10 +19,8 @@ carbon = "Carbon Emissions (kg CO2eq)"
 df = df.rename(columns={"GHG Emissions (kg CO2eq)": carbon})
 df["food"] = df["food"].replace({"Soymilk": "Soy milk", "Milk": "Cow´s milk"})
 
-# One panel per column, in this order. Sorted here, as the chart has no setting for
-# which column to sort by.
+# One panel per column, in this order
 df = df[["food", carbon, "Land Use (m2)", "Water Use (L)"]]
-df = df.sort_values(carbon, ascending=False)
 
 chart = dw.SplitBarChart(
     title="Milk has higher environmental impact than vegan substitutes",
@@ -31,6 +28,11 @@ chart = dw.SplitBarChart(
     source_url="https://science.sciencemag.org/content/360/6392/987/",
     byline="Daniela Haake",
     data=df,
+    # Biggest emissions first
+    sort_bars=True,
+    sort_by=carbon,
+    # Set one row in bold and fade the others
+    highlighted_series=["Cow´s milk"],
     # The three measures have different units, so each panel gets its own scale
     independent_scales=True,
     color_by_column=True,

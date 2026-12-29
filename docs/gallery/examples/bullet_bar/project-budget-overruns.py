@@ -14,8 +14,6 @@ df = pd.read_csv(
     "https://raw.githubusercontent.com/chekos/Datawrapper/main/tests/samples/bullet_bar/project-budget-overruns.csv",
     sep="\t",
 )
-# Smallest planned budget first. Where two match, the bigger overrun goes first.
-df = df.sort_values(["Planned costs", "Actual costs"], ascending=[True, False])
 
 chart = dw.BulletBarChart(
     title="How projects overshot their budgets",
@@ -24,6 +22,10 @@ chart = dw.BulletBarChart(
     source_url="http://www.spiegel.de/wirtschaft/grafik-wie-die-kosten-bei-grossprojekten-explodieren-a-877965.html#",
     byline="Florian Stalph",
     data=df,
+    # Smallest planned budget first
+    sort_bars=True,
+    sort_by="Planned costs",
+    reverse_order=True,
     transformations=dw.Transform(
         column_format=[
             dw.ColumnFormat(

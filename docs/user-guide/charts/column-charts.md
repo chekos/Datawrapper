@@ -55,6 +55,7 @@ These are the settings you are most likely to want. The reference below lists al
 
 | Setting | What it does | Default |
 |---|---|---|
+| `value_column` | The column of the data to draw. Only used while `disable_tabs` is `True`, as it is to begin with. | the first column of numbers |
 | `base_color` | The color of the columns, as a palette index or a hex string. | `0` |
 | `negative_color` | A color for negative values, if you want one. | `None` |
 | `bar_padding` | The space between columns, as a percentage of a column's width. | `30` |

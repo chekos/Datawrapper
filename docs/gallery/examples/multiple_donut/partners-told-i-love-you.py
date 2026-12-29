@@ -4,8 +4,7 @@ A donut for each age group shows how many partners people have told they love, w
 the share for one partner written in each hole.
 
 Original: https://datawrapper.dwcdn.net/jGfKb/
-Shows: small multiples, color key, value labels, custom colors
-Differs: The original highlights "none" and "1 partner" and fades the other slices.
+Shows: small multiples, highlighting, color key, value labels, custom colors
 """
 
 import pandas as pd
@@ -38,6 +37,8 @@ chart = dw.MultipleDonutChart(
         "9 partners": "#99e9eb",
         "10+ partners": "#7cc9d0",
     },
+    # Fade every slice but these two
+    highlighted_series=["1 partner", "none"],
     donut_hole_size=46,
     slice_order="original",
     pie_size=94,

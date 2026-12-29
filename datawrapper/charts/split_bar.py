@@ -7,7 +7,13 @@ from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
 from .models.range_annotations import RowRangeAnnotation
-from .models.settings import InitData, SettingsReader, drop_none, writable_section
+from .models.settings import (
+    InitData,
+    JsonValue,
+    SettingsReader,
+    drop_none,
+    writable_section,
+)
 from .models.text_annotations import RowTextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
@@ -327,6 +333,13 @@ class SplitBarChart(
         description="A list of series to leave out of the color key",
     )
 
+    #: The rows to highlight, by name; the others are faded
+    highlighted_series: list[str] = Field(
+        default_factory=list,
+        alias="highlighted-series",
+        description="The rows to highlight, by name. The others are faded. The name of a panel instead sets its title in bold. Not saved unless set.",
+    )
+
     #: Draw a separating line between bars
     rules: bool = Field(
         default=False, alias="rules", description="Draw a separating line between bars"
@@ -351,6 +364,13 @@ class SplitBarChart(
     #: Whether to sort the bars
     sort_bars: bool = Field(
         default=False, alias="sort-bars", description="Whether to sort the bars"
+    )
+
+    #: The column to sort by when sort_bars is on (not written unless set)
+    sort_by: str | None = Field(
+        default=None,
+        alias="sort-by",
+        description="The column to sort the rows by. Only matters when sort_bars is on, and sort_bars does nothing without it. Not saved unless set.",
     )
 
     #: Whether to reverse the sort order
@@ -544,6 +564,15 @@ class SplitBarChart(
         if self.show_category_labels is not None:
             visualize["show-category-labels"] = self.show_category_labels
 
+        # Saved only when used, so other charts are saved as before
+        self._write_when_used(
+            visualize,
+            "highlighted-series",
+            "highlighted_series",
+            list[JsonValue](self.highlighted_series),
+        )
+        self._write_when_used(visualize, "sort-by", "sort_by", self.sort_by)
+
         # Add annotations
         visualize.update(
             self._serialize_annotations(
@@ -626,6 +655,8 @@ class SplitBarChart(
                     "sort_bars": visualize.get_bool("sort-bars"),
                     "reverse_order": visualize.get_bool("reverse-order"),
                     "groups_column": axes.get_str("groups"),
+                    "sort_by": visualize.get_str("sort-by"),
+                    "highlighted_series": visualize.get_list("highlighted-series"),
                     "show_group_labels": visualize.get_bool("show-group-labels"),
                     "compact_group_labels": visualize.get_bool("compact-group-labels"),
                     # Panels

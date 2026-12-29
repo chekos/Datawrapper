@@ -6,7 +6,13 @@ from typing import ClassVar, Literal
 from pydantic import ConfigDict, Field, field_validator
 
 from .base import BaseChart, JsonObject
-from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelMode
+from .enums import (
+    DateFormat,
+    NumberFormat,
+    ReplaceFlagsType,
+    ValueLabelAlignment,
+    ValueLabelMode,
+)
 from .models import (
     AnnotationsMixin,
     CategoryLabelsOrderMixin,
@@ -16,6 +22,7 @@ from .models import (
 from .models.range_annotations import RowRangeAnnotation
 from .models.settings import (
     InitData,
+    JsonValue,
     SettingsReader,
     drop_none,
     writable_section,
@@ -240,6 +247,17 @@ class StackedBarChart(
         description="When the value labels are visible: always, or only on hover",
     )
 
+    #: On which side the value labels are aligned (no visible effect is known)
+    value_label_alignment: ValueLabelAlignment | str = Field(
+        default="left",
+        alias="value-label-alignment",
+        description="On which side the value labels are aligned. Datawrapper saves it, but no visible effect on stacked bars is known. Not saved unless set.",
+    )
+
+    check_value_label_alignment = choice_validator(
+        "value_label_alignment", enum=ValueLabelAlignment
+    )
+
     #: Whether to show absolute values next to percentages
     stack_show_absolute: bool = Field(
         default=False,
@@ -266,6 +284,13 @@ class StackedBarChart(
         default=True,
         alias="show-group-labels",
         description="Whether to show the group labels",
+    )
+
+    #: The rows to highlight, by name; the others are faded
+    highlighted_series: list[str] = Field(
+        default_factory=list,
+        alias="highlighted-series",
+        description="The rows to highlight, by name. The others are faded. Not saved unless set.",
     )
 
     #: Whether to draw rules between the bars
@@ -393,6 +418,20 @@ class StackedBarChart(
             }
         )
 
+        # Saved only when used, so other charts are saved as before
+        self._write_when_used(
+            visualize,
+            "highlighted-series",
+            "highlighted_series",
+            list[JsonValue](self.highlighted_series),
+        )
+        self._write_when_used(
+            visualize,
+            "value-label-alignment",
+            "value_label_alignment",
+            self.value_label_alignment,
+        )
+
         # Add annotations
         visualize.update(
             self._serialize_annotations(
@@ -466,6 +505,8 @@ class StackedBarChart(
                     "stack_show_absolute": visualize.get_bool("stack-show-absolute"),
                     "label_alignment": visualize.get_str("label-alignment"),
                     "swap_labels": visualize.get_bool("swap-labels"),
+                    "highlighted_series": visualize.get_list("highlighted-series"),
+                    "value_label_alignment": visualize.get_str("value-label-alignment"),
                     "show_group_labels": visualize.get_bool("show-group-labels"),
                     "rules": visualize.get_bool("rules"),
                     "stack_color_legend": visualize.get_bool("stack-color-legend"),

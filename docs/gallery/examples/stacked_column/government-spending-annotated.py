@@ -4,7 +4,6 @@ Stacked columns break US government spending down by category. A shaded range pi
 
 Original: https://datawrapper.dwcdn.net/6WoXe/
 Shows: notes, highlighted ranges, color key, custom colors, value labels
-Differs: The pale bands that connect the columns are missing, because the library has no setting for them.
 """
 
 import pandas as pd
@@ -37,6 +36,8 @@ chart = dw.StackedColumnChart(
     label_space=25,
     show_value_labels="always",
     bar_padding=37,
+    # Join each layer to the next column with a pale band
+    connect_bars=True,
     y_grid=True,
     y_grid_format="0,0.[00]",
     x_grid_format="YYYY",

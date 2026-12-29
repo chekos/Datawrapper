@@ -7,7 +7,13 @@ from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
 from .models import AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin
 from .models.range_annotations import RowRangeAnnotation
-from .models.settings import InitData, SettingsReader, drop_none, writable_section
+from .models.settings import (
+    InitData,
+    JsonValue,
+    SettingsReader,
+    drop_none,
+    writable_section,
+)
 from .models.text_annotations import RowTextAnnotation
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
@@ -192,6 +198,13 @@ class BulletBarChart(
         description="Set custom grid lines",
     )
 
+    #: The format of the horizontal grid labels (use DateFormat or NumberFormat enum or custom format strings)
+    axis_label_format: DateFormat | NumberFormat | str | None = Field(
+        default=None,
+        alias="axis-label-format",
+        description="Number format for the horizontal grid labels. When not set, Datawrapper formats them automatically.",
+    )
+
     #: The position of the ticks
     tick_position: Literal["top", "bottom"] = Field(
         default="top", alias="tick-position", description="The position of the ticks"
@@ -243,6 +256,13 @@ class BulletBarChart(
         description="A list of series to leave out of the color key",
     )
 
+    #: The rows to highlight, by name; the others are faded
+    highlighted_series: list[str] = Field(
+        default_factory=list,
+        alias="highlighted-series",
+        description="The rows to highlight, by name. The others are faded. Not saved unless set.",
+    )
+
     #: Draw a separating line between bars
     rules: bool = Field(
         default=False, alias="rules", description="Draw a separating line between bars"
@@ -267,6 +287,13 @@ class BulletBarChart(
     #: Whether to sort the bars
     sort_bars: bool = Field(
         default=False, alias="sort-bars", description="Whether to sort the bars"
+    )
+
+    #: The column to sort by when sort_bars is on (not written unless set)
+    sort_by: str | None = Field(
+        default=None,
+        alias="sort-by",
+        description="The column to sort the rows by. Only matters when sort_bars is on, and sort_bars does nothing without it. Not saved unless set.",
     )
 
     #: Whether to reverse the sort order
@@ -419,6 +446,21 @@ class BulletBarChart(
         if self.show_category_labels is not None:
             visualize["show-category-labels"] = self.show_category_labels
 
+        # Saved only when used, so other charts are saved as before
+        self._write_when_used(
+            visualize,
+            "highlighted-series",
+            "highlighted_series",
+            list[JsonValue](self.highlighted_series),
+        )
+        self._write_when_used(visualize, "sort-by", "sort_by", self.sort_by)
+        self._write_when_used(
+            visualize,
+            "axis-label-format",
+            "axis_label_format",
+            self.axis_label_format,
+        )
+
         # Add annotations
         visualize.update(
             self._serialize_annotations(
@@ -492,6 +534,8 @@ class BulletBarChart(
                     # Horizontal axis
                     "force_grid": visualize.get_bool("force-grid"),
                     "tick_position": visualize.get_str("tick-position"),
+                    # Datawrapper saves "no format" as null
+                    "axis_label_format": visualize.get_str("axis-label-format"),
                     # Appearance
                     "base_color": base_color,
                     "base_color2": base_color2,
@@ -502,6 +546,8 @@ class BulletBarChart(
                     "sort_bars": visualize.get_bool("sort-bars"),
                     "reverse_order": visualize.get_bool("reverse-order"),
                     "groups_column": axes.get_str("groups"),
+                    "sort_by": visualize.get_str("sort-by"),
+                    "highlighted_series": visualize.get_list("highlighted-series"),
                     "show_group_labels": visualize.get_bool("show-group-labels"),
                     "show_category_labels": visualize.get_bool("show-category-labels"),
                 }

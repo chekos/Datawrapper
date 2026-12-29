@@ -254,6 +254,13 @@ class MultipleLineChart(
         description="The type of datawrapper chart to create",
     )
 
+    #: The column to use for the x-axis (the first column when not set)
+    x_column: str | None = Field(
+        default=None,
+        alias="x-column",
+        description="The column to use for the x-axis. When not set, Datawrapper uses the first column.",
+    )
+
     #: Panels configuration
     panels: list[MultipleColumnPanel] = Field(
         default_factory=list,
@@ -709,6 +716,11 @@ class MultipleLineChart(
         # decides for itself ("wide" in its own definition).
         if self.dataset_type is not None:
             visualize["datasetType"] = self.dataset_type
+
+        # Set the x column in the axes, keeping Datawrapper's own entries
+        self._merge_axes(
+            model, {"x": self.x_column} if self.x_column else {}, modelled=("x",)
+        )
         return model
 
     @classmethod
@@ -726,10 +738,10 @@ class MultipleLineChart(
         """
         init_data = super().deserialize_model(api_response)
 
-        visualize = (
-            SettingsReader(api_response).section("metadata").section("visualize")
-        )
+        metadata = SettingsReader(api_response).section("metadata")
+        visualize = metadata.section("visualize")
         shared = visualize.as_dict()
+        init_data.update(drop_none({"x_column": metadata.section("axes").get_str("x")}))
 
         # Settings the shared mixins and serializers read
         init_data.update(cls._deserialize_grid_config(shared))

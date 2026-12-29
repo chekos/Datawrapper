@@ -4,7 +4,7 @@ A range plot draws one row for each item, with a dot at the start value, a dot a
 
 ## A simple example
 
-This chart shows how cold a normal January day gets, and how warm, in five Iowa cities. Each row is one city, drawn from its average low to its average high.
+This chart shows how cold a normal January day gets, and how warm, in five Iowa cities. Each row is one city, drawn from its average low to its average high, and `base_color2` makes the highs orange.
 
 ```python
 import pandas as pd
@@ -25,6 +25,7 @@ chart = dw.RangePlot(
     data=df,
     start_column="Low",
     end_column="High",
+    base_color2="#e8743b",
 )
 chart.create()
 ```

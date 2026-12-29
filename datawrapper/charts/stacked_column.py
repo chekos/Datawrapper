@@ -256,6 +256,20 @@ class StackedColumnChart(
         description="Whether or not to stack the color legend",
     )
 
+    #: Whether to draw pale bands that connect each layer to the same layer in the next column (not written unless set)
+    connect_bars: bool = Field(
+        default=False,
+        alias="connect-bars",
+        description="Whether to draw pale bands that connect each layer to the same layer in the next column. Not saved unless set.",
+    )
+
+    #: Whether to write the layer names beside the last column in the color of their layer (not written unless set)
+    label_colors: bool = Field(
+        default=False,
+        alias="label-colors",
+        description="Whether to write the layer names beside the last column in the color of their layer. Not saved unless set.",
+    )
+
     #: Whether or not to show value labels
     show_value_labels: ValueLabelDisplay | str = Field(
         default="hover",
@@ -625,6 +639,14 @@ class StackedColumnChart(
         )
         visualize.update(self._serialize_annotations())
 
+        # Saved only when used, so other charts are saved as before
+        self._write_when_used(
+            visualize, "connect-bars", "connect_bars", self.connect_bars
+        )
+        self._write_when_used(
+            visualize, "label-colors", "label_colors", self.label_colors
+        )
+
         # Return the serialized data
         return model
 
@@ -682,6 +704,8 @@ class StackedColumnChart(
                     "show_color_key": visualize.get_bool("show-color-key"),
                     "stack_color_legend": visualize.get_bool("stack-color-legend"),
                     "reverse_color_legend": visualize.get_bool("reverse-color-legend"),
+                    "connect_bars": visualize.get_bool("connect-bars"),
+                    "label_colors": visualize.get_bool("label-colors"),
                     "totals_labels": visualize.get_bool("totalsLabels"),
                     "normalize": visualize.get_bool("normalize"),
                     "value_labels_prevent_overlap": visualize.section(

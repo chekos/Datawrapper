@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- More settings for bars, columns, lines and donuts, found while building the chart gallery
+  (#936). Each is saved only when you set it, or when the chart already has it.
+  - `highlighted_series` on split, grouped, bullet and stacked bars and on multiple donuts
+    keeps the rows or slices you name at full strength and fades the others.
+  - `sort_by` on split, grouped and bullet bars names the column to sort by. Datawrapper needs
+    it: `sort_bars=True` alone does not sort these charts.
+  - `connect_bars` and `label_colors` on stacked columns draw pale bands between the columns
+    and color the layer names.
+  - `value_column` on `ColumnChart` chooses the column to draw, and `x_column` on
+    `MultipleLineChart` the column for the x axis.
+  - `axis_label_format` on bullet bars formats the axis on its own.
+  - `value_label_alignment` on stacked bars. No visible effect is known.
+
 ## [3.0.0] - 2026-12-21
 
 ### Added

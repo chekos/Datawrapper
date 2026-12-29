@@ -57,6 +57,7 @@ These are the settings you are most likely to want. The reference below lists al
 |---|---|---|
 | `stack_percentages` | Show each bar as percentages of its total. | `False` |
 | `sort_bars` | Sort the bars. `sort_by` picks the column to sort on. | `False` |
+| `highlighted_series` | Rows to highlight, as a list of row labels. The others are faded. | none |
 | `reverse_order` | Reverse the order of the segments. | `False` |
 | `value_label_mode` | Where the labels over the bars go. | `"left"` |
 | `negative_color` | A color for negative values, if you want one. | `None` |
@@ -68,6 +69,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `tick_position` | Put the axis labels at the `"top"` or `"bottom"`. | `"top"` |
 | `axis_label_format` | How the axis labels are formatted. | `""` |
 | `label_alignment` | Align the bar labels to the `"left"` or `"right"`. | `"left"` |
+| `value_label_alignment` | Datawrapper saves this as `"left"` or `"right"`, but no visible effect on stacked bars is known. | `"left"` |
 | `swap_labels` | Swap the labels and the values. | `False` |
 | `show_group_labels` | Show the group labels when the bars are grouped. | `True` |
 | `rules` | Draw rules between the bars. | `False` |
