@@ -86,7 +86,6 @@ def test_every_filter_is_sent(get: MagicMock) -> None:
 @pytest.mark.parametrize(
     ("arguments", "key", "value"),
     [
-        ({"published": False}, "published", "false"),
         ({"no_team": True}, "teamId", "null"),
         ({"author_id": "me"}, "authorId", "me"),
         ({"order_by": "custom_desk-name"}, "orderBy", "custom_desk-name"),
@@ -131,6 +130,36 @@ def test_stops_at_the_limit_and_trims(get: MagicMock) -> None:
 
     assert ids(find_charts(limit=600)) == (first + second)[:600]
     assert [(q["limit"], q["offset"]) for q in queries(get)] == [(500, 0), (500, 500)]
+
+
+def test_unpublished_charts_are_picked_out(get: MagicMock) -> None:
+    """Datawrapper ignores published=false, so published charts are left out here.
+
+    A page with only published charts does not end the search.
+    """
+    live = {"publishedAt": "2025-10-02T09:00:00.000Z"}
+    get.side_effect = [
+        {"list": [{"id": "a", **live}, {"id": "b", **live}], "total": 6},
+        {"list": [{"id": "c"}, {"id": "d", **live}], "total": 6},
+        {"list": [{"id": "e"}, {"id": "f"}], "total": 6},
+    ]
+
+    assert ids(find_charts(published=False, limit=2)) == ["c", "e"]
+    assert [(q["limit"], q["offset"]) for q in queries(get)] == [
+        (500, 0),
+        (500, 2),
+        (500, 4),
+    ]
+    assert all("published" not in query for query in queries(get))
+
+
+def test_a_slow_search_is_given_time(get: MagicMock) -> None:
+    """Searching a large archive can take longer than most requests."""
+    get.return_value = page(total=0)
+
+    find_charts(no_team=True)
+
+    assert get.call_args.kwargs["timeout"] == 60
 
 
 def test_shifted_results_are_listed_once(get: MagicMock) -> None:

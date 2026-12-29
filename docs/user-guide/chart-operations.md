@@ -53,6 +53,11 @@ These narrow the list, and can be combined:
 
 - You get up to 100 charts. Set `limit` for more or fewer, or `limit=None` for every
   match. The library fetches as many pages as that takes.
+- Without filters you also get charts other people made, if you can open them. Use
+  `author_id="me"` for only your own.
+- `published=False` can be slow when you have many charts. Datawrapper cannot list only
+  the unpublished ones, so the library goes through all of them.
+- A chart you have just made or changed can take a few seconds to show up in a search.
 - `order_by="lastModifiedAt"` sorts by another field, and `order="ASC"` turns the order
   around. A custom field is written `custom_` followed by its name.
 - A search result holds no settings or data. `get_chart()` asks Datawrapper for them. It

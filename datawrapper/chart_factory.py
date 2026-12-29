@@ -36,6 +36,9 @@ _CUSTOM_ORDER_FIELD = re.compile(r"custom_[a-zA-Z0-9_-]+")
 # The most charts Datawrapper gives in one answer.
 _MAX_PAGE_SIZE = 500
 
+# How long to wait for one page, in seconds. Searches of a large archive are slow.
+_SEARCH_TIMEOUT = 60
+
 
 def get_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
     """Retrieve a chart and return the appropriate typed chart instance.
@@ -168,7 +171,9 @@ def find_charts(
         author_id: Only charts made by the user with this ID, or ``"me"`` for
             your own.
         published: ``True`` for only published charts, ``False`` for only
-            unpublished ones, ``None`` for both.
+            unpublished ones, ``None`` for both. Datawrapper cannot list only
+            unpublished charts, so ``False`` goes through every match and leaves
+            out the published ones, which takes longer in a large archive.
         deleted: ``True`` to list the charts in the trash instead.
         order_by: The field to sort by. A custom field is written
             ``custom_`` followed by its name.
@@ -207,7 +212,11 @@ def find_charts(
     if no_team and team_id is not None:
         raise ValueError("Give team_id or no_team=True, not both.")
 
-    page_size = _MAX_PAGE_SIZE if limit is None else min(limit, _MAX_PAGE_SIZE)
+    # Unpublished charts are picked out here, so a page can hold few of them.
+    only_unpublished = published is False
+    page_size = _MAX_PAGE_SIZE
+    if limit is not None and not only_unpublished:
+        page_size = min(limit, _MAX_PAGE_SIZE)
     params: dict[str, str | int] = {
         "order": order,
         "orderBy": order_by,
@@ -226,31 +235,41 @@ def find_charts(
         params["workspace"] = workspace
     if author_id is not None:
         params["authorId"] = author_id
-    if published is not None:
-        params["published"] = "true" if published else "false"
+    if published:
+        # "false" is not sent: Datawrapper ignores it and lists every chart.
+        params["published"] = "true"
     if deleted:
         params["deleted"] = "true"
 
     access_token = access_token or os.getenv("DATAWRAPPER_ACCESS_TOKEN") or None
     dw = Datawrapper(access_token=access_token)
-    found: dict[str, ChartInfo] = {}
+    seen: set[str] = set()
+    found: list[ChartInfo] = []
     offset = 0
     while True:
-        response = dw.get(dw._CHARTS_URL, params={**params, "offset": offset})
+        response = dw.get(
+            dw._CHARTS_URL,
+            params={**params, "offset": offset},
+            timeout=_SEARCH_TIMEOUT,
+        )
         page = response.get("list") if isinstance(response, dict) else None
         if not isinstance(response, dict) or not isinstance(page, list):
             raise ValueError("Datawrapper did not answer with a list of charts.")
 
-        count_before = len(found)
+        count_before = len(seen)
         for position, item in enumerate(page, start=offset):
             if not isinstance(item, dict) or not item.get("id"):
                 raise ValueError(f"Search result number {position + 1} has no id.")
             info = ChartInfo.from_api(item)
-            found.setdefault(info.chart_id, info)
+            if info.chart_id in seen:
+                continue
+            seen.add(info.chart_id)
+            if not (only_unpublished and info.is_published):
+                found.append(info)
         offset += len(page)
 
         # A page with nothing new, empty ones included, means going on is no use.
-        if len(found) == count_before:
+        if len(seen) == count_before:
             break
         if limit is not None and len(found) >= limit:
             break
@@ -261,4 +280,4 @@ def find_charts(
         elif len(page) < page_size and not response.get("next"):
             break
 
-    return list(found.values())[:limit]
+    return found[:limit]
