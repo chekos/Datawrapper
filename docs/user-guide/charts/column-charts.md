@@ -61,7 +61,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `value_labels_placement` | Where to put the value labels. | `"outside"` |
 | `highlighted_series` | Columns to highlight. | none |
 | `reverse_order` | Reverse the order of the columns. | `False` |
-| `sort_values` | Sort the columns by their values. | `False` |
+| `sort_values` | Sort the columns by their values. `sort_by` (`"first"` or `"last"`) is saved too, but has no visible effect: Datawrapper sorts by the column it draws. | `False` |
 | `compare` | Compare two columns of values. `compare_difference_label` labels the difference, and `disable_tabs` set to `False` shows the tabs that switch views. | `False` |
 | `overlays` | Colored bars or ranges behind or over the columns, as `BarOverlay` objects. Set `invisible=True` on an overlay to hide it. | none |
 | `rotate_labels` | Turn the labels under the columns to fit (`"auto"`), always turn them (`"on"`) or keep them flat (`"off"`). | `"auto"` |

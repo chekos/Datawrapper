@@ -62,6 +62,8 @@ STARTING_VALUES: dict[type[BaseModel], dict[str, object]] = {
     dw.TableColumn: {
         "alignment": "auto",
         "alignment_vertical": "middle",
+        "border_right": "none",
+        "compact_mode": False,
         "use_category_colors": False,
         "flag_style": "1x1",
         "min_width": 30.0,
@@ -75,6 +77,21 @@ STARTING_VALUES: dict[type[BaseModel], dict[str, object]] = {
         "italic": False,
         "underline": False,
         "font_size": 1.0,
+    },
+    dw.TableRow: {"stick_to": "top"},
+    dw.TableHeatmap: {"palette": 0},
+    dw.TableLegend: {"interactive": False, "old_show_title": True},
+    dw.MiniLine: {
+        "baseline": False,
+        "baseline_at": 0.0,
+        "max_dot": False,
+        "min_dot": False,
+    },
+    dw.MiniColumn: {
+        "baseline": False,
+        "baseline_at": 0.0,
+        "max_dot": False,
+        "min_dot": False,
     },
     dw.MapPlaceLabel: {"inverted": False},
     dw.MapColorLegend: {

@@ -43,6 +43,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     `MultipleLineChart` the column for the x axis.
   - `axis_label_format` on bullet bars formats the axis on its own.
   - `value_label_alignment` on stacked bars. No visible effect is known.
+- Fields for the last settings found in the sample charts that had none. No visible effect is
+  known for any of them; they let you read and copy a chart exactly.
+  - `TableColumn` takes `border_right`, `prepend`, `append` and `compact_mode`, and `TableRow`
+    takes `stick_to`.
+  - `MiniLine` and `MiniColumn` take `min_dot`, `max_dot`, `baseline` and `baseline_at`.
+  - `TableHeatmap` takes `palette`, and `TableLegend` takes `interactive` and `old_show_title`.
+  - `ColumnChart` takes `sort_by`.
 
 - Maps: `show_labels=False` keeps the labels of a choropleth or symbol map but draws none, and
   `MapPlaceLabel` takes `custom`, whether you added the label yourself, which has no visible
@@ -50,6 +57,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Tables: changing the legend of an older table no longer hides its title. Datawrapper shows the
+  title when the table does not say whether to, but the library turned it off.
 - Reading and updating a table or map keeps unsigned 64-bit IDs intact when the
   same column also has empty cells.
 - Maps: your own words in the key of a smooth color scale now show, and in the right place (#936).

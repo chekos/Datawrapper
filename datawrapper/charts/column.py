@@ -187,6 +187,13 @@ class ColumnChart(
         description="Whether or not to sort the columns by their values",
     )
 
+    #: Which column of values to sort by. No visible effect on this chart.
+    sort_by: Literal["first", "last"] = Field(
+        default="first",
+        alias="sort-by",
+        description="Which column of values to sort by. No visible effect is known: Datawrapper sorts by the column it draws.",
+    )
+
     #: Whether or not to compare two columns of values side by side
     compare: bool = Field(
         default=False,
@@ -546,6 +553,13 @@ class ColumnChart(
         )
         visualize.update(self._serialize_annotations())
 
+        self._write_when_used(
+            writable_section(writable_section(model, "metadata"), "visualize"),
+            "sort-by",
+            "sort_by",
+            self.sort_by,
+        )
+
         # Set the drawn column in the axes, keeping Datawrapper's own entries
         self._merge_axes(
             model,
@@ -617,6 +631,8 @@ class ColumnChart(
         )
 
         # Settings that need their own reader
+        if visualize.get_str("sort-by") in ("first", "last"):
+            init_data["sort_by"] = visualize.get_str("sort-by")
         if visualize.has("negativeColor"):
             init_data["negative_color"] = NegativeColor.deserialize(
                 visualize.get("negativeColor")
