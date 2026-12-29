@@ -82,6 +82,7 @@ STARTING_VALUES: dict[str, object] = {
     "visualize.columns.*.style.italic": False,
     "visualize.columns.*.style.underline": False,
     "visualize.columns.*.style.fontSize": 1.0,
+    "visualize.labels.enabled": False,
     "visualize.labels.places*.inverted": False,
     "visualize.avoid-label-overlap": True,
     "visualize.blend-multiply": False,

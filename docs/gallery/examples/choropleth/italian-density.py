@@ -65,19 +65,14 @@ chart = dw.ChoroplethMap(
             "#9c3f5d",
             "#70284a",
         ],
-        # Without this the words under the key are not shown
-        mode="continuous",
         # Fixed ends, so a few very dense places do not wash out the rest
         range_min=30,
         range_max=1000,
-        # Halfway. Without it the top label is drawn in the wrong place
-        range_center=515,
     ),
     color_legend=dw.MapColorLegend(
         title="Population density (people/km²)",
         labels="custom",
         label_min="30 ",
-        label_center="",  # No word in the middle
         label_max=">1,000",
         size=214,
         position="above",

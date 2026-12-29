@@ -415,6 +415,9 @@ class MapColorScale(ColorScale):
     own takes one from a list in the chart's theme, and ``category_palette``
     picks which list.
 
+    ``mode`` is smooth when you leave it out. Saving fills it in, with an empty
+    middle value, when the legend needs them to show your own labels.
+
     Some settings only work with another, so giving them fills it in, unless you
     give that one yourself: ``custom_stops`` sets ``mode``, ``stops`` and
     ``stop_count``, ``stops`` and ``stop_count`` set ``mode`` to ``discrete``,
@@ -832,6 +835,8 @@ class MapPlaceLabel(BaseModel):
     or ``b`` for top, middle or bottom, then ``l``, ``c`` or ``r`` for left,
     center or right. Datawrapper draws a label only when ``visible`` is true and
     ``align`` is set. ``inverted`` asks for light text, for a dark background.
+    ``custom`` says the label is your own, not one Datawrapper suggested. It does
+    not change how the label looks.
 
     Examples:
         >>> label = MapPlaceLabel(text="Oslo", longitude=10.75, latitude=59.91)
@@ -871,6 +876,12 @@ class MapPlaceLabel(BaseModel):
     #: Whether to draw the text in a light color
     inverted: bool | None = Field(
         default=None, description="Whether to use light text, for dark backgrounds"
+    )
+
+    #: Whether the label is the user's own
+    custom: bool | None = Field(
+        default=True,
+        description="Whether the label is your own, not one Datawrapper suggested",
     )
 
     #: The label as Datawrapper saved it, or ``None`` for a new one
@@ -954,6 +965,7 @@ class MapPlaceLabel(BaseModel):
             "align": read_choice(place, "align", get_args(MapPlaceAlignment)),
             "visible": place.get_bool("visible"),
             "inverted": place.get_bool("inverted"),
+            "custom": place.get_bool("custom"),
         }
 
     def _saved_values(self) -> dict[str, JsonValue]:
@@ -976,13 +988,14 @@ class MapPlaceLabel(BaseModel):
             "align": self.align,
             "visible": self.visible,
             "inverted": self.inverted,
+            "custom": self.custom,
         }
 
     def serialize_model(self) -> JsonObject:
         """Give the label as Datawrapper saves it.
 
         A loaded label keeps what was not changed, including settings this class
-        has no field for. A new one is marked as added by hand (``custom``).
+        has no field for.
 
         Returns:
             One entry of ``labels.places``.
@@ -993,8 +1006,7 @@ class MapPlaceLabel(BaseModel):
         """
         values = self._saved_values()
         if self._saved is None:
-            new = {key: value for key, value in values.items() if value is not None}
-            return {**new, "custom": True}
+            return {key: value for key, value in values.items() if value is not None}
         entry = dict(self._saved)
         old = self.read(self._saved)._saved_values()
         for key, value in values.items():

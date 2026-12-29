@@ -453,7 +453,7 @@ class ChoroplethMap(MapBase):
         read: SettingsReader,
         shows_places: bool,
         new_places: bool,
-    ) -> None:
+    ) -> bool:
         """Turn on column labels or place labels, whichever was asked for.
 
         Args:
@@ -464,7 +464,7 @@ class ChoroplethMap(MapBase):
             new_places: Whether a shown place label was added.
 
         Returns:
-            None.
+            Whether labels were turned on.
 
         Raises:
             ValueError: If place labels and a label column would both be needed.
@@ -474,6 +474,7 @@ class ChoroplethMap(MapBase):
             >>> ChoroplethMap(label_column="name")._turn_on_labels(
             ...     visualize, SettingsReader({}), False, False
             ... )
+            True
             >>> visualize["labels"]
             {'enabled': True, 'type': 'column'}
         """
@@ -499,6 +500,7 @@ class ChoroplethMap(MapBase):
             labels = writable_section(visualize, "labels")
             labels["enabled"] = True
             labels["type"] = "places" if new_places else "column"
+        return new_places or new_column
 
     def _list_unstyled_values(self) -> None:
         """Add ``None`` to loaded patterns for each value that had no stripes.

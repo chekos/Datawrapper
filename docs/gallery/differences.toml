@@ -13,7 +13,7 @@
 ["every example"]
 "visualize.basemapShowExtraOptions" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
 "visualize.chart-type-set" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
-"visualize.labels.places*.custom" = "A label made in Python is always marked as your own, and it looks the same."
+"visualize.labels.places*.custom" = "A label made in Python is marked as your own unless you say otherwise, and it looks the same."
 "visualize.map-key-auto" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
 "visualize.map-type-set" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
 "visualize.stack-color-legend" = "Only changes the layout of a color key, and the pictures are the same without it."
@@ -162,8 +162,7 @@
 "visualize.tooltip.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
 
 ["choropleth/italian-density"]
-"visualize.colorscale.rangeCenter" = "Halfway between the ends, which is what an empty middle value means. The library cannot save an empty one."
-"visualize.legends.color.labelCenter" = "The original has no middle value, so its middle word is not shown. The library cannot save an empty middle value, so the example leaves the word blank."
+"visualize.legends.color.labelCenter" = "The scale has no middle value, so a word for the middle is never shown."
 "visualize.labels.max" = "The map has place labels, which this limit does not hide. The drawn map is the same without it."
 "visualize.legends.color.labelFormat" = "The key writes its own labels. Drawn with Datawrapper's defaults filled in, as a new map would have, the pictures match without it."
 "visualize.map-label-format" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
@@ -186,9 +185,8 @@
 ["choropleth/passport-power"]
 "axes.values" = "The original colors the map by visa-free travel alone, which does not match its own key, intro and notes. The example uses the column they describe."
 "data.column-order" = "Only changes the order of columns in the downloaded data. The map finds its columns by name."
-"visualize.colorscale.rangeCenter" = "The library cannot save an empty middle, as the original does. The middle of the data keeps the colors the same and the last legend label in place."
 "visualize.labels.max" = "No effect was seen: the pictures show the same labels without it."
-"visualize.legends.color.labelCenter" = "The original saves 'medium' but does not show it. Left blank so it is not shown here."
+"visualize.legends.color.labelCenter" = "The scale has no middle value, so a word for the middle is never shown."
 "visualize.legends.color.labelFormat" = "The legend uses written labels, so no number format applies."
 "visualize.legends.color.offsetY" = "The key sits above the map, where this does not move it."
 "visualize.legends.color.orientation" = "The original draws the bar level despite this, and so does the example without it."
@@ -848,7 +846,7 @@
 "visualize.miniMap.size" = "No inset map shows either way, or it is drawn at the same size without it."
 
 ["symbol/european-warming"]
-"visualize.legends.color.labelCenter" = "The library cannot save an empty middle value, and without one the middle label is drawn at the right end. Putting the top label there draws the original's key."
+"visualize.legends.color.labelCenter" = "The scale has no middle value, so a word for the middle is never shown."
 "visualize.labels.max" = "The map has no place labels to count."
 "visualize.legends.size.*" = "The picture drawn without it matches the original."
 "visualize.max-height" = "The picture drawn without it matches the original."
@@ -859,7 +857,6 @@
 "axes.*" = "The original draws the Lat and Lon columns, which place about half the counties outside New York. The example draws the correct columns from the same file."
 "visualize.legends.color.*" = "No column colors the symbols, so no color key is drawn."
 "visualize.map-key-*" = "A leftover from the older kind of map key, which is switched off."
-"visualize.map-padding" = "The original saves this padding as text, which the library does not read. Without it the map is framed differently."
 "visualize.min-label-zoom" = "Only matters once a reader zooms, which the picture cannot show; the example leaves Datawrapper's own value."
 "visualize.show-map-key" = "A leftover from the older kind of map key, which is switched off."
 
@@ -873,7 +870,6 @@
 
 ["symbol/new-york-birthplaces"]
 "visualize.legends.color.labelFormat" = "The key shows words instead of numbers, so no number format is used. The pictures are the same without it."
-"visualize.labels.enabled" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
 "visualize.labels.max" = "The pictures are the same without this limit on the number of labels."
 "visualize.labels.places*" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
 "visualize.labels.type" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
@@ -884,7 +880,6 @@
 "visualize.clustering.color" = "Each cluster takes the color of its first station, so this color is not used. The pictures are the same without it."
 "visualize.clustering.gridSize" = "Only used to cluster in a grid, and these clusters are not. The pictures are the same without it."
 "visualize.clustering.tolerance" = "Zero, and the clusters are drawn the same without it."
-"visualize.labels.enabled" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
 "visualize.labels.max" = "The pictures are the same without this limit on the number of labels."
 "visualize.labels.places*" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
 "visualize.labels.type" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."

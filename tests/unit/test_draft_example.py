@@ -28,9 +28,6 @@ SAMPLES = [
 
 # Settings a draft may save differently from the loaded sample, and why.
 ACCEPTED = load_accepted()["every example"] | {
-    "visualize.labels.places*.custom": (
-        "a new map label is always marked as your own; no field says otherwise"
-    ),
     "cell*": "the uploaded text is checked below, which is stricter",
 }
 
