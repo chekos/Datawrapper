@@ -54,8 +54,8 @@ class BarOverlay(BaseModel):
         },
     )
 
-    #: What the overlay marks: value (one number) or range (the span between two
-    #: numbers)
+    #: What the overlay marks:
+    #: value (one number) or range (the span between two numbers)
     type: Literal["value", "range"] = Field(
         default="value",
         description="What the overlay marks: value (one number) or range (the span between two numbers)",
@@ -199,8 +199,8 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         description="The column with the labels for the bars",
     )
 
-    #: Where category labels line up: left (at the edge of the chart) or right
-    #: (next to the bars)
+    #: Where category labels line up:
+    #: left (at the edge of the chart) or right (next to the bars)
     label_alignment: Literal["left", "right"] = Field(
         default="left",
         alias="label-alignment",
@@ -290,8 +290,9 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         description="Whether to swap the places of the category labels and the value labels",
     )
 
-    #: Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or
-    #: circle. With off, the codes stay as text. Use ReplaceFlagsType or the text
+    #: Turns country codes such as
+    #: :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as
+    #: text. Use ReplaceFlagsType or the text
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
         alias="replace-flags",
@@ -361,8 +362,8 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         description="Where to draw grid lines on the value axis, as a list of numbers such as [0, 50, 100]. When empty, Datawrapper picks them",
     )
 
-    #: Where the numbers of the value axis go: top (above the plot) or bottom
-    #: (below it)
+    #: Where the numbers of the value axis go:
+    #: top (above the plot) or bottom (below it)
     tick_position: Literal["top", "bottom"] = Field(
         default="top",
         alias="tick-position",
@@ -380,8 +381,8 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
     # Appearance
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",

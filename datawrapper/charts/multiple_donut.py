@@ -72,8 +72,8 @@ class MultipleDonutChart(
     # Colors
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -97,8 +97,9 @@ class MultipleDonutChart(
         description="How big the hole in each donut is, as a percent of its width",
     )
 
-    #: The order of the slices: descending (largest first), ascending (smallest
-    #: first) or original (as in the data)
+    #: The order of the slices:
+    #: descending (largest first), ascending (smallest first) or original (as in the
+    #: data)
     slice_order: Literal["descending", "ascending", "original"] = Field(
         default="descending",
         description="The order of the slices: descending (largest first), ascending (smallest first) or original (as in the data)",
@@ -236,7 +237,8 @@ class MultipleDonutChart(
         description="Whether to write a label in the hole of each donut",
     )
 
-    #: What the center label shows: "total" or "single" (one chosen row)
+    #: What the center label shows:
+    #: "total" or "single" (one chosen row)
     donut_center_label_type: str = Field(
         default="total",
         description="What the center label shows: 'total' of the donut or a 'single' chosen row",
@@ -270,7 +272,8 @@ class MultipleDonutChart(
         description="Whether to write a value label above each donut",
     )
 
-    #: What the value label above each donut shows: "total" or "single"
+    #: What the value label above each donut shows:
+    #: "total" or "single"
     group_value_label_type: str = Field(
         default="total",
         description="What the label above each donut shows: 'total' or a 'single' chosen row",

@@ -129,8 +129,9 @@ class MapView(SavedSection):
     offset_y: float | None = Field(
         default=None, description="How far the view is moved up or down, in pixels"
     )
-    #: The four places the map must show: ``top``, ``right``, ``bottom`` and
-    #: ``left``, each ``[longitude, latitude]``. It wins over the middle and zoom.
+    #: The four places the map must show:
+    #: ``top``, ``right``, ``bottom`` and ``left``, each ``[longitude, latitude]``.
+    #: It wins over the middle and zoom.
     fit: JsonObject | None = Field(
         default=None,
         description="The four places the map must show: top, right, bottom and left, each [longitude, latitude]. It is used instead of longitude, latitude and zoom",

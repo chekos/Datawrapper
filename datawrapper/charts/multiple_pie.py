@@ -173,8 +173,8 @@ class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
     # Color
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",

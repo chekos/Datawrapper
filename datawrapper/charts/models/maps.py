@@ -695,7 +695,8 @@ class MapColorLegend(ColorLegend):
         description="above, below or a corner of the map, such as inside-left-top",
     )
 
-    #: Which way the color legend runs: horizontal or vertical
+    #: Which way the color legend runs:
+    #: horizontal or vertical
     orientation: MapLegendOrientation | None = Field(
         default=None,
         description="Which way the color legend runs: horizontal or vertical",
@@ -1065,7 +1066,8 @@ class MapInset(BaseModel):
         default=True, description="Whether to show the small overview map"
     )
 
-    #: What the small overview map shows: region (the shape of the area) or globe
+    #: What the small overview map shows:
+    #: region (the shape of the area) or globe
     kind: MapInsetKind | None = Field(
         default=None,
         description="What the small overview map shows: region (the shape of the area) or globe",
@@ -1590,7 +1592,8 @@ class MapPatternLegend(BaseModel):
         description="The width of the legend in pixels",
     )
 
-    #: Which way the pattern legend runs: horizontal or vertical
+    #: Which way the pattern legend runs:
+    #: horizontal or vertical
     orientation: MapLegendOrientation | None = Field(
         default=None,
         description="Which way the pattern legend runs: horizontal or vertical",

@@ -81,8 +81,9 @@ class MapArrowStyle(SavedSection):
         "symmetric_angle": KeptSetting(read_amount, ("arrow-symmetric-angle",)),
     }
 
-    #: How arrows for numbers below zero lean: symmetric (mirrored to the arrows
-    #: above zero) or opposite (pointing the opposite way)
+    #: How arrows for numbers below zero lean:
+    #: symmetric (mirrored to the arrows above zero) or opposite (pointing the
+    #: opposite way)
     angle_type: MapArrowAngleType | None = Field(
         default=None,
         description="How arrows for numbers below zero lean: symmetric (mirrored to the arrows above zero) or opposite (pointing the opposite way)",
@@ -155,20 +156,23 @@ class MapClustering(SavedSection):
         default=True, description="Whether to gather symbols that are close together"
     )
 
-    #: How symbols are gathered: noverlap (merged so they do not overlap) or
-    #: hexbin (counted in a grid of hexagons)
+    #: How symbols are gathered:
+    #: noverlap (merged so they do not overlap) or hexbin (counted in a grid of
+    #: hexagons)
     kind: MapClusterKind | None = Field(
         default=None,
         description="How symbols are gathered: noverlap (merged so they do not overlap) or hexbin (counted in a grid of hexagons)",
     )
 
-    #: How a cluster is sized: none, sum, mean, median or max
+    #: How a cluster is sized:
+    #: none, sum, mean, median or max
     aggregation: MapClusterAggregation | None = Field(
         default=None,
         description="How a cluster is sized: none, sum, mean, median or max",
     )
 
-    #: How a cluster is colored: none, sum, mean, median, max or first
+    #: How a cluster is colored:
+    #: none, sum, mean, median, max or first
     color_aggregation: MapClusterColorAggregation | None = Field(
         default=None,
         description="How a cluster is colored: none, sum, mean, median, max or first",
@@ -349,8 +353,8 @@ class MapSymbolStroke(SavedSection):
         default=True, description="Whether to draw an outline around the symbols"
     )
 
-    #: Where the outline's color comes from: same (a shade of the symbol's color)
-    #: or fixed (the one in color)
+    #: Where the outline's color comes from:
+    #: same (a shade of the symbol's color) or fixed (the one in color)
     mode: MapStrokeMode | None = Field(
         default=None,
         description="Where the outline's color comes from: same (a shade of the symbol's color) or fixed (the one in color)",
@@ -435,8 +439,8 @@ class MapSizeLegend(SavedSection):
         description="above, below or a corner of the map, such as inside-left-top",
     )
 
-    #: How the symbols of the legend are arranged: stacked (one after another) or
-    #: nested (inside each other)
+    #: How the symbols of the legend are arranged:
+    #: stacked (one after another) or nested (inside each other)
     layout: MapSizeLegendLayout | None = Field(
         default=None,
         description="How the symbols of the legend are arranged: stacked (one after another) or nested (inside each other)",
@@ -480,7 +484,8 @@ class MapSizeLegend(SavedSection):
         default=None, description="The number format of the labels, such as 0a"
     )
 
-    #: Where the labels sit, seen from the symbols: right or below
+    #: Where the labels sit, seen from the symbols:
+    #: right or below
     label_position: MapSizeLegendLabelPosition | None = Field(
         default=None,
         description="Where the labels sit, seen from the symbols: right or below",

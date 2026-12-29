@@ -118,7 +118,9 @@ class ElectionDonutChart(BaseChart):
         description="Whether to write the number of seats on each slice. Not saved unless set.",
     )
 
-    #: The shape of the donut: "extended-arc" (Datawrapper's default) or "semicircle", which has a flat bottom edge. Any other text draws the default (not written unless set)
+    #: The shape of the donut:
+    #: "extended-arc" (Datawrapper's default) or "semicircle", which has a flat
+    #: bottom edge. Any other text draws the default (not written unless set)
     donut_shape: str | None = Field(
         default=None,
         alias="donut-shape",
@@ -164,8 +166,8 @@ class ElectionDonutChart(BaseChart):
     # Appearance
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",

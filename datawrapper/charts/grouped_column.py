@@ -104,8 +104,8 @@ class GroupedColumnChart(
     # Appearance
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -175,7 +175,8 @@ class GroupedColumnChart(
         description="Whether to draw the horizontal grid lines",
     )
 
-    #: The vertical grid lines: off, tick marks or full lines
+    #: The vertical grid lines:
+    #: off, tick marks or full lines
     x_grid: Literal["off", "ticks", "lines"] = Field(
         default="off",
         description="The vertical grid lines: off, tick marks or full lines",
@@ -190,7 +191,8 @@ class GroupedColumnChart(
         description="Whether to show the color key. It appears only when there is more than one column of values. Older charts keep a dictionary of series colors here, which is saved as it was read",
     )
 
-    #: Which bar of each group to sort by when sort_values is on: first or last
+    #: Which bar of each group to sort by when sort_values is on:
+    #: first or last
     sort_by: str = Field(
         default="first",
         alias="sort-by",
@@ -251,8 +253,8 @@ class GroupedColumnChart(
         description="Where the labels under the columns go when some values are negative: baseline (along the zero line) or bottom (under the whole chart)",
     )
 
-    #: Whether the labels under the columns are turned sideways: auto (only when
-    #: they do not fit), on (always) or off (never)
+    #: Whether the labels under the columns are turned sideways:
+    #: auto (only when they do not fit), on (always) or off (never)
     rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
         alias="rotate-labels",

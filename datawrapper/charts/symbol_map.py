@@ -133,8 +133,8 @@ class SymbolMap(MapBase):
         "cluster_color_aggregation": KeptSetting(read_text, ("cluster-color-aggr",)),
     }
 
-    #: The groups of settings that have a class of their own: the class, and the
-    #: names that lead to its dictionary in ``visualize``
+    #: The groups of settings that have a class of their own:
+    #: the class, and the names that lead to its dictionary in ``visualize``
     _SECTIONS: ClassVar[dict[str, tuple[type[SavedSection], tuple[str, ...]]]] = {
         "symbol_stroke": (MapSymbolStroke, ("symbol-stroke",)),
         "size_legend": (MapSizeLegend, ("legends", "size")),
@@ -222,9 +222,9 @@ class SymbolMap(MapBase):
     # Symbols
     #
 
-    #: The shape of the symbols: circle, square, hexagon, diamond, triangle_up,
-    #: triangle_down, marker, spike (a tall point) or arrow (which makes an arrow
-    #: map)
+    #: The shape of the symbols:
+    #: circle, square, hexagon, diamond, triangle_up, triangle_down, marker, spike (a
+    #: tall point) or arrow (which makes an arrow map)
     symbol_shape: MapSymbolShape | None = Field(
         default=None,
         alias="symbol-shape",

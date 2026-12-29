@@ -177,8 +177,8 @@ class SplitBarChart(
     # Labels
     #
 
-    #: Where category labels line up: left (at the edge of the chart) or right
-    #: (next to the bars)
+    #: Where category labels line up:
+    #: left (at the edge of the chart) or right (next to the bars)
     label_alignment: Literal["left", "right"] = Field(
         default="left",
         alias="label-alignment",
@@ -199,8 +199,9 @@ class SplitBarChart(
         description="Whether to write the number next to each bar",
     )
 
-    #: Where the numbers sit on the bars: left, right or diverging (at the left
-    #: end of every bar, even when the number is below zero)
+    #: Where the numbers sit on the bars:
+    #: left, right or diverging (at the left end of every bar, even when the number
+    #: is below zero)
     value_label_alignment: ValueLabelAlignment | str = Field(
         default="left",
         alias="value-label-alignment",
@@ -239,8 +240,9 @@ class SplitBarChart(
         description="Whether to swap labels and values. Not saved unless set.",
     )
 
-    #: Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or
-    #: circle. With off, the codes stay as text. Use ReplaceFlagsType or the text
+    #: Turns country codes such as
+    #: :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as
+    #: text. Use ReplaceFlagsType or the text
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
         alias="replace-flags",
@@ -295,8 +297,8 @@ class SplitBarChart(
         description="Where to draw grid lines on the value axis, as a list of numbers such as [0, 50, 100]. When empty, Datawrapper picks them",
     )
 
-    #: Where the numbers of the value axis go: top (above the plot) or bottom
-    #: (below it)
+    #: Where the numbers of the value axis go:
+    #: top (above the plot) or bottom (below it)
     tick_position: Literal["top", "bottom"] = Field(
         default="top",
         alias="tick-position",
@@ -307,8 +309,8 @@ class SplitBarChart(
     # Appearance
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",

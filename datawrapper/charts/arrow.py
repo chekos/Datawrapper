@@ -178,8 +178,8 @@ class ArrowChart(
     # Customize arrows
     #
 
-    #: The color of arrows without a color of their own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of arrows without a color of their own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -200,8 +200,9 @@ class ArrowChart(
         description="Whether to draw thicker arrows, which makes the changes stand out",
     )
 
-    #: Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or
-    #: circle. With off, the codes stay as text. Use ReplaceFlagsType or the text
+    #: Turns country codes such as
+    #: :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as
+    #: text. Use ReplaceFlagsType or the text
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
         alias="replace-flags",
@@ -268,9 +269,9 @@ class ArrowChart(
         description="Whether the color key entries are stacked on top of each other instead of side by side",
     )
 
-    #: Which numbers to show when show_value_labels is on: start, end, both, diff
-    #: (the difference) or change (the percentage change). diff and change do not
-    #: work with dates
+    #: Which numbers to show when show_value_labels is on:
+    #: start, end, both, diff (the difference) or change (the percentage change).
+    #: diff and change do not work with dates
     range_value_labels: str = Field(
         default="start",
         alias="range-value-labels",
@@ -284,8 +285,9 @@ class ArrowChart(
         description="The date format used for the labels. Use DateFormat enum for common formats or provide custom format strings.",
     )
 
-    #: Where category labels line up: left (at the edge of the chart), right (next
-    #: to the plot) or direct (next to each arrow)
+    #: Where category labels line up:
+    #: left (at the edge of the chart), right (next to the plot) or direct (next to
+    #: each arrow)
     label_alignment: Literal["left", "right", "direct"] = Field(
         default="left",
         alias="label-alignment",
@@ -326,8 +328,9 @@ class ArrowChart(
         description="Where to draw grid lines on the value axis, as a list of numbers such as [0, 50, 100]. When empty, Datawrapper picks them",
     )
 
-    #: Where the numbers of the value axis go: top (above the plot) or bottom
-    #: (below it). Datawrapper says it is ignored when the arrow key is shown
+    #: Where the numbers of the value axis go:
+    #: top (above the plot) or bottom (below it). Datawrapper says it is ignored when
+    #: the arrow key is shown
     tick_position: Literal["top", "bottom"] = Field(
         default="bottom",
         alias="tick-position",
@@ -384,8 +387,9 @@ class ArrowChart(
             for item in v or []
         ]
 
-    #: How the value axis is fitted: nice (rounded to tidy numbers), data (exactly
-    #: the lowest and highest values) or custom (the numbers in custom_range)
+    #: How the value axis is fitted:
+    #: nice (rounded to tidy numbers), data (exactly the lowest and highest values)
+    #: or custom (the numbers in custom_range)
     range_extent: Literal["nice", "custom", "data"] = Field(
         default="nice",
         alias="range-extent",

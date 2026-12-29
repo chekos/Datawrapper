@@ -98,25 +98,25 @@ class WaterfallChart(
         description="Whether the y grid is subdivided. Not saved unless set.",
     )
 
-    #: Where the numbers of the vertical axis go: outside the plot, inside it
-    #: (above the grid lines), off (hidden) or auto (outside when there is room,
-    #: inside on narrow screens). Not saved unless set
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens). Not saved unless set
     y_grid_labels: str | None = Field(
         default=None,
         alias="y-grid-labels",
         description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens). Not saved unless set",
     )
 
-    #: Which side the numbers of the vertical axis are on: left or right. The
-    #: right suits charts where the latest values matter most
+    #: Which side the numbers of the vertical axis are on:
+    #: left or right. The right suits charts where the latest values matter most
     y_grid_label_align: str | None = Field(
         default=None,
         alias="y-grid-label-align",
         description="Which side the numbers of the vertical axis are on: left or right. The right suits charts where the latest values matter most",
     )
 
-    #: Whether the labels under the columns are turned sideways: auto (only when
-    #: they do not fit), on (always) or off (never)
+    #: Whether the labels under the columns are turned sideways:
+    #: auto (only when they do not fit), on (always) or off (never)
     rotate_labels: Literal["auto", "on", "off"] | None = Field(
         default=None,
         alias="rotate-labels",
@@ -127,8 +127,9 @@ class WaterfallChart(
     # What the columns show
     #
 
-    #: What the numbers are: differences (the change at each step) or
-    #: runningTotals (the total after each step)
+    #: What the numbers are:
+    #: differences (the change at each step) or runningTotals (the total after each
+    #: step)
     data_format: Literal["differences", "runningTotals"] | None = Field(
         default=None,
         alias="dataFormat",
@@ -148,7 +149,8 @@ class WaterfallChart(
         description="Whether the steps are sorted. Not saved unless set.",
     )
 
-    #: The sort direction: "ascending" or "descending" in the samples
+    #: The sort direction:
+    #: "ascending" or "descending" in the samples
     sort_by: str | None = Field(
         default=None,
         description="The sort direction. The samples use ascending and descending.",
@@ -194,8 +196,8 @@ class WaterfallChart(
         description="The space between columns, from 0 (as close as possible) to 100 (as far apart as possible). Not saved unless set",
     )
 
-    #: How the height of the plot is set: fixed (a number of pixels) or ratio (a
-    #: share of the chart's width)
+    #: How the height of the plot is set:
+    #: fixed (a number of pixels) or ratio (a share of the chart's width)
     plot_height_mode: Literal["fixed", "ratio"] | None = Field(
         default=None,
         alias="plotHeightMode",

@@ -110,8 +110,8 @@ class ColumnChart(
     # Appearance
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -189,8 +189,8 @@ class ColumnChart(
         description="Whether or not to sort the columns by their values",
     )
 
-    #: Saved as first or last, but no effect was seen: Datawrapper sorts by the
-    #: column of values it draws
+    #: Saved as first or last, but no effect was seen:
+    #: Datawrapper sorts by the column of values it draws
     sort_by: Literal["first", "last"] = Field(
         default="first",
         alias="sort-by",
@@ -272,8 +272,8 @@ class ColumnChart(
         description="Where the labels under the columns go when some values are negative: baseline (along the zero line) or bottom (under the whole chart)",
     )
 
-    #: Whether the labels under the columns are turned sideways: auto (only when
-    #: they do not fit), on (always) or off (never)
+    #: Whether the labels under the columns are turned sideways:
+    #: auto (only when they do not fit), on (always) or off (never)
     rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
         alias="rotate-labels",

@@ -66,7 +66,8 @@ class ShapeMarker(DetailedMarker):
     you give is checked; a loaded one is kept as it is.
     """
 
-    #: The GeoJSON geometry types of this kind of marker: single and many
+    #: The GeoJSON geometry types of this kind of marker:
+    #: single and many
     GEOMETRIES: ClassVar[tuple[str, str]] = ("", "")
 
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
@@ -81,7 +82,8 @@ class ShapeMarker(DetailedMarker):
         "icon": (MarkerIcon, "icon"),
     }
 
-    #: The shape: a GeoJSON Feature, or a FeatureCollection
+    #: The shape:
+    #: a GeoJSON Feature, or a FeatureCollection
     feature: JsonObject | None = Field(
         default=None, description="The shape: a GeoJSON Feature, or a FeatureCollection"
     )

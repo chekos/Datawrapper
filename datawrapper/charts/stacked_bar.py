@@ -100,8 +100,9 @@ class StackedBarChart(
         description="A mapping of layer names to colors",
     )
 
-    #: Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or
-    #: circle. With off, the codes stay as text. Use ReplaceFlagsType or the text
+    #: Turns country codes such as
+    #: :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as
+    #: text. Use ReplaceFlagsType or the text
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
         alias="replace-flags",
@@ -216,8 +217,8 @@ class StackedBarChart(
         description="Which column to sort by",
     )
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -231,7 +232,8 @@ class StackedBarChart(
         description="Whether to show a total label for each stack",
     )
 
-    #: Where the total of each bar goes: before the bar or after its end
+    #: Where the total of each bar goes:
+    #: before the bar or after its end
     totals_labels_position: Literal["before", "after"] = Field(
         default="before",
         alias="totals-labels-position",
@@ -270,8 +272,8 @@ class StackedBarChart(
         description="Whether to show absolute values next to percentages. Only has an effect when stack_percentages is on.",
     )
 
-    #: Where category labels line up: left (at the edge of the chart) or right
-    #: (next to the bars)
+    #: Where category labels line up:
+    #: left (at the edge of the chart) or right (next to the bars)
     label_alignment: Literal["left", "right"] = Field(
         default="left",
         alias="label-alignment",
@@ -341,8 +343,8 @@ class StackedBarChart(
         description="Set custom grid lines. Shown when the x grid is on.",
     )
 
-    #: Where the numbers of the value axis go: top (above the plot) or bottom
-    #: (below it)
+    #: Where the numbers of the value axis go:
+    #: top (above the plot) or bottom (below it)
     tick_position: Literal["top", "bottom"] = Field(
         default="top",
         alias="tick-position",

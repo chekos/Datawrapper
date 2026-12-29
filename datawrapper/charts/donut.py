@@ -77,8 +77,9 @@ class DonutChart(ColorByColumnMixin, BaseChart):
         description="How big the donut is when the labels sit outside the slices (percent)",
     )
 
-    #: The order of the slices: descending (largest first), ascending (smallest
-    #: first) or original (as in the data)
+    #: The order of the slices:
+    #: descending (largest first), ascending (smallest first) or original (as in the
+    #: data)
     slice_order: str = Field(
         default="descending",
         description="The order of the slices: descending (largest first), ascending (smallest first) or original (as in the data)",
@@ -172,7 +173,8 @@ class DonutChart(ColorByColumnMixin, BaseChart):
         description="Whether to print a label in the hole",
     )
 
-    #: What the hole label shows: 'total', 'single' (one row) or 'custom' (your text)
+    #: What the hole label shows:
+    #: 'total', 'single' (one row) or 'custom' (your text)
     center_label_type: str = Field(
         default="total",
         description="What the hole label shows: 'total', 'single' (one row) or 'custom' (your text)",
@@ -228,8 +230,8 @@ class DonutChart(ColorByColumnMixin, BaseChart):
     # Appearance
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",

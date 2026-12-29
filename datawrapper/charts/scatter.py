@@ -250,8 +250,8 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     # Color
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -385,8 +385,8 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="Whether to show a legend that says which number each symbol size stands for",
     )
 
-    #: Where the size legend sits: above, below or in a corner of the plot, such
-    #: as inside-left-top
+    #: Where the size legend sits:
+    #: above, below or in a corner of the plot, such as inside-left-top
     size_legend_position: Literal[
         "above",
         "below",
@@ -487,8 +487,9 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     # Shape
     #
 
-    #: Where the shape of each point comes from: fixed (every point takes
-    #: fixed_shape) or dynamic (a column of the data picks it, using symbol)
+    #: Where the shape of each point comes from:
+    #: fixed (every point takes fixed_shape) or dynamic (a column of the data picks
+    #: it, using symbol)
     shape: ScatterShape | str = Field(
         default="fixed",
         description="Where the shape of each point comes from: fixed (every point takes fixed_shape) or dynamic (a column of the data picks it, using symbol)",

@@ -677,25 +677,25 @@ class LineChart(
     #
     # Note: y_grid, y_grid_format, custom_range_y, custom_ticks_y inherited from mixins
 
-    #: Where the numbers of the vertical axis go: outside the plot, inside it
-    #: (above the grid lines), off (hidden) or auto (outside when there is room,
-    #: inside on narrow screens)
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="auto",
         alias="y-grid-labels",
         description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: Which side the numbers of the vertical axis are on: left or right. The
-    #: right suits charts where the latest values matter most
+    #: Which side the numbers of the vertical axis are on:
+    #: left or right. The right suits charts where the latest values matter most
     y_grid_label_align: GridLabelAlign | str = Field(
         default="left",
         alias="y-grid-label-align",
         description="Which side the numbers of the vertical axis are on: left or right. The right suits charts where the latest values matter most",
     )
 
-    #: How the vertical axis grows: linear (equal steps) or log (each step
-    #: multiplies the one before)
+    #: How the vertical axis grows:
+    #: linear (equal steps) or log (each step multiplies the one before)
     scale_y: Literal["linear", "log"] = Field(
         default="linear",
         alias="scale-y",
@@ -714,8 +714,8 @@ class LineChart(
     # Customize lines
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",

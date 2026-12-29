@@ -229,7 +229,8 @@ class MarkerPart(BaseModel):
     #: Where each field is saved, and how it is read
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {}
 
-    #: Fields that are dictionaries of their own: the class, and its name
+    #: Fields that are dictionaries of their own:
+    #: the class, and its name
     _PARTS: ClassVar[dict[str, tuple[type["MarkerPart"], str]]] = {}
 
     #: The dictionary this was read from, when it came from Datawrapper

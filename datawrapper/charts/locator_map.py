@@ -229,9 +229,10 @@ class LocatorMap(BaseChart):
         ),
     )
 
-    #: The look of the map: dw-light (pale blue and gray), dw-earth (green and
-    #: blue), dw-white (gray), dw-white-invert (dark) or the name of a style in
-    #: your own theme. None leaves what the map already has
+    #: The look of the map:
+    #: dw-light (pale blue and gray), dw-earth (green and blue), dw-white (gray),
+    #: dw-white-invert (dark) or the name of a style in your own theme. None leaves
+    #: what the map already has
     style: str | None = Field(
         default=None,
         description=(
@@ -239,7 +240,8 @@ class LocatorMap(BaseChart):
         ),
     )
 
-    #: How the round earth is drawn: mercator (a flat map) or globe
+    #: How the round earth is drawn:
+    #: mercator (a flat map) or globe
     projection: LocatorProjection | None = Field(
         default=None,
         description="How the round earth is drawn: mercator (a flat map) or globe",
@@ -294,7 +296,8 @@ class LocatorMap(BaseChart):
     #: Whether there is a scale bar
     scale: bool | None = Field(default=None, description="Whether to show a scale bar")
 
-    #: The units of the scale bar: metric (kilometers) or imperial (miles)
+    #: The units of the scale bar:
+    #: metric (kilometers) or imperial (miles)
     scale_unit: ScaleUnit | None = Field(
         default=None,
         alias="scale-unit",

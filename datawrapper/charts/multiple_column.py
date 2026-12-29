@@ -482,8 +482,8 @@ class MultipleColumnChart(
     # Layout
     #
 
-    #: How panels are arranged: fixedCount (a set number of columns) or
-    #: minimumWidth (as many columns as fit)
+    #: How panels are arranged:
+    #: fixedCount (a set number of columns) or minimumWidth (as many columns as fit)
     grid_layout: Literal["fixedCount", "minimumWidth"] = Field(
         default="fixedCount",
         alias="grid-layout",
@@ -519,7 +519,8 @@ class MultipleColumnChart(
         description="The height of each row of panels, in pixels. Used when grid_row_height_mode is fixed",
     )
 
-    #: How the height of the rows is set: a fixed height or a ratio of the panel width
+    #: How the height of the rows is set:
+    #: a fixed height or a ratio of the panel width
     grid_row_height_mode: Literal["fixed", "ratio"] = Field(
         default="fixed",
         alias="gridRowHeightMode",
@@ -560,8 +561,8 @@ class MultipleColumnChart(
         description="The position of each panel, keyed by column name. Lower numbers come first.",
     )
 
-    #: Columns to pick out with a label or color, each like {"element": {"key":
-    #: "2020", "column": "A"}, "settings": {"showValue": True}}
+    #: Columns to pick out with a label or color, each like {"element":
+    #: {"key": "2020", "column": "A"}, "settings": {"showValue": True}}
     highlights: list[JsonObject] = Field(
         default_factory=list,
         description='Columns to pick out with a label or color, each like {"element": {"key": "2020", "column": "A"}, "settings": {"showValue": True}}',
@@ -592,15 +593,16 @@ class MultipleColumnChart(
     # Horizontal axis
     #
 
-    #: Whether to show the labels of the horizontal axis: on or off
+    #: Whether to show the labels of the horizontal axis:
+    #: on or off
     x_grid_labels: Literal["on", "off"] = Field(
         default="on",
         alias="x-grid-labels",
         description="Whether to show the labels of the horizontal axis: on or off",
     )
 
-    #: Whether every panel gets its own horizontal axis grid: off, on, ticks or
-    #: lines
+    #: Whether every panel gets its own horizontal axis grid:
+    #: off, on, ticks or lines
     x_grid_all: GridDisplay | str = Field(
         default="off",
         alias="x-grid-all",
@@ -611,17 +613,17 @@ class MultipleColumnChart(
     # Vertical axis
     #
 
-    #: Where the numbers of the vertical axis go: outside the plot, inside it
-    #: (above the grid lines), off (hidden) or auto (outside when there is room,
-    #: inside on narrow screens)
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="inside",
         alias="y-grid-labels",
         description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: Which side the numbers of the vertical axis are on: left or right. The
-    #: right suits charts where the latest values matter most
+    #: Which side the numbers of the vertical axis are on:
+    #: left or right. The right suits charts where the latest values matter most
     y_grid_label_align: GridLabelAlign | str = Field(
         default="left",
         alias="y-grid-label-align",
@@ -639,8 +641,8 @@ class MultipleColumnChart(
     # Appearance
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -816,8 +818,8 @@ class MultipleColumnChart(
         description="Where the labels under the columns go when some values are negative: baseline (along the zero line) or bottom (under the whole chart)",
     )
 
-    #: Whether the labels under the columns are turned sideways: auto (only when
-    #: they do not fit), on (always) or off (never)
+    #: Whether the labels under the columns are turned sideways:
+    #: auto (only when they do not fit), on (always) or off (never)
     rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
         alias="rotate-labels",

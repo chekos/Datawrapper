@@ -74,7 +74,8 @@ class MultipleLineAreaFill(BaseModel):
         description="Whether the area under each line is filled",
     )
 
-    #: Where the fill reaches to: the zero baseline or the name of a column
+    #: Where the fill reaches to:
+    #: the zero baseline or the name of a column
     to: str = Field(
         default="--zero-baseline--",
         description="Where the fill reaches to: '--zero-baseline--' or the name of a column",
@@ -151,7 +152,8 @@ class MultipleLineSymbols(BaseModel):
         default=False, description="Whether to draw symbols, such as dots, on the lines"
     )
 
-    #: Where the symbols are drawn: on every point, the first, the last or both ends
+    #: Where the symbols are drawn:
+    #: on every point, the first, the last or both ends
     on: SymbolDisplay | str = Field(
         default="both",
         description="Where the symbols are drawn",
@@ -328,8 +330,8 @@ class MultipleLineChart(
     # Layout
     #
 
-    #: How panels are arranged: fixedCount (a set number of columns) or
-    #: minimumWidth (as many columns as fit)
+    #: How panels are arranged:
+    #: fixedCount (a set number of columns) or minimumWidth (as many columns as fit)
     grid_layout: Literal["fixedCount", "minimumWidth"] = Field(
         default="fixedCount",
         alias="grid-layout",
@@ -365,7 +367,8 @@ class MultipleLineChart(
         description="The height of each row of panels, in pixels. Used when grid_row_height_mode is fixed",
     )
 
-    #: How the height of the rows is set: a fixed height or a ratio of the panel width
+    #: How the height of the rows is set:
+    #: a fixed height or a ratio of the panel width
     grid_row_height_mode: Literal["fixed", "ratio"] = Field(
         default="fixed",
         alias="gridRowHeightMode",
@@ -443,7 +446,8 @@ class MultipleLineChart(
         ),
     )
 
-    #: How the data columns are read: one column per line ("wide") or detected ("auto")
+    #: How the data columns are read:
+    #: one column per line ("wide") or detected ("auto")
     dataset_type: str | None = Field(
         default=None,
         alias="datasetType",
@@ -465,17 +469,17 @@ class MultipleLineChart(
     # Vertical axis
     #
 
-    #: Where the numbers of the vertical axis go: outside the plot, inside it
-    #: (above the grid lines), off (hidden) or auto (outside when there is room,
-    #: inside on narrow screens)
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="inside",
         alias="y-grid-labels",
         description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: Which side the numbers of the vertical axis are on: left or right. The
-    #: right suits charts where the latest values matter most
+    #: Which side the numbers of the vertical axis are on:
+    #: left or right. The right suits charts where the latest values matter most
     y_grid_label_align: GridLabelAlign | str = Field(
         default="left",
         alias="y-grid-label-align",
@@ -500,8 +504,8 @@ class MultipleLineChart(
     # Lines
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",

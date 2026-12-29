@@ -86,8 +86,8 @@ class BulletBarChart(
     # Labels
     #
 
-    #: Where category labels line up: left (at the edge of the chart) or right
-    #: (next to the bars)
+    #: Where category labels line up:
+    #: left (at the edge of the chart) or right (next to the bars)
     label_alignment: Literal["left", "right"] = Field(
         default="left",
         alias="label-alignment",
@@ -147,8 +147,9 @@ class BulletBarChart(
         description="Whether to swap labels and values. Not saved unless set.",
     )
 
-    #: Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or
-    #: circle. With off, the codes stay as text. Use ReplaceFlagsType or the text
+    #: Turns country codes such as
+    #: :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as
+    #: text. Use ReplaceFlagsType or the text
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
         alias="replace-flags",
@@ -210,8 +211,8 @@ class BulletBarChart(
         description="Number format for the horizontal grid labels. When not set, Datawrapper formats them automatically.",
     )
 
-    #: Where the numbers of the value axis go: top (above the plot) or bottom
-    #: (below it)
+    #: Where the numbers of the value axis go:
+    #: top (above the plot) or bottom (below it)
     tick_position: Literal["top", "bottom"] = Field(
         default="top",
         alias="tick-position",
@@ -222,15 +223,16 @@ class BulletBarChart(
     # Appearance
     #
 
-    #: The color of the outer bar: a palette number or a color such as #c71e1d
+    #: The color of the outer bar:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
         description="The color of the outer bar: a palette number or a color such as #c71e1d",
     )
 
-    #: The color of the inner bar, which shows the second value: a palette number
-    #: or a color such as #c71e1d
+    #: The color of the inner bar, which shows the second value:
+    #: a palette number or a color such as #c71e1d
     base_color2: str | int = Field(
         default=1,
         alias="base-color2",

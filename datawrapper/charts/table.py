@@ -1856,7 +1856,8 @@ class TableLegend(ColorLegend):
     #: Datawrapper's default for each setting that changes nothing visible
     _UNDRAWN: ClassVar[JsonObject] = {"interactive": False, "showTitle": True}
 
-    #: Where the legend sits: above or below the table
+    #: Where the legend sits:
+    #: above or below the table
     position: LegendPosition | None = Field(
         default=None, description="Where the legend sits: above or below the table"
     )
@@ -2033,7 +2034,8 @@ class TableColumn(BaseModel):
         default=None, description="auto, left, center or right"
     )
 
-    #: Where text sits in the cell: top, middle or bottom
+    #: Where text sits in the cell:
+    #: top, middle or bottom
     alignment_vertical: VerticalAlignment | None = Field(
         default=None, description="Where text sits in the cell: top, middle or bottom"
     )

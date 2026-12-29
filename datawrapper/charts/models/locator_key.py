@@ -97,7 +97,8 @@ class LocatorKeyItem(MarkerPart):
     )
     #: The label (HTML allowed)
     text: str | None = Field(default=None, description="The label (HTML allowed)")
-    #: The color of the symbol: one color, or a list for icons with several
+    #: The color of the symbol:
+    #: one color, or a list for icons with several
     color: JsonValue = Field(
         default=None,
         description="The color of the symbol: one color, or a list for icons with several",

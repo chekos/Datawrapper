@@ -69,17 +69,17 @@ class AreaChart(
         description="The type of datawrapper chart to create",
     )
 
-    #: Where the numbers of the vertical axis go: outside the plot, inside it
-    #: (above the grid lines), off (hidden) or auto (outside when there is room,
-    #: inside on narrow screens)
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="auto",
         alias="y-grid-labels",
         description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: Which side the numbers of the vertical axis are on: left or right. The
-    #: right suits charts where the latest values matter most
+    #: Which side the numbers of the vertical axis are on:
+    #: left or right. The right suits charts where the latest values matter most
     y_grid_label_align: GridLabelAlign | str = Field(
         default="left",
         alias="y-grid-label-align",
@@ -90,8 +90,8 @@ class AreaChart(
     # Customize areas
     #
 
-    #: The color of everything without a color of its own: a palette number or a
-    #: color such as #c71e1d
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -111,8 +111,9 @@ class AreaChart(
         description="The interpolation method to use when drawing lines",
     )
 
-    #: The order of stacked areas, from the bottom: keep (as in the data), asc
-    #: (smallest at the bottom) or desc (largest at the bottom)
+    #: The order of stacked areas, from the bottom:
+    #: keep (as in the data), asc (smallest at the bottom) or desc (largest at the
+    #: bottom)
     sort_areas: Literal["keep", "asc", "desc"] = Field(
         default="keep",
         alias="sort-areas",

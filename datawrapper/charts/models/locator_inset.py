@@ -88,7 +88,8 @@ class InsetBoundary(MarkerPart):
     type: str | None = Field(
         default=None, description="The kind of boundary, such as administrative"
     )
-    #: OpenStreetMap's level: 2 for a country, 4 for a state
+    #: OpenStreetMap's level:
+    #: 2 for a country, 4 for a state
     admin_level: float | None = Field(
         default=None,
         description="OpenStreetMap's level: 2 for a country, 4 for a state",
@@ -236,8 +237,9 @@ class LocatorInset(SavedSection):
         default=None,
         description="The region a boundary inset outlines, as chosen in the editor",
     )
-    #: The shape to outline: a ``CustomBasemap``, a dictionary or a file path.
-    #: It is uploaded, and not read back from Datawrapper
+    #: The shape to outline:
+    #: a ``CustomBasemap``, a dictionary or a file path. It is uploaded, and not read
+    #: back from Datawrapper
     outline: CustomBasemap | None = Field(
         default=None,
         description="The shape to outline: a CustomBasemap, a dictionary or a file path. It is uploaded, and not read back from Datawrapper",

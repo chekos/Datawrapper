@@ -99,7 +99,8 @@ class RangePlot(
     # Customize ranges
     #
 
-    #: The color of the start dots: a palette number or a color such as #c71e1d
+    #: The color of the start dots:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -176,16 +177,18 @@ class RangePlot(
         description="Whether to show the color key",
     )
 
-    #: How the chart explains its dots: colorKey (a separate color key) or
-    #: labelFirstRange (names written on the first row)
+    #: How the chart explains its dots:
+    #: colorKey (a separate color key) or labelFirstRange (names written on the first
+    #: row)
     legend_type: str = Field(
         default="labelFirstRange",
         alias="legendType",
         description="How the chart explains its dots: colorKey (a separate color key) or labelFirstRange (names written on the first row)",
     )
 
-    #: Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or
-    #: circle. With off, the codes stay as text. Use ReplaceFlagsType or the text
+    #: Turns country codes such as
+    #: :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as
+    #: text. Use ReplaceFlagsType or the text
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
         alias="replace-flags",
@@ -238,9 +241,9 @@ class RangePlot(
         description="The number format of percentage-change labels, such as 0.[0]%. Used when range_value_labels is change",
     )
 
-    #: Which numbers to show when show_value_labels is on: start, end, both, diff
-    #: (the difference) or change (the percentage change). diff and change do not
-    #: work with dates
+    #: Which numbers to show when show_value_labels is on:
+    #: start, end, both, diff (the difference) or change (the percentage change).
+    #: diff and change do not work with dates
     range_value_labels: str = Field(
         default="start",
         alias="range-value-labels",
@@ -254,8 +257,9 @@ class RangePlot(
         description="The date format used for the labels. Use DateFormat enum for common formats or provide custom format strings.",
     )
 
-    #: Where category labels line up: left (at the edge of the chart), right (next
-    #: to the plot) or direct (next to each range)
+    #: Where category labels line up:
+    #: left (at the edge of the chart), right (next to the plot) or direct (next to
+    #: each range)
     label_alignment: Literal["left", "right", "direct"] = Field(
         default="left",
         alias="label-alignment",
@@ -296,8 +300,9 @@ class RangePlot(
         description="Where to draw grid lines on the value axis, as a list of numbers such as [0, 50, 100]. When empty, Datawrapper picks them",
     )
 
-    #: Where the numbers of the value axis go: top (above the plot) or bottom
-    #: (below it). Ignored when legend_type is labelFirstRange
+    #: Where the numbers of the value axis go:
+    #: top (above the plot) or bottom (below it). Ignored when legend_type is
+    #: labelFirstRange
     tick_position: Literal["top", "bottom"] = Field(
         default="bottom",
         alias="tick-position",
@@ -376,8 +381,9 @@ class RangePlot(
             for item in v or []
         ]
 
-    #: How the value axis is fitted: nice (rounded to tidy numbers), data (exactly
-    #: the lowest and highest values) or custom (the numbers in custom_range)
+    #: How the value axis is fitted:
+    #: nice (rounded to tidy numbers), data (exactly the lowest and highest values)
+    #: or custom (the numbers in custom_range)
     range_extent: Literal["nice", "custom", "data"] = Field(
         default="nice",
         alias="range-extent",

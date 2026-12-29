@@ -430,7 +430,8 @@ class PointMarker(DetailedMarker):
         le=90,
         description="The place's latitude, in degrees north of the equator",
     )
-    #: The shape drawn at the place: a built-in name or a MarkerIcon
+    #: The shape drawn at the place:
+    #: a built-in name or a MarkerIcon
     icon: MarkerIcon | str | None = Field(
         default=None,
         description="The shape drawn at the place: a built-in name or a MarkerIcon",

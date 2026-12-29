@@ -181,7 +181,8 @@ class DualAxisChart(
         },
     )
 
-    #: False: the type's definition has ``supportsFitHeight``, so its height is fixed.
+    #: False:
+    #: the type's definition has ``supportsFitHeight``, so its height is fixed.
     sizes_own_height: ClassVar[bool] = False
 
     #: The type of datawrapper chart to create
@@ -214,8 +215,8 @@ class DualAxisChart(
         description="How the columns of one axis (the one named by other_mark_axis) are drawn: column, line or area. In the samples the columns of the other axis are the ones set up as lines in `lines`.",
     )
 
-    #: Which axis the columns drawn as other_mark_type belong to: y (left) or y2
-    #: (right)
+    #: Which axis the columns drawn as other_mark_type belong to:
+    #: y (left) or y2 (right)
     other_mark_axis: Literal["y", "y2"] | str = Field(
         default="y",
         alias="otherMarkAxis",
@@ -315,8 +316,8 @@ class DualAxisChart(
     # Colors
     #
 
-    #: The color of everything on the left axis without a color of its own: a
-    #: palette number or a color such as #c71e1d
+    #: The color of everything on the left axis without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
@@ -358,10 +359,10 @@ class DualAxisChart(
         description="Whether to show the color key",
     )
 
-    #: How the color key is laid out: horizontal (left axis names on the left,
-    #: right axis names on the right), vertical (one line for each axis) or
-    #: combined (all on one line). It does nothing when every column is on the
-    #: same axis
+    #: How the color key is laid out:
+    #: horizontal (left axis names on the left, right axis names on the right),
+    #: vertical (one line for each axis) or combined (all on one line). It does
+    #: nothing when every column is on the same axis
     legend_split: str = Field(
         default="horizontal",
         alias="legendSplit",
@@ -471,18 +472,18 @@ class DualAxisChart(
         description="Format string for the right axis grid labels. Left out unless set.",
     )
 
-    #: Where the numbers of the vertical axis go: outside the plot, inside it
-    #: (above the grid lines), off (hidden) or auto (outside when there is room,
-    #: inside on narrow screens)
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="auto",
         alias="y-grid-labels",
         description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: Where the numbers of the right axis go: outside the plot, inside it (above
-    #: the grid lines), off (hidden) or auto (outside when there is room, inside
-    #: on narrow screens)
+    #: Where the numbers of the right axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y2_grid_labels: GridLabelPosition | str = Field(
         default="auto",
         alias="y2-grid-labels",
@@ -500,8 +501,8 @@ class DualAxisChart(
     # Height
     #
 
-    #: How the height of the plot is set: fixed (a number of pixels) or ratio (a
-    #: share of the chart's width)
+    #: How the height of the plot is set:
+    #: fixed (a number of pixels) or ratio (a share of the chart's width)
     plot_height_mode: Literal["fixed", "ratio"] = Field(
         default="fixed",
         alias="plotHeightMode",
