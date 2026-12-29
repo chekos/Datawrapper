@@ -1,4 +1,4 @@
-"""Draw shapes of your own as an uploaded base map.
+"""Draw shapes of your own: an uploaded base map or a locator map's outline.
 
 :class:`CustomBasemap` reads GeoJSON or TopoJSON and turns it into what
 Datawrapper takes. :class:`ShapeUpload` sends the file to a chart, once.
@@ -294,8 +294,8 @@ class CustomBasemap(BaseModel):
     shapes must be polygons, in longitude and latitude. It is saved as TopoJSON
     with every ring turned the way Datawrapper needs, whichever way it ran.
 
-    Give one to ``ChoroplethMap(custom_basemap=...)`` or
-    ``SymbolMap(custom_basemap=...)``.
+    Give one to ``ChoroplethMap(custom_basemap=...)``,
+    ``SymbolMap(custom_basemap=...)`` or ``LocatorInset(outline=...)``.
 
     Args:
         source: A GeoJSON or TopoJSON dictionary, or the path of a file.
@@ -682,6 +682,32 @@ class CustomBasemap(BaseModel):
         """
         return self._encode(self.topology)
 
+    def to_outline_bytes(self) -> bytes:
+        """Give the outline file of a locator map's inset.
+
+        Every polygon is merged into one shape, named ``geom``.
+
+        Returns:
+            The TopoJSON as UTF-8.
+
+        Examples:
+            >>> b'"geom"' in shapes.to_outline_bytes()  # doctest: +SKIP
+            True
+        """
+        arcs: list[list[Position]] = []
+        parts = []
+        for polygon in self.polygons():
+            part = []
+            for ring in polygon:
+                part.append([len(arcs)])
+                arcs.append(ring)
+            parts.append(part)
+        shape = {"type": "MultiPolygon", "arcs": parts}
+        collection = {"type": "GeometryCollection", "geometries": [shape]}
+        return self._encode(
+            {"type": "Topology", "objects": {"geom": collection}, "arcs": arcs}
+        )
+
     @staticmethod
     def _encode(topology: object) -> bytes:
         """Write JSON as compact UTF-8.
@@ -704,7 +730,7 @@ class ShapeUpload:
     """Sends one file of shapes to a chart, only when it is new.
 
     Attributes:
-        suffix: The kind of file, such as ``"map"``.
+        suffix: ``"map"`` for a base map or ``"minimap"`` for an inset outline.
         sent: The chart and the file last sent, or ``None``.
 
     Examples:

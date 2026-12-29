@@ -34,6 +34,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   with your shapes without using the network. `basemap_key` is now a setting of `SymbolMap` too.
   Thanks to Claus Hesseling (chesselingfm), whose pull request #500 started this work.
 
+- Maps: a locator map's inset can outline a region. `LocatorInset(outline=...)` takes GeoJSON or
+  TopoJSON polygons, uploads them when the map is saved and works out `bounds` (#885).
+
 - Maps: a new `ChoroplethMap` class for Datawrapper choropleth maps (`d3-maps-choropleth`),
   building on ideas from Claus Hesseling in pull request #500. It
   sets the base map and its kind of key, the key, value, label and pattern columns, tooltips,

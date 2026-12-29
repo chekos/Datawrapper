@@ -1,4 +1,4 @@
-"""Tests for custom base maps."""
+"""Tests for custom base maps and the outline of a locator map's inset."""
 
 import json
 from pathlib import Path
@@ -343,3 +343,70 @@ def test_a_loaded_map_leaves_its_file_alone() -> None:
     assert chart.basemap_key == "name"
     client.put.assert_not_called()
     client.get.assert_not_called()
+
+
+def test_an_outline_sets_the_inset_and_bounds() -> None:
+    """The kind, the switch and the rectangle are worked out."""
+    inset = dw.LocatorInset(outline=geojson(COUNTERCLOCKWISE, name="Square"))
+
+    section: dict = {}
+    inset.write(section)
+
+    assert section["opt"] == "boundary"
+    assert section["enabled"] is True
+    assert section["bounds"]["bbox2"] == [0, 0, 10, 10]
+    assert section["bounds"]["name"] == "Square"
+    assert json.loads(section["bounds"]["bbox"]) == {
+        "type": "Polygon",
+        "coordinates": [[[0, 0], [0, 10], [10, 10], [10, 0], [0, 0]]],
+    }
+
+
+def test_an_outline_is_not_for_a_globe() -> None:
+    """A kind that cannot draw it is refused."""
+    with pytest.raises(ValueError, match="boundary"):
+        dw.LocatorInset(kind="globe", outline=geojson(COUNTERCLOCKWISE))
+
+
+def test_a_locator_map_uploads_its_outline_once() -> None:
+    """The outline is one merged shape named geom, sent after create()."""
+    client = client_mock()
+    shapes = {
+        "type": "MultiPolygon",
+        "coordinates": [[COUNTERCLOCKWISE, HOLE], [COUNTERCLOCKWISE]],
+    }
+    chart = dw.LocatorMap(inset=dw.LocatorInset(outline=shapes))
+    chart._client = client
+
+    chart.create()
+    chart.update()
+
+    [(url, body, headers, dump)] = upload_calls(client)
+    assert url == f"{CHARTS}/abc12/assets/abc12.minimap.json"
+    assert headers == {"content-type": "application/json"}
+    assert dump is False
+    assert json.loads(body) == {
+        "type": "Topology",
+        "objects": {
+            "geom": {
+                "type": "GeometryCollection",
+                "geometries": [{"type": "MultiPolygon", "arcs": [[[0], [1]], [[2]]]}],
+            }
+        },
+        "arcs": [CLOCKWISE, HOLE[::-1], CLOCKWISE],
+    }
+
+
+def test_a_failed_outline_upload_is_tried_again() -> None:
+    """update() sends the outline after create() could not."""
+    client = client_mock()
+    client.put.side_effect = [failure(), True, True]
+    chart = dw.LocatorMap(inset=dw.LocatorInset(outline=geojson(COUNTERCLOCKWISE)))
+    chart._client = client
+
+    with pytest.raises(FailedRequestError):
+        chart.create()
+    chart.update()
+
+    urls = [call[0] for call in upload_calls(client)]
+    assert urls == [f"{CHARTS}/abc12/assets/abc12.minimap.json"] * 2
