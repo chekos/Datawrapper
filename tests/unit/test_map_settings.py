@@ -170,7 +170,11 @@ def test_removing_the_middle_of_a_loaded_scale_empties_it() -> None:
     chart = loaded(dw.ChoroplethMap, settings)
     assert chart.color_scale is not None
     chart.color_scale.range_center = None
-    assert sent(chart)["colorscale"] == {"mode": "continuous", "rangeCenter": ""}
+    for _ in range(2):
+        assert sent(chart)["colorscale"] == {
+            "mode": "continuous",
+            "rangeCenter": "",
+        }
 
 
 def test_removing_the_mode_of_a_loaded_scale_makes_it_smooth() -> None:
@@ -179,7 +183,11 @@ def test_removing_the_mode_of_a_loaded_scale_makes_it_smooth() -> None:
     chart = loaded(dw.ChoroplethMap, settings)
     assert chart.color_scale is not None
     chart.color_scale.mode = None
-    assert sent(chart)["colorscale"] == {"mode": "continuous", "rangeCenter": ""}
+    for _ in range(2):
+        assert sent(chart)["colorscale"] == {
+            "mode": "continuous",
+            "rangeCenter": "",
+        }
 
 
 def test_removing_a_whole_stepped_scale_makes_it_smooth() -> None:
@@ -187,7 +195,28 @@ def test_removing_a_whole_stepped_scale_makes_it_smooth() -> None:
     settings = {**OLD_KEY, "colorscale": {"mode": "discrete", "rangeCenter": "5"}}
     chart = loaded(dw.ChoroplethMap, settings)
     chart.color_scale = None
-    assert sent(chart)["colorscale"] == {"mode": "continuous", "rangeCenter": ""}
+    for _ in range(2):
+        assert sent(chart)["colorscale"] == {
+            "mode": "continuous",
+            "rangeCenter": "",
+        }
+
+
+@pytest.mark.parametrize("scale", [None, dw.MapColorScale(range_min=1)])
+def test_a_stepped_scale_given_as_metadata_stays_stepped(scale) -> None:
+    """It was never in a field, so no field removed it."""
+    stepped = {"mode": "discrete", "rangeCenter": "5"}
+    key = {"labels": "custom", "customLabels": list("abcde")}
+    chart = dw.ChoroplethMap(
+        metadata={"visualize": {"colorscale": stepped, "legends": {"color": key}}},
+        color_scale=scale,
+        color_legend=dw.MapColorLegend(title="Rate"),
+    )
+    chart.chart_id = "abc12"
+    chart._note_written_settings()
+    for _ in range(2):
+        written = sent(chart)["colorscale"]
+        assert (written["mode"], written["rangeCenter"]) == ("discrete", "5")
 
 
 #

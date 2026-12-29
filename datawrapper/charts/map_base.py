@@ -26,7 +26,7 @@ from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 
 from .base import BaseChart
-from .models.colors import FROM_DATAWRAPPER, ColorScaleMode, read_number
+from .models.colors import FROM_DATAWRAPPER, read_number
 from .models.custom_basemap import CustomBasemap, ShapeUpload
 from .models.kept_settings import (
     KeptSetting,
@@ -248,6 +248,9 @@ class MapBase(BaseChart):
 
     #: Set while noting what the fields write, when nothing is checked
     _noting: bool = PrivateAttr(default=False)
+
+    #: The mode and middle value of a color scale read from Datawrapper
+    _scale_as_read: tuple[str | None, float | None] = PrivateAttr(default=(None, None))
 
     #: Whether ``show_labels`` holds what was read, and not the user's own choice
     _show_labels_as_read: bool = PrivateAttr(default=False)
@@ -835,6 +838,10 @@ class MapBase(BaseChart):
             self.show_labels is not None
             and read.get_bool("enabled") == self.show_labels
         )
+        # Only a scale read from Datawrapper has a note of its own boundaries.
+        scale = self.color_scale
+        if scale is not None and getattr(scale, "_as_read", None) is not None:
+            self._scale_as_read = (scale.mode, scale.range_center)
         # A legend borrowed from another map is not this map's own, so check it.
         legends = SettingsReader(visualize).section("legends")
         if legends.has("color") and getattr(
@@ -1117,17 +1124,18 @@ class MapBase(BaseChart):
         scale = settings.section("colorscale")
         key = settings.section("legends").section("color")
         given = self.color_scale
-        # What a map was read with is still in the settings after it was removed.
-        was_read = given is not None or self._saved_settings is not None
+        # What the scale was read with is still in the settings after it was removed.
+        # Settings that came another way, such as ``metadata``, were never removed.
+        mode_read, middle_read = self._scale_as_read
         mode_removed = (
-            was_read
+            mode_read is not None
+            and scale.get_str("mode") == mode_read
             and (given is None or given.mode is None)
-            and scale.get_str("mode") in get_args(ColorScaleMode)
         )
         middle_removed = (
-            was_read
+            middle_read is not None
+            and read_number(scale, "rangeCenter") == middle_read
             and (given is None or given.range_center is None)
-            and read_number(scale, "rangeCenter") is not None
         )
         if (
             (scale.get_str("mode") == "discrete" and not mode_removed)
