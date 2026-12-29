@@ -19,7 +19,7 @@ How the suite is laid out and why. The day-to-day rules are in
   `tests/unit/test_ratchets.py` holds limits that may only go down, including the count of
   `Any` type hints in `datawrapper/charts` (exact match: lower the pinned number
   when you remove one). See "Checks
-  every chart class must pass" in `docs/user-guide/design-notes.md`.
+  every chart class must pass" in `docs/agents/design-notes.md`.
 - Every test starts without `DATAWRAPPER_ACCESS_TOKEN`. Only `api` tests keep it.
 
 ## Practical broken-behavior evidence
@@ -97,7 +97,7 @@ The scripts named `live_*.py` in `scripts/` ask the real Datawrapper service que
 - `scripts/live_check_settings.py CASES.json --yes`: `SAME` or `CHANGES` for each case (example: `scripts/examples/live_cases_example.json`).
 - `scripts/live_check_defaults.py ClassName --yes`: library defaults against Datawrapper's own, with the settings that differ.
 
-Evidence rule: add a setting only if a sample uses it or a live render shows it changes the picture. Budget rules: reuse one chart, stop at the first 402, and clean up strays. See "Live checks" in `docs/user-guide/design-notes.md`.
+Evidence rule: add a setting only if a sample uses it or a live render shows it changes the picture. Budget rules: reuse one chart, stop at the first 402, and clean up strays. See `docs/agents/live-checks.md`.
 
 `scripts/local_render.py CASES.json` is not a live check: it needs no token or credits. It borrows the drawing code from a public published chart, draws each case in a headless Chrome on your computer and prints `SAME` or `CHANGES` (examples: `scripts/examples/local_cases_table.json` and `local_cases_map.json`; `--png-dir` saves pictures; `--help` for the rest). It needs Chrome and the network, so it never runs in CI. It compares the drawn HTML, and for maps a screenshot as well (maps are painted on a canvas, so a color change does not show in the HTML). Tables and choropleth maps have a default chart to borrow from (pass `--embed-chart` for other types, or for a map with another base map than `us-states`). Map case files name the data columns with `axes` and `column_format`. Use it for a first look, then confirm with a live check. A case file written for `live_check_settings.py` works here; the reverse is not always true, because the live script needs a `baseline` value for every key a case sets and ignores `compare_with`, `axes` and `column_format`.
 

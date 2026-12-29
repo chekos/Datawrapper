@@ -100,7 +100,5 @@ hidden:
 caption: Project
 ---
 user-guide/contributing.md
-user-guide/design-notes.md
-user-guide/new-chart-types.md
 changelog.md
 ```

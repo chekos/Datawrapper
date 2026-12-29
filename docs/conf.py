@@ -31,7 +31,7 @@ version = datawrapper.__version__
 release = datawrapper.__version__
 
 language = "en"
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["agents", "_build", "Thumbs.db", ".DS_Store"]
 
 pygments_style = "sphinx"
 
