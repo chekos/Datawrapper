@@ -4,7 +4,7 @@ Grouped panels compare the hours Americans spent alone and with others, by type 
 
 Original: https://datawrapper.dwcdn.net/Aax9W/
 Shows: grouping, custom colors, notes
-Differs: the original fades the 2019 bars and sets 2020 in bold, which this library cannot yet do for split bars.
+Differs: The original fades the 2019 bars and sets 2020 in bold, which this library cannot yet do for split bars.
 """
 
 import pandas as pd
