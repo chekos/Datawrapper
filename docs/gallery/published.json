@@ -13,9 +13,9 @@
   },
   "area/population": {
     "id": "c2LkU",
-    "version": 1,
-    "fingerprint": "0d6f-8bd0-8ba0",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "f916-9323-b11d",
+    "out_of_date": false
   },
   "area/tate": {
     "id": "MPFZc",
@@ -391,9 +391,9 @@
   },
   "multiple_line/bike-sales": {
     "id": "HUSuF",
-    "version": 2,
-    "fingerprint": "4c75-92d5-9ec1",
-    "out_of_date": true
+    "version": 3,
+    "fingerprint": "6f9a-2bfd-fc1a",
+    "out_of_date": false
   },
   "multiple_line/food-prices": {
     "id": "o29AN",
