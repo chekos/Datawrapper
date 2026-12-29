@@ -4,56 +4,48 @@ A pie chart cuts one circle into a slice for each row of your data, so you can s
 
 ## A simple example
 
-The block below shows how three parties split the seats in a council. The first column names the slices and the number column sets how big each one is. With `show_percent` on, the numbers are drawn as shares of the whole. The detailed example and "Key settings" below show what else you can change.
+This chart shows how Iowa voted in the 2024 presidential election. Each row is one slice, and `show_percent` turns the vote counts into shares of the whole and `color_category` picks the colors.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Candidate": ["Donald Trump", "Kamala Harris", "Everyone else"],
+        "Votes": [927019, 707278, 29209],
+    }
+)
+
 chart = dw.PieChart(
-    title="Seats on the town council",
-    data=pd.DataFrame(
-        {
-            "Party": ["Greens", "Reds", "Blues"],
-            "Seats": [48, 31, 12],
-        }
-    ),
+    title="Donald Trump won more than half of Iowa's vote in 2024",
+    intro="Share of votes for president",
+    source_name="Clerk of the U.S. House of Representatives",
+    data=df,
     show_percent=True,
+    color_category={"Donald Trump": "#c71e1d", "Kamala Harris": "#15607a"},
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="Seats on the town council" aria-label="Pie Chart" id="datawrapper-chart-WxIa2" src="https://datawrapper.dwcdn.net/WxIa2/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Donald Trump won more than half of Iowa's vote in 2024" aria-label="Pie Chart" id="datawrapper-chart-WxIa2" src="https://datawrapper.dwcdn.net/WxIa2/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-A pie chart shows one number column as slices of a whole. This example recreates [a pie chart published by Datawrapper](https://datawrapper.dwcdn.net/oMYwQ/7/) about how land in Germany is used. It gives each kind of land its own color, puts the color key on the right with the number beside each name, and leaves the slice names off the pie itself.
+The gallery has more pie charts, each with its code.
 
-```{gallery-example} pie/land-use-germany
+```{gallery-strip} PieChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per slice. The first column holds the names of the slices. A pie draws one number column. By default Datawrapper picks the first one, and `slices_column` picks another. The numbers do not need to add up to 100: use `show_percent` to turn them into shares of the whole. Datawrapper's pie chart has no annotations.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.PieChart(
-    title="Which way did you vote?",
-    data=pd.DataFrame(
-        {
-            "Answer": ["Yes", "No", "Not sure"],
-            "Votes": [310, 240, 50],
-            "Last year": [280, 260, 60],
-        }
-    ),
-    slices_column="Last year",
-)
-```
+In the example above, `Candidate` names the slices and `Votes` sets their sizes.
 
 ## Key settings
 
@@ -74,6 +66,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `group_num_slices` | How many slices to show before the smallest are grouped into one. `group_text` names the grouped slice. `group_color` sets its color (a hex color, not saved unless set). It shows only when the slice colors come from a color map (`color_category` with `color_by_column=True`). | `5` |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.PieChart

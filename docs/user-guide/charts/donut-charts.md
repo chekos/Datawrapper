@@ -4,20 +4,24 @@ A donut chart cuts one ring into a slice for each row of the data, so you can se
 
 ## A simple example
 
-The block below splits one town's electricity supply by source. The slices are drawn from the biggest to the smallest, `show_percent` prints each share as a percent and `center_label` prints the total in the hole. The detailed example and "Key settings" below show what else you can change.
+This chart shows how much of Iowa's population lives in its three largest counties. Each row is one slice, `show_percent` turns the numbers into shares, and `center_label` prints the total in the hole.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "County": ["Polk", "Linn", "Scott", "The other 96"],
+        "Population": [516185, 231762, 175601, 2317940],
+    }
+)
+
 chart = dw.DonutChart(
-    title="Where the town's electricity comes from",
-    data=pd.DataFrame(
-        {
-            "Source": ["Wind", "Solar", "Gas", "Coal"],
-            "Share": [40, 25, 20, 15],
-        }
-    ),
+    title="More than a quarter of Iowans live in three counties",
+    intro="Share of the state's population, 2024",
+    source_name="U.S. Census Bureau",
+    data=df,
     show_percent=True,
     center_label=True,
 )
@@ -26,89 +30,22 @@ chart.create()
 
 The chart this code makes:
 
-<iframe title="Where the town's electricity comes from" aria-label="Donut Chart" id="datawrapper-chart-YQAj0" src="https://datawrapper.dwcdn.net/YQAj0/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="More than a quarter of Iowans live in three counties" aria-label="Donut Chart" id="datawrapper-chart-YQAj0" src="https://datawrapper.dwcdn.net/YQAj0/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-A donut chart gives each row of the data one slice. This example is drawn from [Datawrapper's pie and donut chart examples](https://www.datawrapper.de/docs/examples-of-datawrapper-pie-donut-charts). It shows how land is used in Germany: it picks a color for each kind of land, makes the hole a little smaller, shows each share as a percent, moves the color key to the right with the values in it, and prints the total in the hole.
+The gallery has more donut charts, each with its code.
 
-<iframe title="Land use in Germany" aria-label="Donut Chart" id="datawrapper-chart-ibefU" src="https://datawrapper.dwcdn.net/ibefU/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-# Square kilometers
-df = pd.DataFrame(
-    {
-        "Kind of land": [
-            "Housing & traffic",
-            "Other land",
-            "Agriculture",
-            "Forest",
-            "Water",
-        ],
-        "square km": [49254, 11300, 182637, 106170, 8219],
-    }
-)
-
-chart = dw.DonutChart(
-    # Chart title
-    title="Land use in Germany",
-    # Introductory text
-    intro="How are the 357,580 km² used that cover the territory of Germany?",
-    # Data source attribution
-    source_name="Umweltbundesamt",
-    source_url="https://www.umweltbundesamt.de/daten/flaeche-boden-land-oekosysteme/flaeche/struktur-der-flaechennutzung#textpart-1",
-    # Data from pandas DataFrame
-    data=df,
-    # One color for each kind of land, taken from the color map
-    color_by_column=True,
-    color_category={
-        "Housing & traffic": "#bf9988",
-        "Other land": "#989898",
-        "Agriculture": "#97cb7c",
-        "Forest": "#468340",
-        "Water": "#62a0bd",
-    },
-    # A smaller hole and a bigger ring
-    donut_hole_size=45,
-    size_with_inside_labels=85,
-    # Show each share as a percent
-    show_percent=True,
-    # Put the color key to the right of the donut, with the values in it
-    color_key_position="right",
-    color_key_values=True,
-    # Print the total in the hole
-    center_label=True,
-    center_label_total_text="Total",
-    # Join everything past the fifth slice into one called "Other"
-    group_num_slices=5,
-    group_text="Other",
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-strip} DonutChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per slice. The first column holds the names of the slices and the second column holds their sizes, as numbers. Datawrapper works out each share of the whole itself. Rows past the fifth biggest are joined into one slice (change this with `group_num_slices`).
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.DonutChart(
-    title="Votes by party",
-    data=pd.DataFrame(
-        {
-            "Party": ["Red", "Blue", "Green"],
-            "Votes": [5200, 4100, 900],
-        }
-    ),
-)
-```
+In the example above, `County` names the slices and `Population` sets their sizes.
 
 ## Key settings
 
@@ -131,6 +68,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `color_category` | A color for each slice, by name. Set `color_by_column=True` with it so the colors are used. `category_labels` renames slices in the color key. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.DonutChart

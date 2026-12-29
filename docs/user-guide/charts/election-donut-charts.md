@@ -8,63 +8,47 @@ This class was built from only two published examples. Datawrapper shows only tw
 
 ## A simple example
 
-The block below shows how a small council's 12 seats were split between three parties. Each party gets its own color. The detailed example and "Key settings" below show what else you can change.
+This chart shows how the seats in the Iowa House of Representatives were split after the 2024 election. Each row is one party, and `color_category` gives each party its color.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Party": ["Republicans", "Democrats"],
+        "Seats": [67, 33],
+    }
+)
+
 chart = dw.ElectionDonutChart(
-    title="Seats on the town council, 2026",
-    data=pd.DataFrame(
-        {
-            "Party": ["Greens", "Reform", "Unity"],
-            "Seats": [5, 3, 4],
-        }
-    ),
-    color_category={"Greens": "#47b641", "Reform": "#589fe0", "Unity": "#d62728"},
+    title="Republicans won 67 of the 100 seats in the Iowa House",
+    intro="Seats after the 2024 election",
+    source_name="Iowa Legislature",
+    data=df,
+    color_category={"Republicans": "#c71e1d", "Democrats": "#15607a"},
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="Seats on the town council, 2026" aria-label="Election donut chart" id="datawrapper-chart-WSkbf" src="https://datawrapper.dwcdn.net/WSkbf/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Republicans won 67 of the 100 seats in the Iowa House" aria-label="Election donut chart" id="datawrapper-chart-WSkbf" src="https://datawrapper.dwcdn.net/WSkbf/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example recreates [an election donut published by Datawrapper](https://datawrapper.dwcdn.net/RceFj/1/) showing the seats held by each political group in the European Parliament. It keeps the rows in the order of the data (`sort_values=False`), so the groups sit left to right in the order they are listed, and gives every group its own color.
+The gallery has more election donut charts, each with its code.
 
-```{gallery-example} election_donut/european-parliament-seats
+```{gallery-strip} ElectionDonutChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per party. The first column holds the party names and the next column holds the number of seats each party won. Datawrapper draws the slices in a half circle that adds up to all the seats.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.ElectionDonutChart(
-    title="Seats won",
-    data=pd.DataFrame({"Party": ["Red", "Blue"], "Seats": [60, 40]}),
-)
-```
-
-To leave the party names off the slices:
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.ElectionDonutChart(
-    title="Seats won",
-    data=pd.DataFrame({"Party": ["Red", "Blue"], "Seats": [60, 40]}),
-    color_category={"Red": "#d62728", "Blue": "#589fe0"},
-    label_text_slices=False,
-)
-```
+In the example above, `Party` names the slices and `Seats` sets their sizes. To leave the party names off the slices, set `label_text_slices=False`.
 
 ## Key settings
 
@@ -86,6 +70,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `number_format` | How the numbers are formatted, such as `"0,0.[00]"`. | `"0,0.[00]"` |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.ElectionDonutChart
