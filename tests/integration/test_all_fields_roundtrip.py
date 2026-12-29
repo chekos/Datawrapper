@@ -39,7 +39,13 @@ from datawrapper import (
     MapSizeLegend,
     MapSymbolStroke,
 )
-from datawrapper.charts import AreaChart, ScatterCustomLine
+from datawrapper.charts import (
+    AreaChart,
+    LocatorMap,
+    MapLayers,
+    MapView,
+    ScatterCustomLine,
+)
 from datawrapper.charts.arrow import (
     ArrowRangeAnnotation,
     ArrowTextAnnotation,
@@ -83,6 +89,9 @@ from tests.registry import CLASSES
 
 CHART_CLASSES: list[type[BaseChart]] = CLASSES
 
+# A locator map has markers instead of a table.
+NO_TABLE: set[type[BaseChart]] = {LocatorMap}
+
 DATA = pd.DataFrame({"a": ["x", "y"], "b": [1, 2], "c": [3, 4]})
 
 # Fields that are deliberately not part of what is saved as the chart's
@@ -94,6 +103,7 @@ SKIPPED_FIELDS = {
     "chart_id": "assigned by Datawrapper after the chart is created",
     "raw_metadata": "a copy of the response the chart was read from",
     "forkable": "decided by the account on Datawrapper, not saved from the chart",
+    "markers": "uploaded and downloaded as the marker file, not in the settings",
 }
 
 # Fields that fail today, keyed by (chart class name, field name).
@@ -304,6 +314,12 @@ CLASS_VALUE_OVERRIDES[("SymbolMap", "search")] = MapSearch(
     position="bottom-left",
 )
 CLASS_VALUE_OVERRIDES[("SymbolMap", "symbol_gradient")] = {"domain": [0, 1]}
+CLASS_VALUE_OVERRIDES[("LocatorMap", "view")] = MapView(
+    longitude=10.0, latitude=59.9, zoom=8
+)
+CLASS_VALUE_OVERRIDES[("LocatorMap", "layers")] = MapLayers(roads=False)
+for _name in ("stored_markers", "highlighted_series", "highlighted_values"):
+    CLASS_VALUE_OVERRIDES[("LocatorMap", _name)] = ["a"]
 for _name in ("ChoroplethMap", "SymbolMap"):
     CLASS_VALUE_OVERRIDES[(_name, "uploaded_extent_exclude")] = {"a": True}
 CLASS_VALUE_OVERRIDES[("TableChart", "legend")] = TableLegend(
@@ -564,11 +580,12 @@ def assert_round_trip(chart_class: type[BaseChart], name: str, value: Any) -> No
         name: The field to set.
         value: The value to set it to.
     """
-    chart = chart_class(**{"title": "t", "data": DATA, name: value})
+    data = {} if chart_class in NO_TABLE else {"data": DATA}
+    chart = chart_class(**{"title": "t", **data, name: value})
     expected = getattr(chart, name)
 
     saved = chart.serialize_model()
-    restored = chart_class(**{**chart_class.deserialize_model(saved), "data": DATA})
+    restored = chart_class(**{**chart_class.deserialize_model(saved), **data})
 
     assert _plain(getattr(restored, name)) == _plain(expected)
 

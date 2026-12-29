@@ -1,0 +1,171 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "bbox": [
+                [
+                  6.748818216370154,
+                  45.622104836398734
+                ],
+                [
+                  13.51554377434357,
+                  47.621427014615165
+                ]
+              ],
+              "zoom": 6.13,
+              "pitch": 0,
+              "center": [
+                10.132180995353792,
+                46.63099681921784
+              ],
+              "height": 43,
+              "bearing": 0
+            },
+            "scale": false,
+            "style": "dw-white",
+            "locked": false,
+            "compass": false,
+            "markers": [],
+            "miniMap": {
+              "opt": "globe",
+              "size": 165,
+              "color": "#ffffff",
+              "label": "",
+              "bounds": {
+                "id": -1,
+                "name": "",
+                "label": "",
+                "localname": "",
+                "admin_level": 100
+              },
+              "enabled": true,
+              "position": "bottom-left"
+            },
+            "mapLabel": false,
+            "_last_tab": "publish",
+            "highlight": {
+              "color": "#c71e1d",
+              "region": {
+                "bbox": "{\"type\":\"Polygon\",\"coordinates\":[[[9.47167359100314,47.0484290620715],[9.47167359100314,47.2705809283065],[9.63571422545039,47.2705809283065],[9.63571422545039,47.0484290620715],[9.47167359100314,47.0484290620715]]]}",
+                "name": "Liechtenstein",
+                "bbox2": [
+                  9.47167359100314,
+                  47.0484290620715,
+                  9.63571422545039,
+                  47.2705809283065
+                ],
+                "label": "Liechtenstein",
+                "level": 0,
+                "osm_id": 1155955,
+                "name_de": "Liechtenstein",
+                "name_en": "Liechtenstein",
+                "min_zoom": 6,
+                "land_area": "administrative",
+                "parent_id": 0,
+                "admin_level": 2
+              },
+              "stroke": "#222222",
+              "enabled": false
+            },
+            "scaleUnit": "metric",
+            "visibility": {
+              "green": false,
+              "roads": true,
+              "urban": false,
+              "water": true,
+              "building": true,
+              "mountains": true,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": true
+            },
+            "searchPlace": "",
+            "importMarkers": true,
+            "defaultMapSize": 674,
+            "maxMountainsPitch": 20
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 674,
+            "embed-height": 345,
+            "blocks": {},
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The distance between Liechtenstein and Trento\" aria-label=\"Locator-Karte\" id=\"datawrapper-chart-uWA40\" src=\"https://datawrapper.dwcdn.net/uWA40/3/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"345\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"The distance between Liechtenstein and Trento\" aria-label=\"Locator-Karte\" id=\"datawrapper-chart-uWA40\" src=\"https://datawrapper.dwcdn.net/uWA40/3/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"674\" height=\"345\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:345px\" id=\"datawrapper-vis-uWA40\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/uWA40/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-uWA40\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/uWA40/full.png\" alt=\"The distance between Liechtenstein and Trento (Locator-Karte)\" /></noscript></div>"
+            },
+            "embed-heights": {
+              "100": 470,
+              "200": 420,
+              "300": 370,
+              "400": 370,
+              "500": 345,
+              "700": 345,
+              "800": 345,
+              "900": 345,
+              "1000": 345
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {},
+          "json_error": null
+        },
+        "title": "The distance between Liechtenstein and Trento",
+        "publicId": "uWA40",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "uWA40",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2020-02-05T11:00:51.000Z",
+        "publicVersion": 3,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2020-02-05T10:46:19.000Z",
+        "lastModifiedAt": "2020-02-05T11:29:28.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

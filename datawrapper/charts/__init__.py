@@ -49,6 +49,7 @@ from .grouped_column import (
     GroupedColumnChart,
 )
 from .line import AreaFill, Line, LineChart, LineSymbol, LineValueLabel
+from .locator_map import LocatorMap
 from .models import (
     Annotate,
     ColumnFormat,
@@ -68,6 +69,7 @@ from .models import (
     Visualize,
 )
 from .models.colors import ColorStop
+from .models.locator import MapLayers, MapView
 from .models.maps import (
     MapColorLegend,
     MapColorScale,
@@ -76,6 +78,12 @@ from .models.maps import (
     MapPatternLegend,
     MapPatterns,
     MapPlaceLabel,
+)
+from .models.marker_base import (
+    Marker,
+    MarkerTooltip,
+    MarkerVisibility,
+    OtherMarker,
 )
 from .models.points import PointReport
 from .models.range_annotations import (
@@ -189,6 +197,7 @@ __all__ = (
     "LineSymbol",
     "LineValueLabel",
     "LineWidth",
+    "LocatorMap",
     "Logo",
     "MapArrowStyle",
     "MapClusterTooltip",
@@ -196,6 +205,7 @@ __all__ = (
     "MapColorLegend",
     "MapColorScale",
     "MapInset",
+    "MapLayers",
     "MapPattern",
     "MapPatternLegend",
     "MapPatterns",
@@ -203,6 +213,10 @@ __all__ = (
     "MapSearch",
     "MapSizeLegend",
     "MapSymbolStroke",
+    "MapView",
+    "Marker",
+    "MarkerTooltip",
+    "MarkerVisibility",
     "MiniColumn",
     "MiniLine",
     "MultipleColumnChart",
@@ -220,6 +234,7 @@ __all__ = (
     "MultiplePieChart",
     "NumberDivisor",
     "NumberFormat",
+    "OtherMarker",
     "PieChart",
     "PlotHeightMode",
     "PointReport",

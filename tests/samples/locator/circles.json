@@ -1,0 +1,161 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": true
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "bbox": [
+                13.409277867944295,
+                52.508627396589816,
+                13.430354353001206,
+                52.51555309794455
+              ],
+              "zoom": 14.23,
+              "pitch": 0,
+              "center": [
+                13.419816110472311,
+                52.51209038370109
+              ],
+              "height": 54,
+              "bearing": 0
+            },
+            "scale": true,
+            "style": "dw-white",
+            "locked": false,
+            "upload": {
+              "maxSize": 2000000,
+              "maxMarkers": 100
+            },
+            "compass": true,
+            "markers": [],
+            "miniMap": {
+              "opt": "boundary",
+              "size": 165,
+              "label": "",
+              "bounds": {
+                "bbox": [
+                  13.0883499783011,
+                  52.3382599733598,
+                  13.761159981621,
+                  52.6755099546788
+                ],
+                "name": "Berlin",
+                "label": "Berlin",
+                "level": 0,
+                "osm_id": 62422,
+                "name_de": "Berlin",
+                "name_en": "Berlin",
+                "min_zoom": 5,
+                "land_area": "",
+                "parent_id": 51477,
+                "admin_level": 4
+              },
+              "enabled": true,
+              "offsetX": 8,
+              "offsetY": 17,
+              "position": "bottom-right"
+            },
+            "mapLabel": false,
+            "_last_tab": "design",
+            "scaleUnit": "metric",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": true,
+              "water": true,
+              "building": true,
+              "mountains": false,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": true
+            },
+            "searchPlace": "",
+            "importMarkers": true,
+            "defaultMapSize": 576,
+            "maxMountainsPitch": 20
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 576,
+            "embed-height": 344,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"[ Insert title here ]\" aria-label=\"Locator map\" id=\"datawrapper-chart-ILayA\" src=\"https://datawrapper.dwcdn.net/ILayA/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"344\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"[ Insert title here ]\" aria-label=\"Locator map\" id=\"datawrapper-chart-ILayA\" src=\"https://datawrapper.dwcdn.net/ILayA/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"576\" height=\"344\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:344px\" id=\"datawrapper-vis-ILayA\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/ILayA/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-ILayA\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/ILayA/full.png\" alt=\"Locator map\" /></noscript></div>"
+            },
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "chart-description": ""
+          },
+          "json_error": null
+        },
+        "title": "[ Insert title here ]",
+        "publicId": "ILayA",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "ILayA",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2020-10-14T12:55:41.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2020-10-14T12:43:00.000Z",
+        "lastModifiedAt": "2020-10-14T15:39:38.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

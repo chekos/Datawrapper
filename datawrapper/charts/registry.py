@@ -21,6 +21,7 @@ from .election_donut import ElectionDonutChart
 from .grouped_bar import GroupedBarChart
 from .grouped_column import GroupedColumnChart
 from .line import LineChart
+from .locator_map import LocatorMap
 from .multiple_column import MultipleColumnChart
 from .multiple_donut import MultipleDonutChart
 from .multiple_line import MultipleLineChart
@@ -62,6 +63,7 @@ CHART_CLASSES: dict[str, type[BaseChart]] = {
     "tables": TableChart,
     "d3-maps-choropleth": ChoroplethMap,
     "d3-maps-symbols": SymbolMap,
+    "locator-map": LocatorMap,
 }
 """Maps each Datawrapper chart type to the class that handles it.
 

@@ -37,6 +37,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   settings for which no effect is known. A loaded map keeps each as it was saved until it is
   changed.
 
+- Maps: a new `LocatorMap` class for Datawrapper locator maps (`locator-map`) (#746).
+  `get_chart()` returns it. It sets the view (`MapView`), the look, the projection, the
+  map layers (`MapLayers`), the scale bar, the north arrow and the editor's settings,
+  and keeps a loaded map's markers as they are. The marker file is uploaded only when
+  a marker changed.
+
 - Maps: a new `SymbolMap` class for Datawrapper symbol maps (`d3-maps-symbols`), which puts
   symbols on a base map from latitudes and longitudes (#745). `get_chart()` returns it for symbol
   maps, which used to load as a plain `BaseChart`. It sets the base map, the latitude, longitude,
@@ -559,8 +565,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Loading a locator map with `get_chart()` or `BaseChart.get()` no longer reads its
   markers as a CSV table, which gave an empty table, an error or a very long wait.
-  `chart.data` is now the text of the marker file (JSON), exactly as Datawrapper has
-  it, and `update()` uploads it only if you changed it (#922).
+  With `BaseChart`, `chart.data` is now the text of the marker file (JSON), exactly as
+  Datawrapper has it, and `update()` uploads it only if you changed it (#922).
 
 - `update()` now removes what you take out of a chart you read or saved: an entry in a
   dictionary (such as one color, label or line), a column choice, or a setting set back to

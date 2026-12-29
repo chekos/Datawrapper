@@ -97,8 +97,10 @@ def test_an_unknown_type_fails(capsys):
     assert "Unknown chart type: nope" in capsys.readouterr().err
 
 
-def test_detail_lists_the_new_setting(capsys):
-    # The first type still without a class, whichever that is today.
+def test_detail_lists_the_new_setting(capsys, monkeypatch):
+    # Every type has a class now, so pretend one of them does not.
+    have = {k: v for k, v in tool.registered().items() if k != "d3-maps-symbols"}
+    monkeypatch.setattr(tool, "registered", lambda: have)
     row = tool.uncovered(DEFAULTS, tool.registered())[0]
     assert tool.main(["--type", row.chart_type]) == 0
     out = capsys.readouterr().out

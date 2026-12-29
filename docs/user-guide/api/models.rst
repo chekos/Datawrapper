@@ -586,3 +586,27 @@ For practical workflow guidance, examples, and migration notes, see the
 .. autoclass:: LineValueLabel
    :members:
    :show-inheritance:
+
+.. autoclass:: datawrapper.MapView
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MapLayers
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.Marker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.OtherMarker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerTooltip
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerVisibility
+   :members:
+   :show-inheritance:

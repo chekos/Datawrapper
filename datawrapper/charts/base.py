@@ -887,6 +887,23 @@ class BaseChart(BaseModel):
                 )
 
     @classmethod
+    def _build(cls, settings: InitData, data: object) -> Self:
+        """Make a loaded chart from its settings and its data.
+
+        Args:
+            settings: The field values read from the chart's settings.
+            data: The table or text the chart's data address answered with.
+
+        Returns:
+            The chart.
+
+        Examples:
+            >>> BaseChart._build({"chart_type": "d3-bars"}, []).data
+            []
+        """
+        return cls(**{**settings, "data": data})
+
+    @classmethod
     def get(cls, chart_id: str, access_token: str | None = None) -> Self:
         """Fetch an existing chart from the Datawrapper API.
 
@@ -948,12 +965,8 @@ class BaseChart(BaseModel):
                 f"Failed to fetch chart data from Datawrapper API. Error: {e!s}"
             ) from e
 
-        # Merge the parsed metadata and data
-        metadata_dict = cls.deserialize_model(metadata_response)
-        parsed_data = {**metadata_dict, "data": data}
-
         # Create instance and set chart_id and client
-        instance = cls(**parsed_data)
+        instance = cls._build(cls.deserialize_model(metadata_response), data)
         instance.chart_id = chart_id
         instance._client = client
         instance._note_written_settings()

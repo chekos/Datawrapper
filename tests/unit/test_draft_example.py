@@ -15,11 +15,15 @@ import draft_example  # noqa: E402
 import gallery  # noqa: E402
 from gallery_differences import ExampleDifferences, load_accepted, matches  # noqa: E402
 
-from tests.registry import SAMPLE_CLASSES  # noqa: E402
+from tests.registry import SAMPLE_CLASSES, SAMPLES_DIR  # noqa: E402
 from tests.utils.roundtrip import sample_names  # noqa: E402
 
+# Drafts are written only for samples with a table. A locator map has markers.
 SAMPLES = [
-    f"{folder}/{name}" for folder in SAMPLE_CLASSES for name in sample_names(folder)
+    f"{folder}/{name}"
+    for folder in SAMPLE_CLASSES
+    for name in sample_names(folder)
+    if (SAMPLES_DIR / folder / f"{name}.csv").exists()
 ]
 
 # Settings a draft may save differently from the loaded sample, and why.
@@ -151,6 +155,12 @@ def test_bad_name_gives_one_line(name, tmp_path, capsys):
     error = capsys.readouterr().err
     assert error.count("\n") == 1
     assert "there is no sample" in error
+
+
+def test_a_sample_without_a_table_is_refused(capsys, tmp_path):
+    assert draft_example.main(["locator/belgium"], examples=tmp_path) == 1
+
+    assert "has no table" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(
