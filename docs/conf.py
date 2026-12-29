@@ -25,7 +25,7 @@ source_suffix = [".rst", ".md"]
 master_doc = "index"
 
 project = "Datawrapper"
-copyright = "2023, Sergio Sánchez Zavala"
+copyright = "2023, Sergio Sánchez Zavala and Ben Welsh"
 author = "Sergio Sánchez Zavala"
 
 version = datawrapper.__version__
