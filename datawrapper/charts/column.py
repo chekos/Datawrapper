@@ -81,6 +81,13 @@ class ColumnChart(
         description="The type of datawrapper chart to create",
     )
 
+    #: The column with the values to draw (the first number column when not set)
+    value_column: str | None = Field(
+        default=None,
+        alias="value-column",
+        description="The column with the values to draw. When not set, Datawrapper draws the first column of numbers. Only matters when disable_tabs is on, which it is unless you turn it off.",
+    )
+
     #
     # Vertical axis (Y-axis) - chart-specific fields
     #
@@ -539,6 +546,13 @@ class ColumnChart(
         )
         visualize.update(self._serialize_annotations())
 
+        # Set the drawn column in the axes, keeping Datawrapper's own entries
+        self._merge_axes(
+            model,
+            {"column": self.value_column} if self.value_column else {},
+            modelled=("column",),
+        )
+
         # Return the serialized data
         return model
 
@@ -581,6 +595,7 @@ class ColumnChart(
         init_data.update(
             drop_none(
                 {
+                    "value_column": metadata.section("axes").get_str("column"),
                     "y_grid_labels": y_grid_labels,
                     "y_grid_label_align": y_grid_label_align,
                     # Appearance

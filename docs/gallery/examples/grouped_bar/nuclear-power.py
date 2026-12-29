@@ -16,8 +16,6 @@ df = pd.read_csv(
 )
 # The country column has no name in the file
 df = df.rename(columns={"Unnamed: 0": "Country"})
-# Most working capacity first
-df = df.sort_values("Existing", ascending=False, ignore_index=True)
 
 columns = ["Existing", "Under construction"]
 
@@ -27,6 +25,9 @@ chart = dw.GroupedBarChart(
     source_name="IEA",
     source_url="https://www.iea.org/reports/global-energy-review-2026/technology-nuclear",
     data=df,
+    # Most working capacity first
+    sort_bars=True,
+    sort_by="Existing",
     color_category={"Existing": "#d00058", "Under construction": "#770021"},
     show_color_key=True,
     transformations=dw.Transform(
@@ -41,7 +42,7 @@ chart = dw.GroupedBarChart(
             text="In 2025, work started on ten new reactors, <b>nine of them in China and one in Russia</b>.",
             x=63.8,
             width=34.1,
-            row_index=2,  # China
+            row_index=4,  # China, counting from 0 in the data's own order
             row_offset=-26,
             outline=False,
         ),

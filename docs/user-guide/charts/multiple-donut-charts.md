@@ -112,6 +112,7 @@ These are the settings you are most likely to want. The reference below lists al
 |---|---|---|
 | `donut_hole_size` | How wide the hole is, as a percent of the donut. | `50` |
 | `slice_order` | Order the slices `"descending"`, `"ascending"` or by the `"original"` row order. | `"descending"` |
+| `highlighted_series` | Slices to highlight, as a list of names. The others are faded. | none |
 | `show_percent` | Show values as percents of the whole. | `False` |
 | `group_num_slices` | How many slices to show before the rest are grouped. `group_text` names the grouped slice. `group_color` sets its color (a hex color, not saved unless set). It shows only when the slice colors come from a color map (`color_category` with `color_by_column=True`). | `5` |
 | `base_color`, `color_category` | The first slice color, and a color for each slice name. | `0`, none |

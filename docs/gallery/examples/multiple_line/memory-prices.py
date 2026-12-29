@@ -41,9 +41,9 @@ chart = dw.MultipleLineChart(
     source_url="https://pangoly.com/en/price-trends",
     byline="Elliot Bentley",
     data=df,
+    # The dates are in the last column of the file
+    x_column="date_clean",
     transformations=dw.Transform(
-        # The first column is the x axis, so move the dates (the last one) to the front
-        column_order=[4, 0, 1, 2, 3],
         column_format=[
             dw.ColumnFormat(column=column, number_prepend="$")
             for column in df.columns.drop("date_clean")

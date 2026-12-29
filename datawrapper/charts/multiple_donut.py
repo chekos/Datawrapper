@@ -5,7 +5,13 @@ from pydantic import ConfigDict, Field
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat
 from .models import CategoryLabelsOrderMixin, ColorByColumnMixin
-from .models.settings import InitData, SettingsReader, drop_none, writable_section
+from .models.settings import (
+    InitData,
+    JsonValue,
+    SettingsReader,
+    drop_none,
+    writable_section,
+)
 from .serializers import ColorCategory
 
 
@@ -202,6 +208,13 @@ class MultipleDonutChart(
         description="Whether to stack the color key into a column",
     )
 
+    #: The slices to highlight, by name; the others are faded
+    highlighted_series: list[str] = Field(
+        default_factory=list,
+        alias="highlighted-series",
+        description="The slices to highlight, by name. The others are faded. Not saved unless set.",
+    )
+
     #: Whether the color key shows the values (not written unless set)
     color_key_label_values: bool | None = Field(
         default=None,
@@ -360,6 +373,12 @@ class MultipleDonutChart(
         )
 
         # Only some charts save these, so each is written only when set
+        self._write_when_used(
+            visualize,
+            "highlighted-series",
+            "highlighted_series",
+            list[JsonValue](self.highlighted_series),
+        )
         if self.label_text_slices is not None:
             visualize["label_text_slices"] = self.label_text_slices
         if self.label_values_slices is not None:
@@ -413,6 +432,7 @@ class MultipleDonutChart(
                     "base_color": base_color,
                     "donut_hole_size": visualize.get_int("donut_hole_size"),
                     "slice_order": visualize.get_str("slice_order"),
+                    "highlighted_series": visualize.get_list("highlighted-series"),
                     "pie_size": pie_size.get_int("inside_labels"),
                     "pie_size_outside_labels": pie_size.get_int("outside_labels"),
                     "rotation_angle": visualize.get_int("rotation_angle"),

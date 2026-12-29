@@ -419,6 +419,45 @@ class BaseChart(BaseModel):
     # Serialization methods for preparing data for API upload
     #
 
+    def _write_when_used(
+        self, visualize: JsonObject, key: str, field_name: str, value: JsonValue
+    ) -> None:
+        """Save a setting only when this chart uses it.
+
+        It is saved when the field was set, when its value is no longer the starting one
+        (a list can be added to without being set), or when the chart already had the
+        setting on Datawrapper. Otherwise it is left out, so other charts are saved exactly as
+        they were before the field existed.
+
+        Args:
+            visualize: The ``visualize`` settings to add to, changed in place.
+            key: The name Datawrapper saves the setting under, such as ``"sort-by"``.
+            field_name: The name of the field, such as ``"sort_by"``.
+            value: What to save.
+
+        Returns:
+            None. The ``visualize`` settings are changed in place.
+
+        Examples:
+            >>> chart = BaseChart(chart_type="d3-bars", title="A chart")
+            >>> visualize = {}
+            >>> chart._write_when_used(visualize, "thick", "thick_bars", False)
+            >>> visualize
+            {}
+            >>> chart._write_when_used(visualize, "headline", "title", "A chart")
+            >>> visualize
+            {'headline': 'A chart'}
+        """
+        start = (
+            type(self).model_fields[field_name].get_default(call_default_factory=True)
+        )
+        if (
+            field_name in self.model_fields_set
+            or key in visualize
+            or getattr(self, field_name) != start
+        ):
+            visualize[key] = value
+
     @staticmethod
     def _merge_axes(
         model: JsonObject, axes: Mapping[str, JsonValue], modelled: tuple[str, ...]

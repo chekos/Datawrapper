@@ -65,8 +65,10 @@ chart = dw.BulletBarChart(
     # The color of the long bar and of the thin bar inside it
     base_color="#a1c4d7",
     base_color2="#1d81a2",
-    # Longest actual costs first
+    # Smallest planned costs first
     sort_bars=True,
+    sort_by="Planned costs",
+    reverse_order=True,
     # Draw thicker bars with rules between the rows
     thick_bars=True,
     rules=True,
@@ -117,7 +119,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `base_color2` | Color of the thin inner bar, a palette number or a hex color. | `1` |
 | `show_color_key` | Show the color key. | `False` |
 | `color_category` | Colors and names for the two bars in the color key. | none |
-| `sort_bars` | Sort the rows. `reverse_order` flips the order. | `False` |
+| `sort_bars` | Sort the rows. `sort_by` names the column to sort by, and nothing is sorted without it. `reverse_order` flips the order. | `False` |
+| `highlighted_series` | Rows to highlight, as a list of row labels. The others are faded. | none |
 | `show_value_labels` | Show the value labels. `value_label_visibility` can be `"always"` or `"hover"`. | `True` |
 | `value_label_format` | How the value labels are formatted, such as `"0%"`. | `"0,0.[00]"` |
 | `value_label_alignment` | Align the value labels to the `"left"` or `"right"`. | `"left"` |
@@ -128,6 +131,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `label_alignment` | Align the row labels to the `"left"` or `"right"`. | `"left"` |
 | `custom_range` | Fix the ends of the axis as a pair, such as `[0, 100]`. | `["", ""]` |
 | `force_grid` | Show the grid. `custom_grid_lines` sets where the lines go, as a list of numbers. | `False` |
+| `axis_label_format` | The number format of the grid labels, such as `"0,0.0"`, `"$0,0"` or `"0.0a"`. Only shows when the grid is on. | `None` (automatic) |
 | `tick_position` | Put the axis labels at the `"top"` or `"bottom"`. | `"top"` |
 | `replace_flags` | Replace country names or codes in the labels with flags (`"4x3"`, `"1x1"` or `"circle"`). | `"off"` |
 | `groups_column` | A column to group the rows by. `group_by_column` switches the grouping on or off. | `None` |
