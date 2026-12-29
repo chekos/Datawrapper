@@ -27,6 +27,7 @@ from .models.kept_settings import (
     saved_form,
 )
 from .models.locator import MapLayers, MapView, read_list
+from .models.locator_key import CustomIcon, LocatorKey
 from .models.marker_base import DetailedMarker, Marker, OtherMarker, setting
 from .models.point_markers import MarkerGroup, PointMarker
 from .models.settings import (
@@ -236,6 +237,21 @@ class LocatorMap(BaseChart):
             "Which of roads, water, buildings and so on are drawn. None leaves "
             "what the map already has"
         ),
+    )
+
+    #: The key that explains the map's symbols
+    key: LocatorKey | None = Field(
+        default=None,
+        description=(
+            "The key that explains the symbols. None leaves what the map already has"
+        ),
+    )
+
+    #: Icons of your own, listed with the map
+    custom_icons: list[CustomIcon] | None = Field(
+        default=None,
+        alias="custom-icons",
+        description="Saved as customIcons, the icons of your own the editor offers",
     )
 
     #: Whether the map names places
@@ -631,6 +647,8 @@ class LocatorMap(BaseChart):
             >>> visualize
             {'visibility': {'roads': False}}
         """
+        if self.custom_icons is not None:
+            visualize["customIcons"] = [icon.to_json() for icon in self.custom_icons]
         for name, key, _ in _SECTIONS:
             group = getattr(self, name)
             if group is None:
@@ -685,6 +703,11 @@ class LocatorMap(BaseChart):
             value = item.read(visualize)
             if value is not None:
                 init_data[name] = value
+        icons = visualize.get_list("customIcons")
+        if icons is not None and all(isinstance(icon, dict) for icon in icons):
+            init_data["custom_icons"] = [
+                CustomIcon.read_json(icon) for icon in icons if isinstance(icon, dict)
+            ]
         for name, key, read in _SECTIONS:
             saved = visualize.get_dict(key)
             if saved is not None:
@@ -697,4 +720,5 @@ class LocatorMap(BaseChart):
 _SECTIONS: list[tuple[str, str, Callable[[JsonObject], object]]] = [
     ("view", "view", MapView.read),
     ("layers", "visibility", MapLayers.read),
+    ("key", "key", LocatorKey.read),
 ]
