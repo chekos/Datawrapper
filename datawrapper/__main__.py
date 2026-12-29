@@ -888,11 +888,14 @@ class Datawrapper:
         number_append: str | None = None,
         number_format: str | None = None,
         number_divisor: int | None = None,
-        hide_title: bool = False,
+        hide_title: bool | None = None,
     ) -> dict[str, Any]:
         """Update a chart's description attributes.
 
-        A convienece method for updating the 'describe' key of a chart's metadata.
+        A convenience method for updating the 'describe' key of a chart's metadata.
+
+        Only the values you pass are sent, and anything you leave out stays as it is.
+        Pass empty text to clear a field.
 
         Args:
             chart_id (str): ID of chart, table or map.
@@ -902,37 +905,45 @@ class Datawrapper:
             byline (str, optional): Who made this?
             aria_description (str, optional): Alt text description
             number_prepend (str, optional): Something to put before the number
-            number_append (str, optional): Something to after before the number
+            number_append (str, optional): Something to put after the number
             number_format (str, optional): The format number
-            number_divisor (str, optional): A multiplier or divisor for the numbers
-            hide_title (bool): Whether or not to hide the chart title
+            number_divisor (int, optional): A multiplier or divisor for the numbers
+            hide_title (bool, optional): True hides the chart title and False shows it.
+                Leave it out to keep the current setting.
 
         Returns:
             dict: A dictionary containing the updated chart's information.
 
         Raises:
             InvalidRequestError: If no updates are submitted.
+
+        Example:
+            Change the byline and remove the source::
+
+                client.update_description("abc12", byline="Jane Doe", source_name="")
         """
         # Load the query with the provided parameters
-        _query: dict[str, Any] = {"hide-title": hide_title}
-        if source_name:
+        _query: dict[str, Any] = {}
+        if source_name is not None:
             _query["source-name"] = source_name
-        if source_url:
+        if source_url is not None:
             _query["source-url"] = source_url
-        if intro:
+        if intro is not None:
             _query["intro"] = intro
-        if byline:
+        if byline is not None:
             _query["byline"] = byline
-        if aria_description:
+        if aria_description is not None:
             _query["aria-description"] = aria_description
-        if number_prepend:
+        if number_prepend is not None:
             _query["number-prepend"] = number_prepend
-        if number_append:
+        if number_append is not None:
             _query["number-append"] = number_append
-        if number_format:
+        if number_format is not None:
             _query["number-format"] = number_format
-        if number_divisor:
+        if number_divisor is not None:
             _query["number-divisor"] = number_divisor
+        if hide_title is not None:
+            _query["hide-title"] = hide_title
 
         # If there's nothing there to update, raise an exception
         if not _query:

@@ -268,13 +268,51 @@ class TestUpdateChart:
             }
         }
 
-    def test_update_description_defaults(self, dw_api, dw_client):
-        """With no fields, only hide-title is sent."""
+    @pytest.mark.parametrize(
+        ("argument", "key", "value"),
+        [
+            ("source_name", "source-name", ""),
+            ("source_url", "source-url", ""),
+            ("intro", "intro", ""),
+            ("byline", "byline", ""),
+            ("aria_description", "aria-description", ""),
+            ("number_prepend", "number-prepend", ""),
+            ("number_append", "number-append", ""),
+            ("number_format", "number-format", ""),
+            ("number_divisor", "number-divisor", 0),
+        ],
+    )
+    def test_update_description_sends_empty_values(
+        self, dw_api, dw_client, argument, key, value
+    ):
+        """An empty value is sent, so it clears the field, and nothing else is."""
         dw_api.patch(f"{CHARTS}/abc12", json={"id": "abc12"})
-        dw_client.update_description("abc12")
+        dw_client.update_description("abc12", **{argument: value})
+        assert sent_json(dw_api.calls[0].request) == {
+            "metadata": {"describe": {key: value}}
+        }
+
+    def test_update_description_leaves_hidden_title_alone(self, dw_api, dw_client):
+        """Leaving out hide_title does not send it, so a hidden title stays hidden."""
+        dw_api.patch(f"{CHARTS}/abc12", json={"id": "abc12"})
+        dw_client.update_description("abc12", byline="Me")
+        assert sent_json(dw_api.calls[0].request) == {
+            "metadata": {"describe": {"byline": "Me"}}
+        }
+
+    def test_update_description_shows_title_when_asked(self, dw_api, dw_client):
+        """hide_title=False is sent, so a hidden title can be shown again."""
+        dw_api.patch(f"{CHARTS}/abc12", json={"id": "abc12"})
+        dw_client.update_description("abc12", hide_title=False)
         assert sent_json(dw_api.calls[0].request) == {
             "metadata": {"describe": {"hide-title": False}}
         }
+
+    def test_update_description_nothing_to_update(self, dw_api, dw_client):
+        """Calling with no changes raises before any request is made."""
+        with pytest.raises(InvalidRequestError, match="No updates submitted"):
+            dw_client.update_description("abc12")
+        assert len(dw_api.calls) == 0
 
 
 class TestChartActions:
