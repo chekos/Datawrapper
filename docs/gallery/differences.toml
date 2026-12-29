@@ -11,162 +11,66 @@
 # text. A line that no longer matches anything also fails the test, so delete it.
 
 ["every example"]
+"visualize.basemapShowExtraOptions" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
+"visualize.chart-type-set" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
+"visualize.labels.places*.custom" = "A label made in Python is always marked as your own, and it looks the same."
+"visualize.map-key-auto" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
+"visualize.map-type-set" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
 "visualize.stack-color-legend" = "Only changes the layout of a color key, and the pictures are the same without it."
+"visualize.tooltip.migrated" = "A note Datawrapper's editor keeps for itself. The pictures are the same without it."
 "visualize.x-grid-format" = "'auto' is what you get without it. The pictures are the same."
+
+["area/plastic"]
+"visualize.interpolation" = "The published chart draws each year as a step. The saved copy is older and draws straight lines."
+"visualize.range-annotations[0].*" = "The shaded range is fully see-through in the original, and the pictures look the same without it."
+"visualize.text-annotations[*].bg" = "These notes look plain in the original. With the outline on, the white letters under 44% could not be read."
+"visualize.text-annotations[2].width" = "The library's usual width wraps the headline onto three lines. The wider note keeps the original's two."
+"cell*" = "The original types a dash into cells that are already empty. The pictures look the same without the dashes."
+
+["area/population"]
+"visualize.base-color" = "Every drawn area has its own color, so the base color is not used."
+"visualize.color-category.map.*" = "Colors for hidden columns and for names that are not in the data. The pictures look the same without them."
+"data" = "The original adds Asia and Oceania together in Datawrapper. The example does it with pandas, as one more row."
+
+["area/tate"]
+"data.column-format.unknown.*" = "There is no column called unknown in the data."
+"data.column-format.Var.2.*" = "There is no column called Var.2 in the data."
+"data.column-format.X.1.*" = "There is no column called X.1 in the data."
+"data" = "The last row of the file has no real year. The example drops it with pandas instead of emptying its cells."
+
+["arrow/babies"]
+"axes.labels" = "Names a row label rather than a column. The first column is used without it, and the picture is the same."
+"visualize.color-category.map.1880" = "Colors a column that no arrow is colored by. The picture is the same without it."
+"visualize.color-category.map.1950" = "Colors a column that no arrow is colored by. The picture is the same without it."
+"visualize.text-annotations[0].*" = "The note is placed at a date, left over from an earlier line chart, and is not drawn. The picture is the same without it."
+
+["arrow/english"]
+"visualize.text-annotations[*].position.rowOffset" = "Datawrapper no longer shows a note in the second or third group when it has this offset, even with the original's own settings."
+
+["arrow/ev"]
+"visualize.color-category.map.China" = "The names in the data are wrapped in bold tags, so the plain name matches nothing."
+"visualize.color-category.map.United States" = "The names in the data are wrapped in bold tags, so the plain name matches nothing."
+"cell*" = "The original's cell edits are numbered by the rows of the uploaded file. The sample file is already edited and in another order, so the example only adds the bold names, and its picture matches the published chart."
+"visualize.text-annotations[0].position.x" = "The published chart has since moved this note slightly."
+"visualize.text-annotations[0].position.rowOffset" = "The published chart has since moved this note slightly."
+"visualize.text-annotations[1].position.x" = "The published chart has since moved this note slightly."
+"visualize.text-annotations[1].position.rowOffset" = "The published chart has since moved this note slightly."
+"visualize.text-annotations[1].width" = "The published chart has since moved this note slightly."
 
 ["arrow/inequality"]
 "data.column-format.*.number-format" = "The original asks for three decimals here. The example asks for them where the labels and the axis are set."
 "visualize.axis-label-format" = "Three decimals, which the original sets on the columns."
 "visualize.value-label-format" = "Three decimals, which the original sets on the columns."
 
-["bar/happiness-scores"]
-"visualize.color-category.map.*. *" = "Colors for single countries, left over from before the bars were colored by continent."
-"visualize.color-category.categoryLabels.*. *" = "Names for single countries, left over from before the bars were colored by continent."
-
-["column/working-hours"]
-"language" = "The original's English for the Asia-Pacific region writes these numbers the same way."
-"visualize.rotate-labels" = "The labels fit, so they are not rotated either way."
-"visualize.x-grid-format" = "The labels are text, not dates, so the date format does nothing."
-"data" = "A column chart draws the first column after the labels, so the example skips the unused one."
-
-["dual_axis/perth-rainfall-temperature"]
-"visualize.area-separator-color" = "The chart has no stacked areas to separate."
-"visualize.base-color-y2" = "Every line and column has its own color."
-"visualize.proportionalYDomains" = "The pictures are the same without it."
-"visualize.text-annotations[0].useAxisColor" = "Off is what you get without it."
-"visualize.y2-grid-format" = "'auto' is what you get without it."
-"cell[0][0]" = "The first column has no name in the file. It is never shown."
-
-["election_donut/european-parliament-seats"]
-"visualize.base-color" = "Every party has its own color, so the base color is not used."
-
-["line/land-temps"]
-"visualize.*interpolation" = "The original sets one curve for the whole chart. The library saves one for each line, so the example names the same curve there."
-"visualize.custom-area-fills[0].colorNegative" = "Only used when a shaded area has two colors. This one has one."
-"visualize.lines.LandAverageTemperature.width" = "The original leaves the width out, which draws a thin line. The example says so."
-"visualize.value-label*" = "The chart has no value labels."
-
-["multiple_column/population"]
-"visualize.color-category.categoryLabels.2025" = "A name for the color key, which is switched off."
-"visualize.color-category.excludeFromKey" = "A list for the color key, which is switched off."
-"visualize.text-annotations[*].width" = "Rounded."
-"visualize.text-annotations[0].connectorLine.*" = "No line can be seen in the original."
-"visualize.xGridAlignment" = "The pictures are the same without it."
-
-["multiple_line/bike-sales"]
-"visualize.color-category.categoryLabels.*" = "All the lines are named by their panels, so no color key is drawn."
-"visualize.gridRowHeightFixed" = "The panels' height follows their width, so the fixed height is not used."
-"visualize.lines.Sales value bikes and e-bikes.valueLabels.*" = "The pictures are the same without it."
-"data" = "The original adds up the total in Datawrapper. The example does it with pandas."
-
-["pie/land-use-germany"]
-"visualize.base-color" = "Every slice has its own color, so the base color is not used."
-"visualize.color-by-column" = "Pie charts always color by slice."
-"visualize.group.text" = "No slices are grouped, so the name of the group is not shown."
-
-["range/pay-gap-custom-axis"]
-"visualize.range-annotations[0].show*" = "Shown on every screen is what you get without it."
-"visualize.valueLabelFormatPercentage" = "The labels show dollars, not percentages."
-
-["scatter/life-expectancy"]
-"visualize.color-category.map.*" = "Only four countries stand out. The example makes all the others grey with one setting."
-"visualize.custom-lines" = "The same lines in another order. The example writes them from the data."
-"visualize.fixed-size" = "The circles are sized by population, so the fixed size is not used."
-"visualize.hover-highlight" = "On is what you get without it."
-"visualize.label-format" = "The labels are country names, not dates."
-"visualize.size-legend-label-format" = "'auto' is what you get without it."
-"visualize.tooltip.body" = "The original has a stray </b>, which the example leaves out."
-"visualize.tooltip.legacy.*" = "A copy of the tooltip that Datawrapper kept when it changed how tooltips are saved."
-
-["split_bar/ai-gender-gap"]
-"visualize.show-category-labels" = "On is what you get without it."
-"visualize.swap-labels" = "Off is what you get without it."
-
-["stacked_bar/media-trust"]
-"visualize.base-color" = "Every series has its own color, so the base color is not used."
-"visualize.date-label-format" = "The labels are text, not dates."
-
-["stacked_column/government-spending"]
-"visualize.base-color" = "Every series has its own color, so the base color is not used."
-
-["waterfall/german-population"]
-"axes.groups" = "The pictures are the same without it."
-"visualize.base-color" = "Rises, falls and totals each have their own color, so the base color is not used."
-"visualize.plotHeight*" = "A fixed height is what you get without it."
-"visualize.rotate-labels" = "The labels fit, so they are not rotated either way."
-"visualize.sort.by" = "Sorting is switched off."
-"visualize.startValueColumn.enabled" = "On is what you get without it."
-"visualize.subtotals" = "The pictures are the same without it."
-"visualize.tooltips*" = "On for every column is what you get without it."
-"visualize.valueLabels.*" = "On, without overlaps, is what you get without it."
-"visualize.valueLabelsDifferences.*" = "The labels show people, not percentages, which is what you get without it."
-"visualize.waterfall-color-category.*" = "A setting for the color key, which is switched off."
-"visualize.y-grid-*" = "The grid lines are switched off."
-
-["grouped_bar/meat-consumption"]
-"data" = "The example keeps the three meats the chart draws and adds 'countries' to the group names with pandas."
-"data.column-order" = "The example puts the columns in this order with pandas."
-
-["grouped_bar/motorway-accidents"]
-"axes.groups" = "Names the column that already heads each group. The pictures are the same without it."
-"visualize.base-color" = "Both kinds of bar have their own color, so the base color is not used."
-"visualize.color-category.categoryOrder" = "The same order as the data."
-"visualize.show-category-labels" = "The pictures are the same without it."
-"visualize.swap-labels" = "Off is what you get without it."
-
-["grouped_bar/nuclear-power"]
-"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
-"visualize.text-annotations[0].position.rowIndex" = "The note stays beside China, which is another row once the data is sorted."
-"cell[*][*]" = "The same rows, sorted with pandas. The country column also gets a name, which is never shown."
-
-["grouped_bar/social-security"]
-"visualize.base-color" = "Both kinds of bar have their own color, so the base color is not used."
-"visualize.show-category-labels" = "The pictures are the same without it."
-"visualize.swap-labels" = "Off is what you get without it."
-
-["grouped_bar/students-ai"]
-"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
-"visualize.reverse-order" = "The example sorts the rows with pandas, smallest first."
-"visualize.show-category-labels" = "The pictures are the same without it."
-"visualize.swap-labels" = "Off is what you get without it."
-"visualize.tick-position" = "The grid is switched off, so there are no numbers to place."
-"cell[*][*]" = "The same rows, sorted with pandas. The first column also gets a name, which is never shown."
-
-["split_bar/milk-impact"]
-"data" = "The example keeps the four columns the chart shows, and renames and sorts them with pandas."
-"data.column-format.*.number-format" = "The labels show the same numbers without these formats."
-"data.column-order" = "The example puts the columns in this order with pandas."
-"visualize.color-category.categoryOrder" = "The same order as the columns."
-"visualize.color-category.map.Carbon Emissions (kg CO2eq)" = "The example renames the column with pandas, so the color goes by the new name."
-"visualize.show-category-labels" = "The pictures are the same without it."
-"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
-"visualize.swap-labels" = "Off is what you get without it."
-
-["split_bar/movie-return"]
-"data" = "The example drops the hidden column, and renames the columns and the first label with pandas."
-"visualize.color-category.map.*" = "The example renames the columns with pandas, so the colors go by the new names."
-"visualize.show-category-labels" = "The pictures are the same without it."
-"visualize.swap-labels" = "Off is what you get without it."
-
-["split_bar/nobel-age"]
-"data" = "The example keeps the age groups and the three prizes the chart shows, and names the first column."
-"data.column-order" = "The example puts the columns in this order with pandas."
-"visualize.show-category-labels" = "The pictures are the same without it."
-"visualize.swap-labels" = "Off is what you get without it."
-
-["split_bar/nobel-gender"]
-"data" = "The example drops the hidden column and sorts the rows with pandas."
-"data.column-order" = "The example puts the columns in this order with pandas."
-"visualize.show-category-labels" = "The pictures are the same without it."
-"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
-"visualize.swap-labels" = "Off is what you get without it."
-"visualize.text-annotations[0].position.rowIndex" = "The note stays beside Economics, which is another row once the data is sorted."
-
 ["bar/european-turnout"]
 "axes.groups" = "Grouping is switched off, so the grouping column is not used."
 "visualize.base-color" = "Every bar has its own color, so the base color is not used."
 "visualize.color-category.categoryOrder" = "Listed group by group. The color key comes out in the same order."
 "visualize.highlighted-series" = "The same six countries in another order."
+
+["bar/happiness-scores"]
+"visualize.color-category.map.*. *" = "Colors for single countries, left over from before the bars were colored by continent."
+"visualize.color-category.categoryLabels.*. *" = "Names for single countries, left over from before the bars were colored by continent."
 
 ["bullet_bar/commute-by-travel-mode"]
 "data.column-format.*.number-append" = "The example renames the columns with pandas, so the unit goes by the new names."
@@ -201,6 +105,670 @@
 "visualize.value-label-format" = "The library cannot set the axis format on its own, and with a percent sign here the axis would show it twice."
 "data" = "The example keeps the three columns the chart draws."
 
+["choropleth/antarctic-claims"]
+"visualize.colorscale.colors*" = "This setting is for a scale of numbers. The column holds names, and the picture is the same without it."
+"visualize.colorscale.rangeMax" = "This setting is for a scale of numbers. The column holds names, and the picture is the same without it."
+"visualize.colorscale.rangeMin" = "This setting is for a scale of numbers. The column holds names, and the picture is the same without it."
+"visualize.labels.max" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.color.labelFormat" = "The key lists names, not numbers, so a number format changes nothing."
+"visualize.map-key-stops" = "An older form of the color key. The drawn map is the same without it."
+"visualize.map-label-format" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.max-map-height" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.min-label-zoom" = "The map cannot be zoomed, so a zoom level for labels does nothing."
+"visualize.tooltip.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+
+["choropleth/australian-ages"]
+"data.column-order" = "Only changes the order of the columns in the data table. The map picks its columns by name."
+"visualize.labels.max" = "The map has place labels, which this limit does not hide. The drawn map is the same without it."
+"visualize.legends.color.size" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.interactive" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.offsetX" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.offsetY" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.orientation" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.size" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.titleEnabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.map-label-format" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.max-height" = "An older setting that is not the map's height limit. The drawn map is the same without it."
+"visualize.miniMap.innerBorders" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.miniMap.type" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.tooltip.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+
+["choropleth/books-read"]
+"visualize.colorscale.categoryLabels.false" = "The data has no status called true or false."
+"visualize.colorscale.categoryLabels.true" = "The data has no status called true or false."
+"visualize.colorscale.map.false" = "The data has no status called true or false."
+"visualize.colorscale.map.true" = "The data has no status called true or false."
+"visualize.labels.max" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.color.size" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.interactive" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.offsetX" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.offsetY" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.orientation" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.position" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.titleEnabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.pattern.useColorLegendPosition" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.map-label-format" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.max-map-height" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.patterns.map.True.*" = "No row in the data says True with a capital T."
+"visualize.tooltip.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+
+["choropleth/internet-use"]
+"visualize.colorscale.rangeMax" = "The five steps and their colors are the same without it in the drawn map."
+"visualize.colorscale.rangeMin" = "The five steps and their colors are the same without it in the drawn map."
+"visualize.labels.max" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.legends.color.customLabels" = "The key is set to a ruler, so these labels of its own are never shown."
+"visualize.map-label-format" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.max-height" = "An older setting that is not the map's height limit. The drawn map is the same without it."
+"visualize.min-label-zoom" = "The map takes no labels from a column, so a zoom level for them does nothing."
+"visualize.tooltip.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+
+["choropleth/italian-density"]
+"visualize.colorscale.rangeCenter" = "Halfway between the ends, which is what an empty middle value means. The library cannot save an empty one."
+"visualize.legends.color.labelCenter" = "The original has no middle value, so its middle word is not shown. The library cannot save an empty middle value, so the example leaves the word blank."
+"visualize.labels.max" = "The map has place labels, which this limit does not hide. The drawn map is the same without it."
+"visualize.legends.color.labelFormat" = "The key writes its own labels. Drawn with Datawrapper's defaults filled in, as a new map would have, the pictures match without it."
+"visualize.map-label-format" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+"visualize.tooltip.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
+
+["choropleth/minimum-wage"]
+"data" = "The example skips the file's blank lines. They name no state, so nothing on the map changes."
+"visualize.labels.max" = "No effect was seen: the pictures show the same labels without it."
+"visualize.labels.places[7].*" = "Atlanta is a hidden label in the original, so the example leaves it out."
+"visualize.legends.color.offsetX" = "The key sits below the map, where this does not move it."
+"visualize.legends.pattern.enabled" = "The pictures are the same without it, and the stripe key is shown."
+"visualize.legends.pattern.offset*" = "The two keys are kept together below the map, where this does not move them."
+"visualize.legends.pattern.orientation" = "The pictures are the same without it, apart from text smoothing and the zoom buttons' shading."
+"visualize.legends.pattern.position" = "The stripe key follows the color key in the original, so its own position is not used."
+"visualize.legends.pattern.useColorLegendPosition" = "Following the color key is what you get without it."
+"visualize.map-label-format" = "The pictures are the same without it."
+"visualize.max-map-height" = "The map is shorter than this limit, and the pictures are the same without it."
+"visualize.patterns.colorType" = "The pictures are the same without it, apart from text smoothing and the zoom buttons' shading."
+
+["choropleth/passport-power"]
+"axes.values" = "The original colors the map by visa-free travel alone, which does not match its own key, intro and notes. The example uses the column they describe."
+"data.column-order" = "Only changes the order of columns in the downloaded data. The map finds its columns by name."
+"visualize.colorscale.rangeCenter" = "The library cannot save an empty middle, as the original does. The middle of the data keeps the colors the same and the last legend label in place."
+"visualize.labels.max" = "No effect was seen: the pictures show the same labels without it."
+"visualize.legends.color.labelCenter" = "The original saves 'medium' but does not show it. Left blank so it is not shown here."
+"visualize.legends.color.labelFormat" = "The legend uses written labels, so no number format applies."
+"visualize.legends.color.offsetY" = "The key sits above the map, where this does not move it."
+"visualize.legends.color.orientation" = "The original draws the bar level despite this, and so does the example without it."
+"visualize.legends.pattern.enabled" = "The stripe key is shown without it."
+"visualize.legends.pattern.offset*" = "The two keys are kept together above the map, where this does not move them."
+"visualize.legends.pattern.orientation" = "The pictures are the same without it, apart from text smoothing and the zoom buttons' shading."
+"visualize.legends.pattern.position" = "The stripe key follows the color key in the original, so its own position is not used."
+"visualize.legends.pattern.size" = "The pictures are the same without it, apart from text smoothing and the zoom buttons' shading."
+"visualize.legends.pattern.titleEnabled" = "No heading is shown without it."
+"visualize.legends.pattern.useColorLegendPosition" = "Following the color key is what you get without it."
+"visualize.map-label-format" = "The pictures are the same without it."
+"visualize.max-map-height" = "The pictures are the same without it, apart from text smoothing and the zoom buttons' shading."
+"visualize.patterns.colorType" = "The pictures are the same without it, apart from text smoothing and the zoom buttons' shading."
+"visualize.patterns.opacity" = "The pictures are the same without it, apart from text smoothing and the zoom buttons' shading."
+"visualize.tooltip.body" = "The same HTML, built with a function. Only spaces and HTML comments differ."
+
+["choropleth/thuringia-unemployment"]
+"visualize.map-label-format" = "The pictures are the same without it."
+"visualize.max-height" = "No effect is known, and the pictures are the same without it."
+"visualize.max-map-height" = "The map is shorter than this limit, and the pictures are the same without it."
+"visualize.tooltip.body" = "Tooltips are switched off, so this text is never shown."
+"visualize.tooltip.title" = "Tooltips are switched off, so this text is never shown."
+
+["choropleth/unemployment"]
+"visualize.colorscale.map.*" = "Colors for categories, left over in a map colored by numbers."
+"visualize.labels.max" = "No effect was seen: the pictures show the same labels without it."
+"visualize.map-key-*" = "Part of an older form of the legend. The pictures are the same without it."
+"visualize.map-label-format" = "The pictures are the same without it."
+"visualize.max-map-height" = "The map is shorter than this limit, and the pictures are the same without it."
+"visualize.tooltip.body" = "Tooltips are switched off, so this text is never shown."
+"visualize.tooltip.title" = "Tooltips are switched off, so this text is never shown."
+
+["choropleth/voter-turnout"]
+"data" = "The original works out the label column inside Datawrapper, which the library cannot do for maps, so the example builds it with pandas."
+"visualize.labels.max" = "No effect was seen: the pictures show the same labels without it."
+"visualize.map-label-format" = "The pictures are the same without it."
+"visualize.max-height" = "No effect is known, and the pictures are the same without it."
+"visualize.max-map-height" = "The map is shorter than this limit, and the pictures are the same without it."
+"visualize.x-grid" = "A setting for charts with an axis. A map has none, and the pictures are the same without it."
+
+["column/working-hours"]
+"language" = "The original's English for the Asia-Pacific region writes these numbers the same way."
+"visualize.rotate-labels" = "The labels fit, so they are not rotated either way."
+"visualize.x-grid-format" = "The labels are text, not dates, so the date format does nothing."
+"data" = "A column chart draws the first column after the labels, so the example skips the unused one."
+
+["donut/land-use-germany-labels"]
+"visualize.color-by-column" = "Switched on so the colors are used, as the guide advises. The pictures are the same."
+"visualize.donut_center_label.single_selected_row" = "The hole shows the total, not a single row."
+"visualize.group.text" = "There are only five slices, so nothing is grouped."
+
+["donut/trump-tweeting-locations"]
+"visualize.donut_center_label.single_selected_row" = "The hole shows custom text, not a single row."
+"visualize.donut_center_label.total_text" = "The hole shows custom text, so the name of the total is not used."
+"visualize.group.text" = "The grouped slice is called Other without it. The pictures are the same."
+
+["dot/energy-emissions"]
+"data.column-format.*.number-format" = "The values are whole numbers and the labels have their own format. The picture is the same without it."
+"visualize.sort-bars" = "Off is what you get without it."
+"visualize.sort-by" = "Sorting is switched off, so the column to sort by is not used."
+
+["dot/germany-oldest"]
+"axes.groups" = "Grouping is switched off, and the picture is the same without it."
+"data.column-format.Combined.number-append" = "The column's name in the file starts with spaces, which the example strips. The picture is the same without it."
+"data.column-format.Total.number-format" = "There is no column called Total."
+
+["dot/loneliness"]
+"visualize.base-color" = "Every column of dots has its own color."
+"visualize.color-category.categoryOrder" = "Orders a color key, and this chart shows none."
+"visualize.sort-bars" = "Off is what you get without it."
+"visualize.sort-by" = "Sorting is switched off, so the column to sort by is not used."
+
+["dual_axis/cafe-bills-weather"]
+"cell[*][0]" = "The example gives the months a fixed year, so that the notes stay in place after 2026."
+"visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
+"visualize.text-annotations*.useAxisColor" = "Off is what you get without it, and the pictures look the same."
+"visualize.y2-grid-format" = "'auto' is what you get without it, and the pictures look the same."
+"axes.y2" = "The original also lists a computed profit column that is set to be ignored; the picture is the same without it."
+"visualize.color-category.excludeFromKey" = "The other names in the original's list are not in the data."
+"visualize.lines.Avg spend (€).interpolation" = "Straight lines are what you get without it, and the pictures look the same."
+
+["dual_axis/candy-problems"]
+"visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
+"visualize.text-annotations*.useAxisColor" = "Off is what you get without it, and the pictures look the same."
+"visualize.y-grid-format" = "'auto' is what you get without it, and the pictures look the same."
+"data.column-format.C.number-append" = "There is no column of this name in the data."
+"data.column-format.Count.number-append" = "There is no column of this name in the data."
+
+["dual_axis/exxon-crash"]
+"visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
+"visualize.text-annotations*.useAxisColor" = "Off is what you get without it, and the pictures look the same."
+"visualize.y-grid-format" = "'auto' is what you get without it, and the pictures look the same."
+"visualize.y-grid" = "The other axis draws the same grid lines, and the pictures look the same without this setting."
+"data" = "The file repeats the date next to the volume; the example drops that copy with pandas, and the pictures look the same."
+"visualize.bar-padding" = "The chart has no columns, so the space between them is not used."
+"visualize.interpolation" = "The only series on this axis names its own curve, so the chart's is not used."
+"visualize.lines.Close.interpolation" = "Straight lines are what you get without it, and the pictures look the same."
+
+["dual_axis/global-deals"]
+"visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
+"visualize.y-grid" = "The other axis draws the same grid lines, and the pictures look the same without this setting."
+"visualize.bar-padding" = "The chart has no columns, so the space between them is not used."
+"visualize.interpolation-y2" = "The only line on this axis names its own curve, so the axis setting is not used."
+
+["dual_axis/green-hotel-guests"]
+"visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
+"visualize.text-annotations*.useAxisColor" = "Off is what you get without it, and the pictures look the same."
+"visualize.y-grid" = "The other axis draws the same grid lines, and the pictures look the same without this setting."
+"visualize.y2-grid-format" = "'auto' is what you get without it, and the pictures look the same."
+"visualize.valueLabels.preventOverlap" = "Value labels for columns are switched off, so this is not used."
+
+["dual_axis/lung-cancer-smoking"]
+"visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
+"visualize.text-annotations*.useAxisColor" = "Off is what you get without it, and the pictures look the same."
+"visualize.y-grid-format" = "'auto' is what you get without it, and the pictures look the same."
+"visualize.lines.*.symbols.size" = "Symbols are switched off on these lines, so their size is not used."
+"visualize.plotHeightFixed" = "The height follows the ratio, so the fixed height is not used."
+
+["dual_axis/nyc-april-warming"]
+"visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
+"data.column-format.*.number-append" = "These columns are not in the example's data, or are only the year, which shows no unit."
+"data.column-order" = "The example builds the columns in this order with pandas."
+"data" = "The original works out the year and the Celsius values with computed columns; the example does it with pandas and leaves out the unused date."
+"visualize.legendSideKeys" = "The color key is switched off, so this is not used."
+"visualize.lines.*.interpolation" = "Straight lines are what you get without it, and the pictures look the same."
+"visualize.lines.*.valueLabels.maxInnerLabels" = "Value labels are not switched on for these lines, so this is not used."
+"visualize.value-labels-format-y2" = "No value labels are drawn, and the pictures look the same without it."
+"visualize.valueLabels.enabled" = "This is for columns, and the chart has only lines; the pictures look the same without it."
+
+["dual_axis/nyc-summer-cooling"]
+"visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
+"visualize.text-annotations*.useAxisColor" = "Off is what you get without it, and the pictures look the same."
+"visualize.y-grid" = "The other axis draws the same grid lines, and the pictures look the same without this setting."
+"visualize.y-grid-format" = "'auto' is what you get without it, and the pictures look the same."
+"visualize.y2-grid-format" = "'auto' is what you get without it, and the pictures look the same."
+"data" = "The example adds up the low-carbon sources with pandas, not with computed columns, and keeps only the columns that are drawn."
+"data.column-order" = "The example keeps the drawn columns in order with pandas."
+"data.column-format.*.number-append" = "These columns are ignored in the original and left out of the example."
+"visualize.color-category.map.*" = "These colors belong to columns that are not drawn."
+"visualize.interpolation" = "The only line names its own curve, so the chart's is not used."
+"visualize.lines.Temperature in °F.symbols.size" = "Symbols are switched off on this line, so their size is not used."
+
+["dual_axis/perth-rainfall-temperature"]
+"visualize.area-separator-color" = "The chart has no stacked areas to separate."
+"visualize.base-color-y2" = "Every line and column has its own color."
+"visualize.proportionalYDomains" = "The pictures are the same without it."
+"visualize.text-annotations[0].useAxisColor" = "Off is what you get without it."
+"visualize.y2-grid-format" = "'auto' is what you get without it."
+"cell[*][0]" = "The example names the first column and gives the months a fixed year, so that the note stays in place after 2026."
+
+["election_donut/european-parliament-seats"]
+"visualize.base-color" = "Every party has its own color, so the base color is not used."
+
+["grouped_bar/meat-consumption"]
+"data" = "The example keeps the three meats the chart draws and adds 'countries' to the group names with pandas."
+"data.column-order" = "The example puts the columns in this order with pandas."
+
+["grouped_bar/motorway-accidents"]
+"axes.groups" = "Names the column that already heads each group. The pictures are the same without it."
+"visualize.base-color" = "Both kinds of bar have their own color, so the base color is not used."
+"visualize.color-category.categoryOrder" = "The same order as the data."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["grouped_bar/nuclear-power"]
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.text-annotations[0].position.rowIndex" = "The note stays beside China, which is another row once the data is sorted."
+"cell[*][*]" = "The same rows, sorted with pandas. The country column also gets a name, which is never shown."
+
+["grouped_bar/social-security"]
+"visualize.base-color" = "Both kinds of bar have their own color, so the base color is not used."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["grouped_bar/students-ai"]
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.reverse-order" = "The example sorts the rows with pandas, smallest first."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+"visualize.tick-position" = "The grid is switched off, so there are no numbers to place."
+"cell[*][*]" = "The same rows, sorted with pandas. The first column also gets a name, which is never shown."
+
+["grouped_column/ai-dealmaking"]
+"visualize.y-grid-format" = "'auto' is what you get without it. I drew it both ways and the pictures are the same."
+
+["grouped_column/continent-population-share"]
+"visualize.y-grid-format" = "The original sets an axis format on top of the percent sign from the columns, which draws 40%% here. Without it the axis reads 40%, as readers see the original."
+"data.column-format.*.number-format" = "The value labels have their own format, so these column formats do not show. The pictures are the same without them."
+"visualize.base-color" = "Both rows of columns have their own color. The pictures are the same without it."
+"visualize.color-key" = "The key is switched on in both, and the pictures are the same."
+"visualize.color-key.*" = "Old color key entries, mostly for names that are not in the data. The pictures are the same without them."
+
+["grouped_column/fifa-revenue"]
+"visualize.base-color" = "Both sets of columns have their own color. The pictures are the same without it."
+"visualize.color-key" = "The key is switched on in both, and the pictures are the same."
+"visualize.color-key.base-color.color" = "A leftover key entry for a name that is not in the data. The pictures are the same without it."
+
+["grouped_column/nurses-and-doctors"]
+"visualize.y-grid-format" = "The axis labels are switched off, and the pictures are the same without it."
+
+["grouped_column/olympic-gold-medals"]
+"visualize.y-grid-format" = "'auto' is what you get without it. I drew it both ways and the pictures are the same."
+"visualize.sort-by" = "Sorting is switched off, so the column to sort by is never used. The pictures are the same without it."
+
+["line/cigarettes"]
+"visualize.base-color" = "Every line has its own color, so the base color is not used."
+"visualize.lines.*.width" = "The original leaves the width of France and Germany out, which draws a thin line. The example says so."
+
+["line/land-temps"]
+"visualize.*interpolation" = "The original sets one curve for the whole chart. The library saves one for each line, so the example names the same curve there."
+"visualize.custom-area-fills[0].colorNegative" = "Only used when a shaded area has two colors. This one has one."
+"visualize.lines.LandAverageTemperature.width" = "The original leaves the width out, which draws a thin line. The example says so."
+"visualize.value-label*" = "The chart has no value labels."
+
+["multiple_column/jobs"]
+"data.column-format.Lodging.number-prepend" = "There is no Lodging column in the data."
+"data.column-order" = "It names more columns than the data has and leaves them as they already are. The pictures are the same without it."
+"visualize.show-color-key" = "A grid of panels draws no color key here, so turning it off changes nothing. The pictures are the same without it."
+"visualize.xGridAlignment" = "The labels sit on the baseline without this setting too. The pictures are the same."
+
+["multiple_column/population"]
+"visualize.color-category.categoryLabels.2025" = "A name for the color key, which is switched off."
+"visualize.color-category.excludeFromKey" = "A list for the color key, which is switched off."
+"visualize.text-annotations[*].width" = "Rounded."
+"visualize.text-annotations[0].connectorLine.*" = "No line can be seen in the original."
+"visualize.xGridAlignment" = "The pictures are the same without it."
+
+["multiple_column/social-media"]
+"data.column-order" = "The panels are sorted by value, so the order of the columns does not show. The pictures are the same without it."
+"visualize.color-category.excludeFromKey" = "It names things that are not columns, and no color key shows. The pictures are the same without it."
+"visualize.show-color-key" = "A grid of panels draws no color key here, so turning it off changes nothing. The pictures are the same without it."
+"visualize.xGridAlignment" = "The labels sit on the baseline without this setting too. The pictures are the same."
+
+["multiple_column/uk-spending"]
+"visualize.base-color" = "Every panel that shows has its own color. The pictures are the same without it."
+"visualize.color-category.excludeFromKey" = "It names an empty column, and no color key shows. The pictures are the same without it."
+"visualize.panels.Social security*" = "The published column name has a line break where the saved data has a space, so the example uses the saved name to hide the panel."
+"visualize.show-color-key" = "A grid of panels draws no color key here, so turning it off changes nothing. The pictures are the same without it."
+"visualize.xGridAlignment" = "The labels sit on the baseline without this setting too. The pictures are the same."
+
+["multiple_donut/hydrogen-atoms"]
+"visualize.color_key.label_values" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_text_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_values_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.rotation_angle" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.small_multiples.group_value_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.small_multiples.group_value_label.total_text" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.donut_center_label.total_text" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.group.text" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.value-label-format" = "The labels are percents, and the two pictures are the same without the three decimals."
+
+["multiple_donut/married-germans-berliners"]
+"visualize.color_key.label_values" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_text_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_values_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.rotation_angle" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.small_multiples.group_value_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.small_multiples.group_value_label.total_text" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.donut_center_label.total_text" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.group.text" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.donut_center_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+
+["multiple_donut/meat-dairy-vs-plant-based"]
+"visualize.color_key.label_values" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_text_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_values_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.rotation_angle" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.small_multiples.group_value_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.donut_center_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.donut_center_label.type" = "No label is written in the holes, so its type is not used."
+"cell[0][2]" = "Only the order and spacing inside the header's styles differ, and the picture is the same."
+"cell[0][3]" = "This is the header of the protein column, which is not drawn."
+
+["multiple_donut/nonviolent-campaigns"]
+"visualize.color_key.label_values" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_text_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_values_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.rotation_angle" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.small_multiples.group_value_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.small_multiples.group_value_label.total_text" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.group.text" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.donut_center_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.base-color" = "Every row has its own color, so the base color is not used."
+"visualize.color-category.categoryOrder" = "It names donuts and not rows, and the picture is the same without it."
+"visualize.color-category.map.succeeded*" = "The example gives the succeeded row its green by name, where the original used the base color and a name that is not in the data."
+"cell*" = "The original keeps a history of cell edits that does not match what it draws. The example writes the names that are drawn, and the pictures are the same."
+
+["multiple_donut/partners-told-i-love-you"]
+"visualize.color_key.label_values" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+"visualize.label_text_slices" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+"visualize.label_values_slices" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+"visualize.pie_size.outside_labels" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+"visualize.rotation_angle" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+"visualize.small_multiples.group_value_label.single_selected_row" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+"visualize.small_multiples.group_value_label.total_text" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+"visualize.donut_center_label.total_text" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+"visualize.group.text" = "The example leaves this setting out. Drawn with the original's highlighting turned off, the two pictures are the same."
+
+["multiple_donut/wealth-slices"]
+"visualize.label_text_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.donut_center_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"data.column-order" = "The example puts the columns in order with pandas instead, and the picture is the same."
+"cell*" = "The columns are already in drawing order in the example's table, so single cells sit in other places."
+
+["multiple_donut/website-background-loads"]
+"visualize.color_key.label_values" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_text_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.label_values_slices" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.rotation_angle" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.small_multiples.group_value_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"visualize.donut_center_label.single_selected_row" = "The example leaves this setting out, and the two pictures are the same without it."
+"annotate.notes" = "The example builds the same notes with less spacing and styling, and the picture is the same."
+"visualize.color_key.stack" = "The color key is switched off."
+
+["multiple_line/bike-sales"]
+"visualize.color-category.categoryLabels.*" = "All the lines are named by their panels, so no color key is drawn."
+"visualize.gridRowHeightFixed" = "The panels' height follows their width, so the fixed height is not used."
+"visualize.lines.Sales value bikes and e-bikes.valueLabels.*" = "The pictures are the same without it."
+"data" = "The original adds up the total in Datawrapper. The example does it with pandas."
+
+["multiple_line/german-age-groups"]
+"visualize.gridRowHeightFixed" = "The panels' height follows their width, so the fixed height is not used."
+"visualize.panelSortIndexes.*" = "Places for hidden panels and for names that are not in the data. The pictures look the same without them."
+"visualize.panels.*.showOn*" = "Settings for panels of columns that are not in the data."
+"visualize.range-annotations[0].isValid" = "A mark left by the editor. The shaded range is drawn the same without it."
+"visualize.sort.by" = "Sorting is switched off."
+
+["multiple_line/german-election-results"]
+"visualize.color-category.map.Sonstige" = "A color for a panel that is hidden."
+"visualize.lines.Sonstige.width" = "A width for a line whose panel is hidden."
+"visualize.colorPanelTitles" = "Every shown panel has a blank title, and the pictures look the same without it."
+"visualize.gridRowHeightFixed" = "The panels' height follows their width, so the fixed height is not used."
+"visualize.sort.by" = "Sorting is switched off."
+
+["multiple_line/humanities-degrees"]
+"visualize.datasetType" = "The original's note of how the data was typed in; the picture is the same without it."
+"visualize.lines.*.title" = "The panel title is set on the panel, and the picture is the same without this copy."
+"visualize.panels.*.showOn*" = "These columns are already left out of the chart, so there is no panel to hide."
+"visualize.range-annotations*.position.x1" = "An upright line is placed by x0 alone, and the lines are drawn in the same places without x1."
+"visualize.range-annotations*.position.x0" = "Rounded to a whole day; the line has not visibly moved."
+"visualize.range-annotations*.isValid" = "The original's own bookkeeping; the lines are drawn without it."
+"visualize.range-annotations*.show*" = "Shown everywhere is what you get without it."
+"visualize.text-annotations*.position.x" = "Rounded to a whole day; only the edges of a few letters differ in the picture."
+"visualize.text-annotations[5].*" = "A dot placed above the panel's highest value, so it is not visible in the original either."
+"visualize.text-annotations[6].*" = "A dot placed above the panel's highest value, so it is not visible in the original either."
+"visualize.text-annotations[7].*" = "A dot placed above the panel's highest value, so it is not visible in the original either."
+
+["multiple_line/memory-prices"]
+"data.column-format.*.number-prepend" = "These columns are in the original's settings but not in the data."
+"data.column-order" = "The library has no x column setting for this chart, so the example moves the date column to the front, which draws the same picture."
+"visualize.gridRowHeightFixed" = "Rows are sized by ratio, so the fixed height is not used."
+"visualize.y-grid-format" = "'auto' is what you get without it. The pictures are the same."
+"visualize.text-annotations*.position.*" = "Rounded; the note has not visibly moved."
+
+["multiple_line/tv-season-wait-times"]
+"data.column-format.Share of series*" = "This column is not in the data."
+"data.column-format.median_dayswaited.number-append" = "The panel for this column is hidden."
+"visualize.panels.Share of series*.title" = "This column is not in the data."
+"visualize.panels.median_dayswaited.title" = "The panel is hidden, so its title is never shown."
+"visualize.gridRowHeightFixed" = "Rows are sized by ratio, so the fixed height is not used."
+"visualize.range-annotations*.position.plot" = "The shading and lines show in every panel without naming one, as the pictures show."
+"visualize.range-annotations[0].position.x*" = "The two ends of the background are given left to right and rounded to a day; it covers the same area."
+"visualize.range-annotations*.position.x1" = "A line is placed by one value alone, and the pictures show the same lines without x1."
+"visualize.range-annotations*.position.y1" = "A level line is placed by y0 alone, and the pictures show the same lines without y1."
+"visualize.text-annotations*.position.x" = "Rounded to a whole day; only the edges of a few letters differ in the picture."
+
+["multiple_line/uk-house-prices"]
+"visualize.gridColumnMinWidth" = "The number of columns is fixed, so a smallest width is not used."
+"visualize.gridRowHeightRatio" = "Rows have a fixed height, so the ratio is not used."
+"visualize.y-grid-format" = "'auto' is what you get without it. The pictures are the same."
+"visualize.text-annotations[0].position.y" = "Rounded; the note has not visibly moved."
+"visualize.range-annotations*.isValid" = "The original's own bookkeeping; the band is drawn without it."
+"visualize.range-annotations*.position.plot" = "The band shows in every panel without naming one."
+
+["multiple_pie/married-germans-berliners"]
+"visualize.color_key.label_values" = "Left out, and the pictures are the same without it."
+"visualize.group.text" = "No slices are grouped, so the name of the group is not shown."
+"visualize.label_text_slices" = "Left out, and the pictures are the same without it."
+"visualize.label_values_slices" = "Left out, and the pictures are the same without it."
+"visualize.outside_labels.*" = "The labels outside the pies are not used, and the pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The labels outside the pies are not used, and the pictures are the same without it."
+"visualize.rotation_angle" = "No rotation is what you get without it."
+"visualize.small_multiples.group_value_label.*" = "No value is shown above the pies, so these do nothing."
+
+["multiple_pie/monthly-expenses-new-york-vienna"]
+"visualize.color_key.label_values" = "Left out, and the pictures are the same without it."
+"visualize.group.text" = "No slices are grouped, so the name of the group is not shown."
+"visualize.label_text_slices" = "Left out, and the pictures are the same without it."
+"visualize.label_values_slices" = "Left out, and the pictures are the same without it."
+"visualize.outside_labels.*" = "The labels outside the pies are not used, and the pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The labels outside the pies are not used, and the pictures are the same without it."
+"visualize.rotation_angle" = "No rotation is what you get without it."
+"visualize.small_multiples.group_value_label.*" = "No value is shown above the pies, so these do nothing."
+"visualize.base-color" = "Every slice has its own color, so the base color is not used."
+
+["multiple_pie/pies-googled-by-state"]
+"visualize.color_key.label_values" = "Left out, and the pictures are the same without it."
+"visualize.group.text" = "No slices are grouped, so the name of the group is not shown."
+"visualize.label_text_slices" = "Left out, and the pictures are the same without it."
+"visualize.label_values_slices" = "Left out, and the pictures are the same without it."
+"visualize.outside_labels.*" = "The labels outside the pies are not used, and the pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The labels outside the pies are not used, and the pictures are the same without it."
+"visualize.rotation_angle" = "No rotation is what you get without it."
+"visualize.small_multiples.group_value_label.*" = "No value is shown above the pies, so these do nothing."
+
+["multiple_pie/women-mps-europe"]
+"visualize.color_key.label_values" = "Left out, and the pictures are the same without it."
+"visualize.group.text" = "No slices are grouped, so the name of the group is not shown."
+"visualize.label_text_slices" = "Left out, and the pictures are the same without it."
+"visualize.label_values_slices" = "Left out, and the pictures are the same without it."
+"visualize.outside_labels.*" = "The labels outside the pies are not used, and the pictures are the same without it."
+"visualize.pie_size.outside_labels" = "The labels outside the pies are not used, and the pictures are the same without it."
+"visualize.rotation_angle" = "No rotation is what you get without it."
+"visualize.small_multiples.group_value_label.*" = "No value is shown above the pies, so these do nothing."
+"data.column-format.*.number-format" = "The labels keep their own number format, and the pictures are the same without it."
+
+["pie/browser-share"]
+"axes.slices" = "The data has one number column, which is drawn anyway."
+"visualize.color_key.position" = "The color key is switched off."
+"visualize.group.text" = "All six rows are drawn, so nothing is grouped."
+"visualize.pie_size.inside_labels" = "The labels inside the slices are switched off, and the pictures are the same without it."
+
+["pie/land-use-germany"]
+"visualize.base-color" = "Every slice has its own color, so the base color is not used."
+"visualize.color-by-column" = "Pie charts always color by slice."
+"visualize.group.text" = "No slices are grouped, so the name of the group is not shown."
+
+["pie/race-relations-poll"]
+"data" = "The file has no header row. The example names the two columns, so it has one more line than the original."
+"data.horizontal-header" = "The example gives the data a header row, so the first row holds names."
+"axes.slices" = "The data has one number column, which is drawn anyway."
+"visualize.base-color" = "Every answer has its own color, so the base color is not used."
+"visualize.group.text" = "There are only four slices, so nothing is grouped."
+
+["range/animal-hearing-ranges"]
+"axes.groups" = "The original switches grouping on without naming a column. Naming the Animal column draws the same groups."
+"axes.start" = "The original names a column that is not in the data. The example names the column that is drawn, and the picture is the same."
+"visualize.custom-grid-lines" = "The same two grid lines, written as plain numbers."
+"visualize.custom-range" = "The axis is fitted to the data, so the saved ends are not used. The picture is the same without them."
+
+["range/berlin-round-trip-prices"]
+"axes.*" = "The example renames the two price columns to the bold names the original types over the headers."
+"data.column-format.*.number-append" = "The same euro sign, set on the renamed columns."
+"visualize.color-by-column" = "Its colors name columns by headers that are not shown. The picture is the same without it."
+"visualize.color-category.categoryOrder" = "Orders two column names used before the renaming. The picture is the same without it."
+"data" = "The original computes the city and group columns inside Datawrapper. The example adds them to the data."
+
+["range/berlin-summer-holidays"]
+"axes.*" = "The original leaves Datawrapper to pick the two date columns. The example names them, and the picture is the same."
+"visualize.fixed-range-color" = "The lines are a gradient, so the fixed color is not used."
+
+["range/daylight-saving-opinions"]
+"axes.*" = "The original leaves Datawrapper to pick the two share columns. The example names them, and the picture is the same."
+"visualize.color-by-column" = "Its colors name columns by headers that are not shown. The picture looks the same without it."
+"visualize.replace-flags.*" = "The row labels are country names, not flag codes, so no flags are drawn either way."
+"visualize.sort-range.by" = "Sorting is switched off."
+"visualize.valueLabelFormatPercentage" = "Only used for percentage-change labels, and these labels show both ends."
+
+["range/long-research-no-cure"]
+"visualize.color-category.categoryOrder" = "Lists labels from before the raised numbers were added, so it names nothing in the data."
+
+["range/pay-gap-custom-axis"]
+"visualize.range-annotations[0].show*" = "Shown on every screen is what you get without it."
+"visualize.valueLabelFormatPercentage" = "The labels show dollars, not percentages."
+
+["range/pay-gap-highlighted"]
+"visualize.range-annotations*.showInAllPlots" = "The rows are not grouped, so there is only one plot, and the picture is the same."
+
+["range/pleistocene-to-holocene"]
+"visualize.color-by-column" = "No column colors are set, and the picture is the same without it."
+"visualize.custom-grid-lines" = "The same three grid lines, written as plain numbers."
+"visualize.range-annotations*.isValid" = "A note the editor keeps for itself. The picture is the same without it."
+"visualize.range-annotations*.position.x1" = "A line is drawn at its first position only, and the picture is the same."
+"visualize.value-label-format" = "The value labels are switched off."
+
+["range/uk-student-subjects"]
+"axes.*" = "The original leaves Datawrapper to pick the two count columns. The example names them, and the picture is the same."
+"data.column-format.*.number-divisor" = "The original reads 289,575 as a small decimal and multiplies it by a thousand. The example reads whole numbers, so it does not."
+"data" = "The original hides the Gap column. The example does not load it."
+"visualize.text-annotations*.position.x" = "The same places in whole students, because the example does not scale the counts."
+"visualize.range-value-labels" = "The value labels are switched off."
+"visualize.sort-range.by" = "Sorting is switched off."
+"visualize.valueLabelFormatPercentage" = "Only used for percentage-change labels, and value labels are switched off."
+
+["range/vaccine-development"]
+"axes.start" = "The example renames the column to the words the original types over its header."
+"axes.end" = "The example renames the column to the words the original types over its header."
+"axes.labels" = "The labels are in the first column, which is used when none is named. The picture is the same."
+"visualize.color-category.categoryOrder" = "No colors are set by category, and the picture is the same without it."
+
+["scatter/automation"]
+"cell*" = "The original's edits were made on a differently ordered table. On this file they would overwrite two other job names and two employment counts."
+"visualize.fixed-size" = "Circles are sized by a column, so the fixed size is not used."
+"visualize.label-format" = "The labels are text, so the date format does nothing."
+"visualize.size-legend-label-format" = "No size key is shown."
+"visualize.tooltip.legacy.*" = "Datawrapper's old copy of the tooltip; the example writes the current one."
+
+["scatter/elements"]
+"axes.shape" = "Every dot is a circle, so no column picks the shape."
+"axes.size" = "Every dot is the same size, so no column picks the size."
+"visualize.base-color" = "Every dot gets its color from the color list, and the pictures are the same without it."
+"visualize.color-category.map.*" = "A color for a name that is not in the data."
+"visualize.label-format" = "The labels are text, so the date format does nothing."
+"visualize.max-size" = "Every dot is the same size, so there is no largest size."
+"visualize.size-legend-label-format" = "No size key is shown."
+"visualize.symbol.*" = "Shapes are not turned on, and every dot is a circle in both pictures."
+"visualize.tooltip.legacy.*" = "Datawrapper's old copy of the tooltip; the example writes the current one."
+"visualize.x-format" = "The x axis is switched off."
+"visualize.y-format" = "The y axis is switched off."
+
+["scatter/german-students"]
+"data.column-format.percent-average.*" = "This column is not drawn or used in the tooltip."
+"visualize.fixed-size" = "Circles are sized by a column, so the fixed size is not used."
+"visualize.label-format" = "The labels are text, so the date format does nothing."
+"visualize.regression-method" = "No trend line is shown."
+"visualize.size-legend-label-format" = "No size key is shown."
+"visualize.tooltip.legacy.*" = "Datawrapper's old copy of the tooltip; the example writes the current one."
+
+["scatter/life-expectancy"]
+"visualize.color-category.map.*" = "Only four countries stand out. The example makes all the others grey with one setting."
+"visualize.custom-lines" = "The same lines in another order. The example writes them from the data."
+"visualize.fixed-size" = "The circles are sized by population, so the fixed size is not used."
+"visualize.hover-highlight" = "On is what you get without it."
+"visualize.label-format" = "The labels are country names, not dates."
+"visualize.size-legend-label-format" = "'auto' is what you get without it."
+"visualize.tooltip.body" = "The original has a stray </b>, which the example leaves out."
+"visualize.tooltip.legacy.*" = "A copy of the tooltip that Datawrapper kept when it changed how tooltips are saved."
+
+["scatter/policy-poll"]
+"title" = "Datawrapper adds (Copy) to the title of a duplicated chart. The example leaves it out."
+"axes.shape" = "Every dot is a circle, so no column picks the shape."
+"visualize.add-labels" = "The dropped labels are for figures from the newer poll, which are not in this data."
+"visualize.custom-lines" = "The same four lines, listed from left to right."
+"visualize.regression-method" = "No trend line is shown."
+"visualize.size-legend-label-format" = "No size key is shown."
+"visualize.symbol.*" = "Shapes are not turned on, and these names are issues rather than parties."
+"visualize.x-format" = "The x axis is switched off."
+
+["split_bar/ai-gender-gap"]
+"visualize.show-category-labels" = "On is what you get without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/milk-impact"]
+"data" = "The example keeps the four columns the chart shows, and renames and sorts them with pandas."
+"data.column-format.*.number-format" = "The labels show the same numbers without these formats."
+"data.column-order" = "The example puts the columns in this order with pandas."
+"visualize.color-category.categoryOrder" = "The same order as the columns."
+"visualize.color-category.map.Carbon Emissions (kg CO2eq)" = "The example renames the column with pandas, so the color goes by the new name."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/movie-return"]
+"data" = "The example drops the hidden column, and renames the columns and the first label with pandas."
+"visualize.color-category.map.*" = "The example renames the columns with pandas, so the colors go by the new names."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/nobel-age"]
+"data" = "The example keeps the age groups and the three prizes the chart shows, and names the first column."
+"data.column-order" = "The example puts the columns in this order with pandas."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.swap-labels" = "Off is what you get without it."
+
+["split_bar/nobel-gender"]
+"data" = "The example drops the hidden column and sorts the rows with pandas."
+"data.column-order" = "The example puts the columns in this order with pandas."
+"visualize.show-category-labels" = "The pictures are the same without it."
+"visualize.sort-bars" = "The library cannot say which column to sort by, so the example sorts the rows with pandas."
+"visualize.swap-labels" = "Off is what you get without it."
+"visualize.text-annotations[0].position.rowIndex" = "The note stays beside Economics, which is another row once the data is sorted."
+
 ["split_bar/population-pyramid"]
 "visualize.color-category.map.*" = "The example renames the columns with pandas, so the colors go by the new names."
 "visualize.show-category-labels" = "The pictures are the same without it."
@@ -232,6 +800,10 @@
 "data.column-format.2016_perc*.number-append" = "Formats for columns that are not in the data."
 "visualize.date-label-format" = "The chart has no dates."
 
+["stacked_bar/media-trust"]
+"visualize.base-color" = "Every series has its own color, so the base color is not used."
+"visualize.date-label-format" = "The labels are text, not dates."
+
 ["stacked_bar/sugar"]
 "axes.groups" = "Grouping is switched off."
 "data.column-format.*Per 100 g.number-*" = "Formats for columns that are not in the data."
@@ -239,3 +811,304 @@
 "data.column-format.Sucrose.number-append" = "A format for a column that is not in the data."
 "visualize.date-label-format" = "The chart has no dates."
 "visualize.sort-by" = "Sorting is switched off."
+
+["stacked_column/government-spending"]
+"visualize.base-color" = "Every series has its own color, so the base color is not used."
+
+["stacked_column/government-spending-annotated"]
+"visualize.base-color" = "Every series has its own color, so the base color is not used."
+
+["stacked_column/press-freedom"]
+"visualize.grid-lines" = "An older way of saying the grid lines are shown, and they are."
+
+["symbol/asian-cities"]
+"visualize.legends.color.*" = "No column colors the symbols, so no color key is drawn."
+"visualize.legends.size.*" = "The picture drawn without it matches the original."
+"visualize.max-height" = "The picture drawn without it matches the original."
+"visualize.max-map-height" = "The map drawn here is shorter than this limit, and the picture matches."
+
+["symbol/city-density"]
+"visualize.labels.max" = "The map has no place labels to count."
+"visualize.legends.color.size" = "The picture drawn without it matches the original."
+"visualize.max-height" = "The picture drawn without it matches the original."
+
+["symbol/city-growth"]
+"visualize.legends.size.*" = "The picture drawn without it matches the original."
+"visualize.max-height" = "The picture drawn without it matches the original."
+"visualize.max-map-height" = "The map drawn here is shorter than this limit, and the picture matches."
+"visualize.miniMap.innerBorders" = "The picture drawn without it matches the original."
+"visualize.miniMap.offset*" = "No inset map shows either way, or it is drawn in the same place without it."
+"visualize.miniMap.size" = "No inset map shows either way, or it is drawn at the same size without it."
+"visualize.show-map-key" = "A leftover from the older kind of map key. The picture drawn without it matches the original."
+"visualize.symbol-gradient.*" = "A leftover from an older way of coloring. The color scale replaces it, and the colors match without it."
+"visualize.x-grid" = "A setting for charts with axes, which a map does not have."
+
+["symbol/earthquakes"]
+"title" = "The original says 'the past 24 hours' because it is updated all day. This copy is not."
+"annotate.notes" = "The example adds the date of the saved data."
+"visualize.labels.max" = "The map has no place labels to count."
+"visualize.legends.color.size" = "The picture drawn without it matches the original."
+"visualize.max-map-height" = "The map drawn here is shorter than this limit, and the picture matches."
+"visualize.miniMap.offset*" = "No inset map shows either way, or it is drawn in the same place without it."
+"visualize.miniMap.size" = "No inset map shows either way, or it is drawn at the same size without it."
+
+["symbol/european-warming"]
+"visualize.legends.color.labelCenter" = "The library cannot save an empty middle value, and without one the middle label is drawn at the right end. Putting the top label there draws the original's key."
+"visualize.labels.max" = "The map has no place labels to count."
+"visualize.legends.size.*" = "The picture drawn without it matches the original."
+"visualize.max-height" = "The picture drawn without it matches the original."
+"visualize.max-map-height" = "The map drawn here is shorter than this limit, and the picture matches."
+
+["symbol/farmers-markets"]
+"visualize.symbol-stroke.enabled" = "The original has no outlines and does not say so. A new map gets them unless they are switched off."
+"axes.*" = "The original draws the Lat and Lon columns, which place about half the counties outside New York. The example draws the correct columns from the same file."
+"visualize.legends.color.*" = "No column colors the symbols, so no color key is drawn."
+"visualize.map-key-*" = "A leftover from the older kind of map key, which is switched off."
+"visualize.map-padding" = "The original saves this padding as text, which the library does not read. Without it the map is framed differently."
+"visualize.min-label-zoom" = "Only matters once a reader zooms, which the picture cannot show; the example leaves Datawrapper's own value."
+"visualize.show-map-key" = "A leftover from the older kind of map key, which is switched off."
+
+["symbol/german-students"]
+"axes.colors" = "An older copy of the color column, which color_column already names. The pictures are the same without it."
+"visualize.labels.max" = "The pictures are the same without this limit on the number of labels."
+"visualize.legends.size.labelFormat" = "Automatic is what you get without it. The pictures are the same without it."
+"visualize.max-height" = "A note the Datawrapper editor saves for itself. The pictures are the same without it."
+"visualize.show-map-key" = "The key and legend are shown without it. The pictures are the same without it."
+"visualize.symbol-gradient.*" = "Left over from an older form of the map, with colors the map does not use. The pictures are the same without it."
+
+["symbol/new-york-birthplaces"]
+"visualize.legends.color.labelFormat" = "The key shows words instead of numbers, so no number format is used. The pictures are the same without it."
+"visualize.labels.enabled" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
+"visualize.labels.max" = "The pictures are the same without this limit on the number of labels."
+"visualize.labels.places*" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
+"visualize.labels.type" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
+"visualize.max-height" = "A note the Datawrapper editor saves for itself. The pictures are the same without it."
+
+["symbol/polling-stations"]
+"visualize.clustering.aggregation" = "Nothing is added up, because there is no size column. The pictures are the same without it."
+"visualize.clustering.color" = "Each cluster takes the color of its first station, so this color is not used. The pictures are the same without it."
+"visualize.clustering.gridSize" = "Only used to cluster in a grid, and these clusters are not. The pictures are the same without it."
+"visualize.clustering.tolerance" = "Zero, and the clusters are drawn the same without it."
+"visualize.labels.enabled" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
+"visualize.labels.max" = "The pictures are the same without this limit on the number of labels."
+"visualize.labels.places*" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
+"visualize.labels.type" = "The original switches place labels off, so its saved names are not drawn. The pictures are the same without them."
+"visualize.legends.color.size" = "The key lists categories in a column, and it is the same size without it."
+"visualize.legends.color.title*" = "The key has no title either way. The pictures are the same without it."
+"visualize.legends.size.enabled" = "There is no size column, so there is no size legend. The pictures are the same without it."
+"visualize.max-height" = "A note the Datawrapper editor saves for itself. The pictures are the same without it."
+"visualize.max-size" = "There is no size column, so every dot has the fixed size. The pictures are the same without it."
+"visualize.symbol-stroke.color" = "The outline is a shade of each dot, so this color is not used. The pictures are the same without it."
+
+["symbol/texas-population"]
+"data.column-order" = "Only reorders the columns of the table. The pictures are the same without it."
+"visualize.arrow-opposed-angle" = "Only used by arrows that point straight up and down. The pictures are the same without it."
+"visualize.labels.max" = "The pictures are the same without this limit on the number of labels."
+"visualize.legends.color.*" = "Arrows take their colors from their direction, so there is no color key. The pictures are the same without it."
+"visualize.legends.size.labelPosition" = "The numbers sit under the arrows either way, and the pictures are the same."
+"visualize.miniMap.offset*" = "The globe sits in the same place without it. The pictures are the same without it."
+"visualize.miniMap.size" = "The globe is the same size without it. The pictures are the same without it."
+
+["symbol/us-unemployment"]
+"data.column-order" = "Only reorders the columns of the table. The pictures are the same without it."
+"visualize.arrow-symmetric-angle" = "Only used by arrows that lean to the sides. The pictures are the same without it."
+"visualize.labels.max" = "The pictures are the same without this limit on the number of labels."
+"visualize.legends.color.*" = "Arrows take their colors from their direction, so there is no color key. The pictures are the same without it."
+
+["table/art-museums"]
+"visualize.columns.*.format" = "City, Name and Rank hold text or whole numbers, which are drawn the same without a format."
+"visualize.columns.City.minWidth" = "A minimum width of 0 is no minimum at all."
+"visualize.columns.*.customColorBy" = "No category colors are given, so naming a column to color by changes nothing, and the picture is the same without it."
+"visualize.columns.Rank.customColor" = "The Rank column is hidden on phones and wide screens, and no category colors are given."
+"visualize.columns.Rank.style.color" = "The Rank column is hidden on phones and wide screens, so its text color is never seen."
+"visualize.columns.Visitors 2018.bar*" = "Normal bars with a shaded background are what a bar column gets by default, and the picture is the same."
+"visualize.heatmap.*" = "No column uses the heatmap, so none of its settings are drawn."
+"visualize.rows.*" = "These three rows are saved with plain text and no lines, which is how every row looks already."
+
+["table/covid-country-cases"]
+"annotate.notes" = "The original says it is updated regularly. This copy is not, so its note says that instead."
+"visualize.columns.*.format" = "A number format on a text column, which changes nothing. The pictures are the same without it."
+"visualize.columns.Deaths.borderLeftColor" = "The dark gray you get without it."
+"visualize.heatmap.*" = "No column uses the heatmap, so none is drawn and its settings are left out."
+"visualize.rows.*" = "Styles for five rows that change nothing visible. The row moves are switched off, and the pictures are the same without them."
+
+["table/covid-doubling-rate"]
+"annotate.notes" = "The original says it is updated regularly. This copy is not, so its note says that instead."
+"data.column-format.doubling time in the first five days after the 100th case.number-append" = "The setting names a column that is not in the data."
+"visualize.columns.*.format" = "A number format on a text column, which changes nothing. The pictures are the same without it."
+"visualize.columns.*.customColorBy" = "Category colors are switched off for this column, so it is not used."
+"visualize.columns.*.borderLeftColor" = "The dark gray you get without it."
+"visualize.heatmap.*" = "No column uses the heatmap, so none is drawn and its settings are left out."
+"visualize.rows.*" = "Styles for five rows that change nothing visible. The row moves are switched off. The picture differs only because of the country colors' saved marker, which the library cannot write."
+
+["table/eu-election-polls"]
+"data" = "The original retypes header cells and swaps logo pictures by hand, and hides three columns. The example does the first two with pandas and leaves the hidden columns out."
+"data.column-order" = "The example picks and orders the columns with pandas."
+"data.column-format.Latest poll result.number-format" = "The mini chart labels have their own format, so the pictures are the same without it."
+"visualize.columns.German party.*" = "The column is renamed in pandas, so its settings sit under the new name. The pictures are the same."
+"visualize.columns.Elected MEPs 2014.*" = "The column is renamed in pandas, so its settings sit under the new name. The pictures are the same."
+"visualize.columns.*.borderLeftColor" = "The dark gray you get without it."
+"visualize.columns.*.customColorBy" = "Category colors are switched off for this column, so it is not used."
+"visualize.columns.EU party.customColor" = "Category colors with no colors listed change nothing. The pictures are the same without it."
+"visualize.columns.*.format" = "A number format on a text column, which changes nothing. The pictures are the same without it."
+"visualize.columns.*.sortable" = "The table cannot be sorted, so this does nothing."
+"visualize.columns.*.sparkline.*" = "A mini chart setting left at what you get without it."
+"visualize.heatmap.*" = "No column uses the heatmap, so none is drawn and its settings are left out."
+"visualize.rows.*" = "A row setting left at what you get without it. The pictures are the same."
+"visualize.sortBy" = "Sorting is off, and the column it names is not in the data."
+
+["table/life-expectancy"]
+"visualize.columns.*.customColorBy" = "Category colors are switched off for this column, so it is not used."
+"visualize.columns.*.format" = "A number format on a text column, which changes nothing. The pictures are the same without it."
+"visualize.rows.row-0.*" = "A row setting left at what you get without it. The pictures are the same."
+"visualize.rows.row-4.*" = "A row style that changes nothing visible. The pictures are the same without it."
+
+["table/nintendo-consoles"]
+"visualize.heatmap.*" = "No column uses the heatmap, so none of its settings are drawn."
+"visualize.rows.*.borderBottom*" = "The bottom lines are set to none, so their colors are never seen."
+"visualize.rows.*.sticky" = "Staying on every page is switched off, which is the default."
+"visualize.rows.*.style.*" = "Normal size, not bold, upright and not underlined is how text looks already."
+"data.column-format.*.number-format" = "These name consoles, which are rows and not columns, so the format applies to nothing."
+"visualize.columns.*.format" = "These columns hold text or whole numbers, which are drawn the same without a format."
+"visualize.columns.*.sparkline.range*" = "A column chart's range can only widen it, and 0 to 300 sits inside sales that run into the millions."
+"visualize.header.border*Color" = "The header has no line above or below it, so the line colors are never seen."
+"visualize.sortBy" = "Sorting is switched off, so the sort column is not used."
+
+["table/population-growth"]
+"visualize.columns.*.format" = "These columns hold text or whole numbers, which are drawn the same without a format."
+"visualize.columns.2016.width" = "Every year is joined into one chart, which is laid out by the first year's column, and the picture is the same."
+"visualize.columns.2017.width" = "Every year is joined into one chart, which is laid out by the first year's column, and the picture is the same."
+"visualize.columns.2018.width" = "Every year is joined into one chart, which is laid out by the first year's column, and the picture is the same."
+"visualize.columns.2016.fixedWidth" = "It goes with the width given to every year, and the first year's column lays out the joined chart."
+"visualize.columns.2017.fixedWidth" = "It goes with the width given to every year, and the first year's column lays out the joined chart."
+"visualize.columns.2018.fixedWidth" = "It goes with the width given to every year, and the first year's column lays out the joined chart."
+"visualize.columns.2016.minWidth" = "It goes with the width given to every year, and the first year's column lays out the joined chart."
+"visualize.columns.2017.minWidth" = "It goes with the width given to every year, and the first year's column lays out the joined chart."
+"visualize.columns.2018.minWidth" = "It goes with the width given to every year, and the first year's column lays out the joined chart."
+"visualize.columns.2018.sparkline.*" = "A joined chart takes the settings of its first column, so the last year's own line chart settings are never used."
+"visualize.heatmap.*" = "No column uses the heatmap, so none of its settings are drawn."
+"visualize.sortBy" = "Sorting is switched off, so the sort column is not used."
+
+["table/presidential-elections"]
+"data" = "The original makes the candidate names and the label column with computed columns and hand edits in Datawrapper, which the library cannot set. The example builds them with pandas."
+"data.column-order" = "The example orders the columns with pandas."
+"visualize.columns.*.format" = "A number format on a text column, which changes nothing. The pictures are the same without it."
+"visualize.rows.*" = "A row setting left at what you get without it, or a move that is switched off. The pictures match to within a pixel at the stripe edges."
+
+["table/running-streak"]
+"visualize.columns.Month.format" = "A number format on a text column, which changes nothing. The pictures are the same without it."
+"visualize.columns.Total.customColorBy" = "Category colors are switched off for this column, so it is not used."
+"visualize.legend.customLabels" = "Only used when the legend is set to custom labels. It shows the numbers here."
+"visualize.rows.*" = "A row setting left at what you get without it. The pictures are the same."
+
+["table/temperature-change"]
+"data.column-order" = "The order only moves a hidden spacer column to the front, and the example has no spacer."
+"visualize.columns.(SPACER).*" = "The spacer column is hidden on phones and wide screens, so the example leaves it out and the picture is the same."
+"visualize.columns.Column 1.*" = "The picture is the same without any settings for this column name."
+"visualize.columns.Year.alignment" = "The column holds text, which sits on the left already."
+"visualize.columns.Year.format" = "The column holds city names, so a number format changes nothing."
+"visualize.heatmap.stopCount" = "The number of steps is only used by a stepped scale, and this one is smooth."
+"visualize.sort*" = "Sorting is switched off, so neither the sort column nor the direction is used."
+"visualize.rows.*.border*" = "The only lines that show are above the first row and below the last, and the example keeps both."
+"visualize.rows.*.format" = "The row format is switched off."
+"visualize.rows.*.overrideFormat" = "The row format is switched off, which is the default."
+"visualize.rows.*.move*" = "Moving the row is switched off, so the place to move it to is not used."
+"visualize.rows.*.sticky" = "Staying on every page is switched off, which is the default."
+"visualize.rows.*.style.*" = "Normal size, not bold, upright and not underlined is how text looks already."
+"cell[0][*]" = "These cells are in the header row, which is hidden, so their text is never seen."
+
+["table/unemployment-rate"]
+"visualize.columns.country.format" = "The country column holds text, so a number format changes nothing."
+"visualize.heatmap.valueTooltips" = "Tooltips only show numbers that are hidden, and these numbers are all on screen."
+"visualize.perPage" = "The table has 11 rows, so both page sizes show them all on one page."
+"visualize.rows.*.border*" = "The lines are set to none, so their colors are never seen."
+"visualize.rows.*.format" = "The row format is switched off."
+"visualize.rows.*.overrideFormat" = "The row format is switched off, which is the default."
+"visualize.rows.*.move*" = "Moving the row is switched off, so the place to move it to is not used."
+"visualize.rows.*.sticky" = "Staying on every page is switched off, which is the default."
+"visualize.rows.*.style.*" = "Normal size, upright and not underlined is how text looks already."
+
+["waterfall/fiction-inventory"]
+"visualize.base-color" = "Rises, falls and totals each have their own color, so the base color is not used."
+"visualize.plotHeight*" = "A fixed height is what you get without the mode, and the ratio is not used with it."
+"visualize.startValueColumn.enabled" = "On is what you get without it."
+"visualize.tooltips*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabels.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabelsDifferences.formatPercentage" = "The changes are not shown as percentages."
+"visualize.valueLabelsDifferences.type" = "Absolute changes are what you get without it."
+"visualize.y-grid-*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.connectingLines" = "Regular lines are what you get without it."
+"visualize.sort.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.subtotals" = "Off is what you get without it."
+"visualize.zoomToDifferences.*" = "Zooming is off, which is what you get without it."
+"visualize.show-tooltips" = "Left unset on purpose: here setting it makes the local drawing taller than the original, and without it the two match."
+"visualize.text-annotations[0].width" = "Rounded, so both notes can share one width."
+
+["waterfall/german-electricity"]
+"visualize.base-color" = "Rises, falls and totals each have their own color, so the base color is not used."
+"visualize.plotHeight*" = "A fixed height is what you get without the mode, and the ratio is not used with it."
+"visualize.startValueColumn.enabled" = "On is what you get without it."
+"visualize.tooltips*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabels.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabelsDifferences.formatPercentage" = "The changes are not shown as percentages."
+"visualize.valueLabelsDifferences.type" = "Absolute changes are what you get without it."
+"visualize.y-grid-*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.connectingLines" = "Regular lines are what you get without it."
+"visualize.sort.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.subtotals" = "Off is what you get without it."
+"visualize.rotate-labels" = "'auto' is what you get without it."
+
+["waterfall/german-population"]
+"axes.groups" = "The pictures are the same without it."
+"visualize.base-color" = "Rises, falls and totals each have their own color, so the base color is not used."
+"visualize.plotHeight*" = "A fixed height is what you get without it."
+"visualize.rotate-labels" = "The labels fit, so they are not rotated either way."
+"visualize.sort.by" = "Sorting is switched off."
+"visualize.startValueColumn.enabled" = "On is what you get without it."
+"visualize.subtotals" = "The pictures are the same without it."
+"visualize.tooltips*" = "On for every column is what you get without it."
+"visualize.valueLabels.*" = "On, without overlaps, is what you get without it."
+"visualize.valueLabelsDifferences.*" = "The labels show people, not percentages, which is what you get without it."
+"visualize.waterfall-color-category.*" = "A setting for the color key, which is switched off."
+"visualize.y-grid-*" = "The grid lines are switched off."
+
+["waterfall/hiring-departures"]
+"visualize.base-color" = "Rises, falls and totals each have their own color, so the base color is not used."
+"visualize.plotHeight*" = "A fixed height is what you get without the mode, and the ratio is not used with it."
+"visualize.startValueColumn.enabled" = "On is what you get without it."
+"visualize.tooltips*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabels.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabelsDifferences.formatPercentage" = "The changes are not shown as percentages."
+"visualize.valueLabelsDifferences.type" = "Absolute changes are what you get without it."
+"visualize.y-grid-*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.connectingLines" = "Regular lines are what you get without it."
+"visualize.rotate-labels" = "'auto' is what you get without it."
+"visualize.zoomToDifferences.*" = "Zooming is off, which is what you get without it."
+
+["waterfall/nintendo-cash"]
+"visualize.base-color" = "Rises, falls and totals each have their own color, so the base color is not used."
+"visualize.plotHeight*" = "A fixed height is what you get without the mode, and the ratio is not used with it."
+"visualize.startValueColumn.enabled" = "On is what you get without it."
+"visualize.tooltips*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabels.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabelsDifferences.formatPercentage" = "The changes are not shown as percentages."
+"visualize.valueLabelsDifferences.type" = "Absolute changes are what you get without it."
+"visualize.y-grid-*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.sort.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.subtotals" = "Off is what you get without it."
+"data.column-format.Nintendo Annual Cash on Hand, Millions of USD.*" = "The format of a column that is not in the data."
+"visualize.valueLabelsDifferences.placement" = "The labels on the changes are switched off."
+"visualize.valueLabelsDifferences.useColumnColor" = "The labels on the changes are switched off."
+
+["waterfall/revenue-growth"]
+"visualize.base-color" = "Rises, falls and totals each have their own color, so the base color is not used."
+"visualize.plotHeight*" = "A fixed height is what you get without the mode, and the ratio is not used with it."
+"visualize.startValueColumn.enabled" = "On is what you get without it."
+"visualize.tooltips*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabels.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.valueLabelsDifferences.formatPercentage" = "The changes are not shown as percentages."
+"visualize.valueLabelsDifferences.type" = "Absolute changes are what you get without it."
+"visualize.y-grid-*" = "The example leaves this unset, and drawn both ways the chart looks the same."
+"visualize.connectingLines" = "Regular lines are what you get without it."
+"visualize.subtotals" = "Off is what you get without it."
+"visualize.rotate-labels" = "'auto' is what you get without it."

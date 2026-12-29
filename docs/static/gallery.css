@@ -74,3 +74,58 @@
 .gallery-original summary {
   cursor: pointer;
 }
+
+/* The chart picker on the home page. */
+.wy-nav-content:has(.chart-picker) {
+  max-width: 1000px;
+}
+
+.gallery-grid.chart-picker {
+  grid-template-columns: repeat(auto-fill, minmax(min(165px, 45%), 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rst-content section:has(> .chart-picker) > h3 {
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.rst-content .chart-picker .gallery-card img {
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: top left;
+  padding: 0;
+}
+
+.chart-picker .gallery-card-title {
+  font-size: 14px;
+}
+
+/* The buttons at the top of the home page. */
+.rst-content .home-buttons p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rst-content .home-buttons a,
+.rst-content .home-buttons a:visited {
+  padding: 6px 16px;
+  border: 1px solid #2980b9;
+  border-radius: 4px;
+  background: #fff;
+  color: #2980b9;
+  white-space: nowrap;
+}
+
+.rst-content .home-buttons a:first-of-type,
+.rst-content .home-buttons a:first-of-type:visited {
+  background: #2980b9;
+  color: #fff;
+}
+
+.rst-content .home-buttons a:focus-visible {
+  outline: 3px solid #2980b9;
+  outline-offset: 2px;
+}
