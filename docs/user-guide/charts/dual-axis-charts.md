@@ -37,7 +37,7 @@ chart.create()
 
 The chart this code makes:
 
-<iframe title="Summer is the hottest and wettest season in Des Moines" aria-label="Dual axis chart" id="datawrapper-chart-bnusC" src="https://datawrapper.dwcdn.net/bnusC/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Summer is the hottest and wettest season in Des Moines" aria-label="Dual axis chart" id="datawrapper-chart-bnusC" src="https://datawrapper.dwcdn.net/bnusC/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
 ## More examples
 
