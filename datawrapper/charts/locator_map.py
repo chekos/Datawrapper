@@ -229,18 +229,20 @@ class LocatorMap(BaseChart):
         ),
     )
 
-    #: The look of the map
+    #: The look of the map: dw-light (pale blue and gray), dw-earth (green and
+    #: blue), dw-white (gray), dw-white-invert (dark) or the name of a style in
+    #: your own theme. None leaves what the map already has
     style: str | None = Field(
         default=None,
         description=(
-            "dw-light, dw-earth, dw-white (gray), dw-white-invert (dark) or the name of "
-            "a style in your own theme. None leaves what the map already has"
+            "The look of the map: dw-light (pale blue and gray), dw-earth (green and blue), dw-white (gray), dw-white-invert (dark) or the name of a style in your own theme. None leaves what the map already has"
         ),
     )
 
-    #: A flat map or a globe
+    #: How the round earth is drawn: mercator (a flat map) or globe
     projection: LocatorProjection | None = Field(
-        default=None, description="mercator (flat) or globe"
+        default=None,
+        description="How the round earth is drawn: mercator (a flat map) or globe",
     )
 
     #: Which parts of the world are drawn
@@ -292,14 +294,18 @@ class LocatorMap(BaseChart):
     #: Whether there is a scale bar
     scale: bool | None = Field(default=None, description="Whether to show a scale bar")
 
-    #: The units of the scale bar
+    #: The units of the scale bar: metric (kilometers) or imperial (miles)
     scale_unit: ScaleUnit | None = Field(
-        default=None, alias="scale-unit", description="metric or imperial"
+        default=None,
+        alias="scale-unit",
+        description="The units of the scale bar: metric (kilometers) or imperial (miles)",
     )
 
-    #: Whether there is a north arrow
+    #: Whether to show a north arrow. Datawrapper always shows one on a map that
+    #: is turned
     compass: bool | None = Field(
-        default=None, description="Whether to show a north arrow"
+        default=None,
+        description="Whether to show a north arrow. Datawrapper always shows one on a map that is turned",
     )
 
     #: The width the map was made at
@@ -311,10 +317,11 @@ class LocatorMap(BaseChart):
         description="The width in pixels the map was laid out at",
     )
 
-    #: Whether the view is locked in Datawrapper's editor
+    #: Whether the view is locked in Datawrapper's editor, so it cannot be moved
+    #: by accident. Readers see no difference
     locked: bool | None = Field(
         default=None,
-        description="Whether the view is locked in Datawrapper's editor",
+        description="Whether the view is locked in Datawrapper's editor, so it cannot be moved by accident. Readers see no difference",
     )
 
     #

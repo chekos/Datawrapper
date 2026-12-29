@@ -146,8 +146,10 @@ class MultipleLineSymbols(BaseModel):
         extra="allow",
     )
 
-    #: Whether symbols are drawn
-    enabled: bool = Field(default=False, description="Whether symbols are drawn")
+    #: Whether to draw symbols, such as dots, on the lines
+    enabled: bool = Field(
+        default=False, description="Whether to draw symbols, such as dots, on the lines"
+    )
 
     #: Where the symbols are drawn: on every point, the first, the last or both ends
     on: SymbolDisplay | str = Field(
@@ -326,11 +328,12 @@ class MultipleLineChart(
     # Layout
     #
 
-    #: Fixed vs auto layout. If minimumWidth is selected it's auto layout
+    #: How panels are arranged: fixedCount (a set number of columns) or
+    #: minimumWidth (as many columns as fit)
     grid_layout: Literal["fixedCount", "minimumWidth"] = Field(
         default="fixedCount",
         alias="grid-layout",
-        description="Fixed vs auto layout",
+        description="How panels are arranged: fixedCount (a set number of columns) or minimumWidth (as many columns as fit)",
     )
 
     #: How the panels are laid out on desktop
@@ -354,11 +357,12 @@ class MultipleLineChart(
         description="Minimum width for auto layout",
     )
 
-    #: Height of rows
+    #: The height of each row of panels, in pixels. Used when grid_row_height_mode
+    #: is fixed
     grid_row_height: int = Field(
         default=140,
         alias="grid-row-height",
-        description="Height of rows",
+        description="The height of each row of panels, in pixels. Used when grid_row_height_mode is fixed",
     )
 
     #: How the height of the rows is set: a fixed height or a ratio of the panel width
@@ -408,10 +412,11 @@ class MultipleLineChart(
         description="The position of each panel, keyed by column name. Lower numbers come first.",
     )
 
-    #: Sort of the panels
+    #: Whether to sort the panels instead of keeping the order of the data.
+    #: sort_by picks what they are sorted by
     sort: bool = Field(
         default=False,
-        description="Whether to sort the panels",
+        description="Whether to sort the panels instead of keeping the order of the data. sort_by picks what they are sorted by",
     )
 
     #: Whether to sort the panels in reverse order
@@ -460,18 +465,21 @@ class MultipleLineChart(
     # Vertical axis
     #
 
-    #: The labeling of the y grid labels
+    #: Where the numbers of the vertical axis go: outside the plot, inside it
+    #: (above the grid lines), off (hidden) or auto (outside when there is room,
+    #: inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="inside",
         alias="y-grid-labels",
-        description="The labeling of the y grid labels",
+        description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: Which side to put the y-axis labels on
+    #: Which side the numbers of the vertical axis are on: left or right. The
+    #: right suits charts where the latest values matter most
     y_grid_label_align: GridLabelAlign | str = Field(
         default="left",
         alias="y-grid-label-align",
-        description="Which side to put the y-axis labels on",
+        description="Which side the numbers of the vertical axis are on: left or right. The right suits charts where the latest values matter most",
     )
 
     #: Show the y axis labels on every panel instead of only the first column
@@ -492,11 +500,12 @@ class MultipleLineChart(
     # Lines
     #
 
-    #: The base color for the chart (palette index or hex string)
+    #: The color of everything without a color of its own: a palette number or a
+    #: color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color for the chart (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: A mapping of line names to colors
@@ -612,11 +621,11 @@ class MultipleLineChart(
     # Tooltips and labels
     #
 
-    #: Whether or not to show tooltips on hover
+    #: Whether to show a box with the values when a reader points at the chart
     show_tooltips: bool = Field(
         default=True,
         alias="show-tooltips",
-        description="Whether or not to show tooltips on hover",
+        description="Whether to show a box with the values when a reader points at the chart",
     )
 
     #: Whether to show tooltips synchronously across all panels
@@ -626,11 +635,13 @@ class MultipleLineChart(
         description="Whether to show tooltips synchronously across all panels",
     )
 
-    #: The format for the x values in tooltips (use DateFormat or a custom format string)
+    #: The format of the horizontal axis value in tooltips. Use DateFormat for
+    #: dates, NumberFormat for numbers or a custom format string. When not set,
+    #: the format of the horizontal axis is used
     tooltip_x_format: DateFormat | str | None = Field(
         default=None,
         alias="tooltip-x-format",
-        description="The format for the x values in tooltips. Use DateFormat for dates, or provide a custom format string.",
+        description="The format of the horizontal axis value in tooltips. Use DateFormat for dates, NumberFormat for numbers or a custom format string. When not set, the format of the horizontal axis is used",
     )
 
     #: The format for the y-axis values in tooltips (use DateFormat or NumberFormat enum or custom format strings)
@@ -640,11 +651,12 @@ class MultipleLineChart(
         description="The format for the y-axis values in tooltips. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
     )
 
-    #: Whether to stack the color legend
+    #: Whether to list the names in the color key one below another instead of
+    #: side by side
     stack_color_legend: bool = Field(
         default=False,
         alias="stack-color-legend",
-        description="Whether to stack the color legend",
+        description="Whether to list the names in the color key one below another instead of side by side",
     )
 
     def serialize_model(self) -> JsonObject:

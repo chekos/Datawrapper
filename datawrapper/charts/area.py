@@ -69,36 +69,40 @@ class AreaChart(
         description="The type of datawrapper chart to create",
     )
 
-    #: The labeling of the y grid labels
+    #: Where the numbers of the vertical axis go: outside the plot, inside it
+    #: (above the grid lines), off (hidden) or auto (outside when there is room,
+    #: inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="auto",
         alias="y-grid-labels",
-        description="The labeling of the y grid labels",
+        description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: Which side to put the y-axis labels on
+    #: Which side the numbers of the vertical axis are on: left or right. The
+    #: right suits charts where the latest values matter most
     y_grid_label_align: GridLabelAlign | str = Field(
         default="left",
         alias="y-grid-label-align",
-        description="Which side to put the y-axis labels on",
+        description="Which side the numbers of the vertical axis are on: left or right. The right suits charts where the latest values matter most",
     )
 
     #
     # Customize areas
     #
 
-    #: The base color for layers (palette index or hex string)
+    #: The color of everything without a color of its own: a palette number or a
+    #: color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color for layers (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
-    #: The opacity of the areas
+    #: How solid the areas are, from 0 (invisible) to 1 (solid)
     area_opacity: float = Field(
         default=0.5,
         alias="area-opacity",
-        description="The opacity of the areas",
+        description="How solid the areas are, from 0 (invisible) to 1 (solid)",
     )
 
     #: The interpolation method to use when drawing lines
@@ -107,11 +111,12 @@ class AreaChart(
         description="The interpolation method to use when drawing lines",
     )
 
-    #: How to sort area layers
+    #: The order of stacked areas, from the bottom: keep (as in the data), asc
+    #: (smallest at the bottom) or desc (largest at the bottom)
     sort_areas: Literal["keep", "asc", "desc"] = Field(
         default="keep",
         alias="sort-areas",
-        description="How to sort area layers",
+        description="The order of stacked areas, from the bottom: keep (as in the data), asc (smallest at the bottom) or desc (largest at the bottom)",
     )
 
     #: Whether or not to stack areas
@@ -121,18 +126,20 @@ class AreaChart(
         description="Whether or not to stack areas",
     )
 
-    #: Whether or not to stack areas to 100%
+    #: Whether to stretch the areas so they always add up to 100%, which shows
+    #: shares instead of amounts
     stack_to_100: bool = Field(
         default=False,
         alias="stack-to-100",
-        description="Whether or not to stack areas to 100%",
+        description="Whether to stretch the areas so they always add up to 100%, which shows shares instead of amounts",
     )
 
-    #: Whether or not to show separator lines between areas
+    #: Whether to draw lines between stacked areas. Set their color with
+    #: area_separator_color
     area_separator_lines: bool = Field(
         default=False,
         alias="area-separator-lines",
-        description="Whether or not to show separator lines between areas",
+        description="Whether to draw lines between stacked areas. Set their color with area_separator_color",
     )
 
     #: The color of the separator lines between areas
@@ -178,18 +185,20 @@ class AreaChart(
     # Tooltips
     #
 
-    #: Whether or not to show tooltips on hover
+    #: Whether to show a box with the values when a reader points at the chart
     show_tooltips: bool = Field(
         default=True,
         alias="show-tooltips",
-        description="Whether or not to show tooltips on hover",
+        description="Whether to show a box with the values when a reader points at the chart",
     )
 
-    #: The format for the x-axis tooltips (use DateFormat or NumberFormat enum or custom format strings)
+    #: The format of the horizontal axis value in tooltips. Use DateFormat for
+    #: dates, NumberFormat for numbers or a custom format string. When not set,
+    #: the format of the horizontal axis is used
     tooltip_x_format: DateFormat | NumberFormat | str = Field(
         default="",
         alias="tooltip-x-format",
-        description="The format for the x-axis tooltips. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
+        description="The format of the horizontal axis value in tooltips. Use DateFormat for dates, NumberFormat for numbers or a custom format string. When not set, the format of the horizontal axis is used",
     )
 
     #: The format of the number tooltip (use DateFormat or NumberFormat enum or custom format strings)

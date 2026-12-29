@@ -76,7 +76,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `color_category` | Colors for particular series, as a dictionary of column name to color. | none |
 | `category_labels` | Names to show in the color key instead of the column names. | none |
 | `base_color`, `base_color_y2` | The base color of each axis. `use_base_colors` switches them on or off. | `0`, not set |
-| `show_color_key` | Show the color key. `legend_split` is `"horizontal"` or `"combined"`. | `True` |
+| `show_color_key` | Show the color key. `legend_split` is `"horizontal"` (one side for each axis), `"vertical"` (one line for each axis) or `"combined"` (all on one line). | `True` |
 | `axis_title_y`, `axis_title_y2` | Titles for the two axes. `show_y_axis_titles` shows them. | empty, `False` |
 | `custom_range_y`, `custom_range_y2` | Fix the ends of an axis as a pair, such as `[0, 100]`. | not set |
 | `custom_ticks_y`, `custom_ticks_y2` | Where the ticks go on an axis. | not set |

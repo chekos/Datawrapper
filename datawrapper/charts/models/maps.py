@@ -684,8 +684,10 @@ class MapColorLegend(ColorLegend):
         True
     """
 
-    #: Whether to show the legend
-    enabled: bool | None = Field(default=None, description="Whether to show it")
+    #: Whether to show the color legend
+    enabled: bool | None = Field(
+        default=None, description="Whether to show the color legend"
+    )
 
     #: Where the legend sits
     position: MapLegendPosition | None = Field(
@@ -693,9 +695,10 @@ class MapColorLegend(ColorLegend):
         description="above, below or a corner of the map, such as inside-left-top",
     )
 
-    #: Which way the legend runs
+    #: Which way the color legend runs: horizontal or vertical
     orientation: MapLegendOrientation | None = Field(
-        default=None, description="horizontal or vertical"
+        default=None,
+        description="Which way the color legend runs: horizontal or vertical",
     )
 
     #: How far a legend in a corner sits from the side of the map
@@ -847,17 +850,23 @@ class MapPlaceLabel(BaseModel):
 
     model_config = ConfigDict(strict=True, validate_assignment=True, extra="forbid")
 
-    #: The name to show. ``None`` only on a saved label that has none.
-    text: str | None = Field(description="The name to show")
+    #: The name to write on the map
+    text: str | None = Field(description="The name to write on the map")
 
-    #: The longitude of the place, from -180 to 180
+    #: The place's longitude, in degrees east of Greenwich
     longitude: float | None = Field(
-        ge=-180, le=180, allow_inf_nan=False, description="The place's longitude"
+        ge=-180,
+        le=180,
+        allow_inf_nan=False,
+        description="The place's longitude, in degrees east of Greenwich",
     )
 
-    #: The latitude of the place, from -90 to 90
+    #: The place's latitude, in degrees north of the equator
     latitude: float | None = Field(
-        ge=-90, le=90, allow_inf_nan=False, description="The place's latitude"
+        ge=-90,
+        le=90,
+        allow_inf_nan=False,
+        description="The place's latitude, in degrees north of the equator",
     )
 
     #: The kind of place
@@ -872,7 +881,7 @@ class MapPlaceLabel(BaseModel):
     )
 
     #: Whether to show the label
-    visible: bool | None = Field(default=True, description="Whether to show it")
+    visible: bool | None = Field(default=True, description="Whether to show the label")
 
     #: Whether to draw the text in a light color
     inverted: bool | None = Field(
@@ -1051,11 +1060,16 @@ class MapInset(BaseModel):
         strict=True, validate_assignment=True, validate_default=True, extra="forbid"
     )
 
-    #: Whether to show the inset
-    enabled: bool | None = Field(default=True, description="Whether to show it")
+    #: Whether to show the small overview map
+    enabled: bool | None = Field(
+        default=True, description="Whether to show the small overview map"
+    )
 
-    #: A flat map or a globe
-    kind: MapInsetKind | None = Field(default=None, description="region or globe")
+    #: What the small overview map shows: region (the shape of the area) or globe
+    kind: MapInsetKind | None = Field(
+        default=None,
+        description="What the small overview map shows: region (the shape of the area) or globe",
+    )
 
     #: The corner it sits in
     position: MapInsetPosition | None = Field(
@@ -1063,9 +1077,12 @@ class MapInset(BaseModel):
         description="top-left, top-right, bottom-left or bottom-right",
     )
 
-    #: Its width in pixels
+    #: The width of the inset, in pixels
     size: float | None = Field(
-        default=None, gt=0, allow_inf_nan=False, description="Its width in pixels"
+        default=None,
+        gt=0,
+        allow_inf_nan=False,
+        description="The width of the inset, in pixels",
     )
 
     #: How far it sits from the side, as a percentage of the map
@@ -1361,8 +1378,10 @@ class MapPatterns(BaseModel):
         strict=True, validate_assignment=True, validate_default=True, extra="forbid"
     )
 
-    #: Whether to draw the stripes
-    enabled: bool | None = Field(default=True, description="Whether to draw them")
+    #: Whether to draw patterns on the regions
+    enabled: bool | None = Field(
+        default=True, description="Whether to draw patterns on the regions"
+    )
 
     #: How strongly the stripes show, in percent
     opacity: float | None = Field(
@@ -1547,8 +1566,10 @@ class MapPatternLegend(BaseModel):
         strict=True, validate_assignment=True, validate_default=True, extra="forbid"
     )
 
-    #: Whether to show the legend
-    enabled: bool | None = Field(default=None, description="Whether to show it")
+    #: Whether to show the pattern legend
+    enabled: bool | None = Field(
+        default=None, description="Whether to show the pattern legend"
+    )
 
     #: Where the legend sits
     position: MapLegendPosition | None = Field(
@@ -1569,9 +1590,10 @@ class MapPatternLegend(BaseModel):
         description="The width of the legend in pixels",
     )
 
-    #: Which way the legend runs
+    #: Which way the pattern legend runs: horizontal or vertical
     orientation: MapLegendOrientation | None = Field(
-        default=None, description="horizontal or vertical"
+        default=None,
+        description="Which way the pattern legend runs: horizontal or vertical",
     )
 
     #: The heading of the legend

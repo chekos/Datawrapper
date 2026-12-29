@@ -432,10 +432,14 @@ class CustomBasemap(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     #: The TopoJSON that is uploaded
-    topology: JsonObject = Field(repr=False)
+    topology: JsonObject = Field(
+        repr=False, description="The TopoJSON that is uploaded"
+    )
 
     #: The name of the TopoJSON object that holds the shapes
-    layer: str
+    layer: str = Field(
+        description="The name of the TopoJSON object that holds the shapes"
+    )
 
     def __init__(
         self, source: JsonObject | str | Path, layer: str | None = None

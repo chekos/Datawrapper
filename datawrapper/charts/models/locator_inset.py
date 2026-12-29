@@ -81,45 +81,80 @@ class InsetBoundary(MarkerPart):
     }
 
     #: OpenStreetMap's number for the region
-    osm_id: float | str | None = None
+    osm_id: float | str | None = Field(
+        default=None, description="OpenStreetMap's number for the region"
+    )
     #: The kind of boundary, such as ``"administrative"``
-    type: str | None = None
+    type: str | None = Field(
+        default=None, description="The kind of boundary, such as administrative"
+    )
     #: OpenStreetMap's level: 2 for a country, 4 for a state
-    admin_level: float | None = None
+    admin_level: float | None = Field(
+        default=None,
+        description="OpenStreetMap's level: 2 for a country, 4 for a state",
+    )
     #: How deep the region is under others
-    level: float | None = None
+    level: float | None = Field(
+        default=None, description="How deep the region is under others"
+    )
     #: The closest zoom the outline is drawn from
-    min_zoom: float | None = None
+    min_zoom: float | None = Field(
+        default=None, description="The closest zoom the outline is drawn from"
+    )
     #: An area measure or kind, as the source saved it
-    land_area: float | str | None = None
+    land_area: float | str | None = Field(
+        default=None, description="An area measure or kind, as the source saved it"
+    )
     #: The name in the local language
-    name: str | None = None
+    name: str | None = Field(default=None, description="The name in the local language")
     #: The English name
-    name_en: str | None = None
+    name_en: str | None = Field(default=None, description="The English name")
     #: The German name
-    name_de: str | None = None
+    name_de: str | None = Field(default=None, description="The German name")
     #: Another local name
-    localname: str | None = None
+    localname: str | None = Field(default=None, description="Another local name")
     #: The label drawn with the region, or ``False``
-    label: str | Literal[False] | None = None
+    label: str | Literal[False] | None = Field(
+        default=None, description="The label drawn with the region. False draws none"
+    )
     #: The ``osm_id`` of the region this one is in
-    parent_id: float | str | None = None
+    parent_id: float | str | None = Field(
+        default=None, description="The osm_id of the region this one is in"
+    )
     #: The regions inside, as saved
-    children: str | None = None
+    children: str | None = Field(
+        default=None, description="The regions inside, as saved"
+    )
     #: The box around the region, or its outline as GeoJSON text
-    bbox: JsonValue = None
+    bbox: JsonValue = Field(
+        default=None,
+        description="The box around the region, or its outline as GeoJSON text",
+    )
     #: The box around the region as four numbers
-    bbox2: JsonValue = None
+    bbox2: JsonValue = Field(
+        default=None, description="The box around the region as four numbers"
+    )
     #: Another number for the region
-    id: float | str | None = None
+    id: float | str | None = Field(
+        default=None, description="Another number for the region"
+    )
     #: Whether the shape was imported by hand
-    imported: bool | None = None
+    imported: bool | None = Field(
+        default=None, description="Whether the shape was imported by hand"
+    )
     #: Which values Datawrapper set by hand
-    customised_props: JsonValue = None
+    customised_props: JsonValue = Field(
+        default=None, description="Which values Datawrapper set by hand"
+    )
     #: Whether the region was added by Datawrapper, not OpenStreetMap
-    extra: bool | None = None
+    extra: bool | None = Field(
+        default=None,
+        description="Whether the region was added by Datawrapper, not OpenStreetMap",
+    )
     #: Whether borders inside the region are drawn
-    has_inner_borders: bool | None = None
+    has_inner_borders: bool | None = Field(
+        default=None, description="Whether borders inside the region are drawn"
+    )
 
 
 class HighlightedRegion(InsetBoundary):
@@ -163,26 +198,50 @@ class LocatorInset(SavedSection):
     }
 
     #: Whether the inset shows
-    enabled: bool | None = None
+    enabled: bool | None = Field(
+        default=None, description="Whether to show the inset, a small overview map"
+    )
     #: A globe, a region's outline or an imported shape
-    kind: InsetKind | None = None
+    kind: InsetKind | None = Field(
+        default=None,
+        description="What the inset shows: globe, boundary (the outline of a region) or custom (a shape you give in outline)",
+    )
     #: The corner it sits in
-    position: InsetPosition | None = None
+    position: InsetPosition | None = Field(
+        default=None,
+        description="The corner the inset sits in: top-left, top-right, bottom-left or bottom-right",
+    )
     #: How far in from the side, as a percentage of the map's width
-    offset_x: float | None = Field(default=None, ge=0)
+    offset_x: float | None = Field(
+        default=None,
+        ge=0,
+        description="How far in from the side, as a percentage of the map's width",
+    )
     #: How far in from the top or bottom, as a percentage of the map's height
-    offset_y: float | None = Field(default=None, ge=0)
+    offset_y: float | None = Field(
+        default=None,
+        ge=0,
+        description="How far in from the top or bottom, as a percentage of the map's height",
+    )
     #: The width in pixels
-    size: float | None = Field(default=None, ge=0)
+    size: float | None = Field(
+        default=None, ge=0, description="The width of the inset, in pixels"
+    )
     #: Text drawn on the inset
-    label: str | None = None
+    label: str | None = Field(default=None, description="Text drawn on the inset")
     #: The inset's fill color
-    color: str | None = None
+    color: str | None = Field(default=None, description="The inset's fill color")
     #: The region a ``"boundary"`` inset outlines, as chosen in the editor
-    bounds: InsetBoundary | None = None
+    bounds: InsetBoundary | None = Field(
+        default=None,
+        description="The region a boundary inset outlines, as chosen in the editor",
+    )
     #: The shape to outline: a ``CustomBasemap``, a dictionary or a file path.
     #: It is uploaded, and not read back from Datawrapper
-    outline: CustomBasemap | None = None
+    outline: CustomBasemap | None = Field(
+        default=None,
+        description="The shape to outline: a CustomBasemap, a dictionary or a file path. It is uploaded, and not read back from Datawrapper",
+    )
 
     @field_validator("outline", mode="before")
     @classmethod
@@ -365,13 +424,21 @@ class RegionHighlight(SavedSection):
     }
 
     #: Whether the region is colored in
-    enabled: bool | None = None
+    enabled: bool | None = Field(
+        default=None, description="Whether the region is colored in"
+    )
     #: The fill color
-    color: str | None = None
+    color: str | None = Field(
+        default=None, description="The color that fills the region"
+    )
     #: The outline color
-    stroke: str | None = None
+    stroke: str | None = Field(
+        default=None, description="The color of the region's outline"
+    )
     #: The region
-    region: HighlightedRegion | None = None
+    region: HighlightedRegion | None = Field(
+        default=None, description="The region to color in, as a HighlightedRegion"
+    )
 
     def write(self, section: JsonObject) -> None:
         """Write the highlight into the saved dictionary.

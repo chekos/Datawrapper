@@ -81,9 +81,11 @@ class MapArrowStyle(SavedSection):
         "symmetric_angle": KeptSetting(read_amount, ("arrow-symmetric-angle",)),
     }
 
-    #: How arrows for numbers above and below zero relate
+    #: How arrows for numbers below zero lean: symmetric (mirrored to the arrows
+    #: above zero) or opposite (pointing the opposite way)
     angle_type: MapArrowAngleType | None = Field(
-        default=None, description="symmetric or opposite"
+        default=None,
+        description="How arrows for numbers below zero lean: symmetric (mirrored to the arrows above zero) or opposite (pointing the opposite way)",
     )
 
     #: The angle of ``opposite`` arrows, in degrees
@@ -148,11 +150,17 @@ class MapClustering(SavedSection):
         "show_count": KeptSetting(read_flag, ("showCount",)),
     }
 
-    #: Whether to gather symbols
-    enabled: bool | None = Field(default=True, description="Whether to cluster")
+    #: Whether to gather symbols that are close together
+    enabled: bool | None = Field(
+        default=True, description="Whether to gather symbols that are close together"
+    )
 
-    #: noverlap or hexbin
-    kind: MapClusterKind | None = Field(default=None, description="noverlap or hexbin")
+    #: How symbols are gathered: noverlap (merged so they do not overlap) or
+    #: hexbin (counted in a grid of hexagons)
+    kind: MapClusterKind | None = Field(
+        default=None,
+        description="How symbols are gathered: noverlap (merged so they do not overlap) or hexbin (counted in a grid of hexagons)",
+    )
 
     #: How a cluster is sized: none, sum, mean, median or max
     aggregation: MapClusterAggregation | None = Field(
@@ -179,14 +187,19 @@ class MapClustering(SavedSection):
         default=None, ge=0, allow_inf_nan=False, description="The size of the hexagons"
     )
 
-    #: No effect was seen
+    #: A number Datawrapper keeps for the clusters. No effect on the map was seen
     iterations: float | None = Field(
-        default=None, ge=0, allow_inf_nan=False, description="No effect was seen"
+        default=None,
+        ge=0,
+        allow_inf_nan=False,
+        description="A number Datawrapper keeps for the clusters. No effect on the map was seen",
     )
 
-    #: No effect was seen
+    #: A number Datawrapper keeps for the clusters. No effect on the map was seen
     tolerance: float | None = Field(
-        default=None, allow_inf_nan=False, description="No effect was seen"
+        default=None,
+        allow_inf_nan=False,
+        description="A number Datawrapper keeps for the clusters. No effect on the map was seen",
     )
 
     #: Whether to write the number of symbols on each cluster
@@ -216,19 +229,26 @@ class MapClusterTooltip(SavedSection):
         "migrated": KeptSetting(read_flag, ("migrated",)),
     }
 
-    #: Whether to show the tooltip
-    enabled: bool | None = Field(default=True, description="Whether to show it")
+    #: Whether to show a box of details when a reader points at a cluster
+    enabled: bool | None = Field(
+        default=True,
+        description="Whether to show a box of details when a reader points at a cluster",
+    )
 
     #: Whether it stays open after a click
     sticky: bool | None = Field(
         default=None, description="Whether it stays open after a click"
     )
 
-    #: Its title
-    title: str | None = Field(default=None, description="Its title")
+    #: The heading of the box shown for a cluster
+    title: str | None = Field(
+        default=None, description="The heading of the box shown for a cluster"
+    )
 
-    #: Its text
-    body: str | None = Field(default=None, description="Its text")
+    #: The text of the box shown for a cluster
+    body: str | None = Field(
+        default=None, description="The text of the box shown for a cluster"
+    )
 
     #: Saved on one converted from an older form. No effect is known
     migrated: bool | None = Field(
@@ -268,21 +288,25 @@ class MapSearch(SavedSection):
     }
 
     #: Whether to show the search box
-    enabled: bool | None = Field(default=True, description="Whether to show it")
+    enabled: bool | None = Field(
+        default=True, description="Whether to show the search box"
+    )
 
     #: The column of text a reader searches
     column: str | None = Field(
         default=None, description="The column of text a reader searches"
     )
 
-    #: Other columns to search
+    #: More columns to search, besides the main one. Setting it turns on
+    #: search_additional
     additional_columns: list[str] | None = Field(
-        default=None, description="Other columns to search"
+        default=None,
+        description="More columns to search, besides the main one. Setting it turns on search_additional",
     )
 
-    #: Whether to search ``additional_columns``
+    #: Whether the search also looks in additional_columns
     search_additional: bool | None = Field(
-        default=None, description="Whether to search additional_columns"
+        default=None, description="Whether the search also looks in additional_columns"
     )
 
     #: The words shown in the empty box
@@ -320,11 +344,17 @@ class MapSymbolStroke(SavedSection):
         "opacity": KeptSetting(read_share, ("opacity",)),
     }
 
-    #: Whether to draw the outline
-    enabled: bool | None = Field(default=True, description="Whether to show it")
+    #: Whether to draw an outline around the symbols
+    enabled: bool | None = Field(
+        default=True, description="Whether to draw an outline around the symbols"
+    )
 
-    #: Where the outline's color comes from
-    mode: MapStrokeMode | None = Field(default=None, description="same or fixed")
+    #: Where the outline's color comes from: same (a shade of the symbol's color)
+    #: or fixed (the one in color)
+    mode: MapStrokeMode | None = Field(
+        default=None,
+        description="Where the outline's color comes from: same (a shade of the symbol's color) or fixed (the one in color)",
+    )
 
     #: The color of a ``fixed`` outline
     color: ColorValue | None = Field(
@@ -394,8 +424,10 @@ class MapSizeLegend(SavedSection):
         "negative_title": KeptSetting(read_text, ("divergingTitle", "negative")),
     }
 
-    #: Whether to show the legend
-    enabled: bool | None = Field(default=True, description="Whether to show it")
+    #: Whether to show the size legend
+    enabled: bool | None = Field(
+        default=True, description="Whether to show the size legend"
+    )
 
     #: Where the legend sits
     position: MapLegendPosition | None = Field(
@@ -403,9 +435,11 @@ class MapSizeLegend(SavedSection):
         description="above, below or a corner of the map, such as inside-left-top",
     )
 
-    #: How the symbols of the legend are arranged
+    #: How the symbols of the legend are arranged: stacked (one after another) or
+    #: nested (inside each other)
     layout: MapSizeLegendLayout | None = Field(
-        default=None, description="stacked or nested"
+        default=None,
+        description="How the symbols of the legend are arranged: stacked (one after another) or nested (inside each other)",
     )
 
     #: The numbers to show a symbol for
@@ -413,9 +447,11 @@ class MapSizeLegend(SavedSection):
         default=None, description="The numbers to show a symbol for"
     )
 
-    #: Whether Datawrapper's editor shows the values as chosen by hand
+    #: Whether Datawrapper's editor shows the values as picked automatically
+    #: (auto) or by hand (custom)
     values_setting: MapSizeLegendValues | None = Field(
-        default=None, description="auto or custom"
+        default=None,
+        description="Whether Datawrapper's editor shows the values as picked automatically (auto) or by hand (custom)",
     )
 
     #: The heading of the legend
@@ -444,9 +480,10 @@ class MapSizeLegend(SavedSection):
         default=None, description="The number format of the labels, such as 0a"
     )
 
-    #: Where the labels sit, seen from the symbols
+    #: Where the labels sit, seen from the symbols: right or below
     label_position: MapSizeLegendLabelPosition | None = Field(
-        default=None, description="right or below"
+        default=None,
+        description="Where the labels sit, seen from the symbols: right or below",
     )
 
     #: How far a legend on the map sits from the side

@@ -250,11 +250,12 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     # Color
     #
 
-    #: The default color (palette index or hex string)
+    #: The color of everything without a color of its own: a palette number or a
+    #: color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The default color (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: The opacity of the points
@@ -377,14 +378,15 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="Whether to reduce the size on mobile phones",
     )
 
-    #: Whether to show the size legend
+    #: Whether to show a legend that says which number each symbol size stands for
     show_size_legend: bool = Field(
         default=False,
         alias="show-size-legend",
-        description="Whether to show the size legend",
+        description="Whether to show a legend that says which number each symbol size stands for",
     )
 
-    #: Where to show the size legend
+    #: Where the size legend sits: above, below or in a corner of the plot, such
+    #: as inside-left-top
     size_legend_position: Literal[
         "above",
         "below",
@@ -397,7 +399,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     ] = Field(
         default="above",
         alias="size-legend-position",
-        description="Where to show the size legend",
+        description="Where the size legend sits: above, below or in a corner of the plot, such as inside-left-top",
     )
 
     #: The percentage offset of the size legend on the x-axis
@@ -485,23 +487,27 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     # Shape
     #
 
-    #: How to set the shape
+    #: Where the shape of each point comes from: fixed (every point takes
+    #: fixed_shape) or dynamic (a column of the data picks it, using symbol)
     shape: ScatterShape | str = Field(
         default="fixed",
-        description="How to set the shape",
+        description="Where the shape of each point comes from: fixed (every point takes fixed_shape) or dynamic (a column of the data picks it, using symbol)",
     )
 
-    #: Options for the shape
+    #: The shape of every point when shape is fixed, such as symbolCircle. Use
+    #: ScatterShape for the choices
     fixed_shape: ScatterShape | str = Field(
         default="symbolCircle",
         alias="fixed-symbol",
-        description="Options for the shape",
+        description="The shape of every point when shape is fixed, such as symbolCircle. Use ScatterShape for the choices",
     )
 
-    #: Which shape each category gets, when the shape comes from a column
+    #: Which shape each category gets when the shape comes from a column, such as
+    #: {'Before': 1, 'After': 2}. The shapes are 0 circle, 1 cross, 2 diamond, 3
+    #: square, 4 star, 5 triangle, 6 three-pointed Y and 7 upside-down triangle
     symbol: dict[str, int] = Field(
         default_factory=dict,
-        description="Which shape each category gets, when the shape comes from a column. Maps each category to a shape number, such as {'Before': 1, 'After': 2}.",
+        description="Which shape each category gets when the shape comes from a column, such as {'Before': 1, 'After': 2}. The shapes are 0 circle, 1 cross, 2 diamond, 3 square, 4 star, 5 triangle, 6 three-pointed Y and 7 upside-down triangle",
     )
 
     #: The columns to get the variable shapes for
@@ -601,11 +607,13 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     # Annotations
     #
 
-    #: Add custom lines on the chart
+    #: Extra lines and shapes to draw on the plot, written in Datawrapper's own
+    #: text format. See
+    #: https://www.datawrapper.de/docs/scatterplots-add-custom-lines-and-areas
     custom_lines: str = Field(
         default="",
         alias="custom-lines",
-        description="Add custom lines on the chart",
+        description="Extra lines and shapes to draw on the plot, written in Datawrapper's own text format. See https://www.datawrapper.de/docs/scatterplots-add-custom-lines-and-areas",
     )
 
     #
@@ -619,19 +627,20 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="The column to use for the labels",
     )
 
-    #: Whether to automatically label symbols
+    #: Whether to label points wherever there is room. When off, only the points
+    #: in add_labels get labels
     auto_labels: bool = Field(
         default=True,
         alias="auto-labels",
-        description="Whether to automatically label symbols",
+        description="Whether to label points wherever there is room. When off, only the points in add_labels get labels",
     )
 
-    #: Values to add labels for
-    # Any: labelled values may be numbers, numpy numbers or dates.
+    #: Points that always get a label, named by their text in the label column.
+    #: Set the column with label_column
     add_labels: list[Any] = Field(
         default_factory=list,
         alias="add-labels",
-        description="Values to add labels for",
+        description="Points that always get a label, named by their text in the label column. Set the column with label_column",
     )
 
     #: Whether to highlight labeled symbols
@@ -652,25 +661,27 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     # Tooltips
     #
 
-    #: Whether to show tooltips
+    #: Whether to show a box of details when a reader points at the chart
     tooltip_enabled: bool = Field(
         default=True,
         alias="tooltip-enabled",
-        description="Whether to show tooltips",
+        description="Whether to show a box of details when a reader points at the chart",
     )
 
-    #: Tooltip title format
+    #: The heading of the tooltip. Put column names in double braces to fill in
+    #: their values, such as {{ Town }}
     tooltip_title: str = Field(
         default="",
         alias="tooltip-title",
-        description="Tooltip title format",
+        description="The heading of the tooltip. Put column names in double braces to fill in their values, such as {{ Town }}",
     )
 
-    #: Tooltip body format
+    #: The text of the tooltip. Put column names in double braces to fill in their
+    #: values, such as {{ Town }}
     tooltip_body: str = Field(
         default="",
         alias="tooltip-body",
-        description="Tooltip body format",
+        description="The text of the tooltip. Put column names in double braces to fill in their values, such as {{ Town }}",
     )
 
     #: Whether the tooltip is sticky on click

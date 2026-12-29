@@ -222,13 +222,14 @@ class SymbolMap(MapBase):
     # Symbols
     #
 
-    #: The shape of the symbols
+    #: The shape of the symbols: circle, square, hexagon, diamond, triangle_up,
+    #: triangle_down, marker, spike (a tall point) or arrow (which makes an arrow
+    #: map)
     symbol_shape: MapSymbolShape | None = Field(
         default=None,
         alias="symbol-shape",
         description=(
-            "circle, square, hexagon, diamond, triangle_up, triangle_down, marker, "
-            "spike or arrow"
+            "The shape of the symbols: circle, square, hexagon, diamond, triangle_up, triangle_down, marker, spike (a tall point) or arrow (which makes an arrow map)"
         ),
     )
 
@@ -260,11 +261,12 @@ class SymbolMap(MapBase):
         description="How solid the symbols are, from 0 to 1",
     )
 
-    #: Whether overlapping symbols darken each other
+    #: Whether symbols get darker where they overlap, which shows how crowded a
+    #: place is. Works best with see-through symbols (symbol_opacity)
     blend_multiply: bool | None = Field(
         default=None,
         alias="blend-multiply",
-        description="Whether overlapping symbols darken each other",
+        description="Whether symbols get darker where they overlap, which shows how crowded a place is. Works best with see-through symbols (symbol_opacity)",
     )
 
     #: The width of the largest symbol, on a map with a size column

@@ -72,11 +72,12 @@ class MultipleDonutChart(
     # Colors
     #
 
-    #: The base color for the slices (a palette number or a color)
+    #: The color of everything without a color of its own: a palette number or a
+    #: color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color for the slices. A palette number or a color.",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: A mapping of slice names to colors
@@ -96,10 +97,11 @@ class MultipleDonutChart(
         description="How big the hole in each donut is, as a percent of its width",
     )
 
-    #: How the slices are ordered: "descending", "ascending" or "original"
+    #: The order of the slices: descending (largest first), ascending (smallest
+    #: first) or original (as in the data)
     slice_order: Literal["descending", "ascending", "original"] = Field(
         default="descending",
-        description="How the slices are ordered: descending, ascending or original",
+        description="The order of the slices: descending (largest first), ascending (smallest first) or original (as in the data)",
     )
 
     #: The size of each donut, as a percent of the space it has, when labels are inside
@@ -175,10 +177,11 @@ class MultipleDonutChart(
         description="Whether the slice labels show the slice values. Not saved unless set.",
     )
 
-    #: Whether to show values as percents of the whole
+    #: Whether to show each slice as a percentage of the whole instead of its own
+    #: number. Only matters when the labels show values
     show_percent: bool = Field(
         default=False,
-        description="Whether to show values as percents of the whole",
+        description="Whether to show each slice as a percentage of the whole instead of its own number. Only matters when the labels show values",
     )
 
     #: The number format for value labels (use DateFormat or NumberFormat enum or custom format strings)

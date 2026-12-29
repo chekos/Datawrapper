@@ -45,11 +45,17 @@ class ArrowTaper(MarkerPart):
     }
 
     #: The end that narrows
-    direction: TaperDirection | None = None
+    direction: TaperDirection | None = Field(
+        default=None, description="The end of the arrow that narrows: head or tail"
+    )
     #: How much the head is narrowed or widened
-    head_strength: float | None = None
+    head_strength: float | None = Field(
+        default=None, description="How much the head is narrowed or widened"
+    )
     #: How much the tail is narrowed or widened
-    tail_strength: float | None = None
+    tail_strength: float | None = Field(
+        default=None, description="How much the tail is narrowed or widened"
+    )
 
 
 class ArrowCurve(MarkerPart):
@@ -66,9 +72,13 @@ class ArrowCurve(MarkerPart):
     }
 
     #: The direction of the bend, in degrees
-    angle: float | None = None
+    angle: float | None = Field(
+        default=None, description="The direction of the bend, in degrees"
+    )
     #: How far the arrow bends, as a share of its length
-    offset: float | None = None
+    offset: float | None = Field(
+        default=None, description="How far the arrow bends, as a share of its length"
+    )
 
 
 class ArrowMarker(DetailedMarker):
@@ -104,29 +114,47 @@ class ArrowMarker(DetailedMarker):
     }
 
     #: Where the arrow starts
-    tail: Position | None = None
+    tail: Position | None = Field(default=None, description="Where the arrow starts")
     #: Where the arrow points
-    tip: Position | None = None
+    tip: Position | None = Field(default=None, description="Where the arrow points")
     #: The color of the arrow
-    color: str | None = None
+    color: str | None = Field(default=None, description="The color of the arrow")
     #: How solid the arrow is, from 0 to 1
-    opacity: float | None = Field(default=None, ge=0, le=1)
+    opacity: float | None = Field(
+        default=None, ge=0, le=1, description="How solid the arrow is, from 0 to 1"
+    )
     #: A line or a flow
-    arrow_type: ArrowType | None = None
+    arrow_type: ArrowType | None = Field(
+        default=None, description="The kind of arrow: line (thin) or flow (wide)"
+    )
     #: The shape of the head
-    head: ArrowHead | None = None
+    head: ArrowHead | None = Field(
+        default=None,
+        description="The shape of the arrow head: lines (open) or triangle (filled)",
+    )
     #: Whether the color fades toward the tail
-    gradient: bool | None = None
+    gradient: bool | None = Field(
+        default=None, description="Whether the color fades toward the tail"
+    )
     #: Whether there is a head at both ends
-    bidirectional: bool | None = None
+    bidirectional: bool | None = Field(
+        default=None, description="Whether there is a head at both ends"
+    )
     #: The thickness of a line arrow
-    line_weight: LineWeight | None = None
+    line_weight: LineWeight | None = Field(
+        default=None,
+        description="The thickness of a line arrow: style0, style1, style2 or style3",
+    )
     #: The thickness of a flow arrow in pixels
-    flow_weight: float | None = Field(default=None, ge=0)
+    flow_weight: float | None = Field(
+        default=None, ge=0, description="The thickness of a flow arrow in pixels"
+    )
     #: How a flow arrow narrows
-    taper: ArrowTaper | None = None
+    taper: ArrowTaper | None = Field(
+        default=None, description="How a flow arrow narrows"
+    )
     #: How the arrow bends
-    curve: ArrowCurve | None = None
+    curve: ArrowCurve | None = Field(default=None, description="How the arrow bends")
 
     def __setattr__(self, name: str, value: object) -> None:
         """Change a field, refusing to take an end away.

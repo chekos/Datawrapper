@@ -59,7 +59,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `range_color` | How the line between the dots is colored: `"fixed"`, `"gradient"`, `"highest"` or `"lowest"`. | `"fixed"` |
 | `base_color`, `base_color2` | The colors of the start dots and the end dots. | `0`, Datawrapper's own |
 | `fixed_range_color` | The line color when `range_color` is `"fixed"`. | `"#cccccc"` |
-| `highlight_range` | Emphasize the range lines. | `False` |
+| `highlight_range` | Meant to shade the space between the dots, but no effect was seen: range plots already shade it. | `False` |
 | `show_range_ends`, `range_end_shape` | Draw a mark at each end, a `"circle"` or a `"line"`. | `True`, `"circle"` |
 | `range_value_labels` | Which value labels to show: `"start"`, `"both"` or `"diff"`. | `"start"` |
 | `value_label_format` | How the value labels are formatted, such as `"0a"`. | `"0,0.[00]"` |

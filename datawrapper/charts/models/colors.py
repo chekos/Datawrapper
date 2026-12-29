@@ -713,9 +713,11 @@ class ColorLegend(BaseModel):
         description="The width of the legend in pixels",
     )
 
-    #: How the legend is labelled
+    #: What the labels of the legend show: ranges (the numbers of each step),
+    #: ruler (a scale) or custom (your own text)
     labels: LegendLabels | None = Field(
-        default=None, description="ranges, ruler or custom"
+        default=None,
+        description="What the labels of the legend show: ranges (the numbers of each step), ruler (a scale) or custom (your own text)",
     )
 
     #: The labels of the steps of a stepped scale

@@ -109,23 +109,41 @@ class MarkerIcon(MarkerPart):
     }
 
     #: The icon's name
-    id: str | None = None
+    id: str | None = Field(
+        default=None,
+        description="The icon's name: circle, square, triangle-up, triangle-down, diamond, pin, or your own name for a custom path",
+    )
     #: The shape, as an SVG path
-    path: str | None = None
+    path: str | None = Field(default=None, description="The shape, as an SVG path")
     #: The width of the shape
-    width: float | None = Field(default=None, ge=0)
+    width: float | None = Field(
+        default=None, ge=0, description="The width of the shape"
+    )
     #: The height of the shape
-    height: float | None = Field(default=None, ge=0)
+    height: float | None = Field(
+        default=None, ge=0, description="The height of the shape"
+    )
     #: How far the shape reaches to the right
-    horiz_adv_x: float | None = Field(default=None, ge=0)
+    horiz_adv_x: float | None = Field(
+        default=None, ge=0, description="How far the shape reaches to the right"
+    )
     #: A size multiplier for this icon's shape
-    scale: float | None = Field(default=None, ge=0)
+    scale: float | None = Field(
+        default=None, ge=0, description="A size multiplier for this icon's shape"
+    )
     #: The width or color of a line around the shape
-    outline: float | str | None = None
+    outline: float | str | None = Field(
+        default=None, description="The width or color of a line around the shape"
+    )
     #: ``False`` draws no icon
-    enabled: bool | None = None
+    enabled: bool | None = Field(
+        default=None,
+        description="Whether to draw the icon. When off, only the label shows",
+    )
     #: The size an older editor kept for a turned off icon
-    old_empty_icon_dimensions: JsonValue = None
+    old_empty_icon_dimensions: JsonValue = Field(
+        default=None, description="The size an older editor kept for a turned off icon"
+    )
 
     @model_validator(mode="after")
     def _fill_in_named_icon(self) -> Self:
@@ -257,23 +275,35 @@ class MarkerText(MarkerPart):
     }
 
     #: Bold letters
-    bold: bool | None = None
+    bold: bool | None = Field(default=None, description="Whether the letters are bold")
     #: Slanted letters
-    italic: bool | None = None
+    italic: bool | None = Field(
+        default=None, description="Whether the letters are slanted"
+    )
     #: Capital letters
-    uppercase: bool | None = None
+    uppercase: bool | None = Field(
+        default=None, description="Whether the text is in capital letters"
+    )
     #: Wider space between letters
-    space: bool | None = None
+    space: bool | None = Field(
+        default=None, description="Whether to put wider space between letters"
+    )
     #: A line under the text
-    underline: bool | None = None
+    underline: bool | None = Field(
+        default=None, description="Whether to draw a line under the text"
+    )
     #: The color of the letters
-    color: str | None = None
+    color: str | None = Field(default=None, description="The color of the letters")
     #: The height of the letters in pixels
-    font_size: float | None = Field(default=None, ge=0)
+    font_size: float | None = Field(
+        default=None, ge=0, description="The height of the letters in pixels"
+    )
     #: The color of the glow around the letters
-    halo: str | None = None
+    halo: str | None = Field(
+        default=None, description="The color of the glow around the letters"
+    )
     #: ``False`` hides the label
-    enabled: bool | None = None
+    enabled: bool | None = Field(default=None, description="Whether to show the label")
 
 
 class IconText(MarkerPart):
@@ -292,7 +322,9 @@ class IconText(MarkerPart):
     }
 
     #: The text
-    content: str | None = None
+    content: str | None = Field(
+        default=None, description="The words, letter or number to draw"
+    )
 
 
 class MarkerConnectorLine(MarkerPart):
@@ -313,17 +345,31 @@ class MarkerConnectorLine(MarkerPart):
     }
 
     #: Whether there is a line
-    enabled: bool | None = None
+    enabled: bool | None = Field(
+        default=None, description="Whether to draw a line from the label to its point"
+    )
     #: ``"lines"`` or ``"triangle"`` for an arrow head, ``False`` for none
-    arrow_head: str | Literal[False] | None = None
+    arrow_head: str | Literal[False] | None = Field(
+        default=None,
+        description="The arrow head at the end of the line: lines or triangle. False draws none",
+    )
     #: A straight line or a curve
-    type: ConnectorType | None = None
+    type: ConnectorType | None = Field(
+        default=None,
+        description="The way the line bends: straight, curveLeft or curveRight",
+    )
     #: The gap between the line and the point, in pixels
-    target_padding: float | None = None
+    target_padding: float | None = Field(
+        default=None, description="The gap between the line and the point, in pixels"
+    )
     #: The width of the line in pixels
-    stroke: float | None = Field(default=None, ge=0)
+    stroke: float | None = Field(
+        default=None, ge=0, description="The width of the line in pixels"
+    )
     #: The length of the line in pixels
-    line_length: float | None = Field(default=None, ge=0)
+    line_length: float | None = Field(
+        default=None, ge=0, description="The length of the line in pixels"
+    )
 
 
 class PointMarker(DetailedMarker):
@@ -371,47 +417,100 @@ class PointMarker(DetailedMarker):
     }
 
     #: Degrees east of Greenwich
-    longitude: float | None = Field(default=None, ge=-180, le=180)
+    longitude: float | None = Field(
+        default=None,
+        ge=-180,
+        le=180,
+        description="The place's longitude, in degrees east of Greenwich",
+    )
     #: Degrees north of the equator
-    latitude: float | None = Field(default=None, ge=-90, le=90)
+    latitude: float | None = Field(
+        default=None,
+        ge=-90,
+        le=90,
+        description="The place's latitude, in degrees north of the equator",
+    )
     #: The shape drawn at the place: a built-in name or a MarkerIcon
-    icon: MarkerIcon | str | None = None
+    icon: MarkerIcon | str | None = Field(
+        default=None,
+        description="The shape drawn at the place: a built-in name or a MarkerIcon",
+    )
     #: The color of the icon
-    color: str | None = None
+    color: str | None = Field(default=None, description="The color of the icon")
     #: The size of the icon
-    scale: float | None = Field(default=None, ge=0)
+    scale: float | None = Field(
+        default=None,
+        ge=0,
+        description="The size of the icon. A larger number draws a larger icon",
+    )
     #: Where the label sits around the point
-    anchor: LabelAnchor | None = None
+    anchor: LabelAnchor | None = Field(
+        default=None,
+        description="Where the label sits around the point, such as top-left, middle-right or bottom-center",
+    )
     #: How far the label is moved right, in pixels
-    offset_x: float | None = None
+    offset_x: float | None = Field(
+        default=None, description="How far the label is moved right, in pixels"
+    )
     #: How far the label is moved down, in pixels
-    offset_y: float | None = None
+    offset_y: float | None = Field(
+        default=None, description="How far the label is moved down, in pixels"
+    )
     #: Bare text or a box
-    label_style: LabelStyle | None = None
+    label_style: LabelStyle | None = Field(
+        default=None,
+        description="How the label looks: plain (bare text), box or box-rounded",
+    )
     #: The style of the label's text
-    text: MarkerText | None = None
+    text: MarkerText | None = Field(
+        default=None, description="The style of the label's text"
+    )
     #: An older way to place the label. Use ``anchor``.
-    text_position: str | None = None
+    text_position: str | None = Field(
+        default=None, description="An older way to place the label. Use anchor instead"
+    )
     #: A CSS class for the label, saved as ``class``
-    css_class: str | None = None
+    css_class: str | None = Field(
+        default=None, description="A CSS class for the label, saved as class"
+    )
     #: The angle of the label in degrees
-    rotate: float | None = None
+    rotate: float | None = Field(
+        default=None, description="The angle of the label in degrees"
+    )
     #: A letter or number drawn inside the icon
-    marker_symbol: str | None = None
+    marker_symbol: str | None = Field(
+        default=None, description="A letter or number drawn inside the icon"
+    )
     #: The color of ``marker_symbol``
-    marker_text_color: str | None = None
+    marker_text_color: str | None = Field(
+        default=None, description="The color of the letter or number in marker_symbol"
+    )
     #: The newer form of ``marker_symbol``
-    icon_text: IconText | None = None
+    icon_text: IconText | None = Field(
+        default=None,
+        description="A letter or number drawn inside the icon, with its own style. The newer form of marker_symbol",
+    )
     #: A line from the point to a label placed away from it
-    connector_line: MarkerConnectorLine | None = None
+    connector_line: MarkerConnectorLine | None = Field(
+        default=None, description="A line from the point to a label placed away from it"
+    )
     #: The ready-made style picked in the editor. It only records the choice.
-    preset: str | None = None
+    preset: str | None = Field(
+        default=None,
+        description="The ready-made style picked in the editor. It only records the choice",
+    )
     #: A name the editor kept
-    name: str | None = None
+    name: str | None = Field(default=None, description="A name the editor kept")
     #: The Wikidata id of a place found by the editor's search
-    wikidata: str | None = None
+    wikidata: str | None = Field(
+        default=None,
+        description="The Wikidata id of a place found by the editor's search",
+    )
     #: The place an imported or searched marker started at, before it was moved
-    original_coordinates: JsonValue = None
+    original_coordinates: JsonValue = Field(
+        default=None,
+        description="The place an imported or searched marker started at, before it was moved",
+    )
 
     def __setattr__(self, name: str, value: object) -> None:
         """Change a field, refusing to take a coordinate away.

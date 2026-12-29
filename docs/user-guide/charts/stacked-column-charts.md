@@ -59,7 +59,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `category_labels` | Names to show in the color key instead of the layer names, as a dictionary of name to label. | none |
 | `category_order` | The order of the layers in the color key, as a list of names. | none |
 | `show_color_key` | Show the color key. `stack_color_legend` stacks it, and `reverse_color_legend` reverses it. | `False` |
-| `show_category_labels` | Write the layer names on the chart itself. `category_labels_position` says where, and `label_space` how much room to leave. | `True` |
+| `show_category_labels` | Write the layer names on the chart itself. `category_labels_position` says where, and `label_space` how much of the chart's width to keep free for them, as a percentage. | `True` |
 | `label_colors` | Write each layer name in the color of its layer. | `False` |
 | `connect_bars` | Draw pale bands that connect each layer to the same layer in the next column. | `False` |
 | `totals_labels` | Show the total above each column. | `False` |

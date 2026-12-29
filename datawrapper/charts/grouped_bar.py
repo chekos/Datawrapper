@@ -86,32 +86,35 @@ class GroupedBarChart(
     # Labels
     #
 
-    #: On which side are the labels aligned
+    #: Where category labels line up: left (at the edge of the chart) or right
+    #: (next to the bars)
     label_alignment: Literal["left", "right"] = Field(
         default="left",
         alias="label-alignment",
-        description="On which side are the labels aligned",
+        description="Where category labels line up: left (at the edge of the chart) or right (next to the bars)",
     )
 
-    #: Whether to move labels to a separate line
+    #: Whether to put each category label on its own line above its bar, which
+    #: leaves more room for long labels
     block_labels: bool = Field(
         default=False,
         alias="block-labels",
-        description="Whether to move labels to a separate line",
+        description="Whether to put each category label on its own line above its bar, which leaves more room for long labels",
     )
 
-    #: Whether or not to show value labels with the bars
+    #: Whether to write the number next to each bar
     show_value_labels: bool = Field(
         default=True,
         alias="show-value-labels",
-        description="Whether or not to show value labels with the bars",
+        description="Whether to write the number next to each bar",
     )
 
-    #: The alignment of the value labels
+    #: Where the numbers sit on the bars: left, right or diverging (at the left
+    #: end of every bar, even when the number is below zero)
     value_label_alignment: ValueLabelAlignment | str = Field(
         default="left",
         alias="value-label-alignment",
-        description="The alignment of the value labels",
+        description="Where the numbers sit on the bars: left, right or diverging (at the left end of every bar, even when the number is below zero)",
     )
 
     check_value_label_alignment = choice_validator(
@@ -146,11 +149,12 @@ class GroupedBarChart(
         description="Whether to swap labels and values. Not saved unless set.",
     )
 
-    #: Whether to replace country codes with flag
+    #: Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or
+    #: circle. With off, the codes stay as text. Use ReplaceFlagsType or the text
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
         alias="replace-flags",
-        description="Whether to replace country codes with flag",
+        description="Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as text. Use ReplaceFlagsType or the text",
     )
 
     check_replace_flags = choice_validator("replace_flags", enum=ReplaceFlagsType)
@@ -162,63 +166,72 @@ class GroupedBarChart(
         description="Whether to show the color key",
     )
 
-    #: Whether to stack the color key
+    #: Whether to list the names in the color key one below another instead of
+    #: side by side
     stack_color_legend: bool = Field(
         default=False,
         alias="stack-color-legend",
-        description="Whether to stack the color key",
+        description="Whether to list the names in the color key one below another instead of side by side",
     )
 
     #
     # Horizontal axis
     #
 
-    #: The custom range for the x axis
+    #: The lowest and highest values on the value axis, such as [0, 100]. An empty
+    #: string at either end fits that end to the data
     custom_range: (
         list[int | float | str] | tuple[int | float | str, int | float | str]
     ) = Field(
         default_factory=_empty_range,
         alias="custom-range",
-        description="The custom range for the x axis",
+        description="The lowest and highest values on the value axis, such as [0, 100]. An empty string at either end fits that end to the data",
     )
 
     check_custom_range = pair_validator("custom_range")
 
-    #: Whether or not to show the x grid
+    #: Whether to show the value axis grid even when value labels are shown.
+    #: Without it, the grid is left out when the bars have labels
     force_grid: bool = Field(
         default=False,
         alias="force-grid",
-        description="Whether or not to show the x grid",
+        description="Whether to show the value axis grid even when value labels are shown. Without it, the grid is left out when the bars have labels",
     )
 
-    #: Set custom grid lines
+    #: Where to draw grid lines on the value axis, as a list of numbers such as
+    #: [0, 50, 100]. When empty, Datawrapper picks them
     custom_grid_lines: list[int | float | str] = Field(
         default_factory=list,
         alias="custom-grid-lines",
-        description="Set custom grid lines",
+        description="Where to draw grid lines on the value axis, as a list of numbers such as [0, 50, 100]. When empty, Datawrapper picks them",
     )
 
-    #: The number format of the horizontal grid labels (automatic when not set)
+    #: The number format of the labels along the value axis, such as 0,0. When not
+    #: set, Datawrapper formats them automatically
     axis_label_format: DateFormat | NumberFormat | str | None = Field(
         default=None,
         alias="axis-label-format",
-        description="Number format for the horizontal grid labels. When not set, Datawrapper formats them automatically.",
+        description="The number format of the labels along the value axis, such as 0,0. When not set, Datawrapper formats them automatically",
     )
 
-    #: The position of the ticks
+    #: Where the numbers of the value axis go: top (above the plot) or bottom
+    #: (below it)
     tick_position: Literal["top", "bottom"] = Field(
-        default="top", alias="tick-position", description="The position of the ticks"
+        default="top",
+        alias="tick-position",
+        description="Where the numbers of the value axis go: top (above the plot) or bottom (below it)",
     )
 
     #
     # Appearance
     #
 
-    #: The default color for the chart (palette index or hex string)
+    #: The color of everything without a color of its own: a palette number or a
+    #: color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The default color for the chart (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: A mapping of layer names to colors
@@ -261,9 +274,11 @@ class GroupedBarChart(
         default=False, alias="rules", description="Draw a separating line between bars"
     )
 
-    #: Make the bars thicker
+    #: Whether to draw thicker bars, which suits charts with few rows
     thick_bars: bool = Field(
-        default=False, alias="thick", description="Make the bars thicker"
+        default=False,
+        alias="thick",
+        description="Whether to draw thicker bars, which suits charts with few rows",
     )
 
     #: Fill the background of the bar's full potential with a light color
@@ -277,9 +292,11 @@ class GroupedBarChart(
     # Sorting and grouping
     #
 
-    #: Whether to sort the bars
+    #: Whether to sort the rows. Nothing is sorted until sort_by names a column
     sort_bars: bool = Field(
-        default=False, alias="sort-bars", description="Whether to sort the bars"
+        default=False,
+        alias="sort-bars",
+        description="Whether to sort the rows. Nothing is sorted until sort_by names a column",
     )
 
     #: The column to sort by when sort_bars is on (not written unless set)
@@ -289,11 +306,11 @@ class GroupedBarChart(
         description="The column to sort the rows by. Only matters when sort_bars is on, and sort_bars does nothing without it. Not saved unless set.",
     )
 
-    #: Whether to reverse the sort order
+    #: Whether to flip the order of the rows, so the last one comes first
     reverse_order: bool = Field(
         default=False,
         alias="reverse-order",
-        description="Whether to reverse the sort order",
+        description="Whether to flip the order of the rows, so the last one comes first",
     )
 
     #: The column to use for grouping bars
@@ -303,11 +320,12 @@ class GroupedBarChart(
         description="The column to use for grouping bars",
     )
 
-    #: Whether to show the group labels
+    #: Whether to show a heading above each group. Only matters when the rows are
+    #: grouped by a column
     show_group_labels: bool = Field(
         default=True,
         alias="show-group-labels",
-        description="Whether to show the group labels",
+        description="Whether to show a heading above each group. Only matters when the rows are grouped by a column",
     )
 
     #: Whether to show the category labels (not written unless set)

@@ -125,16 +125,17 @@ class Sharing(BaseModel):
         description="Whether to show social media share buttons",
     )
 
-    #: What URL to share
+    #: The web address the share buttons send people to. When empty, Datawrapper
+    #: uses the chart's own address
     url: str = Field(
         default="",
-        description="What URL to share",
+        description="The web address the share buttons send people to. When empty, Datawrapper uses the chart's own address",
     )
 
-    #: Auto-sharing setting
+    #: Whether Datawrapper picks the address that is shared, instead of url
     auto: bool = Field(
         default=False,
-        description="Auto-sharing setting",
+        description="Whether Datawrapper picks the address that is shared, instead of url",
     )
 
 
@@ -153,10 +154,10 @@ class Visualize(BaseModel):
         description="Whether to invert colors in dark mode",
     )
 
-    #: Sharing settings
+    #: Which share buttons show under the chart, and the address they share
     sharing: Sharing = Field(
         default_factory=Sharing,
-        description="Sharing settings",
+        description="Which share buttons show under the chart, and the address they share",
     )
 
 
@@ -217,16 +218,16 @@ class PublishBlocks(BaseModel):
         description="Whether to allow SVG download",
     )
 
-    #: Whether to allow embedding
+    #: Whether to show readers a link with the code to embed the chart
     embed: bool = Field(
         default=False,
-        description="Whether to allow embedding",
+        description="Whether to show readers a link with the code to embed the chart",
     )
 
-    #: Logo settings
+    #: Whether to show a logo, and which one
     logo: Logo = Field(
         default_factory=Logo,
-        description="Logo settings",
+        description="Whether to show a logo, and which one",
     )
 
 
@@ -252,8 +253,9 @@ class Publish(BaseModel):
         description="Whether to attribute the chart to datawrapper",
     )
 
-    #: Publish block settings
+    #: Which links and buttons show under the published chart, such as downloads
+    #: and the embed code
     blocks: PublishBlocks = Field(
         default_factory=PublishBlocks,
-        description="Publish block settings",
+        description="Which links and buttons show under the published chart, such as downloads and the embed code",
     )

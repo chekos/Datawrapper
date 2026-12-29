@@ -313,11 +313,12 @@ class BaseChart(BaseModel):
         description="Whether the chart should automatically flip to dark mode when the user's system is in dark mode",
     )
 
-    #: Whether to invert colors in dark mode
+    #: Whether colors adjust automatically for readers in dark mode. Turn it off
+    #: to keep the same colors
     dark_mode_invert: bool = Field(
         default=True,
         alias="dark-mode-invert",
-        description="Whether to invert colors in dark mode",
+        description="Whether colors adjust automatically for readers in dark mode. Turn it off to keep the same colors",
     )
 
     #: Whether to allow data downloads
@@ -381,8 +382,12 @@ class BaseChart(BaseModel):
         default=False, description="Whether to show social media share buttons"
     )
 
-    #: What URL to share
-    share_url: str = Field(default="", description="What URL to share")
+    #: The web address the share buttons send people to. When empty, Datawrapper
+    #: uses the chart's own address
+    share_url: str = Field(
+        default="",
+        description="The web address the share buttons send people to. When empty, Datawrapper uses the chart's own address",
+    )
 
     #: Whether to show a logo
     logo: bool = Field(

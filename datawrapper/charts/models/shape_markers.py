@@ -82,15 +82,28 @@ class ShapeMarker(DetailedMarker):
     }
 
     #: The shape: a GeoJSON Feature, or a FeatureCollection
-    feature: JsonObject | None = None
+    feature: JsonObject | None = Field(
+        default=None, description="The shape: a GeoJSON Feature, or a FeatureCollection"
+    )
     #: A shortcut to set ``feature`` from places. It always reads as ``None``.
-    coordinates: list[object] | None = Field(default=None, repr=False)
+    coordinates: list[object] | None = Field(
+        default=None,
+        repr=False,
+        description="A shortcut to set feature from places. It always reads as None",
+    )
     #: How large Datawrapper's editor measured the shape
-    size: float | None = None
+    size: float | None = Field(
+        default=None, description="How large Datawrapper's editor measured the shape"
+    )
     #: Whether the shape is drawn without smoothing
-    exact_shape: bool | None = None
+    exact_shape: bool | None = Field(
+        default=None, description="Whether the shape is drawn without smoothing"
+    )
     #: The symbol the editor shows for the marker in its list
-    icon: MarkerIcon | None = None
+    icon: MarkerIcon | None = Field(
+        default=None,
+        description="The symbol the editor shows for the marker in its list",
+    )
 
     @field_validator("feature", "coordinates", mode="before")
     @classmethod
@@ -356,29 +369,52 @@ class AreaMarker(ShapeMarker):
     }
 
     #: Whether the inside is filled
-    show_fill: bool | None = None
+    show_fill: bool | None = Field(
+        default=None, description="Whether the inside is filled"
+    )
     #: Whether there is an outline
-    show_stroke: bool | None = None
+    show_stroke: bool | None = Field(
+        default=None, description="Whether there is an outline"
+    )
     #: Whether the editor made the area to highlight a region
-    highlight: bool | None = None
+    highlight: bool | None = Field(
+        default=None,
+        description="Whether the editor made the area to highlight a region",
+    )
     #: The color inside
-    fill: str | None = None
+    fill: str | None = Field(default=None, description="The color inside the area")
     #: How solid the inside is, from 0 to 1
-    fill_opacity: float | None = Field(default=None, ge=0, le=1)
+    fill_opacity: float | None = Field(
+        default=None, ge=0, le=1, description="How solid the inside is, from 0 to 1"
+    )
     #: The color of the outline
-    stroke: str | None = None
+    stroke: str | None = Field(default=None, description="The color of the outline")
     #: The width of the outline in pixels
-    stroke_width: float | None = Field(default=None, ge=0)
+    stroke_width: float | None = Field(
+        default=None, ge=0, description="The width of the outline in pixels"
+    )
     #: How solid the outline is, from 0 to 1
-    stroke_opacity: float | None = Field(default=None, ge=0, le=1)
+    stroke_opacity: float | None = Field(
+        default=None, ge=0, le=1, description="How solid the outline is, from 0 to 1"
+    )
     #: The dashes of the outline; ``"none"`` for solid
-    stroke_dasharray: DashPattern | None = None
+    stroke_dasharray: DashPattern | None = Field(
+        default=None,
+        description="The pattern of dashes in the outline, such as 1,2. The word none draws a solid line",
+    )
     #: ``"solid"``, ``"diagonal-up"``, ``"diagonal-down"`` and so on
-    pattern: str | None = None
+    pattern: str | None = Field(
+        default=None,
+        description="The pattern inside the area, such as solid, diagonal-up or diagonal-down",
+    )
     #: The width of the pattern's lines in pixels
-    pattern_line_width: float | None = Field(default=None, ge=0)
+    pattern_line_width: float | None = Field(
+        default=None, ge=0, description="The width of the pattern's lines in pixels"
+    )
     #: The gap between the pattern's lines in pixels
-    pattern_line_gap: float | None = Field(default=None, ge=0)
+    pattern_line_gap: float | None = Field(
+        default=None, ge=0, description="The gap between the pattern's lines in pixels"
+    )
 
     @classmethod
     def _check_shape(cls, coordinates: object) -> None:
@@ -459,13 +495,20 @@ class LineMarker(ShapeMarker):
     }
 
     #: The color of the line
-    color: str | None = None
+    color: str | None = Field(default=None, description="The color of the line")
     #: The width of the line in pixels
-    width: float | None = Field(default=None, ge=0)
+    width: float | None = Field(
+        default=None, ge=0, description="The width of the line in pixels"
+    )
     #: How solid the line is, from 0 to 1
-    opacity: float | None = Field(default=None, ge=0, le=1)
+    opacity: float | None = Field(
+        default=None, ge=0, le=1, description="How solid the line is, from 0 to 1"
+    )
     #: The dashes; ``"none"`` for a solid line
-    dasharray: DashPattern | None = None
+    dasharray: DashPattern | None = Field(
+        default=None,
+        description="The pattern of dashes, such as 1,2. The word none draws a solid line",
+    )
 
     @classmethod
     def _check_shape(cls, coordinates: object) -> None:

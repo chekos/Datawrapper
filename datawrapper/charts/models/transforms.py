@@ -322,10 +322,10 @@ class DataChange(BaseModel):
         description="The original value overwritten by the correction",
     )
 
-    #: Datawrapper's internal change ID, when returned by the API
+    #: The ID Datawrapper gives the change
     id: str | None = Field(
         default=None,
-        description="Datawrapper's internal change ID",
+        description="The ID Datawrapper gives the change",
     )
 
     #: Whether Datawrapper marks the change as ignored
@@ -334,12 +334,12 @@ class DataChange(BaseModel):
         description="Whether Datawrapper marks the change as ignored",
     )
 
-    #: Datawrapper's internal ordering index, when returned by the API
+    #: The change's place in Datawrapper's list of changes
     index: int | None = Field(
         default=None,
         alias="_index",
         ge=0,
-        description="Datawrapper's internal ordering index",
+        description="The change's place in Datawrapper's list of changes",
     )
 
     @model_serializer
@@ -379,10 +379,16 @@ class DataChangeList(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     #: The list of data changes
-    changes: list[DataChange] = Field(default_factory=list)
+    changes: list[DataChange] = Field(
+        default_factory=list, description="The list of data changes"
+    )
 
     #: Internal keys from API object-shaped changes, when that shape was supplied
-    keys: list[str] | None = Field(default=None, exclude=True)
+    keys: list[str] | None = Field(
+        default=None,
+        exclude=True,
+        description="Internal keys from API object-shaped changes, when that shape was supplied",
+    )
 
     @model_validator(mode="before")
     @classmethod
@@ -477,16 +483,18 @@ class Transform(BaseModel):
     #: Whether to transpose the data
     transpose: bool = Field(default=False, description="Whether to transpose the data")
 
-    #: I don't know what this does
+    #: Whether the first column of the data holds the name of each row
     vertical_header: bool = Field(
-        default=True, alias="vertical-header", description="I don't know what this does"
+        default=True,
+        alias="vertical-header",
+        description="Whether the first column of the data holds the name of each row",
     )
 
-    #: I don't know what this does
+    #: Whether the first row of the data holds the column names
     horizontal_header: bool = Field(
         default=True,
         alias="horizontal-header",
-        description="I don't know what this does",
+        description="Whether the first row of the data holds the column names",
     )
 
     # The order of the columns
