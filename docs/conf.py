@@ -86,3 +86,6 @@ suppress_warnings = ["autosectionlabel.changelog"]
 
 # colorbrewer2.org is a single-page app, so the link checker cannot find its anchors.
 linkcheck_anchors_ignore_for_url = [r"https://colorbrewer2\.org/"]
+
+# Datawrapper's account pages need a sign-in, so the link checker cannot open them.
+linkcheck_ignore = [r"https://app\.datawrapper\.de/account/"]
