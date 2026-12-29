@@ -10,6 +10,8 @@ from docutils.statemachine import ViewList
 from sphinx.application import Sphinx
 from sphinx.util.docutils import SphinxDirective
 
+from parameter_format import choice_notes
+
 
 class EnumTableDirective(SphinxDirective):
     """Directive to generate a table from a Python Enum class."""
@@ -70,12 +72,14 @@ class EnumTableDirective(SphinxDirective):
         # Start the list-table directive
         lines.append(".. list-table::")
         lines.append("   :header-rows: 1")
-        lines.append("   :widths: 40 60")
+        lines.append("   :widths: 35 20 45")
         lines.append("")
 
         # Add header row
         lines.append("   * - Name")
         lines.append("     - Value")
+        lines.append("     - What it does")
+        notes = choice_notes(enum_cls)
 
         # Get all enum members
         members = list(enum_cls.__members__.items())
@@ -93,9 +97,7 @@ class EnumTableDirective(SphinxDirective):
                 # Handle boolean values (must check before int since bool is subclass of int)
                 value_str = f"``{value}``"
             elif isinstance(value, str):
-                # Escape special characters and show as string
-                escaped_value = value.replace("|", "\\|").replace("*", "\\*")
-                value_str = f"``\"{escaped_value}\"``"
+                value_str = f'``"{value}"``'
             elif isinstance(value, (int, float)):
                 value_str = f"``{value}``"
             else:
@@ -104,6 +106,8 @@ class EnumTableDirective(SphinxDirective):
             # Add row
             lines.append(f"   * - {name_str}")
             lines.append(f"     - {value_str}")
+            note = notes.get(name, "").replace("*", "\\*").replace("|", "\\|")
+            lines.append(f"     - {note}".rstrip())
 
         lines.append("")  # Empty line after table
         return lines

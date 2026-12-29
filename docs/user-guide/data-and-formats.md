@@ -97,7 +97,7 @@ one makes of the same number, 1234567.891:
 | `PLUS_SIGN` | `"+0"` | +1234568 |
 
 Square brackets mark decimals that appear only when they are needed. The
-[full list](api/enums.rst) has more, and Datawrapper's
+[full list](api/enums.rst) has a sample for each one, and Datawrapper's
 [guide to number formats](https://www.datawrapper.de/docs/custom-number-formats-that-you-can-display-in-datawrapper)
 explains how to write your own.
 

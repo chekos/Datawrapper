@@ -9,10 +9,10 @@ class LineWidth(str, Enum):
     ⚠️ IMPORTANT: The style numbers DO NOT increase with thickness!
 
     Attributes:
-        THINNEST (style3): 1px stroke width - thinnest line
-        THIN (style0): 2px stroke width - default, despite being style0
-        MEDIUM (style1): 3px stroke width
-        THICK (style2): 4px stroke width - thickest line
+        THINNEST: 1px stroke width - thinnest line
+        THIN: 2px stroke width - the default
+        MEDIUM: 3px stroke width
+        THICK: 4px stroke width - thickest line
         INVISIBLE: Hidden line
 
     Examples:

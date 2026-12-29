@@ -32,7 +32,7 @@ def documented_names() -> set[str]:
         ``documented_names()`` contains ``"BarChart"``.
     """
     names: set[str] = set()
-    for page in API_DOCS.glob("*.rst"):
+    for page in API_DOCS.rglob("*.rst"):
         names.update(DIRECTIVE.findall(page.read_text()))
     return names
 

@@ -10,6 +10,18 @@ class NumberDivisor(str, Enum):
     - "0" or 0 means no change
     - "auto" lets Datawrapper auto-detect the best divisor
 
+    Attributes:
+        NO_CHANGE: Leaves the number as it is
+        AUTO_DETECT: Datawrapper picks the divisor
+        DIVIDE_BY_THOUSAND: 5000 becomes 5
+        DIVIDE_BY_MILLION: 5000000 becomes 5
+        DIVIDE_BY_BILLION: 5000000000 becomes 5
+        MULTIPLY_BY_HUNDRED: 0.35 becomes 35
+        MULTIPLY_BY_THOUSAND: 5 becomes 5000
+        MULTIPLY_BY_MILLION: 5 becomes 5000000
+        MULTIPLY_BY_BILLION: 5 becomes 5000000000
+        MULTIPLY_BY_TRILLION: 5 becomes 5000000000000
+
     Examples:
         >>> from datawrapper.charts import ColumnFormat
         >>> # Using enum (recommended - more readable)

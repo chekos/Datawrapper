@@ -498,6 +498,7 @@ class Transform(KnownSettings):
     )
 
     # The order of the columns
+    #: The order of the columns
     column_order: list[int] = Field(
         default_factory=list,
         alias="column-order",
@@ -505,6 +506,7 @@ class Transform(KnownSettings):
     )
 
     # Use ColumnFormatList wrapper for column-format
+    #: The formatting options for the data columns
     column_format: ColumnFormatList = Field(
         default_factory=ColumnFormatList,
         alias="column-format",

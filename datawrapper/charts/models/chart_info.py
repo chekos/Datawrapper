@@ -78,37 +78,52 @@ class ChartInfo(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
+    #: The chart's ID
     chart_id: str = Field(description="The chart's ID")
+    #: The chart's headline
     title: str = Field(default="", description="The chart's headline")
+    #: Datawrapper's name for the type, such as d3-lines
     chart_type: str | None = Field(
         default=None, description="Datawrapper's name for the type, such as d3-lines"
     )
+    #: The folder the chart is in. None for the top level
     folder_id: int | None = Field(
         default=None, description="The folder the chart is in. None for the top level"
     )
+    #: The team that owns the chart, which the API calls organizationId. None for a
+    #: private chart
     team_id: str | None = Field(
         default=None,
         description="The team that owns the chart, which the API calls organizationId. None for a private chart",
     )
+    #: The short name of the workspace the chart is in
     workspace: str | None = Field(
         default=None, description="The short name of the workspace the chart is in"
     )
+    #: The ID of the user who made the chart
     author_id: int | None = Field(
         default=None, description="The ID of the user who made the chart"
     )
+    #: When the chart was made
     created_at: datetime | None = Field(
         default=None, description="When the chart was made"
     )
+    #: When the chart was last changed
     last_modified_at: datetime | None = Field(
         default=None, description="When the chart was last changed"
     )
+    #: When the chart was last published. None if it is not
     published_at: datetime | None = Field(
         default=None, description="When the chart was last published. None if it is not"
     )
+    #: The web address of the published chart. None if it is not published, even when
+    #: Datawrapper still lists the old address
     public_url: str | None = Field(
         default=None,
         description="The web address of the published chart. None if it is not published, even when Datawrapper still lists the old address",
     )
+    #: A number that goes up each time the chart is published. Unpublishing sets it back
+    #: to 0
     public_version: int | None = Field(
         default=None,
         description="A number that goes up each time the chart is published. Unpublishing sets it back to 0",

@@ -109,22 +109,28 @@ class Folder(BaseModel):
     # set member or a dictionary key.
     __hash__: ClassVar[None] = None
 
+    #: The folder's ID
     folder_id: int = Field(description="The folder's ID")
+    #: The folder's name. An empty string if Datawrapper sent none
     name: str = Field(
         default="",
         description="The folder's name. An empty string if Datawrapper sent none",
     )
+    #: The folder this one is in. None for the top level
     parent_id: int | None = Field(
         default=None, description="The folder this one is in. None for the top level"
     )
+    #: The team that owns the folder. None for a private folder
     team_id: str | None = Field(
         default=None,
         description="The team that owns the folder. None for a private folder",
     )
+    #: The user that owns a private folder, when Datawrapper says
     user_id: int | None = Field(
         default=None,
         description="The user that owns a private folder, when Datawrapper says",
     )
+    #: The short name of the workspace the folder is in
     workspace: str | None = Field(
         default=None, description="The short name of the workspace the folder is in"
     )

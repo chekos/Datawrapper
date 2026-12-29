@@ -200,6 +200,8 @@ class BaseChart(KnownSettings):
     #: The data to use for the chart. A locator map has no table, so its data is
     #: the text of its marker file (JSON).
     # Rows can hold any cell value (numpy numbers, dates), so they stay Any.
+    #: The data to use for the chart. For a locator map, the text of its marker file
+    #: (JSON).
     data: pd.DataFrame | list[dict[str, Any]] | str = Field(
         default_factory=list[dict[str, Any]],
         description=(
