@@ -38,8 +38,6 @@ The gallery has more column charts, each with its code.
 ```{gallery-strip} ColumnChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per column, with one column of values. By default the first column holds the labels and the second column the heights, and further columns are not drawn. To compare several series side by side, see [multiple column charts](multiple-column-charts.md).

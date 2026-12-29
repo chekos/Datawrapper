@@ -41,8 +41,6 @@ The gallery has more grouped column charts, each with its code.
 ```{gallery-strip} GroupedColumnChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 By default, each row is one color in the color key (the first column holds its name), and each other column is one cluster, labelled by its header. To draw one cluster for each row instead, flip the data with `transformations={"transpose": True}`.

@@ -39,8 +39,6 @@ The gallery has more bullet bar charts, each with its code.
 ```{gallery-strip} BulletBarChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per item. The first column holds the labels. The next column sets the length of the long outer bar, and the column after it sets the length of the thin inner bar. Keep both in the same unit.

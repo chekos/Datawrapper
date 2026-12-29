@@ -41,8 +41,6 @@ The gallery has more choropleth maps, each with its code.
 ```{gallery-strip} ChoroplethMap
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 A map needs one row for each region, with at least two columns:

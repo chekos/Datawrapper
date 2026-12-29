@@ -43,8 +43,6 @@ The gallery has more waterfall charts, each with its code.
 ```{gallery-strip} WaterfallChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row for each step. The first column holds the labels and the second the numbers. The samples show these table layouts:

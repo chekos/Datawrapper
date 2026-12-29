@@ -40,8 +40,6 @@ The gallery has more multiple donut charts, each with its code.
 ```{gallery-strip} MultipleDonutChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row for each slice and one number column for each donut. The first column holds the slice names, and the header of each number column becomes the title of its donut.

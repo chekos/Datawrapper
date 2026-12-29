@@ -46,8 +46,6 @@ The gallery has more dual axis charts, each with its code.
 ```{gallery-strip} DualAxisChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 The first column holds the labels or dates along the bottom. Every other column is a series. Name the series that belong to the left axis in `y_columns` and the ones that belong to the right axis in `y2_columns`. The samples show how the two axes are drawn: `other_mark_axis` says which axis holds the series drawn as `other_mark_type` (`"column"`, `"line"` or `"area"`), and in the samples the series of the other axis carry an entry in `lines`, the per-series settings (line width, symbols, value labels and interpolation).

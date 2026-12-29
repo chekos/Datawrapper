@@ -39,8 +39,6 @@ The gallery has more grouped bar charts, each with its code.
 ```{gallery-strip} GroupedBarChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per cluster, with one column for each bar in the cluster: the first column holds the labels, and every column after it becomes a series, drawn in the same order in each cluster.

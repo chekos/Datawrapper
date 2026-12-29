@@ -39,8 +39,6 @@ The gallery has more split bar charts, each with its code.
 ```{gallery-strip} SplitBarChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per item, with one column for each panel: the first column holds the labels, and every column after it becomes its own panel, drawn in the same row order.

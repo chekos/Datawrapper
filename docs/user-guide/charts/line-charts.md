@@ -38,8 +38,6 @@ The gallery has more line charts, each with its code.
 ```{gallery-strip} LineChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 The first column is the x axis, for example dates or categories, and every other column becomes a line. To use a different column for the x axis, name it with `x_column`.

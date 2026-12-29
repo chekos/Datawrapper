@@ -41,8 +41,6 @@ The gallery has more multiple pie charts, each with its code.
 ```{gallery-strip} MultiplePieChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 The first column holds the slice names. Every number column after it draws one pie, and the column name is the label above that pie. If you want more than about five slices in each pie, a stacked bar chart is usually easier to read.

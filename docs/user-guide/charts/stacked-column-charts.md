@@ -41,8 +41,6 @@ The gallery has more stacked column charts, each with its code.
 ```{gallery-strip} StackedColumnChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row for each layer of the stack, with one column for each column of the chart: the first column holds the names of the layers, and every column after it becomes a column of the chart, with the column's name on the horizontal axis.

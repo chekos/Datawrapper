@@ -40,8 +40,6 @@ The gallery has more pie charts, each with its code.
 ```{gallery-strip} PieChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per slice. The first column holds the names of the slices. A pie draws one number column. By default Datawrapper picks the first one, and `slices_column` picks another. The numbers do not need to add up to 100: use `show_percent` to turn them into shares of the whole. Datawrapper's pie chart has no annotations.

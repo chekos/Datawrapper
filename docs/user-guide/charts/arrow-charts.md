@@ -38,8 +38,6 @@ The gallery has more arrow charts, each with its code.
 ```{gallery-strip} ArrowChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per arrow. By default the first column holds the labels, the next column where each arrow starts and the one after it where it ends. To use other columns, name them with `label_column`, `start_column` and `end_column`.

@@ -41,8 +41,6 @@ The gallery has more tables, each with its code.
 ```{gallery-strip} TableChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 A table takes any set of columns. Each column of your data is a column of the table, and each row is a row, in the order you give them until the table is sorted. The column names become the header.

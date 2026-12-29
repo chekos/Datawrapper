@@ -40,8 +40,6 @@ The gallery has more multiple line charts, each with its code.
 ```{gallery-strip} MultipleLineChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 The first column is the x axis, usually dates or years. Every other column becomes a small chart of its own, called a panel, named after the column.
