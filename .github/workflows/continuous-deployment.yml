@@ -87,9 +87,39 @@ jobs:
         name: Run doctests
         run: make doctest UV_PYTHON=${{ matrix.python }}
 
-      - name: Verify package distribution
-        if: matrix.python == '3.13'
-        run: make package-verify PACKAGE=datawrapper UV_PYTHON=${{ matrix.python }}
+      - name: Prune uv cache
+        run: uv cache prune --ci
+
+  coverage:
+    name: Check test coverage
+    runs-on: ubuntu-latest
+    env:
+      DATAWRAPPER_ACCESS_TOKEN: ${{ secrets.DATAWRAPPER_ACCESS_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - id: install-uv
+        name: Install uv
+        uses: astral-sh/setup-uv@v9.0.0
+        with:
+          version: "latest"
+          enable-cache: ${{ github.ref_type != 'tag' }} # zizmor: ignore[cache-poisoning] off for tag builds, which publish releases
+          cache-dependency-glob: "uv.lock"
+
+      - id: install-python
+        name: Install Python
+        run: uv python install 3.13
+
+      - id: install-python-dependencies
+        name: Install Python dependencies
+        run: make install-test UV_PYTHON=3.13
+
+      - id: coverage
+        name: Check coverage
+        run: make coverage PACKAGE=datawrapper UV_PYTHON=3.13
 
       - name: Prune uv cache
         run: uv cache prune --ci
@@ -97,7 +127,7 @@ jobs:
   build:
     name: Build release candidate
     runs-on: ubuntu-latest
-    needs: [check, test-python]
+    needs: [check, test-python, coverage]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -115,6 +145,9 @@ jobs:
       - id: build
         name: Build releases
         run: make build
+
+      - name: Check the built wheel
+        run: make package-check PACKAGE=datawrapper WHEEL_DIR=dist
 
       - name: Prune uv cache
         run: uv cache prune --ci

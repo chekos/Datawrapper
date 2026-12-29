@@ -5,6 +5,7 @@ UV_PYTHON ?=
 PYTHON ?= python3
 PACKAGE ?= datawrapper
 COVERAGE_FAIL_UNDER ?= 80
+WHEEL_DIR ?=
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
@@ -87,13 +88,14 @@ build: ## Build source and wheel distributions
 	$(UV) build --sdist --wheel
 	$(RUN) twine check dist/*
 
-package-check: ## Build, install, and import PACKAGE in an isolated environment
+package-check: ## Install and import PACKAGE in an isolated environment (builds a wheel unless WHEEL_DIR is set)
 	@test -n "$(PACKAGE)" || { echo "Set PACKAGE to the library import name."; exit 2; }
-	@temp_dir=$$(mktemp -d); trap 'rm -rf "$$temp_dir"' EXIT; \
-	$(UV) build --wheel --out-dir "$$temp_dir/dist"; \
-	$(RUN) check-wheel-contents "$$temp_dir"/dist/*.whl; \
+	@set -e; temp_dir=$$(mktemp -d); trap 'rm -rf "$$temp_dir"' EXIT; \
+	wheel_dir="$(WHEEL_DIR)"; \
+	if [ -z "$$wheel_dir" ]; then wheel_dir="$$temp_dir/dist"; $(UV) build --wheel --out-dir "$$wheel_dir"; fi; \
+	$(RUN) check-wheel-contents "$$wheel_dir"/*.whl; \
 	$(UV) venv --no-project "$$temp_dir/venv"; \
-	$(UV) pip install --python "$$temp_dir/venv/bin/python" "$$temp_dir"/dist/*.whl; \
+	$(UV) pip install --python "$$temp_dir/venv/bin/python" "$$wheel_dir"/*.whl; \
 	cd "$$temp_dir" && "$$temp_dir/venv/bin/python" -c 'import importlib; importlib.import_module("$(PACKAGE)")'
 
 package-verify: package-check coverage ## Run package import and coverage checks
