@@ -644,6 +644,20 @@ class Datawrapper:
             DeprecationWarning,
             stacklevel=2,
         )
+        return self._get_chart(chart_id)
+
+    def _get_chart(self, chart_id: str) -> dict[str, Any]:
+        """Retrieve a chart without the deprecation warning.
+
+        The library's own code calls this, so users of the newer chart classes
+        are not warned about methods they cannot avoid.
+
+        Args:
+            chart_id (str): ID of chart, table, or map.
+
+        Returns:
+            dict: A dictionary containing the information of the chart, table, or map.
+        """
         return self.get(f"{self._CHARTS_URL}/{chart_id}")
 
     def chart_properties(self, chart_id: str) -> dict[str, Any]:
@@ -659,7 +673,7 @@ class Datawrapper:
         )
 
         # Use the newer method
-        return self.get_chart(chart_id)
+        return self._get_chart(chart_id)
 
     def create_chart(
         self,
@@ -741,7 +755,7 @@ class Datawrapper:
 
         # Add data, if provided
         if data is not None:
-            self.add_data(chart_id=obj["id"], data=data)
+            self._add_data(chart_id=obj["id"], data=data)
 
         # Return the result
         return obj
@@ -836,11 +850,11 @@ class Datawrapper:
                 extra_headers={"content-type": "application/json"},
             )
         else:
-            obj = self.get_chart(chart_id)
+            obj = self._get_chart(chart_id)
 
         # Add data, if provided
         if data is not None:
-            self.add_data(chart_id=obj["id"], data=data)
+            self._add_data(chart_id=obj["id"], data=data)
 
         # Return the result
         return obj
@@ -961,7 +975,7 @@ class Datawrapper:
         Returns:
             IPython.display.IFrame: IFrame displaying the chart.
         """
-        obj = self.get_chart(chart_id)
+        obj = self._get_chart(chart_id)
         src = obj["publicUrl"]
         width = obj["metadata"]["publish"]["embed-width"]
         height = obj["metadata"]["publish"]["embed-height"]
@@ -1223,7 +1237,7 @@ class Datawrapper:
         Returns:
             str: iframe embed code.
         """
-        obj = self.get_chart(chart_id)
+        obj = self._get_chart(chart_id)
         if responsive:
             iframe = obj["metadata"]["publish"]["embed-codes"][
                 "embed-method-responsive"
@@ -1283,7 +1297,21 @@ class Datawrapper:
             DeprecationWarning,
             stacklevel=2,
         )
+        return self._add_data(chart_id, data)
 
+    def _add_data(self, chart_id: str, data: pd.DataFrame | str) -> bool:
+        """Add data to a chart without the deprecation warning.
+
+        The library's own code calls this, so users of the newer chart classes
+        are not warned about methods they cannot avoid.
+
+        Args:
+            chart_id (str): ID of chart, table or map to add data to.
+            data (pd.DataFrame | str): A pandas dataframe or a string of the data.
+
+        Returns:
+            bool: True if the data was added successfully.
+        """
         # If data is a pandas dataframe, convert to csv
         if isinstance(data, pd.DataFrame):
             _data = data.to_csv(index=False, encoding="utf-8")
@@ -1323,7 +1351,7 @@ class Datawrapper:
         json_data = json.dumps(data)
 
         # Post it to the chart via the add_data method
-        return self.add_data(chart_id, json_data)
+        return self._add_data(chart_id, json_data)
 
     def refresh_data(self, chart_id: str) -> dict[str, Any] | bool:
         """Fetch configured external data and add it to the chart.

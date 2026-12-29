@@ -162,7 +162,7 @@ def test_get_chart_returns_a_locator_map():
     client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
     answer = {"type": "locator-map", "title": "t", "metadata": {}}
     client.get.return_value = answer
-    client.get_chart.return_value = answer
+    client._get_chart.return_value = answer
     client._get_text.return_value = ""
     with (
         patch("datawrapper.Datawrapper", return_value=client),

@@ -14,7 +14,7 @@ def served_type(monkeypatch):
     """Make the client report a chart type and make every class's get() return itself."""
     served = {}
     monkeypatch.setattr(
-        Datawrapper, "get_chart", lambda self, chart_id: {"type": served["type"]}
+        Datawrapper, "_get_chart", lambda self, chart_id: {"type": served["type"]}
     )
     for cls in [*TYPE_MAP.values(), BaseChart]:
         monkeypatch.setattr(

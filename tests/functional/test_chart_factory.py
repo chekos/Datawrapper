@@ -51,7 +51,7 @@ def test_get_chart_line_chart():
         "type": "d3-lines",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch.dict("os.environ", {}, clear=True),  # Clear environment variables
@@ -67,7 +67,7 @@ def test_get_chart_line_chart():
         result = get_chart(chart_id="line123")
 
         # Verify Datawrapper client was created
-        mock_client.get_chart.assert_called_once_with("line123")
+        mock_client._get_chart.assert_called_once_with("line123")
 
         # Verify LineChart.get was called
         mock_line_get.assert_called_once_with(chart_id="line123", access_token=None)
@@ -89,7 +89,7 @@ def test_get_chart_bar_chart():
         "type": "d3-bars",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -120,7 +120,7 @@ def test_get_chart_column_chart():
         "type": "column-chart",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -151,7 +151,7 @@ def test_get_chart_area_chart():
         "type": "d3-area",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -182,7 +182,7 @@ def test_get_chart_arrow_chart():
         "type": "d3-arrow-plot",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -213,7 +213,7 @@ def test_get_chart_multiple_column_chart():
         "type": "multiple-columns",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -244,7 +244,7 @@ def test_get_chart_scatter_plot():
         "type": "d3-scatter-plot",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -275,7 +275,7 @@ def test_get_chart_stacked_bar_chart():
         "type": "d3-bars-stacked",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -297,7 +297,7 @@ def test_get_chart_stacked_bar_chart():
 def test_get_chart_grouped_bar_chart():
     """Test get_chart returns GroupedBarChart (not BarChart) for d3-bars-grouped."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "group1",
         "title": "Meat eaten",
         "type": "d3-bars-grouped",
@@ -322,7 +322,7 @@ def test_get_chart_grouped_bar_chart():
 def test_get_chart_dual_axis_chart():
     """Test get_chart returns DualAxisChart for dual-axis."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "dual1",
         "title": "Rainfall and temperature",
         "type": "dual-axis",
@@ -346,7 +346,7 @@ def test_get_chart_dual_axis_chart():
 def test_get_chart_waterfall_chart():
     """Test get_chart returns WaterfallChart for waterfall."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "water1",
         "title": "Stock",
         "type": "waterfall",
@@ -370,7 +370,7 @@ def test_get_chart_waterfall_chart():
 def test_get_chart_dot_plot():
     """Test get_chart returns DotPlot for d3-dot-plot."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "dots1",
         "title": "Median age",
         "type": "d3-dot-plot",
@@ -394,7 +394,7 @@ def test_get_chart_dot_plot():
 def test_get_chart_stacked_column_chart():
     """Test get_chart returns StackedColumnChart (not ColumnChart) for stacked-column-chart."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "stkc1",
         "title": "Spending",
         "type": "stacked-column-chart",
@@ -419,7 +419,7 @@ def test_get_chart_stacked_column_chart():
 def test_get_chart_split_bar_chart():
     """Test get_chart returns SplitBarChart (not BarChart) for d3-bars-split."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "split1",
         "title": "Population",
         "type": "d3-bars-split",
@@ -444,7 +444,7 @@ def test_get_chart_split_bar_chart():
 def test_get_chart_grouped_column_chart():
     """Test get_chart returns GroupedColumnChart (not ColumnChart) for grouped-column-chart."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "gcol1",
         "title": "Gold medals",
         "type": "grouped-column-chart",
@@ -469,7 +469,7 @@ def test_get_chart_grouped_column_chart():
 def test_get_chart_bullet_bar_chart():
     """Test get_chart returns BulletBarChart (not BarChart) for d3-bars-bullet."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "bullet1",
         "title": "Planned and actual costs",
         "type": "d3-bars-bullet",
@@ -494,7 +494,7 @@ def test_get_chart_bullet_bar_chart():
 def test_get_chart_pie_chart():
     """Test get_chart returns PieChart for d3-pies."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "pie01",
         "title": "Land use",
         "type": "d3-pies",
@@ -518,7 +518,7 @@ def test_get_chart_pie_chart():
 def test_get_chart_donut_chart():
     """Test get_chart returns DonutChart for d3-donuts."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "donut1",
         "title": "Land use in Germany",
         "type": "d3-donuts",
@@ -542,7 +542,7 @@ def test_get_chart_donut_chart():
 def test_get_chart_election_donut_chart():
     """Test get_chart returns ElectionDonutChart for election-donut-chart."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "elect1",
         "title": "Seats won",
         "type": "election-donut-chart",
@@ -566,7 +566,7 @@ def test_get_chart_election_donut_chart():
 def test_get_chart_range_plot():
     """Test get_chart returns RangePlot for d3-range-plot."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "range1",
         "title": "Pay gap",
         "type": "d3-range-plot",
@@ -599,7 +599,7 @@ def test_get_chart_with_access_token():
         "type": "d3-lines",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client) as mock_dw_class,
@@ -637,7 +637,7 @@ def test_get_chart_missing_type():
         "title": "Test Chart",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with patch("datawrapper.Datawrapper", return_value=mock_client):
         # Call get_chart should raise ValueError
@@ -657,7 +657,7 @@ def test_get_chart_unsupported_type_returns_base_chart():
         "type": "d3-maps",
         "metadata": {"visualize": {}},
     }
-    mock_client.get_chart.return_value = mock_metadata
+    mock_client._get_chart.return_value = mock_metadata
 
     with (
         patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -696,7 +696,7 @@ def test_get_chart_all_supported_types():
             "type": chart_type,
             "metadata": {"visualize": {}},
         }
-        mock_client.get_chart.return_value = mock_metadata
+        mock_client._get_chart.return_value = mock_metadata
 
         with (
             patch("datawrapper.Datawrapper", return_value=mock_client),
@@ -719,7 +719,7 @@ def _mock_api_client(chart_metadata: dict, csv: str) -> MagicMock:
     """Build a client that serves one chart's metadata and data."""
     mock_client = MagicMock()
     mock_client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
-    mock_client.get_chart.return_value = chart_metadata
+    mock_client._get_chart.return_value = chart_metadata
     mock_client.get.side_effect = lambda url: (
         csv if url.endswith("/data") else chart_metadata
     )
@@ -857,7 +857,7 @@ def test_get_chart_unknown_type_falls_back_to_base_chart():
 def test_get_chart_multiple_donut_chart():
     """Test get_chart returns MultipleDonutChart for d3-multiple-donuts."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "mdon1",
         "title": "Wealth shares",
         "type": "d3-multiple-donuts",

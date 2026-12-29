@@ -3447,14 +3447,7 @@ class TableChart(BaseChart):
             self._target_settings = None
         self._note_written_settings()
         if data is not None:
-            # As in BaseChart, users of the object-oriented API are not warned.
-            with warnings.catch_warnings():
-                warnings.filterwarnings(
-                    "ignore",
-                    message=r"add_data\(\) is deprecated.*",
-                    category=DeprecationWarning,
-                )
-                client.add_data(chart_id=chart_id, data=data)
+            client._add_data(chart_id=chart_id, data=data)
         return self
 
     def _needs_saved_heatmap(self) -> bool:

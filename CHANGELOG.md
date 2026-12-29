@@ -65,6 +65,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `create()`, `update()` and `dw.get_chart()` no longer raise the library's own deprecation
+  warnings for `add_data()` and `get_chart()`, which people could not get rid of (#1016).
 - A color can be a number from the theme's palette wherever Datawrapper allows one (#1014). Before,
   a chart with one in `color_category` or on an overlay did not load, and saving a loaded chart
   lost one in `negative_color` or in the outline color of a scatter plot.
