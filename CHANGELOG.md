@@ -78,6 +78,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   own. `LineChart(interpolation="monotone-x", lines=[dw.Line(column="a")])` now draws a curve. To
   keep a line straight on such a chart, give it `interpolation="linear"` (#936).
 
+### Removed
+
+- `Datawrapper.get_token_scopes()`. Datawrapper no longer has the address it used and answers
+  "not found".
+
 ## [3.0.0] - 2026-12-21
 
 ### Added
