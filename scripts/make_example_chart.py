@@ -5,7 +5,7 @@ example". This tool runs the Python block of that example on the real Datawrappe
 service, publishes the chart, saves a PNG so you can look at it, and prints the chart's
 id, its public address and its embed code. Looking at the picture and
 reading the page's sentences against it is a required step in
-``docs/user-guide/new-chart-types.md``.
+``docs/agents/new-chart-types.md``.
 
 The chart may be at most 600 pixels tall (``MAX_HEIGHT``)
 when drawn 700 pixels wide (``PNG_WIDTH``). The tool reads the height from the saved
