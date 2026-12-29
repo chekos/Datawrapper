@@ -4,7 +4,7 @@ Side-by-side bars compare the carbon emissions, land use and water use of five k
 
 Original: https://datawrapper.dwcdn.net/bNcFM/
 Shows: small multiples, custom colors, sorting
-Differs: the original highlights cow's milk and fades the other rows.
+Differs: The original highlights cow's milk and fades the other rows.
 """
 
 import pandas as pd
