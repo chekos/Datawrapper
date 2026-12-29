@@ -4,26 +4,29 @@ A locator map shows places anywhere in the world, with your own markers on top o
 
 ## A simple example
 
-The block below makes a gray map of Manhattan with two places marked and a scale bar. Each `PointMarker` is one place, `view` says where the map looks and how close, and `style` picks the look.
+This map marks three landmarks in Des Moines. Each `PointMarker` is one place, `view` says where the map looks and how close, `style` picks the look and `scale` adds a scale bar.
 
 ```python
 import datawrapper as dw
 
 chart = dw.LocatorMap(
-    title="Around Central Park",
+    title="Three landmarks in Des Moines",
     source_name="OpenStreetMap",
-    view=dw.MapView(longitude=-73.968, latitude=40.778, zoom=12),
+    view=dw.MapView(longitude=-93.605, latitude=41.597, zoom=11.5),
     style="dw-white",
     scale=True,
     markers=[
-        dw.PointMarker(title="Zoo", longitude=-73.972, latitude=40.768, icon="circle"),
-        dw.PointMarker(title="Museum", longitude=-73.974, latitude=40.781, icon="pin"),
+        dw.PointMarker(title="State Capitol", longitude=-93.6032, latitude=41.5910),
+        dw.PointMarker(title="Drake University", longitude=-93.6553, latitude=41.6031),
+        dw.PointMarker(title="State Fair", longitude=-93.5464, latitude=41.5954),
     ],
 )
 chart.create()
 ```
 
-<iframe title="Around Central Park" aria-label="Locator map" id="datawrapper-chart-UMuXy" src="https://datawrapper.dwcdn.net/UMuXy/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+The map this code makes:
+
+<iframe title="Three landmarks in Des Moines" aria-label="Locator map" id="datawrapper-chart-UMuXy" src="https://datawrapper.dwcdn.net/UMuXy/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 
 ## The data
 
@@ -226,66 +229,6 @@ a file in which they are already merged into one. Without `outline`, a
 load keeps the `kind` and `bounds` it has, and its outline file is left alone.
 `kind="custom"` is for a shape imported in the editor, which the library cannot upload.
 
-## A detailed example
-
-This puts the pieces together: a route, an area, labeled stops from a table, a key,
-an inset globe and a few basemap settings.
-
-```python
-import datawrapper as dw
-import pandas as pd
-
-stops = pd.DataFrame(
-    {
-        "lon": [-73.981, -73.958],
-        "lat": [40.768, 40.800],
-        "name": ["Start", "Finish"],
-    }
-)
-
-chart = dw.LocatorMap(
-    title="Where the march went",
-    source_name="OpenStreetMap",
-    style="dw-white",
-    layers=dw.MapLayers(building=False),
-    scale=True,
-    inset=dw.LocatorInset(enabled=True, kind="globe", position="top-left"),
-    key=dw.LocatorKey(
-        enabled=True,
-        items=[
-            dw.LocatorKeyItem(type="line", text="Route", color="#c71e1d"),
-            dw.LocatorKeyItem(type="area", text="Park", color="#15607a"),
-        ],
-    ),
-    markers=[
-        dw.AreaMarker(
-            coordinates=[
-                (-73.981, 40.768),
-                (-73.958, 40.800),
-                (-73.949, 40.797),
-                (-73.973, 40.764),
-                (-73.981, 40.768),
-            ],
-            fill="#15607a",
-            fill_opacity=0.2,
-        ),
-        dw.LineMarker(
-            coordinates=[(-73.981, 40.768), (-73.958, 40.800)],
-            color="#c71e1d",
-            width=3,
-        ),
-    ],
-)
-chart.markers += dw.PointMarker.from_dataframe(
-    stops, longitude="lon", latitude="lat", title="name", icon="circle"
-)
-chart.create()
-```
-
-<iframe title="Where the march went" aria-label="Locator map" id="datawrapper-chart-4wi9I" src="https://datawrapper.dwcdn.net/4wi9I/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
-
-No `view` is given, so the new map gets one that shows all its markers.
-
 ## Key settings
 
 - `view` is a `MapView`: `longitude`, `latitude`, `zoom`, `pitch` (tilt), `bearing`
@@ -307,4 +250,8 @@ settings Datawrapper's editor saves. They are there so that nothing is lost.
 
 ## Reference
 
-See [LocatorMap](../api/chart-classes.rst) in the API reference.
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
+
+```{eval-rst}
+.. parameter-table:: datawrapper.charts.LocatorMap
+```

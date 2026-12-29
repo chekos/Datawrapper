@@ -62,9 +62,6 @@ def runners(tmp_path):
         "make_example_chart --reuse-id": lambda f: make_example_chart.main(
             ["range-plots", "--reuse-id", "abc12"], transport=f
         ),
-        "make_example_chart --detailed": lambda f: make_example_chart.main(
-            ["range-plots", "--detailed"], transport=f
-        ),
         "publish_gallery": lambda f: publish_gallery.main(
             ["area/migration"], transport=f
         ),
@@ -83,7 +80,6 @@ def runners(tmp_path):
         "live_smoke",
         "make_example_chart",
         "make_example_chart --reuse-id",
-        "make_example_chart --detailed",
         "publish_gallery",
         "live_find_strays --delete",
     ],

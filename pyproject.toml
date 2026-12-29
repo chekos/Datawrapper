@@ -219,6 +219,7 @@ known_first_party = [
     "gallery",
     "gallery_differences",
     "compare_gallery",
+    "publish_gallery",
     "local_render",
     "check_doc_examples",
 ]

@@ -35,19 +35,6 @@ chart = dw.BarChart(
 chart.create()
 ```
 
-## A detailed example
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.BarChart(
-    title="Detailed bars",
-    data=pd.DataFrame({"Name": ["a", "b"], "Value": [1, 2]}),
-)
-chart.create()
-```
-
 ## The data
 
 ```python
@@ -134,6 +121,51 @@ class TestSimpleExample:
         assert fake.count("POST") > before  # publish again
         assert list(fake.charts) == ["c0001"]
 
+    def test_reuse_id_clears_the_settings_the_chart_had_before(
+        self, checkout, tmp_path, fake
+    ):
+        run(checkout, tmp_path, fake)
+        fresh = dict(fake.charts["c0001"]["visualize"])
+        fake.charts["c0001"]["visualize"]["mapView"] = "crop"
+        fake.charts["c0001"]["axes"]["old"] = "Gone"
+        assert run(checkout, tmp_path, fake, "--reuse-id", "c0001") == 0
+        after = fake.charts["c0001"]
+        # Datawrapper drops a setting that is sent as null.
+        assert after["visualize"] == {**fresh, "mapView": None}
+        assert after["axes"]["old"] is None
+        assert (tmp_path / "pngs" / "backups" / "c0001.json").exists()
+
+    def test_reuse_id_saves_a_map_key_column_as_text_like_a_new_map(
+        self, checkout, tmp_path, fake
+    ):
+        page = checkout / "docs" / "user-guide" / "charts" / "tiny-map.md"
+        page.write_text(
+            """## A simple example
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.ChoroplethMap(
+    title="Tiny map",
+    data=pd.DataFrame({"FIPS": [19001], "Rate": [1]}),
+    basemap="iowa-counties",
+    key_column="FIPS",
+    value_column="Rate",
+)
+chart.create()
+```
+"""
+        )
+        options = ["--checkout", str(checkout), "--png-dir", str(tmp_path), "--yes"]
+        for extra in ([], ["--reuse-id", "c0001"]):
+            code = make_example_chart.main(
+                ["tiny-map", *options, *extra], transport=fake
+            )
+            assert code == 0
+            formats = fake.charts["c0001"]["data"].pop("column-format")
+            assert formats["FIPS"] == {"type": "text"}
+
     def test_the_token_is_never_printed(self, checkout, tmp_path, fake, capsys):
         run(checkout, tmp_path, fake)
         captured = capsys.readouterr()
@@ -158,80 +190,6 @@ class TestHeightLimit:
         assert "per_page" in out
         assert out.index("ID c0001") < out.index("601 pixels tall")
 
-    def test_the_detailed_example_has_no_limit(self, checkout, tmp_path, fake):
-        heights = iter([800, 5000])
-        fake.picture = lambda vis, axes: picture(next(heights))
-        assert run(checkout, tmp_path, fake, "--detailed") == 0
-
-
-class TestDetailedExample:
-    def test_follows_a_gallery_example_directive_to_its_file(
-        self, checkout, tmp_path, fake
-    ):
-        page = checkout / "docs" / "user-guide" / "charts" / "tiny-bars.md"
-        page.write_text(
-            PAGE.split("## A detailed example")[0]
-            + "## A detailed example\n\nProse.\n\n```{gallery-example} bar/tiny\n```\n"
-        )
-        example = checkout / "docs" / "gallery" / "examples" / "bar" / "tiny.py"
-        example.parent.mkdir(parents=True)
-        example.write_text(
-            '''"""Tiny gallery bars"""
-
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.BarChart(
-    title="Bars from the file",
-    data=pd.DataFrame({"Name": ["a"], "Value": [1]}),
-)
-chart.create()
-'''
-        )
-
-        assert run(checkout, tmp_path, fake, "--detailed") == 0
-        assert fake.titles["c0002"] == "Bars from the file (safe to delete)"
-
-    def test_a_directive_naming_no_file_makes_no_request(
-        self, checkout, tmp_path, fake, capsys
-    ):
-        page = checkout / "docs" / "user-guide" / "charts" / "tiny-bars.md"
-        page.write_text(
-            PAGE.split("## A detailed example")[0]
-            + "## A detailed example\n\n```{gallery-example} bar/nope\n```\n"
-        )
-
-        assert run(checkout, tmp_path, fake, "--detailed") == 1
-        assert "no gallery example bar/nope" in capsys.readouterr().out
-        assert fake.calls == []
-
-    def test_draws_a_throwaway_and_deletes_it(self, checkout, tmp_path, fake, capsys):
-        assert run(checkout, tmp_path, fake, "--detailed") == 0
-        out = capsys.readouterr().out
-        assert (tmp_path / "pngs" / "tiny-bars-detailed.png").exists()
-        # c0001 is the kept simple chart; c0002 is the throwaway.
-        assert fake.titles["c0002"] == "Detailed bars (safe to delete)"
-        assert list(fake.charts) == ["c0001"]
-        assert "ID c0002" in out
-        assert "Throwaway" in out
-
-    def test_throwaway_is_deleted_even_when_the_picture_fails(
-        self, checkout, tmp_path, fake, capsys
-    ):
-        calls = []
-
-        def second_picture_fails(vis, axes):
-            calls.append(1)
-            if len(calls) > 1:
-                raise RuntimeError("no picture today")
-            return picture(800)
-
-        fake.picture = second_picture_fails
-        code = run(checkout, tmp_path, fake, "--detailed")
-        assert code == 1
-        assert "c0002" in fake.titles  # the throwaway was made
-        assert list(fake.charts) == ["c0001"]  # and deleted again
-
 
 class TestRefusals:
     def test_help_needs_no_token_and_no_network(self, monkeypatch, capsys):
@@ -239,7 +197,7 @@ class TestRefusals:
         with pytest.raises(SystemExit) as stop:
             make_example_chart.main(["--help"])
         assert stop.value.code == 0
-        assert "--detailed" in capsys.readouterr().out
+        assert "--reuse-id" in capsys.readouterr().out
 
     def test_a_bad_option_is_refused_before_any_request(self, fake):
         with pytest.raises(SystemExit) as stop:
@@ -253,14 +211,6 @@ class TestRefusals:
         )
         assert code == 1
         assert "no-such-page" in capsys.readouterr().out
-        assert fake.calls == []
-
-    def test_a_page_without_a_detailed_example_makes_no_request(
-        self, checkout, tmp_path, fake, capsys
-    ):
-        page = checkout / "docs/user-guide/charts/tiny-bars.md"
-        page.write_text(PAGE.split("## A detailed example")[0])
-        assert run(checkout, tmp_path, fake, "--detailed") == 1
         assert fake.calls == []
 
     def test_out_of_credits_stops_with_exit_code_2(
@@ -284,7 +234,7 @@ class TestPageHandling:
 
     def test_prepare_code_wants_exactly_one_create_call(self):
         with pytest.raises(make_example_chart.ExampleError, match="exactly once"):
-            make_example_chart.prepare_code("x = 1", reuse_id=None, throwaway=False)
+            make_example_chart.prepare_code("x = 1", reuse_id=None)
 
     def test_page_names_with_md_are_accepted(self, checkout):
         found = make_example_chart.page_path(checkout, "tiny-bars.md")

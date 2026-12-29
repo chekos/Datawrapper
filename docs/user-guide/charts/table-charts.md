@@ -4,108 +4,44 @@ A table shows the rows of your data as they are, so readers can search, sort and
 
 ## A simple example
 
-The block below lists a few libraries and how many books each one lends. Setting `sort_by` puts the busiest library first, and `searchable` adds a search box.
+This table lists all 99 of Iowa's counties, ten to a page. `sort_by` puts the biggest county first, `searchable` adds a search box and the `format` settings add commas and plus signs to the numbers.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.read_csv(
+    "https://raw.githubusercontent.com/chekos/Datawrapper/main/docs/data/iowa-counties.csv"
+)
+
 chart = dw.TableChart(
-    title="Books lent last year",
-    data=pd.DataFrame(
-        {
-            "Library": ["Harbor", "Central", "Hillside"],
-            "Loans": [41200, 98700, 23500],
-        }
-    ),
-    sort_by="Loans",
+    title="Population change in Iowa's 99 counties",
+    source_name="U.S. Census Bureau",
+    data=df[["County", "Population 2020", "Population 2024", "Change (%)"]],
+    columns=[
+        dw.TableColumn(column="Population 2020", format="0,0"),
+        dw.TableColumn(column="Population 2024", format="0,0"),
+        dw.TableColumn(column="Change (%)", format="+0.0"),
+    ],
+    sort_by="Population 2024",
     searchable=True,
+    per_page=10,
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="Books lent last year" aria-label="Table" id="datawrapper-chart-Olvvr" src="https://datawrapper.dwcdn.net/Olvvr/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Population change in Iowa's 99 counties" aria-label="Table" id="datawrapper-chart-Olvvr" src="https://datawrapper.dwcdn.net/Olvvr/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This table compares five branches of a made-up library system with the citywide average. It draws loans as bars, joins three years of visits into one small line chart, colors the change in visits with a heatmap and keeps the average at the bottom.
+The gallery has more tables, each with its code.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-data = pd.DataFrame(
-    {
-        "Branch": [
-            "Central",
-            "Harbor",
-            "Eastgate",
-            "Riverside",
-            "Hillside",
-            "Citywide average",
-        ],
-        "Area": ["Downtown", "Waterfront", "East", "Waterfront", "North", ""],
-        "Loans": [98700, 41200, 35100, 30500, 23500, 45800],
-        "2022": [210, 88, 70, 74, 61, 101],
-        "2023": [228, 90, 79, 72, 57, 105],
-        "2024": [241, 97, 86, 73, 52, 110],
-    }
-)
-data["Change (%)"] = (data["2024"] / data["2022"] - 1) * 100
-
-chart = dw.TableChart(
-    title="How the library branches compare",
-    intro="Loans in 2024, visits in thousands and the change in visits since 2022",
-    source_name="Made-up data for this example",
-    data=data,
-    sort_by="Loans",
-    searchable=True,
-    first_column_is_sticky=True,
-    header=dw.TableHeader(
-        style=dw.TableTextStyle(color="#333333", background="#f2f2f2"),
-    ),
-    columns=[
-        dw.TableColumn(column="Area", background_colors={"Waterfront": "#d9edf7"}),
-        dw.TableColumn(
-            column="Loans",
-            format="0,0",
-            bar=dw.TableBar(
-                color="#1d81a2",
-                color_by="Branch",
-                category_colors={"Citywide average": "#999999"},
-            ),
-        ),
-        *[
-            dw.TableColumn(
-                column=year,
-                mini_chart=dw.MiniLine(title="Visits, 2022-2024", height=30),
-            )
-            for year in ["2022", "2023", "2024"]
-        ],
-        dw.TableColumn(column="Change (%)", format="+0.0", heatmap=True),
-    ],
-    rows=[
-        dw.TableRow(
-            row=5,
-            style=dw.TableTextStyle(bold=True),
-            border_top="2px",
-            move_to="bottom",
-        ),
-    ],
-    heatmap=dw.TableHeatmap(colors=["#f4a582", "#f7f7f7", "#92c5de"], range_center=0),
-    legend=dw.TableLegend(title="Change in visits (%)", format="+0"),
-)
-chart.create()
+```{gallery-strip} TableChart
 ```
 
-The parts that work together:
-
-- `sort_by` puts the branch with the most loans first, and `move_to="bottom"` takes the average out of that order. `row=5` is its position in the data, counting from 0.
-- The bar colors follow the `Branch` column, so only the average's bar is gray.
-- All three year columns get the same `MiniLine`, so Datawrapper joins them into one chart.
-- `range_center=0` gives the middle color to no change, so falls and rises get different colors.
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
@@ -421,6 +357,8 @@ A table loaded with `get_chart()` keeps the heatmap and legend settings this lib
 A table sizes its own height from its rows, so export it with `height="auto"`. See [Exporting](../exporting.md).
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.TableChart

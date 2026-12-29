@@ -121,7 +121,7 @@ live-credits: ## Check the Datawrapper account still has API credits (needs DATA
 live-smoke: ## Run one chart through create, update, read back, publish and delete on the real service (needs DATAWRAPPER_ACCESS_TOKEN; uses API credits; not part of check, verify or test)
 	$(RUN) python scripts/live_smoke.py --yes $(LIVE_ARGS)
 
-live-example: ## Run a docs page's example on the real service, publish it, save the PNG and print the embed code: make live-example LIVE_ARGS="range-plots" (add --detailed for a throwaway, --reuse-id ID to update a chart; needs DATAWRAPPER_ACCESS_TOKEN; uses API credits; not part of check, verify or test)
+live-example: ## Run a docs page's example on the real service, publish it, save the PNG and print the embed code: make live-example LIVE_ARGS="range-plots" (add --reuse-id ID to update a chart; needs DATAWRAPPER_ACCESS_TOKEN; uses API credits; not part of check, verify or test)
 	$(RUN) python scripts/make_example_chart.py --yes $(LIVE_ARGS)
 
 schema-drift: ## Compare Datawrapper's published settings list with what each chart class supports (needs the network, no token or credits; not part of check, verify or test)
