@@ -9,6 +9,7 @@ from .api_sections import (
     Sharing,
     Visualize,
 )
+from .computed_columns import ComputedColumn
 from .mixins import (
     AnnotationsMixin,
     CategoryLabelsOrderMixin,
@@ -45,6 +46,7 @@ __all__ = [
     "ColorByColumnMixin",
     "ColumnFormat",
     "ColumnFormatList",
+    "ComputedColumn",
     "ConnectorLine",
     "CustomRangeMixin",
     "CustomTicksMixin",

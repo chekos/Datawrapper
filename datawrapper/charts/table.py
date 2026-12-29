@@ -2889,27 +2889,6 @@ class TableChart(BaseChart):
             return self.transformations
         return Transform.model_validate(self.transformations)
 
-    def _computed_names(self) -> list[str]:
-        """Give the names of the columns Datawrapper computes.
-
-        Older charts save computed columns as a dictionary, keyed by name.
-
-        Returns:
-            The names, in the order they are saved.
-
-        Examples:
-            >>> TableChart()._computed_names()
-            []
-        """
-        describe = SettingsReader(self.raw_metadata).section("describe")
-        names = [
-            str(computed["name"]).strip()
-            for computed in describe.get_list("computed-columns") or []
-            if isinstance(computed, dict) and isinstance(computed.get("name"), str)
-        ]
-        older = describe.get_dict("computed-columns") or {}
-        return names + [name.strip() for name in older]
-
     def _drawn_order(self, entries: JsonObject) -> list[str]:
         """Give the columns Datawrapper draws, in the order it draws them.
 
@@ -3467,6 +3446,7 @@ class TableChart(BaseChart):
         """
         sent = SettingsReader(self.serialize_model())
         self.raw_metadata = sent.section("metadata").as_dict()
+        self._computed_as_read = deepcopy(self.computed_columns)
         self._saved_chart_id = self.chart_id
         saved = sent.section("metadata").section("visualize").section("columns")
         for column in self.columns:

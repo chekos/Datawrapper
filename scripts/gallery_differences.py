@@ -33,6 +33,7 @@ for folder in (ROOT, ROOT / "scripts"):
         sys.path.insert(0, str(folder))
 
 from datawrapper.charts.base import BaseChart  # noqa: E402
+from datawrapper.charts.models.computed_columns import ComputedColumn  # noqa: E402
 from tests.utils.roundtrip import (  # noqa: E402
     ID_KEYED_LISTS,
     build_chart,
@@ -166,6 +167,8 @@ class ExampleDifferences:
         old, new = flatten(before), flatten(after)
         table, new_table = _table(self.original, before), _table(self.chart, after)
         in_data = {_plain(cell) for row in [*table, *new_table] for cell in row}
+        for settings in (before, after):
+            in_data |= settings["describe"].get("computed-columns", {}).keys()
         found: Differences = {}
         for key in sorted(old.keys() | new.keys()):
             named = NAMED_AFTER_DATA.match(key)
@@ -266,6 +269,11 @@ def _settings(chart: BaseChart) -> dict[str, Any]:
     order = settings.get("data", {}).get("column-order")
     if order == list(range(len(order or []))):
         del settings["data"]["column-order"]  # The columns stay where they are.
+    # Datawrapper treats its two ways of saving computed columns the same.
+    computed = ComputedColumn.read_list(settings["describe"].get("computed-columns"))
+    settings["describe"]["computed-columns"] = {
+        column.name: column.formula.strip() or "(empty)" for column in computed
+    }
     visualize = settings.get("visualize", {})
     for key in ID_KEYED_LISTS:
         if isinstance(visualize.get(key), dict):

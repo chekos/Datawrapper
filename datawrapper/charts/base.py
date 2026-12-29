@@ -22,6 +22,7 @@ from pydantic import (
 from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts.models import Annotate, Describe, Publish, Transform, Visualize
+from datawrapper.charts.models.computed_columns import ComputedColumn
 from datawrapper.charts.models.settings import (
     InitData,
     JsonObject,
@@ -80,6 +81,18 @@ class BaseChart(BaseModel):
     #: What the fields held when this chart was last read or saved, so update()
     #: can tell what has been removed since.
     _saved_settings: SavedSettings | None = PrivateAttr(default=None)
+
+    #: What ``computed_columns`` held when this chart was made. While it is the same,
+    #: computed columns the user puts straight into ``raw_metadata`` are kept. ``None``
+    #: when the user gave ``computed_columns``, which then always counts.
+    _computed_as_read: list[ComputedColumn] | None = PrivateAttr(default=None)
+
+    #: The names of the computed columns in the ``raw_metadata`` this chart was made
+    #: with. They are not checked, so a chart read from Datawrapper can be saved.
+    _computed_names_as_read: list[str] = PrivateAttr(default_factory=list[str])
+
+    #: Whether those computed columns were a dictionary, as on older charts.
+    _computed_as_dictionary: bool = PrivateAttr(default=False)
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -170,6 +183,18 @@ class BaseChart(BaseModel):
             'The metadata options for the data columns in the "Check and Describe" '
             "tab. A dictionary is read as a Transform; keys it does not know are "
             "dropped with a warning."
+        ),
+    )
+
+    #: Columns Datawrapper adds to the data by working out a formula. Other settings
+    #: can use them by name. They do nothing on a locator map, which has no table.
+    computed_columns: list[ComputedColumn] = Field(
+        default_factory=list[ComputedColumn],
+        alias="computed-columns",
+        description=(
+            "Columns Datawrapper adds to the data by working out a formula, such as "
+            'ComputedColumn(name="Total", formula="a + b"). Other settings can use '
+            "them by name. They do nothing on a locator map, which has no table."
         ),
     )
 
@@ -491,6 +516,68 @@ class BaseChart(BaseModel):
         if merged or "axes" in metadata:
             metadata["axes"] = merged
 
+    def _write_computed_columns(self, describe: JsonObject) -> None:
+        """Put the computed columns into the ``describe`` settings.
+
+        If ``computed_columns`` has not been changed, what ``raw_metadata`` holds is
+        left exactly as it is.
+
+        Args:
+            describe: The ``describe`` settings. They are changed in place.
+
+        Returns:
+            None.
+
+        Raises:
+            ValueError: If Datawrapper could not tell two of the columns apart.
+
+        Examples:
+            >>> chart = BaseChart(
+            ...     chart_type="d3-lines",
+            ...     computed_columns=[{"name": "a", "formula": "1"}],
+            ... )
+            >>> describe: JsonObject = {}
+            >>> chart._write_computed_columns(describe)
+            >>> describe
+            {'computed-columns': [{'name': 'a', 'formula': '1'}]}
+        """
+        key = "computed-columns"
+        # A dictionary appended to the list has not been checked yet.
+        columns = [
+            ComputedColumn.model_validate(item) for item in self.computed_columns
+        ]
+        if [column.name for column in columns] != self._computed_names_as_read:
+            ComputedColumn.check_names(columns)
+        if key in describe and (
+            columns == self._computed_as_read
+            or columns == ComputedColumn.read_list(describe[key])
+        ):
+            return
+        if columns:
+            describe[key] = ComputedColumn.write_list(
+                columns, self._computed_as_dictionary
+            )
+        else:
+            describe.pop(key, None)
+
+    def _computed_names(self) -> list[str]:
+        """Give the names of the columns Datawrapper computes.
+
+        Returns:
+            The names, without spaces around them, in the order they are saved.
+
+        Examples:
+            >>> BaseChart(chart_type="d3-lines")._computed_names()
+            []
+        """
+        columns = [
+            ComputedColumn.model_validate(item) for item in self.computed_columns
+        ]
+        describe = SettingsReader(self.raw_metadata).section("describe")
+        if describe.has("computed-columns") and columns == self._computed_as_read:
+            columns = ComputedColumn.read_list(describe.get("computed-columns"))
+        return [column.name.strip() for column in columns]
+
     def serialize_model(self) -> JsonObject:
         # Create a dict with the bare minimum provided by the base chart class
         # This will be supplemented by subclasses tailored to individual chart types
@@ -604,6 +691,7 @@ class BaseChart(BaseModel):
                     section.model_dump(by_alias=True, exclude_unset=True),
                 ],
             )
+        self._write_computed_columns(writable_section(metadata, "describe"))
         metadata["custom"] = self.custom
         dw_obj["metadata"] = metadata
 
@@ -829,6 +917,9 @@ class BaseChart(BaseModel):
                 "byline": describe.get_str("byline"),
                 "aria_description": describe.get_str("aria-description"),
                 "hide_title": describe.get_bool("hide-title"),
+                "computed_columns": ComputedColumn.read_list(
+                    describe.get("computed-columns")
+                ),
                 # Layout/Publish
                 "auto_dark_mode": publish.get_bool("autoDarkMode"),
                 "dark_mode_invert": visualize.get_bool("dark-mode-invert"),
@@ -857,6 +948,16 @@ class BaseChart(BaseModel):
         """Initialize the BaseChart with private attributes."""
         super().__init__(**data)
         self._client = None
+        describe = SettingsReader(self.raw_metadata).section("describe")
+        saved = describe.get("computed-columns")
+        columns = ComputedColumn.read_list(saved)
+        if (
+            columns == self.computed_columns
+            or "computed_columns" not in self.model_fields_set
+        ):
+            self._computed_as_read = deepcopy(self.computed_columns)
+        self._computed_names_as_read = [column.name for column in columns]
+        self._computed_as_dictionary = isinstance(saved, dict)
 
     def __str__(self) -> str:
         """Return a compact, safe summary of the chart.

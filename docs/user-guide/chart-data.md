@@ -99,6 +99,65 @@ them, unless you give the client a reader that keeps text. The last section on t
 shows how.
 ```
 
+## Columns worked out by Datawrapper
+
+Datawrapper can add a column to your data by working out a formula. Every chart class
+takes a list of them as `computed_columns`, and other settings can then use the new
+column by its name:
+
+```python
+chart = dw.LineChart(
+    title="Bikes sold in Germany",
+    data=pd.DataFrame(
+        {
+            "Year": [2024, 2025],
+            "Bike sales": [1_800_000, 1_850_000],
+            "E-bike sales": [2_050_000, 1_990_000],
+        }
+    ),
+    computed_columns=[
+        dw.ComputedColumn(name="All bikes", formula="bike_sales + e_bike_sales"),
+    ],
+    color_category={"All bikes": "#fa8c00"},
+)
+```
+
+You can often do the same in pandas, which is easier to check. A computed column is
+handy when the data changes on its own, such as a chart that reads a live CSV file, or
+when colleagues will edit the numbers in Datawrapper.
+
+In a formula, write column names in lower case, with underscores for spaces and hyphens
+and without other symbols:
+
+| Column name     | In a formula    |
+| --------------- | --------------- |
+| `Bike sales`    | `bike_sales`    |
+| `E-bike sales`  | `e_bike_sales`  |
+| `% Change 2020` | `change_2020`   |
+| `2020`          | `_2020`         |
+| `Tête`          | `tte`           |
+
+- `bike_sales__sum` is the sum of the whole column. `__min`, `__max`, `__mean` and
+  `__median` work the same way.
+- `ROWNUMBER` is the number of the row, starting at 0.
+- One computed column can use another, in any order.
+- An empty formula makes an empty column.
+
+Datawrapper's guide to
+[calculations in added columns](https://www.datawrapper.de/docs/calculations-in-added-columns-and-tooltips)
+lists the functions you can use, such as `IF`, `CONCAT` and `ROUND`.
+
+Datawrapper does the sums when it draws the chart, so the new column is not in
+`chart.data`, and the library cannot check the formula. A mistake, such as a column
+that does not exist, leaves the whole column empty without a message. Look at the chart
+before you publish it.
+
+Two computed columns whose names look the same in a formula, such as `Total` and
+`total!`, raise an error when you save, because Datawrapper would draw only the last one.
+
+Read the columns of a saved chart with `chart.computed_columns`. Change or remove
+entries and call `update()`.
+
 ## Columns without a header
 
 If a column has no header, Datawrapper names it `X.1`, `X.2` and so on, from left

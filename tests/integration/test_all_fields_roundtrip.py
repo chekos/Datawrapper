@@ -25,6 +25,7 @@ import pytest
 from pydantic import BaseModel
 
 from datawrapper import (
+    ComputedColumn,
     MapArrowStyle,
     MapClustering,
     MapClusterTooltip,
@@ -120,6 +121,7 @@ KNOWN_FAILURES = {}
 # Test values for fields where a value made from the type alone would not be
 # meaningful (for example a color, or text that has to look like a list).
 VALUE_OVERRIDES: dict[str, Any] = {
+    "computed_columns": [ComputedColumn(name="Total", formula="b + c")],
     "area_opacity": 0.3,
     "opacity": 0.5,
     "base_color": "#123456",
