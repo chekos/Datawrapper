@@ -4,101 +4,50 @@ A multiple pie chart draws one small pie for each number column of your data, si
 
 ## A simple example
 
-The block below compares how people in two towns travel to work. Each number column (`Hillside` and `Harbor`) becomes its own pie, and the first column names the slices. The "Key settings" below show what else you can change.
+This chart compares the ages of people in three Iowa counties. Each number column becomes its own pie, and each row is one slice. `slice_order` keeps the ages in order, from youngest to oldest.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Age": ["Under 18", "18 to 64", "65 and older"],
+        "Story": [16.0, 70.1, 13.9],
+        "Polk": [23.9, 61.5, 14.5],
+        "Dickinson": [18.6, 51.7, 29.7],
+    }
+)
+
 chart = dw.MultiplePieChart(
-    title="How people get to work",
-    data=pd.DataFrame(
-        {
-            "Mode": ["Car", "Bus", "Bike", "Walk"],
-            "Hillside": [60, 20, 5, 15],
-            "Harbor": [30, 35, 15, 20],
-        }
-    ),
+    title="Dickinson County is older than Story and Polk counties",
+    intro="Percent of residents in each age group, 2024",
+    source_name="U.S. Census Bureau",
+    data=df,
     show_percent=True,
+    slice_order="original",
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="How people get to work" aria-label="Small multiple pie chart" id="datawrapper-chart-3SWcd" src="https://datawrapper.dwcdn.net/3SWcd/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Dickinson County is older than Story and Polk counties" aria-label="Small multiple pie chart" id="datawrapper-chart-3SWcd" src="https://datawrapper.dwcdn.net/3SWcd/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example is drawn from the multiple pies in [Datawrapper's pie and donut chart examples](https://academy.datawrapper.de/article/188-examples-of-datawrapper-pie-donut-charts). It compares how many people in Germany and in Berlin are married, single, divorced or widowed. The pies show percentages, keep the slices in the order of the data (not largest first), use one custom color for each kind of marital status, and make the pies a little larger than the default.
+The gallery has more multiple pie charts, each with its code.
 
-<iframe title="44% of Germans are married, but only 30% of Berliners" aria-label="Small multiple pie chart" id="datawrapper-chart-JOo9F" src="https://datawrapper.dwcdn.net/JOo9F/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="419" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-# People by marital status
-df = pd.DataFrame(
-    {
-        "Marital status": [
-            "Married & civil union",
-            "Single",
-            "Divorced",
-            "Widowed",
-        ],
-        "Germany": [36202000, 35704000, 5692000, 5141000],
-        "Berlin": [1117105, 2072744, 318316, 192412],
-    }
-)
-
-chart = dw.MultiplePieChart(
-    # Chart title
-    title="44% of Germans are married, but only 30% of Berliners",
-    # Data source attribution
-    source_name="Amt für Statistik Berlin-Brandenburg & Destatis, 2024",
-    source_url="https://www.statistik-berlin-brandenburg.de/datenportal/mats-bevoelkerungsstand",
-    # Data from pandas DataFrame
-    data=df,
-    # Show each slice as a percent, in the order of the data
-    show_percent=True,
-    slice_order="original",
-    # A color for each slice, and color the slices by name
-    color_by_column=True,
-    color_category={
-        "Married & civil union": "#4339ca",
-        "Single": "#849baf",
-        "Divorced": "#adc0d0",
-        "Widowed": "#c2d0dc",
-    },
-    # Larger pies, and put the color key above them
-    pie_size=92,
-    color_key_position="top",
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-strip} MultiplePieChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 The first column holds the slice names. Every number column after it draws one pie, and the column name is the label above that pie. If you want more than about five slices in each pie, a stacked bar chart is usually easier to read.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.MultiplePieChart(
-    title="Seats won",
-    data=pd.DataFrame(
-        {
-            "Party": ["Red", "Blue", "Green"],
-            "2020": [48, 41, 11],
-            "2024": [44, 40, 16],
-        }
-    ),
-)
-```
+In the example above, `Age` names the slices, and each county is a pie.
 
 ## Key settings
 
@@ -120,6 +69,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `group_value_label_enabled` | Show a total (or one row's value) above each pie. | `False` |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.MultiplePieChart
