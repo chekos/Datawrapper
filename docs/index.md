@@ -74,9 +74,7 @@ maxdepth: 1
 hidden:
 caption: Advanced usage
 ---
-user-guide/advanced/authentication-and-account.md
-user-guide/advanced/organization.md
-user-guide/advanced/chart-operations.md
+user-guide/advanced/account-and-organization.md
 ```
 
 
