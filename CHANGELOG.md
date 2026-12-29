@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `chart.info` shows where a chart lives (folder, team, workspace), who made it and when, and
+  whether it is published (#1000). It is a `ChartInfo`.
+- `chart.move()` puts a chart in another folder, team or workspace, and `create()` takes
+  `team_id` and `workspace` (#1000).
+- `publish()` takes `wait_for_images` and `call_webhooks`, and `get_publish_status()` shows how
+  far publishing has got (#1000).
 - `live_data_url` on every chart class except the locator map has a chart read its data from a
   web address and keep it up to date, and `refresh_data()` asks Datawrapper to read it now
   (#999). `update()` does not upload `data` for a live chart, so it cannot overwrite newer data.

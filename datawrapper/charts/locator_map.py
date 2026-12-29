@@ -653,7 +653,12 @@ class LocatorMap(BaseChart):
         self._marker_file = MarkerFile.parse(text)
 
     def create(
-        self, access_token: str | None = None, folder_id: int | None = None
+        self,
+        access_token: str | None = None,
+        folder_id: int | None = None,
+        *,
+        team_id: str | None = None,
+        workspace: str | None = None,
     ) -> Self:
         """Create the map, working out a view when it has markers and none.
 
@@ -662,6 +667,8 @@ class LocatorMap(BaseChart):
         Args:
             access_token: Optional Datawrapper API access token.
             folder_id: Optional folder ID to create the map in.
+            team_id: Optional ID of the team that should own the chart.
+            workspace: Optional short name of the workspace to create it in.
 
         Returns:
             Self.
@@ -678,7 +685,12 @@ class LocatorMap(BaseChart):
             self.view = MapView.around(
                 place for marker in self.markers for place in marker.positions()
             )
-        super().create(access_token=access_token, folder_id=folder_id)
+        super().create(
+            access_token=access_token,
+            folder_id=folder_id,
+            team_id=team_id,
+            workspace=workspace,
+        )
         if self.chart_id and self._outline() is not None:
             self._upload_outline(self._get_client(access_token), self.chart_id)
         return self

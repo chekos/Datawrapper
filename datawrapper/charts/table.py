@@ -3179,13 +3179,20 @@ class TableChart(BaseChart):
         return chart
 
     def create(
-        self, access_token: str | None = None, folder_id: int | None = None
+        self,
+        access_token: str | None = None,
+        folder_id: int | None = None,
+        *,
+        team_id: str | None = None,
+        workspace: str | None = None,
     ) -> "TableChart":
         """Create the table in Datawrapper and remember what was saved there.
 
         Args:
             access_token: Optional Datawrapper API access token.
             folder_id: Optional folder ID to create the chart in.
+            team_id: Optional ID of the team that should own the chart.
+            workspace: Optional short name of the workspace to create it in.
 
         Returns:
             Self, to enable method chaining.
@@ -3198,7 +3205,12 @@ class TableChart(BaseChart):
             >>> TableChart(title="Visitors").create()  # doctest: +SKIP
         """
         self._warn_about_mini_charts()
-        super().create(access_token=access_token, folder_id=folder_id)
+        super().create(
+            access_token=access_token,
+            folder_id=folder_id,
+            team_id=team_id,
+            workspace=workspace,
+        )
         self._remember_saved()
         return self
 

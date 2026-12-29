@@ -52,6 +52,7 @@ from .line import AreaFill, Line, LineChart, LineSymbol, LineValueLabel
 from .locator_map import LocatorMap
 from .models import (
     Annotate,
+    ChartInfo,
     ColumnFormat,
     ColumnFormatList,
     ComputedColumn,
@@ -198,6 +199,7 @@ __all__ = (
     "BarOverlay",
     "BaseChart",
     "BulletBarChart",
+    "ChartInfo",
     "ChoroplethMap",
     "ColorStop",
     "ColumnChart",

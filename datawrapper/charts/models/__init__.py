@@ -9,6 +9,7 @@ from .api_sections import (
     Sharing,
     Visualize,
 )
+from .chart_info import ChartInfo
 from .computed_columns import ComputedColumn
 from .mixins import (
     AnnotationsMixin,
@@ -43,6 +44,7 @@ __all__ = [
     "Annotate",
     "AnnotationsMixin",
     "CategoryLabelsOrderMixin",
+    "ChartInfo",
     "ColorByColumnMixin",
     "ColumnFormat",
     "ColumnFormatList",

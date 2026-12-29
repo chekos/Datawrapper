@@ -20,6 +20,51 @@ If the library has no class for a chart's type yet, you get a `BaseChart` and a
 warning. It can still be updated and published, but it has no type-specific settings.
 `dw.BaseChart(chart_type="...")` creates one the same way.
 
+## Where a chart lives
+
+Besides its settings, Datawrapper keeps facts about each chart: its folder, team and
+workspace, who made it and when, and whether it is published. They are in
+`chart.info`, which you can read but not change:
+
+```python
+chart = dw.get_chart("abc12")
+
+info = chart.info
+print(info.folder_id, info.team_id, info.workspace)
+print(info.created_at, info.last_modified_at)
+if info.is_published:
+    print(info.public_url, info.published_at)
+```
+
+- `info` is `None` until the chart object has read or created the chart.
+- Anything Datawrapper did not send is `None`. A `folder_id` of `None` means the top level.
+- It is as of the last request. It does not notice changes made in the editor afterwards.
+- `is_published` goes by `published_at`.
+
+See [`ChartInfo`](api/models.rst) for every field.
+
+## Choosing where a chart goes
+
+`create()` can put a new chart in a folder, a team or a workspace:
+
+```python
+chart.create(folder_id=123)
+chart.create(team_id="my-team")  # the team's ID
+chart.create(workspace="my-desk")  # the workspace's short name
+```
+
+`move()` puts an existing chart somewhere else. `None` means the top level of your own
+archive or of the team's:
+
+```python
+chart.move(456)
+chart.move(None)
+chart.move(789, team_id="other-team")
+```
+
+To find folder, team and workspace IDs, see
+[Account, folders and themes](advanced/account-and-organization.md).
+
 ## Updating a chart
 
 Change what you want and call `update()`:
@@ -62,6 +107,27 @@ chart.publish()
 
 # create() and update() return the chart, so you can chain
 chart.create().publish()
+```
+
+### Publishing options
+
+```python
+# Finish only when the images are published (needs a plan that publishes images)
+chart.publish(wait_for_images=True)
+
+# Do not tell your webhooks and integrations about this publish
+chart.publish(call_webhooks=False)
+```
+
+Left out, both are decided by Datawrapper and your team's settings.
+
+To see how far publishing has got, ask for its status. It returns the steps Datawrapper
+reports as done:
+
+```python
+chart.publish()
+print(chart.get_publish_status())  # the version just published
+print(chart.get_publish_status(version=1))  # an earlier one
 ```
 
 ### Taking a chart offline

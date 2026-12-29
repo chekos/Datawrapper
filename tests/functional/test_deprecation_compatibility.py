@@ -114,7 +114,11 @@ def test_base_chart_methods_do_not_emit_internal_legacy_warnings(method_name):
             return {"ok": True}
 
         mock_method = MagicMock(side_effect=publish_chart_with_warning)
-        with patch.object(Datawrapper, "publish_chart", mock_method):
+        # The answer above does not hold the chart, so publish() reads it again.
+        with (
+            patch.object(Datawrapper, "publish_chart", mock_method),
+            patch.object(Datawrapper, "get", return_value={}),
+        ):
             with warnings.catch_warnings(record=True) as warnings_record:
                 warnings.simplefilter("always")
                 chart.publish()
