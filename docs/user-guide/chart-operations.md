@@ -43,7 +43,7 @@ These narrow the list, and can be combined:
 
 | Argument | Charts listed |
 | --- | --- |
-| `folder_id=123` | In that [folder](advanced/account-and-organization.md#folders) |
+| `folder_id=123` | In that [folder](account-and-organization.md#folders) |
 | `team_id="my-team"` | Belonging to that team |
 | `workspace="my-desk"` | In that workspace (its short name) |
 | `author_id=42` or `author_id="me"` | Made by that user, or by you |
@@ -107,9 +107,9 @@ chart.move(None)
 chart.move(789, team_id="other-team")
 ```
 
-To find, make and tidy folders, see [Folders](advanced/account-and-organization.md#folders).
+To find, make and tidy folders, see [Folders](account-and-organization.md#folders).
 For team and workspace IDs, see
-[Account, folders and themes](advanced/account-and-organization.md).
+[Account, folders and themes](account-and-organization.md).
 
 ## Updating a chart
 
