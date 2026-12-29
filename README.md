@@ -44,7 +44,7 @@ Everything else is in the [documentation](https://datawrapper.readthedocs.io/).
 
 - [Gallery](https://datawrapper.readthedocs.io/en/latest/gallery/index.html): published Datawrapper charts remade with this library, each with its code
 - [Chart type guides](https://datawrapper.readthedocs.io/en/latest/): one page for every chart type, with the data it expects and its main settings
-- [Working with chart objects](https://datawrapper.readthedocs.io/en/latest/user-guide/chart-operations.html): get, update, publish and duplicate charts
+- [Working with charts](https://datawrapper.readthedocs.io/en/latest/user-guide/chart-operations.html): fetch, update, publish, duplicate and delete charts
 - [Exporting charts](https://datawrapper.readthedocs.io/en/latest/user-guide/exporting.html): save PNG, SVG and PDF files
 - [Folders, themes and teams](https://datawrapper.readthedocs.io/en/latest/user-guide/advanced/organization.html) and [your account](https://datawrapper.readthedocs.io/en/latest/user-guide/advanced/authentication-and-account.html)
 - [API reference](https://datawrapper.readthedocs.io/en/latest/user-guide/api/chart-classes.html)

@@ -7,11 +7,11 @@ client (`datawrapper.Datawrapper`).
 
 For the library's internal design conventions (the object-oriented chart API,
 reading and writing patterns, annotation mixins, serializer helpers), see
-`docs/user-guide/design-notes.md`. This file covers repository structure and the
+`docs/agents/design-notes.md`. This file covers repository structure and the
 development/CI workflow instead.
 
 To add a chart type (a new chart class, or new settings on an existing one), follow
-`docs/user-guide/new-chart-types.md`. The `new-chart-type` skill in
+`docs/agents/new-chart-types.md`. The `new-chart-type` skill in
 `.claude/skills/new-chart-type/SKILL.md` is the short version for AI assistants.
 
 Prefer the object-oriented chart API (`BarChart`, `LineChart`, `get_chart`,
@@ -119,7 +119,7 @@ updating those tests.
 - Chart classes are listed once, in `datawrapper/charts/registry.py`. A class added
   there is automatically held to the checks in
   `tests/unit/test_chart_class_contract.py` and `tests/unit/test_ratchets.py`; see
-  "Checks every chart class must pass" in `docs/user-guide/design-notes.md`. Do not
+  "Checks every chart class must pass" in `docs/agents/design-notes.md`. Do not
   copy the list of classes into a test; read it from `tests/registry.py`.
 - When fixing a bug, add a regression test that would fail before the fix.
 

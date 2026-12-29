@@ -293,7 +293,7 @@ Datawrapper itself uses in a chart's settings.
 **What to do:** if you pick such a column by name, as in `chart.data["Unnamed: 0"]`,
 use `chart.data["X.1"]`. A column that really is called `Unnamed: 3` keeps its name.
 
-More in [Working with chart data](chart-data.md#columns-without-a-header).
+More in [Working with charts](chart-operations.md#chart-data).
 
 ### A fetched chart keeps the text of its data
 
@@ -314,7 +314,7 @@ values = pd.to_numeric(chart.data["population"], errors="coerce")
 ```
 
 `Datawrapper.get()` on a data URL is not affected. More in
-[Working with chart data](chart-data.md#the-data-keeps-its-text).
+[Working with charts](chart-operations.md#chart-data).
 
 ### A new chart gets your team's and theme's footer and logo
 
@@ -514,12 +514,12 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
   tells you which charts size themselves, and `export_variants` makes several sizes in
   one call. See [Exporting charts](exporting.md).
 - **Data:** `ChartDataReader` reads chart data, and `Datawrapper` takes an optional
-  `data_reader`. See [Working with chart data](chart-data.md).
+  `data_reader`. See [Working with charts](chart-operations.md#chart-data).
 
 ## For people who add chart types
 
 If you work on the library itself, adding a chart type now has a written procedure and
-automatic checks. Start with [Adding a chart type](new-chart-types.md); the
+automatic checks. Start with Adding a chart type (`docs/agents/new-chart-types.md`); the
 `new-chart-type` skill in `.claude/skills/new-chart-type/SKILL.md` is the short version
 for AI assistants. In short:
 

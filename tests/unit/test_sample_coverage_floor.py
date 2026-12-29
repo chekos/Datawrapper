@@ -30,7 +30,7 @@ spec.loader.exec_module(sample_coverage)
 # folder: (settings modelled at least, settings not modelled at most)
 PINNED = {
     "area": (145, 0),
-    "arrow": (160, 1),  # range-annotations[].isValid: see design-notes.md
+    "arrow": (160, 1),  # range-annotations[].isValid: see docs/agents/design-notes.md
     "bar": (85, 0),
     "bullet_bar": (140, 0),
     # 14 fewer than before: an old map's ``legend`` counts as ``legends``.

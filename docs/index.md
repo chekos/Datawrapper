@@ -21,7 +21,6 @@ caption: Getting started
 ---
 user-guide/quickstart.md
 user-guide/chart-operations.md
-user-guide/chart-data.md
 user-guide/exporting.md
 user-guide/upgrading.md
 ```
@@ -103,7 +102,5 @@ hidden:
 caption: Project
 ---
 user-guide/contributing.md
-user-guide/design-notes.md
-user-guide/new-chart-types.md
 changelog.md
 ```
