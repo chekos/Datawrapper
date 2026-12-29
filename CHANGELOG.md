@@ -47,6 +47,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Reading and updating a table or map keeps unsigned 64-bit IDs intact when the
+  same column also has empty cells.
 - Maps: your own words in the key of a smooth color scale now show, and in the right place (#936).
   Before, they were ignored without `MapColorScale(mode="continuous")`, and without a
   `range_center` the last one was drawn outside the key. A map you load is not changed until you

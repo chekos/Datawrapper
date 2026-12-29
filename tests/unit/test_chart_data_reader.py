@@ -352,3 +352,12 @@ def test_client_get_on_a_chart_with_no_data_returns_an_empty_table():
         df = Datawrapper(access_token="test_token").get("https://example.test/data")
     assert isinstance(df, pd.DataFrame)
     assert df.empty
+
+
+@pytest.mark.parametrize("key", ["-9223372036854775808", "18446744073709551615"])
+def test_exact_reader_keeps_large_integers_next_to_empty_cells(key: str) -> None:
+    text = f"Key,Label\n,missing\n{key},present\n"
+    frame = ChartDataReader(exact=True).read(text)
+
+    assert pd.isna(frame.loc[0, "Key"])
+    assert frame.to_csv(index=False, lineterminator="\n") == text
