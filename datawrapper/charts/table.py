@@ -3238,7 +3238,8 @@ class TableChart(BaseChart):
         client = self._get_client(access_token)
         url = f"{client._CHARTS_URL}/{chart_id}"
         # Both are prepared first, so a mistake raises before anything is sent.
-        data = self.serialize_data()
+        # A live table's data is not uploaded, as in BaseChart.update().
+        data = None if self._live_url() else self.serialize_data()
         self._warn_about_mini_charts()
         read: JsonObject | None = None
         if self._needs_saved_entries() or self._needs_saved_heatmap():

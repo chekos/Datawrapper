@@ -8,6 +8,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `live_data_url` on every chart class except the locator map has a chart read its data from a
+  web address and keep it up to date, and `refresh_data()` asks Datawrapper to read it now
+  (#999). `update()` does not upload `data` for a live chart, so it cannot overwrite newer data.
+  A chart already set up this way through `transformations` is treated the same.
+- `unpublish()` takes a chart offline, `dw.restore_chart()` brings a deleted chart back from the
+  trash, and `delete(permanent=True)` skips the trash (#999).
+
 - `computed_columns` on every chart class adds columns that Datawrapper works out with a formula,
   such as `dw.ComputedColumn(name="Total", formula="bike_sales + e_bike_sales")` (#936). Two names
   that Datawrapper cannot tell apart raise an error when you save, because it would draw only one.

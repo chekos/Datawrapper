@@ -122,7 +122,8 @@ def build_chart(
     client.get.side_effect = lambda url: csv if url.endswith("/data") else metadata
     client._get_text.return_value = csv
     with patch("datawrapper.charts.base.Datawrapper", return_value=client):
-        return chart_class.get("abc12", access_token="test-token")
+        # The sample's own ID, which a live chart's saved address contains.
+        return chart_class.get(metadata.get("id", "abc12"), access_token="test-token")
 
 
 def _normalize(value: Any) -> Any:
@@ -279,6 +280,40 @@ def fold_map_spellings(value: Any) -> Any:
     return {**value, "metadata": {**value["metadata"], "visualize": converted}}
 
 
+def with_live_address(value: dict[str, Any]) -> dict[str, Any]:
+    """Fill in the address a live chart without Datawrapper's servers should hold.
+
+    Datawrapper's guide asks for the source address at the top of such a chart,
+    but some exports hold ``null`` there. Filling it in on the original means a
+    save has to write exactly that address.
+
+    Args:
+        value: A chart's API metadata. It is not changed.
+
+    Returns:
+        A copy with ``externalData`` filled in, or ``value`` itself when the chart
+        is not such a chart or already has an address.
+
+    Example:
+        >>> data = {
+        ...     "upload-method": "external-data",
+        ...     "external-data": "u",
+        ...     "use-datawrapper-cdn": False,
+        ... }
+        >>> with_live_address({"metadata": {"data": data}})["externalData"]
+        'u'
+    """
+    data = value.get("metadata", {}).get("data", {})
+    if (
+        value.get("externalData")
+        or data.get("upload-method") != "external-data"
+        or data.get("use-datawrapper-cdn", True)
+        or not data.get("external-data")
+    ):
+        return value
+    return {**value, "externalData": data["external-data"]}
+
+
 def flatten(value: Any, prefix: str = "") -> dict[str, Any]:
     """Flatten nested data into ``{"a.b.c": leaf}``, ignoring empty containers.
 
@@ -412,8 +447,11 @@ def round_trip(chart_class: type[BaseChart], chart_dir: str, name: str) -> Round
     metadata, csv = load_sample(chart_dir, name)
     chart = build_chart(chart_class, metadata, csv)
     saved = chart.serialize_model()
-    saved_again = build_chart(chart_class, saved, csv).serialize_model()
-    return RoundTrip(chart_class, metadata, chart, saved, saved_again)
+    # What is written has no ID, so the chart keeps its own for the second read.
+    again = {**saved, "id": chart.chart_id}
+    saved_again = build_chart(chart_class, again, csv).serialize_model()
+    original = with_live_address(metadata)
+    return RoundTrip(chart_class, original, chart, saved, saved_again)
 
 
 _modeled_cache: dict[str, set[str]] = {}

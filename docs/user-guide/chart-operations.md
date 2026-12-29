@@ -1,7 +1,7 @@
 # Working with charts
 
 Every chart class (`BarChart`, `LineChart` and the rest) can create, fetch, update,
-publish and delete its own chart. The [quickstart](quickstart.md) shows the first
+publish, unpublish and delete its own chart. The [quickstart](quickstart.md) shows the first
 steps. This page covers the rest.
 
 ## Getting a chart
@@ -64,10 +64,68 @@ chart.publish()
 chart.create().publish()
 ```
 
-## Duplicating, forking and deleting
+### Taking a chart offline
 
-`duplicate()` and `fork()` each return a new chart object with its own ID. `delete()`
-removes the chart for good.
+`unpublish()` takes a published chart offline. The chart stays in your account, and you
+can publish it again.
+
+```python
+chart.unpublish()
+```
+
+## Live data
+
+A chart can read a data file from the web and keep itself up to date after it is
+published. Give it the file's address in `live_data_url`:
+
+```python
+chart = dw.LineChart(
+    title="Visitors",
+    data=data,  # optional: a starting copy
+    live_data_url="https://example.com/visitors.csv",
+)
+chart.create().publish()
+```
+
+The library sends everything Datawrapper needs, which is described in its
+[guide to external data](https://www.datawrapper.de/developer/connecting-to-external-data-sources).
+
+- By default readers get the data through Datawrapper's servers, which can handle many
+  more readers than most websites. After you publish, Datawrapper reads your file every
+  minute for the first day, then every hour. **It stops after 30 days.** Publish again to
+  start over.
+- To have the chart read your address directly, add
+  `transformations={"use_datawrapper_cdn": False}`. The address must start with `https`,
+  and its server must let other websites read the file (called CORS). Datawrapper's
+  [guide to live updates](https://www.datawrapper.de/docs/live-updating-options)
+  explains both choices.
+- Publishing also reads the file, so you do not need `refresh_data()` first.
+- When Datawrapper's servers are used, `create()` sends a second small request, because
+  the address of the served file contains the new chart's ID. If that request fails, the
+  chart already exists and `chart.chart_id` is set. Call `chart.update()` to send it again.
+- `update()` does **not** upload `chart.data` for a live chart. The copy in your program
+  could be older than what Datawrapper has read since, and would overwrite it.
+- To have Datawrapper read the file now, and to get the result in `chart.data`, call
+  `chart.refresh_data()`.
+- A [locator map](charts/locator-maps.md) has markers instead of a table, so it cannot
+  use live data. Saving one with `live_data_url` raises a `ValueError`.
+
+To stop reading the file, empty the address and save. From then on `update()` uploads
+`chart.data` again, so fetch the latest copy first if you want to keep it:
+
+```python
+chart.refresh_data()
+chart.live_data_url = ""
+chart.update()
+```
+
+You can also set live data through `transformations`, with
+`upload_method="external-data"` and `external_data="https://..."`. If both are given, a
+change to `live_data_url` wins.
+
+## Duplicating and forking
+
+`duplicate()` and `fork()` each return a new chart object with its own ID.
 
 ```python
 copy = chart.duplicate()
@@ -75,8 +133,25 @@ copy.title = "Copy of the chart"
 copy.update()
 
 forked = chart.fork()
+```
 
+## Deleting and restoring
+
+`delete()` moves the chart to Datawrapper's trash, where it stays for 30 days. Until
+then, `restore_chart()` brings it back:
+
+```python
+chart_id = chart.chart_id
 chart.delete()
+
+chart = dw.restore_chart(chart_id)
+```
+
+Keep the ID before you delete, because `delete()` clears `chart.chart_id`. To skip the
+trash and remove the chart at once, so that it cannot be restored:
+
+```python
+chart.delete(permanent=True)
 ```
 
 ## Links and embed code
