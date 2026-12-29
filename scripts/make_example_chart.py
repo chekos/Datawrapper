@@ -19,7 +19,9 @@ Usage::
 
 It makes ONE real, published chart that stays in the account (by
 convention, one per docs page; it is not titled "(safe to delete)"). With ``--reuse-id``
-it updates that chart instead of making a new one, which spends no new chart.
+it updates that chart instead of making a new one, which spends no new chart. The
+chart's old settings are cleared, so it comes out as a new one would, and saved in a
+"backups" folder beside the picture.
 
 This needs a Datawrapper token and uses API credits (one chart).
 It never runs in CI. The rules in ``scripts/live_harness.py`` apply: the token is never
@@ -48,6 +50,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import live_harness  # noqa: E402
+import publish_gallery  # noqa: E402
 
 from datawrapper.charts.base import BaseChart  # noqa: E402
 from datawrapper.exceptions import FailedRequestError  # noqa: E402
@@ -155,8 +158,8 @@ def extract_example(text: str, heading: str) -> str:
 def prepare_code(code: str, *, reuse_id: str | None) -> str:
     r"""Change the example's ``chart.create()`` call for the kind of run.
 
-    A normal run leaves the code as it is. With a chart id to reuse, the call becomes
-    an update of that chart.
+    A normal run leaves the code as it is. With a chart id to reuse, the call is taken
+    out, so the code only builds the chart and :func:`make_simple` saves it.
 
     Args:
         code: The example's Python source.
@@ -170,16 +173,14 @@ def prepare_code(code: str, *, reuse_id: str | None) -> str:
 
     Example:
         >>> prepare_code("chart.create()", reuse_id="abc12")
-        "chart.chart_id = 'abc12'\nchart.update()"
+        ''
         >>> prepare_code("chart.create()", reuse_id=None)
         'chart.create()'
     """
     if code.count(CREATE_CALL) != 1:
         raise ExampleError(f"The example must call {CREATE_CALL} exactly once.")
     if reuse_id:
-        return code.replace(
-            CREATE_CALL, f"chart.chart_id = {reuse_id!r}\nchart.update()"
-        )
+        return code.replace(CREATE_CALL, "")
     return code
 
 
@@ -338,6 +339,9 @@ def make_simple(
     namespace: dict[str, object] = {}
     try:
         chart = run_code(code, namespace)
+        if reuse_id:
+            before = publish_gallery.back_up(live, reuse_id, png_dir / "backups")
+            publish_gallery.replace_chart(chart, reuse_id, before)
         chart.publish()
     except Exception:
         made = namespace.get("chart")

@@ -141,10 +141,11 @@ def replace_chart(chart: BaseChart, chart_id: str, metadata: dict[str, object]) 
         before["data"] = {
             name: data[name] for name in ("column-format", "changes") if data.get(name)
         }
-    chart.chart_id = chart_id
     # Clear what the live chart has and the example does not. This is worked out here
-    # because a table object only knows what it saved itself.
+    # because a table object only knows what it saved itself. The id is set afterwards,
+    # because a map without one saves its key column as text, as a new map does.
     new = chart.serialize_model()
+    chart.chart_id = chart_id
     gone = SavedSettings(chart_id, before).removed_from(new["metadata"], {})
     SavedSettings.send_as_null(new["metadata"], gone)
     with warnings.catch_warnings():

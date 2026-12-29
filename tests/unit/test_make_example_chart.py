@@ -121,6 +121,51 @@ class TestSimpleExample:
         assert fake.count("POST") > before  # publish again
         assert list(fake.charts) == ["c0001"]
 
+    def test_reuse_id_clears_the_settings_the_chart_had_before(
+        self, checkout, tmp_path, fake
+    ):
+        run(checkout, tmp_path, fake)
+        fresh = dict(fake.charts["c0001"]["visualize"])
+        fake.charts["c0001"]["visualize"]["mapView"] = "crop"
+        fake.charts["c0001"]["axes"]["old"] = "Gone"
+        assert run(checkout, tmp_path, fake, "--reuse-id", "c0001") == 0
+        after = fake.charts["c0001"]
+        # Datawrapper drops a setting that is sent as null.
+        assert after["visualize"] == {**fresh, "mapView": None}
+        assert after["axes"]["old"] is None
+        assert (tmp_path / "pngs" / "backups" / "c0001.json").exists()
+
+    def test_reuse_id_saves_a_map_key_column_as_text_like_a_new_map(
+        self, checkout, tmp_path, fake
+    ):
+        page = checkout / "docs" / "user-guide" / "charts" / "tiny-map.md"
+        page.write_text(
+            """## A simple example
+
+```python
+import pandas as pd
+import datawrapper as dw
+
+chart = dw.ChoroplethMap(
+    title="Tiny map",
+    data=pd.DataFrame({"FIPS": [19001], "Rate": [1]}),
+    basemap="iowa-counties",
+    key_column="FIPS",
+    value_column="Rate",
+)
+chart.create()
+```
+"""
+        )
+        options = ["--checkout", str(checkout), "--png-dir", str(tmp_path), "--yes"]
+        for extra in ([], ["--reuse-id", "c0001"]):
+            code = make_example_chart.main(
+                ["tiny-map", *options, *extra], transport=fake
+            )
+            assert code == 0
+            formats = fake.charts["c0001"]["data"].pop("column-format")
+            assert formats["FIPS"] == {"type": "text"}
+
     def test_the_token_is_never_printed(self, checkout, tmp_path, fake, capsys):
         run(checkout, tmp_path, fake)
         captured = capsys.readouterr()
