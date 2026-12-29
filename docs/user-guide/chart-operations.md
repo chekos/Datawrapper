@@ -116,9 +116,20 @@ Other things to know:
 `ChartDataReader`, the class that does the reading, is in the
 [API reference](api/chart-data.rst).
 
-## Chart types without a class
+## Older client methods
 
-The older `Datawrapper` client methods (`create_chart()`, `update_chart()`,
-`add_data()` and `publish_chart()`) are deprecated for every type that has a chart
-class. They remain for Datawrapper types the library does not model yet. See the
+The `Datawrapper` client's chart methods are deprecated for every type that has a chart
+class, and warn with a `DeprecationWarning` that names the replacement. They remain for
+Datawrapper types the library does not model yet. See the
 [API reference](api/main-client.rst).
+
+| Older client method | Use instead |
+| --- | --- |
+| `create_chart()` | `chart.create()` |
+| `update_chart()` | `chart.update()` |
+| `publish_chart()` | `chart.publish()` |
+| `delete_chart()` | `chart.delete()` |
+| `copy_chart()` | `chart.duplicate()` |
+| `fork_chart()` | `chart.fork()` |
+| `add_data()` | Pass `data=` to the chart, or set `chart.data` |
+| `get_chart()` | `datawrapper.get_chart()`, which returns the right chart class |
