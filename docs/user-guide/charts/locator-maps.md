@@ -246,8 +246,8 @@ load keeps the `kind` and `bounds` it has, and its outline file is left alone.
   Changing the middle or the zoom of a loaded map drops its `fit` setting, which
   would otherwise win over them. A new map with markers and no view gets one that
   shows them all. A map with neither shows the whole world.
-- `style` is `"dw-light"`, `"dw-earth"`, `"dw-white"` (gray) or `"dw-white-invert"`
-  (dark).
+- `style` is `"dw-light"`, `"dw-earth"`, `"dw-white"` (gray), `"dw-white-invert"`
+  (dark), or the name of a style in your own theme.
 - `projection` is `"mercator"` (flat) or `"globe"`.
 - `layers` is a `MapLayers` that turns `roads`, `water`, `green`, `urban`, `building`,
   `building3d`, `glaciers`, `mountains`, `boundary_country` and `boundary_state` on

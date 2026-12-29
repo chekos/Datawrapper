@@ -55,6 +55,8 @@ class ValueLabelAlignment(str, Enum):
     Attributes:
         LEFT: Labels aligned to the left
         RIGHT: Labels aligned to the right
+        DIVERGING: Labels at the left end of every bar. LEFT does the same, except
+            that it puts the label of a bar below zero next to the zero line
 
     Examples:
         >>> from datawrapper.charts import BarChart, ValueLabelAlignment
@@ -65,6 +67,7 @@ class ValueLabelAlignment(str, Enum):
 
     LEFT = "left"
     RIGHT = "right"
+    DIVERGING = "diverging"
 
 
 class ValueLabelMode(str, Enum):

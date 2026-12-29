@@ -32,6 +32,11 @@ trip". A chart loaded from Datawrapper writes back every field it was given, inc
 ones the class has no field for. Fields the schema ties to other chart types (for example
 ``showInAllPlots`` outside multiple-plot charts) are not reported.
 
+It then tries every value the schema names, one at a time: each allowed word, on and off,
+and each type a setting may have. A value the class refuses is printed as ``refused``. It
+means a chart that uses it does not load. ``VALUE_NOTES`` lists the few that cannot be
+tried fairly.
+
 Lists and objects are probed all the way down. The made-up value fills every field the
 schema describes, with one item in each list and one entry in each free-form map, and
 the result is compared field by field.
@@ -42,7 +47,8 @@ them.
 
 Things we looked at and decided to leave as they are live in ``DECIDED`` below, each with
 a one-line reason. The report shows them in a separate "kept on purpose" section, so
-everything else in the report is still undecided.
+everything else in the report is still undecided. A line there that is no longer needed
+is reported as out of date.
 
 Usage::
 
@@ -61,6 +67,7 @@ import argparse
 import json
 import sys
 import warnings
+from collections.abc import Iterator
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -131,9 +138,16 @@ SAME_MEANING: dict[str, dict[str, Json]] = {"grid-lines": {"show": True}}
 STORED_BY_SAMPLES = (
     "Datawrapper's own samples store it; the schema leaves it out (#832)"
 )
-NO_SAMPLE_STORES_IT = "no sample stores it, so by the evidence rule it is not modelled"
 NO_ANNOTATION_COLUMN = (
-    "no sample stores it; only SplitBarChart models annotation column"
+    "drawing it locally showed no effect; these charts draw all bars in one plot"
+)
+REPEATED_ANNOTATION = "drawing it locally showed no effect on a chart with groups"
+OVERLAY_ID = (
+    "a made-up name for the overlay; it is not drawn, and a loaded chart keeps it"
+)
+FIRST_STOP = (
+    "custom_stops holds the stops between the colors; the first item is the start of "
+    "the scale, often blank, and a loaded chart keeps it"
 )
 NO_EFFECT_ON_TABLE = "drawing it locally showed no effect on a table (#747)"
 DECIDED: dict[tuple[str, str], str] = (
@@ -191,61 +205,41 @@ DECIDED: dict[tuple[str, str], str] = (
         ): "live check: no effect; kept per maintainer decision",
         ("DualAxisChart", "y-grid-label-align"): STORED_BY_SAMPLES,
         ("WaterfallChart", "highlighted-series"): STORED_BY_SAMPLES,
-        ("ChoroplethMap", "colorscale.customStops[0]"): (
-            "the first item is always saved blank; MapColorScale.custom_stops "
-            "holds the rest"
-        ),
-        ("SymbolMap", "colorscale.customStops[0]"): (
-            "the first item is always saved blank; MapColorScale.custom_stops "
-            "holds the rest"
-        ),
-        ("TableChart", "heatmap.palette"): NO_EFFECT_ON_TABLE,
+        ("ChoroplethMap", "colorscale.customStops[0]"): FIRST_STOP,
+        ("SymbolMap", "colorscale.customStops[0]"): FIRST_STOP,
         ("TableChart", "heatmap.map.probe-key"): NO_EFFECT_ON_TABLE,
         ("TableChart", "heatmap.categoryOrder[0]"): NO_EFFECT_ON_TABLE,
         ("TableChart", "heatmap.categoryLabels.probe-key"): NO_EFFECT_ON_TABLE,
-        ("TableChart", "legend.interactive"): NO_EFFECT_ON_TABLE,
         ("TableChart", "legend.labelFormat"): (
             "drawing it locally showed it formats the labels; the schema leaves it out"
         ),
-        ("TableChart", "heatmap.customStops[0]"): (
-            "the first item is always saved blank; TableHeatmap.custom_stops "
-            "holds the rest"
-        ),
+        ("TableChart", "heatmap.customStops[0]"): FIRST_STOP,
         ("TableChart", "columns.probe-key.sparkline.colorNeg"): (
             "the probe is a line chart; only a column mini chart has it "
             "(MiniColumn.negative_color)"
         ),
         ("ArrowChart", "text-annotations[0].showInAllPlots"): "live check: no effect",
-        (
-            "DotPlot",
-            "text-annotations[0].showInAllPlots",
-        ): "live check on ArrowChart: no effect",
-        (
-            "RangePlot",
-            "text-annotations[0].showInAllPlots",
-        ): "live check on ArrowChart: no effect",
+        ("DotPlot", "text-annotations[0].showInAllPlots"): REPEATED_ANNOTATION,
+        ("RangePlot", "text-annotations[0].showInAllPlots"): REPEATED_ANNOTATION,
+        ("ColumnChart", "overlays[0].id"): OVERLAY_ID,
+        ("MultipleColumnChart", "overlays[0].id"): OVERLAY_ID,
         (
             "ColumnChart",
-            "sort-by",
-        ): "live check: first and last draw the same picture (#828)",
-        ("LocatorMap", "style"): (
-            "the schema lists no values, so the made-up one is refused; the field takes "
-            "dw-light, dw-earth, dw-white and dw-white-invert, which Datawrapper draws "
-            "(the schema's description says dw-gray, which draws the light style)"
+            "valueLabels.preventOverlap",
+        ): "live and local checks: no effect",
+        (
+            "ScatterPlot",
+            "color-category.palette[0]",
+        ): "drawing it locally showed no effect",
+        ("LineChart", "lines.probe-key.color"): (
+            "Line.color sets it; it is saved in color-category, which draws the same"
         ),
-        ("ColumnChart", "overlays[0].id"): NO_SAMPLE_STORES_IT,
-        ("MultipleColumnChart", "overlays[0].id"): NO_SAMPLE_STORES_IT,
-        ("ColumnChart", "valueLabels.preventOverlap"): "live check: no effect",
-        ("WaterfallChart", "valueLabels.format"): NO_SAMPLE_STORES_IT,
-        ("WaterfallChart", "valueLabelsDifferences.format"): NO_SAMPLE_STORES_IT,
-        ("MultipleLineChart", "sort.series"): NO_SAMPLE_STORES_IT,
-        ("ScatterPlot", "color-category.palette[0]"): NO_SAMPLE_STORES_IT,
-        ("LineChart", "lines.probe-key.color"): NO_SAMPLE_STORES_IT,
         ("LineChart", "lines.probe-key.symbols.onRepeatedLines"): (
-            "only used on multiple line charts, and no sample stores it"
+            "the schema says only multiple line charts use it"
         ),
         ("LineChart", "labelMargin.autoMobile"): (
-            "only changes the mobile layout, which a picture cannot show; a loaded chart keeps it"
+            "drawing it locally at 320 and 400 pixels wide showed no effect; a loaded "
+            "chart keeps it"
         ),
         ("StackedColumnChart", "category"): (
             "written from category_labels_position together with categoryLabels.position (#829)"
@@ -264,8 +258,28 @@ DECIDED: dict[tuple[str, str], str] = (
     }
 )
 
+# Values the sweep in ``DriftChecker.check_values`` cannot try fairly, and why. The key is
+# the setting as the report prints it.
+NEEDS_NUMBER_TEXT = "text that is not a number has no meaning here"
+VALUE_NOTES: dict[str, str] = {
+    "legend.labels": "custom labels need a stepped heatmap, which the probe is not",
+    "legends.color.labels": "custom labels need a stepped scale, which the probe is not",
+    "miniMap.type": "a region inset needs a cropped or zoomable map",
+    "symbol-shape": "arrows need a size column",
+    "labels.type": "the probe has place labels, so it cannot be a column label map",
+    "columns.probe-key.customBarColorBy": "a column name, so a number is not one",
+    **{
+        f"{scale}.{end}": NEEDS_NUMBER_TEXT
+        for scale in ("colorscale", "heatmap")
+        for end in ("rangeMin", "rangeCenter", "rangeMax")
+    },
+}
+
 PROBE_KEY = "probe-key"
 PROBE_TEXT = "probe-value"
+
+# The way to a field inside a setting: names, and 0 for a list item.
+Path_ = tuple[str | int, ...]
 
 # Any value JSON can hold.
 Json = dict[str, Any] | list[Any] | str | int | float | bool | None
@@ -417,6 +431,114 @@ def _build(spec: Json) -> Json | _Nothing:
         return NOTHING
     # No type at all means anything goes.
     return PROBE_TEXT
+
+
+def every_value(spec: Json, path: Path_ = ()) -> Iterator[tuple[Path_, Json]]:
+    """List every single value the schema names for a setting.
+
+    That is each allowed word, both ``true`` and ``false``, and one value for each type
+    a setting may have, such as a color saved as text or as a number.
+
+    Args:
+        spec: The setting's entry in the schema.
+        path: Where the entry is inside the setting. A list item is ``0``.
+
+    Yields:
+        The path of a field inside the setting, and a value for it.
+
+    Example:
+        >>> list(every_value({"properties": {"by": {"enum": ["start", "end"]}}}))
+        [(('by',), 'start'), (('by',), 'end')]
+        >>> list(every_value({"anyOf": [{"type": "string"}, {"type": "number"}]}))
+        [((), 'probe-value'), ((), 1)]
+    """
+    if not isinstance(spec, dict):
+        return
+    for option in spec.get("anyOf", []) + spec.get("oneOf", []):
+        plain = option.get("type") in ("string", "number", "integer")
+        if plain and "enum" not in option:
+            value = _build(option)
+            if value is not NOTHING:
+                yield path, value
+        yield from every_value(option, path)
+    for value in spec.get("enum", []):
+        yield path, value
+    if spec.get("type") == "boolean":
+        yield path, True
+        yield path, False
+    for name, sub in (spec.get("properties") or {}).items():
+        yield from every_value(sub, (*path, name))
+    if isinstance(spec.get("items"), dict):
+        yield from every_value(spec["items"], (*path, 0))
+    extra = spec.get("additionalProperties")
+    if isinstance(extra, dict) and not spec.get("properties"):
+        yield from every_value(extra, (*path, PROBE_KEY))
+
+
+def value_at(value: Json, path: Path_) -> Json | _Nothing:
+    """Read one field inside a setting.
+
+    Args:
+        value: The setting.
+        path: The field's path.
+
+    Returns:
+        The field's value, or ``NOTHING`` when it is not there.
+
+    Example:
+        >>> value_at({"a": [{"b": 1}]}, ("a", 0, "b"))
+        1
+    """
+    for step in path:
+        if isinstance(value, dict) and step in value:
+            value = value[step]
+        elif isinstance(value, list) and step == 0 and value:
+            value = value[0]
+        else:
+            return NOTHING
+    return value
+
+
+def with_value(base: Json, path: Path_, value: Json) -> Json:
+    """Copy a setting with one field changed.
+
+    Args:
+        base: The setting to copy.
+        path: The field's path. Parts that are not there yet are made.
+        value: The new value.
+
+    Returns:
+        The changed copy.
+
+    Example:
+        >>> with_value({"a": 1}, ("b", 0), "x")
+        {'a': 1, 'b': ['x']}
+    """
+    if not path:
+        return value
+    step, rest = path[0], path[1:]
+    inner = value_at(base, (step,))
+    changed = with_value(None if inner is NOTHING else inner, rest, value)
+    if step == 0:
+        return [changed, *(base[1:] if isinstance(base, list) else [])]
+    return {**(base if isinstance(base, dict) else {}), step: changed}
+
+
+def path_text(key: str, path: Path_) -> str:
+    """Write a path the way the report prints it.
+
+    Args:
+        key: The setting's name.
+        path: The path inside it.
+
+    Returns:
+        The path as text.
+
+    Example:
+        >>> path_text("overlays", (0, "color"))
+        'overlays[0].color'
+    """
+    return key + "".join("[0]" if step == 0 else f".{step}" for step in path)
 
 
 def _build_number(spec: dict[str, Any], kind: str) -> Json | _Nothing:
@@ -641,6 +763,8 @@ class ChartReport:
         unknown: Undecided settings the class writes that the schema does not list.
         decided: Things left out of the lists above because ``DECIDED`` covers them,
             each with its reason.
+        bad_values: Values Datawrapper allows that the class refuses or loses.
+        out_of_date: Paths in ``DECIDED`` that no longer need to be there.
     """
 
     type_id: str
@@ -648,6 +772,8 @@ class ChartReport:
     results: list[SettingResult] = field(default_factory=list)
     unknown: list[str] = field(default_factory=list)
     decided: dict[str, str] = field(default_factory=dict)
+    bad_values: list[str] = field(default_factory=list)
+    out_of_date: list[str] = field(default_factory=list)
 
     def keys_in(self, group: str) -> list[str]:
         """Names of the settings in one group.
@@ -747,7 +873,78 @@ class DriftChecker:
             for path in sorted(unknown | self.decided)
             if (reason := self._decision(path))
         }
+        report.bad_values = self.check_values(specs)
+        report.out_of_date = sorted(
+            path
+            for name, path in DECIDED
+            if name == self.chart_class.__name__ and path not in report.decided
+        )
         return report
+
+    def check_values(self, specs: dict[str, Any]) -> list[str]:
+        """Try every value the schema names, one at a time.
+
+        ``check`` tries one made-up value for each setting. A class can pass that and
+        still refuse another value Datawrapper allows, so a chart that uses it would not
+        load.
+
+        Args:
+            specs: The schema's ``visualize`` settings.
+
+        Returns:
+            One line for each value the class refuses or does not write back.
+        """
+        found: list[str] = []
+        for key, spec in specs.items():
+            if str(spec.get("description", "")).startswith("Deprecated"):
+                continue
+            usable, base = probe_value(spec)
+            for path, value in every_value(spec):
+                where = path_text(key, path)
+                inside = where[len(key) :].lstrip(".")
+                if (
+                    where in VALUE_NOTES
+                    or self._decision(where)
+                    or self._not_expected(key, inside)
+                ):
+                    continue
+                problem = self._try_value(key, base if usable else None, path, value)
+                if problem:
+                    found.append(f"{where} {json.dumps(value)}: {problem}")
+        return list(dict.fromkeys(found))
+
+    def _try_value(self, key: str, base: Json, path: Path_, value: Json) -> str | None:
+        """Load a chart with one value and see whether it is written back.
+
+        Args:
+            key: The setting's name.
+            base: The setting's other made-up values.
+            path: The field to change.
+            value: The value to try.
+
+        Returns:
+            What went wrong, or ``None``.
+        """
+        name = self.chart_class.__name__
+        entry = PROBE_ENTRY_NAMES.get((name, key), PROBE_KEY)
+        path = tuple(entry if step == PROBE_KEY else step for step in path)
+        # The value goes in last, so a better probe does not replace it.
+        sent = with_value(adjust_probe(name, key, base), path, value)
+        try:
+            written = self.written({key: sent}, PROBE_AXES.get((name, key)))
+        except Exception as error:  # noqa: BLE001 - report, never stop the sweep
+            return f"refused ({type(error).__name__})"
+        got = value_at(written.get(key, NOTHING), path)
+        # A setting that is off may be left out
+        if got is NOTHING and value is False:
+            return None
+        if key in SAME_MEANING:
+            same = SAME_MEANING[key]
+            got = same.get(got, got) if isinstance(got, str) else got
+            value = same.get(value, value) if isinstance(value, str) else value
+        if got == value and isinstance(got, bool) == isinstance(value, bool):
+            return None
+        return "dropped" if got is NOTHING else f"came back as {json.dumps(got)}"
 
     def _not_expected(self, key: str, path: str) -> bool:
         """True for a field this class is right to leave out.
@@ -882,6 +1079,10 @@ def print_reports(
                 print(f"        {result.key} lost: {', '.join(result.lost)}")
             if verbose and result.altered:
                 print(f"        {result.key} changed: {', '.join(result.altered)}")
+        for line in report.bad_values:
+            print(f"    value {line}")
+        if report.out_of_date:
+            print(f"    out of date in DECIDED: {', '.join(report.out_of_date)}")
         if report.unknown:
             print(f"    unknown to Datawrapper: {', '.join(report.unknown)}")
     if uncovered:
@@ -902,7 +1103,8 @@ def main(argv: list[str] | None = None) -> int:
         argv: Command line words, without the program name.
 
     Returns:
-        0 normally. With ``--fail-on-missing``, 1 if any setting is missing or partial.
+        0 normally. With ``--fail-on-missing``, 1 if any setting is missing or partial,
+        or any allowed value is refused or lost.
     """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--schema", help="a saved schema.json instead of downloading")
@@ -915,13 +1117,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--fail-on-missing",
         action="store_true",
-        help="exit 1 if any setting is missing or partly missing",
+        help="exit 1 if any setting or allowed value is missing, or partly missing",
     )
     args = parser.parse_args(argv)
     reports, uncovered = build_reports(load_schema(args.schema), args.only_type)
     print_reports(reports, uncovered, verbose=args.verbose)
     if args.fail_on_missing and any(
-        report.keys_in(MISSING) or report.keys_in(PARTIAL) for report in reports
+        report.keys_in(MISSING) or report.keys_in(PARTIAL) or report.bad_values
+        for report in reports
     ):
         return 1
     return 0

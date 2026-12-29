@@ -61,7 +61,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `highlighted_series` | Rows to highlight, as a list of row labels. The others are faded. | none |
 | `show_value_labels` | Show the value labels. `value_label_visibility` can be `"always"` or `"hover"`. | `True` |
 | `value_label_format` | How the value labels are formatted, such as `"0%"`. | `"0,0.[00]"` |
-| `value_label_alignment` | Align the value labels to the `"left"` or `"right"`. | `"left"` |
+| `value_label_alignment` | Align the value labels to the `"left"` or `"right"`. `"diverging"` puts each one at the left end of its bar, also below zero. | `"left"` |
 | `thick_bars` | Draw thicker bars. | `False` |
 | `rules` | Draw rules between the clusters. | `False` |
 | `background` | Fill the space each bar could reach with a light color. | `False` |

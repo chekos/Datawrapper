@@ -4,6 +4,7 @@ from pydantic import ConfigDict, Field
 
 from .base import BaseChart, JsonObject
 from .enums import NumberFormat
+from .models.colors import ColorValue, read_color
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
 from .serializers import ColorCategory
 
@@ -89,10 +90,10 @@ class ElectionDonutChart(BaseChart):
     )
 
     #: The color of the slice that holds the grouped rest (not written unless set)
-    group_color: str | None = Field(
+    group_color: ColorValue | None = Field(
         default=None,
         alias="group-color",
-        description="The color of the slice that holds the grouped rest, as a hex color. Drawn only when the party colors are on (color_category with color_by_column on). Not saved unless set.",
+        description="The color of the slice that holds the grouped rest, as a hex color or a palette number. Drawn only when the party colors are on (color_category with color_by_column on). Not saved unless set.",
     )
 
     #: The format of the numbers (use NumberFormat enum or custom format strings)
@@ -170,7 +171,7 @@ class ElectionDonutChart(BaseChart):
     )
 
     #: A mapping of party names to colors
-    color_category: dict[str, str] = Field(
+    color_category: dict[str, str | int] = Field(
         default_factory=dict,
         alias="color-category",
         description="A mapping of party names to colors",
@@ -337,7 +338,7 @@ class ElectionDonutChart(BaseChart):
                     "sort_values": visualize.get_bool("sort-values"),
                     "group_after": group.get_int("num_slices"),
                     "group_label": group.get_str("text"),
-                    "group_color": group.get_str("color"),
+                    "group_color": read_color(group, "color"),
                     "donut_shape": visualize.get_str("donut-shape"),
                     "color_by_column": visualize.get_bool("color-by-column"),
                     "majority_line_enabled": majority_line.get_bool("enabled"),

@@ -3,13 +3,14 @@ from typing import ClassVar, Literal
 from pydantic import ConfigDict, Field, field_validator
 
 from .base import BaseChart, JsonObject
-from .enums import GridDisplay
+from .enums import GridDisplay, NumberFormat
 from .models import (
     CustomRangeMixin,
     CustomTicksMixin,
     GridDisplayMixin,
     GridFormatMixin,
 )
+from .models.colors import ColorValue, read_color
 from .models.mixins import StoredConnectorAnnotationsMixin
 from .models.settings import (
     InitData,
@@ -159,21 +160,21 @@ class WaterfallChart(
     )
 
     #: The color of the total columns
-    color_total: str | None = Field(
+    color_total: ColorValue | None = Field(
         default=None,
         alias="colorTotal",
         description="The color of the total columns. Not saved unless set.",
     )
 
     #: The color of the columns that go up
-    color_positive: str | None = Field(
+    color_positive: ColorValue | None = Field(
         default=None,
         alias="colorPositive",
         description="The color of the columns that go up. Not saved unless set.",
     )
 
     #: The color of the columns that go down
-    color_negative: str | None = Field(
+    color_negative: ColorValue | None = Field(
         default=None,
         alias="colorNegative",
         description="The color of the columns that go down. Not saved unless set.",
@@ -257,6 +258,12 @@ class WaterfallChart(
         description="Which columns get a value label. The samples use totals.",
     )
 
+    #: The number format of the value labels. Not saved unless set.
+    value_labels_format: NumberFormat | str | None = Field(
+        default=None,
+        description="The number format of the value labels, such as 0.00. Not saved unless set.",
+    )
+
     #: Whether value labels are kept from overlapping. Not saved unless set.
     value_labels_prevent_overlap: bool | None = Field(
         default=None,
@@ -285,6 +292,12 @@ class WaterfallChart(
     difference_labels_use_column_color: bool | None = Field(
         default=None,
         description="Whether the change labels use the column color. Not saved unless set.",
+    )
+
+    #: The number format of the change labels. Not saved unless set.
+    difference_labels_format: NumberFormat | str | None = Field(
+        default=None,
+        description="The number format of the change labels, such as 0.00. Not saved unless set.",
     )
 
     #: The number format for percentages in the change labels, such as 0.[0]%.
@@ -454,9 +467,6 @@ class WaterfallChart(
     #: Settings that are text, as (section, key, field)
     _TEXTS: ClassVar[tuple[_Setting, ...]] = (
         (None, "dataFormat", "data_format"),
-        (None, "colorTotal", "color_total"),
-        (None, "colorPositive", "color_positive"),
-        (None, "colorNegative", "color_negative"),
         (None, "rotate-labels", "rotate_labels"),
         (None, "y-grid-labels", "y_grid_labels"),
         (None, "y-grid-label-align", "y_grid_label_align"),
@@ -464,8 +474,10 @@ class WaterfallChart(
         ("sort", "by", "sort_by"),
         (None, "connectingLines", "connecting_lines"),
         ("valueLabels", "showOnColumns", "value_labels_show_on_columns"),
+        ("valueLabels", "format", "value_labels_format"),
         ("valueLabelsDifferences", "type", "difference_labels_type"),
         ("valueLabelsDifferences", "placement", "difference_labels_placement"),
+        ("valueLabelsDifferences", "format", "difference_labels_format"),
         (
             "valueLabelsDifferences",
             "formatPercentage",
@@ -476,6 +488,13 @@ class WaterfallChart(
         ("startValueColumn", "label", "start_column_label"),
         ("endValueColumn", "label", "end_column_label"),
         ("zoomToDifferences", "totalStyle", "zoom_to_differences_total_style"),
+    )
+
+    #: Settings that are colors, as (section, key, field)
+    _COLORS: ClassVar[tuple[_Setting, ...]] = (
+        (None, "colorTotal", "color_total"),
+        (None, "colorPositive", "color_positive"),
+        (None, "colorNegative", "color_negative"),
     )
 
     #: Settings that are numbers, as (section, key, field)
@@ -501,7 +520,7 @@ class WaterfallChart(
             >>> visualize
             {'subtotals': True, 'sort': {'by': 'ascending'}}
         """
-        for table in (self._FLAGS, self._TEXTS, self._NUMBERS):
+        for table in (self._FLAGS, self._TEXTS, self._COLORS, self._NUMBERS):
             for section, key, field in table:
                 value = getattr(self, field)
                 if value is None:
@@ -537,6 +556,9 @@ class WaterfallChart(
         for section, key, field in cls._TEXTS:
             source = visualize if section is None else visualize.section(section)
             found[field] = source.get_str(key)
+        for section, key, field in cls._COLORS:
+            source = visualize if section is None else visualize.section(section)
+            found[field] = read_color(source, key)
         for section, key, field in cls._NUMBERS:
             source = visualize if section is None else visualize.section(section)
             found[field] = source.get_number(key)

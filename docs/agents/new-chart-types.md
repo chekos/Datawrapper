@@ -296,7 +296,11 @@ picture did). A class copied from another one often inherits the same wrong valu
 
 **A setting is added only if a real sample uses it, or a live render shows it changes
 the picture.** A setting that draws the same with and without it does not belong in the
-library. With a token in your environment:
+library. "No sample uses it" is not enough to leave a setting out: draw it first with
+`scripts/local_render.py`, which needs no token or credits. Include a case you know changes
+the picture, so that "no change" means something. Then say what you saw in `DECIDED` in
+`scripts/check_schema_drift.py`. Run `make schema-drift`: it also tries every value
+Datawrapper allows, and lists decisions that are out of date. With a token in your environment:
 
 ```bash
 make live-credits

@@ -59,11 +59,11 @@ These are the settings you are most likely to want. The reference below lists al
 | `thick_arrows` | Draw thicker arrows. | `False` |
 | `range_extent` | How the axis range is chosen. | `"nice"` |
 | `custom_range` | Set the minimum and maximum of the axis. | none |
-| `sort_ranges` | Sort the arrows. `sort_by` picks how. | `False` |
+| `sort_ranges` | Sort the arrows. `sort_by` picks how: `"start"`, `"end"`, `"diff"` (the difference) or `"change"` (the change in percent). | `False` |
 | `axis_label_format` | How the axis labels are formatted. | `""` |
 | `custom_grid_lines` | Where to draw grid lines, as a list of numbers. | none |
 | `tick_position` | Put the axis labels at the `"top"` or `"bottom"`. | `"bottom"` |
-| `label_alignment` | Align the labels to the `"left"` or `"right"`. | `"left"` |
+| `label_alignment` | Align the labels to the `"left"` or `"right"`, or put them next to the arrows with `"direct"`. | `"left"` |
 | `show_value_labels` | Show the values at the ends of the arrows. | `True` |
 | `show_group_labels` | Show the group labels when the arrows are grouped. | `True` |
 | `value_label_format_percentage` | How the percentage labels are written when `range_value_labels` is `"change"`, such as `"0.000%"`. | `"0.[0]%"` |

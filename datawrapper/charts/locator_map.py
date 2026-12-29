@@ -44,7 +44,7 @@ from .models.settings import (
 from .models.shape_markers import AreaMarker, LineMarker
 
 #: The looks of a locator map: light, earth, gray and dark
-LocatorStyle = Literal["dw-light", "dw-earth", "dw-white", "dw-white-invert"]
+LOCATOR_STYLES = ("dw-light", "dw-earth", "dw-white", "dw-white-invert")
 #: A flat map or a globe
 LocatorProjection = Literal["mercator", "globe"]
 #: The units of the scale bar
@@ -173,7 +173,7 @@ class LocatorMap(BaseChart):
 
     #: Fields saved as they are, under one name in ``visualize``
     _OTHER_SETTINGS: ClassVar[dict[str, KeptSetting]] = {
-        "style": setting(read_one_of(LocatorStyle), "style"),
+        "style": setting(read_text, "style"),
         "projection": setting(read_one_of(LocatorProjection), "projection"),
         "map_labels": setting(read_flag, "mapLabel"),
         "scale": setting(read_flag, "scale"),
@@ -230,11 +230,11 @@ class LocatorMap(BaseChart):
     )
 
     #: The look of the map
-    style: LocatorStyle | None = Field(
+    style: str | None = Field(
         default=None,
         description=(
-            "dw-light, dw-earth, dw-white (gray) or dw-white-invert (dark). None "
-            "leaves what the map already has"
+            "dw-light, dw-earth, dw-white (gray), dw-white-invert (dark) or the name of "
+            "a style in your own theme. None leaves what the map already has"
         ),
     )
 
@@ -434,6 +434,34 @@ class LocatorMap(BaseChart):
             "A locator map takes no data table. Put markers in `markers`; "
             "PointMarker.from_dataframe() makes them from a table."
         )
+
+    @field_validator("style")
+    @classmethod
+    def _check_style(cls, value: str | None) -> str | None:
+        """Catch a mistyped name of one of Datawrapper's own map styles.
+
+        A theme can add styles of its own, so any other name is allowed.
+
+        Args:
+            value: The name of the style.
+
+        Returns:
+            The same name.
+
+        Raises:
+            ValueError: If the name starts with ``dw-`` and is not one of
+                Datawrapper's styles.
+
+        Examples:
+            >>> LocatorMap(style="newsroom-light").style
+            'newsroom-light'
+        """
+        if value and value.startswith("dw-") and value not in LOCATOR_STYLES:
+            raise ValueError(
+                f"style {value!r} is not one of Datawrapper's own: "
+                f"{', '.join(LOCATOR_STYLES)}"
+            )
+        return value
 
     @field_validator("markers")
     @classmethod

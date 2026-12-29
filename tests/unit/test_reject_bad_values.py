@@ -288,7 +288,7 @@ def test_bar_overlay_dict_with_bad_opacity_is_rejected_on_save() -> None:
 
 def test_arrow_sort_by_and_replace_flags() -> None:
     """Arrow's sort_by is a fixed list; replace_flags is checked."""
-    assert ArrowChart(title="t", sort_by="difference").sort_by == "difference"
+    assert ArrowChart(title="t", sort_by="diff").sort_by == "diff"
     with pytest.raises(ValidationError, match="sort_by"):
         ArrowChart(title="t", sort_by="alphabet")
 

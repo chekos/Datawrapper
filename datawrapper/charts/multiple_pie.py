@@ -5,6 +5,7 @@ from pydantic import ConfigDict, Field
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat
 from .models import CategoryLabelsOrderMixin, ColorByColumnMixin
+from .models.colors import ColorValue, read_color
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
 from .serializers import ColorCategory
 
@@ -82,10 +83,11 @@ class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
     )
 
     #: The color of the slice that holds the grouped slices (not written unless set)
-    group_color: str | None = Field(
+    group_color: ColorValue | None = Field(
         default=None,
         description=(
-            "The color of the slice that holds the grouped slices, as a hex color. "
+            "The color of the slice that holds the grouped slices, as a hex "
+            "color or a palette number. "
             "Drawn only when the colors come from a color map "
             "(color_category with color_by_column on). Not saved unless set."
         ),
@@ -381,7 +383,7 @@ class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
                     "show_percent": visualize.get_bool("show_percent"),
                     "group_num_slices": group.get_int("num_slices"),
                     "group_text": group.get_str("text"),
-                    "group_color": group.get_str("color"),
+                    "group_color": read_color(group, "color"),
                     "rotation_angle": visualize.get_number("rotation_angle"),
                     # Labels
                     "value_label_format": visualize.get_str("value-label-format"),

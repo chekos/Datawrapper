@@ -16,6 +16,7 @@ from .models import (
     ColorByColumnMixin,
     GroupByColumnMixin,
 )
+from .models.colors import ColorValue, read_color
 from .models.settings import InitData, SettingsReader, drop_none, writable_section
 from .models.validators import choice_validator, pair_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks, ReplaceFlags
@@ -135,7 +136,7 @@ class RangePlot(
     )
 
     #: A color for the end of the range, written only when set
-    range_end_color: str | None = Field(
+    range_end_color: ColorValue | None = Field(
         default=None,
         alias="range-end-color",
         description="A color for the end of the range. Left out unless set",
@@ -161,7 +162,7 @@ class RangePlot(
     )
 
     #: A mapping of column names to colors
-    color_category: dict[str, str] = Field(
+    color_category: dict[str, str | int] = Field(
         default_factory=dict,
         alias="color-category",
         description="A mapping of column names to colors",
@@ -202,7 +203,7 @@ class RangePlot(
     )
 
     #: How to sort the ranges
-    sort_by: Literal["start", "end", "diff"] = Field(
+    sort_by: Literal["start", "end", "diff", "change"] = Field(
         default="start",
         alias="sort-by",
         description="How to sort the ranges",
@@ -532,7 +533,7 @@ class RangePlot(
                     "base_color2": base_color2,
                     "range_color": visualize.get_str("range-color"),
                     "fixed_range_color": fixed_range_color,
-                    "range_end_color": visualize.get_str("range-end-color"),
+                    "range_end_color": read_color(visualize, "range-end-color"),
                     "highlight_range": visualize.get_bool("highlight-range"),
                     "show_range_ends": range_ends.get_bool("enabled"),
                     "range_end_shape": range_ends.get_str("shape"),

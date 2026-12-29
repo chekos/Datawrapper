@@ -142,14 +142,14 @@ class TestArrowChartCreation:
             start_column="y",
             end_column="z",
             sort_ranges=True,
-            sort_by="difference",
+            sort_by="diff",
             reverse_order=True,
         )
 
         serialized = chart.serialize_model()
 
         assert serialized["metadata"]["visualize"]["sort-range"]["enabled"] is True
-        assert serialized["metadata"]["visualize"]["sort-range"]["by"] == "difference"
+        assert serialized["metadata"]["visualize"]["sort-range"]["by"] == "diff"
         assert serialized["metadata"]["visualize"]["reverse-order"] is True
 
     def test_serialize_with_flags(self):
@@ -472,7 +472,7 @@ class TestArrowChartIntegration:
             end_column="2023",
             thick_arrows=True,
             sort_ranges=True,
-            sort_by="difference",
+            sort_by="diff",
         )
 
         mock_client = Mock()

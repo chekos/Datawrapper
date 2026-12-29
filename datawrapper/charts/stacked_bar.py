@@ -94,7 +94,7 @@ class StackedBarChart(
     )
 
     #: A mapping of layer names to colors
-    color_category: dict[str, str] = Field(
+    color_category: dict[str, str | int] = Field(
         default_factory=dict,
         alias="color-category",
         description="A mapping of layer names to colors",
@@ -352,10 +352,10 @@ class StackedBarChart(
     )
 
     #: The negative color to use, if you want one
-    negative_color: str | None = Field(
+    negative_color: str | int | None = Field(
         default=None,
         alias="negative-color",
-        description="The negative color to use, if you want one",
+        description="The negative color to use, if you want one (palette index or hex string)",
     )
 
     #: The column to use for grouping

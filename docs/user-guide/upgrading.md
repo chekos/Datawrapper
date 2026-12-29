@@ -80,6 +80,9 @@ result, use `Mapping[str, object]` or `dict[str, Any]`.
 used, so it only raised an error. You choose what a token may do when you make it, on your
 [API tokens page](https://app.datawrapper.de/account/api-tokens).
 
+**`ArrowChart(sort_by="difference")` is now `sort_by="diff"`.** Datawrapper does not know the
+old word, so such a chart was sorted by its start value instead.
+
 **The `dev`, `test` and `docs` install extras are gone.** To work on the library, run
 `make bootstrap` from a clone. `pip install datawrapper` is unchanged. The package now
 needs `clevercsv`, `chardet` below version 6 and `regex`, and no longer needs `rich` or

@@ -108,9 +108,10 @@ class TestNegativeColorRoundTrip:
 
 
 class TestNegativeColorBadData:
-    """Test NegativeColor.deserialize() with a value that is not text."""
+    """Test NegativeColor.deserialize() with a value that is not a color."""
 
-    def test_deserialize_non_text_value(self):
-        """A color that is not text is ignored instead of passed along."""
-        assert NegativeColor.deserialize({"enabled": True, "value": 5}) is None
+    def test_deserialize_bad_value(self):
+        """A value that is not text or a number is ignored instead of passed along."""
+        assert NegativeColor.deserialize({"enabled": True, "value": ["red"]}) is None
+        assert NegativeColor.deserialize({"enabled": True, "value": True}) is None
         assert NegativeColor.deserialize({"enabled": True, "value": None}) is None

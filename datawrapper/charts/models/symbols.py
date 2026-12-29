@@ -49,7 +49,7 @@ MapSizeLegendLayout = Literal["stacked", "nested"]
 MapSizeLegendValues = Literal["auto", "custom"]
 
 #: Where a size legend's title sits
-MapSizeLegendTitlePosition = Literal["left", "above", "below"]
+MapSizeLegendTitlePosition = Literal["left", "right", "above", "below"]
 
 #: Where a size legend's labels sit
 MapSizeLegendLabelPosition = Literal["right", "below"]
@@ -428,7 +428,7 @@ class MapSizeLegend(SavedSection):
 
     #: Where the title sits
     title_position: MapSizeLegendTitlePosition | None = Field(
-        default=None, description="left, above or below"
+        default=None, description="left, right, above or below"
     )
 
     #: How wide the title may be, in pixels
