@@ -517,6 +517,17 @@ Column Format
    :members:
    :show-inheritance:
 
+Computed Columns
+----------------
+.. currentmodule:: datawrapper.charts.models
+
+Every chart class takes a list of these as ``computed_columns``. Datawrapper's guide
+to `calculations in added columns <https://www.datawrapper.de/docs/calculations-in-added-columns-and-tooltips>`_
+lists what a formula can do.
+
+.. autoclass:: ComputedColumn
+   :members: name, formula
+
 Data Changes
 ------------
 .. currentmodule:: datawrapper.charts.models

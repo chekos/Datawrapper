@@ -30,7 +30,7 @@
 ["area/population"]
 "visualize.base-color" = "Every drawn area has its own color, so the base color is not used."
 "visualize.color-category.map.*" = "Colors for hidden columns and for names that are not in the data. The pictures look the same without them."
-"data" = "The original adds Asia and Oceania together in Datawrapper. The example does it with pandas, as one more row."
+"describe.computed-columns.Asia and Oceania" = "The same sum, with a space added."
 
 ["area/tate"]
 "data.column-format.unknown.*" = "There is no column called unknown in the data."
@@ -80,6 +80,7 @@
 "visualize.swap-labels" = "Off is what you get without it."
 
 ["bullet_bar/olympics-excitement"]
+"describe.computed-columns.Split" = "The original adds an empty column to type the groups into. The example adds them with pandas."
 "visualize.sort-by" = "Sorting is switched off, so the column to sort by is not used."
 "axes.groups" = "The example names the column to group by. The original leaves that to Datawrapper."
 "data.column-order" = "The example puts the columns in this order with pandas."
@@ -115,6 +116,7 @@
 "visualize.tooltip.enabled" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
 
 ["choropleth/australian-ages"]
+"describe.computed-columns.More than 10% over 75?" = "The original does not use this column."
 "data.column-order" = "Only changes the order of the columns in the data table. The map picks its columns by name."
 "visualize.labels.max" = "The map has place labels, which this limit does not hide. The drawn map is the same without it."
 "visualize.legends.color.size" = "This is Datawrapper's own default for a map, so leaving it out changes nothing."
@@ -211,6 +213,7 @@
 "visualize.tooltip.title" = "Tooltips are switched off, so this text is never shown."
 
 ["choropleth/unemployment"]
+"describe.computed-columns.Column 1" = "The original does not use this column. Its labels come from a column in the file."
 "visualize.colorscale.map.*" = "Colors for categories, left over in a map colored by numbers."
 "visualize.labels.max" = "No effect was seen: the pictures show the same labels without it."
 "visualize.map-key-*" = "Part of an older form of the legend. The pictures are the same without it."
@@ -220,7 +223,9 @@
 "visualize.tooltip.title" = "Tooltips are switched off, so this text is never shown."
 
 ["choropleth/voter-turnout"]
-"data" = "The original works out the label column inside Datawrapper, which the library cannot do for maps, so the example builds it with pandas."
+"data" = "The original works out the label column inside Datawrapper, where names are shortened or left off by hand. The example builds it with pandas."
+"describe.computed-columns.map_label" = "The example builds this column with pandas."
+"describe.computed-columns.turnout_p" = "The original does not use this column."
 "visualize.labels.max" = "No effect was seen: the pictures show the same labels without it."
 "visualize.map-label-format" = "The pictures are the same without it."
 "visualize.max-height" = "No effect is known, and the pictures are the same without it."
@@ -259,6 +264,7 @@
 "visualize.sort-by" = "Sorting is switched off, so the column to sort by is not used."
 
 ["dual_axis/cafe-bills-weather"]
+"describe.computed-columns.profit" = "The column is set to be ignored; the picture is the same without it."
 "cell[*][0]" = "The example gives the months a fixed year, so that the notes stay in place after 2026."
 "visualize.area-separator-color" = "Separator lines are switched off, so their color is not used."
 "visualize.text-annotations*.useAxisColor" = "Off is what you get without it, and the pictures look the same."
@@ -309,6 +315,7 @@
 "data.column-format.*.number-append" = "These columns are not in the example's data, or are only the year, which shows no unit."
 "data.column-order" = "The example builds the columns in this order with pandas."
 "data" = "The original works out the year and the Celsius values with computed columns; the example does it with pandas and leaves out the unused date."
+"describe.computed-columns.*" = "The example works out the year and the Celsius values with pandas."
 "visualize.legendSideKeys" = "The color key is switched off, so this is not used."
 "visualize.lines.*.interpolation" = "Straight lines are what you get without it, and the pictures look the same."
 "visualize.lines.*.valueLabels.maxInnerLabels" = "Value labels are not switched on for these lines, so this is not used."
@@ -322,6 +329,7 @@
 "visualize.y-grid-format" = "'auto' is what you get without it, and the pictures look the same."
 "visualize.y2-grid-format" = "'auto' is what you get without it, and the pictures look the same."
 "data" = "The example adds up the low-carbon sources with pandas, not with computed columns, and keeps only the columns that are drawn."
+"describe.computed-columns.*" = "The example adds up the low-carbon sources with pandas."
 "data.column-order" = "The example keeps the drawn columns in order with pandas."
 "data.column-format.*.number-append" = "These columns are ignored in the original and left out of the example."
 "visualize.color-category.map.*" = "These colors belong to columns that are not drawn."
@@ -507,7 +515,6 @@
 "visualize.color-category.categoryLabels.*" = "All the lines are named by their panels, so no color key is drawn."
 "visualize.gridRowHeightFixed" = "The panels' height follows their width, so the fixed height is not used."
 "visualize.lines.Sales value bikes and e-bikes.valueLabels.*" = "The pictures are the same without it."
-"data" = "The original adds up the total in Datawrapper. The example does it with pandas."
 
 ["multiple_line/german-age-groups"]
 "visualize.gridRowHeightFixed" = "The panels' height follows their width, so the fixed height is not used."
@@ -537,12 +544,14 @@
 "visualize.text-annotations[7].*" = "A dot placed above the panel's highest value, so it is not visible in the original either."
 
 ["multiple_line/memory-prices"]
+"describe.computed-columns.date" = "An empty column that the original does not use."
 "data.column-format.*.number-prepend" = "These columns are in the original's settings but not in the data."
 "visualize.gridRowHeightFixed" = "Rows are sized by ratio, so the fixed height is not used."
 "visualize.y-grid-format" = "'auto' is what you get without it. The pictures are the same."
 "visualize.text-annotations*.position.*" = "Rounded; the note has not visibly moved."
 
 ["multiple_line/tv-season-wait-times"]
+"describe.computed-columns.invert" = "The panel for this column is hidden."
 "axes.x" = "The first column the chart reads, which it uses for the dates without being told."
 "data.column-format.Share of series*" = "This column is not in the data."
 "data.column-format.median_dayswaited.number-append" = "The panel for this column is hidden."
@@ -635,12 +644,14 @@
 "visualize.color-by-column" = "Its colors name columns by headers that are not shown. The picture is the same without it."
 "visualize.color-category.categoryOrder" = "Orders two column names used before the renaming. The picture is the same without it."
 "data" = "The original computes the city and group columns inside Datawrapper. The example adds them to the data."
+"describe.computed-columns.*" = "The example adds these columns with pandas, because the original types the city names in by hand."
 
 ["range/berlin-summer-holidays"]
 "axes.*" = "The original leaves Datawrapper to pick the two date columns. The example names them, and the picture is the same."
 "visualize.fixed-range-color" = "The lines are a gradient, so the fixed color is not used."
 
 ["range/daylight-saving-opinions"]
+"describe.computed-columns.Label" = "The original does not use this column."
 "axes.*" = "The original leaves Datawrapper to pick the two share columns. The example names them, and the picture is the same."
 "visualize.color-by-column" = "Its colors name columns by headers that are not shown. The picture looks the same without it."
 "visualize.replace-flags.*" = "The row labels are country names, not flag codes, so no flags are drawn either way."
@@ -784,6 +795,8 @@
 "visualize.swap-labels" = "Off is what you get without it."
 
 ["stacked_bar/candy"]
+"visualize.color-category.map.Neutral + Don't know" = "A color for the column that is set to be ignored."
+"describe.computed-columns.Neutral + Don't know" = "The column is set to be ignored, and the file has a sum of its own."
 "visualize.base-color" = "Every column has its own color, so the base color is not used."
 "visualize.color-category.categoryOrder" = "The same order as the columns."
 "visualize.custom-grid-lines" = "The grid is switched off, so no grid lines are drawn."
@@ -932,6 +945,7 @@
 "visualize.rows.*" = "Styles for five rows that change nothing visible. The row moves are switched off. The picture differs only because of the country colors' saved marker, which the library cannot write."
 
 ["table/eu-election-polls"]
+"describe.computed-columns.Column 1" = "The original hides this empty column, so the example leaves it out."
 "data" = "The original retypes header cells and swaps logo pictures by hand, and hides three columns. The example does the first two with pandas and leaves the hidden columns out."
 "data.column-order" = "The example picks and orders the columns with pandas."
 "data.column-format.Latest poll result.number-format" = "The mini chart labels have their own format, so the pictures are the same without it."
@@ -980,7 +994,8 @@
 "visualize.sortBy" = "Sorting is switched off, so the sort column is not used."
 
 ["table/presidential-elections"]
-"data" = "The original makes the candidate names and the label column with computed columns and hand edits in Datawrapper, which the library cannot set. The example builds them with pandas."
+"data" = "The original makes the candidate names and the label column with computed columns and hand edits in Datawrapper. The example builds them with pandas."
+"describe.computed-columns.*" = "The example builds these columns with pandas."
 "data.column-order" = "The example orders the columns with pandas."
 "visualize.columns.*.format" = "A number format on a text column, which changes nothing. The pictures are the same without it."
 "visualize.rows.*" = "A row setting left at what you get without it, or a move that is switched off. The pictures match to within a pixel at the stripe edges."
@@ -992,6 +1007,7 @@
 "visualize.rows.*" = "A row setting left at what you get without it. The pictures are the same."
 
 ["table/temperature-change"]
+"describe.computed-columns.(SPACER)" = "The spacer column is hidden on phones and wide screens, so the example leaves it out and the picture is the same."
 "data.column-order" = "The order only moves a hidden spacer column to the front, and the example has no spacer."
 "visualize.columns.(SPACER).*" = "The spacer column is hidden on phones and wide screens, so the example leaves it out and the picture is the same."
 "visualize.columns.Column 1.*" = "The picture is the same without any settings for this column name."

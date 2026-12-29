@@ -116,6 +116,43 @@ Other things to know:
 `ChartDataReader`, the class that does the reading, is in the
 [API reference](api/chart-data.rst).
 
+### Computed columns
+
+Datawrapper can add a column to your data by working out a formula. Other settings can
+then use the new column by its name:
+
+```python
+chart = dw.LineChart(
+    title="Bikes sold in Germany",
+    data=pd.DataFrame(
+        {
+            "Year": [2024, 2025],
+            "Bike sales": [1_800_000, 1_850_000],
+            "E-bike sales": [2_050_000, 1_990_000],
+        }
+    ),
+    computed_columns=[
+        dw.ComputedColumn(name="All bikes", formula="bike_sales + e_bike_sales"),
+    ],
+    color_category={"All bikes": "#fa8c00"},
+)
+```
+
+- In a formula, write column names in lower case, with underscores for spaces and hyphens
+  and without other symbols: `% Change` is `change`. A name that starts with a number gets
+  an underscore in front, such as `_2020`.
+- `bike_sales__sum` is the sum of the whole column. `__min`, `__max`, `__mean` and
+  `__median` work the same way.
+- The new column is not in `chart.data`, because Datawrapper does the sums when it draws
+  the chart. A mistake in a formula leaves the column empty without a message, so look at
+  the chart before you publish it.
+- Two computed columns whose names look the same in a formula, such as `Total` and
+  `total!`, raise an error when you save. Datawrapper would draw only the last one.
+
+Datawrapper's guide to
+[calculations in added columns](https://www.datawrapper.de/docs/calculations-in-added-columns-and-tooltips)
+lists the functions you can use, such as `IF`, `CONCAT` and `ROUND`.
+
 ## Older client methods
 
 The `Datawrapper` client's chart methods are deprecated for every type that has a chart

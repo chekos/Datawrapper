@@ -18,10 +18,6 @@ df = pd.read_csv(
 )
 df = df.rename(columns={"Unnamed: 0": "X.1"})
 
-# Add Asia and Oceania together and draw them as one area
-both = df[df["X.1"].str.strip().isin(["Asia", "Oceania"])].sum(numeric_only=True)
-df.loc[len(df)] = {"X.1": "Asia and Oceania", **both}
-
 # Text placed directly on the areas
 label = partial(
     dw.StoredConnectorTextAnnotation,
@@ -36,6 +32,10 @@ chart = dw.AreaChart(
     source_url="https://esa.un.org/unpd/wpp/Publications/Files/WPP2017_KeyFindings.pdf",
     byline="Lisa Charlotte Muth, Datawrapper",
     data=df,
+    # Draw Asia and Oceania as one area
+    computed_columns=[
+        dw.ComputedColumn(name="Asia and Oceania", formula="asia + oceania")
+    ],
     # The file has one row per region; the chart needs one column per region
     transformations=dw.Transform(
         transpose=True,

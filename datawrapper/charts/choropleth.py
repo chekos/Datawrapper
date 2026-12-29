@@ -675,6 +675,9 @@ class ChoroplethMap(MapBase):
         # The data's column names are not Datawrapper's, so nothing can be checked.
         if not self._first_row_names_columns():
             return
+        # Datawrapper works out a computed column's values, so they are not checked.
+        if column in self._computed_names():
+            return
         frame = pd.DataFrame(self.data)
         if saved.get("map") and len(frame.columns) and column not in frame.columns:
             raise ValueError(

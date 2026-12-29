@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `computed_columns` on every chart class adds columns that Datawrapper works out with a formula,
+  such as `dw.ComputedColumn(name="Total", formula="bike_sales + e_bike_sales")` (#936). Two names
+  that Datawrapper cannot tell apart raise an error when you save, because it would draw only one.
+
 - More settings for bars, columns, lines and donuts, found while building the chart gallery
   (#936). Each is saved only when you set it, or when the chart already has it.
   - `highlighted_series` on split, grouped, bullet and stacked bars and on multiple donuts

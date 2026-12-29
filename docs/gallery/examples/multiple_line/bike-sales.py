@@ -17,9 +17,6 @@ df = pd.read_csv(
     sep="\t",
 )
 
-# The total is not in the file, so add it up
-df["Bike and E-bike sales"] = df["Bike sales"] + df["E-bike sales"]
-
 
 # A numbered circle that tells readers which panel to read next
 def step(number: int, background: str) -> str:
@@ -54,6 +51,12 @@ chart = dw.MultipleLineChart(
     source_url="https://www.ziv-zweirad.de/wp-content/uploads/2026/03/Market-Data-Bicycle-Industry-2025.pdf",
     byline="Lisa Charlotte Muth",
     data=df,
+    # The total is not in the file, so let Datawrapper add it up
+    computed_columns=[
+        dw.ComputedColumn(
+            name="Bike and E-bike sales", formula="bike_sales+e_bike_sales"
+        )
+    ],
     # Sets the order of the panels
     transformations=dw.Transform(
         column_order=[0, 4, 3, 1, 2],

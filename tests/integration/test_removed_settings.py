@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from datawrapper import Datawrapper
+from datawrapper import ComputedColumn, Datawrapper
 from datawrapper.charts import (
     AreaChart,
     ArrowChart,
@@ -719,3 +719,44 @@ def test_a_table_removes_a_shared_setting_without_touching_its_own(
 
     assert fake.chart["metadata"]["custom"] == {"a": 1}
     assert fake.chart["metadata"]["visualize"]["unknown"] == 1
+
+
+@pytest.mark.parametrize("chart_class", list(CHART_CLASSES.values()))
+@pytest.mark.parametrize("older_form", [False, True])
+def test_computed_columns_through_several_saves(
+    fake: FakeDatawrapper, chart_class: type[BaseChart], older_form: bool
+) -> None:
+    """Each save leaves Datawrapper with just the columns the chart has now."""
+    fake.save_new(chart_class(title="T"))
+    before = {"One": "a", "Two": "b"}
+    rows = [{"name": name, "formula": before[name]} for name in before]
+    fake.chart["metadata"]["describe"]["computed-columns"] = (
+        dict(before) if older_form else rows
+    )
+    chart = chart_class.get(CHART_ID, access_token=TOKEN)
+
+    def saved() -> dict[str, str]:
+        """Update the chart and give the columns Datawrapper then holds."""
+        chart.update(access_token=TOKEN)
+        again = chart_class.get(CHART_ID, access_token=TOKEN)
+        return {column.name: column.formula for column in again.computed_columns}
+
+    assert saved() == before
+    chart.computed_columns[0].formula = "a * 2"
+    assert saved() == {"One": "a * 2", "Two": "b"}
+    chart.computed_columns.pop(0)
+    assert saved() == {"Two": "b"}
+    chart.computed_columns = [
+        ComputedColumn(name=name, formula=before[name]) for name in before
+    ]
+    assert saved() == before
+    chart.computed_columns = []
+    assert saved() == {}
+    assert "computed-columns" not in fake.chart["metadata"]["describe"]
+    chart.computed_columns.append(ComputedColumn(name="Three", formula="1"))
+    assert saved() == {"Three": "1"}
+    chart.computed_columns.clear()
+    chart.title = "New"
+    assert saved() == {}
+    chart.computed_columns = [ComputedColumn(name="One", formula="a")]
+    assert saved() == {"One": "a"}
