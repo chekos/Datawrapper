@@ -4,57 +4,50 @@ A stacked column chart builds each column out of colored layers, so you can see 
 
 ## A simple example
 
-The block below shows how three areas of public spending grew over twenty years. Each row of the table is one layer, and each year becomes one column. The detailed example and "Key settings" below show what else you can change.
+This chart shows how Iowa's sources of electricity changed over twenty years. Each row of the data is one layer, and each year becomes one column.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Source": ["Wind", "Coal", "Natural gas", "Nuclear", "Other"],
+        "2000": [0.5, 35.1, 0.4, 4.5, 1.1],
+        "2005": [1.6, 34.3, 2.5, 4.5, 1.2],
+        "2010": [9.2, 41.3, 1.3, 4.5, 1.3],
+        "2015": [17.9, 29.8, 2.4, 5.2, 1.3],
+        "2020": [34.2, 14.1, 7.0, 2.9, 1.4],
+    }
+)
+
 chart = dw.StackedColumnChart(
-    title="Public spending in three areas",
-    data=pd.DataFrame(
-        {
-            "Area": ["Health care", "Pensions", "Education"],
-            "2000": [0.5, 0.5, 0.6],
-            "2010": [1.1, 1.0, 0.9],
-            "2020": [1.8, 1.4, 1.1],
-        }
-    ),
-    totals_labels=True,
+    title="Wind has passed coal as Iowa's top source of electricity",
+    intro="Electricity generated, in millions of megawatt-hours",
+    source_name="U.S. Energy Information Administration",
+    data=df,
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="Public spending in three areas" aria-label="Stacked column chart" id="datawrapper-chart-s0FSH" src="https://datawrapper.dwcdn.net/s0FSH/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Wind has passed coal as Iowa's top source of electricity" aria-label="Stacked column chart" id="datawrapper-chart-s0FSH" src="https://datawrapper.dwcdn.net/s0FSH/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-A stacked column chart draws one column for each column of the data, and one colored layer in it for each row. This example recreates [a stacked column chart published by Datawrapper](https://datawrapper.dwcdn.net/ltX1J/1/) about United States government spending from 2000 to 2015. It uses custom colors for the layers, sets the gap between the columns and always shows the value labels.
+The gallery has more stacked column charts, each with its code.
 
-```{gallery-example} stacked_column/government-spending
+```{gallery-strip} StackedColumnChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row for each layer of the stack, with one column for each column of the chart: the first column holds the names of the layers, and every column after it becomes a column of the chart, with the column's name on the horizontal axis.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.StackedColumnChart(
-    title="Readers by plan",
-    data=pd.DataFrame(
-        {
-            "Plan": ["Free", "Paid"],
-            "2023": [120, 30],
-            "2024": [150, 55],
-        }
-    ),
-)
-```
+In the example above, `Source` names the layers, and each year is one column of the chart.
 
 ## Key settings
 
@@ -83,6 +76,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.StackedColumnChart

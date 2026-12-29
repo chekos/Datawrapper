@@ -4,21 +4,27 @@ A grouped column chart draws a cluster of columns for each item, so you can comp
 
 ## A simple example
 
-The block below compares how many riders three bus lines carried in two seasons. Each row is one bus line, drawn in its own color, and each other column is one cluster, so the three lines sit side by side within each season. The detailed example and "Key settings" below show what else you can change.
+This chart compares births and deaths in Iowa over four years. Each row of the data is drawn in its own color, and each other column is one cluster, so births and deaths sit side by side within each year.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Event": ["Births", "Deaths"],
+        "2021": [35887, 35432],
+        "2022": [36825, 35586],
+        "2023": [36475, 32979],
+        "2024": [36301, 32472],
+    }
+)
+
 chart = dw.GroupedColumnChart(
-    title="Daily riders on three bus lines",
-    data=pd.DataFrame(
-        {
-            "Line": ["Red", "Blue", "Green"],
-            "Winter": [1200, 950, 600],
-            "Summer": [1500, 700, 880],
-        }
-    ),
+    title="Births outnumber deaths in Iowa",
+    intro="Years ending July 1",
+    source_name="U.S. Census Bureau",
+    data=df,
     show_value_labels="always",
 )
 chart.create()
@@ -26,83 +32,22 @@ chart.create()
 
 The chart this code makes:
 
-<iframe title="Daily riders on three bus lines" aria-label="Grouped column chart" id="datawrapper-chart-yxIMs" src="https://datawrapper.dwcdn.net/yxIMs/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Births outnumber deaths in Iowa" aria-label="Grouped column chart" id="datawrapper-chart-yxIMs" src="https://datawrapper.dwcdn.net/yxIMs/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-A grouped column chart draws clusters of columns side by side. This example, drawn from [Datawrapper's grouped column chart examples](https://www.datawrapper.de/docs/grouped-column-charts-examples), compares the number of nurses and doctors per 1,000 people in four places. It uses custom colors, labels inside the columns, no grid or axis labels, sorted and reversed clusters, and a wider gap between the clusters.
+The gallery has more grouped column charts, each with its code.
 
-<iframe title="Finland has more than five nurses for every doctor" aria-label="Grouped Columns" id="datawrapper-chart-hfDPZ" src="https://datawrapper.dwcdn.net/hfDPZ/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-# Practicing doctors and nurses per 1,000 people, 2021 or nearest year
-df = pd.DataFrame(
-    {
-        "Place": ["Norway", "Switzerland", "OECD", "Finland"],
-        "Doctors": [5.2, 4.4, 3.7, 3.6],
-        "Nurses": [18.3, 18.4, 9.2, 18.9],
-    }
-)
-
-chart = dw.GroupedColumnChart(
-    # Chart title
-    title="Finland has more than five nurses for every doctor",
-    # Introductory text
-    intro="Practicing doctors and nurses per 1,000 people, 2021 (or nearest year)",
-    # Data source attribution
-    source_name="OECD",
-    source_url="https://www.oecd.org/en/publications/society-at-a-glance-2024_918d8db3-en/full-report/component-33.html",
-    # Data from pandas DataFrame
-    data=df,
-    # One color for each column in a cluster
-    color_category={"Nurses": "#3488f4", "Doctors": "#002f99"},
-    # Draw one cluster for each place, with a column each for doctors and nurses
-    # (flips the rows and columns of the data)
-    transformations={"transpose": True},
-    # Sort the clusters by the last column, largest first
-    sort_values=True,
-    sort_by="last",
-    reverse_order=True,
-    # More space between the clusters
-    series_padding=43,
-    # Show the value labels inside the columns
-    show_value_labels="always",
-    value_labels_placement="inside",
-    value_labels_format="0.[0]",
-    # No grid lines or axis labels
-    y_grid=False,
-    y_grid_labels="off",
-    # Keep the labels under the columns flat
-    rotate_labels="off",
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-strip} GroupedColumnChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
-By default, each row is one color in the color key (the first column holds its name), and each other column is one cluster, labelled by its header. To draw one cluster for each row instead, flip the data with `transformations={"transpose": True}`, as the detailed example above does.
+By default, each row is one color in the color key (the first column holds its name), and each other column is one cluster, labelled by its header. To draw one cluster for each row instead, flip the data with `transformations={"transpose": True}`.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.GroupedColumnChart(
-    title="Gold medals at the Olympics",
-    data=pd.DataFrame(
-        {
-            "Country": ["USA", "China"],
-            "Los Angeles 1984": [83, 15],
-            "Athens 2004": [36, 32],
-            "Paris 2024": [40, 40],
-        }
-    ),
-)
-```
+In the example above, `Births` and `Deaths` are the two colors, and each year is a cluster.
 
 ## Key settings
 
@@ -128,6 +73,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.GroupedColumnChart
