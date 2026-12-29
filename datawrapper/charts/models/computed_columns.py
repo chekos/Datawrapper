@@ -3,7 +3,9 @@
 import re
 from collections.abc import Sequence
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import ConfigDict, Field
+
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .settings import JsonObject, JsonValue
 
@@ -34,7 +36,7 @@ def formula_name(name: str) -> str:
     return re.sub(r"^(and|or|in|true|false)$", r"\1_", text)
 
 
-class ComputedColumn(BaseModel):
+class ComputedColumn(KnownSettings):
     """A column that Datawrapper adds to the data by working out a formula.
 
     Give a list of them to ``computed_columns``, which every chart class has. Other

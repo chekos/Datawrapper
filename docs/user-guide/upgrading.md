@@ -29,8 +29,21 @@ true or false, `None`, lists and dictionaries with text keys. A `date`, `datetim
 or DataFrame inside them raises a `ValidationError` (a `ValueError`) right away. Turn
 the value into text first.
 
-**Settings that did nothing are gone.** Passing one gives the usual "unrecognized
-field" warning and is ignored. Charts you fetch with `get_chart()` keep working.
+**Misspelled settings raise an error.** Version 2 gave a warning for an unknown setting on
+a chart, and said nothing about one inside a line, an annotation or an overlay. Both now
+raise a `ValidationError` (a `ValueError`) that suggests the closest real name:
+
+```text
+BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?
+```
+
+If your script stops here, the setting it names was never being used. Correct the name or
+take it out. Charts you fetch with `get_chart()` still open when they hold settings the
+library does not know. Dictionaries in `DualAxisChart(lines=...)` and
+`MultipleColumnChart(highlights=...)` are not checked, because they are passed to
+Datawrapper as they are.
+
+**Settings that did nothing are gone.** Passing one raises that error. Charts you fetch with `get_chart()` keep working.
 
 | Chart | Removed | Use instead |
 | --- | --- | --- |

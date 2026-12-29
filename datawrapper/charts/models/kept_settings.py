@@ -10,7 +10,9 @@ from copy import deepcopy
 from dataclasses import dataclass
 from typing import ClassVar, Self, cast, get_args
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import ConfigDict, model_validator
+
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .colors import FROM_DATAWRAPPER, read_choice, read_number, whole
 from .settings import (
@@ -224,7 +226,7 @@ def saved_form(value: object) -> JsonValue:
     return cast(JsonValue, value)
 
 
-class SavedSection(BaseModel):
+class SavedSection(KnownSettings):
     """A group of map settings that Datawrapper saves in one dictionary.
 
     A class built on this one lists where each of its fields is saved in

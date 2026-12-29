@@ -2,9 +2,10 @@
 
 from typing import Any, ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import ConfigDict, Field, field_validator, model_validator
 
 from datawrapper.charts.enums import StrokeType, StrokeWidth
+from datawrapper.charts.models.known_settings import KnownSettings
 from datawrapper.charts.models.settings import JsonObject
 from datawrapper.charts.models.text_annotations import (
     flag_key_id,
@@ -12,7 +13,7 @@ from datawrapper.charts.models.text_annotations import (
 )
 
 
-class RangePattern(BaseModel):
+class RangePattern(KnownSettings):
     """The stripes that fill a range annotation, for the Datawrapper API's 'pattern' attribute.
 
     Datawrapper uses the stripes only when the annotation's ``display`` is
@@ -60,7 +61,7 @@ class RangePattern(BaseModel):
         return {"type": self.type, "width": self.width, "gap": self.gap}
 
 
-class RangeAnnotation(BaseModel):
+class RangeAnnotation(KnownSettings):
     """A base class for the Datawrapper API's 'range-annotations' attribute."""
 
     model_config = ConfigDict(

@@ -10,7 +10,9 @@ from collections.abc import Callable
 from copy import deepcopy
 from typing import Any, ClassVar, Literal, Self, cast
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+from pydantic import ConfigDict, Field, PrivateAttr
+
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .kept_settings import (
     KeptSetting,
@@ -207,7 +209,7 @@ def setting(read: Callable[[SettingsReader, str], object], *path: str) -> KeptSe
     return KeptSetting(read, path)
 
 
-class MarkerPart(BaseModel):
+class MarkerPart(KnownSettings):
     """A dictionary in the marker file, with a field for each of its settings.
 
     A class built on this lists where its fields are saved in ``_SETTINGS`` and

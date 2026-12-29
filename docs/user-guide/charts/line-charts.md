@@ -113,8 +113,8 @@ chart = dw.LineChart(
     lines=[
         dw.Line(
             column="LandAverageTemperature",
-            symbol=dw.LineSymbol(),
-            value_label=dw.LineValueLabel(),
+            symbols=dw.LineSymbol(),
+            value_labels=dw.LineValueLabel(),
         )
     ],
 )

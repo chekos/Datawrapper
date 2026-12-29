@@ -101,6 +101,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- A setting that does not exist raises an error that suggests the closest real one, such as
+  "BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?" (#1022). This covers charts and
+  the lines, annotations, overlays and other objects inside them. Before, a chart gave a warning
+  and most other objects ignored it. Charts fetched from Datawrapper still open with settings the
+  library does not know.
 - Every setting now explains what it does, which values it takes and when it applies (#1017). The
   text shows in the documentation and in each class's JSON schema (`model_json_schema()`), which
   AI tools such as the Datawrapper MCP server read. `label_space` on stacked columns was

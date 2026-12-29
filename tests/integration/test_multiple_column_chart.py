@@ -382,12 +382,11 @@ class TestMultipleColumnChartSerialization:
             title="Test",
             data=data,
             panels=[
-                {"column": "Series A", "title": "Custom A", "config": "value1"},
+                {"column": "Series A", "title": "Custom A"},
                 MultipleColumnPanel(
                     column="Series B",
                     show_on_mobile=False,
                     show_on_desktop=True,
-                    config="value2",
                 ),
             ],
         )
@@ -401,11 +400,10 @@ class TestMultipleColumnChartSerialization:
         assert "Series A" in panels
         assert "Series B" in panels
         assert "column" not in panels["Series A"]
-        assert panels["Series A"] == {"title": "Custom A", "config": "value1"}
+        assert panels["Series A"] == {"title": "Custom A"}
         assert panels["Series B"] == {
             "showOnMobile": False,
             "showOnDesktop": True,
-            "config": "value2",
         }
 
     def test_panels_accept_api_dict_shape(self):

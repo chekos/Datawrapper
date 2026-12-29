@@ -25,6 +25,11 @@ from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts.models import Annotate, Describe, Publish, Transform, Visualize
 from datawrapper.charts.models.chart_info import ChartInfo
 from datawrapper.charts.models.computed_columns import ComputedColumn
+from datawrapper.charts.models.known_settings import (
+    FROM_DATAWRAPPER,
+    KnownSettings,
+    reading_from_datawrapper,
+)
 from datawrapper.charts.models.settings import (
     InitData,
     JsonObject,
@@ -81,7 +86,7 @@ class _PublishArguments(TypedDict, total=False):
     call_webhooks: bool
 
 
-class BaseChart(BaseModel):
+class BaseChart(KnownSettings):
     """A base class for Datawrapper charts published via its API."""
 
     #: Whether this chart type sizes its own height from its data (as bar charts
@@ -907,48 +912,6 @@ class BaseChart(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def warn_on_unrecognized_fields(cls, data: object) -> object:
-        """Warn users about unrecognized fields that don't match model fields or aliases.
-
-        This validator checks incoming data against the model's defined fields and their
-        aliases, issuing warnings for any keys that don't match. This helps catch typos
-        and misunderstandings about the API without breaking initialization.
-
-        Returns:
-            The resulting dictionary.
-        """
-        if not isinstance(data, dict):
-            return data
-
-        # Get all valid field names and aliases for this class
-        valid_keys = set()
-        for field_name, field_info in cls.model_fields.items():
-            # Add the Python field name
-            valid_keys.add(field_name)
-            # Add the alias if it exists
-            if field_info.alias:
-                valid_keys.add(field_info.alias)
-
-        # Check for unrecognized keys (excluding private attributes)
-        unrecognized = []
-        for key in data:
-            if not key.startswith("_") and key not in valid_keys:
-                unrecognized.append(key)
-
-        # Emit warnings for unrecognized fields
-        if unrecognized:
-            warnings.warn(
-                f"{cls.__name__} received unrecognized field(s): {', '.join(sorted(unrecognized))}. "
-                f"These fields will be ignored. Check for typos or refer to the documentation "
-                f"for valid field names.",
-                UserWarning,
-                stacklevel=2,
-            )
-
-        return data
-
-    @model_validator(mode="before")
-    @classmethod
     def convert_column_format_dicts(cls, data: object) -> object:
         """Convert dictionary items in transformation to Transform objects.
 
@@ -959,25 +922,7 @@ class BaseChart(BaseModel):
             return data
 
         if "transformations" in data and isinstance(data["transformations"], dict):
-            transformations = data["transformations"]
-            # Only a dictionary you pass in is checked. Reading a chart from
-            # Datawrapper hands over a ready-made Transform, which skips this.
-            known = {
-                key
-                for name, info in Transform.model_fields.items()
-                for key in (name, info.alias)
-                if key
-            }
-            dropped = sorted(str(key) for key in transformations if key not in known)
-            if dropped:
-                warnings.warn(
-                    f"{cls.__name__} received unrecognized transformations key(s): "
-                    f"{', '.join(dropped)}. These keys will be ignored. Check for "
-                    f"typos or refer to the documentation for valid keys.",
-                    UserWarning,
-                    stacklevel=2,
-                )
-            data["transformations"] = Transform.model_validate(transformations)
+            data["transformations"] = Transform.model_validate(data["transformations"])
 
         return data
 
@@ -1096,7 +1041,9 @@ class BaseChart(BaseModel):
                 "forkable": response.get_bool("forkable"),
                 "live_data_url": live_url,
                 # Data transformations (but not the data itself)
-                "transformations": Transform.model_validate(data_section),
+                "transformations": Transform.model_validate(
+                    data_section, context=FROM_DATAWRAPPER
+                ),
                 # Description
                 "intro": describe.get_str("intro"),
                 "notes": metadata.section("annotate").get_str("notes"),
@@ -1294,7 +1241,8 @@ class BaseChart(BaseModel):
             ) from e
 
         # Create instance and set chart_id and client
-        instance = cls._build(cls.deserialize_model(metadata_response), data)
+        with reading_from_datawrapper():
+            instance = cls._build(cls.deserialize_model(metadata_response), data)
         instance.chart_id = chart_id
         instance._note_info(metadata_response)
         instance._client = client

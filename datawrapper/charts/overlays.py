@@ -8,6 +8,7 @@ class as on bar charts.
 from collections.abc import Sequence
 
 from .bar import BarOverlay
+from .models.known_settings import FROM_DATAWRAPPER
 from .models.settings import JsonObject
 
 
@@ -72,4 +73,7 @@ def deserialize_overlays(
         saved = list(saved.values())
     if not isinstance(saved, list):
         return []
-    return [BarOverlay.model_validate(overlay) for overlay in saved]
+    return [
+        BarOverlay.model_validate(overlay, context=FROM_DATAWRAPPER)
+        for overlay in saved
+    ]

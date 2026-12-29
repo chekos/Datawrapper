@@ -3,7 +3,6 @@
 from typing import Any, ClassVar
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     JsonValue,
@@ -20,6 +19,7 @@ from datawrapper.charts.enums import (
     StrokeWidth,
     TextAlign,
 )
+from datawrapper.charts.models.known_settings import KnownSettings
 from datawrapper.charts.models.settings import JsonObject
 
 
@@ -93,7 +93,7 @@ def read_annotation_entries(
     return [{**entry} for entry in api_data]
 
 
-class ConnectorLine(BaseModel):
+class ConnectorLine(KnownSettings):
     """A base class for the Datawrapper API's 'connector-line' attribute.
 
     Note: The presence of this object implies the connector line is enabled. The enabled field
@@ -280,7 +280,7 @@ class ConnectorLine(BaseModel):
         return data
 
 
-class TextAnnotation(BaseModel):
+class TextAnnotation(KnownSettings):
     """A base class for the Datawrapper API's 'text-annotations' attribute."""
 
     model_config = ConfigDict(

@@ -605,13 +605,12 @@ class TestStackedBarChartHasNoSortRanges:
         assert "sort-ranges" not in visualize
         assert "sort-range" not in visualize
 
-    def test_passing_it_warns_and_is_ignored(self):
-        """Old code that passes sort_ranges gets the unrecognized-field warning."""
-        with pytest.warns(UserWarning, match="sort_ranges"):
-            chart = StackedBarChart(
+    def test_passing_it_is_refused(self):
+        """Old code that passes sort_ranges gets an error."""
+        with pytest.raises(ValueError, match="no setting 'sort_ranges'"):
+            StackedBarChart(
                 title="Test", data=pd.DataFrame({"A": [1]}), sort_ranges=True
             )
-        assert not hasattr(chart, "sort_ranges")
 
 
 class TestStackedBarChartHasNoRangeValueLabels:
@@ -624,15 +623,14 @@ class TestStackedBarChartHasNoRangeValueLabels:
         visualize = chart.serialize_model()["metadata"]["visualize"]
         assert "range-value-labels" not in visualize
 
-    def test_passing_it_warns_and_is_ignored(self):
-        """Old code that passes range_value_labels gets the unrecognized-field warning."""
-        with pytest.warns(UserWarning, match="range_value_labels"):
-            chart = StackedBarChart(
+    def test_passing_it_is_refused(self):
+        """Old code that passes range_value_labels gets an error."""
+        with pytest.raises(ValueError, match="no setting 'range_value_labels'"):
+            StackedBarChart(
                 title="Test",
                 data=pd.DataFrame({"A": [1]}),
                 range_value_labels="all",
             )
-        assert not hasattr(chart, "range_value_labels")
 
     def test_key_from_datawrapper_is_kept_through_raw_metadata(self):
         """A chart read from Datawrapper with the key still saves it back."""

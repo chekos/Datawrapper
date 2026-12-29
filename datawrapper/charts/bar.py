@@ -2,13 +2,14 @@ from collections.abc import Sequence
 from typing import ClassVar, Literal
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     SerializerFunctionWrapHandler,
     field_validator,
     model_serializer,
 )
+
+from datawrapper.charts.models.known_settings import FROM_DATAWRAPPER, KnownSettings
 
 from .base import BaseChart, JsonObject
 from .enums import DateFormat, NumberFormat, ReplaceFlagsType, ValueLabelAlignment
@@ -39,7 +40,7 @@ def _empty_range() -> list[int | float | str]:
     return ["", ""]
 
 
-class BarOverlay(BaseModel):
+class BarOverlay(KnownSettings):
     """A base class for the Datawrapper API's 'bar-overlay' attribute."""
 
     model_config = ConfigDict(
@@ -693,7 +694,8 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
             overlays = list(overlays.values())
         if isinstance(overlays, list):
             init_data["overlays"] = [
-                BarOverlay.model_validate(overlay) for overlay in overlays
+                BarOverlay.model_validate(overlay, context=FROM_DATAWRAPPER)
+                for overlay in overlays
             ]
 
         # Settings the shared mixins read

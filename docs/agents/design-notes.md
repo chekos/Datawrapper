@@ -99,6 +99,17 @@ class ScatterPlot(AnnotationsMixin, ColorByColumnMixin, BaseChart): ...
 
 Look in that file for the current list.
 
+## Misspelled settings
+
+Build every model that a user fills in on `KnownSettings`
+(`datawrapper/charts/models/known_settings.py`), not on `BaseModel`. It raises an error
+for a name the class does not have and suggests the closest one. A test in
+`tests/unit/test_known_settings.py` fails for a class that skips it.
+
+What Datawrapper sends is not checked, because it can hold settings we do not know yet.
+`BaseChart.get()` marks the whole read. Code that builds a model from a saved dictionary
+anywhere else passes `context=FROM_DATAWRAPPER`.
+
 ## Typed settings
 
 Datawrapper's settings are nested JSON, and what it sends is not always what we

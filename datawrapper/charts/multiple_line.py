@@ -2,11 +2,12 @@ from collections.abc import Sequence
 from typing import Annotated, Literal
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     field_validator,
 )
+
+from datawrapper.charts.models.known_settings import FROM_DATAWRAPPER, KnownSettings
 
 from .base import BaseChart
 from .enums import (
@@ -48,14 +49,14 @@ from .serializers import (
 )
 
 
-class MultipleLineAreaFill(BaseModel):
+class MultipleLineAreaFill(KnownSettings):
     """The area fill under every line of a :class:`MultipleLineChart`.
 
     Datawrapper saves this as the ``areaFill`` setting. The fill is drawn from
     each line down to the ``to`` value (by default the zero baseline, or the
     name of another column to fill the space between two lines).
 
-    Unknown extra fields are kept so new Datawrapper options survive a round trip.
+    Settings Datawrapper sends that are not listed here are kept when it is saved.
 
     Examples:
         >>> MultipleLineAreaFill(enabled=True, opacity=0.5).serialize_model()["enabled"]
@@ -130,11 +131,11 @@ class MultipleLineAreaFill(BaseModel):
         return serialized
 
 
-class MultipleLineSymbols(BaseModel):
+class MultipleLineSymbols(KnownSettings):
     """The point symbols drawn on the lines of a :class:`MultipleLineChart`.
 
-    Datawrapper saves this as the ``symbols`` setting. Unknown extra fields are
-    kept so new Datawrapper options survive a round trip.
+    Datawrapper saves this as the ``symbols`` setting. Settings
+    Datawrapper sends that are not listed here are kept when it is saved.
 
     Examples:
         >>> MultipleLineSymbols(enabled=True, shape="square").serialize_model()["shape"]
@@ -918,7 +919,7 @@ class MultipleLineChart(
         }
 
         init_data["custom_area_fills"] = [
-            AreaFill.model_validate(fill)
+            AreaFill.model_validate(fill, context=FROM_DATAWRAPPER)
             for fill in AreaFill.deserialize_model(visualize.get("custom-area-fills"))
         ]
         return init_data
