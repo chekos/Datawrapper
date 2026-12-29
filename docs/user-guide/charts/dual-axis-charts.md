@@ -8,60 +8,51 @@ This class was built from nine published example charts and is checked against D
 
 ## A simple example
 
-The block below plots monthly rainfall as columns against the right axis and temperature as a line against the left axis. The left axis (the blue line) is the temperature and the right axis (the dark columns) is the rainfall. Datawrapper reads month names such as "Jan" as dates, so the first label also shows a year. The detailed example and "Key settings" below show what else you can change.
-
-<iframe title="Rain and temperature, January to April" aria-label="Dual axis chart" id="datawrapper-chart-bnusC" src="https://datawrapper.dwcdn.net/bnusC/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+This chart shows the weather in Des Moines in a typical year. The temperature is a line, measured on the left axis, and the rain is drawn as columns, measured on the right axis.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Season": ["Winter", "Spring", "Summer", "Fall"],
+        "Temperature (°F)": [25.6, 51.0, 74.0, 52.9],
+        "Rain (inches)": [4.00, 11.43, 13.25, 7.87],
+    }
+)
+
 chart = dw.DualAxisChart(
-    title="Rain and temperature, January to April",
-    data=pd.DataFrame(
-        {
-            "Month": ["Jan", "Feb", "Mar", "Apr"],
-            "Temperature (°C)": [31, 32, 29, 25],
-            "Rainfall (mm)": [16, 13, 20, 38],
-        }
-    ),
-    y_columns=["Temperature (°C)"],
-    y2_columns=["Rainfall (mm)"],
+    title="Summer is the hottest and wettest season in Des Moines",
+    intro="Averages for each season, 1991-2020",
+    source_name="NOAA",
+    data=df,
+    y_columns=["Temperature (°F)"],
+    y2_columns=["Rain (inches)"],
     other_mark_type="column",
     other_mark_axis="y2",
 )
 chart.create()
 ```
 
-## A detailed example
+The chart this code makes:
 
-This example recreates [a chart published by Datawrapper](https://datawrapper.dwcdn.net/JiXNq/2/) of rainfall and temperature in Perth, Australia. It puts both temperatures on the left axis as lines and rainfall on the right axis as columns, with chosen colors, friendlier names in the color key, units after the numbers and a text note about the summers.
+<iframe title="Summer is the hottest and wettest season in Des Moines" aria-label="Dual axis chart" id="datawrapper-chart-bnusC" src="https://datawrapper.dwcdn.net/bnusC/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-```{gallery-example} dual_axis/perth-rainfall-temperature
+## More examples
+
+The gallery has more dual axis charts, each with its code.
+
+```{gallery-strip} DualAxisChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 The first column holds the labels or dates along the bottom. Every other column is a series. Name the series that belong to the left axis in `y_columns` and the ones that belong to the right axis in `y2_columns`. The samples show how the two axes are drawn: `other_mark_axis` says which axis holds the series drawn as `other_mark_type` (`"column"`, `"line"` or `"area"`), and in the samples the series of the other axis carry an entry in `lines`, the per-series settings (line width, symbols, value labels and interpolation).
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.DualAxisChart(
-    title="Guests and nightly rate",
-    data=pd.DataFrame(
-        {
-            "Year": [2015, 2016, 2017],
-            "Domestic guests": [12400, 12900, 13300],
-            "International guests": [8600, 9100, 9800],
-            "Avg nightly rate (€)": [89, 93, 97],
-        }
-    ),
-    y_columns=["Domestic guests", "International guests"],
-    y2_columns=["Avg nightly rate (€)"],
-)
-```
+In the example above, `Season` holds the labels, `Temperature (°F)` belongs to the left axis and `Rain (inches)` to the right one.
 
 ## Key settings
 
@@ -100,6 +91,8 @@ These are the settings you are most likely to want. The reference below lists al
 A few settings in the samples stay in `raw_metadata` without a field of their own: they appear with the same value in nearly every sample (`scale-y`, `label-colors`, and others), or in a single sample as left-overs that look like they came from a multiple lines chart (`gridLayout`, `panels`, `sort`, `symbols`). They are read and written back unchanged.
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.DualAxisChart

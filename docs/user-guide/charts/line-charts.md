@@ -4,35 +4,47 @@ A line chart shows how one or more numbers change over time.
 
 ## A simple example
 
-The block below follows daily bike rentals at two stations over a week. The first column holds the dates and each other column becomes a line. The detailed example and "Key settings" below show what else you can change.
+This chart follows the unemployment rate in Iowa and in the whole country, month by month. The first column of the data holds the dates and each other column becomes a line.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Month": pd.date_range("2026-01", periods=11, freq="MS").strftime("%Y-%m"),
+        "Iowa": [3.4, 3.4, 3.3, 3.3, 3.2, 3.2, 3.2, 3.2, 3.2, 3.3, 3.3],
+        "United States": [4.3, 4.4, 4.3, 4.3, 4.3, 4.2, 4.1, 4.1, 4.2, 4.1, 4.0],
+    }
+)
+
 chart = dw.LineChart(
-    title="Daily bike rentals",
-    data=pd.DataFrame(
-        {
-            "Date": pd.date_range("2024-06-03", periods=5).strftime("%Y-%m-%d"),
-            "Station A": [120, 135, 128, 160, 190],
-            "Station B": [80, 95, 90, 110, 150],
-        }
-    ),
+    title="Iowa's unemployment rate stayed below the nation's in 2026",
+    intro="Percent of the labor force, January to November, seasonally adjusted",
+    source_name="U.S. Bureau of Labor Statistics",
+    data=df,
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="Daily bike rentals" aria-label="Line chart" id="datawrapper-chart-ws4qC" src="https://datawrapper.dwcdn.net/ws4qC/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Iowa's unemployment rate stayed below the nation's in 2026" aria-label="Line chart" id="datawrapper-chart-ws4qC" src="https://datawrapper.dwcdn.net/ws4qC/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example recreates [a line chart published by Datawrapper](https://datawrapper.dwcdn.net/BsBaq/) of July land temperatures since 1753. It shades the 95% confidence interval between two hidden lines with an `AreaFill`, and starts the y axis at 8 degrees.
+The gallery has more line charts, each with its code.
 
-```{gallery-example} line/land-temps
+```{gallery-strip} LineChart
 ```
+
+[See the full gallery](../../gallery/index.md).
+
+## The data
+
+The first column is the x axis, for example dates or categories, and every other column becomes a line. To use a different column for the x axis, name it with `x_column`.
+
+In the example above, `Month` is the x axis, and `Iowa` and `United States` are the two lines.
 
 ## Configuring individual lines
 
@@ -138,27 +150,6 @@ chart = dw.LineChart(
 )
 ```
 
-## The data
-
-The first column is the x axis, for example dates or categories, and every other column becomes a line. To use a different column for the x axis, name it with `x_column`.
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.LineChart(
-    title="Average temperature",
-    data=pd.DataFrame(
-        {
-            "Year": ["2019", "2020", "2021"],
-            "City": [3.1, 3.4, 3.9],
-            "Rural": [2.2, 2.5, 2.4],
-        }
-    ),
-    interpolation="monotone-x",
-)
-```
-
 ## Key settings
 
 These are the settings you are most likely to want. The reference below lists all of them.
@@ -178,6 +169,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `plot_height_mode` | Whether the plot height is fixed or a ratio. | `"fixed"` |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.LineChart

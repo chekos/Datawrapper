@@ -4,54 +4,49 @@ A multiple column chart draws one small column chart for each series, side by si
 
 ## A simple example
 
-The block below shows visitors to three parks over four years, one small chart per park. The first column is the x axis and each other column becomes a panel. The detailed example and "Key settings" below show what else you can change.
+This chart shows how much rain and snow fell on four Iowa cities over four years, one small chart per city. The first column of the data is the x axis and each other column becomes a panel.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Year": ["2022", "2023", "2024", "2025"],
+        "Des Moines": [30.62, 24.96, 36.52, 35.20],
+        "Dubuque": [31.48, 32.29, 40.56, 32.16],
+        "Sioux City": [15.35, 27.63, 32.29, 27.57],
+        "Waterloo": [34.08, 22.65, 40.98, 35.49],
+    }
+)
+
 chart = dw.MultipleColumnChart(
-    title="Park visitors (thousands)",
-    data=pd.DataFrame(
-        {
-            "Year": ["2021", "2022", "2023", "2024"],
-            "Elm Park": [210, 240, 260, 290],
-            "Lake Park": [180, 175, 210, 205],
-            "Hill Park": [90, 120, 115, 140],
-        }
-    ),
+    title="Wet and dry years in four Iowa cities",
+    intro="Rain and melted snow, in inches",
+    source_name="NOAA",
+    data=df,
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="Park visitors (thousands)" aria-label="Small multiple column chart" id="datawrapper-chart-QN5q6" src="https://datawrapper.dwcdn.net/QN5q6/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Wet and dry years in four Iowa cities" aria-label="Small multiple column chart" id="datawrapper-chart-QN5q6" src="https://datawrapper.dwcdn.net/QN5q6/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example recreates [a set of small column charts published by Datawrapper](https://datawrapper.dwcdn.net/ZEBmw/) about the population of large cities from 1950 to 2035, one panel per city. It sorts the panels, picks out 2025 in red, gives each panel its own title and adds text notes, a dotted line on the Paris panel and a shaded band.
+The gallery has more multiple column charts, each with its code.
 
-```{gallery-example} multiple_column/population
+```{gallery-strip} MultipleColumnChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 The first column is the x axis, and every other column becomes a small chart of its own, called a panel.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.MultipleColumnChart(
-    title="Population by region",
-    data=pd.DataFrame(
-        {"Year": ["2019", "2020", "2021"], "Asia": [3, 4, 5], "Europe": [4, 3, 3]}
-    ),
-    grid_column=3,
-    sort=True,
-)
-```
+In the example above, `Year` is the x axis and each city is a panel.
 
 ## Key settings
 
@@ -85,6 +80,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `stack_color_legend` | Stack the color key items vertically instead of side by side. Only shows when `show_color_key` is on. | `False` |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ### Chart parameters
 

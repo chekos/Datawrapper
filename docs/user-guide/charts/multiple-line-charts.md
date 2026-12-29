@@ -4,22 +4,26 @@ A multiple line chart draws one small line chart for each series, side by side, 
 
 ## A simple example
 
-The block below shows the daily high temperature in three cities over four months, one small chart per city. The first column is the x axis and each other column becomes a panel. The detailed example and "Key settings" below show what else you can change.
+This chart follows the unemployment rate in three Iowa metro areas, one small chart per area. The first column of the data is the x axis and each other column becomes a panel.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Month": pd.date_range("2026-01", periods=10, freq="MS").strftime("%Y-%m"),
+        "Des Moines": [3.8, 3.5, 3.3, 2.5, 2.9, 3.2, 3.4, 3.7, 3.3, 3.3],
+        "Cedar Rapids": [3.8, 4.1, 3.4, 2.7, 3.0, 3.2, 3.7, 4.0, 3.5, 3.5],
+        "Iowa City": [2.9, 2.9, 2.6, 2.0, 2.4, 2.8, 3.1, 2.9, 2.8, 2.7],
+    }
+)
+
 chart = dw.MultipleLineChart(
-    title="Daily high temperature (°C)",
-    data=pd.DataFrame(
-        {
-            "Month": ["Jun", "Jul", "Aug", "Sep"],
-            "Oslo": [18, 21, 20, 14],
-            "Cairo": [35, 36, 36, 33],
-            "Lima": [19, 18, 18, 19],
-        }
-    ),
+    title="Unemployment is lower in Iowa City than in two larger metros",
+    intro="Percent of the labor force, January to October 2026, not seasonally adjusted",
+    source_name="U.S. Bureau of Labor Statistics",
+    data=df,
     grid_column=3,
 )
 chart.create()
@@ -27,32 +31,22 @@ chart.create()
 
 The chart this code makes:
 
-<iframe title="Daily high temperature (°C)" aria-label="Small multiple line chart" id="datawrapper-chart-lKG3f" src="https://datawrapper.dwcdn.net/lKG3f/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Unemployment is lower in Iowa City than in two larger metros" aria-label="Small multiple line chart" id="datawrapper-chart-lKG3f" src="https://datawrapper.dwcdn.net/lKG3f/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example recreates [a set of small line charts published by Datawrapper](https://datawrapper.dwcdn.net/1yhSd/1/) about bike and e-bike sales in Germany. Each panel has its own y axis and color, with symbols on the points and a light area fill under each line. A shaded range and text notes add context.
+The gallery has more multiple line charts, each with its code.
 
-```{gallery-example} multiple_line/bike-sales
+```{gallery-strip} MultipleLineChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 The first column is the x axis, usually dates or years. Every other column becomes a small chart of its own, called a panel, named after the column.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.MultipleLineChart(
-    title="Population by region",
-    data=pd.DataFrame(
-        {"Year": ["2019", "2020", "2021"], "Asia": [3, 4, 5], "Europe": [4, 3, 3]}
-    ),
-    grid_column=2,
-    sort=True,
-)
-```
+In the example above, `Month` is the x axis and each metro area is a panel.
 
 ## Key settings
 
@@ -83,6 +77,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `exclude_from_color_key` | Columns to leave out of the color key, as a list of names. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ### Chart parameters
 

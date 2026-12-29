@@ -4,20 +4,24 @@ A column chart compares one number across a set of categories, or over time, wit
 
 ## A simple example
 
-The block below shows the rain that fell in one town over five months. Each row is one column: a label and a height. The detailed example and "Key settings" below show what else you can change.
+This chart shows how many people Iowa gained in each of four years. Each row is one column: a label and a height.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Year": ["2021", "2022", "2023", "2024"],
+        "New residents": [7472, 4207, 15594, 23074],
+    }
+)
+
 chart = dw.ColumnChart(
-    title="Rainfall by month (mm)",
-    data=pd.DataFrame(
-        {
-            "Month": ["May", "Jun", "Jul", "Aug", "Sep"],
-            "Rain": [64, 48, 31, 40, 72],
-        }
-    ),
+    title="Iowa's population growth has picked up",
+    intro="People added in the year ending July 1",
+    source_name="U.S. Census Bureau",
+    data=df,
     show_value_labels="always",
 )
 chart.create()
@@ -25,29 +29,22 @@ chart.create()
 
 The chart this code makes:
 
-<iframe title="Rainfall by month (mm)" aria-label="Column Chart" id="datawrapper-chart-nfr6n" src="https://datawrapper.dwcdn.net/nfr6n/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Iowa's population growth has picked up" aria-label="Column Chart" id="datawrapper-chart-nfr6n" src="https://datawrapper.dwcdn.net/nfr6n/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example recreates [a column chart published by Datawrapper](https://datawrapper.dwcdn.net/1kvHa/). It picks out three forecasts in a darker color, writes the value on every column and gives the forecasts clearer labels without changing the data.
+The gallery has more column charts, each with its code.
 
-```{gallery-example} column/working-hours
+```{gallery-strip} ColumnChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per column, with one column of values. By default the first column holds the labels and the second column the heights, and further columns are not drawn. To compare several series side by side, see [multiple column charts](multiple-column-charts.md).
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.ColumnChart(
-    title="Unemployment rate",
-    data=pd.DataFrame({"Year": ["2020", "2021", "2022"], "Rate": [8.1, 5.4, 3.6]}),
-    show_value_labels="always",
-)
-```
+In the example above, `Year` holds the labels and `New residents` sets the heights.
 
 ## Key settings
 
@@ -77,6 +74,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `category_order` | The order of the categories in the color key, as a list of names. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.ColumnChart

@@ -8,34 +8,42 @@ A waterfall chart shows how a starting value grows and shrinks, one step at a ti
 
 ## A simple example
 
-The block below follows a bookshop's stock of one kind of book. The first row is the opening stock and is marked as a total; each row after it is a step up or down. Datawrapper draws the total columns in grey, the steps up in teal and the steps down in red, and adds a final "Total" column with the result (340 + 180 − 222 + 24 = 322). The detailed example and "Key settings" below show what else you can change.
-
-<iframe title="Fiction stock in the bookshop, Q1" aria-label="Waterfall chart" id="datawrapper-chart-3H3aD" src="https://datawrapper.dwcdn.net/3H3aD/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+This chart shows what raised and lowered Iowa's population in one year. Each row is one step up or down, and Datawrapper adds a final column with the result.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Change": ["Births", "Deaths", "From abroad", "Other states", "Other"],
+        "People": [36301, -32472, 19439, -231, 37],
+    }
+)
+
 chart = dw.WaterfallChart(
-    title="Fiction stock in the bookshop, Q1",
-    data=pd.DataFrame(
-        {
-            "label": ["Opening stock", "New deliveries", "Sales", "Returns"],
-            "value": [340, 180, -222, 24],
-            "is total": ["true", "", "", ""],
-        }
-    ),
+    title="Iowa grew by about 23,000 people in a year",
+    intro="Changes in population, July 2023 to July 2024",
+    source_name="U.S. Census Bureau",
+    data=df,
     data_format="differences",
+    start_column_type="difference",
 )
 chart.create()
 ```
 
-## A detailed example
+The chart this code makes:
 
-This example recreates [a waterfall chart published by Datawrapper](https://datawrapper.dwcdn.net/Nxpou/5/) about Germany's population. The first row (2023) is the starting value and each row after it is a change. The chart draws the changes as steps with a total at the end, uses its own colors for increases, decreases and totals, fixes the top of the y axis and adds text notes and shaded ranges.
+<iframe title="Iowa grew by about 23,000 people in a year" aria-label="Waterfall chart" id="datawrapper-chart-3H3aD" src="https://datawrapper.dwcdn.net/3H3aD/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-```{gallery-example} waterfall/german-population
+## More examples
+
+The gallery has more waterfall charts, each with its code.
+
+```{gallery-strip} WaterfallChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
@@ -45,20 +53,7 @@ One row for each step. The first column holds the labels and the second the numb
 - A third column that names a category for each row (`category` in the electricity and hiring samples), or marks total rows (`is total`, with `true` in the total rows, in the bookshop sample).
 - Running totals instead of changes: the Nintendo sample holds yearly cash balances and saves `data_format="runningTotals"`.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.WaterfallChart(
-    title="Hiring and departures",
-    data=pd.DataFrame(
-        {
-            "what": ["Start", "Hires", "Departures"],
-            "value": [60, 12, -10],
-        }
-    ),
-)
-```
+In the example above, `Change` holds the labels and `People` the numbers, which are changes.
 
 ## Key settings
 
@@ -81,7 +76,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `show_color_key`, `stack_color_legend` | Show the color key, and stack it. | not set |
 | `category_order`, `category_labels`, `exclude_from_color_key` | The order of the categories in the color key, the names shown for them, and the ones left out. The samples with a `category` column use `["total", "decrease", "increase"]` and leave `total` out of the key. | not set |
 | `groups_column` | The column that groups the rows into categories (the German population sample uses `category`). | not set |
-| `start_column_enabled`, `start_column_label`, `start_column_type` | The start column: whether it is drawn, its label, and its type (`"total"` in the samples). | not set |
+| `start_column_enabled`, `start_column_label`, `start_column_type` | The start column: whether it is drawn, its label, and its type. `"total"` draws the first row in the color for totals, and `"difference"` draws it as a gain or loss like the other rows. | not set |
 | `end_column_enabled`, `end_column_label` | The end column: whether it is drawn and its label. | not set |
 | `connecting_lines` | How the lines between columns look: `"regular"`, `"thick"` or `"invisible"` in the samples. | not set |
 | `value_labels_enabled`, `value_labels_show_on_columns`, `value_labels_prevent_overlap` | Value labels on the columns (`"totals"` in the samples). | not set |
@@ -94,6 +89,8 @@ These are the settings you are most likely to want. The reference below lists al
 `x_grid` and `y_grid` are the only settings the class writes for every chart. Their defaults come from the grid settings the other chart classes share, and every sample saves both. They match Datawrapper's definition of this type.
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.WaterfallChart
