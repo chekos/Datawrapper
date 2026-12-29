@@ -403,7 +403,7 @@ chart.place_labels = [
 | `align` | Where the text sits: `"t"`, `"m"` or `"b"` (top, middle, bottom) then `"l"`, `"c"` or `"r"` (left, center, right). The default is `"br"`, below and to the right. |
 | `visible` | `False` keeps the label but does not show it. |
 | `inverted` | Use light text, for a dark background. |
-| `custom` | Whether the label is your own (the default) or one Datawrapper suggested. It looks the same either way. |
+| `custom` | Whether you added the label yourself. Datawrapper's editor appears to save `False` for places its slider picks. No visible effect; leave it alone unless you are copying a map exactly. |
 
 On a map you loaded, change the list and save. A label you take out is gone, and `chart.place_labels = []` removes them all:
 

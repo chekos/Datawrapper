@@ -259,8 +259,8 @@ def test_a_label_added_to_a_loaded_map_is_drawn_unless_you_say_no(map_class) -> 
 #
 
 
-def test_a_label_can_be_marked_as_suggested_by_datawrapper() -> None:
-    """A new label is your own unless you say otherwise."""
+def test_a_new_label_is_saved_as_added_by_you() -> None:
+    """It is unless you say otherwise."""
     assert place().serialize_model()["custom"] is True
     assert place(custom=False).serialize_model()["custom"] is False
     assert "custom" not in place(custom=None).serialize_model()
@@ -268,9 +268,9 @@ def test_a_label_can_be_marked_as_suggested_by_datawrapper() -> None:
 
 def test_a_loaded_label_keeps_whose_it_is() -> None:
     """A label saved without the setting does not gain it."""
-    suggested = {**place().serialize_model(), "custom": False}
-    unmarked = {key: value for key, value in suggested.items() if key != "custom"}
-    for entry in (suggested, unmarked):
+    picked = {**place().serialize_model(), "custom": False}
+    unmarked = {key: value for key, value in picked.items() if key != "custom"}
+    for entry in (picked, unmarked):
         label = dw.MapPlaceLabel.read(entry)
         assert label.custom is entry.get("custom")
         assert label.serialize_model() == entry

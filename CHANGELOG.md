@@ -22,7 +22,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - `value_label_alignment` on stacked bars. No visible effect is known.
 
 - Maps: `show_labels=False` keeps the labels of a choropleth or symbol map but draws none, and
-  `MapPlaceLabel(custom=False)` marks a label as one Datawrapper suggested (#936).
+  `MapPlaceLabel` takes `custom`, whether you added the label yourself, which has no visible
+  effect (#936).
 
 ### Fixed
 

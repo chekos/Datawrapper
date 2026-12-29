@@ -835,8 +835,9 @@ class MapPlaceLabel(BaseModel):
     or ``b`` for top, middle or bottom, then ``l``, ``c`` or ``r`` for left,
     center or right. Datawrapper draws a label only when ``visible`` is true and
     ``align`` is set. ``inverted`` asks for light text, for a dark background.
-    ``custom`` says the label is your own, not one Datawrapper suggested. It does
-    not change how the label looks.
+    ``custom`` says whether you added the label yourself. Datawrapper's editor
+    appears to save ``False`` for places its slider picks. It has no visible
+    effect; leave it alone unless you are copying a map exactly.
 
     Examples:
         >>> label = MapPlaceLabel(text="Oslo", longitude=10.75, latitude=59.91)
@@ -878,10 +879,13 @@ class MapPlaceLabel(BaseModel):
         default=None, description="Whether to use light text, for dark backgrounds"
     )
 
-    #: Whether the label is the user's own
+    #: Whether the user added the label. No visible effect.
     custom: bool | None = Field(
         default=True,
-        description="Whether the label is your own, not one Datawrapper suggested",
+        description=(
+            "Whether you added the label yourself. Datawrapper's editor appears to "
+            "save False for places its slider picks. No visible effect"
+        ),
     )
 
     #: The label as Datawrapper saved it, or ``None`` for a new one
