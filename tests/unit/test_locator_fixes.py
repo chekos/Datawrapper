@@ -194,7 +194,7 @@ def test_impossible_saved_sizes_do_not_stop_a_map_loading():
     client = Mock()
     client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
     client.get.return_value = metadata
-    client.get_chart.return_value = metadata
+    client._get_chart.return_value = metadata
     client._get_text.return_value = '{"markers": []}'
     with (
         patch("datawrapper.Datawrapper", return_value=client),

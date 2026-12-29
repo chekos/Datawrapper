@@ -17,7 +17,7 @@ from datawrapper import BarChart, BaseChart, Datawrapper, get_chart
 def test_get_chart_rejects_missing_chart_types(metadata_type, expected_error):
     """The chart factory must fail clearly when metadata does not include a type."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "chart-123",
         "title": "Unknown chart",
         "type": metadata_type,
@@ -28,13 +28,13 @@ def test_get_chart_rejects_missing_chart_types(metadata_type, expected_error):
         with pytest.raises(ValueError, match=expected_error):
             get_chart("chart-123")
 
-    mock_client.get_chart.assert_called_once_with("chart-123")
+    mock_client._get_chart.assert_called_once_with("chart-123")
 
 
 def test_get_chart_unsupported_type_returns_base_chart_with_warning():
     """Unsupported types should use the BaseChart compatibility shim."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "map-123",
         "title": "Unsupported map",
         "type": "made-up-map",
@@ -60,7 +60,7 @@ def test_get_chart_unsupported_type_returns_base_chart_with_warning():
 def test_get_chart_prefers_explicit_token_over_environment(env_with_token):
     """Explicit credentials should win over ambient environment state."""
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "bar-123",
         "title": "Explicit token chart",
         "type": "d3-bars",
@@ -83,7 +83,7 @@ def test_get_chart_converts_empty_environment_token_to_none(monkeypatch):
     """An empty DATAWRAPPER_ACCESS_TOKEN should not be passed as a real token."""
     monkeypatch.setenv("DATAWRAPPER_ACCESS_TOKEN", "")
     mock_client = MagicMock(spec=Datawrapper)
-    mock_client.get_chart.return_value = {
+    mock_client._get_chart.return_value = {
         "id": "bar-456",
         "title": "Empty token chart",
         "type": "d3-bars",
