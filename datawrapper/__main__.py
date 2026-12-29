@@ -96,6 +96,7 @@ class Datawrapper:
         timeout: int = 15,
         data: dict[str, Any] | None = None,
         extra_headers: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
     ) -> bool:
         """Make a DELETE request to the Datawrapper API.
 
@@ -104,6 +105,7 @@ class Datawrapper:
             timeout (int, optional): The timeout for the request in seconds, by default 15
             data (dict, optional): A dictionary of data to pass to the request, by default None
             extra_headers (dict, optional): A dictionary of extra headers to pass to the request, by default None
+            params (dict, optional): Query parameters to add to the address, by default None
 
         Returns:
             bool: Whether the request was successful.
@@ -126,6 +128,9 @@ class Datawrapper:
         # Add data if provided
         if data:
             kwargs["json"] = data
+
+        if params:
+            kwargs["params"] = params
 
         # Make the request
         response = r.delete(url, timeout=timeout, **kwargs)
@@ -809,7 +814,8 @@ class Datawrapper:
             _query["type"] = chart_type
         if theme:
             _query["theme"] = theme
-        if external_data_url:
+        # Empty text is sent too: it removes the chart's external data address.
+        if external_data_url is not None:
             _query["externalData"] = external_data_url
         if folder_id:
             _query["folderId"] = folder_id

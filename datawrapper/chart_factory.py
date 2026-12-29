@@ -75,3 +75,35 @@ def get_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
     # Use string literal to avoid NameError at runtime
     chart_class_typed = cast("type[BaseChart]", chart_class)
     return chart_class_typed.get(chart_id=chart_id, access_token=access_token)
+
+
+def restore_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
+    """Bring a deleted chart back from the trash and return it.
+
+    Datawrapper keeps a deleted chart for 30 days. A chart deleted with
+    ``delete(permanent=True)`` cannot be restored.
+
+    Args:
+        chart_id: The ID of the deleted chart.
+        access_token: Optional Datawrapper API access token. If not provided,
+            will attempt to use the DATAWRAPPER_ACCESS_TOKEN environment variable.
+
+    Returns:
+        BaseChart: The restored chart, as :func:`get_chart` returns it.
+
+    Raises:
+        ValueError: If the chart metadata is missing a type
+        FailedRequestError: If Datawrapper cannot restore or return the chart
+        InvalidRequestError: If the request is invalid
+
+    Example:
+        >>> from datawrapper import restore_chart
+        >>> chart = restore_chart("abc12")  # doctest: +SKIP
+    """
+    # Import here to avoid circular imports
+    from datawrapper import Datawrapper
+
+    access_token = access_token or os.getenv("DATAWRAPPER_ACCESS_TOKEN") or None
+    dw = Datawrapper(access_token=access_token)
+    dw.post(f"{dw._CHARTS_URL}/{chart_id}/restore")
+    return get_chart(chart_id, access_token=access_token)
