@@ -314,8 +314,9 @@ def test_simple_example_is_run_by_the_docs_checker(entry: ChartEntry) -> None:
 def test_class_is_in_the_api_reference(entry: ChartEntry) -> None:
     """Each class has an ``autoclass`` entry in docs/user-guide/api/."""
     assert entry.name in documented_names(), (
-        f"{entry.name} has no entry in docs/user-guide/api/chart-classes.rst. "
-        f"Add '.. autoclass:: {entry.name}' there."
+        f"{entry.name} has no page in docs/user-guide/api/charts/. "
+        f"Copy another one, change it to '.. autoclass:: {entry.name}', and list it in "
+        "docs/user-guide/api/chart-classes.rst."
     )
 
 

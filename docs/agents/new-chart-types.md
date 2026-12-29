@@ -201,7 +201,8 @@ nearly every branch, so expect to merge by hand when branches stack:
     (`made-up-map`).
   - `tests/utils/roundtrip.py` if the samples store something it does not fold yet
     (for example `independentYScales` saved as plain `true`).
-- **Docs.** The docs page, `docs/index.md` (toctree), `docs/user-guide/api/chart-classes.rst`,
+- **Docs.** The docs page, `docs/index.md` (toctree), a page in
+  `docs/user-guide/api/charts/` listed in `docs/user-guide/api/chart-classes.rst`,
   `docs/user-guide/api/models.rst` (every annotation or panel class you add; only
   `test_api_docs_cover_exports` catches a miss), and the sentence in
   `docs/user-guide/exporting.md` that lists the classes sizing their own height (if yours does).
@@ -209,7 +210,7 @@ nearly every branch, so expect to merge by hand when branches stack:
 - **Home page picture.** `docs/chart-types/<stem>.png` (see step 7).
 - **`CHANGELOG.md`**, a new entry under `Unreleased`.
 
-The autoclass blocks in `models.rst` and `chart-classes.rst` share a tail, so when two
+The autoclass blocks in `models.rst` share a tail, so when two
 branches add blocks at the same place, close the first block by hand.
 
 The `Any` limit in `tests/unit/test_ratchets.py` only goes down, and its pinned number is
@@ -390,7 +391,8 @@ make live-strays
   and shows the chart without its title or footer. A starting point is
   `chart.export_png(width=512, height=320, plain=True, zoom=1)` on the published example.
   Look at the result, and crop it if it is too tall.
-- Add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`.
+- Add a page to `docs/user-guide/api/charts/` (copy another one) and list it in
+  `docs/user-guide/api/chart-classes.rst`.
 - Add a changelog entry under `Unreleased` in `CHANGELOG.md`.
 - If the change can break existing code, add a note to `docs/user-guide/upgrading.md`.
 

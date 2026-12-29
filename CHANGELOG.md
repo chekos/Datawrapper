@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The API reference describes every setting, gives each chart class its own page and says what
+  each choice of an enum does, with a sample for every number and date format (#1029). The
+  descriptions of `LineInterpolation`'s steps were wrong and are now correct.
 - Three new guides in the documentation: preparing and formatting data, notes and highlights on
   charts, and what to do when something goes wrong (#1027).
 - Every chart class now says what the chart shows, when to use another one and how to lay out the

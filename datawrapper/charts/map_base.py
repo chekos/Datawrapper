@@ -317,6 +317,7 @@ class MapBase(BaseChart):
 
     #: Place names drawn on the map
     # Dictionaries are turned into label objects by the validator below.
+    #: Place names drawn on the map. An empty list removes the saved ones
     place_labels: Sequence[MapPlaceLabel] = Field(
         default_factory=list,
         alias="place-labels",
@@ -579,6 +580,7 @@ class MapBase(BaseChart):
     )
     #: Shaded ranges, saved by maps but not drawn
     # Dictionaries are turned into annotation objects by the validator below.
+    #: Saved as range-annotations. No effect on a map is known
     range_annotations: Sequence[RangeAnnotation | JsonObject] = Field(
         default_factory=list,
         alias="range-annotations",

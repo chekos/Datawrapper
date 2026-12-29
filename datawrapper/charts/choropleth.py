@@ -274,6 +274,8 @@ class ChoroplethMap(MapBase):
 
     #: Place names drawn on the map
     # Dictionaries are turned into label objects by the inherited validator.
+    #: Place names drawn on the map. An empty list removes the saved ones. Not to be
+    #: used with label_column
     place_labels: Sequence[MapPlaceLabel] = Field(
         default_factory=list,
         alias="place-labels",

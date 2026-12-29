@@ -34,10 +34,12 @@ class GridDisplayMixin:
     (for example "on" stays "on"; it is not turned into True).
     """
 
+    #: X-axis grid display setting. Controls vertical grid lines.
     x_grid: GridDisplay | str | bool | None = Field(
         default="off",
         description="X-axis grid display setting. Controls vertical grid lines.",
     )
+    #: Y-axis grid display setting. Controls horizontal grid lines.
     y_grid: GridDisplay | str | bool | None = Field(
         default="on",
         description="Y-axis grid display setting. Controls horizontal grid lines.",
@@ -104,10 +106,12 @@ class GridFormatMixin:
     Used by: LineChart, AreaChart, ColumnChart, MultipleColumnChart
     """
 
+    #: Format string for X-axis grid labels. Supports date and number formats.
     x_grid_format: DateFormat | NumberFormat | str | None = Field(
         default=None,
         description="Format string for X-axis grid labels. Supports date and number formats.",
     )
+    #: Format string for Y-axis grid labels. Supports number formats.
     y_grid_format: NumberFormat | str | None = Field(
         default=None,
         description="Format string for Y-axis grid labels. Supports number formats.",
@@ -166,10 +170,12 @@ class CustomRangeMixin:
 
     # Kept as Any: axis limits may be numbers, numpy numbers or dates, and a
     # JSON-only type would reject the numpy numbers and dates accepted today.
+    #: Custom range for X-axis as [min, max]. Overrides automatic range calculation.
     custom_range_x: list[Any] | tuple[Any, Any] | None = Field(
         default=None,
         description="Custom range for X-axis as [min, max]. Overrides automatic range calculation.",
     )
+    #: Custom range for Y-axis as [min, max]. Overrides automatic range calculation.
     custom_range_y: list[Any] | tuple[Any, Any] | None = Field(
         default=None,
         description="Custom range for Y-axis as [min, max]. Overrides automatic range calculation.",
@@ -223,10 +229,12 @@ class CustomTicksMixin:
     """
 
     # Kept as Any for the same reason as the custom ranges above.
+    #: Custom tick mark positions for X-axis. List of values where ticks should appear.
     custom_ticks_x: list[Any] | None = Field(
         default=None,
         description="Custom tick mark positions for X-axis. List of values where ticks should appear.",
     )
+    #: Custom tick mark positions for Y-axis. List of values where ticks should appear.
     custom_ticks_y: list[Any] | None = Field(
         default=None,
         description="Custom tick mark positions for Y-axis. List of values where ticks should appear.",
@@ -287,11 +295,13 @@ class AnnotationsMixin:
 
     # dict[Any, Any], not JsonObject: a typed dictionary changes which side of the
     # union pydantic picks, and the round-trip changes. Kept as it was.
+    #: A list of text annotations to display on the chart
     text_annotations: Sequence[TextAnnotation | dict[Any, Any]] = Field(
         default_factory=list,
         alias="text-annotations",
         description="A list of text annotations to display on the chart",
     )
+    #: A list of range annotations to display on the chart
     range_annotations: Sequence[RangeAnnotation | dict[Any, Any]] = Field(
         default_factory=list,
         alias="range-annotations",
@@ -410,6 +420,8 @@ class ColorByColumnMixin:
     When it is not set, the flag is on if the chart has a color map, as before.
     """
 
+    #: Whether the colors come from a column of the data. When not set, it is on if the
+    #: chart has a color map.
     color_by_column: bool | None = Field(
         default=None,
         description=(
@@ -475,6 +487,8 @@ class GroupByColumnMixin:
     When it is not set, grouping is on if a grouping column is set, as before.
     """
 
+    #: Whether the data is grouped by the grouping column. When not set, it is on if a
+    #: grouping column is set.
     group_by_column: bool | None = Field(
         default=None,
         description=(

@@ -10,11 +10,14 @@ class LineInterpolation(str, Enum):
 
     Attributes:
         LINEAR: Straight lines between points
-        STEP: Step function (horizontal then vertical)
-        STEP_AFTER: Step function (vertical then horizontal)
-        STEP_BEFORE: Step function (horizontal then vertical, alternative)
-        CARDINAL: Smooth curved lines using cardinal splines
-        MONOTONE: Smooth curved lines that preserve monotonicity
+        STEP: Steps that change halfway between two points
+        STEP_AFTER: Steps that hold each value until the next point, then change
+        STEP_BEFORE: Steps that change to the next value right away
+        CARDINAL: A smooth curve that can swing past the highest and lowest points
+        MONOTONE: A smooth curve that never swings past the points
+        MONOTONE_X: The same as MONOTONE
+        CURVED: The same as MONOTONE
+        NATURAL: A smooth curve that can swing past the highest and lowest points
 
     Examples:
         >>> from datawrapper.charts import LineChart, LineInterpolation

@@ -12,7 +12,7 @@ sys.path.append(str(Path(__file__).resolve().parents[2] / "docs" / "_ext"))
 
 import parameter_format
 
-from datawrapper.charts import BarChart, BaseChart, TextAnnotation
+from datawrapper.charts import BarChart, BaseChart, TextAnnotation, enums
 from tests.registry import ENTRIES
 
 
@@ -106,3 +106,9 @@ def test_no_chart_shows_internal_names(entry) -> None:
         kind = parameter_format.format_type(field_info.annotation)
         assert "PydanticUndefined" not in default, name
         assert "UnionType" not in kind, name
+
+
+@pytest.mark.parametrize("name", enums.__all__)
+def test_an_enum_says_what_each_choice_does(name):
+    choices = getattr(enums, name)
+    assert list(parameter_format.choice_notes(choices)) == list(choices.__members__)

@@ -160,6 +160,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
 
     #: The range for the x-axis
     # Any: limits may be numbers, numpy numbers or dates, which a JSON-only type rejects.
+    #: The range for the x-axis
     x_range: tuple[Any, Any] | list[Any] = Field(
         default=("", ""),
         alias="x-range",
@@ -168,6 +169,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
 
     #: Custom ticks for the x-axis
     # Any: ticks may be numbers, numpy numbers or dates, which a JSON-only type rejects.
+    #: Custom ticks for the x-axis
     x_ticks: list[Any] = Field(
         default_factory=list,
         alias="x-ticks",
@@ -215,6 +217,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
 
     #: The range for the y-axis
     # Any: limits may be numbers, numpy numbers or dates, which a JSON-only type rejects.
+    #: The range for the y-axis
     y_range: tuple[Any, Any] | list[Any] = Field(
         default=("", ""),
         alias="y-range",
@@ -223,6 +226,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
 
     #: Custom ticks for the y-axis
     # Any: ticks may be numbers, numpy numbers or dates, which a JSON-only type rejects.
+    #: Custom ticks for the y-axis
     y_ticks: list[Any] = Field(
         default_factory=list,
         alias="y-ticks",

@@ -4,11 +4,13 @@ from enum import Enum
 class LineDash(str, Enum):
     """Line dash pattern options for line charts.
 
-    These values control the dash pattern of lines in charts:
-    - SOLID (style0) = No dashes (default)
-    - SHORT_DASH (style1) = Short dashes (2.3,2 pattern)
-    - MEDIUM_DASH (style2) = Medium dashes (5,3 pattern)
-    - LONG_DASH (style3) = Long dashes (7.5,3 pattern)
+    These values control the dash pattern of lines in charts.
+
+    Attributes:
+        SOLID: No dashes (default)
+        SHORT_DASH: Short dashes (2.3,2 pattern)
+        MEDIUM_DASH: Medium dashes (5,3 pattern)
+        LONG_DASH: Long dashes (7.5,3 pattern)
 
     Examples:
         >>> from datawrapper.charts import Line

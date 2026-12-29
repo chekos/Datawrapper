@@ -7,6 +7,8 @@ so its tests run where the documentation tools are not installed. The
 
 from __future__ import annotations
 
+import inspect
+import re
 from enum import Enum
 from types import UnionType
 from typing import Annotated, Any, Literal, Union, get_args, get_origin
@@ -99,6 +101,28 @@ def format_default(field_info: FieldInfo) -> str:
         return "**Required**"
     value = field_info.get_default(call_default_factory=True, validated_data={})
     return f"``{format_value(value)}``"
+
+
+def choice_notes(enum_cls: type[Enum]) -> dict[str, str]:
+    """Read what each choice of an enum does from its docstring.
+
+    Args:
+        enum_cls: An enum whose docstring has an ``Attributes:`` section.
+
+    Returns:
+        The name of each choice, and the text after it.
+
+    Example:
+        >>> from datawrapper import NumberFormat
+        >>> choice_notes(NumberFormat)["ABBREVIATED"]
+        '1234567.891 becomes 1M'
+    """
+    text = inspect.cleandoc(enum_cls.__doc__ or "")
+    section = re.search(r"^Attributes:\n((?:[ ].*\n?)+)", text, re.M)
+    found = re.findall(
+        r"^    (\w+): (.+(?:\n     +.+)*)", section[1] if section else "", re.M
+    )
+    return {name: " ".join(note.split()) for name, note in found}
 
 
 def split_fields(

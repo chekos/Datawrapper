@@ -77,6 +77,63 @@ class DateFormat(str, Enum):
     - LLLL = Long datetime with time
     - LT = Time (8:30 AM in en-US, 08:30 in de-DE)
 
+    The samples show March 5, 2026 at 2:07:09 PM, a Thursday.
+
+    Attributes:
+        AUTO: Datawrapper picks the format from the dates. For the axes of lines,
+            columns and scatter plots. For the row labels of a bar chart it prints stray
+            letters, so do not use it there
+        YEAR_FULL: 2026
+        YEAR_TWO_DIGIT: 26
+        YEAR_ABBREVIATED: '26
+        YEAR_ABBREVIATED_FIRST: 2026 for the first date, then '27, '28
+        QUARTER: 1
+        YEAR_QUARTER: 2026 Q1
+        YEAR_QUARTER_MULTILINE: Q1, with 2026 on a second line where the year changes
+        MONTH_FULL: March
+        MONTH_ABBREVIATED: Mar
+        MONTH_NUMBER_PADDED: 03
+        MONTH_NUMBER: 3
+        MONTH_ABBREVIATED_WITH_YEAR: Mar '26
+        YEAR_MONTH_MULTILINE: Mar, with 2026 on a second line where the year changes
+        WEEK_OF_YEAR_PADDED: 10. The first week of a year is 01
+        WEEK_OF_YEAR: 10. The first week of a year is 1
+        WEEK_OF_YEAR_ORDINAL: 10th
+        DAY_PADDED: 05
+        DAY: 5
+        DAY_ORDINAL: 5th
+        MONTH_DAY_MULTILINE: 05, with Mar on a second line where the month changes
+        MONTH_DAY_YEAR_FULL: March 5, 2026
+        DAY_OF_WEEK_FULL: Thursday
+        DAY_OF_WEEK_SHORT: Thu
+        DAY_OF_WEEK_MIN: Th
+        DAY_OF_WEEK_NUMBER: 4, because Sunday is 0
+        SPORT_SEASON_FULL: 2026-27
+        SPORT_SEASON_ABBREVIATED: '26-'27
+        HOUR_24_PADDED: 14. Midnight is 00
+        HOUR_24: 14. Midnight is 0
+        HOUR_12_PADDED: 02
+        HOUR_12: 2
+        HOUR_24_ALT_PADDED: 14. Midnight is 24, and 8 in the morning is 08
+        HOUR_24_ALT: 14. Midnight is 24, and 8 in the morning is 8
+        MINUTE_PADDED: 07
+        MINUTE: 7
+        SECOND_PADDED: 09
+        SECOND: 9
+        MILLISECOND: 000
+        AM_PM_UPPER: PM
+        AM_PM_LOWER: pm
+        TIMEZONE_OFFSET: -05:00, for a reader in New York
+        TIMEZONE_OFFSET_NO_COLON: -0500, for a reader in New York
+        UNIX_TIMESTAMP_SECONDS: 1772737629, the seconds since the start of 1970
+        UNIX_TIMESTAMP_MILLISECONDS: 1772737629000, the milliseconds since the start of
+            1970
+        LOCALE_DATE_SHORT: 03/05/2026 in U.S. English
+        LOCALE_DATE_LONG: March 5, 2026 in U.S. English
+        LOCALE_DATETIME_SHORT: March 5, 2026 2:07 PM in U.S. English
+        LOCALE_DATETIME_LONG: Thursday, March 5, 2026 2:07 PM in U.S. English
+        LOCALE_TIME: 2:07 PM in U.S. English
+
     Examples:
         >>> from datawrapper.charts import LineChart
         >>> chart = LineChart(title="Example")

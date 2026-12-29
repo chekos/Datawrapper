@@ -16,6 +16,7 @@ extensions = [
     "myst_parser",
     "parameter_table",
     "enum_table",
+    "reference_settings",
     "gallery_pages",
     "llms_text",
 ]

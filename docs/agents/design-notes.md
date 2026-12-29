@@ -336,7 +336,7 @@ no exceptions.
 | Docs page | `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`) with the sections "A simple example", "The data", "Key settings" and "Reference". |
 | Simple example | "A simple example" is the first `##` section of the page: one Python block of about 15 lines (never more than 20), a few rows of data written inline (no `http`, no `read_csv`), and `chart.create()` at the end. `scripts/check_doc_examples.py` must run it, not skip it. |
 | Gallery | At least one example in `docs/gallery/examples/<name>/`. See "Gallery examples" in `new-chart-types.md`. |
-| API reference | An `autoclass` entry in `docs/user-guide/api/chart-classes.rst`. |
+| API reference | A page in `docs/user-guide/api/charts/` with an `autoclass` entry, listed in `docs/user-guide/api/chart-classes.rst`. The docs build fails when a public setting has no `#:` comment above it. |
 | Exports | The class is in `__all__` of both `datawrapper` and `datawrapper.charts`. |
 | Type checking | `tests/type_checking/test_type_rules.py` covers the class on its own. |
 | Descriptions | Every field has a `description` of at least three words (`tests/unit/test_setting_descriptions.py`). Say what it does, its values and units, and when it applies. A `#:` comment does not reach the JSON schema that AI tools read. In a `#:` comment, start a new line after a colon, or the docs take the words before it for a type. Check Datawrapper's published settings list, but write your own words and draw the chart if the two disagree. |

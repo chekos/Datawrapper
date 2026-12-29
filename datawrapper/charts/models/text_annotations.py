@@ -480,6 +480,7 @@ class TextAnnotation(KnownSettings):
 
     #: The connector line for the annotation (None = disabled, object = enabled)
     # dict[Any, Any], not JsonObject: see the note on text_annotations in mixins.py.
+    #: The connector line for the annotation (None = disabled, object = enabled)
     connector_line: ConnectorLine | dict[Any, Any] | None = Field(
         default=None,
         alias="connectorLine",

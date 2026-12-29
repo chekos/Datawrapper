@@ -648,18 +648,22 @@ For practical workflow guidance, examples, and migration notes, see the
 
 .. autoclass:: datawrapper.PointMarker
    :members:
+   :inherited-members: BaseModel
    :show-inheritance:
 
 .. autoclass:: datawrapper.AreaMarker
    :members:
+   :inherited-members: BaseModel
    :show-inheritance:
 
 .. autoclass:: datawrapper.LineMarker
    :members:
+   :inherited-members: BaseModel
    :show-inheritance:
 
 .. autoclass:: datawrapper.ArrowMarker
    :members:
+   :inherited-members: BaseModel
    :show-inheritance:
 
 .. autoclass:: datawrapper.ArrowCurve
