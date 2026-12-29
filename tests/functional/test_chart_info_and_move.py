@@ -114,6 +114,14 @@ def test_get_reads_the_information(api: MagicMock) -> None:
     )
 
 
+def test_unpublished_chart_has_no_address() -> None:
+    """Datawrapper still lists the old address after unpublishing."""
+    info = ChartInfo.from_api(published_chart(publishedAt=None, publicVersion=0))
+
+    assert info.public_url is None
+    assert not info.is_published
+
+
 def test_missing_and_null_keys_are_none() -> None:
     """A short answer, such as a search result, can still be read."""
     info = ChartInfo.from_api(
@@ -360,7 +368,7 @@ def test_unpublish_updates_the_information(api: MagicMock) -> None:
     info = info_of(chart)
     assert not info.is_published
     assert info.public_url is None
-    assert info.public_version == 1
+    assert info.public_version == 0
     assert names(api) == ["post"]
 
 

@@ -1880,10 +1880,10 @@ class BaseChart(BaseModel):
             )
         client = self._get_client(access_token)
         client.post(f"{client._CHARTS_URL}/{self.chart_id}/unpublish")
-        # The answer does not hold the chart, but these two are now certain.
+        # The answer does not hold the chart, but these are now certain.
         if self.info:
             self._info = self.info.model_copy(
-                update={"published_at": None, "public_url": None}
+                update={"published_at": None, "public_url": None, "public_version": 0}
             )
         return self
 

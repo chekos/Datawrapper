@@ -54,8 +54,10 @@ class ChartInfo(BaseModel):
         created_at: When the chart was made.
         last_modified_at: When the chart was last changed.
         published_at: When the chart was last published. ``None`` if it is not.
-        public_url: The web address of the published chart.
+        public_url: The web address of the published chart. ``None`` if it is not
+            published, even when Datawrapper still lists the old address.
         public_version: A number that goes up each time the chart is published.
+            Unpublishing sets it back to 0.
 
     Returns:
         A ``ChartInfo`` that cannot be changed.
@@ -121,6 +123,7 @@ class ChartInfo(BaseModel):
             ('abc12', 'news', None)
         """
         chart = SettingsReader(response)
+        published_at = _read_time(chart.get_str("publishedAt"))
         chart_id = chart.get_str("id")
         if not chart_id:
             raise ValueError("A chart from Datawrapper needs an id.")
@@ -134,7 +137,9 @@ class ChartInfo(BaseModel):
             author_id=chart.get_int("authorId"),
             created_at=_read_time(chart.get_str("createdAt")),
             last_modified_at=_read_time(chart.get_str("lastModifiedAt")),
-            published_at=_read_time(chart.get_str("publishedAt")),
-            public_url=chart.get_str("publicUrl"),
+            published_at=published_at,
+            # Datawrapper keeps listing the address of an unpublished chart, though
+            # it no longer works.
+            public_url=chart.get_str("publicUrl") if published_at else None,
             public_version=chart.get_int("publicVersion"),
         )
