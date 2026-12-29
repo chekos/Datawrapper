@@ -43,9 +43,6 @@ class Datawrapper:
     _BASEMAPS_URL = _BASE_URL + "/v3/basemaps"  #: The endpoint for basemap methods
     _FOLDERS_URL = _BASE_URL + "/v3/folders"  #: The endpoint for folder methods
     _LOGIN_URL = _BASE_URL + "/v3/auth/login"  #: The endpoint for login methods
-    _LOGIN_SCOPES_URL = (
-        _BASE_URL + "/v3/auth/token-scopes"
-    )  #: The endpoint for login scopes
     _LOGIN_TOKENS_URL = (
         _BASE_URL + "/v3/auth/login-tokens"
     )  #: The endpoint for login tokens
@@ -535,14 +532,6 @@ class Datawrapper:
             bool: True if the API token was deleted successfully.
         """
         return self.delete(f"{self._API_TOKEN_URL}/{token_id}")
-
-    def get_token_scopes(self) -> list[str]:
-        """Get the scopes that are available to the current user.
-
-        Returns:
-            list[str]: A list containing the scopes available to the current user.
-        """
-        return cast("list[str]", self.get(self._LOGIN_SCOPES_URL))
 
     #
     # Basemap actions

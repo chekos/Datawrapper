@@ -76,6 +76,10 @@ you set them. Now the defaults of your team and theme apply. To keep one off, se
 **`serialize_model()` is typed as a dictionary of JSON values.** If you annotate its
 result, use `Mapping[str, object]` or `dict[str, Any]`.
 
+**`Datawrapper.get_token_scopes()` is gone.** Datawrapper no longer has the address it
+used, so it only raised an error. You choose what a token may do when you make it, on your
+[API tokens page](https://app.datawrapper.de/account/api-tokens).
+
 **The `dev`, `test` and `docs` install extras are gone.** To work on the library, run
 `make bootstrap` from a clone. `pip install datawrapper` is unchanged. The package now
 needs `clevercsv`, `chardet` below version 6 and `regex`, and no longer needs `rich` or

@@ -32,7 +32,6 @@ class TestGetRequests:
                 "/v3/auth/tokens",
                 {"offset": "3"},
             ),
-            ("get_token_scopes", {}, "/v3/auth/token-scopes", {}),
             # Basemaps
             ("get_basemaps", {}, "/v3/basemaps", {}),
             (
