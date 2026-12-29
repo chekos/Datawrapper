@@ -1,7 +1,8 @@
 # Account, folders and themes
 
-These methods live on the lower-level `Datawrapper` client. You do not need them to
-make charts with the chart classes.
+Folders have their own class, `dw.Folder`. The account, theme and workspace methods
+below live on the lower-level `Datawrapper` client. You do not need any of them to make
+charts with the chart classes.
 
 ```python
 import datawrapper as dw
@@ -33,24 +34,77 @@ and the same `workspace` option. Without it Datawrapper answers `400`.
 
 ## Folders
 
-`get_folders()` has one entry for your own folders (`type` is `"user"`) and one for
-each team you belong to (`"team"`):
+[`dw.Folder`](../api/models.rst) is one folder, in your own archive or in a team's. Like
+the chart classes, it reads `DATAWRAPPER_ACCESS_TOKEN` unless you pass `access_token`,
+and keeps using that token for what you do with the folder.
+
+### Finding folders
 
 ```python
-for owner in client.get_folders()["list"]:
-    for folder in owner["folders"]:
-        print(owner["type"], folder["id"], folder["name"])
+import datawrapper as dw
 
-folder = client.create_folder(name="Q4 2024 Reports")
+for folder in dw.Folder.list_all():
+    print(folder.folder_id, folder.name, folder.parent_id, folder.team_id)
 
-chart = dw.get_chart("abc12")
-chart.move(folder["id"])
-print(chart.info.folder_id)
+folder = dw.Folder.get(123)  # one folder, by its ID
 ```
 
-`move()` can also change the team or workspace, and `create()` takes the same places for
-a new chart. See [Choosing where a chart goes](../chart-operations.md#choosing-where-a-chart-goes).
-The older `client.move_chart(chart_id=..., folder_id=...)` still works.
+`list_all()` gives every folder you can see, including folders inside folders. Pass
+`workspace="my-desk"` for one workspace's folders. A `parent_id` of `None` means the top
+level, and a `team_id` of `None` means the folder is private to you.
+
+### Looking inside
+
+```python
+for chart in folder.charts(published=True):
+    print(chart.chart_id, chart.title)
+
+for inner in folder.folders():
+    print(inner.folder_id, inner.name)
+```
+
+`charts()` takes the search text and options of
+[`find_charts()`](../chart-operations.md#finding-charts), and like it gives up to 100
+charts unless you set `limit`. `folders()` lists only the folders directly inside.
+
+### Making, renaming, moving and copying
+
+```python
+folder = dw.Folder.create("Elections")
+inner = dw.Folder.create("2028", parent_id=folder.folder_id)
+
+inner.rename("2028 primaries")
+inner.move(None)  # to the top level
+
+duplicate = inner.copy(folder.folder_id)
+```
+
+- Without `team_id`, `create()` makes a folder that is private to you. Give it, with the
+  team's ID, for a team's folder.
+- `move()` and `copy()` keep the folder with its present team, or private, unless you
+  pass `team_id`. Pass it when the destination belongs to another team. They also take
+  `workspace`. They cannot move or copy a team's folder to your private archive.
+- `copy()` returns the new folder only if Datawrapper's answer says which one it is.
+  Otherwise it returns `None`, and you can find the copy with `list_all()`.
+- The folder object is updated by `rename()` and `move()`. It does not notice changes made
+  in the web app.
+
+To put a chart in a folder, use `chart.move(folder.folder_id)`, or
+`chart.create(folder_id=folder.folder_id)` for a new one. See
+[Choosing where a chart goes](../chart-operations.md#choosing-where-a-chart-goes).
+
+### Deleting
+
+```python
+dw.Folder.get(456).delete()
+```
+
+**It is not known what happens to the charts and folders inside a deleted folder.**
+Datawrapper's API specification does not say. So `delete()` first asks what the folder
+holds, and raises `ValueError` unless it is empty. Move the contents elsewhere first. If
+you accept that they may be lost, pass `include_contents=True`.
+
+The older client methods, such as `get_folders()` and `create_folder()`, still work.
 
 ## Themes
 

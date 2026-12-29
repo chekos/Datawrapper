@@ -74,3 +74,4 @@ datawrapper/charts/models/point_markers.py
 datawrapper/charts/models/symbols.py
 datawrapper/charts/models/points.py
 datawrapper/charts/models/kept_settings.py
+datawrapper/folder.py

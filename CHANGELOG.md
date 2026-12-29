@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `dw.Folder` fetches, lists, creates, renames, moves, copies and deletes folders, and lists the
+  charts and folders inside one. `delete()` refuses a folder that is not empty unless you pass
+  `include_contents=True` (#1002).
 - `dw.find_charts()` searches charts by text, folder, team, workspace, author, published
   state or in the trash, fetches further pages by itself and returns `ChartInfo` results,
   each of which opens with `get_chart()` (#1001).
