@@ -21,7 +21,6 @@ caption: Getting started
 ---
 user-guide/quickstart.md
 user-guide/chart-operations.md
-user-guide/chart-data.md
 user-guide/exporting.md
 user-guide/upgrading.md
 ```
