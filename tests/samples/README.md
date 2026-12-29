@@ -40,6 +40,9 @@ Each chart is two files in a folder named for the chart class:
   placeholder `"0-0"`, not the table. The only file whose `data` is a real table is
   `multiple_column/y-grid-ticks.json`.
 - `<name>.csv` is the chart's table, so the data is kept apart from the settings.
+  A locator map has no table. It has `<name>.markers` instead, its marker file (JSON)
+  as Datawrapper serves it, and the `data` key of its `.json` is empty so the large
+  file is only saved once.
 
 `tests/utils/roundtrip.py` (`sample_names`, `load_sample`) finds samples by looking
 for `*.json` in a folder, and reads `chart.crdt.data` from it. The table comes from
@@ -59,6 +62,7 @@ the published chart the sample is a copy of.
 | `choropleth` (`ChoroplethMap`) | antarctic-claims, australian-ages, books-read, internet-use, italian-density, life-expectancy, minimum-wage, passport-power, swedish-spring, thuringia-unemployment, unemployment, voter-turnout | Text annotations on australian-ages (2), internet-use (4), minimum-wage (1), passport-power (5) and swedish-spring (8). Maps have no range annotations. swedish-spring and life-expectancy use an uploaded base map; thuringia-unemployment keeps the older `legend` setting. passport-power was fed by a Google spreadsheet; its two spreadsheet addresses are replaced by `REMOVED`. Captured with `capture_sample.py` from Datawrapper's choropleth examples and how-to pages; the maintainer approved these chart ids and their reuse, and the manifest holds each source link. |
 | `election_donut` (`ElectionDonutChart`) | european-parliament-seats, us-house-majority | Only two samples: these are the only election donuts Datawrapper publishes on its own help pages, so the usual four (one with annotations, one with non-default key settings) could not be met. No annotations (the chart type has none). european-parliament-seats sets the grouping, sort order and party colors, and carries leftover settings from a conversion from another chart type, which are kept as saved. Captured with `capture_sample.py` from the Academy election donut how-to page and the pie and donut examples page; the manifest holds each source link. |
 | `symbol` (`SymbolMap`) | asian-cities, city-density, city-growth, earthquakes, european-warming, farmers-markets, german-students, marriage-age, new-york-birthplaces, polling-stations, texas-population, us-unemployment | Text annotations on city-growth (1), texas-population (1), us-unemployment (2), european-warming (1), new-york-birthplaces (1) and earthquakes (4). Maps have no range annotations. farmers-markets (2019) keeps the oldest saved forms; marriage-age uses an uploaded base map; earthquakes is fed from a US Geological Survey address. marriage-age was fed by a Google spreadsheet; its two spreadsheet addresses are replaced by `REMOVED`. Captured with `capture_sample.py` from Datawrapper's symbol, arrow and spike map examples, how-to pages and blog; the maintainer approved these chart ids and their reuse, and the manifest holds each source link. |
+| `locator` (`LocatorMap`) | amsterdam-sights, belgium, berlin-christmas-markets, berlin-street-trees, camp-fire, circles, hong-kong-money, leaving-africa, liechtenstein-to-trento, los-angeles-population, mount-yotei | Marker files in place of tables. No annotations or key annotations: locator maps have none. Points, areas, lines, arrows and groups; oldest saved forms in liechtenstein-to-trento, the old region highlight in belgium and berlin-christmas-markets, a globe in leaving-africa. Shapes and imported fields come from OpenStreetMap (ODbL), the US Geological Survey and other public agencies, Berlin open data and ITC Trade Map, as each map credits. Every marker file was read for personal details before it was committed. Captured with `capture_sample.py` from Datawrapper's locator map examples and how-to pages; the maintainer approved these chart ids and their reuse, and the manifest holds each source link. |
 | `column` (`ColumnChart`) | claims, payrolls, working-hours | No annotations. working-hours uses the `en-AP` language setting. `unemployment.csv` has no settings file; it stays because the documentation of earlier releases loads it. |
 | `donut` (`DonutChart`) | land-use-germany-basic, land-use-germany-howto, land-use-germany-labels, trump-tweeting-locations | Donuts have no annotations, so none of the four has any (the annotation lists are empty). trump-tweeting-locations uses the non-default settings: outside labels, no color key, a custom text in the hole and a different hole and donut size. The three land-use samples are Datawrapper's own "Land use in Germany" chart at three stages (versions 1, 2 and 8), with percentages, a color key at the right and the total in the hole. Captured with `capture_sample.py` from the Datawrapper pie and donut examples, how-to and blog pages; the manifest holds each source link. |
 | `dot` (`DotPlot`) | energy-emissions, germany-oldest, japan-age, loneliness | Text annotations on japan-age (2). No range annotations. germany-oldest uses `sort-bars`, a shaded range between two columns and flags; japan-age uses flags and a custom range. energy-emissions and loneliness carry leftover line-chart settings, which are kept as saved. Captured with `capture_sample.py` from the Academy dot chart examples; the manifest holds each source link. |
@@ -101,7 +105,11 @@ page and a public data table, so you need no login, API token or credits.
    why. Do not work around a refusal.
 3. The script writes `<name>.json` and `<name>.csv`, with the same table in both, and
    adds or refreshes the sample's entry in `manifest.json`. Check that
-   `git diff` shows only the files you expect.
+   `git diff` shows only the files you expect. For a locator map it writes
+   `<name>.markers` in place of the `.csv`, and the manifest counts the markers of
+   each kind. **Read the whole marker file before committing it**: titles, tooltips
+   and imported `data` can hold personal details, and every coordinate becomes public.
+   Do not add a map that records a private person's movements.
 4. Run `uv run python scripts/sample_coverage.py --list` to see which settings the class
    does not model yet, and run the tests.
    The report ignores `null` settings, folds maps named after your data (series, column
@@ -132,7 +140,7 @@ find where one came from, fill it in and lower the number in
 - Account identifiers must be removed (the script does this and checks it). The chart's
   own public ID is kept, as in the existing samples.
 - Keep the real data table beside the settings: the same table goes in the `.csv` and in
-  the JSON `data` key.
+  the JSON `data` key. (A locator map keeps its `.markers` file only.)
 - Aim for at least four samples per chart type, including one with annotations and one
   with non-default key settings (custom colors, ranges, ticks or sorting).
 - A new setting the class does not model will fail the coverage check

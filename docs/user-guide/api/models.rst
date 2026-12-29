@@ -586,3 +586,99 @@ For practical workflow guidance, examples, and migration notes, see the
 .. autoclass:: LineValueLabel
    :members:
    :show-inheritance:
+
+.. autoclass:: datawrapper.MapView
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MapLayers
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.Marker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.IconText
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerConnectorLine
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerGroup
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerIcon
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerText
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.PointMarker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.AreaMarker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.LineMarker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.ArrowMarker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.ArrowCurve
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.ArrowTaper
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.CustomIcon
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.LocatorKey
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.LocatorKeyItem
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.HighlightedRegion
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.InsetBoundary
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.LocatorInset
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.RegionHighlight
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.OtherMarker
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerTooltip
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerVisibility
+   :members:
+   :show-inheritance:

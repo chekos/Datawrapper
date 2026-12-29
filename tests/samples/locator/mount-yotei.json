@@ -1,0 +1,212 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": true
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/h3yJ1",
+              "auto": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  140.59874985422368,
+                  43.03292809717632
+                ],
+                "left": [
+                  140.18676254953556,
+                  42.755087443660415
+                ],
+                "right": [
+                  141.01073715890982,
+                  42.755087443660415
+                ],
+                "bottom": [
+                  140.59874985422368,
+                  42.4759955161698
+                ]
+              },
+              "bbox": [
+                140.1840159675068,
+                42.47413070681128,
+                141.0134837409435,
+                43.034776167403265
+              ],
+              "zoom": 9,
+              "pitch": 0,
+              "center": [
+                140.59874985422516,
+                42.75508744365854
+              ],
+              "height": 92,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 0
+            },
+            "scale": true,
+            "style": "dw-white-invert",
+            "locked": true,
+            "upload": {
+              "maxSize": 2000000,
+              "maxMarkers": 100
+            },
+            "compass": true,
+            "miniMap": {
+              "opt": "boundary",
+              "size": 165,
+              "color": "#ffffff",
+              "label": "",
+              "bounds": {
+                "bbox": "{\"type\":\"Polygon\",\"coordinates\":[[[122.714175373862,20.214581024511],[122.714175373862,45.7112045372882],[154.20554098166,45.7112045372882],[154.20554098166,20.214581024511],[122.714175373862,20.214581024511]]]}",
+                "name": "日本",
+                "bbox2": [
+                  128,
+                  30,
+                  147,
+                  46
+                ],
+                "label": "Japan",
+                "level": 0,
+                "osm_id": 382313,
+                "name_de": "Japan",
+                "name_en": "Japan",
+                "min_zoom": 0,
+                "land_area": "",
+                "localname": "",
+                "parent_id": 0,
+                "admin_level": 2
+              },
+              "enabled": true,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "top-left"
+            },
+            "mapLabel": false,
+            "scaleUnit": "metric",
+            "projection": "mercator",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": true,
+              "water": true,
+              "building": true,
+              "glaciers": false,
+              "mountains": true,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": true
+            },
+            "searchPlace": "",
+            "importMarkers": true,
+            "defaultMapSize": 604,
+            "highlightRegion": false,
+            "maxMountainsPitch": 20
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 604,
+            "embed-height": 556,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {
+              "unit": "mm",
+              "scale": 1,
+              "width": 217,
+              "height": 155,
+              "include": "full",
+              "colorMode": "rgb",
+              "fullVectorMode": true
+            },
+            "export-svg": {
+              "width": 820,
+              "height": 582,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Mount Yotei\" aria-label=\"Locator map\" id=\"datawrapper-chart-h3yJ1\" src=\"https://datawrapper.dwcdn.net/h3yJ1/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"556\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Mount Yotei\" aria-label=\"Locator map\" id=\"datawrapper-chart-h3yJ1\" src=\"https://datawrapper.dwcdn.net/h3yJ1/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"604\" height=\"556\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:556px\" id=\"datawrapper-vis-h3yJ1\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/h3yJ1/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-h3yJ1\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/h3yJ1/full.png\" alt=\"Locator map\" /></noscript></div>"
+            },
+            "autoDarkMode": false,
+            "embed-heights": {
+              "100": 570,
+              "200": 570,
+              "300": 570,
+              "400": 570,
+              "500": 570,
+              "700": 570,
+              "800": 570,
+              "900": 570,
+              "1000": 570
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "chart-description": ""
+          }
+        },
+        "title": "Mount Yotei",
+        "publicId": "h3yJ1",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "h3yJ1",
+        "type": "locator-map",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2024-11-14T13:42:13.000Z",
+        "lastModifiedAt": "2026-09-28T06:51:43.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

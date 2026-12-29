@@ -233,7 +233,7 @@ html = f'<noscript><img src="{png_url}" alt="Chart" /></noscript>'
 ## Compatibility for maps and newer Datawrapper types
 
 The object-oriented API is the preferred path for chart types that have dedicated
-classes, such as `BarChart`, `LineChart`, `ScatterPlot`, `TableChart`, `ChoroplethMap` and `SymbolMap`. The
+classes, such as `BarChart`, `LineChart`, `ScatterPlot`, `TableChart`, `ChoroplethMap`, `SymbolMap` and `LocatorMap`. The
 older `Datawrapper.create_chart()`, `Datawrapper.update_chart()`,
 `Datawrapper.add_data()` and `Datawrapper.publish_chart()` methods are deprecated
 for those supported chart classes, but they are not scheduled for removal for
@@ -247,11 +247,11 @@ import datawrapper as dw
 
 # Forward-compatible object-oriented shim. This works for any non-empty
 # Datawrapper visualization type, including maps that do not yet have a
-# dedicated Python class.
+# dedicated Python class. "new-chart-type" is a placeholder: put the name
+# Datawrapper gives the type you want in its place.
 chart = dw.BaseChart(
-    chart_type="locator-map",
-    title="Where we are",
-    data='{"markers": []}',  # a locator map's data is JSON text
+    chart_type="new-chart-type",
+    title="A new kind of chart",
 )
 chart.create()
 chart.publish()
@@ -262,9 +262,10 @@ need to pass raw Datawrapper metadata:
 
 ```python
 client = dw.Datawrapper()
+# "new-chart-type" is a placeholder here too.
 chart = client.create_chart(
-    title="Where we are",
-    chart_type="locator-map",
+    title="A new kind of chart",
+    chart_type="new-chart-type",
 )
 client.update_chart(
     chart["id"],

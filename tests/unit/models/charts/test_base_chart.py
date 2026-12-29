@@ -64,5 +64,5 @@ def test_base_chart():
     with pytest.raises(ValueError):
         datawrapper.BaseChart.model_validate({"chart_type": 123})
 
-    chart = datawrapper.BaseChart.model_validate({"chart_type": "locator-map"})
-    assert chart.chart_type == "locator-map"
+    chart = datawrapper.BaseChart.model_validate({"chart_type": "made-up-map"})
+    assert chart.chart_type == "made-up-map"

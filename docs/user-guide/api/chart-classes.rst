@@ -193,6 +193,11 @@ Table Chart
    :inherited-members:
    :show-inheritance:
 
+.. autoclass:: LocatorMap
+   :members:
+   :inherited-members:
+   :show-inheritance:
+
 Waterfall Chart
 ---------------
 .. autoclass:: WaterfallChart

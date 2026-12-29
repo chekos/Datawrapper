@@ -36,6 +36,9 @@ from datawrapper.charts.models.symbols import convert_old_symbol_settings
 
 SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 
+# The files that hold a sample's data: a table, or a locator map's markers.
+DATA_SUFFIXES = (".csv", ".markers")
+
 # Settings the API or the client fill in on their own. They are not chart
 # settings, so they are never reported as invented.
 # Settings the API stores as ``{id: {...}}`` and the library writes as a list.
@@ -82,7 +85,8 @@ def load_sample(chart_dir: str, name: str) -> tuple[dict[str, Any], str]:
         name: Sample name without extension.
 
     Returns:
-        A pair of the chart metadata dict and the CSV text.
+        A pair of the chart metadata dict and the data: the CSV table, or the
+        text of a locator map's ``.markers`` file.
 
     Example:
         >>> meta, csv = load_sample("area", "tate")
@@ -92,8 +96,11 @@ def load_sample(chart_dir: str, name: str) -> tuple[dict[str, Any], str]:
     folder = SAMPLES_DIR / chart_dir
     with (folder / f"{name}.json").open(encoding="utf-8") as f:
         raw = json.load(f)
-    csv_path = folder / f"{name}.csv"
-    table = csv_path.read_text(encoding="utf-8") if csv_path.exists() else raw["data"]
+    table = raw["data"]
+    for suffix in DATA_SUFFIXES:
+        path = folder / f"{name}{suffix}"
+        if path.exists():
+            table = path.read_text(encoding="utf-8")
     return raw["chart"]["crdt"]["data"], table
 
 
@@ -113,6 +120,7 @@ def build_chart(
     client = Mock()
     client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
     client.get.side_effect = lambda url: csv if url.endswith("/data") else metadata
+    client._get_text.return_value = csv
     with patch("datawrapper.charts.base.Datawrapper", return_value=client):
         return chart_class.get("abc12", access_token="test-token")
 

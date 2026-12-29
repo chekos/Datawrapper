@@ -130,24 +130,18 @@ chart whose data is still empty leaves the data it has alone.
 
 ## Locator maps
 
-A locator map has no table. Its data is a list of markers in JSON, so `chart.data` is
-the text of that file, as Datawrapper has it:
+A locator map has no table. Its data is a list of markers, which `get_chart()` gives
+you as `chart.markers` (see [LocatorMap](charts/locator-maps.md)). Each is a `PointMarker`,
+`AreaMarker`, `LineMarker`, `ArrowMarker` or `MarkerGroup`, or an `OtherMarker` for a
+kind the library does not know. `update()` uploads
+the markers only if you changed them. To remove all of them, set `chart.markers = []`. If a map's marker file cannot be read,
+loading it warns and `markers` is empty. The file is left alone unless you set
+`chart.markers = []`, which replaces it.
 
-```python
-import json
-
-chart = dw.get_chart("abc12")
-markers = json.loads(chart.data)["markers"]
-markers[0]["title"] = "New name"
-chart.data = json.dumps({"markers": markers})
-chart.update()
-```
-
-`update()` uploads the markers only if `chart.data` changed. To remove all of them,
-set it to `'{"markers": []}'`. A map with no markers yet may load with empty text.
-A table is refused, because it is not a marker file. The older
-`Datawrapper().get_data()` method still tries to read some answers as a table, so
-use `get_chart()` for locator maps.
+`BaseChart` also reads and saves a locator map. There `chart.data` is the text of the
+marker file (JSON), exactly as Datawrapper has it, and a table is refused. A map with
+no markers yet may load with empty text. The older `Datawrapper().get_data()` method
+still tries to read some answers as a table, so do not use it for locator maps.
 
 ## Reading data yourself
 

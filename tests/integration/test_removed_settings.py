@@ -153,6 +153,8 @@ def fake(monkeypatch: pytest.MonkeyPatch) -> FakeDatawrapper:
     """
     server = FakeDatawrapper()
     monkeypatch.setattr(Datawrapper, "get", lambda self, url, **_: server.get(url))
+    # A locator map reads its data as text.
+    monkeypatch.setattr(Datawrapper, "_get_text", lambda self, url: '{"markers": []}')
     monkeypatch.setattr(
         Datawrapper, "patch", lambda self, url, data=None, **_: server.patch(data)
     )

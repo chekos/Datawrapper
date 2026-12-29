@@ -34,5 +34,5 @@ prune docs/gallery/thumbnails
 prune docs/_build
 prune docs/_build_html
 recursive-include scripts *.py *.json
-recursive-include tests *.py *.csv *.json *.md *.txt
+recursive-include tests *.py *.csv *.json *.markers *.md *.txt
 prune .claude

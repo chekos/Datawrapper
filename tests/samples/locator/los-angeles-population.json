@@ -1,0 +1,162 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "",
+            "byline": "Lisa Charlotte Rost, Datawrapper",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": "",
+            "hide-title": false
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "bbox": [
+                [
+                  -132.300825946947,
+                  28.129202137778805
+                ],
+                [
+                  -86.39288608562832,
+                  50.51507381037695
+                ]
+              ],
+              "zoom": 3.2,
+              "pitch": 0,
+              "center": [
+                -109.34685601628756,
+                40.23819352625111
+              ],
+              "height": 64,
+              "bearing": 0
+            },
+            "scale": false,
+            "style": "dw-light",
+            "locked": false,
+            "upload": {
+              "maxSize": 2000000,
+              "maxMarkers": 100
+            },
+            "compass": false,
+            "miniMap": {
+              "opt": "globe",
+              "size": 165,
+              "color": "#ffffff",
+              "label": "",
+              "bounds": {
+                "id": -1,
+                "name": "",
+                "label": "",
+                "localname": "",
+                "admin_level": 100
+              },
+              "enabled": false,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "bottom-right"
+            },
+            "mapLabel": false,
+            "addRegion": true,
+            "scaleUnit": "metric",
+            "visibility": {
+              "green": false,
+              "roads": false,
+              "urban": false,
+              "water": false,
+              "building": false,
+              "glaciers": false,
+              "mountains": false,
+              "building3d": false,
+              "boundary_state": true,
+              "boundary_country": true
+            },
+            "searchPlace": "",
+            "defaultMapSize": 600,
+            "maxMountainsPitch": 20
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 483,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"There are as many people living in the greater Los Angeles metro area as in these US states:\" aria-label=\"Locator map\" id=\"datawrapper-chart-bjzQW\" src=\"https://datawrapper.dwcdn.net/bjzQW/6/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"483\" data-external=\"1\"></iframe><script type=\"text/javascript\">window.addEventListener(\"message\",function(a){if(void 0!==a.data[\"datawrapper-height\"]){var e=document.querySelectorAll(\"iframe\");for(var t in a.data[\"datawrapper-height\"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data[\"datawrapper-height\"][t]+\"px\";r.style.height=d}}});</script>",
+              "embed-method-iframe": "<iframe title=\"There are as many people living in the greater Los Angeles metro area as in these US states:\" aria-label=\"Locator map\" id=\"datawrapper-chart-bjzQW\" src=\"https://datawrapper.dwcdn.net/bjzQW/6/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"483\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:483px\" id=\"datawrapper-vis-bjzQW\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/bjzQW/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-bjzQW\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/bjzQW/full.png\" alt=\"There are as many people living in the greater Los Angeles metro area as in these US states: (Locator map)\" /></noscript></div>"
+            },
+            "embed-heights": {
+              "100": 763,
+              "200": 567,
+              "300": 539,
+              "400": 511,
+              "500": 483,
+              "700": 483,
+              "800": 483,
+              "900": 483,
+              "1000": 455
+            },
+            "force-attribution": true
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "There are as many people living in the greater Los Angeles metro area as in these US states:",
+        "publicId": "bjzQW",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "bjzQW",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2025-02-07T12:59:42.000Z",
+        "publicVersion": 6,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2020-05-14T12:42:49.000Z",
+        "lastModifiedAt": "2025-02-07T12:59:42.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

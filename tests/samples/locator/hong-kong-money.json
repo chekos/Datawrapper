@@ -1,0 +1,154 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "ITC TradeMap",
+            "source-url": "https://beta.trademap.org/en/goods/trade-indicators/exports/c/344/c/000/p/8542/byPartner/direct/table",
+            "intro": "Hong Kong's exports of electronic integrated circuits in 2025, broken down by selected destinations, in US dollars",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  113.3489978587,
+                  46.7175367863
+                ],
+                "left": [
+                  65.556712579,
+                  19.7993610077
+                ],
+                "right": [
+                  161.1412831384,
+                  19.7993610077
+                ],
+                "bottom": [
+                  113.3489978587,
+                  -12.4550032609
+                ]
+              },
+              "zoom": 2.1419659375,
+              "pitch": 0,
+              "center": [
+                113.3489978587,
+                19.7993610077
+              ],
+              "height": 68.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 0
+            },
+            "scale": false,
+            "style": "dw-white",
+            "locked": true,
+            "compass": false,
+            "miniMap": {
+              "opt": "globe",
+              "size": 165,
+              "label": "",
+              "bounds": {
+                "name": "",
+                "label": "",
+                "localname": "",
+                "admin_level": 100
+              },
+              "enabled": false,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "bottom-right"
+            },
+            "mapLabel": false,
+            "scaleUnit": "metric",
+            "projection": "mercator",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": true,
+              "water": true,
+              "building": true,
+              "glaciers": false,
+              "mountains": true,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": true
+            },
+            "defaultMapSize": 550,
+            "highlightRegion": true
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 798,
+            "embed-height": 645,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"India is by far the biggest destination for Hong Kong's microchips\" aria-label=\"Locator map\" id=\"datawrapper-chart-tkWU2\" src=\"https://datawrapper.dwcdn.net/tkWU2/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"645\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"India is by far the biggest destination for Hong Kong's microchips\" aria-label=\"Locator map\" id=\"datawrapper-chart-tkWU2\" src=\"https://datawrapper.dwcdn.net/tkWU2/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"798\" height=\"645\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:645px\" id=\"datawrapper-vis-tkWU2\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/tkWU2/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-tkWU2\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/tkWU2/full.png\" alt=\"India is by far the biggest destination for Hong Kong's microchips (Locator map)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {}
+        },
+        "title": "India is by far the biggest destination for Hong Kong's microchips",
+        "publicId": "tkWU2",
+        "language": "en-US",
+        "theme": "datawrapper-blog",
+        "id": "tkWU2",
+        "type": "locator-map",
+        "lastEditStep": 3,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-06-15T10:49:18.000Z",
+        "lastModifiedAt": "2026-10-06T10:10:14.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

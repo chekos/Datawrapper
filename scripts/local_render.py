@@ -12,6 +12,7 @@ Usage::
 
     uv run python scripts/local_render.py scripts/examples/local_cases_table.json
     uv run python scripts/local_render.py scripts/examples/local_cases_map.json
+    uv run python scripts/local_render.py scripts/examples/local_cases_locator_map.json
     uv run python scripts/local_render.py CASES.json --png-dir /tmp/pngs --width 900
 
 It needs Google Chrome or Chromium and the network (to download the public
@@ -46,6 +47,18 @@ on ``axes`` will not give the same picture there. The keys are:
     A dict of column name to its format, such as ``{"type": "number"}``. Used
     for every case.
 
+A locator map (``"locator-map"``) has no table, so its case file gives, in place
+of ``csv``:
+
+``markers`` or ``markers_path``
+    The list of markers, or the path of a marker file (``{"markers": [...]}``,
+    relative to the case file).
+``case_markers`` (optional)
+    A dict of case name to the list of markers that case uses instead.
+
+A locator map is compared by screenshot. A case that looks exactly like the same
+map with no markers is reported as ``NOTHING DRAWN``.
+
 For tables and other non-map types, a setting whose only effect is outside the
 drawn HTML (for example a purely visual change made by a style sheet) reads as
 ``SAME``, so look at the PNGs when in doubt. A map screenshot covers only the
@@ -71,6 +84,12 @@ and only ever run inside Chrome, with these limits:
 - Chrome is told to use no proxy, to find no host other than this computer and
   ``static.dwcdn.net``, and not to send WebRTC traffic around a proxy.
 
+A locator map reaches further, because its map is drawn from tiles. For that
+type only, the downloaded code may also fetch data and images from
+``tiles.dwcdn.net``, Datawrapper's public map server (no token is needed), may
+start background workers from the page's own code, and Chrome draws 3D graphics
+in software. So the code could also send data to ``tiles.dwcdn.net``.
+
 This is not a complete sandbox. The code can still send requests (and so data) to
 ``static.dwcdn.net`` by asking it for a style, font or image. The content policy
 does not stop a script from sending the whole page to another address; only the
@@ -91,6 +110,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import urllib.request
 from collections.abc import Callable, Generator
 from concurrent.futures import ThreadPoolExecutor
@@ -106,7 +126,17 @@ DEFAULT_EMBED_CHARTS = {
     "tables": "uFSM1",
     "d3-maps-choropleth": "hCywk",
     "d3-maps-symbols": "twPGo",
+    # Borrow a recently published locator map: older ones carry old drawing code.
+    "locator-map": "Kye5S",
 }
+
+LOCATOR_MAP = "locator-map"
+# The files a locator map's page loads beside itself.
+MARKER_FILE = "dataset.json"
+INSET_FILE = "minimap-geometry.json"
+# How long the server holds back a picture, so that Chrome waits for the map.
+SLOW_PICTURE = "wait-for-the-map.gif"
+SLOW_SECONDS = 12
 
 MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -122,6 +152,18 @@ CONTENT_POLICY = (
     "font-src 'self' data: static.dwcdn.net; "
     "img-src 'self' data: static.dwcdn.net; "
     "connect-src 'self'; base-uri 'none'; form-action 'none'"
+)
+
+# The same, widened for a locator map: its tiles and its background workers.
+LOCATOR_CONTENT_POLICY = (
+    "default-src 'none'; "
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval'; "
+    "worker-src 'self' blob:; child-src blob:; "
+    "style-src 'self' 'unsafe-inline' static.dwcdn.net; "
+    "font-src 'self' data: static.dwcdn.net; "
+    "img-src 'self' data: blob: static.dwcdn.net tiles.dwcdn.net; "
+    "connect-src 'self' blob: data: static.dwcdn.net tiles.dwcdn.net; "
+    "base-uri 'none'; form-action 'none'"
 )
 
 
@@ -187,6 +229,8 @@ class CaseFile:
             baseline.
         axes: Which data column plays which part, for every case.
         column_format: Column name to its format, for every case.
+        markers: A locator map's markers. None for other types.
+        case_markers: Case name to the markers that case uses instead.
 
     Example:
         >>> CaseFile("tables", "a", {"k": 1}, {"one": {"k": 2}}).settings("one")
@@ -200,6 +244,8 @@ class CaseFile:
     compare_with: dict[str, str] = field(default_factory=dict)
     axes: Settings = field(default_factory=dict)
     column_format: Settings = field(default_factory=dict)
+    markers: list[object] | None = None
+    case_markers: dict[str, list[object]] = field(default_factory=dict)
 
     @classmethod
     def from_path(cls, path: Path) -> CaseFile:
@@ -229,7 +275,11 @@ class CaseFile:
             raise RenderError(f"Could not read {path}: {exc}") from None
         if not isinstance(raw, dict) or not raw.get("chart_type"):
             raise RenderError("The case file needs a 'chart_type'.")
-        if "csv" in raw:
+        markers = None
+        if raw["chart_type"] == LOCATOR_MAP:
+            csv = ""
+            markers = cls._read_markers(raw, path.parent)
+        elif "csv" in raw:
             csv = str(raw["csv"])
         elif "csv_path" in raw:
             csv_file = path.parent / str(raw["csv_path"])
@@ -275,7 +325,85 @@ class CaseFile:
             compare_with,
             axes,
             column_format,
+            markers,
+            cls._read_case_markers(raw, cases),
         )
+
+    @staticmethod
+    def _read_markers(raw: Settings, folder: Path) -> list[object]:
+        """Read a locator map's markers from a case file.
+
+        Args:
+            raw: The case file's contents.
+            folder: The folder the case file is in.
+
+        Returns:
+            The markers.
+
+        Raises:
+            RenderError: If there is no readable list of markers.
+
+        Example:
+            >>> CaseFile._read_markers({"markers": []}, Path("."))
+            []
+        """
+        markers = raw.get("markers")
+        if markers is None and "markers_path" in raw:
+            marker_file = folder / str(raw["markers_path"])
+            try:
+                loaded = json.loads(marker_file.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                raise RenderError(f"Could not read {marker_file}: {exc}") from None
+            markers = loaded.get("markers") if isinstance(loaded, dict) else None
+        if not isinstance(markers, list):
+            raise RenderError(
+                "A locator map case file needs 'markers' (a list) or 'markers_path'."
+            )
+        return markers
+
+    @staticmethod
+    def _read_case_markers(
+        raw: Settings, cases: dict[str, Settings]
+    ) -> dict[str, list[object]]:
+        """Read the markers that some cases use instead.
+
+        Args:
+            raw: The case file's contents.
+            cases: The case file's cases.
+
+        Returns:
+            Case name to its markers.
+
+        Raises:
+            RenderError: If a name is not a case or its value is not a list.
+
+        Example:
+            >>> CaseFile._read_case_markers({}, {})
+            {}
+        """
+        entries = raw.get("case_markers") or {}
+        if not isinstance(entries, dict) or not all(
+            name in cases and isinstance(markers, list)
+            for name, markers in entries.items()
+        ):
+            raise RenderError("'case_markers' must map case names to lists.")
+        return dict(entries)
+
+    def marker_file(self, name: str) -> str:
+        """Give the marker file to draw for a case of a locator map.
+
+        Args:
+            name: A case name, or ``"baseline"``.
+
+        Returns:
+            The file's text.
+
+        Example:
+            >>> CaseFile("locator-map", "", markers=[]).marker_file("baseline")
+            '{"markers": []}'
+        """
+        markers = self.case_markers.get(name, self.markers or [])
+        return json.dumps({"markers": markers})
 
     def settings(self, name: str) -> Settings:
         """Give the full settings to draw for a case.
@@ -479,13 +607,22 @@ class EmbedPage:
             "column-order": [],
         }
         metadata["axes"] = axes or {}
+        if chart_type == LOCATOR_MAP:
+            metadata["data"]["json"] = True
         metadata.setdefault("describe", {}).update(
             {"intro": "", "source-name": "", "source-url": "", "byline": ""}
         )
         metadata["annotate"] = {"notes": ""}
         chart["title"] = "Local render"
         chart["externalData"] = None
-        props["assets"] = {"dataset.csv": {"load": True, "url": "dataset.csv"}}
+        if chart_type == LOCATOR_MAP:
+            listed = props.get("assets")
+            names = [MARKER_FILE]
+            if isinstance(listed, dict) and INSET_FILE in listed:
+                names.append(INSET_FILE)
+        else:
+            names = ["dataset.csv"]
+        props["assets"] = {name: {"load": True, "url": name} for name in names}
         if basemap and basemap[1]:
             props["assets"][f"{basemap[0]}.json"] = {
                 "load": True,
@@ -497,10 +634,14 @@ class EmbedPage:
         # Straight after the doctype, so that it applies before anything else.
         doctype = re.match(r"\s*<!DOCTYPE[^>]*>", html, re.IGNORECASE)
         cut = doctype.end() if doctype else 0
-        policy = (
-            f'<meta http-equiv="Content-Security-Policy" content="{CONTENT_POLICY}">'
-        )
-        return html[:cut] + policy + html[cut:]
+        content = CONTENT_POLICY
+        waiting = ""
+        if chart_type == LOCATOR_MAP:
+            content = LOCATOR_CONTENT_POLICY
+            # Chrome does not draw the picture until every image has arrived.
+            waiting = f'<img src="{SLOW_PICTURE}" style="display:none" alt="">'
+        policy = f'<meta http-equiv="Content-Security-Policy" content="{content}">'
+        return html[:cut] + policy + html[cut:] + waiting
 
 
 class _ChartParser(HTMLParser):
@@ -812,6 +953,7 @@ class Site:
     Attributes:
         root: The folder.
         fetch: How to download a file.
+        inset: The borrowed locator map's inset shapes, or ``None``.
 
     Example:
         >>> Site(Path("/nowhere"), fetch=lambda url: b"").root.name
@@ -820,6 +962,7 @@ class Site:
 
     root: Path
     fetch: Fetcher = download
+    inset: str | None = None
 
     def load_embed(self, chart_id: str) -> EmbedPage:
         """Download a published chart's page and the code it loads.
@@ -842,6 +985,9 @@ class Site:
         if target:
             html = self.fetch(target).decode("utf-8", "replace")
         page = EmbedPage(html)
+        if f'"{INSET_FILE}' in html or f'\\"{INSET_FILE}' in html:
+            address = target or f"{CDN}/{chart_id}/"
+            self.inset = self.fetch(address + INSET_FILE).decode("utf-8", "replace")
         files = page.libraries()
         basemap = page.basemap()
         if basemap and basemap[1]:
@@ -852,13 +998,14 @@ class Site:
             path.write_bytes(self.fetch(f"{CDN}/{library}"))
         return page
 
-    def add(self, key: str, html: str, csv: str) -> str:
+    def add(self, key: str, html: str, data: str, name: str = "dataset.csv") -> str:
         """Save one page and its data.
 
         Args:
             key: A folder name for this page.
             html: The page source.
-            csv: The data as CSV text.
+            data: The data, as CSV text or a marker file's text.
+            name: The file name the page loads the data from.
 
         Returns:
             The page's address path, two folders deep so that the page's
@@ -872,7 +1019,9 @@ class Site:
         folder = self.root / "t" / key
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(html)
-        (folder / "dataset.csv").write_text(csv)
+        (folder / name).write_text(data, encoding="utf-8")
+        if name == MARKER_FILE and self.inset is not None:
+            (folder / INSET_FILE).write_text(self.inset, encoding="utf-8")
         return f"/t/{key}/"
 
     @contextmanager
@@ -886,6 +1035,12 @@ class Site:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, format: str, *args: object) -> None:
                 """Ignore the request log line (``format`` and ``args``)."""
+
+            def do_GET(self) -> None:
+                """Answer a request, holding back the picture Chrome waits for."""
+                if self.path.endswith(SLOW_PICTURE):
+                    time.sleep(SLOW_SECONDS)
+                super().do_GET()
 
         handler = functools.partial(Quiet, directory=str(self.root))
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -906,6 +1061,8 @@ class Chrome:
         executable: The path of the Chrome program.
         width: The window width in pixels.
         height: The window height in pixels.
+        maps_3d: Whether to draw 3D graphics in software and reach the map
+            server, as a locator map needs.
 
     Example:
         >>> Chrome("chrome").width
@@ -915,9 +1072,11 @@ class Chrome:
     executable: str
     width: int = 600
     height: int = 900
+    maps_3d: bool = False
 
     # Only this computer and Datawrapper's style and font host can be looked up.
     HOST_RULES = "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE static.dwcdn.net"
+    MAP_HOST_RULE = ", EXCLUDE tiles.dwcdn.net"
 
     @classmethod
     def find(cls, chosen: str | None = None, width: int = 600) -> Chrome:
@@ -967,25 +1126,37 @@ class Chrome:
             RenderError: If Chrome cannot start, fails or takes too long.
         """
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+            rules = self.HOST_RULES
+            graphics = ["--disable-gpu"]
+            waiting = ["--virtual-time-budget=6000"]
+            if self.maps_3d:
+                rules += self.MAP_HOST_RULE
+                graphics = [
+                    "--use-angle=swiftshader",
+                    "--enable-unsafe-swiftshader",
+                    "--ignore-gpu-blocklist",
+                ]
+                # Real time: the map loads its tiles while the picture is held.
+                waiting = ["--timeout=30000"]
             command = [
                 self.executable,
                 "--headless=new",
-                "--disable-gpu",
+                *graphics,
                 "--no-first-run",
                 "--hide-scrollbars",
                 f"--user-data-dir={profile}",
                 f"--window-size={self.width},{self.height}",
-                f"--host-resolver-rules={self.HOST_RULES}",
+                f"--host-resolver-rules={rules}",
                 # A proxy would look host names up itself, skipping the rules.
                 "--no-proxy-server",
                 "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
-                "--virtual-time-budget=6000",
+                *waiting,
                 action,
                 url,
             ]
             try:
                 done = subprocess.run(  # noqa: S603 (no shell; our own arguments)
-                    command, capture_output=True, text=True, timeout=60, check=True
+                    command, capture_output=True, text=True, timeout=90, check=True
                 )
             except (OSError, subprocess.SubprocessError) as exc:
                 raise RenderError(f"Chrome failed: {type(exc).__name__}") from None
@@ -1062,22 +1233,42 @@ def render(
         The results from :func:`compare`.
     """
     names = ["baseline", *spec.cases]
+    locator = spec.chart_type == LOCATOR_MAP
+    chrome.maps_3d = locator
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         site = Site(Path(folder), fetch)
         page = site.load_embed(embed_chart)
-        paths = {
-            name: site.add(
-                str(index),
-                page.rewrite(
-                    spec.chart_type,
-                    spec.csv,
-                    spec.settings(name),
-                    spec.axes,
-                    spec.column_format,
-                ),
+
+        def add(key: str, name: str, markers: str | None = None) -> str:
+            """Save the page of one case.
+
+            Args:
+                key: A folder name for the page.
+                name: The case name.
+                markers: A marker file to use instead of the case's own.
+
+            Returns:
+                The page's address path.
+            """
+            html = page.rewrite(
+                spec.chart_type,
                 spec.csv,
+                spec.settings(name),
+                spec.axes,
+                spec.column_format,
             )
+            if locator:
+                return site.add(
+                    key, html, markers or spec.marker_file(name), MARKER_FILE
+                )
+            return site.add(key, html, spec.csv)
+
+        paths = {name: add(str(index), name) for index, name in enumerate(names)}
+        # The same maps with no markers, to tell whether the markers were drawn.
+        empty = {
+            name: add(f"empty-{index}", name, json.dumps({"markers": []}))
             for index, name in enumerate(names)
+            if locator
         }
         with site.serve() as address, ThreadPoolExecutor(4) as pool:
             doms = pool.map(lambda n: chrome.dump_dom(address + paths[n]), names)
@@ -1085,7 +1276,7 @@ def render(
                 name: Drawing.from_dom(dom, spec.chart_type)
                 for name, dom in zip(names, doms, strict=True)
             }
-            compare_pictures = is_map(spec.chart_type)
+            compare_pictures = locator or is_map(spec.chart_type)
             if png_dir or compare_pictures:
                 # One screenshot per case serves both saving and comparing.
                 shots = png_dir or Path(folder) / "png"
@@ -1105,6 +1296,27 @@ def render(
                         name: replace(drawing, picture=pictures[name].read_bytes())
                         for name, drawing in drawings.items()
                     }
+            if locator:
+                bare = {
+                    name: Path(folder) / f"empty-{index}.png"
+                    for index, name in enumerate(names)
+                }
+                list(
+                    pool.map(
+                        lambda n: chrome.screenshot(address + empty[n], bare[n]), names
+                    )
+                )
+                drawings = {
+                    name: replace(
+                        drawing,
+                        # A locator map's HTML differs from one drawing to the
+                        # next, so only the pictures are compared.
+                        html="",
+                        drawn=drawing.drawn
+                        and drawing.picture != bare[name].read_bytes(),
+                    )
+                    for name, drawing in drawings.items()
+                }
     return compare(spec, drawings)
 
 

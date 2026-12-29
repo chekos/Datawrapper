@@ -365,3 +365,45 @@ def test_the_committed_manifest_is_in_sorted_order():
     manifest = Path(__file__).parents[1] / "samples" / "manifest.json"
     paths = _manifest_paths(manifest)
     assert paths == sorted(paths)
+
+
+MARKERS = json.dumps(
+    {"markers": [{"type": "point"}, {"type": "area"}, {"type": "point"}]}
+)
+
+
+def locator_web(web, data=MARKERS):
+    """Make the fake web serve a locator map and its marker file."""
+    chart = make_chart(type="locator-map")
+    web["https://datawrapper.dwcdn.net/abc12/3/"] = make_page(chart).encode()
+    web["https://datawrapper.dwcdn.net/abc12/3/dataset.json"] = data.encode()
+
+
+def test_a_locator_map_saves_its_marker_file(web, tmp_path, monkeypatch):
+    locator_web(web)
+    entry = capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+    saved = (tmp_path / "newclass" / "demo.markers").read_text()
+    assert saved == MARKERS + "\n"
+    assert not (tmp_path / "newclass" / "demo.csv").exists()
+    raw = json.loads((tmp_path / "newclass" / "demo.json").read_text())
+    assert raw["data"] == ""
+    assert "authorId" not in raw["chart"]["crdt"]["data"]
+    assert entry["rows"] == 3
+    assert entry["markers"] == {"area": 1, "point": 2}
+    monkeypatch.setattr(roundtrip, "SAMPLES_DIR", tmp_path)
+    assert roundtrip.load_sample("newclass", "demo")[1] == saved
+
+
+@pytest.mark.parametrize("data", ["not json", "[]", '{"markers": 1}'])
+def test_refuses_a_file_with_no_markers(web, tmp_path, data):
+    locator_web(web, data)
+    with pytest.raises(capture_sample.CaptureError, match="list of markers"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)
+
+
+def test_does_not_replace_a_marker_sample(web, tmp_path):
+    locator_web(web)
+    (tmp_path / "newclass").mkdir()
+    (tmp_path / "newclass" / "demo.markers").write_text("{}")
+    with pytest.raises(capture_sample.CaptureError, match="already exists"):
+        capture_sample.capture("abc12", "newclass", "demo", tmp_path)

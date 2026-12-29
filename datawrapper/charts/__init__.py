@@ -49,6 +49,7 @@ from .grouped_column import (
     GroupedColumnChart,
 )
 from .line import AreaFill, Line, LineChart, LineSymbol, LineValueLabel
+from .locator_map import LocatorMap
 from .models import (
     Annotate,
     ColumnFormat,
@@ -67,7 +68,24 @@ from .models import (
     Transform,
     Visualize,
 )
+from .models.arrow_markers import (
+    ArrowCurve,
+    ArrowMarker,
+    ArrowTaper,
+)
 from .models.colors import ColorStop
+from .models.locator import MapLayers, MapView
+from .models.locator_inset import (
+    HighlightedRegion,
+    InsetBoundary,
+    LocatorInset,
+    RegionHighlight,
+)
+from .models.locator_key import (
+    CustomIcon,
+    LocatorKey,
+    LocatorKeyItem,
+)
 from .models.maps import (
     MapColorLegend,
     MapColorScale,
@@ -76,6 +94,20 @@ from .models.maps import (
     MapPatternLegend,
     MapPatterns,
     MapPlaceLabel,
+)
+from .models.marker_base import (
+    Marker,
+    MarkerTooltip,
+    MarkerVisibility,
+    OtherMarker,
+)
+from .models.point_markers import (
+    IconText,
+    MarkerConnectorLine,
+    MarkerGroup,
+    MarkerIcon,
+    MarkerText,
+    PointMarker,
 )
 from .models.points import PointReport
 from .models.range_annotations import (
@@ -88,6 +120,10 @@ from .models.range_annotations import (
     YRangeAnnotation,
 )
 from .models.regions import RegionReport
+from .models.shape_markers import (
+    AreaMarker,
+    LineMarker,
+)
 from .models.symbols import (
     MapArrowStyle,
     MapClustering,
@@ -148,9 +184,13 @@ __all__ = (
     "Annotate",
     "AreaChart",
     "AreaFill",
+    "AreaMarker",
     "ArrowChart",
+    "ArrowCurve",
     "ArrowHead",
+    "ArrowMarker",
     "ArrowRangeAnnotation",
+    "ArrowTaper",
     "ArrowTextAnnotation",
     "BarChart",
     "BarOverlay",
@@ -163,6 +203,7 @@ __all__ = (
     "ColumnFormatList",
     "ConnectorLine",
     "ConnectorLineType",
+    "CustomIcon",
     "CustomRangeMixin",
     "CustomTicksMixin",
     "DataChange",
@@ -182,13 +223,21 @@ __all__ = (
     "GridLabelPosition",
     "GroupedBarChart",
     "GroupedColumnChart",
+    "HighlightedRegion",
+    "IconText",
+    "InsetBoundary",
     "Line",
     "LineChart",
     "LineDash",
     "LineInterpolation",
+    "LineMarker",
     "LineSymbol",
     "LineValueLabel",
     "LineWidth",
+    "LocatorInset",
+    "LocatorKey",
+    "LocatorKeyItem",
+    "LocatorMap",
     "Logo",
     "MapArrowStyle",
     "MapClusterTooltip",
@@ -196,6 +245,7 @@ __all__ = (
     "MapColorLegend",
     "MapColorScale",
     "MapInset",
+    "MapLayers",
     "MapPattern",
     "MapPatternLegend",
     "MapPatterns",
@@ -203,6 +253,14 @@ __all__ = (
     "MapSearch",
     "MapSizeLegend",
     "MapSymbolStroke",
+    "MapView",
+    "Marker",
+    "MarkerConnectorLine",
+    "MarkerGroup",
+    "MarkerIcon",
+    "MarkerText",
+    "MarkerTooltip",
+    "MarkerVisibility",
     "MiniColumn",
     "MiniLine",
     "MultipleColumnChart",
@@ -220,14 +278,17 @@ __all__ = (
     "MultiplePieChart",
     "NumberDivisor",
     "NumberFormat",
+    "OtherMarker",
     "PieChart",
     "PlotHeightMode",
+    "PointMarker",
     "PointReport",
     "Publish",
     "PublishBlocks",
     "RangeAnnotation",
     "RangePattern",
     "RangePlot",
+    "RegionHighlight",
     "RegionReport",
     "RegressionMethod",
     "ReplaceFlagsType",

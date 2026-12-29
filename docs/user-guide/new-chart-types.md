@@ -197,7 +197,7 @@ nearly every branch, so expect to merge by hand when branches stack:
   - `tests/functional/test_chart_factory.py`: a test that `get_chart` returns the class. An
     older test there, and one in `tests/unit/test_chart_factory_type_map.py`, may use your
     type as the example of a type with no class; point it at a type that is never planned
-    (`locator-map`).
+    (`made-up-map`).
   - `tests/utils/roundtrip.py` if the samples store something it does not fold yet
     (for example `independentYScales` saved as plain `true`).
 - **Docs.** The docs page, `docs/index.md` (toctree), `docs/user-guide/api/chart-classes.rst`,
@@ -452,17 +452,8 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 
 ## Which types are left
 
-From `uv run python scripts/compare_chart_types.py`. Wave 1 (stacked and grouped columns,
-split bars, dot, range and multiple lines, bullet bars, #764) and wave 2 (pies, donuts,
-multiple pies, multiple donuts and the election donut, #788) are done. Their lessons are
-folded into this page. What is left:
-
-| Datawrapper type | Closest class | Overlap | New |
-| --- | --- | --- | --- |
-| `locator-map` | `ColumnChart` | 0% | 0 |
-
-Tables (#747), choropleth maps (#744) and symbol maps (#745) are done. Locator maps
-(`locator-map`) are a separate effort. Talk through the design first, and open each as its own stack of pull requests.
-`locator-map` has no default settings in the saved copy, so the comparison says nothing
-about it. Pull requests from outside contributors already exist for some of this
-(#500 and #528); read them before you start.
+Wave 1 (stacked and grouped columns, split bars, dot, range and multiple lines, bullet
+bars, #764), wave 2 (pies, donuts, multiple pies, multiple donuts and the election
+donut, #788), tables (#747), choropleth maps (#744), symbol maps (#745) and locator
+maps (#746) are done. Their lessons are folded into this page. To see what else
+Datawrapper offers, run `uv run python scripts/compare_chart_types.py`.

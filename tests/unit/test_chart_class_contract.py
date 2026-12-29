@@ -13,6 +13,7 @@ New classes get no exceptions.
 from __future__ import annotations
 
 import inspect
+import json
 import re
 import sys
 from pathlib import Path
@@ -31,7 +32,7 @@ from tests.unit.test_doctest_inventory import (
     _modules_with_examples,
     _read_paths,
 )
-from tests.utils.roundtrip import load_sample, sample_names
+from tests.utils.roundtrip import DATA_SUFFIXES, load_sample, sample_names
 
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import check_doc_examples as cde
@@ -203,9 +204,11 @@ def test_class_has_enough_samples(entry: ChartEntry) -> None:
 
 @pytest.mark.parametrize(("entry", "name"), SAMPLES, ids=SAMPLE_IDS)
 def test_sample_has_a_csv_beside_it(entry: ChartEntry, name: str) -> None:
-    """Every sample JSON has its table in a CSV file with the same name."""
+    """Every sample JSON has its data beside it: a .csv table or .markers file."""
     key = f"{entry.sample_folder}/{name}"
-    exists = (entry.sample_dir / f"{name}.csv").exists()
+    exists = any(
+        (entry.sample_dir / f"{name}{suffix}").exists() for suffix in DATA_SUFFIXES
+    )
     if key in GRANDFATHERED_MISSING_CSV:
         assert not exists, (
             f"{key} now has a CSV. Delete its entry from GRANDFATHERED_MISSING_CSV "
@@ -223,7 +226,10 @@ def test_sample_has_a_real_table(entry: ChartEntry, name: str) -> None:
     """The table a sample loads is real data, not the "0-0" placeholder or empty."""
     key = f"{entry.sample_folder}/{name}"
     _, table = load_sample(entry.sample_folder, name)
-    is_real = table.strip() != "0-0" and len(table.strip().splitlines()) >= 2
+    if (entry.sample_dir / f"{name}.markers").exists():
+        is_real = bool(json.loads(table)["markers"])
+    else:
+        is_real = table.strip() != "0-0" and len(table.strip().splitlines()) >= 2
     if key in GRANDFATHERED_PLACEHOLDER_TABLE:
         assert not is_real, (
             f"{key} now has a real table. Delete its entry from "

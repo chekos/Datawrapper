@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from datawrapper import BarChart, BaseChart
+from datawrapper.charts import LocatorMap
 from tests.registry import CLASSES
 
 DATA = pd.DataFrame({"x": ["a", "b"], "y": [1, 2]})
@@ -69,7 +70,9 @@ def test_blocks_read_from_the_api_are_sent_back():
 @pytest.mark.parametrize("chart_class", CLASSES, ids=lambda c: c.__name__)
 def test_every_chart_class_sends_no_blocks_for_a_new_chart(chart_class):
     """The team's and theme's defaults apply to a new chart of any type."""
-    chart = chart_class(title="t", data=DATA)
+    # A locator map has markers instead of a table.
+    data = {} if chart_class is LocatorMap else {"data": DATA}
+    chart = chart_class(title="t", **data)
     assert blocks(chart) == {}
 
 
