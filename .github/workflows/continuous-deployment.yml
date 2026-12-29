@@ -5,6 +5,8 @@ permissions:
 
 on:
   push:
+    branches: [main]
+    tags: ['**']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -35,7 +37,7 @@ jobs:
         uses: astral-sh/setup-uv@v9.0.0
         with:
           version: "latest"
-          enable-cache: true
+          enable-cache: ${{ github.ref_type != 'tag' }} # zizmor: ignore[cache-poisoning] off for tag builds, which publish releases
           cache-dependency-glob: "uv.lock"
 
       - name: Install Python dependencies
@@ -66,7 +68,7 @@ jobs:
         uses: astral-sh/setup-uv@v9.0.0
         with:
           version: "latest"
-          enable-cache: true
+          enable-cache: ${{ github.ref_type != 'tag' }} # zizmor: ignore[cache-poisoning] off for tag builds, which publish releases
           cache-dependency-glob: "uv.lock"
 
       - id: install-python
@@ -107,7 +109,7 @@ jobs:
         uses: astral-sh/setup-uv@v9.0.0
         with:
           version: "latest"
-          enable-cache: true
+          enable-cache: ${{ github.ref_type != 'tag' }} # zizmor: ignore[cache-poisoning] off for tag builds, which publish releases
           cache-dependency-glob: "uv.lock"
 
       - id: build
