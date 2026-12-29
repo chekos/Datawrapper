@@ -66,6 +66,13 @@ TECHNIQUES = (
     "custom lines",
     "log scale",
     "totals",
+    "heatmap",
+    "mini charts",
+    "search box",
+    "place labels",
+    "inset map",
+    "clusters",
+    "patterns",
 )
 """The only values a ``Shows:`` line may hold."""
 
@@ -352,7 +359,8 @@ def find_examples(folder: Path = EXAMPLES) -> list[GalleryExample]:
         'area/migration'
     """
     published = load_published()
-    return [load_example(path, published) for path in sorted(folder.glob("*/*.py"))]
+    examples = [load_example(path, published) for path in folder.glob("*/*.py")]
+    return sorted(examples, key=lambda example: example.key)
 
 
 def run_example(example: GalleryExample) -> BaseChart:

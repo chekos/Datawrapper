@@ -122,6 +122,19 @@ def test_settings_the_example_no_longer_has_are_cleared(folder, fake):
     assert fake.charts["c0001"]["visualize"]["base-color"] == "#336699"
 
 
+def test_updating_a_table_keeps_the_settings_the_example_has(folder, fake):
+    table = EXAMPLE.replace("BarChart", "TableChart").replace(
+        '    base_color="#336699",\n', "    markdown=True,\n    striped=True,\n"
+    )
+    (folder / "examples" / "bar" / "tiny.py").write_text(table)
+    run(folder, fake, "--new")
+    first = dict(fake.charts["c0001"]["visualize"])
+    fake.charts["c0001"]["visualize"]["left-over"] = "from an older version"
+    assert run(folder, fake) == 0
+    assert first["markdown"] is True
+    assert fake.charts["c0001"]["visualize"] == first | {"left-over": None}
+
+
 @pytest.mark.parametrize(
     "edits",
     [

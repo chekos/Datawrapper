@@ -4,7 +4,9 @@ import copy
 import sys
 from functools import cache
 from pathlib import Path
+from types import SimpleNamespace
 
+import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -175,3 +177,143 @@ def test_an_emptied_edit_brings_back_the_uploaded_cell(value, shown):
     settings = {"data": {"changes": [{"row": 1, "column": 1, "value": value}]}}
 
     assert gallery_differences._table(chart, settings)[1][1] == shown
+
+
+@pytest.mark.parametrize("empty", [None, float("nan"), pd.NA, pd.NaT])
+def test_every_kind_of_empty_cell_is_the_same(empty):
+    assert gallery_differences._table_differences([["A"], [empty]], [["A"], [""]]) == {}
+
+
+@pytest.mark.parametrize(
+    ("setting", "was", "now", "expected"),
+    [
+        ("visualize.columns.Year.sortable", True, None, True),
+        ("visualize.columns.Year.sortable", None, True, True),
+        ("visualize.columns.Year.sortable", False, None, False),
+        ("visualize.columns.Year.sortable", True, False, False),
+        ("visualize.columns.Year.alignment", "right", None, False),
+        ("visualize.header.style.bold", False, None, False),
+        ("visualize.legends.color.reverse", True, None, False),
+    ],
+)
+def test_leaving_out_what_datawrapper_starts_with_is_fine(setting, was, now, expected):
+    assert gallery_differences._is_starting_value(setting, was, now) is expected
+
+
+def test_a_star_also_matches_a_line_break():
+    setting = "visualize.panels.Social security\n(pensioners).showOnMobile"
+
+    assert gallery_differences.matches(setting, "visualize.panels.Social security*")
+
+
+def table_columns(**columns):
+    """Give what is left of a table's column settings, for data with a column A."""
+    chart = SimpleNamespace(data=pd.DataFrame({"A": [1]}))
+    settings = {"visualize": {"columns": columns}}
+    gallery_differences._drop_unused_table_parts(settings, chart)
+    return settings["visualize"]["columns"]
+
+
+def test_column_settings_that_do_nothing_are_not_compared():
+    loose = {"fixedWidth": False, "width": 0.2, "borderLeft": "none", "minWidth": 30}
+
+    assert table_columns(A=loose, Gone={"sortable": False}) == {"A": {}}
+
+
+def test_column_settings_that_do_something_are_compared():
+    fixed = {"fixedWidth": True, "width": 0.2, "borderLeft": "1px"}
+    fixed["borderLeftColor"] = "#333333"
+
+    assert table_columns(A=dict(fixed)) == {"A": fixed}
+
+
+@pytest.mark.parametrize(
+    ("scale", "kept"),
+    [
+        ({"mode": "continuous", "stops": "custom", "interpolation": "natural-9"}, 2),
+        ({"mode": "discrete", "stops": "custom", "interpolation": "natural-9"}, 2),
+    ],
+)
+def test_only_the_color_steps_or_the_smooth_scale_are_compared(scale, kept):
+    settings = {"visualize": {"colorscale": scale}}
+    gallery_differences._drop_unused_map_parts(settings)
+
+    assert len(scale) == kept
+    assert ("stops" in scale) == (scale["mode"] == "discrete")
+
+
+def left_of_map(axes=None, **visualize):
+    """Give what is left of a map's settings once unused parts are taken out."""
+    settings = {"axes": axes or {}, "visualize": {"basemap": "world", **visualize}}
+    gallery_differences._drop_switched_off_map_parts(settings)
+    del settings["visualize"]["basemap"]
+    return settings["visualize"]
+
+
+@pytest.mark.parametrize(
+    "feature", ["clustering", "clusterTooltip", "miniMap", "search", "symbol-stroke"]
+)
+def test_details_of_a_map_feature_only_count_when_it_is_on(feature):
+    on = {"enabled": True, "size": 120}
+
+    assert left_of_map(**{feature: dict(on)}) == {feature: on}
+    assert left_of_map(**{feature: on | {"enabled": False}}) == {
+        feature: {"enabled": False}
+    }
+
+
+def test_settings_for_other_kinds_of_symbols_are_not_compared():
+    symbols = {"symbol-shape": "arrow", "arrow-size": 5, "fixed-size": 10}
+
+    assert left_of_map(**symbols) == symbols
+    assert left_of_map({"area": "People"}, **symbols | {"symbol-shape": "circle"}) == {
+        "symbol-shape": "circle"
+    }
+
+
+def test_charts_without_a_base_map_keep_their_settings():
+    settings = {"visualize": {"arrow-key": True, "fixed-size": 10}, "axes": {}}
+    gallery_differences._drop_switched_off_map_parts(settings)
+
+    assert settings["visualize"] == {"arrow-key": True, "fixed-size": 10}
+
+
+@pytest.mark.parametrize("labels", ["ranges", "custom"])
+def test_words_in_the_color_key_only_count_when_shown(labels):
+    key = {"labels": labels, "labelMin": "low", "title": "", "titleEnabled": True}
+    gallery_differences._drop_unused_map_parts(
+        {"visualize": {"legends": {"color": key}}}
+    )
+
+    assert ("labelMin" in key) == (labels == "custom")
+    assert "titleEnabled" not in key
+
+
+def test_stripes_only_count_when_a_map_has_them():
+    stripes = {"enabled": True, "opacity": 50}
+    legends = {"pattern": {"title": "Conditions"}}
+
+    assert left_of_map(patterns=dict(stripes), legends=dict(legends)) == {
+        "patterns": stripes,
+        "legends": legends,
+    }
+    assert left_of_map(
+        patterns=stripes | {"enabled": False}, legends=dict(legends)
+    ) == {"legends": {}}
+
+
+@pytest.mark.parametrize(
+    ("labels", "scale"), [("custom", {"mode": "continuous"}), ("ranges", {})]
+)
+def test_saying_a_scale_is_smooth_only_matters_to_a_key_with_its_own_words(
+    labels, scale
+):
+    settings = {
+        "visualize": {
+            "colorscale": {"mode": "continuous"},
+            "legends": {"color": {"labels": labels}},
+        }
+    }
+    gallery_differences._drop_unused_map_parts(settings)
+
+    assert settings["visualize"]["colorscale"] == scale

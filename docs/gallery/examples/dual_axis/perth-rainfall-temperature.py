@@ -15,6 +15,11 @@ df = pd.read_csv(
     sep="\t",
 )
 
+# Datawrapper takes a bare "January" to mean January of the current year. The note below
+# sits at a fixed date, so give the months a fixed year too
+months = df.pop("Unnamed: 0")
+df.insert(0, "Month", pd.to_datetime(months + " 2026", format="%B %Y"))
+
 # Both temperature lines share a style: dots, and labels at the ends
 temperature_line = {
     "symbols": {"enabled": True, "on": "every", "size": 4},
