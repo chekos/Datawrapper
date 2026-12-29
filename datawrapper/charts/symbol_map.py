@@ -106,6 +106,8 @@ class SymbolMap(MapBase):
         },
     )
 
+    _FIRST_KEY: ClassVar[bool] = True
+
     _COLUMN_AXES: ClassVar[dict[str, str]] = {
         "latitude_column": "lat",
         "longitude_column": "lon",

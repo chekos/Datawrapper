@@ -208,7 +208,7 @@ class RegionCheck:
             return self._cannot(
                 name,
                 "this map uses an uploaded base map, whose region keys Datawrapper "
-                "does not list",
+                "does not list. Set custom_basemap to check against your file",
             )
         key = RegionKey.fetch(client, self.basemap, name) if name else None
         unknown: str | None = None
@@ -232,6 +232,24 @@ class RegionCheck:
                 available,
             )
         return self._compare(key, unknown, available)
+
+    def compare_with(self, name: str, values: Sequence[object]) -> RegionReport:
+        """Compare the rows with keys you already have, without any request.
+
+        Args:
+            name: The kind of key.
+            values: The key of each region on the map.
+
+        Returns:
+            The report.
+
+        Examples:
+            >>> check = RegionCheck("custom_upload", "n", [("Narnia", "1")])
+            >>> check.compare_with("n", ["Ohio"]).unmatched_rows
+            ['Narnia']
+        """
+        keys = [value if value is None else _as_text(value) for value in values]  # ty: ignore[invalid-argument-type]
+        return self._compare(RegionKey(value=name, values=list(keys)), None, [])
 
     def _key_names(self, client: Datawrapper) -> list[str] | None:
         """Get the names of the base map's keys, the default one first.

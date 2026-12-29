@@ -27,6 +27,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Python 3.14 is now tested and listed as supported.
 
+- Maps: draw shapes of your own (#885). `ChoroplethMap` and `SymbolMap` take `custom_basemap`,
+  GeoJSON or TopoJSON polygons as a dictionary, a file path or a `CustomBasemap`. The library
+  converts it, turns the rings the way Datawrapper needs, uploads it when the map is saved and
+  sets `basemap`, `basemap_projection` and `basemap_regions`. `check_regions()` compares your rows
+  with your shapes without using the network. `basemap_key` is now a setting of `SymbolMap` too.
+  Thanks to Claus Hesseling (chesselingfm), whose pull request #500 started this work.
+
 - Maps: a new `ChoroplethMap` class for Datawrapper choropleth maps (`d3-maps-choropleth`),
   building on ideas from Claus Hesseling in pull request #500. It
   sets the base map and its kind of key, the key, value, label and pattern columns, tooltips,

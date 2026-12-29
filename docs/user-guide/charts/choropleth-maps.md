@@ -119,6 +119,45 @@ To find a base map's name, choose the map in Datawrapper's editor, or see the li
 
 Choose the base map with care and look at it before you publish. Borders and place names can be disputed, and this library passes Datawrapper's maps on as they are. Check that a map's borders, names and date suit your story rather than treating them as neutral.
 
+## Drawing your own map
+
+Give `custom_basemap` GeoJSON or TopoJSON, as a dictionary or the path of a file such as `"districts.geojson"`, and the map draws your shapes. Name the property that matches your key column with `basemap_key`.
+
+```python
+import datawrapper as dw
+
+districts = {
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {"district": name},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [[west, 40], [west + 1, 40], [west + 1, 41], [west, 41], [west, 40]]
+                ],
+            },
+        }
+        for name, west in [("North", -74), ("South", -73)]
+    ],
+}
+
+chart = dw.ChoroplethMap(
+    title="Turnout by district",
+    custom_basemap=districts,
+    basemap_key="district",
+    key_column="district",
+    value_column="turnout",
+    data=[{"district": "North", "turnout": 61}, {"district": "South", "turnout": 48}],
+)
+chart.check_regions().unmatched_rows  # []
+```
+
+`create()` uploads the file once the map exists, and `update()` uploads it again only if you give a new one. If an upload fails, you get an error and the next `update()` tries again. A map you load from Datawrapper does not download its file, and saving it leaves the file alone.
+
+The shapes must be polygons in longitude and latitude (WGS84). They can run either way round: the library turns them the way Datawrapper needs. It sets `basemap` to `"custom_upload"` and `basemap_projection` to `"geoMercator"`, which you can change. `basemap_key` can be left out when your shapes have only one property. For TopoJSON with several layers, pick one with `dw.CustomBasemap("file.json", layer="districts")`. A file over 2 MB gets a warning, because Datawrapper's editor takes no more.
+
 ## Checking the regions
 
 `check_regions()` compares your data with the base map and says what did not match:
@@ -140,7 +179,7 @@ report.repeated_keys  # ['Texas']
 report.empty_regions  # ['Alabama', 'Georgia', 'Iowa', ...]
 ```
 
-It reads your map's own base map from Datawrapper, so it needs the network. It only does so when you call it. Creating, saving and loading a map never do. You do not need an access token for Datawrapper's own base maps.
+With a `custom_basemap`, it compares your rows with your file and nothing uses the network. Otherwise it reads your map's own base map from Datawrapper, so it needs the network. It only does so when you call it. Creating, saving and loading a map never do. You do not need an access token for Datawrapper's own base maps.
 
 A mismatch is not an error. Many maps have extra rows on purpose, such as a total beside the countries.
 
@@ -155,7 +194,7 @@ A mismatch is not an error. Many maps have extra rows on purpose, such as a tota
 
 Keys are compared as Datawrapper compares them. For most keys, capitals, spaces at either end, repeated spaces and the kind of dash make no difference. Some maps compare number codes as numbers, so `01001` matches `1001`.
 
-Look at `cannot_check` before you trust an empty list. Datawrapper lists no keys for some maps, such as `us-counties-2018`, or for maps drawn on a base map you uploaded yourself. Nothing is compared either when the chart swaps rows and columns (`transpose`), or does not read the first row as column names (the `horizontal-header` data setting is off).
+Look at `cannot_check` before you trust an empty list. Datawrapper lists no keys for some maps, such as `us-counties-2018`, or for a map loaded from Datawrapper that draws an uploaded base map, whose file is not downloaded. Nothing is compared either when the chart swaps rows and columns (`transpose`), or does not read the first row as column names (the `horizontal-header` data setting is off).
 
 Spaces are **not** ignored in the values of the pattern column or in category names: `"yes "` and `"yes"` are two different values.
 
@@ -413,8 +452,9 @@ Datawrapper's maps also save the settings below. They have fields so that you ca
 | --- | --- |
 | `uploaded_inner_borders` | The layer of your uploaded file to draw as borders inside the map. This rests on reading the drawing code; uploaded maps cannot be drawn on a computer. |
 | `uploaded_extent_padding` | No effect is known. |
-| `basemap_filename`, `basemap_projection` | A file name and a projection name saved with uploaded maps. No effect is known. |
-| `basemap_regions`, `basemap_show_extra_options` | No effect is known. |
+| `basemap_projection` | The map projection, such as `"geoMercator"`. An uploaded map needs one, or Datawrapper cannot export it. |
+| `basemap_regions` | The name of the layer in your file that holds the shapes. Set for you by `custom_basemap`. |
+| `basemap_filename`, `basemap_show_extra_options` | No effect is known. |
 
 ### Editor notes and older settings
 

@@ -111,6 +111,7 @@ SKIPPED_FIELDS = {
     "raw_metadata": "a copy of the response the chart was read from",
     "forkable": "decided by the account on Datawrapper, not saved from the chart",
     "markers": "uploaded and downloaded as the marker file, not in the settings",
+    "custom_basemap": "uploaded as a file of its own, not in the settings",
 }
 
 # Fields that fail today, keyed by (chart class name, field name).

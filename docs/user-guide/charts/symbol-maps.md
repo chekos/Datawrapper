@@ -91,6 +91,33 @@ A row that cannot be placed is not drawn, and nothing says so. That happens to a
 Publishing a map publishes its points and its data table, so check that the places are safe to share. Borders and place names can be disputed, so look at the base map you pick.
 ```
 
+## Drawing your own map
+
+Give `custom_basemap` GeoJSON or TopoJSON polygons, as a dictionary or the path of a file, and the symbols are placed on your shapes.
+
+```python
+import datawrapper as dw
+
+park = {
+    "type": "Feature",
+    "properties": {"name": "Park"},
+    "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-74, 40], [-73, 40], [-73, 41], [-74, 41], [-74, 40]]],
+    },
+}
+
+chart = dw.SymbolMap(
+    title="Sightings in the park",
+    custom_basemap=park,
+    latitude_column="lat",
+    longitude_column="lon",
+    data=[{"lat": 40.5, "lon": -73.5}],
+)
+```
+
+The shapes need at least one property, such as a name. `create()` uploads the file once, and `update()` only when you give a new one. See [ChoroplethMap](choropleth-maps.md#drawing-your-own-map) for what the file may hold.
+
 ## Key settings
 
 | Setting | What it does |
@@ -296,7 +323,7 @@ written `1,200` was drawn as 1.2, so write sizes without thousands separators.
 
 `check_points(check_bounds=True)` also asks Datawrapper for the rectangle around
 the base map and lists the rows outside it. That is a hint only: a map's
-projection can leave out more places, and an uploaded base map cannot be checked.
+projection can leave out more places, and an uploaded base map's edges cannot be checked.
 
 ## Maps made by older versions of Datawrapper
 
