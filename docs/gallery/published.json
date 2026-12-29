@@ -1,21 +1,21 @@
 {
   "area/migration": {
     "id": "sBGlG",
-    "version": 2,
-    "fingerprint": "1d84-4e9e-df3b",
-    "out_of_date": true
+    "version": 3,
+    "fingerprint": "a0c8-6c38-717d",
+    "out_of_date": false
   },
   "area/plastic": {
     "id": "xkRD8",
-    "version": 1,
-    "fingerprint": "fed4-c28d-96b3",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "9ca3-1735-d834",
+    "out_of_date": false
   },
   "area/population": {
     "id": "c2LkU",
-    "version": 2,
-    "fingerprint": "f916-9323-b11d",
-    "out_of_date": true
+    "version": 3,
+    "fingerprint": "93d5-0882-cd04",
+    "out_of_date": false
   },
   "area/tate": {
     "id": "MPFZc",
@@ -313,15 +313,15 @@
   },
   "line/cigarettes": {
     "id": "av9UG",
-    "version": 1,
-    "fingerprint": "1411-1301-7952",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "6502-b9b6-b8ad",
+    "out_of_date": false
   },
   "line/land-temps": {
     "id": "9Qlvu",
-    "version": 2,
-    "fingerprint": "61f6-7b25-e415",
-    "out_of_date": true
+    "version": 3,
+    "fingerprint": "3e3c-cde4-d02d",
+    "out_of_date": false
   },
   "multiple_column/jobs": {
     "id": "ncSfI",
@@ -799,9 +799,9 @@
   },
   "waterfall/fiction-inventory": {
     "id": "sDvPa",
-    "version": 1,
-    "fingerprint": "e048-44ca-0c45",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "1b34-47b4-de70",
+    "out_of_date": false
   },
   "waterfall/german-electricity": {
     "id": "IESd2",
