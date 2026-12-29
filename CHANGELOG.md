@@ -45,7 +45,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   own, label and line styles and tooltips; `PointMarker.from_dataframe()` makes them from
   a table, and `MarkerGroup` groups them. Areas and lines are `AreaMarker` and
   `LineMarker` objects, made from coordinates or GeoJSON, and arrows are `ArrowMarker` objects.
-  The map key is a `LocatorKey`, and `CustomIcon` lists icons of your own.
+  The map key is a `LocatorKey`, `CustomIcon` lists icons of your own, `LocatorInset`
+  draws the inset map and `RegionHighlight` holds the older region highlight.
 
 - Maps: a new `SymbolMap` class for Datawrapper symbol maps (`d3-maps-symbols`), which puts
   symbols on a base map from latitudes and longitudes (#745). `get_chart()` returns it for symbol

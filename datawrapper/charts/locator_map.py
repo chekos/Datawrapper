@@ -27,6 +27,7 @@ from .models.kept_settings import (
     saved_form,
 )
 from .models.locator import MapLayers, MapView, read_list
+from .models.locator_inset import LocatorInset, RegionHighlight
 from .models.locator_key import CustomIcon, LocatorKey
 from .models.marker_base import DetailedMarker, Marker, OtherMarker, setting
 from .models.point_markers import MarkerGroup, PointMarker
@@ -245,6 +246,21 @@ class LocatorMap(BaseChart):
         description=(
             "The key that explains the symbols. None leaves what the map already has"
         ),
+    )
+
+    #: The small map that shows where this one is
+    inset: LocatorInset | None = Field(
+        default=None,
+        description=(
+            "Saved as miniMap, the small map in a corner. None leaves what the map "
+            "already has"
+        ),
+    )
+
+    #: The older way to color in a region
+    highlight: RegionHighlight | None = Field(
+        default=None,
+        description="The older way to color in a region. Use an AreaMarker instead",
     )
 
     #: Icons of your own, listed with the map
@@ -721,4 +737,6 @@ _SECTIONS: list[tuple[str, str, Callable[[JsonObject], object]]] = [
     ("view", "view", MapView.read),
     ("layers", "visibility", MapLayers.read),
     ("key", "key", LocatorKey.read),
+    ("inset", "miniMap", LocatorInset.read),
+    ("highlight", "highlight", RegionHighlight.read),
 ]
