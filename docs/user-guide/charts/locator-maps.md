@@ -200,12 +200,31 @@ chart = dw.LocatorMap(
 )
 ```
 
-A globe works from the library. A region's outline does not: a map that sets
-`kind="boundary"` with `bounds` through the API is published without the outline.
-Datawrapper keeps the outline's shape in a separate file that only its editor writes,
-so choose the region in Datawrapper's editor. A map you load keeps the `kind` and
-`bounds` it has. `kind="custom"` is for a shape imported in the editor, which the
-library cannot upload either.
+To outline a region instead, give its shape as `outline`: GeoJSON or TopoJSON
+polygons in longitude and latitude, as a dictionary or the path of a file.
+
+```python
+import datawrapper as dw
+
+region = {
+    "type": "Polygon",
+    "coordinates": [[[-80, 37], [-72, 37], [-72, 45], [-80, 45], [-80, 37]]],
+}
+
+chart = dw.LocatorMap(
+    title="Where the march went",
+    inset=dw.LocatorInset(outline=region, position="top-right", size=150),
+)
+```
+
+This sets `kind="boundary"`, turns the inset on and works out `bounds`, the
+rectangle around the shape. `create()` uploads the file, and `update()` only when you
+give a new one. The outline shows once the map is published. Each polygon keeps its
+own border, so to outline a region made of several, such as a country's states, pass
+a file in which they are already merged into one. Without `outline`, a
+`"boundary"` inset draws only for a region chosen in Datawrapper's editor. A map you
+load keeps the `kind` and `bounds` it has, and its outline file is left alone.
+`kind="custom"` is for a shape imported in the editor, which the library cannot upload.
 
 ## A detailed example
 

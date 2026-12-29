@@ -19,6 +19,7 @@ from datawrapper.__main__ import Datawrapper
 
 from .base import BaseChart
 from .models.arrow_markers import ArrowMarker
+from .models.custom_basemap import CustomBasemap, ShapeUpload
 from .models.kept_settings import (
     KeptSetting,
     read_amount,
@@ -196,6 +197,11 @@ class LocatorMap(BaseChart):
 
     #: The marker file as last read or saved; ``None`` for a new map
     _marker_file: MarkerFile | None = PrivateAttr(default=None)
+
+    #: The upload of the inset's outline
+    _outline_upload: ShapeUpload = PrivateAttr(
+        default_factory=lambda: ShapeUpload("minimap")
+    )
 
     #: The type of datawrapper chart to create
     chart_type: Literal["locator-map"] = Field(  # ty: ignore[incompatible-mutable-override]
@@ -651,6 +657,8 @@ class LocatorMap(BaseChart):
     ) -> Self:
         """Create the map, working out a view when it has markers and none.
 
+        An inset ``outline`` is uploaded once the map exists.
+
         Args:
             access_token: Optional Datawrapper API access token.
             folder_id: Optional folder ID to create the map in.
@@ -670,7 +678,46 @@ class LocatorMap(BaseChart):
             self.view = MapView.around(
                 place for marker in self.markers for place in marker.positions()
             )
-        return super().create(access_token=access_token, folder_id=folder_id)
+        super().create(access_token=access_token, folder_id=folder_id)
+        if self.chart_id and self._outline() is not None:
+            self._upload_outline(self._get_client(access_token), self.chart_id)
+        return self
+
+    def _outline(self) -> CustomBasemap | None:
+        """Give the shape the inset is to outline.
+
+        Returns:
+            The shape, or ``None`` when no ``"boundary"`` inset was given one.
+
+        Examples:
+            >>> LocatorMap()._outline() is None
+            True
+        """
+        inset = self.inset
+        if inset is None or inset.kind != "boundary":
+            return None
+        return inset.outline
+
+    def _upload_outline(self, client: Datawrapper, chart_id: str) -> None:
+        """Upload the inset's outline if the chart does not have it yet.
+
+        Args:
+            client: The API client to send with.
+            chart_id: The map.
+
+        Returns:
+            None.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers with an error.
+
+        Examples:
+            >>> LocatorMap()._upload_outline(client, "abc12")  # doctest: +SKIP
+        """
+        outline = self._outline()
+        if outline is not None:
+            content = outline.to_outline_bytes()
+            self._outline_upload.send(client, chart_id, content)
 
     def _send_update(
         self, client: Datawrapper, chart_id: str, data: str | None
@@ -697,6 +744,7 @@ class LocatorMap(BaseChart):
         if self._marker_file is None and not self.markers:
             data = None
         super()._send_update(client, chart_id, data)
+        self._upload_outline(client, chart_id)
 
     def _write_parts(self, visualize: JsonObject) -> None:
         """Write the groups of settings that have a class of their own.

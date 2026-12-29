@@ -154,7 +154,6 @@ class ChoroplethMap(MapBase):
 
     _VISUALIZE_KEYS: ClassVar[dict[str, str]] = {
         **MapBase._VISUALIZE_KEYS,
-        "basemap_key": "map-key-attr",
         "hide_empty_regions": "hide-empty-regions",
     }
 
@@ -196,16 +195,6 @@ class ChoroplethMap(MapBase):
     #
     # Base map and columns
     #
-
-    #: The kind of region key the base map is matched on, such as ``"NAME"``
-    basemap_key: str | None = Field(
-        default=None,
-        alias="basemap-key",
-        description=(
-            "The kind of region key the base map is matched on, such as 'NAME'. "
-            "The names differ from one base map to the next"
-        ),
-    )
 
     #: The column with each region's key
     key_column: str | None = Field(
@@ -538,9 +527,10 @@ class ChoroplethMap(MapBase):
     def check_regions(self, access_token: str | None = None) -> RegionReport:
         """List what does not match between the data and the base map.
 
-        This asks Datawrapper for the keys of this map's base map, so it uses
-        the network. Nothing else about a map does so until you create, save or
-        load it. No access token is needed for Datawrapper's own base maps; one
+        With a ``custom_basemap``, the data is compared with its shapes and
+        nothing uses the network. Otherwise this asks Datawrapper for the keys
+        of this map's base map, so it uses the network. Nothing else about a map
+        does so until you create, save or load it. No access token is needed for Datawrapper's own base maps; one
         is sent if you have it, the one the map was loaded with first.
 
         Keys are compared the way Datawrapper compares them, with any
@@ -555,13 +545,15 @@ class ChoroplethMap(MapBase):
         Returns:
             The rows that are not on the map, the regions with no data and the
             repeated keys. ``cannot_check`` says why when the keys could not be
-            compared, as for an uploaded base map. It also does, without asking
+            compared, as for an uploaded base map loaded from Datawrapper, whose
+            shapes are not downloaded. It also does, without asking
             Datawrapper, when the chart swaps the data's rows and columns or does
             not read its first row as column names.
 
         Raises:
-            ValueError: If ``basemap`` or ``key_column`` is not set, or the data
-                has no such column.
+            ValueError: If ``basemap`` or ``key_column`` is not set, the data
+                has no such column, or ``basemap_key`` is not a property of the
+                ``custom_basemap``.
             FailedRequestError: If Datawrapper answers with an error other than
                 not found.
 
@@ -590,6 +582,9 @@ class ChoroplethMap(MapBase):
             rows=self._region_rows(),
             numbers=self._key_column_type() != "text",
         )
+        if self.basemap == "custom_upload" and self.custom_basemap is not None:
+            name = self.custom_basemap.key_for(self.basemap_key)
+            return check.compare_with(name, self.custom_basemap.values(name))
         kept = self._client._access_token if self._client else None
         token = access_token or kept or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
         return check.run(Datawrapper(access_token=token))
@@ -774,9 +769,6 @@ class ChoroplethMap(MapBase):
         visualize = SettingsReader(
             cls._convert_old_settings(metadata.section("visualize").as_dict())
         )
-        basemap_key = visualize.get_str("map-key-attr")
-        if basemap_key is not None:
-            init_data["basemap_key"] = basemap_key
         hidden = visualize.get_bool("hide-empty-regions")
         if hidden is not None:
             init_data["hide_empty_regions"] = hidden

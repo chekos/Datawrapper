@@ -663,6 +663,10 @@ For practical workflow guidance, examples, and migration notes, see the
    :members:
    :show-inheritance:
 
+.. autoclass:: datawrapper.CustomBasemap
+   :members:
+   :show-inheritance:
+
 .. autoclass:: datawrapper.LocatorInset
    :members:
    :show-inheritance:
