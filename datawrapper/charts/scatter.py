@@ -1,7 +1,9 @@
 import contextlib
 from typing import Any, Literal, cast
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import ConfigDict, Field, ValidationError, field_validator
+
+from datawrapper.charts.models.known_settings import FROM_DATAWRAPPER, KnownSettings
 
 from .base import BaseChart
 from .enums import (
@@ -29,7 +31,7 @@ from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import ColorCategory, CustomRange, PlotHeight
 
 
-class ScatterCustomLine(BaseModel):
+class ScatterCustomLine(KnownSettings):
     """The two end points of a custom trend line, for the Datawrapper API's 'custom-line' attribute.
 
     Datawrapper draws the line when ``ScatterPlot.regression`` is on and
@@ -1095,7 +1097,9 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         if custom_line is not None:
             # Points that are not text or numbers can only be bad API data
             with contextlib.suppress(ValidationError):
-                init_data["custom_line"] = ScatterCustomLine.model_validate(custom_line)
+                init_data["custom_line"] = ScatterCustomLine.model_validate(
+                    custom_line, context=FROM_DATAWRAPPER
+                )
         return init_data
 
     @classmethod

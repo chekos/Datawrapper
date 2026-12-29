@@ -1,13 +1,13 @@
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
 )
 
 from datawrapper.charts.enums import NumberFormat
+from datawrapper.charts.models.known_settings import KnownSettings
 
 
-class Annotate(BaseModel):
+class Annotate(KnownSettings):
     """A data class for the Datawrapper API's 'annotate' attribute."""
 
     model_config = ConfigDict(
@@ -23,7 +23,7 @@ class Annotate(BaseModel):
     )
 
 
-class Describe(BaseModel):
+class Describe(KnownSettings):
     """A model for the Datawrapper API's 'describe' attribute."""
 
     model_config = ConfigDict(
@@ -111,7 +111,7 @@ class Describe(BaseModel):
     )
 
 
-class Sharing(BaseModel):
+class Sharing(KnownSettings):
     """A data class for the Datawrapper API's 'sharing' attribute."""
 
     model_config = ConfigDict(
@@ -139,7 +139,7 @@ class Sharing(BaseModel):
     )
 
 
-class Visualize(BaseModel):
+class Visualize(KnownSettings):
     """A data class for the Datawrapper API's 'visualize' attribute."""
 
     model_config = ConfigDict(
@@ -161,7 +161,7 @@ class Visualize(BaseModel):
     )
 
 
-class Logo(BaseModel):
+class Logo(KnownSettings):
     """A data class for the Datawrapper API's 'logo' attribute."""
 
     model_config = ConfigDict(
@@ -182,7 +182,7 @@ class Logo(BaseModel):
     )
 
 
-class PublishBlocks(BaseModel):
+class PublishBlocks(KnownSettings):
     """A data class for the Datawrapper API's 'publish blocks' attribute."""
 
     model_config = ConfigDict(
@@ -231,7 +231,7 @@ class PublishBlocks(BaseModel):
     )
 
 
-class Publish(BaseModel):
+class Publish(KnownSettings):
     """A data class for the Datawrapper API's 'publish' attribute."""
 
     model_config = ConfigDict(

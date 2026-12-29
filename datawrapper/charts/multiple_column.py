@@ -2,12 +2,13 @@ from collections.abc import Sequence
 from typing import Any, ClassVar, Literal
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     field_validator,
     model_validator,
 )
+
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .bar import BarOverlay
 from .base import BaseChart
@@ -48,7 +49,7 @@ from .serializers import (
 )
 
 
-class MultipleColumnPanel(BaseModel):
+class MultipleColumnPanel(KnownSettings):
     """Panel configuration for a :class:`MultipleColumnChart` column.
 
     Datawrapper stores multiple-column panel settings as a mapping in
@@ -56,8 +57,7 @@ class MultipleColumnPanel(BaseModel):
     value is that panel's configuration. This model keeps the column name as a
     first-class Python attribute while serializing back to the keyed API shape.
 
-    Unknown extra fields are preserved so new Datawrapper panel options can
-    round-trip before this wrapper has explicit typed attributes for them.
+    Settings Datawrapper sends that are not listed here are kept when it is saved.
     """
 
     model_config = ConfigDict(

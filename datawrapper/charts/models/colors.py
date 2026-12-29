@@ -9,7 +9,6 @@ import math
 from typing import ClassVar, Literal, get_args
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     JsonValue,
@@ -17,6 +16,8 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+
+from datawrapper.charts.models.known_settings import FROM_DATAWRAPPER, KnownSettings
 
 from .settings import InitData, JsonObject, SettingsReader
 
@@ -36,9 +37,6 @@ ColorStops = Literal["equidistant", "quantiles", "pretty", "natural", "custom"]
 
 #: How a legend is labelled
 LegendLabels = Literal["ranges", "ruler", "custom"]
-
-#: Passed when checking values read from Datawrapper, which are kept as they are.
-FROM_DATAWRAPPER = {"saved": True}
 
 
 def is_saved(info: ValidationInfo) -> bool:
@@ -285,7 +283,7 @@ def read_boundaries(reader: SettingsReader) -> list[float] | None:
     return boundaries or None
 
 
-class ColorStop(BaseModel):
+class ColorStop(KnownSettings):
     """One color of a color scale and where it sits on the scale.
 
     ``position`` runs from 0, the low end of the scale, to 1, the high end.
@@ -354,7 +352,7 @@ class ColorStop(BaseModel):
         return value
 
 
-class ColorScale(BaseModel):
+class ColorScale(KnownSettings):
     """The settings of a color scale that tables and maps share.
 
     Use :class:`~datawrapper.TableHeatmap` or
@@ -687,7 +685,7 @@ class ColorScale(BaseModel):
         }
 
 
-class ColorLegend(BaseModel):
+class ColorLegend(KnownSettings):
     """The settings of a color legend that tables and maps share.
 
     Use :class:`~datawrapper.TableLegend` or

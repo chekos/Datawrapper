@@ -12,7 +12,6 @@ import re
 from typing import ClassVar, Literal, Self, get_args
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     JsonValue,
@@ -21,6 +20,8 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .colors import (
     FROM_DATAWRAPPER,
@@ -829,7 +830,7 @@ class MapColorLegend(ColorLegend):
         }
 
 
-class MapPlaceLabel(BaseModel):
+class MapPlaceLabel(KnownSettings):
     """A place name on a map, such as a city, with a symbol at its location.
 
     Give a list of them to ``ChoroplethMap(place_labels=...)``. ``text``,
@@ -1033,7 +1034,7 @@ class MapPlaceLabel(BaseModel):
         return entry
 
 
-class MapInset(BaseModel):
+class MapInset(KnownSettings):
     """The small map in a corner that shows where the main map is.
 
     Give one to ``ChoroplethMap(inset_map=...)``. It is shown unless you set
@@ -1214,7 +1215,7 @@ def inset_is_hidden(visualize: JsonObject) -> bool:
     )
 
 
-class MapPattern(BaseModel):
+class MapPattern(KnownSettings):
     """The stripes for one value of a map's pattern column.
 
     Give them to ``MapPatterns(styles=...)``. Every setting is optional, and
@@ -1270,7 +1271,9 @@ class MapPattern(BaseModel):
             >>> MapPattern.read({"type": "vertical"}).direction
             'vertical'
         """
-        pattern = cls.model_validate(cls.deserialize_model(data))
+        pattern = cls.model_validate(
+            cls.deserialize_model(data), context=FROM_DATAWRAPPER
+        )
         pattern._saved = dict(data)
         return pattern
 
@@ -1350,7 +1353,7 @@ class MapPattern(BaseModel):
         return entry
 
 
-class MapPatterns(BaseModel):
+class MapPatterns(KnownSettings):
     """Stripes drawn over some regions of a map, to show a second fact.
 
     Give one to ``ChoroplethMap(patterns=...)``, with ``pattern_column`` naming
@@ -1535,7 +1538,7 @@ class MapPatterns(BaseModel):
         }
 
 
-class MapPatternLegend(BaseModel):
+class MapPatternLegend(KnownSettings):
     """The key that explains the patterns of a map.
 
     Give one to ``ChoroplethMap(pattern_legend=...)``. Every setting is optional.

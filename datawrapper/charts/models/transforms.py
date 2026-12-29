@@ -2,7 +2,6 @@ from collections.abc import Iterator
 from typing import Literal
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     field_validator,
@@ -11,11 +10,12 @@ from pydantic import (
 )
 
 from datawrapper.charts.enums import DateFormat, NumberDivisor, NumberFormat
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .settings import JsonObject
 
 
-class ColumnFormat(BaseModel):
+class ColumnFormat(KnownSettings):
     """A data class for the Datawrapper API's 'column_format' attribute."""
 
     model_config = ConfigDict(
@@ -124,7 +124,7 @@ class ColumnFormat(BaseModel):
         return v
 
 
-class ColumnFormatList(BaseModel):
+class ColumnFormatList(KnownSettings):
     """A wrapper for a list of ColumnFormat objects that handles API serialization.
 
     The Datawrapper API expects column-format as a dictionary where column names
@@ -268,7 +268,7 @@ class ColumnFormatList(BaseModel):
         return self.formats[index]
 
 
-class DataChange(BaseModel):
+class DataChange(KnownSettings):
     """A data-value correction from Datawrapper's Check & Describe step.
 
     Datawrapper stores individual cell edits in ``metadata.data.changes``. Row
@@ -367,7 +367,7 @@ class DataChange(BaseModel):
         return result
 
 
-class DataChangeList(BaseModel):
+class DataChangeList(KnownSettings):
     """Collection wrapper for Datawrapper's ``metadata.data.changes`` value.
 
     Datawrapper's public docs show ``changes`` as a list of change objects. Some
@@ -448,7 +448,7 @@ class DataChangeList(BaseModel):
         return bool(self.changes)
 
 
-class Transform(BaseModel):
+class Transform(KnownSettings):
     """A model for the Datawrapper API's 'data' metadata attribute."""
 
     model_config = ConfigDict(

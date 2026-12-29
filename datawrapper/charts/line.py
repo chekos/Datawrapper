@@ -1,12 +1,13 @@
 from typing import Annotated, Literal
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     field_validator,
     model_validator,
 )
+
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .base import BaseChart, JsonObject
 from .enums import (
@@ -46,7 +47,7 @@ from .serializers import (
 )
 
 
-class AreaFill(BaseModel):
+class AreaFill(KnownSettings):
     """A base class for the Datawrapper API's 'custom-area-fills' attribute."""
 
     model_config = ConfigDict(
@@ -215,7 +216,7 @@ class AreaFill(BaseModel):
         raise TypeError("custom-area-fills must be a dict, list, or None")
 
 
-class LineSymbol(BaseModel):
+class LineSymbol(KnownSettings):
     """Configure the symbols for an individual line on a Datawrapper line chart.
 
     Note: The presence of this object implies symbols are enabled. The enabled field
@@ -280,7 +281,7 @@ class LineSymbol(BaseModel):
     check_opacity = range_validator("opacity", minimum=0, maximum=1)
 
 
-class LineValueLabel(BaseModel):
+class LineValueLabel(KnownSettings):
     """Configure the value labels for an individual line on a Datawrapper line chart.
 
     Note: The presence of this object implies value labels are enabled. The enabled field
@@ -339,7 +340,7 @@ class LineValueLabel(BaseModel):
     )
 
 
-class Line(BaseModel):
+class Line(KnownSettings):
     """Configure a line on a Datawrapper line chart."""
 
     model_config = ConfigDict(populate_by_name=True, strict=True)

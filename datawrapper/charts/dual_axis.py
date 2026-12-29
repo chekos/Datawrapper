@@ -2,13 +2,14 @@ from collections.abc import Sequence
 from typing import ClassVar, Literal
 
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     JsonValue,
     field_validator,
     model_validator,
 )
+
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .base import BaseChart
 from .enums import (
@@ -39,11 +40,11 @@ from .models.validators import choice_validator, pair_validator, range_validator
 from .serializers import ColorCategory, CustomRange, CustomTicks
 
 
-class DualAxisValueLabels(BaseModel):
+class DualAxisValueLabels(KnownSettings):
     """The value labels of a :class:`DualAxisChart`.
 
-    Datawrapper saves this as the ``valueLabels`` setting. Unknown extra fields
-    are kept so new Datawrapper options survive a round trip.
+    Datawrapper saves this as the ``valueLabels`` setting. Settings
+    Datawrapper sends that are not listed here are kept when it is saved.
 
     Examples:
         >>> DualAxisValueLabels(enabled=True).serialize_model()["placement"]

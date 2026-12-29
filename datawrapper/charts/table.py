@@ -15,7 +15,6 @@ from typing import ClassVar, Literal, Self, SupportsIndex, get_args
 
 import pandas as pd
 from pydantic import (
-    BaseModel,
     ConfigDict,
     Field,
     JsonValue,
@@ -27,6 +26,7 @@ from pydantic import (
 
 from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
+from datawrapper.charts.models.known_settings import KnownSettings
 
 from .base import BaseChart, JsonObject
 from .models.colors import (
@@ -475,7 +475,7 @@ def _unknown_column(label: str, name: str, names: list[str]) -> str:
     )
 
 
-class TableTextStyle(BaseModel):
+class TableTextStyle(KnownSettings):
     """How the text in part of a table looks.
 
     Every setting is optional. One that is left as ``None`` is not saved, so
@@ -596,7 +596,7 @@ class TableTextStyle(BaseModel):
         )
 
 
-class TableHeader(BaseModel):
+class TableHeader(KnownSettings):
     """The header row of a table: its text style and borders.
 
     A style setting left as ``None`` draws as Datawrapper's default for headers:
@@ -739,7 +739,7 @@ class TableHeader(BaseModel):
         )
 
 
-class TableBar(BaseModel):
+class TableBar(KnownSettings):
     """Bars in the cells of a number column.
 
     Give one to ``TableColumn(bar=...)`` to draw the column's numbers as bars.
@@ -1017,7 +1017,7 @@ class TableBar(BaseModel):
         }
 
 
-class _MiniChart(BaseModel):
+class _MiniChart(KnownSettings):
     """What the two kinds of mini chart share.
 
     Use :class:`MiniLine` or :class:`MiniColumn`.
@@ -1997,7 +1997,7 @@ class TableLegend(ColorLegend):
         }
 
 
-class TableColumn(BaseModel):
+class TableColumn(KnownSettings):
     """The settings of one column of a table.
 
     Every setting but ``column`` is optional. One that is left as ``None`` is
@@ -2492,7 +2492,7 @@ class TableColumn(BaseModel):
         }
 
 
-class TableRow(BaseModel):
+class TableRow(KnownSettings):
     """The settings of one row of a table.
 
     ``row`` is the row's position in the data, counting from 0, however the table
