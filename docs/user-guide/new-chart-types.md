@@ -205,6 +205,7 @@ nearly every branch, so expect to merge by hand when branches stack:
   `test_api_docs_cover_exports` catches a miss), and the sentence in
   `docs/user-guide/exporting.md` that lists the classes sizing their own height (if yours does).
   The README does not list chart types, so it needs no change.
+- **Home page picture.** `docs/chart-types/<stem>.png` (see step 7).
 - **`CHANGELOG.md`**, a new entry under `Unreleased`.
 
 The autoclass blocks in `models.rst` and `chart-classes.rst` share a tail, so when two
@@ -360,6 +361,11 @@ make live-strays
   picture showed it. Check the colors, the order, the legend and which way the data runs.
 - Add the page to the toctree in `docs/index.md`. Name the class where chart classes are
   listed in `design-notes.md` and `chart-operations.md`.
+- Add a picture for the home page at `docs/chart-types/<stem>.png`, where `<stem>` is the
+  sample folder name (such as `stacked_bar`). It is 512x320 pixels, under 120,000 bytes,
+  and shows the chart without its title or footer. A starting point is
+  `chart.export_png(width=512, height=320, plain=True, zoom=1)` on the published example.
+  Look at the result, and crop it if it is too tall.
 - Add an `autoclass` entry to `docs/user-guide/api/chart-classes.rst`.
 - Add a changelog entry under `Unreleased` in `CHANGELOG.md`.
 - If the change can break existing code, add a note to `docs/user-guide/upgrading.md`.
