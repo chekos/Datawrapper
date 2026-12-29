@@ -13,6 +13,8 @@ Get a chart by ID
 
 .. autofunction:: get_chart
 
+.. autofunction:: restore_chart
+
 .. currentmodule:: datawrapper.charts
 
 Base Chart

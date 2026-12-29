@@ -568,6 +568,9 @@ def field_cases() -> list:
         for name in chart_class.model_fields:
             if name in SKIPPED_FIELDS:
                 continue
+            # A locator map refuses live data (see tests/unit/test_live_data.py).
+            if chart_class is LocatorMap and name == "live_data_url":
+                continue
             marks = []
             reason = KNOWN_FAILURES.get((chart_class.__name__, name))
             if reason:

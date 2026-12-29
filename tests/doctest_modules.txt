@@ -25,6 +25,7 @@ datawrapper/charts/serializers/negative_color.py
 datawrapper/charts/serializers/plot_height.py
 datawrapper/charts/serializers/replace_flags.py
 datawrapper/charts/serializers/value_labels.py
+datawrapper/charts/models/chart_info.py
 datawrapper/charts/models/colors.py
 datawrapper/charts/models/computed_columns.py
 datawrapper/charts/models/custom_basemap.py

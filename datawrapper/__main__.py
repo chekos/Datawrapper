@@ -96,6 +96,7 @@ class Datawrapper:
         timeout: int = 15,
         data: dict[str, Any] | None = None,
         extra_headers: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
     ) -> bool:
         """Make a DELETE request to the Datawrapper API.
 
@@ -104,6 +105,7 @@ class Datawrapper:
             timeout (int, optional): The timeout for the request in seconds, by default 15
             data (dict, optional): A dictionary of data to pass to the request, by default None
             extra_headers (dict, optional): A dictionary of extra headers to pass to the request, by default None
+            params (dict, optional): Query parameters to add to the address, by default None
 
         Returns:
             bool: Whether the request was successful.
@@ -126,6 +128,9 @@ class Datawrapper:
         # Add data if provided
         if data:
             kwargs["json"] = data
+
+        if params:
+            kwargs["params"] = params
 
         # Make the request
         response = r.delete(url, timeout=timeout, **kwargs)
@@ -679,6 +684,7 @@ class Datawrapper:
         forkable: bool | None = None,
         language: str | None = None,
         metadata: dict[str, Any] | None = None,
+        workspace: str | None = None,
     ) -> dict[str, Any]:
         """Creates a new Datawrapper chart, table or map.
 
@@ -702,6 +708,8 @@ class Datawrapper:
             forkable (bool, optional): Whether the chart should be forkable or not, by default None
             language (str, optional): Locale of the chart (i.e. en-US), by default None
             metadata (dict, optional): A Python dictionary of properties to add.
+            workspace (str, optional): Short name of the workspace to create the chart in. The
+                authenticated user must have access to it.
 
         Returns:
             dict: A dictionary containing the created chart's information.
@@ -723,6 +731,8 @@ class Datawrapper:
             _query["folderId"] = folder_id
         if organization_id:
             _query["organizationId"] = organization_id
+        if workspace:
+            _query["workspace"] = workspace
         if forkable is not None:
             _query["forkable"] = json.dumps(forkable)
         if language:
@@ -809,7 +819,8 @@ class Datawrapper:
             _query["type"] = chart_type
         if theme:
             _query["theme"] = theme
-        if external_data_url:
+        # Empty text is sent too: it removes the chart's external data address.
+        if external_data_url is not None:
             _query["externalData"] = external_data_url
         if folder_id:
             _query["folderId"] = folder_id
@@ -1033,7 +1044,11 @@ class Datawrapper:
         )
 
     def publish_chart(
-        self, chart_id: str, display: bool = False
+        self,
+        chart_id: str,
+        display: bool = False,
+        wait_for_images: bool | None = None,
+        call_webhooks: bool | None = None,
     ) -> dict[str, Any] | IFrame:
         """Publishes a chart, table or map.
 
@@ -1046,6 +1061,10 @@ class Datawrapper:
         Args:
             chart_id (str): ID of chart, table or map.
             display (bool, optional): Display the published chart as output in notebook cell, by default False
+            wait_for_images (bool, optional): Finish only when the chart's images are published,
+                by default None, which leaves it to Datawrapper
+            call_webhooks (bool, optional): Whether to call webhooks and integrations,
+                by default None, which leaves it to Datawrapper
 
         Returns:
             dict | IFrame: Either a dictionary containing the published chart's information or an IFrame
@@ -1060,7 +1079,18 @@ class Datawrapper:
             stacklevel=2,
         )
 
-        obj = self.post(f"{self._CHARTS_URL}/{chart_id}/publish")
+        url = f"{self._CHARTS_URL}/{chart_id}/publish"
+        options: dict[str, Any] = {}
+        if wait_for_images is not None:
+            options["waitForImages"] = wait_for_images
+        if call_webhooks is not None:
+            options["callWebhooks"] = call_webhooks
+        if options:
+            obj = self.post(
+                url, data=options, extra_headers={"content-type": "application/json"}
+            )
+        else:
+            obj = self.post(url)
         assert isinstance(obj, dict)
         if display:
             src = obj["data"]["publicUrl"]

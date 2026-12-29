@@ -42,8 +42,15 @@ for owner in client.get_folders()["list"]:
         print(owner["type"], folder["id"], folder["name"])
 
 folder = client.create_folder(name="Q4 2024 Reports")
-client.move_chart(chart_id="abc123", folder_id=folder["id"])
+
+chart = dw.get_chart("abc12")
+chart.move(folder["id"])
+print(chart.info.folder_id)
 ```
+
+`move()` can also change the team or workspace, and `create()` takes the same places for
+a new chart. See [Choosing where a chart goes](../chart-operations.md#choosing-where-a-chart-goes).
+The older `client.move_chart(chart_id=..., folder_id=...)` still works.
 
 ## Themes
 

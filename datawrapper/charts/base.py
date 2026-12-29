@@ -4,9 +4,10 @@ import warnings
 from collections.abc import Mapping
 from copy import deepcopy
 from functools import reduce
-from typing import Any, ClassVar, Literal, Self, get_args
+from typing import Any, ClassVar, Literal, Self, TypedDict, get_args
 
 import pandas as pd
+import requests
 from IPython.display import IFrame
 from pydantic import (
     BaseModel,
@@ -22,6 +23,7 @@ from pydantic import (
 from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
 from datawrapper.charts.models import Annotate, Describe, Publish, Transform, Visualize
+from datawrapper.charts.models.chart_info import ChartInfo
 from datawrapper.charts.models.computed_columns import ComputedColumn
 from datawrapper.charts.models.settings import (
     InitData,
@@ -59,6 +61,26 @@ def _deep_merge(base: JsonObject, overlay: JsonObject) -> JsonObject:
     return merged
 
 
+class _LiveDataArguments(TypedDict, total=False):
+    """The client argument a chart with live data adds to a save."""
+
+    external_data_url: str
+
+
+class _PlaceArguments(TypedDict, total=False):
+    """The client arguments that choose where a new chart goes."""
+
+    organization_id: str
+    workspace: str
+
+
+class _PublishArguments(TypedDict, total=False):
+    """The client arguments that change how a chart is published."""
+
+    wait_for_images: bool
+    call_webhooks: bool
+
+
 class BaseChart(BaseModel):
     """A base class for Datawrapper charts published via its API."""
 
@@ -74,6 +96,9 @@ class BaseChart(BaseModel):
     #: of markers. ``data`` holds it as text, exactly as Datawrapper has it.
     text_data_chart_types: ClassVar[frozenset[str]] = frozenset({"locator-map"})
 
+    #: What Datawrapper last said about the chart. Read it through ``info``.
+    _info: ChartInfo | None = PrivateAttr(default=None)
+
     #: The chart ID and text of the text data last read or saved, so update()
     #: does not upload data that has not changed.
     _saved_text_data: tuple[str, str] | None = PrivateAttr(default=None)
@@ -81,6 +106,10 @@ class BaseChart(BaseModel):
     #: What the fields held when this chart was last read or saved, so update()
     #: can tell what has been removed since.
     _saved_settings: SavedSettings | None = PrivateAttr(default=None)
+
+    #: The live data address Datawrapper last had, as far as this object knows.
+    #: Empty for a new chart and for one that is not live.
+    _saved_live_url: str = PrivateAttr(default="")
 
     #: What ``computed_columns`` held when this chart was made. While it is the same,
     #: computed columns the user puts straight into ``raw_metadata`` are kept. ``None``
@@ -171,6 +200,20 @@ class BaseChart(BaseModel):
         description=(
             "The data to use for the chart. For a locator map, the text of its "
             "marker file (JSON)."
+        ),
+    )
+
+    #: The web address of a data file Datawrapper keeps reading, so the chart stays up
+    #: to date after it is published. Empty when the chart is not live. A locator map
+    #: cannot use it. See :meth:`update` for how it affects ``data``.
+    live_data_url: str = Field(
+        default="",
+        description=(
+            "The web address of a data file Datawrapper keeps reading, so the chart "
+            "stays up to date. Empty when the chart is not live. Whether readers get "
+            "the file through Datawrapper's servers is set by "
+            "transformations.use_datawrapper_cdn (on by default). update() does not "
+            "upload data for a live chart. A locator map cannot use it."
         ),
     )
 
@@ -578,7 +621,129 @@ class BaseChart(BaseModel):
             columns = ComputedColumn.read_list(describe.get("computed-columns"))
         return [column.name.strip() for column in columns]
 
+    def _live_url(self) -> str:
+        """Give the live data address the next save will use.
+
+        ``live_data_url`` wins when it has been changed since the chart was last
+        read or saved (on a new chart, when it is not empty). Otherwise
+        ``transformations`` decides: the chart is live when its upload method is
+        ``"external-data"`` and it has an address.
+
+        Returns:
+            The address, or empty text when the chart will not be live.
+
+        Raises:
+            ValueError: If ``live_data_url`` is set on a chart whose data is not a
+                table, such as a locator map.
+
+        Examples:
+            >>> BaseChart(chart_type="d3-bars")._live_url()
+            ''
+            >>> BaseChart(
+            ...     chart_type="d3-bars", live_data_url="https://example.com/a.csv"
+            ... )._live_url()
+            'https://example.com/a.csv'
+        """
+        if self.chart_type in self.text_data_chart_types:
+            if self.live_data_url:
+                raise ValueError(
+                    f"A {self.chart_type} chart cannot use live_data_url, because its "
+                    "data is not a table. Set it back to empty text."
+                )
+            return ""
+        if self.live_data_url != self._saved_live_url:
+            return self.live_data_url
+        transforms = Transform.model_validate(self.transformations)
+        if transforms.upload_method != "external-data":
+            return ""
+        return transforms.external_data
+
+    def _live_field_changes(self) -> JsonObject:
+        """Give the ``data`` settings that a change to ``live_data_url`` calls for.
+
+        Returns:
+            The ``upload_method`` and ``external_data`` to use in place of those in
+            ``transformations``. Empty when ``live_data_url`` has not been changed.
+
+        Examples:
+            >>> BaseChart(chart_type="d3-bars")._live_field_changes()
+            {}
+        """
+        url = self._live_url()
+        if self.live_data_url == self._saved_live_url:
+            return {}
+        return {
+            "upload_method": "external-data" if url else "copy",
+            "external_data": url,
+        }
+
+    @staticmethod
+    def _cdn_address(chart_id: str) -> str:
+        """Give the address of the copy of the live data Datawrapper serves.
+
+        Args:
+            chart_id: The chart.
+
+        Returns:
+            The address.
+
+        Examples:
+            >>> BaseChart._cdn_address("abc12")
+            'https://static.dwcdn.net/data/abc12.csv'
+        """
+        return f"https://static.dwcdn.net/data/{chart_id}.csv"
+
+    def _uses_cdn(self) -> bool:
+        """Say whether readers get live data through Datawrapper's servers.
+
+        Returns:
+            The value of ``transformations.use_datawrapper_cdn``.
+
+        Examples:
+            >>> BaseChart(chart_type="d3-bars")._uses_cdn()
+            True
+        """
+        return Transform.model_validate(self.transformations).use_datawrapper_cdn
+
+    def _note_saved_live_data(self) -> None:
+        """Make the fields agree with the live data settings Datawrapper now has.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart._note_saved_live_data()  # doctest: +SKIP
+        """
+        if self.chart_type in self.text_data_chart_types:
+            return
+        url = self._live_url()
+        changes = self._live_field_changes()
+        if changes:
+            transforms = Transform.model_validate(self.transformations)
+            self.transformations = transforms.model_copy(update=changes)
+        if self.live_data_url != url:
+            self.live_data_url = url
+        self._saved_live_url = url
+
     def serialize_model(self) -> JsonObject:
+        """Serialize the chart for the Datawrapper API.
+
+        A live chart also gets ``externalData``: its source address, or, when
+        Datawrapper's servers are used and the chart has an ID, the address of
+        the copy they serve. A chart whose live data was just turned off gets an
+        empty ``externalData``. Other charts get no such key.
+
+        Returns:
+            The settings, without the data.
+
+        Raises:
+            ValueError: If a field holds a value that cannot be saved.
+
+        Examples:
+            >>> model = BaseChart(chart_type="d3-bars").serialize_model()
+            >>> model["type"], "externalData" in model
+            ('d3-bars', False)
+        """
         # Create a dict with the bare minimum provided by the base chart class
         # This will be supplemented by subclasses tailored to individual chart types
         # Start with root-level metadata required by Datawrapper API
@@ -592,12 +757,20 @@ class BaseChart(BaseModel):
         if self.theme:
             dw_obj["theme"] = self.theme
 
-        # Set the transformations
+        # Set the transformations, with any change made through live_data_url
+        live_url = self._live_url()
         data_section = (
-            self.transformations
-            if isinstance(self.transformations, Transform)
-            else Transform.model_validate(self.transformations)
-        ).model_dump(by_alias=True)
+            Transform.model_validate(self.transformations)
+            .model_copy(update=self._live_field_changes())
+            .model_dump(by_alias=True)
+        )
+        if live_url:
+            if not self._uses_cdn():
+                dw_obj["externalData"] = live_url
+            elif self.chart_id:
+                dw_obj["externalData"] = self._cdn_address(self.chart_id)
+        elif self._saved_live_url:
+            dw_obj["externalData"] = ""
 
         # Validate the Describe data
         describe = Describe.model_validate(
@@ -897,6 +1070,15 @@ class BaseChart(BaseModel):
                 name: config for name, config in column_format.items() if name
             }
 
+        # A chart is live only if its upload method says so. Some charts keep an
+        # address they no longer use.
+        live_url = None
+        if (
+            response.get_str("type") not in cls.text_data_chart_types
+            and data_section.get("upload-method") == "external-data"
+        ):
+            live_url = SettingsReader(data_section).get_str("external-data") or None
+
         # Only what the API sent is copied. Pydantic fills in every other field
         # from its own default, so no default is repeated here.
         return drop_none(
@@ -907,6 +1089,7 @@ class BaseChart(BaseModel):
                 "theme": response.get_str("theme"),
                 "language": response.get_str("language"),
                 "forkable": response.get_bool("forkable"),
+                "live_data_url": live_url,
                 # Data transformations (but not the data itself)
                 "transformations": Transform.model_validate(data_section),
                 # Description
@@ -1108,22 +1291,88 @@ class BaseChart(BaseModel):
         # Create instance and set chart_id and client
         instance = cls._build(cls.deserialize_model(metadata_response), data)
         instance.chart_id = chart_id
+        instance._note_info(metadata_response)
         instance._client = client
+        instance._saved_live_url = instance.live_data_url
         instance._note_written_settings()
         instance._note_saved_data()
 
         # Return the instance
         return instance
 
+    @property
+    def info(self) -> ChartInfo | None:
+        """What Datawrapper says about this chart, apart from its settings.
+
+        It holds the folder, team, workspace, dates, public address and whether
+        the chart is published, as of the last request that sent them. It is
+        read with :meth:`get` and set again by :meth:`create`, :meth:`update`,
+        :meth:`move`, :meth:`publish` and :meth:`unpublish`. Changes made in
+        Datawrapper's editor since then are not in it.
+
+        Returns:
+            The information, or ``None`` when this object has not read or
+            created the chart (for example when only ``chart_id`` was typed in).
+
+        Examples:
+            >>> BaseChart(chart_type="d3-bars").info is None
+            True
+            >>> get_chart("abc12").info.folder_id  # doctest: +SKIP
+        """
+        if self._info is None or self._info.chart_id != self.chart_id:
+            return None
+        return self._info
+
+    def _note_info(self, response: object) -> bool:
+        """Keep what a response says about this chart, if it holds the chart.
+
+        Args:
+            response: The answer to a request. It counts only when it is a
+                dictionary with this chart's ``id`` and a ``type``.
+
+        Returns:
+            ``True`` when ``info`` was set from it.
+
+        Examples:
+            >>> chart = BaseChart(chart_type="d3-bars", chart_id="abc12")
+            >>> chart._note_info({"id": "abc12"})
+            False
+            >>> chart._note_info({"id": "abc12", "type": "d3-bars", "folderId": 7})
+            True
+            >>> chart.info.folder_id
+            7
+        """
+        if (
+            not isinstance(response, dict)
+            or response.get("id") != self.chart_id
+            or not isinstance(response.get("type"), str)
+        ):
+            return False
+        self._info = ChartInfo.from_api(response)
+        return True
+
     def create(
-        self, access_token: str | None = None, folder_id: int | None = None
+        self,
+        access_token: str | None = None,
+        folder_id: int | None = None,
+        *,
+        team_id: str | None = None,
+        workspace: str | None = None,
     ) -> Self:
         """Create a new chart via the Datawrapper API.
+
+        For a live chart (see ``live_data_url``), ``data`` is uploaded as a
+        starting copy when given. When Datawrapper's servers serve the data, their
+        address contains the chart's ID, so it is sent in a second request once
+        the chart exists. If that request fails, ``chart_id`` is already set:
+        call :meth:`update` to send it again instead of creating another chart.
 
         Args:
             access_token: Optional Datawrapper API access token.
                          If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
             folder_id: Optional folder ID to create the chart in.
+            team_id: Optional ID of the team that should own the chart.
+            workspace: Optional short name of the workspace to create the chart in.
 
         Returns:
             Self, to enable method chaining. The chart ID is stored in self.chart_id.
@@ -1131,12 +1380,25 @@ class BaseChart(BaseModel):
         Raises:
             ValueError: If no access token is available or API returns invalid response.
             FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> BarChart(title="t").create(folder_id=123)  # doctest: +SKIP
+            >>> BarChart(title="t").create(workspace="my-desk")  # doctest: +SKIP
         """
         # Get the client
         client = self._get_client(access_token)
 
         # Get the serialized chart metadata
         payload = SettingsReader(self.serialize_model())
+        live_url = self._live_url()
+        live: _LiveDataArguments = {}
+        if live_url and not self._uses_cdn():
+            live["external_data_url"] = live_url
+        place: _PlaceArguments = {}
+        if team_id is not None:
+            place["organization_id"] = team_id
+        if workspace is not None:
+            place["workspace"] = workspace
 
         # Use the compatibility client method without surfacing its legacy-method
         # deprecation warning to users already using the object-oriented API.
@@ -1155,6 +1417,8 @@ class BaseChart(BaseModel):
                 language=payload.get_str("language"),
                 metadata=payload.section("metadata").as_dict(),
                 folder_id=folder_id,
+                **live,
+                **place,
             )
 
         # Extract and validate the chart ID
@@ -1166,9 +1430,38 @@ class BaseChart(BaseModel):
 
         # Store the chart ID and return self for chaining
         self.chart_id = chart_id
+        self._info = None
+        self._note_info(response)
+        self._note_saved_live_data()
         self._note_written_settings()
         self._note_saved_data()
+        self._send_cdn_address(client)
         return self
+
+    def _send_cdn_address(self, client: Datawrapper) -> None:
+        """Point a live chart at the copy of its data Datawrapper serves.
+
+        Nothing is sent for a chart that is not live, or that reads its source
+        address directly.
+
+        Args:
+            client: The API client to send with.
+
+        Returns:
+            None.
+
+        Raises:
+            FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> chart._send_cdn_address(client)  # doctest: +SKIP
+        """
+        if self.chart_id and self._live_url() and self._uses_cdn():
+            response = client.patch(
+                f"{client._CHARTS_URL}/{self.chart_id}",
+                data={"externalData": self._cdn_address(self.chart_id)},
+            )
+            self._note_info(response)
 
     def update(self, access_token: str | None = None) -> Self:
         """Update an existing chart via the Datawrapper API.
@@ -1189,6 +1482,11 @@ class BaseChart(BaseModel):
         of a locator map's markers, set ``markers = []``. On a plain
         ``BaseChart``, set ``data`` to ``'{"markers": []}'``.
 
+        A live chart (see ``live_data_url``) does not have its data uploaded,
+        because the copy held here could be older than what Datawrapper has read
+        since. Turning live data off (``live_data_url = ""``) uploads ``data``
+        again, so call :meth:`refresh_data` first if you want the latest copy.
+
         Args:
             access_token: Optional Datawrapper API access token.
                          If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
@@ -1208,7 +1506,7 @@ class BaseChart(BaseModel):
         # Get the client
         client = self._get_client(access_token)
 
-        data = self.serialize_data()
+        data = None if self._live_url() else self.serialize_data()
         if data is not None and self._saved_text_data == (self.chart_id, data):
             data = None
         self._send_update(client, self.chart_id, data)
@@ -1254,6 +1552,10 @@ class BaseChart(BaseModel):
         metadata = payload.section("metadata").as_dict()
         removed = self._removed_settings()
         SavedSettings.send_as_null(metadata, removed)
+        live: _LiveDataArguments = {}
+        external = payload.get_str("externalData")
+        if external is not None:
+            live["external_data_url"] = external
 
         # Use the compatibility client method without surfacing its legacy-method
         # deprecation warning to users already using the object-oriented API.
@@ -1263,7 +1565,7 @@ class BaseChart(BaseModel):
                 message=r"update_chart\(\) is deprecated.*",
                 category=DeprecationWarning,
             )
-            client.update_chart(
+            response = client.update_chart(
                 chart_id=chart_id,
                 title=payload.get_str("title", ""),
                 chart_type=payload.get_str("type", ""),
@@ -1271,8 +1573,11 @@ class BaseChart(BaseModel):
                 data=data,
                 language=payload.get_str("language"),
                 metadata=metadata,
+                **live,
             )
 
+        self._note_info(response)
+        self._note_saved_live_data()
         if removed:
             self.raw_metadata = SavedSettings.forget(self.raw_metadata, removed)
         self._note_written_settings()
@@ -1335,13 +1640,23 @@ class BaseChart(BaseModel):
             return []
         return saved.removed_from(self._written_by_fields(), self.raw_metadata)
 
-    def publish(
+    def move(
         self,
+        folder_id: int | None,
+        *,
+        team_id: str | None = None,
+        workspace: str | None = None,
         access_token: str | None = None,
     ) -> Self:
-        """Publish the chart via the Datawrapper API.
+        """Move the chart to another folder, team or workspace.
+
+        Only where the chart lives changes. Settings and data are not sent.
 
         Args:
+            folder_id: The folder to move to. ``None`` means the top level of
+                your own archive or of the team's.
+            team_id: Optional ID of the team that should own the chart.
+            workspace: Optional short name of the workspace to move it to.
             access_token: Optional Datawrapper API access token.
                          If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
 
@@ -1351,8 +1666,71 @@ class BaseChart(BaseModel):
         Raises:
             ValueError: If no chart_id is set or no access token is available.
             FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> get_chart("abc12").move(123)  # doctest: +SKIP
+            >>> get_chart("abc12").move(None, team_id="my-team")  # doctest: +SKIP
+        """
+        if not self.chart_id:
+            raise ValueError(
+                "No chart_id set. Use create() first or set chart_id manually."
+            )
+        client = self._get_client(access_token)
+
+        place: JsonObject = {"folderId": folder_id}
+        if team_id is not None:
+            place["teamId"] = team_id
+        if workspace is not None:
+            place["workspace"] = workspace
+        # The request for many charts is the one that also takes a workspace.
+        response: object = client.patch(
+            client._CHARTS_URL, data={"ids": [self.chart_id], "patch": place}
+        )
+
+        charts = response if isinstance(response, list) else []
+        if not any([self._note_info(chart) for chart in charts]) and self.info:
+            moved: dict[str, int | str | None] = {"folder_id": folder_id}
+            if team_id is not None:
+                moved["team_id"] = team_id
+            if workspace is not None:
+                moved["workspace"] = workspace
+            self._info = self.info.model_copy(update=moved)
+        return self
+
+    def publish(
+        self,
+        access_token: str | None = None,
+        *,
+        wait_for_images: bool | None = None,
+        call_webhooks: bool | None = None,
+    ) -> Self:
+        """Publish the chart via the Datawrapper API.
+
+        ``info`` is updated from the answer. If the answer does not say when the
+        chart was published, the chart is read once more. Should that fail, the
+        chart is still published and ``info`` becomes ``None``.
+
+        Args:
+            access_token: Optional Datawrapper API access token.
+                         If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
+            wait_for_images: Finish only when the chart's images are published.
+                This overrides your team's setting, and needs a plan that
+                publishes images. ``None`` leaves it to Datawrapper.
+            call_webhooks: Whether to tell the webhooks and integrations set up
+                for your account. ``None`` leaves it to Datawrapper, which does.
+
+        Returns:
+            Self, to enable method chaining.
+
+        Raises:
+            ValueError: If no chart_id is set or no access token is available.
+            FailedRequestError: If Datawrapper answers the request with an error.
             InvalidRequestError: If the request cannot be made or Datawrapper
                 returns nothing, which means publishing failed.
+
+        Examples:
+            >>> get_chart("abc12").publish()  # doctest: +SKIP
+            >>> get_chart("abc12").publish(call_webhooks=False)  # doctest: +SKIP
         """
         if not self.chart_id:
             raise ValueError(
@@ -1361,6 +1739,11 @@ class BaseChart(BaseModel):
 
         # Get the client
         client = self._get_client(access_token)
+        options: _PublishArguments = {}
+        if wait_for_images is not None:
+            options["wait_for_images"] = wait_for_images
+        if call_webhooks is not None:
+            options["call_webhooks"] = call_webhooks
 
         # Call the compatibility client method without surfacing its legacy-method
         # deprecation warning to users already using the object-oriented API.
@@ -1371,7 +1754,7 @@ class BaseChart(BaseModel):
                 category=DeprecationWarning,
             )
             try:
-                result = client.publish_chart(chart_id=self.chart_id)
+                result = client.publish_chart(chart_id=self.chart_id, **options)
             except (FailedRequestError, InvalidRequestError):
                 # The package's own errors already say what went wrong.
                 raise
@@ -1384,7 +1767,164 @@ class BaseChart(BaseModel):
         if not result:
             raise InvalidRequestError(f"Failed to publish chart {self.chart_id}")
 
+        self._note_published(client, result)
+
         # Return self for chaining
+        return self
+
+    def _note_published(self, client: Datawrapper, result: object) -> None:
+        """Set ``info`` after the chart has been published.
+
+        Datawrapper answers with the chart (``data``), its new version number
+        (``version``) and its address (``url``). When ``data`` does not say when
+        the chart was published, the chart is read again, so ``info`` never says
+        a published chart is not.
+
+        Args:
+            client: The API client to read with.
+            result: The answer to the publish request.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> chart._note_published(client, {"data": {}})  # doctest: +SKIP
+        """
+        answer = result if isinstance(result, dict) else {}
+        self._info = None
+        data = answer.get("data")
+        if not (
+            isinstance(data, dict) and data.get("publishedAt") and self._note_info(data)
+        ):
+            try:
+                self._note_info(client.get(f"{client._CHARTS_URL}/{self.chart_id}"))
+            except (FailedRequestError, requests.RequestException, ValueError):
+                # The chart is published. Raising here would say it was not.
+                return
+        if self.info is None:
+            return
+        newer: dict[str, int | str] = {}
+        version = SettingsReader(answer).get_int("version")
+        if version is not None:
+            newer["public_version"] = version
+        url = SettingsReader(answer).get_str("url")
+        if url:
+            newer["public_url"] = url
+        self._info = self.info.model_copy(update=newer)
+
+    def get_publish_status(
+        self, version: int | None = None, access_token: str | None = None
+    ) -> list[str]:
+        """Ask how far publishing has got.
+
+        Args:
+            version: The published version to ask about. By default the one in
+                ``info.public_version``.
+            access_token: Optional Datawrapper API access token.
+                         If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
+
+        Returns:
+            The steps Datawrapper reports as done, in the words it uses.
+
+        Raises:
+            ValueError: If no chart_id is set, no access token is available, no
+                version was given and none is known, or the answer has no list
+                of steps.
+            FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> get_chart("abc12").publish().get_publish_status()  # doctest: +SKIP
+        """
+        if not self.chart_id:
+            raise ValueError(
+                "No chart_id set. Use create() first or set chart_id manually."
+            )
+        if version is None:
+            version = self.info.public_version if self.info else None
+            if not version:
+                raise ValueError(
+                    "No published version is known for this chart. Publish it "
+                    "first, or pass version."
+                )
+        client = self._get_client(access_token)
+        response = client.get(
+            f"{client._CHARTS_URL}/{self.chart_id}/publish/status/{version}"
+        )
+        progress = response.get("progress") if isinstance(response, dict) else None
+        if not isinstance(progress, list):
+            raise ValueError(f"Unexpected publish status from API: {response!r}")
+        return [str(step) for step in progress]
+
+    def unpublish(self, access_token: str | None = None) -> Self:
+        """Take a published chart offline.
+
+        The chart stays in your account and can be published again.
+
+        Args:
+            access_token: Optional Datawrapper API access token.
+                         If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
+
+        Returns:
+            Self, to enable method chaining.
+
+        Raises:
+            ValueError: If no chart_id is set or no access token is available.
+            FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> get_chart("abc12").unpublish()  # doctest: +SKIP
+        """
+        if not self.chart_id:
+            raise ValueError(
+                "No chart_id set. Use create() first or set chart_id manually."
+            )
+        client = self._get_client(access_token)
+        client.post(f"{client._CHARTS_URL}/{self.chart_id}/unpublish")
+        # The answer does not hold the chart, but these are now certain.
+        if self.info:
+            self._info = self.info.model_copy(
+                update={"published_at": None, "public_url": None, "public_version": 0}
+            )
+        return self
+
+    def refresh_data(self, access_token: str | None = None) -> Self:
+        """Ask Datawrapper to read a live chart's data now, then fetch it.
+
+        ``data`` is replaced by what Datawrapper holds after the request. Other
+        settings on this object are left as they are.
+
+        Args:
+            access_token: Optional Datawrapper API access token.
+                         If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
+
+        Returns:
+            Self, to enable method chaining.
+
+        Raises:
+            ValueError: If no chart_id is set, no access token is available or
+                the chart's data is not a table (a locator map).
+            FailedRequestError: If Datawrapper answers a request with an error.
+
+        Examples:
+            >>> get_chart("abc12").refresh_data().data  # doctest: +SKIP
+        """
+        if not self.chart_id:
+            raise ValueError(
+                "No chart_id set. Use create() first or set chart_id manually."
+            )
+        if self.chart_type in self.text_data_chart_types:
+            raise ValueError(f"A {self.chart_type} chart has no live data to refresh.")
+        client = self._get_client(access_token)
+        client.post(f"{client._CHARTS_URL}/{self.chart_id}/data/refresh")
+        # A client that keeps the text of each cell, as the one get() makes does.
+        reader = Datawrapper(
+            access_token=client._access_token, data_reader=self.data_reader
+        )
+        data = self._fetch_data(reader, self.chart_id, self.chart_type)
+        # Set past a subclass's checks on new data: this is what Datawrapper has,
+        # even if a column with settings is gone from it.
+        BaseModel.__setattr__(self, "data", data)
+        self._note_saved_data()
         return self
 
     def _export(
@@ -1826,12 +2366,19 @@ class BaseChart(BaseModel):
             )
         return results
 
-    def delete(self, access_token: str | None = None) -> bool:
+    def delete(
+        self, access_token: str | None = None, *, permanent: bool = False
+    ) -> bool:
         """Delete the chart via the Datawrapper API.
+
+        Datawrapper moves the chart to the trash, where it stays for 30 days and
+        can be brought back with :func:`datawrapper.restore_chart`.
 
         Args:
             access_token: Optional Datawrapper API access token.
                          If not provided, will use DATAWRAPPER_ACCESS_TOKEN environment variable.
+            permanent: Skip the trash and remove the chart at once. It cannot be
+                restored afterwards.
 
         Returns:
             True if the chart was deleted successfully.
@@ -1839,6 +2386,10 @@ class BaseChart(BaseModel):
         Raises:
             ValueError: If no chart_id is set or no access token is available.
             FailedRequestError: If Datawrapper answers the request with an error.
+
+        Examples:
+            >>> get_chart("abc12").delete()  # doctest: +SKIP
+            >>> get_chart("def34").delete(permanent=True)  # doctest: +SKIP
         """
         if not self.chart_id:
             raise ValueError(
@@ -1848,12 +2399,17 @@ class BaseChart(BaseModel):
         # Get the client
         client = self._get_client(access_token)
 
-        # Call the delete_chart method from the client
-        result = client.delete_chart(chart_id=self.chart_id)
+        if permanent:
+            result = client.delete(
+                f"{client._CHARTS_URL}/{self.chart_id}", params={"permanent": "true"}
+            )
+        else:
+            result = client.delete_chart(chart_id=self.chart_id)
 
         # Clear the chart_id after successful deletion
         if result:
             self.chart_id = None
+            self._info = None
 
         return result
 
