@@ -1,4 +1,11 @@
-"""A Python library for building, publishing and managing Datawrapper charts. While it is not developed by Datawrapper officially, you can use it with your API credentials from datawrapper.de."""
+"""A Python library for building, publishing and managing Datawrapper charts.
+
+While it is not developed by Datawrapper officially, you can use it with your API
+credentials from datawrapper.de.
+
+AI tools: read ``AI_GUIDE.md`` in this folder first. It says which chart class to use
+and how to create, check and change a chart.
+"""
 
 try:
     from importlib.metadata import PackageNotFoundError, version

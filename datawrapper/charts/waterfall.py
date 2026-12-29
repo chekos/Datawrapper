@@ -27,6 +27,8 @@ from .models.validators import check_number_range, choice_validator, pair_valida
 _Setting = tuple[str | None, str, str]
 
 
+# The settings come from six published example charts; Datawrapper's own defaults
+# for this type were not available when the class was written.
 class WaterfallChart(
     StoredConnectorAnnotationsMixin,
     GridDisplayMixin,
@@ -37,14 +39,19 @@ class WaterfallChart(
 ):
     """A waterfall chart: how a starting value grows and shrinks, step by step.
 
+    Use it to explain how one total became another, such as gains and losses in a
+    budget. For plain values over time, use ``ColumnChart``.
+
+    Data: One row per step. The first column holds the labels and the second the
+    numbers. ``data_format`` says if they are changes (``"differences"``) or totals
+    so far (``"runningTotals"``).
+
     Each row of the data is a step. Datawrapper draws the steps as floating
     columns between a start and an end column. Which rows count as totals, and
     how the table is laid out, is set in the data (see the docs page).
 
     Every setting that is specific to this chart type defaults to ``None`` and is
     written only when it is set, so a new chart leaves the choice to Datawrapper.
-    The settings come from six published example charts; Datawrapper's own
-    defaults for this type were not available when the class was written.
 
     Examples:
         >>> chart = WaterfallChart(title="Where the quarter's money went")

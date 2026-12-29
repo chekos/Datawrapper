@@ -48,7 +48,15 @@ class ColumnChart(
     CustomTicksMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's column chart."""
+    """A column chart: one number compared across dates or categories, as vertical columns.
+
+    Use it for one series over a few dates, or for a few categories with short
+    names. For long names, use ``BarChart``. For several series, use
+    ``MultipleColumnChart``, ``GroupedColumnChart`` or ``StackedColumnChart``.
+
+    Data: One row per column. The first column holds the labels and the second the
+    heights. Other columns are not drawn.
+    """
 
     model_config = ConfigDict(
         populate_by_name=True,

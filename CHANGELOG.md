@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Every chart class now says what the chart shows, when to use another one and how to lay out the
+  data, which helps people and AI tools choose. A guide for AI tools comes with the package as
+  `datawrapper/AI_GUIDE.md`, and the documentation has an `llms.txt` index with plain text copies
+  of the guides and gallery examples (#1024).
 - `dw.Folder` fetches, lists, creates, renames, moves, copies and deletes folders, and lists the
   charts and folders inside one. `delete()` refuses a folder that is not empty unless you pass
   `include_contents=True` (#1002).

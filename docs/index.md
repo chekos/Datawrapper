@@ -23,6 +23,7 @@ user-guide/quickstart.md
 user-guide/chart-operations.md
 user-guide/exporting.md
 user-guide/account-and-organization.md
+user-guide/ai-tools.md
 user-guide/upgrading.md
 ```
 

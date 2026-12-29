@@ -11,7 +11,13 @@ from .serializers import ColorCategory
 
 
 class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
-    """A multiple pie chart: one small pie for each value column of the data.
+    """A multiple pie chart: how several wholes divide into the same parts, one small pie each.
+
+    Use it to compare a few places or groups with about five parts or fewer. For
+    more parts, or to compare close values, use ``StackedBarChart``.
+
+    Data: One row per slice. The first column holds the names of the slices, and
+    every number column after it is one pie, named by its header.
 
     The first column holds the slice names (such as "Married" and "Single"). Every
     number column after it draws its own pie, so the pies can be compared side by

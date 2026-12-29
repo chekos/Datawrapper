@@ -51,7 +51,15 @@ class StackedColumnChart(
     CustomTicksMixin,
     BaseChart,
 ):
-    """A Pydantic model for the Datawrapper API's stacked column chart."""
+    """A stacked column chart: how a total and its parts change, as vertical columns.
+
+    Use it for parts of a total over a few dates. For many dates, use ``AreaChart``.
+    For items with long names, use ``StackedBarChart``. To compare the parts
+    themselves, use ``GroupedColumnChart``.
+
+    Data: One row per layer, not per column. The first column holds the names of the
+    layers, and every other column is one column of the chart, named by its header.
+    """
 
     model_config = ConfigDict(
         populate_by_name=True,

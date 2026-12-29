@@ -218,7 +218,13 @@ class MultipleLineChart(
     AnnotationsMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's multiple lines chart.
+    """A multiple line chart: one small line chart for each series, side by side.
+
+    Use it when a ``LineChart`` would have too many lines to tell apart. For a few
+    dates, use ``MultipleColumnChart``.
+
+    Data: The first column is the x axis, usually dates, and every other column is a
+    small chart of its own, called a panel.
 
     The multiple lines chart draws one small line chart (a panel) for each
     data column. Panels and annotations reuse the multiple columns chart's

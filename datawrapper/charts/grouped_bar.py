@@ -37,8 +37,12 @@ class GroupedBarChart(
 ):
     """A grouped bar chart: one cluster of bars for each row of the data.
 
-    Each data column after the first is a series; Datawrapper draws the series for
-    a row side by side as one group.
+    Use it to compare two or three numbers within each item. To compare items within
+    each number, use ``SplitBarChart``. When the numbers add up to a total, use
+    ``StackedBarChart``.
+
+    Data: One row per cluster. The first column holds the labels, and every other
+    column is one bar in the cluster.
 
     Examples:
         >>> chart = GroupedBarChart(title="Meat eaten per person")

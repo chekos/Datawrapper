@@ -57,6 +57,7 @@ Everything else is in the [documentation](https://datawrapper.readthedocs.io/).
 - [Exporting charts](https://datawrapper.readthedocs.io/en/latest/user-guide/exporting.html): save PNG, SVG and PDF files
 - [Account, folders and themes](https://datawrapper.readthedocs.io/en/latest/user-guide/account-and-organization.html)
 - [API reference](https://datawrapper.readthedocs.io/en/latest/user-guide/api/chart-classes.html)
+- [Using AI tools](https://datawrapper.readthedocs.io/en/latest/user-guide/ai-tools.html): a guide for AI assistants, also in the installed package as `datawrapper/AI_GUIDE.md`
 - [Upgrading](https://datawrapper.readthedocs.io/en/latest/user-guide/upgrading.html) and the [changelog](https://github.com/chekos/Datawrapper/blob/main/CHANGELOG.md): what is new and what could break existing code
 
 ## Contributing

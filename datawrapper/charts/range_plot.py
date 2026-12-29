@@ -42,7 +42,14 @@ class RangePlot(
     GroupByColumnMixin,
     BaseChart,
 ):
-    """A class for the Datawrapper API's range plot.
+    """A range plot: the gap between two numbers for each item, as a line between two dots.
+
+    Use it for lows and highs, or for the gap between two groups. When the change
+    has a direction, use ``ArrowChart``. For more than two values per item, use
+    ``DotPlot``.
+
+    Data: One row per item, with a column of labels and two of numbers.
+    ``start_column`` and ``end_column`` name the two numbers.
 
     A range plot draws one row for each item, with a dot at the start value, a dot
     at the end value and a bold line between them. Annotations use

@@ -133,6 +133,13 @@ class DualAxisTextAnnotation(StoredConnectorTextAnnotation):
         return model
 
 
+# The settings come from nine published example charts
+# (``tests/samples/dual_axis/``) and are checked against Datawrapper's saved
+# definition of the type. Where the library differs from that definition, a live
+# check (``scripts/live_check_defaults.py DualAxisChart``) showed Datawrapper draws
+# something else when nothing is saved, and the library follows what is drawn (see
+# ``KNOWN_DIFFERENCES`` in the parity test). Settings that only some samples use are
+# ``None`` and are written only when set.
 class DualAxisChart(
     CategoryLabelsOrderMixin,
     GridDisplayMixin,
@@ -142,21 +149,21 @@ class DualAxisChart(
     AnnotationsMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's dual axis chart.
+    """A dual axis chart: two measures with different units, on a left and a right axis.
+
+    Use it only when both units must share one chart, because readers can mistake
+    where the lines cross for a finding. When the units match, use ``LineChart``.
+    Two separate charts are often clearer.
+
+    Data: The first column holds the dates or labels, and every other column is a
+    series. ``y_columns`` lists the series on the left axis and ``y2_columns`` those
+    on the right.
 
     A dual axis chart draws data columns against two vertical axes: a left axis
     (``y``) and a right axis (``y2``). Each column is drawn as columns, a line or
     an area. The samples set one axis to ``other_mark_type`` and
     ``other_mark_axis`` and give the columns of the other axis a ``lines`` entry;
     per-column settings live in :attr:`lines`.
-
-    The settings come from nine published example charts
-    (``tests/samples/dual_axis/``) and are checked against Datawrapper's saved
-    definition of the type. Where the library differs from that definition, a
-    live check (``scripts/live_check_defaults.py DualAxisChart``) showed
-    Datawrapper draws something else when nothing is saved, and the library
-    follows what is drawn (see ``KNOWN_DIFFERENCES`` in the parity test). Settings that only some samples use are ``None`` and are written
-    only when set.
     """
 
     model_config = ConfigDict(

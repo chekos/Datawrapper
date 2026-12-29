@@ -110,6 +110,16 @@ What Datawrapper sends is not checked, because it can hold settings we do not kn
 `BaseChart.get()` marks the whole read. Code that builds a model from a saved dictionary
 anywhere else passes `context=FROM_DATAWRAPPER`.
 
+## What AI tools read
+
+- Class docstrings and `Field(description=...)`, which both end up in `model_json_schema()`.
+- `datawrapper/AI_GUIDE.md`, a short guide in the installed package. The user guide page
+  `docs/user-guide/ai-tools.md` shows the same file.
+- `llms.txt` and a plain Markdown copy of each guide page and gallery example.
+  `docs/_ext/llms_text.py` writes them at the end of the docs build. A new Sphinx block on
+  a chart page needs a plain version there; `tests/unit/test_ai_guides.py` fails if one is
+  missing.
+
 ## Typed settings
 
 Datawrapper's settings are nested JSON, and what it sends is not always what we

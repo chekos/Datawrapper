@@ -128,7 +128,13 @@ class MarkerFile:
 
 
 class LocatorMap(BaseChart):
-    """Datawrapper's locator map.
+    """A locator map: where something is, with your own markers on a street or world map.
+
+    Use it to point out one or more places, areas or routes. To compare numbers
+    across places, use ``SymbolMap`` or ``ChoroplethMap``.
+
+    Data: No table: passing ``data`` is an error. Give a list of ``markers``
+    instead.
 
     A locator map puts markers on a map of anywhere in the world. ``markers`` is
     the list of them. ``view`` says which part of the world shows; a new map with

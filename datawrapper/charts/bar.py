@@ -134,7 +134,16 @@ class BarOverlay(KnownSettings):
 
 
 class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseChart):
-    """A base class for the Datawrapper API's bar chart."""
+    """A bar chart: one number compared across categories, as horizontal bars.
+
+    Use it to rank or compare items, above all when their names are long. For
+    several numbers per item, use ``GroupedBarChart``, ``SplitBarChart`` or
+    ``StackedBarChart``. For change over time, use ``ColumnChart`` or ``LineChart``.
+
+    Data: One row per bar. The first column holds the labels and the first number
+    column the lengths. Other columns are not drawn. ``label_column`` and
+    ``bar_column`` name others.
+    """
 
     model_config = ConfigDict(
         populate_by_name=True,

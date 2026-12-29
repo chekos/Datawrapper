@@ -71,7 +71,7 @@ BUILDS_CHART = re.compile(
 PLACEHOLDERS = ("df", "data", "get_data_for_category")
 NOT_A_CHART = "does not build a chart (a fragment or account example)"
 # Files whose blocks are checked, relative to the repository root.
-DEFAULT_GLOBS = ("README.md", "docs/user-guide/**/*.md")
+DEFAULT_GLOBS = ("README.md", "docs/user-guide/**/*.md", "datawrapper/AI_GUIDE.md")
 
 
 class NetworkBlockedError(Exception):
@@ -365,7 +365,7 @@ def main(argv: list[str] | None = None) -> int:
         "files",
         nargs="*",
         type=Path,
-        help="Markdown files (default: README and user guide).",
+        help="Markdown files (default: README, user guide and AI guide).",
     )
     parser.add_argument(
         "-v", "--verbose", action="store_true", help="List every block."

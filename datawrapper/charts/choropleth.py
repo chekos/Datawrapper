@@ -81,7 +81,14 @@ def _pattern_values(data: object, column: str) -> list[tuple[str, ...]]:
 
 
 class ChoroplethMap(MapBase):
-    """Datawrapper's choropleth map.
+    """A choropleth map: regions, such as states or countries, colored by your data.
+
+    Use it for rates and shares that vary by region. Raw counts mostly show where
+    people live, so use ``SymbolMap`` for those. To rank regions exactly, use
+    ``BarChart``.
+
+    Data: One row per region, with a column of keys that match the base map
+    (``key_column``) and a column of values (``value_column``).
 
     A choropleth map colors the regions of a base map, such as the states of
     a country, from a table. Each row names a region with its key and gives it

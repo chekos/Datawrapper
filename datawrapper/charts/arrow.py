@@ -132,7 +132,15 @@ class ArrowChart(
     GroupByColumnMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's arrow chart.
+    """An arrow chart: how a number moved from one value to another for each item.
+
+    Use it when the direction of the change matters, such as before and after. When
+    only the gap matters, use ``RangePlot``. For more than two values per item, use
+    ``DotPlot``.
+
+    Data: One row per arrow. The first column holds the labels, the second where the
+    arrow starts and the third where it ends. ``label_column``, ``start_column`` and
+    ``end_column`` name others.
 
     Annotations use ``ArrowTextAnnotation`` and ``ArrowRangeAnnotation``, which
     place text and ranges by group instead of by a y position.

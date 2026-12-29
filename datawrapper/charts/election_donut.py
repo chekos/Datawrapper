@@ -9,19 +9,23 @@ from .models.settings import InitData, SettingsReader, drop_none, writable_secti
 from .serializers import ColorCategory
 
 
+# This class was built from only two published examples, because Datawrapper
+# publishes only two election donuts on its own help pages. Other chart classes in
+# this library were built from at least four. It models the few settings those two
+# examples use and, in a later change, the ones Datawrapper's own definition of the
+# chart lists.
 class ElectionDonutChart(BaseChart):
-    """An election donut: a half donut that shows seats won by each party.
+    """An election donut: the seats each party won, as slices of a half ring.
+
+    Use it only for seats in a chamber or similar whole numbers that add up to it.
+    For shares of the vote, use ``BarChart`` or ``DonutChart``.
+
+    Data: One row per party. The first column holds the party names and the second
+    the number of seats, not percentages.
 
     Each row of the data is one party (or group) and its number of seats. The slices
     add up to the whole house, so values are shown as seats, not as percentages.
     Use ``color_category`` to give each party its own color.
-
-    Note:
-        This class was built from only two published examples, because Datawrapper
-        publishes only two election donuts on its own help pages. Other chart classes
-        in this library were built from at least four. It models the few settings
-        those two examples use and, in a later change, the ones Datawrapper's own
-        definition of the chart lists.
 
     Examples:
         >>> chart = ElectionDonutChart(title="Seats in the House")

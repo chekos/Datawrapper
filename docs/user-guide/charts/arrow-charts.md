@@ -77,3 +77,4 @@ Every setting, with the kind of value it takes under its name. The [enums page](
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.ArrowChart
+```

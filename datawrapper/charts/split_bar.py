@@ -127,7 +127,13 @@ class SplitBarRangeAnnotation(RowRangeAnnotation):
 class SplitBarChart(
     AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseChart
 ):
-    """A split bar chart: one panel of bars for each data column.
+    """A split bar chart: one panel of bars for each data column, with the rows lined up.
+
+    Use it to compare items within each of several numbers, or for a population
+    pyramid. To compare the numbers within each item, use ``GroupedBarChart``.
+
+    Data: One row per item. The first column holds the labels, and every other
+    column is one panel.
 
     Each data column after the first gets its own panel, side by side, with the
     bars of every row lined up. With ``mirror_bars`` the first panel is flipped to

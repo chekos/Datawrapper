@@ -48,7 +48,14 @@ _ARROW_TITLES = ("visualize", "legends", "size", "divergingTitle")
 
 
 class SymbolMap(MapBase):
-    """Datawrapper's symbol map.
+    """A symbol map: a symbol, such as a circle, at each place, sized or colored by your data.
+
+    Use it for counts at places, such as cities or sites. For rates by region, use
+    ``ChoroplethMap``. To point out a few places with labels, use ``LocatorMap``.
+
+    Data: One row per place, with number columns for latitude and longitude
+    (``latitude_column`` and ``longitude_column``). ``size_column`` and
+    ``color_column`` use more columns.
 
     A symbol map puts a symbol, such as a circle, at each place in a table. Name
     the base map with ``basemap``, the columns with the places' coordinates with

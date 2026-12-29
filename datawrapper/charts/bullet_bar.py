@@ -37,9 +37,11 @@ class BulletBarChart(
 ):
     """A bullet bar chart: a thin bar drawn inside a wider bar for each row.
 
-    The first data column after the labels sets the length of the outer bar and the
-    second sets the length of the inner bar, so two numbers in the same unit (such
-    as planned and actual costs) can be compared in one row.
+    Use it to compare a number with a goal, a plan or a normal value in the same
+    unit. For two numbers of equal standing, use ``GroupedBarChart``.
+
+    Data: One row per item. The first column holds the labels, the second the length
+    of the wide outer bar and the third the length of the thin inner bar.
 
     Examples:
         >>> chart = BulletBarChart(title="Meat eaten per person")
