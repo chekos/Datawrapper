@@ -5,7 +5,6 @@ ask for a class's JSON schema.
 """
 
 import importlib
-import inspect
 import pkgutil
 from collections.abc import Iterator
 
@@ -55,10 +54,10 @@ def _package_models() -> list[type[BaseModel]]:
 
 
 def _unexplained(model: type[BaseModel]) -> list[str]:
-    """Name the fields a model declares without a useful description.
+    """Name the fields of a model that have no useful description.
 
     Args:
-        model: The class to look at. Fields it inherits are left to their own class.
+        model: The class to look at.
 
     Returns:
         The names of fields whose description is missing, is under three words, or
@@ -70,15 +69,11 @@ def _unexplained(model: type[BaseModel]) -> list[str]:
         >>> _unexplained(Bad)
         ['size']
     """
-    own = inspect.get_annotations(model)
     return [
         name
         for name, field in model.model_fields.items()
-        if name in own
-        and (
-            len((field.description or "").split()) < 3
-            or "don't know" in (field.description or "")
-        )
+        if len((field.description or "").split()) < 3
+        or "don't know" in (field.description or "")
     ]
 
 
