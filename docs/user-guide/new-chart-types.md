@@ -366,8 +366,7 @@ make live-strays
 - **Look at the picture and read the page against it.** Render the simple example live
   (`make live-example LIVE_ARGS="<page>"` runs the block, publishes it, saves the PNG and
   prints the id, address and embed code; `--reuse-id ID` updates a chart you already
-  made; `--detailed` is only for older pages that still have a detailed example), look at
-  the PNG, and read every sentence on the page against the
+  made), look at the PNG, and read every sentence on the page against the
   picture. A page can describe the data backwards and still pass every test: the first
   grouped column page said the rows were the clusters, when rows are the colored bars by
   default and the columns are the clusters (the data step's `transpose` flips it). Only the

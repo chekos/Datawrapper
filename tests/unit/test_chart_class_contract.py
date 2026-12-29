@@ -402,7 +402,7 @@ import pandas as pd
 x = 1
 ```
 
-## A detailed example
+## More examples
 
 ```python
 y = 2

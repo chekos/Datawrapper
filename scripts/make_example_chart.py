@@ -1,37 +1,32 @@
 """Run a docs page's own example for real, save the picture and print the embed code.
 
-The chart docs pages in ``docs/user-guide/charts/`` each start with "A simple example"
-and have an "A detailed example". This tool runs the Python block of the example on the
-real Datawrapper service, publishes the chart, saves a PNG so you can look at it, and
-prints the chart's id, its public address and its embed code. Looking at the picture and
+The chart docs pages in ``docs/user-guide/charts/`` each start with "A simple
+example". This tool runs the Python block of that example on the real Datawrapper
+service, publishes the chart, saves a PNG so you can look at it, and prints the chart's
+id, its public address and its embed code. Looking at the picture and
 reading the page's sentences against it is a required step in
 ``docs/user-guide/new-chart-types.md``.
 
-The chart made by the simple example may be at most 600 pixels tall (``MAX_HEIGHT``)
+The chart may be at most 600 pixels tall (``MAX_HEIGHT``)
 when drawn 700 pixels wide (``PNG_WIDTH``). The tool reads the height from the saved
 picture. If the chart is taller, it prints the result as usual (the chart exists by
-then), says how tall it is and what to do, and exits with status 1. The detailed
-example has no limit.
+then), says how tall it is and what to do, and exits with status 1.
 
 Usage::
 
     DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --yes
     DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --reuse-id hLV2l --yes
-    DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --detailed --yes
 
-Without ``--detailed`` it makes ONE real, published chart that stays in the account (by
+It makes ONE real, published chart that stays in the account (by
 convention, one per docs page; it is not titled "(safe to delete)"). With ``--reuse-id``
-it updates that chart instead of making a new one, which spends no new chart. With
-``--detailed`` it runs the "A detailed example" block as a throwaway chart whose title
-ends "(safe to delete)", saves its PNG and deletes it again.
+it updates that chart instead of making a new one, which spends no new chart.
 
-This needs a Datawrapper token and uses API credits (one chart; two with ``--detailed``).
+This needs a Datawrapper token and uses API credits (one chart).
 It never runs in CI. The rules in ``scripts/live_harness.py`` apply: the token is never
-printed, the first 402 ("Insufficient API credits") stops the run, and a throwaway chart
-is always deleted, even after an error. Arguments are read before anything touches the
+printed and the first 402 ("Insufficient API credits") stops the run. Arguments are read before anything touches the
 network, so ``--help`` needs no token. Without ``--yes`` it only says what it would do
-(before running any of the page's code) and exits with status 2; ``--reuse-id`` and
-``--detailed`` need ``--yes`` too.
+(before running any of the page's code) and exits with status 2; ``--reuse-id``
+needs ``--yes`` too.
 """
 
 from __future__ import annotations
@@ -59,7 +54,6 @@ from datawrapper.exceptions import FailedRequestError  # noqa: E402
 
 CHARTS_FOLDER = Path("docs") / "user-guide" / "charts"
 SIMPLE = "A simple example"
-DETAILED = "A detailed example"
 CREATE_CALL = "chart.create()"
 DEFAULT_PNG_DIR = Path(tempfile.gettempdir()) / "example-pngs"
 PNG_WIDTH = 700
@@ -67,12 +61,6 @@ MAX_HEIGHT = 600
 """The tallest a simple example's chart may be, in CSS pixels, at ``PNG_WIDTH``."""
 
 CODE_BLOCK = re.compile(r"^```python\s*$\n(.*?)^```", re.S | re.M)
-# A block on the page, or the directive that shows a gallery example's file.
-EXAMPLE = re.compile(
-    rf"{CODE_BLOCK.pattern}|^```\{{gallery-example\}}[ \t]+([\w-]+/[\w-]+)\s*$",
-    re.S | re.M,
-)
-EXAMPLES_FOLDER = Path("docs") / "gallery" / "examples"
 
 
 class ExampleError(Exception):
@@ -85,20 +73,18 @@ class ExampleResult:
 
     Attributes:
         chart_id: The chart's id.
-        public_url: Where the published chart lives (empty for a throwaway chart).
+        public_url: Where the published chart lives.
         png_path: Where the picture was saved.
-        embed: The chart's fixed-size embed code (empty for a throwaway chart).
+        embed: The chart's fixed-size embed code.
         responsive_embed: The responsive embed code, which is the style the docs
-            pages use (empty for a throwaway chart).
-        kept: True if the chart stays in the account.
+            pages use.
     """
 
     chart_id: str
     public_url: str
     png_path: Path
-    embed: str = ""
-    responsive_embed: str = ""
-    kept: bool = True
+    embed: str
+    responsive_embed: str
 
 
 def page_path(checkout: Path, page: str) -> Path:
@@ -130,32 +116,28 @@ def page_path(checkout: Path, page: str) -> Path:
     return path
 
 
-def extract_example(text: str, heading: str, checkout: Path = ROOT) -> str:
-    r"""Take the first example under a heading of a docs page.
-
-    That is a Python block, or the file named by a ``gallery-example`` directive.
+def extract_example(text: str, heading: str) -> str:
+    r"""Take the first Python block under a heading of a docs page.
 
     Args:
         text: The Markdown text of the page.
         heading: The second-level heading, such as ``"A simple example"``.
-        checkout: The repository folder that holds the gallery examples.
 
     Returns:
         The Python source of the first example in that section.
 
     Raises:
-        ExampleError: If the page has no such heading or no Python block under it,
-            or names a gallery example that does not exist.
+        ExampleError: If the page has no such heading or no Python block under it.
 
     Example:
         >>> page = "## A simple example\n\n```python\nx = 1\n```\n\n## Next\n"
         >>> extract_example(page, "A simple example")
         'x = 1\n'
         >>> try:
-        ...     extract_example(page, "A detailed example")
+        ...     extract_example(page, "The data")
         ... except ExampleError as error:
         ...     print(error)
-        The page has no "## A detailed example" section.
+        The page has no "## The data" section.
     """
     start = re.search(rf"^## {re.escape(heading)}\s*$", text, re.M)
     if not start:
@@ -164,29 +146,21 @@ def extract_example(text: str, heading: str, checkout: Path = ROOT) -> str:
     following = re.search(r"^## ", section, re.M)
     if following:
         section = section[: following.start()]
-    found = EXAMPLE.search(section)
+    found = CODE_BLOCK.search(section)
     if not found:
         raise ExampleError(f'The "{heading}" section has no Python block.')
-    block, key = found.groups()
-    if key is None:
-        return block
-    path = checkout / EXAMPLES_FOLDER / f"{key}.py"
-    if not path.is_file():
-        raise ExampleError(f"There is no gallery example {key} in {checkout}")
-    return path.read_text(encoding="utf-8")
+    return found.group(1)
 
 
-def prepare_code(code: str, *, reuse_id: str | None, throwaway: bool) -> str:
+def prepare_code(code: str, *, reuse_id: str | None) -> str:
     r"""Change the example's ``chart.create()`` call for the kind of run.
 
     A normal run leaves the code as it is. With a chart id to reuse, the call becomes
-    an update of that chart. For a throwaway chart, the title is given the
-    "(safe to delete)" ending first.
+    an update of that chart.
 
     Args:
         code: The example's Python source.
         reuse_id: The id of an existing chart to update, or ``None``.
-        throwaway: True to mark the title "(safe to delete)".
 
     Returns:
         The source to run.
@@ -195,11 +169,10 @@ def prepare_code(code: str, *, reuse_id: str | None, throwaway: bool) -> str:
         ExampleError: If the source does not have exactly one ``chart.create()``.
 
     Example:
-        >>> prepare_code("chart.create()", reuse_id="abc12", throwaway=False)
+        >>> prepare_code("chart.create()", reuse_id="abc12")
         "chart.chart_id = 'abc12'\nchart.update()"
-        >>> print(prepare_code("chart.create()", reuse_id=None, throwaway=True))
-        chart.title = f"{chart.title} (safe to delete)"
-        chart.create()
+        >>> prepare_code("chart.create()", reuse_id=None)
+        'chart.create()'
     """
     if code.count(CREATE_CALL) != 1:
         raise ExampleError(f"The example must call {CREATE_CALL} exactly once.")
@@ -207,9 +180,6 @@ def prepare_code(code: str, *, reuse_id: str | None, throwaway: bool) -> str:
         return code.replace(
             CREATE_CALL, f"chart.chart_id = {reuse_id!r}\nchart.update()"
         )
-    if throwaway:
-        title = f'chart.title = f"{{chart.title}} {live_harness.SUFFIX}"'
-        return code.replace(CREATE_CALL, f"{title}\n{CREATE_CALL}")
     return code
 
 
@@ -341,7 +311,6 @@ def make_simple(
     name: str,
     png_dir: Path,
     reuse_id: str | None,
-    checkout: Path = ROOT,
 ) -> ExampleResult:
     """Run the simple example, publish the chart and save its picture.
 
@@ -354,7 +323,6 @@ def make_simple(
         name: The page name, used for the picture's file name.
         png_dir: Where to save the picture.
         reuse_id: The id of an existing chart to update, or ``None``.
-        checkout: The repository folder that holds the gallery examples.
 
     Returns:
         The chart's id, address, embed codes and picture.
@@ -363,9 +331,7 @@ def make_simple(
         ExampleError: If the example cannot be run.
         LiveError: If the budget is used up or Datawrapper refuses.
     """
-    code = prepare_code(
-        extract_example(text, SIMPLE, checkout), reuse_id=reuse_id, throwaway=False
-    )
+    code = prepare_code(extract_example(text, SIMPLE), reuse_id=reuse_id)
     live.require_confirmed("run the example")
     if not reuse_id:
         live.reserve_chart()
@@ -388,53 +354,6 @@ def make_simple(
     )
 
 
-def make_detailed(
-    live: live_harness.LiveSession,
-    text: str,
-    name: str,
-    png_dir: Path,
-    checkout: Path = ROOT,
-) -> ExampleResult:
-    """Run the detailed example as a throwaway chart and save its picture.
-
-    The title ends "(safe to delete)" and the session deletes the chart when it ends,
-    even after an error.
-
-    Args:
-        live: The session that owns the throwaway chart.
-        text: The Markdown text of the page.
-        name: The page name, used for the picture's file name.
-        png_dir: Where to save the picture.
-        checkout: The repository folder that holds the gallery examples.
-
-    Returns:
-        The chart's id and picture (no address or embed: it is deleted).
-
-    Raises:
-        ExampleError: If the example cannot be run.
-        LiveError: If the budget is used up or Datawrapper refuses.
-    """
-    code = prepare_code(
-        extract_example(text, DETAILED, checkout), reuse_id=None, throwaway=True
-    )
-    live.require_confirmed("run the detailed example")
-    live.reserve_chart()
-    namespace: dict[str, object] = {}
-    try:
-        chart = run_code(code, namespace)
-    finally:
-        # Even a run that stopped half way may have made the chart.
-        made = namespace.get("chart")
-        if isinstance(made, BaseChart) and made.chart_id:
-            live.adopt_chart(str(made.chart_id))
-    return ExampleResult(
-        chart_id=str(chart.chart_id),
-        public_url="",
-        png_path=save_png(chart, png_dir, f"{name}-detailed"),
-        kept=False,
-    )
-
-
 def print_result(result: ExampleResult) -> None:
     """Print what a run made.
 
@@ -442,16 +361,10 @@ def print_result(result: ExampleResult) -> None:
         result: The run's result.
     """
     print(f"ID {result.chart_id}")
-    if result.kept:
-        print(f"URL {result.public_url}")
+    print(f"URL {result.public_url}")
     print(f"PNG {result.png_path}")
-    if result.kept:
-        print(f"EMBED {result.embed}")
-        print(
-            f"EMBED (responsive, the style the docs pages use) {result.responsive_embed}"
-        )
-    else:
-        print("Throwaway chart, deleted when the run ends.")
+    print(f"EMBED {result.embed}")
+    print(f"EMBED (responsive, the style the docs pages use) {result.responsive_embed}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -475,11 +388,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reuse-id",
         help="update this existing chart instead of making a new one",
-    )
-    parser.add_argument(
-        "--detailed",
-        action="store_true",
-        help='run "A detailed example" as a throwaway chart, save its PNG and delete it',
     )
     live_harness.add_yes_argument(parser)
     parser.add_argument(
@@ -517,13 +425,10 @@ def main(
         2
     """
     args = build_parser().parse_args(argv if argv is not None else [])
-    new_charts = (0 if args.reuse_id else 1) + (1 if args.detailed else 0)
     if args.reuse_id:
         plan = f"update and publish the existing chart {args.reuse_id}"
     else:
         plan = "create and publish 1 chart that stays in the account"
-    if args.detailed:
-        plan += " and create then delete 1 throwaway chart"
     # Refuse before the page's own code runs: that code calls the library directly.
     if not live_harness.require_yes(args.yes, plan):
         return 2
@@ -531,27 +436,17 @@ def main(
         text = page_path(args.checkout, args.page).read_text(encoding="utf-8")
         name = args.page.removesuffix(".md")
         # Check the code can be found before any chart is made.
-        extract_example(text, SIMPLE, args.checkout)
-        if args.detailed:
-            extract_example(text, DETAILED, args.checkout)
+        extract_example(text, SIMPLE)
     except ExampleError as error:
         print(f"error: {error}")
         return 1
-    results: list[ExampleResult] = []
+    result: ExampleResult | None = None
     too_tall = None
     try:
         with live_harness.LiveSession(
-            budget=max(1, new_charts), transport=transport, confirmed=args.yes
+            budget=1, transport=transport, confirmed=args.yes
         ) as live:
-            results.append(
-                make_simple(
-                    live, text, name, args.png_dir, args.reuse_id, args.checkout
-                )
-            )
-            if args.detailed:
-                results.append(
-                    make_detailed(live, text, name, args.png_dir, args.checkout)
-                )
+            result = make_simple(live, text, name, args.png_dir, args.reuse_id)
     except live_harness.LiveError as error:
         return live_harness.report_error(error)
     except ExampleError as error:
@@ -561,11 +456,9 @@ def main(
         print(f"error: {hide_token(f'{type(error).__name__}: {error}')[:300]}")
         return 1
     finally:
-        for result in results:
+        if result:
             print_result(result)
-        if results:
-            # The first result is the simple example's chart.
-            too_tall = height_problem(results[0].png_path)
+            too_tall = height_problem(result.png_path)
             if too_tall:
                 print(too_tall)
     return 1 if too_tall else 0
