@@ -1,10 +1,22 @@
 # datawrapper
 
-A Python library for building, publishing and managing Datawrapper charts
+A Python library for building, publishing and managing [Datawrapper](https://www.datawrapper.de/) charts.
+
+```{container} home-buttons
+[Quick start](user-guide/quickstart.md)
+[Gallery](gallery/index.md)
+[API reference](user-guide/api/chart-classes.rst)
+```
+
+## Pick a chart type
+
+```{chart-picker}
+```
 
 ```{toctree}
 ---
 maxdepth: 1
+hidden:
 caption: Getting started
 ---
 user-guide/quickstart.md
@@ -17,6 +29,7 @@ user-guide/upgrading.md
 ```{toctree}
 ---
 maxdepth: 1
+hidden:
 ---
 gallery/index.md
 ```
@@ -24,6 +37,7 @@ gallery/index.md
 ```{toctree}
 ---
 maxdepth: 1
+hidden:
 caption: Chart types
 ---
 user-guide/charts/area-charts.md
@@ -57,6 +71,7 @@ user-guide/charts/stacked-column-charts.md
 ```{toctree}
 ---
 maxdepth: 1
+hidden:
 caption: Advanced usage
 ---
 user-guide/advanced/authentication-and-account.md
@@ -68,6 +83,7 @@ user-guide/advanced/chart-operations.md
 ```{toctree}
 ---
 maxdepth: 1
+hidden:
 caption: API Reference
 ---
 user-guide/api/main-client.rst
@@ -82,6 +98,7 @@ user-guide/api/exceptions.rst
 ```{toctree}
 ---
 maxdepth: 1
+hidden:
 caption: Project
 ---
 user-guide/contributing.md
