@@ -4,53 +4,50 @@ A stacked bar chart splits each bar into segments, to show how a total is made u
 
 ## A simple example
 
-The block below shows how students in three grades pick their school lunch. Each row is one bar and each other column becomes a segment. The detailed example and "Key settings" below show what else you can change.
+This chart shows how each of Iowa's congressional districts voted for the U.S. House in 2024. Each row is one bar and each other column becomes a segment of it. `stack_percentages` turns the vote counts into shares.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "District": ["1st", "2nd", "3rd", "4th"],
+        "Republican": [206955, 233340, 213746, 250522],
+        "Democratic": [206156, 169740, 197962, 122175],
+        "Other": [967, 5722, 1197, 1127],
+    }
+)
+
 chart = dw.StackedBarChart(
-    title="School lunch choices",
-    data=pd.DataFrame(
-        {
-            "Grade": ["Grade 6", "Grade 7", "Grade 8"],
-            "Hot lunch": [55, 48, 40],
-            "Packed lunch": [35, 40, 47],
-            "Skipped": [10, 12, 13],
-        }
-    ),
+    title="How Iowa voted for the U.S. House in 2024",
+    source_name="Clerk of the U.S. House of Representatives",
+    data=df,
     stack_percentages=True,
     show_color_key=True,
+    color_category={"Republican": "#c71e1d", "Democratic": "#1d81a2", "Other": "#999"},
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="School lunch choices" aria-label="Stacked Bars" id="datawrapper-chart-t79iu" src="https://datawrapper.dwcdn.net/t79iu/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="How Iowa voted for the U.S. House in 2024" aria-label="Stacked Bars" id="datawrapper-chart-t79iu" src="https://datawrapper.dwcdn.net/t79iu/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example recreates [a diverging stacked bar chart published by Datawrapper](https://datawrapper.dwcdn.net/yAViP/) about trust in media reporting on four topics. It colors the levels of trust from blue to red, centers each bar between low and high trust, sorts the rows by the share with low trust and writes the values as percentages.
+The gallery has more stacked bar charts, each with its code.
 
-```{gallery-example} stacked_bar/media-trust
+```{gallery-strip} StackedBarChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per bar, with one column for each segment: every column after the first becomes a segment of the stacked bar.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.StackedBarChart(
-    title="Do you trust the media?",
-    data=pd.DataFrame({"Group": ["A", "B"], "Yes": [40, 50], "No": [60, 50]}),
-    stack_percentages=True,
-)
-```
+In the example above, `District` holds the labels, and `Republican`, `Democratic` and `Other` are the three segments of each bar.
 
 ## Key settings
 
@@ -83,6 +80,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `category_order` | The order of the categories in the color key, as a list of names. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.StackedBarChart

@@ -4,52 +4,47 @@ An arrow chart shows how a number moved from one value to another for each item.
 
 ## A simple example
 
-The block below shows monthly rent in three cities, before and after a rent rise. Each row is one arrow, with a label, a start and an end. The detailed example and "Key settings" below show what else you can change.
+This chart shows how much Iowa's fastest-growing cities grew from 2020 to 2024. Each row is one arrow, with a label, a start and an end.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "City": ["Ankeny", "West Des Moines", "Ames", "Iowa City", "Sioux City"],
+        "2020": [68562, 68920, 66490, 74914, 85888],
+        "2024": [76727, 73664, 69026, 76710, 86875],
+    }
+)
+
 chart = dw.ArrowChart(
-    title="Monthly rent, 2020 and 2024",
-    data=pd.DataFrame(
-        {
-            "City": ["Austin", "Denver", "Boston"],
-            "2020": [1450, 1600, 2400],
-            "2024": [1700, 1750, 2300],
-        }
-    ),
+    title="Iowa's five fastest-growing cities",
+    intro="Population in 2020 and 2024, among cities of 50,000 or more",
+    source_name="U.S. Census Bureau",
+    data=df,
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="Monthly rent, 2020 and 2024" aria-label="Arrow Plot" id="datawrapper-chart-j4exU" src="https://datawrapper.dwcdn.net/j4exU/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Iowa's five fastest-growing cities" aria-label="Arrow Plot" id="datawrapper-chart-j4exU" src="https://datawrapper.dwcdn.net/j4exU/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example recreates [an arrow chart published by Datawrapper](https://datawrapper.dwcdn.net/cjX4C/) about income inequality before and after taxes. It sorts the countries by where the arrows end, fixes the ends of the axis, shows a value at both ends of every arrow and picks out the United States and Mexico in red.
+The gallery has more arrow charts, each with its code.
 
-```{gallery-example} arrow/inequality
+```{gallery-strip} ArrowChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per arrow. By default the first column holds the labels, the next column where each arrow starts and the one after it where it ends. To use other columns, name them with `label_column`, `start_column` and `end_column`.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.ArrowChart(
-    title="Income before and after",
-    data=pd.DataFrame({"Country": ["A", "B"], "Start": [10, 20], "End": [15, 18]}),
-    label_column="Country",
-    start_column="Start",
-    end_column="End",
-)
-```
+In the example above, `City` holds the labels, and each arrow runs from the `2020` population to the `2024` one.
 
 ## Key settings
 
@@ -79,6 +74,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `category_order` | The order of the categories in the color key, as a list of names. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.ArrowChart
