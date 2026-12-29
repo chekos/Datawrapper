@@ -40,8 +40,6 @@ The gallery has more dot plots, each with its code.
 ```{gallery-strip} DotPlot
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per item. The first column holds the labels, and every column after it is a set of dots. To use other columns for the labels or the groups, name them with `label_column` and `groups_column`.

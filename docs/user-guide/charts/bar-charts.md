@@ -37,8 +37,6 @@ The gallery has more bar charts, each with its code.
 ```{gallery-strip} BarChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per bar. By default the first column holds the labels and the first column of numbers holds the bar lengths, and any further columns are ignored. To use other columns, name them with `label_column` and `bar_column`.

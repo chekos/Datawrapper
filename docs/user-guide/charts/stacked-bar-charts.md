@@ -41,8 +41,6 @@ The gallery has more stacked bar charts, each with its code.
 ```{gallery-strip} StackedBarChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per bar, with one column for each segment: every column after the first becomes a segment of the stacked bar.

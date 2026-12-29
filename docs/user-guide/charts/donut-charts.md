@@ -40,8 +40,6 @@ The gallery has more donut charts, each with its code.
 ```{gallery-strip} DonutChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per slice. The first column holds the names of the slices and the second column holds their sizes, as numbers. Datawrapper works out each share of the whole itself. Rows past the fifth biggest are joined into one slice (change this with `group_num_slices`).

@@ -41,8 +41,6 @@ The gallery has more range plots, each with its code.
 ```{gallery-strip} RangePlot
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per range. Name the column the ranges start at with `start_column` and the column they end at with `end_column`; `label_column` names the column of row labels, and `groups_column` an optional column to group the rows by.

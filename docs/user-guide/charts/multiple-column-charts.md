@@ -40,8 +40,6 @@ The gallery has more multiple column charts, each with its code.
 ```{gallery-strip} MultipleColumnChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 The first column is the x axis, and every other column becomes a small chart of its own, called a panel.

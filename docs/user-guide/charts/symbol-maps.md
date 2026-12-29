@@ -42,8 +42,6 @@ The gallery has more symbol maps, each with its code.
 ```{gallery-strip} SymbolMap
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row is one place. It needs a latitude and a longitude, as numbers in two columns. Any other columns can size or color the symbols, or fill in tooltips.

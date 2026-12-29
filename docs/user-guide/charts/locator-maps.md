@@ -35,8 +35,6 @@ The gallery has more locator maps, each with its code.
 ```{gallery-strip} LocatorMap
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 A locator map has no table. Its data is a list of markers, which the `markers` field

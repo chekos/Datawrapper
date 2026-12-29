@@ -37,8 +37,6 @@ The gallery has more scatter plots, each with its code.
 ```{gallery-strip} ScatterPlot
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per point. By default the first column of numbers is the x axis and the second the y axis. To use other columns, name them with `x_column` and `y_column`. Other columns can set the size (`size_column`), color (`color_column`), shape (`shape_column`) and label (`label_column`) of each point.

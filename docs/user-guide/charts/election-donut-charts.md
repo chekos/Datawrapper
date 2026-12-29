@@ -42,8 +42,6 @@ The gallery has more election donut charts, each with its code.
 ```{gallery-strip} ElectionDonutChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 One row per party. The first column holds the party names and the next column holds the number of seats each party won. Datawrapper draws the slices in a half circle that adds up to all the seats.

@@ -37,8 +37,6 @@ The gallery has more area charts, each with its code.
 ```{gallery-strip} AreaChart
 ```
 
-[See the full gallery](../../gallery/index.md).
-
 ## The data
 
 The first column is the x axis, and every other column becomes an area.
