@@ -124,7 +124,7 @@ CDN = "https://datawrapper.dwcdn.net"
 # A public published chart of each type, used when --embed-chart is not given.
 DEFAULT_EMBED_CHARTS = {
     "tables": "uFSM1",
-    "d3-maps-choropleth": "hCywk",
+    "d3-maps-choropleth": "VP6ds",
     "d3-maps-symbols": "twPGo",
     # Borrow a recently published locator map: older ones carry old drawing code.
     "locator-map": "Kye5S",

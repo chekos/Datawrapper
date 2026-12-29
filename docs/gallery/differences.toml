@@ -24,7 +24,6 @@
 "visualize.interpolation" = "The published chart draws each year as a step. The saved copy is older and draws straight lines."
 "visualize.range-annotations[0].*" = "The shaded range is fully see-through in the original, and the pictures look the same without it."
 "visualize.text-annotations[*].bg" = "These notes look plain in the original. With the outline on, the white letters under 44% could not be read."
-"visualize.text-annotations[2].width" = "The library's usual width wraps the headline onto three lines. The wider note keeps the original's two."
 "cell*" = "The original types a dash into cells that are already empty. The pictures look the same without the dashes."
 
 ["area/population"]
@@ -33,6 +32,7 @@
 "describe.computed-columns.Asia and Oceania" = "The same sum, with a space added."
 
 ["area/tate"]
+"visualize.text-annotations[*].width" = "The original sets no width. The library's usual width wraps the text the same way."
 "data.column-format.unknown.*" = "There is no column called unknown in the data."
 "data.column-format.Var.2.*" = "There is no column called Var.2 in the data."
 "data.column-format.X.1.*" = "There is no column called X.1 in the data."
@@ -401,7 +401,6 @@
 "visualize.lines.*.width" = "The original leaves the width of France and Germany out, which draws a thin line. The example says so."
 
 ["line/land-temps"]
-"visualize.*interpolation" = "The original sets one curve for the whole chart. The library saves one for each line, so the example names the same curve there."
 "visualize.custom-area-fills[0].colorNegative" = "Only used when a shaded area has two colors. This one has one."
 "visualize.lines.LandAverageTemperature.width" = "The original leaves the width out, which draws a thin line. The example says so."
 "visualize.value-label*" = "The chart has no value labels."
@@ -691,6 +690,7 @@
 "visualize.color-category.categoryOrder" = "No colors are set by category, and the picture is the same without it."
 
 ["scatter/automation"]
+"visualize.text-annotations[*].width" = "The original sets no width. The library's usual width wraps the text the same way."
 "cell*" = "The original's edits were made on a differently ordered table. On this file they would overwrite two other job names and two employment counts."
 "visualize.fixed-size" = "Circles are sized by a column, so the fixed size is not used."
 "visualize.label-format" = "The labels are text, so the date format does nothing."
@@ -711,6 +711,7 @@
 "visualize.y-format" = "The y axis is switched off."
 
 ["scatter/german-students"]
+"visualize.text-annotations[*].width" = "The original sets no width. The library's usual width wraps the text the same way."
 "data.column-format.percent-average.*" = "This column is not drawn or used in the tooltip."
 "visualize.fixed-size" = "Circles are sized by a column, so the fixed size is not used."
 "visualize.label-format" = "The labels are text, so the date format does nothing."
@@ -719,6 +720,7 @@
 "visualize.tooltip.legacy.*" = "Datawrapper's old copy of the tooltip; the example writes the current one."
 
 ["scatter/life-expectancy"]
+"visualize.text-annotations[*].width" = "The original sets no width. The library's usual width wraps the text the same way."
 "visualize.color-category.map.*" = "Only four countries stand out. The example makes all the others grey with one setting."
 "visualize.custom-lines" = "The same lines in another order. The example writes them from the data."
 "visualize.fixed-size" = "The circles are sized by population, so the fixed size is not used."
@@ -1047,7 +1049,6 @@
 "visualize.sort.*" = "The example leaves this unset, and drawn both ways the chart looks the same."
 "visualize.subtotals" = "Off is what you get without it."
 "visualize.zoomToDifferences.*" = "Zooming is off, which is what you get without it."
-"visualize.show-tooltips" = "Left unset on purpose: here setting it makes the local drawing taller than the original, and without it the two match."
 "visualize.text-annotations[0].width" = "Rounded, so both notes can share one width."
 
 ["waterfall/german-electricity"]

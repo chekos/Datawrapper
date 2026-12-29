@@ -232,11 +232,17 @@ class WaterfallChart(
         description="Whether the value labels use the column colors. Not saved unless set.",
     )
 
-    #: Whether tooltips are shown. Not saved unless set.
+    #: Whether tooltips are shown. Datawrapper shows none unless this is ``True``. It
+    #: then leaves room above the columns, which makes the chart a little taller. Set
+    #: ``tooltips_totals_show_on_columns="totals"`` to avoid that.
     show_tooltips: bool | None = Field(
         default=None,
         alias="show-tooltips",
-        description="Whether tooltips are shown. Not saved unless set.",
+        description=(
+            "Whether tooltips are shown. Datawrapper shows none unless this is True. It "
+            "then leaves room above the columns, which makes the chart a little taller. "
+            "Set tooltips_totals_show_on_columns to 'totals' to avoid that."
+        ),
     )
 
     #: Whether the value labels on the totals are shown. Not saved unless set.

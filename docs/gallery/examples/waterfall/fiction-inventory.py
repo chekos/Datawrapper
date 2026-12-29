@@ -56,6 +56,9 @@ chart = dw.WaterfallChart(
     difference_labels_enabled=True,
     difference_labels_placement="outside",
     difference_labels_use_column_color=True,
+    show_tooltips=True,
+    # Without this, Datawrapper leaves extra room above the columns
+    tooltips_totals_show_on_columns="totals",
     text_annotations=[
         share(text="<b>43%</b>\nof \nsales", x=3, y=507),
         share(text="<b>57%</b>\nof \nsales", x=4, y=398),

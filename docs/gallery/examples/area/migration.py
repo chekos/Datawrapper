@@ -20,6 +20,7 @@ df = pd.read_csv(
 # Text placed on the areas stands in for a color key
 label = partial(
     dw.StoredConnectorTextAnnotation,
+    width=None,
     outline=False,
     connector_line=dw.StoredConnectorLine(enabled=False),
 )

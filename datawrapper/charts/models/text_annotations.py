@@ -417,16 +417,20 @@ class TextAnnotation(BaseModel):
         description="The color of the text",
     )
 
-    #: The width of the text as a percentage of the chart width
-    width: float = Field(
+    #: The width of the text as a percentage of the chart width. ``None`` sets no
+    #: width, as on some saved charts.
+    width: float | None = Field(
         default=33.3,
-        description="The width of the text as a percentage of the chart width",
+        description=(
+            "The width of the text as a percentage of the chart width. None sets no "
+            "width, as on some saved charts."
+        ),
     )
 
     @field_validator("width")
     @classmethod
-    def validate_width(cls, v: float) -> float:
-        """Validate that width is between 0.0 and 100.0.
+    def validate_width(cls, v: float | None) -> float | None:
+        """Validate that width is between 0.0 and 100.0, or not set.
 
         Returns:
             The validated value, unchanged.
@@ -434,7 +438,7 @@ class TextAnnotation(BaseModel):
         Raises:
             ValueError: If the value is not valid.
         """
-        if not 0.0 <= v <= 100.0:
+        if v is not None and not 0.0 <= v <= 100.0:
             raise ValueError(
                 f"Invalid width: {v}. Must be between 0.0 and 100.0 (inclusive)"
             )
@@ -544,8 +548,8 @@ class TextAnnotation(BaseModel):
         """Serialize the model to a dictionary for the Datawrapper API.
 
         The ``id`` is written when it is set, unless it was read from the key of
-        a dictionary. ``yAxis`` (inside ``position``) and ``isValid`` are written
-        only when they are set.
+        a dictionary. ``width``, ``yAxis`` (inside ``position``) and ``isValid`` are
+        written only when they are set.
 
         Returns:
             A dictionary in the format the Datawrapper API expects.
@@ -570,7 +574,6 @@ class TextAnnotation(BaseModel):
             "text": self.text,
             "align": self.align,
             "color": self.color,
-            "width": self.width,
             "italic": self.italic,
             "position": position,
             "underline": self.underline,
@@ -578,6 +581,8 @@ class TextAnnotation(BaseModel):
             "showDesktop": self.show_desktop,
             "mobileFallback": self.mobile_fallback,
         }
+        if self.width is not None:
+            model["width"] = self.width
         if self.id is not None and self.write_id:
             model["id"] = self.id
         if self.is_valid is not None:
@@ -605,7 +610,8 @@ class TextAnnotation(BaseModel):
         inside each entry). A list entry keeps the ``id`` it carries. Besides
         ``x`` and ``y``, the ``yAxis`` and every key named in ``position_keys``
         are lifted out of ``position``. A switched-off connector line is dropped,
-        unless the class sets ``keep_disabled_connector_line``.
+        unless the class sets ``keep_disabled_connector_line``. A note saved without a
+        ``width`` is read as having none, not this library's default.
 
         Args:
             api_data: Dictionary mapping UUID keys to annotation data, list of annotation dicts, or None
@@ -627,6 +633,7 @@ class TextAnnotation(BaseModel):
         """
         result: list[JsonObject] = []
         for anno_dict in read_annotation_entries(api_data):
+            anno_dict.setdefault("width", None)
             # Flatten position object to x/y fields if present
             if "position" in anno_dict:
                 position = anno_dict.pop("position")

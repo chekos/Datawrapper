@@ -114,9 +114,14 @@ class AreaFill(BaseModel):
         description="The color of the fill when it is negative (hex string or palette index, None = disabled)",
     )
 
-    #: The interpolation method to use when drawing lines
-    interpolation: LineInterpolation | str = Field(
-        default="linear", description="The interpolation method to use"
+    #: How the edges of the fill are drawn between points. When not set, the fill
+    #: follows the chart's own ``interpolation``.
+    interpolation: LineInterpolation | str | None = Field(
+        default=None,
+        description=(
+            "How the edges of the fill are drawn between points. When not set, the "
+            "fill follows the chart's own interpolation."
+        ),
     )
 
     check_interpolation = choice_validator("interpolation", enum=LineInterpolation)
@@ -143,7 +148,7 @@ class AreaFill(BaseModel):
     def serialize_model(self) -> JsonObject:
         """Serialize the model to a dictionary for the Datawrapper API.
 
-        Only includes id and colorNegative when they are set.
+        Only includes id, interpolation and colorNegative when they are set.
 
         Returns:
             The serialized data as a dictionary.
@@ -154,9 +159,10 @@ class AreaFill(BaseModel):
             "color": self.color,
             "opacity": self.opacity,
             "useMixedColors": self.use_mixed_colors,
-            "interpolation": self.interpolation,
         }
 
+        if self.interpolation is not None:
+            result["interpolation"] = self.interpolation
         if self.id is not None:
             result["id"] = self.id
         if self.color_negative is not None:
@@ -348,16 +354,21 @@ class Line(BaseModel):
         description="The title to display in tooltips and legends",
     )
 
-    #: The interpolation method to use when drawing lines
-    interpolation: LineInterpolation | str = Field(
-        default="linear",
-        description="The interpolation method to use when drawing lines",
+    #: How this line is drawn between points. When not set, the line follows the
+    #: chart's own ``interpolation``.
+    interpolation: LineInterpolation | str | None = Field(
+        default=None,
+        description=(
+            "How this line is drawn between points. When not set, the line follows "
+            "the chart's own interpolation."
+        ),
     )
 
     check_interpolation = choice_validator("interpolation", enum=LineInterpolation)
 
-    #: The width of the line (use LineWidth enum or raw API values)
-    width: LineWidth | str = Field(
+    #: The width of the line (use LineWidth enum or raw API values). ``None`` leaves
+    #: it out, as some saved charts do, and Datawrapper draws a thin line (2px).
+    width: LineWidth | str | None = Field(
         default="style1",
         description=(
             "The width of the line. Use LineWidth enum for readability or raw API values "
@@ -367,7 +378,9 @@ class Line(BaseModel):
             "  Line(column='sales', width='style2')  # Also 4px\n"
             "  Line(column='sales', width=LineWidth.THINNEST)  # style3 = 1px\n\n"
             "⚠️ Note: style numbers don't increase with thickness! "
-            "style0=2px (thin), style1=3px (medium), style2=4px (thick), style3=1px (thinnest)"
+            "style0=2px (thin), style1=3px (medium), style2=4px (thick), style3=1px (thinnest)\n\n"
+            "None leaves the width out, as some saved charts do. Datawrapper then draws "
+            "a thin line, 2px."
         ),
     )
 
@@ -379,10 +392,10 @@ class Line(BaseModel):
 
     @field_validator("width")
     @classmethod
-    def validate_width(cls, v: LineWidth | str) -> LineWidth | str:
+    def validate_width(cls, v: LineWidth | str | None) -> LineWidth | str | None:
         """Validate width is a valid value.
 
-        Accepts LineWidth enum values or raw API string values.
+        Accepts LineWidth enum values, raw API string values, or None.
 
         Returns:
             The validated value.
@@ -390,8 +403,8 @@ class Line(BaseModel):
         Raises:
             ValueError: If the input is not valid.
         """
-        # If it's already a LineWidth enum, it's valid
-        if isinstance(v, LineWidth):
+        # If it's already a LineWidth enum, or left out, it's valid
+        if v is None or isinstance(v, LineWidth):
             return v
 
         # Define valid raw string values
@@ -509,13 +522,16 @@ class Line(BaseModel):
 
         line_dict: JsonObject = {
             "title": line.title,
-            "interpolation": line.interpolation,
-            "width": width_value,
             "colorKey": line.color_key,
             "directLabel": line.direct_label,
             "bgStroke": line.outline,
             "connectMissingPoints": line.connect_missing_points,
         }
+        # Left out when not set, so the line follows Datawrapper's own choice.
+        if line.interpolation is not None:
+            line_dict["interpolation"] = line.interpolation
+        if width_value is not None:
+            line_dict["width"] = width_value
 
         # Add symbols if configured (None = disabled)
         if line.symbols is not None:
@@ -584,7 +600,6 @@ class Line(BaseModel):
                 {
                     "title": config.get_str("title"),
                     "interpolation": config.get_str("interpolation"),
-                    "width": config.get_str("width"),
                     "color": config.get_str("color"),
                     "color_key": config.get_bool("colorKey"),
                     "direct_label": config.get_bool("directLabel"),
@@ -594,8 +609,10 @@ class Line(BaseModel):
             )
         )
 
-        # Always include dash field (None if not present in API response)
+        # Always include these (None if not present in API response), so a line saved
+        # without a width does not get this library's default.
         init_dict["dash"] = config.get_str("dash")
+        init_dict["width"] = config.get_str("width")
 
         return init_dict
 

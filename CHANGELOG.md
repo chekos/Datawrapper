@@ -36,6 +36,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `range_center` the last one was drawn outside the key. A map you load is not changed until you
   change its scale or key.
 - Maps: `map_padding` is read when the map saved it as text (#936).
+- Loading a chart and saving it again no longer changes how it looks when a setting was left out
+  (#936):
+  - Lines and shaded areas with no curve of their own keep following the chart's `interpolation`.
+    Before, they were saved as straight lines.
+  - Lines with no width stay 2 pixels wide. Before, they became 3 pixels wide.
+  - Text notes with no width keep their line breaks. Before, they were given the library's usual
+    width of 33.3 percent and could wrap. Pass `width=None` for a new note with no set width.
+
+### Changed
+
+- New line charts: `Line` and `AreaFill` follow the chart's `interpolation` unless you set their
+  own. `LineChart(interpolation="monotone-x", lines=[dw.Line(column="a")])` now draws a curve. To
+  keep a line straight on such a chart, give it `interpolation="linear"` (#936).
 
 ## [3.0.0] - 2026-12-21
 

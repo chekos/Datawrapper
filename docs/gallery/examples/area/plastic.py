@@ -17,8 +17,9 @@ df = pd.read_csv(
     sep="\t",
 )
 
-# Plain text, without the white outline that would swamp white letters
-note = partial(dw.StoredConnectorTextAnnotation, outline=False)
+# Plain text, without the white outline that would swamp white letters, wrapped only
+# where a line break says so
+note = partial(dw.StoredConnectorTextAnnotation, outline=False, width=None)
 no_line = dw.StoredConnectorLine(enabled=False)
 # The share since 2000, written inside its area
 share = partial(note, x="2012M6", y=150, color="#ffffff")
@@ -67,7 +68,6 @@ chart = dw.AreaChart(
             size=19,
             bold=True,
             color="#1d81a2",
-            width=50,
         ),
         note(
             text="has been made<br/>since 2000",

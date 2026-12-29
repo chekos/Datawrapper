@@ -81,7 +81,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `connecting_lines` | How the lines between columns look: `"regular"`, `"thick"` or `"invisible"` in the samples. | not set |
 | `value_labels_enabled`, `value_labels_show_on_columns`, `value_labels_prevent_overlap` | Value labels on the columns (`"totals"` in the samples). | not set |
 | `difference_labels_enabled`, `difference_labels_type`, `difference_labels_placement`, `difference_labels_use_column_color`, `difference_labels_format_percentage` | Labels on the changes: `"absolute"` in the samples, placed `"outside"` or `"inside"`. | not set |
-| `value_label_colors`, `show_tooltips` | Value label colors, and tooltips. | not set |
+| `value_label_colors` | Whether value labels take the color of their column. | not set |
+| `show_tooltips` | Whether tooltips are shown. Datawrapper shows none unless this is `True`. It then leaves room above the columns, which makes the chart a little taller; `tooltips_totals_show_on_columns="totals"` avoids that. | not set |
 | `tooltips_totals_enabled`, `tooltips_totals_show_on_columns`, `tooltips_differences_enabled` | Tooltips on the totals (`"totals"` or `"all"` in the samples) and on the changes. | not set |
 | `zoom_to_differences_enabled`, `zoom_to_differences_total_style` | Zoom the axis in on the changes, with totals drawn as a `"column"` or a `"point"` in the samples. | not set |
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. | none |

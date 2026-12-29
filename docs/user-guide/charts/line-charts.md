@@ -62,6 +62,9 @@ A practical workflow is:
 4. Keep any series that only support other features, such as confidence bands,
    in `lines` too, but hide them with `width=dw.LineWidth.INVISIBLE`.
 
+To draw every line as a smooth curve or as steps, set `interpolation` on the chart. Lines and
+shaded areas follow it unless you give them an `interpolation` of their own.
+
 ```python
 chart = dw.LineChart(
     data=df,
