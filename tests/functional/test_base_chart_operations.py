@@ -1003,9 +1003,9 @@ def test_base_chart_full_method_chaining():
 
     # Mock publish_chart response
     mock_publish_response = {
-        "id": "fullchain123",
-        "publicUrl": "https://datawrapper.dwcdn.net/fullchain123/",
-        "publicId": "fullchain123",
+        "data": {**mock_update_response, "publishedAt": "2025-10-02T09:00:00.000Z"},
+        "version": 1,
+        "url": "https://datawrapper.dwcdn.net/fullchain123/1/",
     }
     mock_client.publish_chart.return_value = mock_publish_response
 

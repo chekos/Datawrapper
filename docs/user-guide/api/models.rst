@@ -5,6 +5,14 @@ Extra models
 
 Model classes provide structured configuration for chart elements and features.
 
+Chart information
+-----------------
+.. currentmodule:: datawrapper.charts
+
+.. autoclass:: ChartInfo
+   :members:
+   :exclude-members: model_config
+
 Annotations
 -----------
 .. currentmodule:: datawrapper.charts

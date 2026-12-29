@@ -896,13 +896,20 @@ class MapBase(BaseChart):
         self._upload_basemap(client, chart_id)
 
     def create(
-        self, access_token: str | None = None, folder_id: int | None = None
+        self,
+        access_token: str | None = None,
+        folder_id: int | None = None,
+        *,
+        team_id: str | None = None,
+        workspace: str | None = None,
     ) -> Self:
         """Create a new map via the Datawrapper API.
 
         Args:
             access_token: Optional Datawrapper API access token.
             folder_id: Optional folder ID to create the map in.
+            team_id: Optional ID of the team that should own the chart.
+            workspace: Optional short name of the workspace to create it in.
 
         Returns:
             Self, to enable method chaining.
@@ -916,7 +923,12 @@ class MapBase(BaseChart):
             >>> from datawrapper import ChoroplethMap
             >>> ChoroplethMap(title="Map").create()  # doctest: +SKIP
         """
-        super().create(access_token=access_token, folder_id=folder_id)
+        super().create(
+            access_token=access_token,
+            folder_id=folder_id,
+            team_id=team_id,
+            workspace=workspace,
+        )
         self._created_here = True
         self._old_paths = []
         self._note_saved()
