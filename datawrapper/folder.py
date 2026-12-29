@@ -522,12 +522,11 @@ class Folder(BaseModel):
         team_id: str | None = None,
         workspace: str | None = None,
         access_token: str | None = None,
-    ) -> Folder | None:
+    ) -> None:
         """Copy the folder, with its charts, into another folder, team or workspace.
 
-        Datawrapper's API specification does not say what it answers to a copy.
-        The new folder is returned only when the answer names it. This folder is
-        not changed.
+        Datawrapper does not say which folder it made, so nothing is returned.
+        Find the copy with :meth:`list_all`. This folder is not changed.
 
         Args:
             parent_id: The folder to copy into. ``None`` means the top level.
@@ -539,48 +538,41 @@ class Folder(BaseModel):
                 the folder's own token is used.
 
         Returns:
-            The new folder, or ``None`` when Datawrapper accepted the copy without
-            saying which folder it made. Find it with :meth:`list_all`.
+            None
 
         Raises:
             ValueError: If the folder was deleted or there is no access token.
             FailedRequestError: If the API request fails.
 
         Examples:
-            >>> new_folder = Folder.get(123).copy(456)  # doctest: +SKIP
+            >>> Folder.get(123).copy(456)  # doctest: +SKIP
         """
         client = self._get_client(access_token)
         destination = self._destination(client, parent_id, team_id, workspace)
-        response: object = None
         # The request may work and still be answered with nothing or not JSON.
         with contextlib.suppress(requests.JSONDecodeError):
-            response = client.post(
+            client.post(
                 f"{client._FOLDERS_URL}/copy",
                 data={"destination": destination, "folders": [self.folder_id]},
                 extra_headers=_JSON_HEADERS,
             )
-        if isinstance(response, list) and len(response) == 1:
-            response = response[0]
-        new_id = response.get("id") if isinstance(response, dict) else None
-        if not isinstance(new_id, int) or new_id == self.folder_id:
-            return None
-        return type(self).get(new_id, access_token=client._access_token)
 
     def delete(
         self, access_token: str | None = None, *, include_contents: bool = False
     ) -> bool:
         """Delete the folder.
 
-        **What happens to the charts and folders inside a deleted folder is not
-        known.** Datawrapper's API specification does not say. So a folder is
-        read first, and it is deleted only if it holds nothing. To keep what is
-        inside, move it elsewhere before deleting the folder.
+        The folder is read first, and it is deleted only if it holds nothing.
+        With ``include_contents=True`` the folders inside are deleted too, and
+        the charts are kept but move to the top level. Datawrapper's API
+        specification does not promise this. It is what a test on a private
+        folder showed in December 2026. A team's folder was not tried.
 
         Args:
             access_token: Optional Datawrapper API access token. If not provided,
                 the folder's own token is used.
             include_contents: Delete the folder even if it has charts or folders
-                in it, which may be lost.
+                in it.
 
         Returns:
             ``True`` if the folder was deleted. Its methods cannot be used after.
@@ -603,14 +595,16 @@ class Folder(BaseModel):
             if not isinstance(charts, list) or not isinstance(folders, list):
                 problem = "Datawrapper did not say whether it is empty"
             elif charts or folders:
-                problem = f"it holds {len(charts)} charts and {len(folders)} folders"
+                problem = (
+                    f"it is not empty (charts: {len(charts)}, folders: {len(folders)})"
+                )
             else:
                 problem = ""
             if problem:
                 raise ValueError(
-                    f"Folder {self.folder_id} was not deleted: {problem}. What "
-                    "happens to the contents of a deleted folder is not known. "
-                    "Move them elsewhere first, or pass include_contents=True."
+                    f"Folder {self.folder_id} was not deleted: {problem}. Move "
+                    "the contents elsewhere first, or pass include_contents=True to "
+                    "delete the folders inside and move the charts to the top level."
                 )
         deleted = client.delete(f"{client._FOLDERS_URL}/{self.folder_id}")
         if deleted:

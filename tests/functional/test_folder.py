@@ -304,16 +304,16 @@ def test_move_to_a_workspace(api: MagicMock) -> None:
     assert folder.workspace == "other"
 
 
-@pytest.mark.parametrize("answer", [{"id": 40}, [{"id": 40}]])
-def test_copy_returns_the_folder_the_answer_names(
-    api: MagicMock, answer: object
-) -> None:
-    """The new folder is read, with the same token."""
-    api.post.return_value = answer
-    api.get.side_effect = [folder_answer(), folder_answer(id=40, parentId=8)]
+@pytest.mark.parametrize("answer", [True, {}, bad_json()])
+def test_copy(api: MagicMock, answer: Any) -> None:
+    """The copy goes where asked, whatever Datawrapper answers on success."""
+    if isinstance(answer, Exception):
+        api.post.side_effect = answer
+    else:
+        api.post.return_value = answer
     folder = elections()
 
-    new = folder.copy(8)
+    folder.copy(8)
 
     api.post.assert_called_once_with(
         f"{FOLDERS}/copy",
@@ -323,22 +323,7 @@ def test_copy_returns_the_folder_the_answer_names(
         },
         extra_headers=JSON_HEADERS,
     )
-    assert new == Folder(
-        folder_id=40, name="Elections", parent_id=8, team_id="news", workspace="desk"
-    )
-    assert new is not None and new._get_client()._access_token == "secret-token"
-    assert folder.parent_id == 3
-
-
-@pytest.mark.parametrize("answer", [True, "ok", [1], {"id": 12}, bad_json()])
-def test_copy_without_a_named_folder_gives_none(api: MagicMock, answer: Any) -> None:
-    """Nothing is guessed."""
-    if isinstance(answer, Exception):
-        api.post.side_effect = answer
-    else:
-        api.post.return_value = answer
-
-    assert elections().copy(None) is None
+    assert folder == elections()
 
 
 def test_delete_an_empty_folder(api: MagicMock) -> None:
@@ -356,8 +341,8 @@ def test_delete_an_empty_folder(api: MagicMock) -> None:
 @pytest.mark.parametrize(
     ("answer", "problem"),
     [
-        (folder_answer(charts=[{"id": "abc12"}]), "1 charts and 0 folders"),
-        (folder_answer(children=[{"id": 13}]), "0 charts and 1 folders"),
+        (folder_answer(charts=[{"id": "abc12"}]), "charts: 1, folders: 0"),
+        (folder_answer(children=[{"id": 13}]), "charts: 0, folders: 1"),
         (folder_answer(charts=None), "did not say"),
         ({"id": 12}, "did not say"),
     ],

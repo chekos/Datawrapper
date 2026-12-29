@@ -76,7 +76,7 @@ inner = dw.Folder.create("2028", parent_id=folder.folder_id)
 inner.rename("2028 primaries")
 inner.move(None)  # to the top level
 
-duplicate = inner.copy(folder.folder_id)
+inner.copy(folder.folder_id)  # with its charts
 ```
 
 - Without `team_id`, `create()` makes a folder that is private to you. Give it, with the
@@ -84,8 +84,8 @@ duplicate = inner.copy(folder.folder_id)
 - `move()` and `copy()` keep the folder with its present team, or private, unless you
   pass `team_id`. Pass it when the destination belongs to another team. They also take
   `workspace`. They cannot move or copy a team's folder to your private archive.
-- `copy()` returns the new folder only if Datawrapper's answer says which one it is.
-  Otherwise it returns `None`, and you can find the copy with `list_all()`.
+- `copy()` returns nothing, because Datawrapper does not say which folder it made. Find the
+  copy with `list_all()`.
 - The folder object is updated by `rename()` and `move()`. It does not notice changes made
   in the web app.
 
@@ -99,10 +99,13 @@ To put a chart in a folder, use `chart.move(folder.folder_id)`, or
 dw.Folder.get(456).delete()
 ```
 
-**It is not known what happens to the charts and folders inside a deleted folder.**
-Datawrapper's API specification does not say. So `delete()` first asks what the folder
-holds, and raises `ValueError` unless it is empty. Move the contents elsewhere first. If
-you accept that they may be lost, pass `include_contents=True`.
+`delete()` first asks what the folder holds, and raises `ValueError` unless it is empty.
+To delete it anyway, pass `include_contents=True`. **The folders inside are deleted too.
+The charts are kept, but move to the top level**, so you lose track of which folder they
+were in.
+
+Datawrapper's API specification does not promise this. It is what we saw with a private
+folder in December 2026, and we have not tried it with a team's folder.
 
 The older client methods, such as `get_folders()` and `create_folder()`, still work.
 
