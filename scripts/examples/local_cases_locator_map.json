@@ -1,0 +1,55 @@
+{
+  "chart_type": "locator-map",
+  "markers": [
+    {
+      "type": "point",
+      "title": "Start",
+      "coordinates": [-73.981, 40.768],
+      "markerColor": "#c71e1d",
+      "icon": {
+        "id": "circle",
+        "path": "M1000 350a500 500 0 0 0-500-500 500 500 0 0 0-500 500 500 500 0 0 0 500 500 500 500 0 0 0 500-500z",
+        "height": 700,
+        "width": 1000
+      }
+    },
+    {
+      "type": "area",
+      "properties": {"fill": "#15607a", "fill-opacity": 0.4, "stroke": "#15607a"},
+      "feature": {
+        "type": "Feature",
+        "properties": {},
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[-73.981, 40.768], [-73.958, 40.800], [-73.949, 40.797], [-73.973, 40.764], [-73.981, 40.768]]]
+        }
+      }
+    },
+    {
+      "type": "line",
+      "properties": {"stroke": "#000000", "stroke-width": 3},
+      "feature": {
+        "type": "Feature",
+        "properties": {},
+        "geometry": {"type": "LineString", "coordinates": [[-73.99, 40.76], [-73.95, 40.775]]}
+      }
+    },
+    {
+      "type": "arrow",
+      "coordinates": {"tail": [-73.99, 40.79], "tip": [-73.965, 40.782]},
+      "color": "#c71e1d",
+      "arrowType": "line",
+      "lineWeight": "style2",
+      "head": "triangle"
+    }
+  ],
+  "baseline": {
+    "style": "dw-light",
+    "view": {"center": [-73.968, 40.778], "zoom": 12, "height": 90, "pitch": 0, "bearing": 0}
+  },
+  "cases": {
+    "same again": {},
+    "earth style": {"style": "dw-earth"},
+    "scale and compass": {"scale": true, "compass": true}
+  }
+}
