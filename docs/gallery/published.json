@@ -61,9 +61,9 @@
   },
   "bullet_bar/commute-by-travel-mode": {
     "id": "NzufU",
-    "version": 1,
-    "fingerprint": "7102-5f50-607f",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "3d25-9313-9fdc",
+    "out_of_date": false
   },
   "bullet_bar/olympics-excitement": {
     "id": "UUhdU",
@@ -73,15 +73,15 @@
   },
   "bullet_bar/project-budget-overruns": {
     "id": "v3GJq",
-    "version": 1,
-    "fingerprint": "2efe-874d-aef4",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "f4ba-09d1-e256",
+    "out_of_date": false
   },
   "bullet_bar/web-tracking-reach": {
     "id": "dmEEZ",
-    "version": 1,
-    "fingerprint": "63c7-5b57-0ac1",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "85f0-d98f-0a76",
+    "out_of_date": false
   },
   "choropleth/antarctic-claims": {
     "id": "FUzrc",
@@ -145,9 +145,9 @@
   },
   "column/working-hours": {
     "id": "smskc",
-    "version": 2,
-    "fingerprint": "340d-7122-6d2f",
-    "out_of_date": true
+    "version": 3,
+    "fingerprint": "0698-2f1f-9e91",
+    "out_of_date": false
   },
   "donut/land-use-germany-labels": {
     "id": "LvBl4",
@@ -265,9 +265,9 @@
   },
   "grouped_bar/nuclear-power": {
     "id": "6wlzK",
-    "version": 1,
-    "fingerprint": "9a40-9733-4462",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "1a3f-815f-0e6e",
+    "out_of_date": false
   },
   "grouped_bar/social-security": {
     "id": "QLFVB",
@@ -277,9 +277,9 @@
   },
   "grouped_bar/students-ai": {
     "id": "8HmZS",
-    "version": 1,
-    "fingerprint": "9cc2-8de1-a774",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "2a76-5146-7802",
+    "out_of_date": false
   },
   "grouped_column/ai-dealmaking": {
     "id": "ZsfhM",
@@ -373,9 +373,9 @@
   },
   "multiple_donut/partners-told-i-love-you": {
     "id": "MGH3L",
-    "version": 1,
-    "fingerprint": "b6df-713b-3d25",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "fa78-f516-670f",
+    "out_of_date": false
   },
   "multiple_donut/wealth-slices": {
     "id": "SZRa6",
@@ -421,9 +421,9 @@
   },
   "multiple_line/memory-prices": {
     "id": "qJYf2",
-    "version": 1,
-    "fingerprint": "f2b3-a867-645f",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "bb3f-d5bc-b891",
+    "out_of_date": false
   },
   "multiple_line/tv-season-wait-times": {
     "id": "vGxXK",
@@ -577,9 +577,9 @@
   },
   "split_bar/milk-impact": {
     "id": "pUFmm",
-    "version": 1,
-    "fingerprint": "31ac-d484-a975",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "2494-d967-1f6a",
+    "out_of_date": false
   },
   "split_bar/movie-return": {
     "id": "uMDRj",
@@ -595,9 +595,9 @@
   },
   "split_bar/nobel-gender": {
     "id": "NFkQM",
-    "version": 1,
-    "fingerprint": "088e-d6cd-c4de",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "adae-7757-e384",
+    "out_of_date": false
   },
   "split_bar/population-pyramid": {
     "id": "HJPvU",
@@ -613,9 +613,9 @@
   },
   "split_bar/time-alone": {
     "id": "0HLvv",
-    "version": 1,
-    "fingerprint": "88c3-c1b8-eb8c",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "0447-d2d5-dafa",
+    "out_of_date": false
   },
   "stacked_bar/candy": {
     "id": "LoGDp",
@@ -649,21 +649,21 @@
   },
   "stacked_column/government-spending": {
     "id": "aC038",
-    "version": 2,
-    "fingerprint": "0070-f0c5-917c",
-    "out_of_date": true
+    "version": 3,
+    "fingerprint": "769a-881e-675f",
+    "out_of_date": false
   },
   "stacked_column/government-spending-annotated": {
     "id": "cseEn",
-    "version": 1,
-    "fingerprint": "039b-8fcb-05bd",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "43d8-45d5-e206",
+    "out_of_date": false
   },
   "stacked_column/press-freedom": {
     "id": "LUAhn",
-    "version": 1,
-    "fingerprint": "d26e-6b58-2dc8",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "d171-f81f-c8b6",
+    "out_of_date": false
   },
   "symbol/asian-cities": {
     "id": "qFy7a",
