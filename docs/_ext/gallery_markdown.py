@@ -15,6 +15,7 @@ import pandas as pd
 sys.path.append(str(Path(__file__).resolve().parents[2] / "scripts"))
 
 import gallery  # noqa: E402
+from gallery_markers import read_markers  # noqa: E402
 
 DATA_URL = "https://github.com/chekos/Datawrapper/blob/main/tests/samples"
 OUT_OF_DATE = (
@@ -85,14 +86,43 @@ def original_frame(example: gallery.GalleryExample) -> str:
     )
 
 
+def marker_frame(text: str) -> pd.DataFrame:
+    """List a locator map's markers as a table.
+
+    Args:
+        text: The marker file's text.
+
+    Returns:
+        One row for each marker that shows, with its kind and its label without any
+        formatting. Points and arrows also have a place: an arrow's is where it starts.
+
+    Example:
+        >>> marker_frame(
+        ...     '{"markers": [{"type": "point", "title": "<b>Rome</b>", '
+        ...     '"coordinates": [12.5, 41.9]}]}'
+        ... ).to_dict("records")
+        [{'Kind': 'point', 'Label': 'Rome', 'Longitude': 12.5, 'Latitude': 41.9}]
+    """
+    rows = []
+    for marker in read_markers(text):
+        place = marker.get("coordinates") or [None, None]
+        if isinstance(place, dict):
+            place = place["tail"]
+        label = re.sub(r"<[^>]*>", " ", marker.get("title") or "")
+        rows.append([marker["type"], label, *(place)])
+    return pd.DataFrame(rows, columns=["Kind", "Label", "Longitude", "Latitude"])
+
+
 def data_table(example: gallery.GalleryExample) -> tuple[str, int]:
     """Write the first rows of an example's data as an HTML table.
+
+    A locator map has no table, so its first markers are listed.
 
     Args:
         example: The example.
 
     Returns:
-        The table, and the number of rows in the whole file.
+        The table, and the number of rows or markers in the whole file.
 
     Example:
         >>> data_table(
@@ -101,7 +131,10 @@ def data_table(example: gallery.GalleryExample) -> tuple[str, int]:
         5
     """
     text = example.data_path.read_text(encoding="utf-8")
-    frame = example.chart.chart_class.data_reader.read(text)
+    if example.data_path.suffix == ".markers":
+        frame = marker_frame(text)
+    else:
+        frame = example.chart.chart_class.data_reader.read(text)
 
     def cell(tag: str, value: object) -> str:
         shown = "" if pd.isna(value) else str(value)
@@ -260,11 +293,13 @@ def render_page(
         )
     parts.append(fenced("python", example.code))
     table, count = data_table(example)
-    url = f"{DATA_URL}/{example.folder}/{example.name}.csv"
+    url = f"{DATA_URL}/{example.folder}/{example.data_path.name}"
+    is_table = example.data_path.suffix == ".csv"
+    rows, file = ("rows", "CSV file") if is_table else ("markers", "marker file")
     parts += [
         "## The data\n",
         fenced("{raw} html", table),
-        f"{count} rows in all. [Get the whole CSV file]({url}).\n",
+        f"{count} {rows} in all. [Get the whole {file}]({url}).\n",
         "## Compare with the original\n",
         fenced("{raw} html", original_frame(example)),
         "## About this example\n",

@@ -1,6 +1,7 @@
 """Every gallery example matches its original, apart from differences with a reason."""
 
 import copy
+import json
 import sys
 from functools import cache
 from pathlib import Path
@@ -14,6 +15,7 @@ sys.path.append(str(ROOT / "scripts"))
 
 import gallery  # noqa: E402
 import gallery_differences  # noqa: E402
+from gallery_markers import marker_differences  # noqa: E402
 
 EXAMPLES = {example.key: example for example in gallery.find_examples()}
 ACCEPTED = gallery_differences.load_accepted()
@@ -114,6 +116,78 @@ class TestFind:
             chart.data = chart.data.head(3)
 
         assert self.compare(change)["data"][1].endswith(" rows of 4")
+
+
+class TestLocatorMaps:
+    """Break a good locator map and check that each mistake is noticed."""
+
+    KEY = "locator/leaving-africa"
+
+    def compare(self, change):
+        chart = copy.deepcopy(gallery.run_example(EXAMPLES[self.KEY]))
+        change(chart)
+        return gallery_differences.ExampleDifferences(self.KEY, chart).find()
+
+    def test_the_example_itself_has_none(self):
+        assert self.compare(lambda chart: None) == {}
+
+    def test_does_not_mind_the_order_of_markers(self):
+        def change(chart):
+            chart.markers = chart.markers[::-1]
+
+        assert self.compare(change) == {}
+
+    def test_notices_a_missing_marker(self):
+        def change(chart):
+            chart.markers = chart.markers[1:]
+
+        assert self.compare(change) == {"markers": ("10 markers", "9 markers")}
+
+    @pytest.mark.parametrize(
+        ("setting", "value", "name"),
+        [("title", "Europe", "title"), ("longitude", 12.0, "coordinates")],
+    )
+    def test_notices_a_wrong_marker(self, setting, value, name):
+        def change(chart):
+            setattr(chart.markers[0], setting, value)
+
+        ((found, _),) = self.compare(change).items()
+
+        assert found.endswith(f".{name}")
+
+    def test_tells_a_blank_icon_from_none_at_all(self):
+        """A blank icon still pushes the label aside."""
+        blank = {"type": "point", "scale": 1.2, "icon": {"id": "none"}}
+        off = blank | {"icon": {"enabled": False}}
+        files = [json.dumps({"markers": [marker]}) for marker in (blank, off)]
+
+        assert marker_differences(*files).keys() == {
+            "markers[0].icon.enabled",
+            "markers[0].icon.id",
+            "markers[0].scale",
+        }
+
+    def test_notices_a_wrong_map_setting(self):
+        def change(chart):
+            chart.projection = "mercator"
+
+        assert self.compare(change) == {"visualize.projection": ("globe", None)}
+
+    def test_notices_an_inset_with_no_shape(self, monkeypatch):
+        """Datawrapper leaves out the inset, so the map looks different."""
+        monkeypatch.setattr(self.__class__, "KEY", "locator/camp-fire")
+
+        def change(chart):
+            chart.inset.outline = None
+
+        assert self.compare(change) == {"visualize.miniMap.outline": ("a shape", None)}
+
+    def test_a_changed_marker_changes_the_fingerprint(self):
+        chart = copy.deepcopy(gallery.run_example(EXAMPLES[self.KEY]))
+        before = gallery.fingerprint(chart)
+        chart.markers[0].title = "Europe"
+
+        assert gallery.fingerprint(chart) != before
 
 
 def test_notices_a_wrong_label_where_the_original_repeats_the_name():

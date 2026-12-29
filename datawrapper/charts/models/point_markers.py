@@ -84,11 +84,15 @@ class MarkerIcon(MarkerPart):
     vertical axis pointing up. Datawrapper draws the path, not the name, so an
     icon needs one. ``MarkerIcon(enabled=False)`` draws no icon, only the label.
 
+    Datawrapper draws no map at all if an icon has no name, so a new icon always
+    gets one: ``"circle"``, or ``"custom"`` if you give only a path.
+
     Examples:
         >>> MarkerIcon(id="square").path
         'M0 850h1000v-1000h-1000z'
-        >>> MarkerIcon(enabled=False).to_json()
-        {'enabled': False}
+        >>> icon = MarkerIcon(enabled=False)
+        >>> icon.id, icon.enabled
+        ('circle', False)
     """
 
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
@@ -124,7 +128,7 @@ class MarkerIcon(MarkerPart):
 
     @model_validator(mode="after")
     def _fill_in_named_icon(self) -> Self:
-        """Give a new icon named without a path the built-in shape.
+        """Give a new icon a name, and the shape that goes with a built-in name.
 
         Returns:
             The icon.
@@ -135,8 +139,15 @@ class MarkerIcon(MarkerPart):
         Examples:
             >>> MarkerIcon(id="circle").width
             1000.0
+            >>> MarkerIcon(path="M0 0h500v500z").id
+            'custom'
         """
-        if self._saved is not None or self.id is None or self.path is not None:
+        if self._saved is not None:
+            return self
+        if self.id is None:
+            self.__dict__["id"] = "circle" if self.path is None else "custom"
+            self.__pydantic_fields_set__.add("id")
+        if self.path is not None:
             return self
         if self.id not in ICON_PATHS:
             names = ", ".join(ICON_PATHS)

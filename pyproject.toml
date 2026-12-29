@@ -218,6 +218,7 @@ known_first_party = [
     "live_check_defaults",
     "gallery",
     "gallery_differences",
+    "gallery_markers",
     "compare_gallery",
     "publish_gallery",
     "local_render",

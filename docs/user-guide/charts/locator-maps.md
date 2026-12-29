@@ -28,6 +28,15 @@ The map this code makes:
 
 <iframe title="Three landmarks in Des Moines" aria-label="Locator map" id="datawrapper-chart-UMuXy" src="https://datawrapper.dwcdn.net/UMuXy/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 
+## More examples
+
+The gallery has more locator maps, each with its code.
+
+```{gallery-strip} LocatorMap
+```
+
+[See the full gallery](../../gallery/index.md).
+
 ## The data
 
 A locator map has no table. Its data is a list of markers, which the `markers` field

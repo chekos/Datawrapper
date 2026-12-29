@@ -323,6 +323,72 @@
     "fingerprint": "3e3c-cde4-d02d",
     "out_of_date": false
   },
+  "locator/amsterdam-sights": {
+    "id": "1y3BN",
+    "version": 1,
+    "fingerprint": "ac30-94bf-7d20",
+    "out_of_date": false
+  },
+  "locator/belgium": {
+    "id": "KgaGi",
+    "version": 4,
+    "fingerprint": "a2ee-0d70-2c1c",
+    "out_of_date": false
+  },
+  "locator/berlin-christmas-markets": {
+    "id": "4v6Cs",
+    "version": 2,
+    "fingerprint": "dc93-994c-1c24",
+    "out_of_date": false
+  },
+  "locator/berlin-street-trees": {
+    "id": "kNKqM",
+    "version": 1,
+    "fingerprint": "d598-846c-dc74",
+    "out_of_date": false
+  },
+  "locator/camp-fire": {
+    "id": "4Ndil",
+    "version": 2,
+    "fingerprint": "2a6d-8748-3b85",
+    "out_of_date": false
+  },
+  "locator/circles": {
+    "id": "5uuEi",
+    "version": 2,
+    "fingerprint": "4aa1-03f8-0865",
+    "out_of_date": false
+  },
+  "locator/hong-kong-money": {
+    "id": "VGwDO",
+    "version": 2,
+    "fingerprint": "627b-33e9-23e4",
+    "out_of_date": false
+  },
+  "locator/leaving-africa": {
+    "id": "3sHBw",
+    "version": 2,
+    "fingerprint": "6d43-13ab-d6a9",
+    "out_of_date": false
+  },
+  "locator/liechtenstein-to-trento": {
+    "id": "uvDAJ",
+    "version": 1,
+    "fingerprint": "af52-1992-feca",
+    "out_of_date": false
+  },
+  "locator/los-angeles-population": {
+    "id": "ZpMF7",
+    "version": 1,
+    "fingerprint": "902c-a548-355f",
+    "out_of_date": false
+  },
+  "locator/mount-yotei": {
+    "id": "tZYM7",
+    "version": 2,
+    "fingerprint": "68c9-1a23-a11c",
+    "out_of_date": false
+  },
   "multiple_column/jobs": {
     "id": "ncSfI",
     "version": 1,

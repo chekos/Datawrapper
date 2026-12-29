@@ -42,6 +42,7 @@ for _folder in (ROOT, ROOT / "scripts"):
 import gallery  # noqa: E402
 import live_harness  # noqa: E402
 
+from datawrapper.charts import LocatorMap  # noqa: E402
 from datawrapper.charts.base import BaseChart  # noqa: E402
 from datawrapper.charts.removals import SavedSettings  # noqa: E402
 from datawrapper.exceptions import FailedRequestError  # noqa: E402
@@ -159,6 +160,8 @@ def replace_chart(chart: BaseChart, chart_id: str, metadata: dict[str, object]) 
             language=new["language"],
             metadata=new["metadata"],
         )
+        if isinstance(chart, LocatorMap):
+            chart._upload_outline(chart._get_client(), chart_id)
 
 
 def publish(

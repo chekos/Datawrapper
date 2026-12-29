@@ -1,10 +1,12 @@
 """Offline tests for scripts/publish_gallery.py, using the pretend Datawrapper."""
 
 import json
+from unittest.mock import Mock
 
 import pytest
 import requests
 
+import datawrapper as dw
 import datawrapper.__main__ as client_module
 from datawrapper.exceptions import FailedRequestError
 from tests.unit.live_fakes import FakeRequests, FakeTransport, publish_gallery
@@ -188,6 +190,23 @@ def test_the_old_chart_is_saved_before_it_is_changed(folder, fake):
     assert before["title"] == "What it said before"
     assert (folder / "backups" / "c0001.csv").read_text().startswith("Name,Value")
     assert fake.titles["c0001"] == "Tiny bars"
+
+
+def test_updating_a_locator_map_sends_the_shape_of_its_inset(monkeypatch):
+    """The shape is a file of its own, which the settings do not carry."""
+    ring = [[0, 0], [1, 0], [1, 1], [0, 0]]
+    shape = {"type": "Polygon", "coordinates": [ring]}
+    chart = dw.LocatorMap(inset=dw.LocatorInset(outline=shape))
+    client = Mock()
+    monkeypatch.setattr(chart, "_client", client)
+    sent = []
+    monkeypatch.setattr(
+        dw.LocatorMap, "_upload_outline", lambda self, *to: sent.append(to)
+    )
+
+    publish_gallery.replace_chart(chart, "abc12", {})
+
+    assert sent == [(client, "abc12")]
 
 
 def test_running_out_of_credits_stops_with_2(folder, monkeypatch, capsys):

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import requests
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent / "scripts"))
 import check_doc_examples as cde
@@ -43,8 +44,6 @@ def test_block_reaching_the_network_is_counted_separately(tmp_path):
 
 
 def test_network_is_really_blocked():
-    import requests
-
     with cde.network_blocked():
         with pytest.raises(cde.NetworkBlockedError):
             requests.get("https://example.com", timeout=1)
@@ -114,3 +113,32 @@ def test_the_real_docs_have_no_failures(capsys):
 
 def test_placeholder_list_may_only_shrink():
     assert len(cde.PLACEHOLDERS) <= 3
+
+
+REPOSITORY = "https://raw.githubusercontent.com/chekos/Datawrapper/main"
+
+
+def test_requests_get_reads_only_this_repositorys_samples():
+    """A sample comes from the checkout. Every other address stays blocked."""
+    with cde.network_blocked():
+        sample = requests.get(f"{REPOSITORY}/tests/samples/manifest.json", timeout=30)
+
+        assert sample.status_code == 200
+        assert "samples" in sample.json()
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "https://example.com/tests/samples/manifest.json",
+        "https://api.datawrapper.de/v3/charts",
+        f"{REPOSITORY}/pyproject.toml",
+        f"{REPOSITORY}/tests/samples/../../pyproject.toml",
+        f"{REPOSITORY}//etc/hosts",
+        "https://raw.githubusercontent.com/someone/else/main/tests/samples/manifest.json",
+        "tests/samples/manifest.json",
+    ],
+)
+def test_requests_get_blocks_every_other_address(address):
+    with cde.network_blocked(), pytest.raises(cde.NetworkBlockedError):
+        requests.get(address, timeout=30)
