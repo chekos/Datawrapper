@@ -109,9 +109,9 @@
   },
   "choropleth/italian-density": {
     "id": "dzuki",
-    "version": 1,
-    "fingerprint": "237a-f90d-7736",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "46ad-4ebe-80c9",
+    "out_of_date": false
   },
   "choropleth/minimum-wage": {
     "id": "u6DjB",
@@ -121,9 +121,9 @@
   },
   "choropleth/passport-power": {
     "id": "GIOnY",
-    "version": 1,
-    "fingerprint": "9433-6891-621f",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "5c00-94b3-7eda",
+    "out_of_date": false
   },
   "choropleth/thuringia-unemployment": {
     "id": "0AfY6",
@@ -691,9 +691,9 @@
   },
   "symbol/european-warming": {
     "id": "uxPzN",
-    "version": 1,
-    "fingerprint": "c0e8-3618-8440",
-    "out_of_date": true
+    "version": 2,
+    "fingerprint": "26f1-7b94-7ddc",
+    "out_of_date": false
   },
   "symbol/farmers-markets": {
     "id": "lFBNn",
