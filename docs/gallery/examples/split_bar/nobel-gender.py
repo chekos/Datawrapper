@@ -14,8 +14,8 @@ df = pd.read_csv(
     "https://raw.githubusercontent.com/chekos/Datawrapper/main/tests/samples/split_bar/nobel-gender.csv",
     sep="\t",
 )
-# Men and women only, with the prizes that went to the most women first
-df = df[["Category", "Men", "Women"]].sort_values("Women", ascending=False)
+# Men and women only
+df = df[["Category", "Men", "Women"]]
 
 chart = dw.SplitBarChart(
     title="Nobel Prize winners by gender",
@@ -23,6 +23,9 @@ chart = dw.SplitBarChart(
     source_name="NobelPrize.org",
     source_url="https://www.nobelprize.org/prizes/lists/all-prizes-in-economic-sciences/",
     data=df,
+    # The prizes that went to the most women first
+    sort_bars=True,
+    sort_by="Women",
     # The two sides grow away from a shared middle
     mirror_bars=True,
     space_between_cols=0,
@@ -41,8 +44,8 @@ chart = dw.SplitBarChart(
             column="Women",
             plot="Women",
             x=23.8,
-            # Economics is the last row once sorted
-            row_index=5,
+            # Economics, counting from 0 in the data's own order
+            row_index=1,
             row_offset=1,
             dx=36,
             dy=-34,

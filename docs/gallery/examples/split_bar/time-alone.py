@@ -3,8 +3,7 @@
 Grouped panels compare the hours Americans spent alone and with others, by type of household. The colored words in the intro stand in for a color key.
 
 Original: https://datawrapper.dwcdn.net/Aax9W/
-Shows: grouping, custom colors, notes
-Differs: The original fades the 2019 bars and sets 2020 in bold, which this library cannot yet do for split bars.
+Shows: grouping, highlighting, custom colors, notes
 """
 
 import pandas as pd
@@ -45,6 +44,8 @@ chart = dw.SplitBarChart(
     data=df,
     groups_column="Household composition",
     group_by_column=True,
+    # Set the 2020 rows in bold and fade the 2019 ones
+    highlighted_series=["2020"],
     transformations=dw.Transform(
         column_format=[
             # As text, the years label the bars instead of getting a panel of their own

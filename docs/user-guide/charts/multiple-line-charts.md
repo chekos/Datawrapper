@@ -60,6 +60,7 @@ These are the settings you are most likely to want. The reference below lists al
 
 | Setting | What it does | Default |
 |---|---|---|
+| `x_column` | The column to use for the x axis. | the first column |
 | `panels` | Settings for individual panels, such as a title or hiding one. | none |
 | `grid_layout` | Whether the panels use a fixed number of columns or fit the width. | `"fixedCount"` |
 | `grid_column` | How many panels go across on a desktop. | `4` |

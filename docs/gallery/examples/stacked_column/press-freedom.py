@@ -4,7 +4,6 @@ Stacked columns stretched to 100% show the share of countries in each press free
 
 Original: https://datawrapper.dwcdn.net/wopGK/
 Shows: color key, custom colors
-Differs: The pale bands that connect the columns are missing and the category names are black instead of colored, because the library has no settings for them.
 """
 
 import pandas as pd
@@ -38,6 +37,10 @@ chart = dw.StackedColumnChart(
         "Very serious": "#a10001",
     },
     label_space=15,
+    # Write each category name in its own color
+    label_colors=True,
+    # Join each layer to the next column with a pale band
+    connect_bars=True,
     bar_padding=60,
     plot_height_mode="ratio",
     y_grid=True,

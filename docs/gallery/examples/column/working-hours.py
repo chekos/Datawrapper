@@ -15,14 +15,14 @@ import datawrapper as dw
 df = pd.read_csv(
     "https://raw.githubusercontent.com/chekos/Datawrapper/main/tests/samples/column/working-hours.csv",
     sep="\t",
-    # Skip the second column: a column chart draws the first one after the labels
-    usecols=[0, 2],
 )
 
 chart = dw.ColumnChart(
     title="Figure 4. Nowcast estimates for 2020Q1-2020Q3 and projections for working-hour losses in 2020Q4, world (percentage)",
     notes="Note: See Technical Annex 2 for further details on the scenarios used to obtain these projections.",
     data=df,
+    # The file has another column first, so say which one to draw
+    value_column="Estimate",
     # Give each forecast its own label, without changing the data
     transformations=dw.Transform(
         changes=[

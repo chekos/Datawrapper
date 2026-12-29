@@ -63,7 +63,7 @@
     "id": "NzufU",
     "version": 1,
     "fingerprint": "7102-5f50-607f",
-    "out_of_date": false
+    "out_of_date": true
   },
   "bullet_bar/olympics-excitement": {
     "id": "UUhdU",
@@ -75,13 +75,13 @@
     "id": "v3GJq",
     "version": 1,
     "fingerprint": "2efe-874d-aef4",
-    "out_of_date": false
+    "out_of_date": true
   },
   "bullet_bar/web-tracking-reach": {
     "id": "dmEEZ",
     "version": 1,
     "fingerprint": "63c7-5b57-0ac1",
-    "out_of_date": false
+    "out_of_date": true
   },
   "choropleth/antarctic-claims": {
     "id": "FUzrc",
@@ -147,7 +147,7 @@
     "id": "smskc",
     "version": 2,
     "fingerprint": "340d-7122-6d2f",
-    "out_of_date": false
+    "out_of_date": true
   },
   "donut/land-use-germany-labels": {
     "id": "LvBl4",
@@ -267,7 +267,7 @@
     "id": "6wlzK",
     "version": 1,
     "fingerprint": "9a40-9733-4462",
-    "out_of_date": false
+    "out_of_date": true
   },
   "grouped_bar/social-security": {
     "id": "QLFVB",
@@ -279,7 +279,7 @@
     "id": "8HmZS",
     "version": 1,
     "fingerprint": "9cc2-8de1-a774",
-    "out_of_date": false
+    "out_of_date": true
   },
   "grouped_column/ai-dealmaking": {
     "id": "ZsfhM",
@@ -375,7 +375,7 @@
     "id": "MGH3L",
     "version": 1,
     "fingerprint": "b6df-713b-3d25",
-    "out_of_date": false
+    "out_of_date": true
   },
   "multiple_donut/wealth-slices": {
     "id": "SZRa6",
@@ -423,7 +423,7 @@
     "id": "qJYf2",
     "version": 1,
     "fingerprint": "f2b3-a867-645f",
-    "out_of_date": false
+    "out_of_date": true
   },
   "multiple_line/tv-season-wait-times": {
     "id": "vGxXK",
@@ -579,7 +579,7 @@
     "id": "pUFmm",
     "version": 1,
     "fingerprint": "31ac-d484-a975",
-    "out_of_date": false
+    "out_of_date": true
   },
   "split_bar/movie-return": {
     "id": "uMDRj",
@@ -597,7 +597,7 @@
     "id": "NFkQM",
     "version": 1,
     "fingerprint": "088e-d6cd-c4de",
-    "out_of_date": false
+    "out_of_date": true
   },
   "split_bar/population-pyramid": {
     "id": "HJPvU",
@@ -615,7 +615,7 @@
     "id": "0HLvv",
     "version": 1,
     "fingerprint": "88c3-c1b8-eb8c",
-    "out_of_date": false
+    "out_of_date": true
   },
   "stacked_bar/candy": {
     "id": "LoGDp",
@@ -651,19 +651,19 @@
     "id": "aC038",
     "version": 2,
     "fingerprint": "0070-f0c5-917c",
-    "out_of_date": false
+    "out_of_date": true
   },
   "stacked_column/government-spending-annotated": {
     "id": "cseEn",
     "version": 1,
     "fingerprint": "039b-8fcb-05bd",
-    "out_of_date": false
+    "out_of_date": true
   },
   "stacked_column/press-freedom": {
     "id": "LUAhn",
     "version": 1,
     "fingerprint": "d26e-6b58-2dc8",
-    "out_of_date": false
+    "out_of_date": true
   },
   "symbol/asian-cities": {
     "id": "qFy7a",

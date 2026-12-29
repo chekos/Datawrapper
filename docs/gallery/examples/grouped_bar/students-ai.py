@@ -18,8 +18,6 @@ df = pd.read_csv(
 )
 # The column of uses has no name in the file
 df = df.rename(columns={"Unnamed: 0": "Use"})
-# Smallest share of male students first
-df = df.sort_values("Male", ignore_index=True)
 
 # Name the group inside the note in its bar color
 female = (
@@ -47,6 +45,10 @@ chart = dw.GroupedBarChart(
     byline="Elliot Bentley",
     aria_description="A bar chart showing what percentage of students said they used generative AI in their schoolwork, grouped by the student's gender. Female students are less likely to use AI tools in graded work such as essays, but use it for tasks such as summarising sources at the same rates as male students.",
     data=df,
+    # Smallest share of male students first
+    sort_bars=True,
+    sort_by="Male",
+    reverse_order=True,
     # Female first, then male
     transformations=dw.Transform(column_order=[0, 2, 1]),
     color_category={"Female": "#c56e53", "Male": "#b8e0eb"},

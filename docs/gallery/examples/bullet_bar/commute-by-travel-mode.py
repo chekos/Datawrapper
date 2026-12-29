@@ -19,13 +19,14 @@ before = "<b>Before&nbsp;the&nbsp;pandemic</b> (2019—2020)"
 during = "<b>During&nbsp;the&nbsp;pandemic</b> (2020—2021)"
 df = df.rename(columns={"2019-2020": before, "2020-2021": during})
 df = df.replace({"Train": "Public transport"})
-# Order the rows by the thin bars. Sorting in the chart would use the wide ones.
-df = df.sort_values(during, ascending=False)
 
 chart = dw.BulletBarChart(
     title="Less commuting by train, more walking and cycling",
     byline="Simon Jockers",
     data=df,
+    # Order the rows by the thin bars
+    sort_bars=True,
+    sort_by=during,
     aria_description=(
         "This bar chart shows that before the pandemic, I primarily traveled by public transport. "
         "During the pandemic, I reduced travel by public transport by about 80%. During the "

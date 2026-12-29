@@ -58,8 +58,9 @@ chart = dw.BulletBarChart(
     # The largest possible share is 1, or 100%
     custom_range=["", 1],
     force_grid=True,
-    # No % here: the column formats add it, and the axis would show it twice
-    value_label_format="0",
+    # The column formats already add a %, so the axis needs a format without one
+    axis_label_format="0a",
+    value_label_format="0%",
     value_label_alignment="right",
     text_annotations=[
         # A note can only have one arrow, so a blank second note draws the other one
