@@ -84,7 +84,7 @@ class BaseChart(BaseModel):
 
     #: What ``computed_columns`` held when this chart was made. While it is the same,
     #: computed columns the user puts straight into ``raw_metadata`` are kept. ``None``
-    #: when the user gave ``computed_columns``, which then always counts.
+    #: once the user has given or saved other columns, which then always count.
     _computed_as_read: list[ComputedColumn] | None = PrivateAttr(default=None)
 
     #: The names of the computed columns in the ``raw_metadata`` this chart was made
@@ -1309,6 +1309,9 @@ class BaseChart(BaseModel):
             >>> chart._note_written_settings()  # doctest: +SKIP
         """
         self._saved_settings = None
+        if self.computed_columns != self._computed_as_read:
+            # The user's own columns were saved, so from now on they always count.
+            self._computed_as_read = None
         if not self.chart_id:
             return
         try:

@@ -3446,7 +3446,6 @@ class TableChart(BaseChart):
         """
         sent = SettingsReader(self.serialize_model())
         self.raw_metadata = sent.section("metadata").as_dict()
-        self._computed_as_read = deepcopy(self.computed_columns)
         self._saved_chart_id = self.chart_id
         saved = sent.section("metadata").section("visualize").section("columns")
         for column in self.columns:

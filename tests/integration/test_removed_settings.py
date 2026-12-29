@@ -731,7 +731,7 @@ def test_computed_columns_through_several_saves(
     before = {"One": "a", "Two": "b"}
     rows = [{"name": name, "formula": before[name]} for name in before]
     fake.chart["metadata"]["describe"]["computed-columns"] = (
-        before if older_form else rows
+        dict(before) if older_form else rows
     )
     chart = chart_class.get(CHART_ID, access_token=TOKEN)
 
@@ -746,6 +746,10 @@ def test_computed_columns_through_several_saves(
     assert saved() == {"One": "a * 2", "Two": "b"}
     chart.computed_columns.pop(0)
     assert saved() == {"Two": "b"}
+    chart.computed_columns = [
+        ComputedColumn(name=name, formula=before[name]) for name in before
+    ]
+    assert saved() == before
     chart.computed_columns = []
     assert saved() == {}
     assert "computed-columns" not in fake.chart["metadata"]["describe"]
