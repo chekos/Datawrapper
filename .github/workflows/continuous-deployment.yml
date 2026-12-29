@@ -81,7 +81,7 @@ jobs:
 
       - id: tests
         name: Run tests
-        run: make test UV_PYTHON=${{ matrix.python }}
+        run: make test-parallel UV_PYTHON=${{ matrix.python }}
 
       - id: doctests
         name: Run doctests
@@ -119,7 +119,7 @@ jobs:
 
       - id: coverage
         name: Check coverage
-        run: make coverage PACKAGE=datawrapper UV_PYTHON=3.13
+        run: make coverage PACKAGE=datawrapper UV_PYTHON=3.13 TEST_ARGS="-n auto"
 
       - name: Prune uv cache
         run: uv cache prune --ci
