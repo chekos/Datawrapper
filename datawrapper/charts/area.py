@@ -36,7 +36,15 @@ class AreaChart(
     StoredConnectorAnnotationsMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's area chart."""
+    """An area chart: how a total, or the parts that make it up, change over time.
+
+    Use it when the amount under the line matters, such as parts that add up to a
+    total. To compare separate trends, use ``LineChart``. For a few dates, use
+    ``StackedColumnChart``.
+
+    Data: The first column is the x axis, usually dates, and every other column is
+    an area.
+    """
 
     model_config = ConfigDict(
         populate_by_name=True,

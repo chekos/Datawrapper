@@ -11,7 +11,16 @@ from .serializers import ColorCategory
 
 
 class PieChart(ColorByColumnMixin, BaseChart):
-    """A pie chart: one pie, cut into a slice for each row of the data.
+    """A pie chart: how one whole divides into parts, as slices of a circle.
+
+    Use it for a few parts of a single total. For more than about five parts, or to
+    compare close values, use ``BarChart``. For a total in the middle, use
+    ``DonutChart``. For several wholes, use ``MultiplePieChart`` or
+    ``StackedBarChart``.
+
+    Data: One row per slice. The first column holds the names and the first number
+    column the sizes. ``slices_column`` names another. Only one number column is
+    drawn.
 
     The first column holds the names of the slices and a number column sets the
     size of each one. A pie shows one number column only. To show several, use a

@@ -632,7 +632,15 @@ class LineChart(
     CustomTicksMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's line chart."""
+    """A line chart: how one or more numbers change over time.
+
+    Use it for trends over many dates. When the lines cross and tangle, give each
+    its own panel with ``MultipleLineChart``. For a handful of dates, a
+    ``ColumnChart`` can be easier to read.
+
+    Data: The first column is the x axis, usually dates, and every other column is a
+    line. ``x_column`` names another x axis.
+    """
 
     model_config = ConfigDict(
         populate_by_name=True,

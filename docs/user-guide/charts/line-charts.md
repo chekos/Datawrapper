@@ -120,7 +120,7 @@ chart = dw.LineChart(
 )
 ```
 
-See the {doc}`extra models API reference <../api/models>` for the complete
+See the [extra models API reference](../api/models.rst) for the complete
 parameter list for `dw.Line`, `dw.LineSymbol`, and `dw.LineValueLabel`.
 
 ## Stripes in a range annotation
@@ -175,3 +175,4 @@ Every setting, with the kind of value it takes under its name. The [enums page](
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.LineChart
+```

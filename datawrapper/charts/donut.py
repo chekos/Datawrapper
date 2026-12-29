@@ -11,7 +11,14 @@ from .serializers import ColorCategory
 
 
 class DonutChart(ColorByColumnMixin, BaseChart):
-    """A donut chart: one ring cut into a slice for each row of the data.
+    """A donut chart: how one whole divides into parts, as slices of a ring.
+
+    Use it for a few parts of a single total, when the total or a short note belongs
+    in the middle. To compare close values, use ``BarChart``. For several wholes,
+    use ``MultipleDonutChart``.
+
+    Data: One row per slice. The first column holds the names and the second the
+    sizes.
 
     The first column of the data names the slices and a number column gives their
     sizes. Datawrapper draws the biggest slices first, joins the smallest ones

@@ -382,7 +382,14 @@ class MultipleColumnChart(
     AnnotationsMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's multiple column chart.
+    """A multiple column chart: one small column chart for each series, side by side.
+
+    Use it to compare the shape of several series that would be crowded in one
+    chart. For many dates, use ``MultipleLineChart``. To compare the series with
+    each other at each date, use ``GroupedColumnChart``.
+
+    Data: The first column is the x axis, and every other column is a small chart of
+    its own, called a panel.
 
     Note: This chart uses MultipleColumnTextAnnotation and MultipleColumnRangeAnnotation
     for annotations, which extend the base annotation classes with plot-specific fields.

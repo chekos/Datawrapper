@@ -2749,6 +2749,12 @@ class TableRow(KnownSettings):
 class TableChart(BaseChart):
     """A table: the rows of your data, which readers can search, sort and page through.
 
+    Use it when readers want to look up exact values, or when each row has many
+    kinds of facts. To show a pattern at a glance, use a chart.
+
+    Data: Any columns. Each column of the data is a column of the table, and each
+    row is a row.
+
     Color number columns with ``TableColumn(heatmap=True)``, choose the colors
     with ``heatmap`` and add a ``legend``. Datawrapper's table has no
     annotations.

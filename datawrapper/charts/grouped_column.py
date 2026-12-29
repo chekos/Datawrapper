@@ -46,9 +46,12 @@ class GroupedColumnChart(
 ):
     """A grouped column chart: clusters of columns side by side.
 
-    By default each row of the data is one color in the color key and each other
-    column is one cluster; set ``transformations={"transpose": True}`` to draw one
-    cluster for each row instead.
+    Use it to compare two or three series at each of a few dates or categories. When
+    the series add up to a total, use ``StackedColumnChart``. For more series, use
+    ``MultipleColumnChart``.
+
+    Data: Each row is one color and each column after the first is one cluster. For
+    one cluster per row instead, set ``transformations={"transpose": True}``.
     """
 
     model_config = ConfigDict(

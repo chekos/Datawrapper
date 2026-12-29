@@ -58,7 +58,15 @@ class StackedBarChart(
     GroupByColumnMixin,
     BaseChart,
 ):
-    """A Pydantic model for the Datawrapper API's stacked bar chart."""
+    """A stacked bar chart: how the total of each item splits into parts, as horizontal bars.
+
+    Use it for shares or parts of a total across several items. To compare the parts
+    themselves, use ``GroupedBarChart`` or ``SplitBarChart``. For change over time,
+    use ``StackedColumnChart``.
+
+    Data: One row per bar. The first column holds the labels, and every other column
+    is one segment of the bar.
+    """
 
     model_config = ConfigDict(
         populate_by_name=True,

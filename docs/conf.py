@@ -17,6 +17,7 @@ extensions = [
     "parameter_table",
     "enum_table",
     "gallery_pages",
+    "llms_text",
 ]
 
 templates_path = ["_templates"]

@@ -37,11 +37,18 @@ class DotPlot(
     GroupByColumnMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's dot plot.
+    """A dot plot: several numbers for each item, as dots along one shared axis.
 
-    A dot plot draws one row per item with a dot for each value column. Annotations
-    use ``StoredConnectorArrowTextAnnotation`` and ``ArrowRangeAnnotation``, which place text and
-    ranges by group and row instead of by a y position.
+    Use it to compare two or more values per item when the axis need not start at
+    zero. To stress the gap between two values, use ``RangePlot``, and to stress the
+    direction of a change, ``ArrowChart``.
+
+    Data: One row per item. The first column holds the labels, and every other
+    column is a set of dots. ``label_column`` names another column of labels.
+
+    Annotations use ``StoredConnectorArrowTextAnnotation`` and
+    ``ArrowRangeAnnotation``, which place text and ranges by group and row instead of
+    by a y position.
     """
 
     model_config = ConfigDict(

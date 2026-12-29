@@ -78,7 +78,7 @@ look wider:
 - Gallery pages (`/charts/<type>`) load their examples with JavaScript, so a plain download
   holds no ids. Ask the maintainer to open the page in a browser and send the ids.
 - **A rare type may have fewer than four published examples** (the election donut has two).
-  Stop and ask the maintainer. If they approve fewer, state it openly in the class docstring,
+  Stop and ask the maintainer. If they approve fewer, state it openly in a comment above the class,
   the docs page, the changelog and the pull request, add the class to
   `GRANDFATHERED_SAMPLE_COUNTS` in `tests/unit/test_chart_class_contract.py` with the
   reason, and raise `MAX_GRANDFATHERED` for "sample counts" in `tests/unit/test_ratchets.py`
@@ -332,6 +332,13 @@ make live-strays
 
 ### 7. Docs, exports and notes
 
+- The class docstring is what AI tools read to choose a chart, so it starts the same way in
+  every class: one line that says what the chart shows (`A line chart: how ...`), a
+  paragraph that starts "Use it" and names the classes to use instead, and a paragraph that
+  starts "Data:". How the class was built goes in a comment above it.
+- Copy the first line into the list in `datawrapper/AI_GUIDE.md`.
+  `tests/unit/test_ai_guides.py` checks both.
+
 - `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`). It starts with the title
   and a one-sentence description, then "A simple example" as the first `##` section,
   "More examples" (the `gallery-strip` of the class and a link to the gallery), "The
@@ -484,6 +491,8 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 - [ ] Every setting passes the evidence rule.
 - [ ] The simple example was drawn live, the picture was viewed, and the page's
       sentences were read against it.
+- [ ] Class docstring says what the chart shows, when to use it and what data it needs, and
+      its first line is in `datawrapper/AI_GUIDE.md`.
 - [ ] Docs page with "A simple example" (first section: about 15 lines, real Iowa data
       with its source, a chart no taller than 600 pixels, runs offline), "More examples",
       "The data", "Key settings" and "Reference"; `autoclass` entry.

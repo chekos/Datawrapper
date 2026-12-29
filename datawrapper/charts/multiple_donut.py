@@ -21,7 +21,13 @@ class MultipleDonutChart(
     ColorByColumnMixin,
     BaseChart,
 ):
-    """A base class for the Datawrapper API's multiple donut chart.
+    """A multiple donut chart: how several wholes divide into the same parts, one donut each.
+
+    Use it like ``MultiplePieChart``, when a number or note belongs in the middle of
+    each ring. For more than about five parts, use ``StackedBarChart``.
+
+    Data: One row per slice. The first column holds the names of the slices, and
+    every number column after it is one donut, named by its header.
 
     A multiple donut chart draws one donut for each numeric column of the data. The
     rows are the slices, so each donut shows how one column splits into its parts.

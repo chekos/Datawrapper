@@ -90,7 +90,16 @@ class ScatterCustomLine(KnownSettings):
 
 
 class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart):
-    """A base class for the Datawrapper API's scatter plot chart."""
+    """A scatter plot: how two numbers relate, with one dot for each row.
+
+    Use it to look for a pattern between two measures, or for rows that do not fit
+    it. It is the only chart here with a number on each axis. To compare values item
+    by item, use ``DotPlot`` or ``BarChart``.
+
+    Data: One row per dot. The first number column is the x axis and the second the
+    y axis. ``x_column`` and ``y_column`` name others, and ``size_column``,
+    ``color_column``, ``shape_column`` and ``label_column`` use more columns.
+    """
 
     model_config = ConfigDict(
         populate_by_name=True,
