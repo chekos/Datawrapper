@@ -20,6 +20,51 @@ If the library has no class for a chart's type yet, you get a `BaseChart` and a
 warning. It can still be updated and published, but it has no type-specific settings.
 `dw.BaseChart(chart_type="...")` creates one the same way.
 
+## Finding charts
+
+`find_charts()` searches your charts and gives back a list of
+[`ChartInfo`](api/models.rst), newest first. Open any of them as its chart class with
+`get_chart()`:
+
+```python
+import datawrapper as dw
+
+results = dw.find_charts("election", published=True)
+for info in results:
+    print(info.chart_id, info.title, info.public_url)
+
+if results:
+    chart = results[0].get_chart()
+```
+
+The first argument is the text to look for in a chart's title, description, notes,
+byline, source and custom fields. Leave it out to list charts without searching.
+These narrow the list, and can be combined:
+
+| Argument | Charts listed |
+| --- | --- |
+| `folder_id=123` | In that folder |
+| `team_id="my-team"` | Belonging to that team |
+| `workspace="my-desk"` | In that workspace (its short name) |
+| `author_id=42` or `author_id="me"` | Made by that user, or by you |
+| `published=True` or `published=False` | Only published, or only unpublished |
+| `deleted=True` | In the trash, instead of the others |
+
+- You get up to 100 charts. Set `limit` for more or fewer, or `limit=None` for every
+  match. The library fetches as many pages as that takes.
+- Without filters you also get charts other people made, if you can open them. Use
+  `author_id="me"` for only your own.
+- `published=False` can be slow when you have many charts. Datawrapper cannot list only
+  the unpublished ones, so the library goes through all of them.
+- A chart you have just made or changed can take a few seconds to show up in a search.
+- `order_by="lastModifiedAt"` sorts by another field, and `order="ASC"` turns the order
+  around. A custom field is written `custom_` followed by its name.
+- A search result holds no settings or data. `get_chart()` asks Datawrapper for them. It
+  reads the token from `DATAWRAPPER_ACCESS_TOKEN` unless you pass it `access_token`,
+  even if you passed one to `find_charts()`.
+- To bring back a chart you found with `deleted=True`, use
+  [`restore_chart(info.chart_id)`](#deleting-and-restoring).
+
 ## Where a chart lives
 
 Besides its settings, Datawrapper keeps facts about each chart: its folder, team and
@@ -311,3 +356,4 @@ Datawrapper types the library does not model yet. See the
 | `fork_chart()` | `chart.fork()` |
 | `add_data()` | Pass `data=` to the chart, or set `chart.data` |
 | `get_chart()` | `datawrapper.get_chart()`, which returns the right chart class |
+| `get_charts()` (does not warn) | `datawrapper.find_charts()`, which returns typed results from every page |

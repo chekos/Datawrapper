@@ -11,7 +11,7 @@ try:
 except PackageNotFoundError:  # pragma: no cover
     __version__ = "unknown"
 
-from datawrapper.chart_factory import get_chart, restore_chart
+from datawrapper.chart_factory import find_charts, get_chart, restore_chart
 from datawrapper.charts import (
     Annotate,
     AreaChart,
@@ -350,6 +350,7 @@ __all__ = [
     "XRangeAnnotation",
     "YLineAnnotation",
     "YRangeAnnotation",
+    "find_charts",
     "get_chart",
     "get_country_flag",
     "restore_chart",
