@@ -195,9 +195,11 @@ class ChartDataReader:
             numbers = self._as_numbers(df[column].dropna())
             if numbers is None:
                 continue
-            if len(numbers) < len(df) and numbers.dtype == "int64":
-                # A plain integer column cannot hold an empty cell.
-                numbers = numbers.astype("Int64")
+            if len(numbers) < len(df) and pd.api.types.is_integer_dtype(numbers):
+                # Reindexing plain integers with gaps promotes them to floats,
+                # which can round large IDs. Preserve the sign and empty cells.
+                unsigned = pd.api.types.is_unsigned_integer_dtype(numbers)
+                numbers = numbers.astype("UInt64" if unsigned else "Int64")
             df[column] = numbers.reindex(df.index)
         return df
 
