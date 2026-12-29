@@ -424,8 +424,9 @@ class BaseChart(BaseModel):
     ) -> None:
         """Save a setting only when this chart uses it.
 
-        It is saved when the field was set, or when the chart already had the setting
-        on Datawrapper. Otherwise it is left out, so other charts are saved exactly as
+        It is saved when the field was set, when its value is no longer the starting one
+        (a list can be added to without being set), or when the chart already had the
+        setting on Datawrapper. Otherwise it is left out, so other charts are saved exactly as
         they were before the field existed.
 
         Args:
@@ -447,7 +448,14 @@ class BaseChart(BaseModel):
             >>> visualize
             {'headline': 'A chart'}
         """
-        if field_name in self.model_fields_set or key in visualize:
+        start = (
+            type(self).model_fields[field_name].get_default(call_default_factory=True)
+        )
+        if (
+            field_name in self.model_fields_set
+            or key in visualize
+            or getattr(self, field_name) != start
+        ):
             visualize[key] = value
 
     @staticmethod

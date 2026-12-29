@@ -92,3 +92,22 @@ def test_column_choice_is_saved_and_cleared(
 
     setattr(chart, field, None)
     assert chart.serialize_model()["metadata"]["axes"] == {"other": "C"}
+
+
+@pytest.mark.parametrize(
+    "chart_class",
+    [
+        BulletBarChart,
+        GroupedBarChart,
+        MultipleDonutChart,
+        SplitBarChart,
+        StackedBarChart,
+    ],
+)
+def test_name_added_to_a_new_charts_list_is_saved(chart_class: Any) -> None:
+    """Adding to the list in place counts as using the setting."""
+    chart = chart_class(title="t")
+    chart.highlighted_series.append("B")
+
+    visualize = chart.serialize_model()["metadata"]["visualize"]
+    assert visualize["highlighted-series"] == ["B"]
