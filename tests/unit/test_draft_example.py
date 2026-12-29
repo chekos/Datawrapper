@@ -118,6 +118,16 @@ def test_leaves_out_settings_that_change_nothing():
     assert "time=" not in draft("table/art-museums")
 
 
+def test_leaves_out_what_datawrapper_starts_with():
+    table = draft("table/nintendo-consoles")
+    place_labels = draft("symbol/asian-cities")
+
+    for setting in ("alignment_vertical=", "sortable=True", "flag_style="):
+        assert setting not in table
+    assert "mini_chart=dw.MiniColumn(" in table
+    assert "inverted=False" not in place_labels
+
+
 def test_writes_the_file_and_will_not_replace_it(tmp_path, capsys):
     path = tmp_path / "area" / "tate.py"
     assert draft_example.main(["area/tate"], examples=tmp_path) == 0
@@ -151,3 +161,20 @@ def test_a_sample_without_a_table_is_refused(capsys, tmp_path):
     assert draft_example.main(["locator/belgium"], examples=tmp_path) == 1
 
     assert "has no table" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("html", "pictures", "is_map", "expected"),
+    [
+        (["a", "a"], [b"1", b"2"], False, True),
+        (["a", "b"], [b"1", b"1"], False, True),
+        (["a", "b"], [b"1", b"2"], False, False),
+        # A map is painted on a canvas, which looks the same in the HTML every time.
+        (["a", "a"], [b"1", b"2"], True, False),
+        (["a", "b"], [b"1", b"1"], True, True),
+    ],
+)
+def test_maps_are_compared_by_their_pictures(html, pictures, is_map, expected):
+    same = compare_gallery.looks_the_same(html, pictures, is_map=is_map)
+
+    assert same is expected

@@ -25,6 +25,8 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parent.parent
 for folder in (ROOT, ROOT / "scripts"):
     if str(folder) not in sys.path:
@@ -64,6 +66,62 @@ LABELS = "visualize.color-category.categoryLabels."
 # Values that mean "not set". False is not one of them, because Datawrapper turns some
 # settings on when they are missing.
 EMPTY = (None, "", {}, [], ["", ""])
+# What Datawrapper draws when a table column or a map leaves the setting out. Its editor
+# often saves these values anyway, so having one is the same as not having it.
+STARTING_VALUES: dict[str, object] = {
+    "visualize.columns.*.alignment": "auto",
+    "visualize.columns.*.alignmentVertical": "middle",
+    "visualize.columns.*.customColor": False,
+    "visualize.columns.*.flagStyle": "1x1",
+    "visualize.columns.*.minWidth": 30.0,
+    "visualize.columns.*.replaceFlags": False,
+    "visualize.columns.*.showOnDesktop": True,
+    "visualize.columns.*.showOnMobile": True,
+    "visualize.columns.*.sortable": True,
+    "visualize.columns.*.style.bold": False,
+    "visualize.columns.*.style.italic": False,
+    "visualize.columns.*.style.underline": False,
+    "visualize.columns.*.style.fontSize": 1.0,
+    "visualize.labels.places*.inverted": False,
+    "visualize.avoid-label-overlap": True,
+    "visualize.blend-multiply": False,
+    "visualize.clusterTooltip.enabled": False,
+    "visualize.clustering.enabled": False,
+    "visualize.colorscale.interpolation": "equidistant",
+    "visualize.colorscale.palette": 0,
+    "visualize.columns.*.barNoBackground": False,
+    "visualize.columns.*.customBarColor": False,
+    "visualize.columns.*.heatmap.enabled": False,
+    "visualize.hide-empty-regions": False,
+    "visualize.hide-region-borders": False,
+    "visualize.legends.color.enabled": True,
+    "visualize.legends.color.interactive": False,
+    "visualize.legends.color.labels": "ranges",
+    "visualize.legends.color.offsetX": 0.0,
+    "visualize.legends.color.offsetY": 0.0,
+    "visualize.legends.color.orientation": "horizontal",
+    "visualize.legends.color.position": "above",
+    "visualize.legends.color.reverse": False,
+    "visualize.legends.combined.orientation": "horizontal",
+    "visualize.legends.size.offsetX": 0.0,
+    "visualize.legends.size.offsetY": 0.0,
+    "visualize.legends.size.showValues": True,
+    "visualize.legends.size.valuesSetting": "auto",
+    "visualize.map-align": "center",
+    "visualize.map-padding": 0.0,
+    "visualize.mapView": "full",
+    "visualize.min-label-zoom": 1.0,
+    "visualize.miniMap.enabled": False,
+    "visualize.outlines": False,
+    "visualize.patterns.enabled": False,
+    "visualize.responsive-symbol-size": False,
+    "visualize.search.enabled": False,
+    "visualize.symbol-color": 0.0,
+    "visualize.symbol-shape": "circle",
+    "visualize.tooltip.sticky": True,
+    "visualize.zoom-button-pos": "br",
+    "visualize.zoomable": False,
+}
 
 
 class ExampleDifferences:
@@ -96,6 +154,10 @@ class ExampleDifferences:
             {'visualize.group.text': ('Other', None)}
         """
         before, after = _settings(self.original), _settings(self.chart)
+        for settings in (before, after):
+            _drop_unused_table_parts(settings, self.chart)
+            _drop_unused_map_parts(settings)
+            _drop_switched_off_map_parts(settings)
         _put_notes_in_same_order(before, after)
         old, new = flatten(before), flatten(after)
         table, new_table = _table(self.original, before), _table(self.chart, after)
@@ -110,7 +172,7 @@ class ExampleDifferences:
                 # A label that repeats the name is what you get without one.
                 name = _plain(named[1])
                 was, now = (None if _plain(v) == name else v for v in (was, now))
-            if not _same(was, now):
+            if not _same(was, now) and not _is_starting_value(key, was, now):
                 found[key] = (old.get(key), new.get(key))
         return found | _table_differences(table, new_table)
 
@@ -173,7 +235,8 @@ def matches(setting: str, pattern: str) -> bool:
         True
     """
     parts = (re.escape(part) for part in pattern.split("*"))
-    return re.fullmatch(".*".join(parts), setting) is not None
+    # Column names can hold line breaks, which * should match too.
+    return re.fullmatch(".*".join(parts), setting, re.DOTALL) is not None
 
 
 def _settings(chart: BaseChart) -> dict[str, Any]:
@@ -262,6 +325,140 @@ def _drop_unused_parts(note: dict[str, Any]) -> None:
         note.pop("strokeType", None)
     for unused in {"x": ("y0", "y1"), "y": ("x0", "x1")}.get(note.get("type", ""), ()):
         position.pop(unused, None)
+
+
+def _drop_unused_table_parts(settings: dict[str, Any], chart: BaseChart) -> None:
+    """Take out the parts of a table's column settings that do nothing.
+
+    Settings for a column the data does not have do nothing. Neither does a width that is
+    not fixed, or the color of a line that is not drawn.
+
+    Args:
+        settings: The settings, from :func:`_settings`. Changed in place.
+        chart: The chart they came from.
+
+    Returns:
+        None.
+
+    Example:
+        >>> _drop_unused_table_parts(settings, chart)  # doctest: +SKIP
+    """
+    columns = settings.get("visualize", {}).get("columns")
+    if not isinstance(columns, dict):
+        return
+    if not settings.get("data", {}).get("transpose"):
+        names = {str(name) for name in chart.data.columns}
+        for name in columns.keys() - names:
+            del columns[name]
+    for column in columns.values():
+        if not column.get("fixedWidth"):
+            for unused in ("fixedWidth", "width", "minWidth"):
+                column.pop(unused, None)
+        if column.get("borderLeft") in (None, "none"):
+            column.pop("borderLeft", None)
+            column.pop("borderLeftColor", None)
+
+
+def _drop_unused_map_parts(settings: dict[str, Any]) -> None:
+    """Take out the parts of a map's colors and color key that do nothing.
+
+    A smooth scale has no steps, and a stepped one is not spread smoothly. The words for
+    low, medium and high only show when the key has custom labels.
+
+    Args:
+        settings: The settings, from :func:`_settings`. Changed in place.
+
+    Returns:
+        None.
+
+    Example:
+        >>> settings = {
+        ...     "visualize": {
+        ...         "colorscale": {
+        ...             "mode": "discrete",
+        ...             "interpolation": "equidistant",
+        ...             "stopCount": 5,
+        ...         }
+        ...     }
+        ... }
+        >>> _drop_unused_map_parts(settings)
+        >>> settings["visualize"]["colorscale"]
+        {'mode': 'discrete', 'stopCount': 5}
+    """
+    visualize = settings.get("visualize", {})
+    scale = visualize.get("colorscale")
+    if isinstance(scale, dict):
+        smooth = scale.get("mode", "continuous") == "continuous"
+        unused = ("stops", "stopCount", "customStops") if smooth else ("interpolation",)
+        for name in unused:
+            scale.pop(name, None)
+    legends = visualize.get("legends")
+    key = legends.get("color") if isinstance(legends, dict) else None
+    if isinstance(key, dict):
+        if key.get("labels") != "custom":
+            for name in ("labelMin", "labelCenter", "labelMax"):
+                key.pop(name, None)
+            # A scale is smooth unless it says otherwise. Saying so only makes a
+            # difference to a key with its own words.
+            if isinstance(scale, dict) and scale.get("mode") == "continuous":
+                del scale["mode"]
+        if not key.get("title"):
+            key.pop("titleEnabled", None)
+
+
+def _drop_switched_off_map_parts(settings: dict[str, Any]) -> None:
+    """Take out the details of map features that are switched off or not in use.
+
+    The editor saves every detail of a feature, such as the size of an inset map, even
+    when the map does not have one.
+
+    Args:
+        settings: The settings, from :func:`_settings`. Changed in place. Charts without
+            a base map are left alone.
+
+    Returns:
+        None.
+
+    Example:
+        >>> settings = {
+        ...     "visualize": {
+        ...         "basemap": "world-2019",
+        ...         "miniMap": {"enabled": False, "size": 120},
+        ...     }
+        ... }
+        >>> _drop_switched_off_map_parts(settings)
+        >>> settings["visualize"]["miniMap"]
+        {'enabled': False}
+    """
+    visualize = settings.get("visualize", {})
+    axes = settings.get("axes") or {}
+    if not visualize.get("basemap"):
+        return
+    legends = visualize.get("legends")
+    size_key = legends.get("size") if isinstance(legends, dict) else None
+    features = [
+        visualize.get(name)
+        for name in ("clustering", "clusterTooltip", "miniMap", "search")
+    ]
+    for part in [*features, visualize.get("symbol-stroke"), size_key]:
+        if isinstance(part, dict) and part.get("enabled") is False:
+            for name in part.keys() - {"enabled"}:
+                del part[name]
+    stripes = visualize.get("patterns")
+    if not (isinstance(stripes, dict) and stripes.get("enabled")):
+        visualize.pop("patterns", None)
+        if isinstance(legends, dict):
+            legends.pop("pattern", None)
+    if not (visualize.get("clustering") or {}).get("enabled"):
+        visualize.pop("cluster-color-aggr", None)
+    if visualize.get("mapView") != "crop":
+        visualize.pop("mapViewCropPadding", None)
+    if axes.get("area"):
+        visualize.pop("fixed-size", None)  # A column sets the size.
+    if visualize.get("symbol-shape") != "arrow":
+        for name in [key for key in visualize if key.startswith("arrow-")]:
+            del visualize[name]
+        visualize.pop("symbol-color-negative", None)
 
 
 def _keep_formats_as_text(settings: dict[str, Any]) -> dict[str, Any]:
@@ -380,6 +577,32 @@ def _same(one: object, other: object) -> bool:
     return one == other
 
 
+def _is_starting_value(setting: str, was: object, now: object) -> bool:
+    """Tell whether one chart only says what the other gets without saying it.
+
+    Args:
+        setting: The setting's full name.
+        was: The original's value, or None.
+        now: The example's value, or None.
+
+    Returns:
+        Whether one value is missing and the other is what Datawrapper starts with.
+
+    Example:
+        >>> _is_starting_value("visualize.columns.Year.sortable", True, None)
+        True
+        >>> _is_starting_value("visualize.columns.Year.sortable", False, None)
+        False
+    """
+    if (was is None) == (now is None):
+        return False
+    given = now if was is None else was
+    return any(
+        given == start and matches(setting, name)
+        for name, start in STARTING_VALUES.items()
+    )
+
+
 def _plain(value: object) -> str:
     """Write a value so that differences nobody can see are gone.
 
@@ -387,12 +610,15 @@ def _plain(value: object) -> str:
         value: A setting's value or a cell of the data.
 
     Returns:
-        The text without HTML codes, extra spaces or line breaks at the end.
+        The text without HTML codes, extra spaces or line breaks at the end. A missing
+        value is empty text.
 
     Example:
         >>> _plain("Over &gt;25&nbsp; years<br>"), _plain(2020.0)
         ('Over >25 years', '2020')
     """
+    if pd.api.types.is_scalar(value) and pd.isna(value):
+        return ""
     text = re.sub(r"\s+", " ", html.unescape(str(value)).replace("\xa0", " "))
     text = re.sub(r" ?<br ?/?> ?", "\n", text)
     text = re.sub(r" ?(<[^<>]+>) ?", r"\1", text).strip()
