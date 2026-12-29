@@ -18,8 +18,9 @@ for folder in (ROOT / "scripts", ROOT / "docs" / "_ext"):
 import gallery  # noqa: E402
 import gallery_markdown  # noqa: E402
 
-from tests.registry import CLASS_NAMES  # noqa: E402
+from tests.registry import CLASS_NAMES, ENTRIES  # noqa: E402
 
+CHART_TYPE_PICTURES = ROOT / "docs" / "chart-types"
 EXAMPLES = gallery.find_examples()
 each_example = pytest.mark.parametrize("example", EXAMPLES, ids=lambda e: e.key)
 
@@ -169,6 +170,33 @@ class TestFamilies:
         assert sorted(listed) == sorted(CLASS_NAMES)
 
 
+class TestHomePage:
+    def test_there_is_one_picture_for_each_chart_class(self):
+        pictures = {path.name for path in CHART_TYPE_PICTURES.glob("*.png")}
+
+        assert pictures == {f"{entry.stem}.png" for entry in ENTRIES}, (
+            "The home page needs exactly one picture for each chart class. Add a "
+            "missing one as docs/chart-types/<name>.png (512x320), and delete any "
+            "picture whose class no longer exists."
+        )
+
+    @pytest.mark.parametrize("entry", ENTRIES, ids=lambda e: e.stem)
+    def test_picture_is_small_and_512_by_320(self, entry):
+        picture = (CHART_TYPE_PICTURES / f"{entry.stem}.png").read_bytes()
+
+        assert picture[:8] == b"\x89PNG\r\n\x1a\n"
+        assert struct.unpack(">II", picture[16:24]) == (512, 320)
+        assert len(picture) < 120_000
+
+    def test_menu_lists_every_guide_page(self):
+        index = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
+        menus = re.findall(r"^```\{toctree\}\n(.*?)^```$", index, re.M | re.S)
+        listed = {line for menu in menus for line in menu.splitlines()}
+        pages = {f"user-guide/charts/{e.docs_page.name}" for e in ENTRIES}
+
+        assert pages - listed == set(), "Add these pages to a toctree in docs/index.md"
+
+
 class TestPages:
     @each_example
     def test_page_holds_the_code_exactly(self, example):
@@ -198,6 +226,16 @@ class TestPages:
         assert rows == 1
         assert "<td>&lt;script&gt;x&lt;/script&gt;</td>" in table
         assert "<script>" not in table
+
+    def test_an_empty_text_cell_is_left_blank(self, tmp_path):
+        data = tmp_path / "data.csv"
+        data.write_text("Name\tValue\nA\t\n\t2\n")
+        example = gallery.load_example(gallery.EXAMPLES / "table" / "art-museums.py")
+        example = dataclasses.replace(example, data_path=data)
+
+        table, _ = gallery_markdown.data_table(example)
+
+        assert "<tr><td>A</td><td></td></tr><tr><td></td><td>2</td></tr>" in table
 
     def test_original_chart_is_not_loaded_until_opened(self):
         panel = gallery_markdown.original_frame(EXAMPLES[0])

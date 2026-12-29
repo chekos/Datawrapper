@@ -15,5 +15,13 @@ fo
 januar
 nd
 
-# A misspelling in a sample chart, which its gallery example copies
+# Misspellings in sample charts, which their gallery examples copy
 carribean
+berkley
+celcius
+
+# German words, a city and an abbreviation used in gallery examples
+linke
+ons
+parlament
+parma

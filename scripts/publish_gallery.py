@@ -31,6 +31,7 @@ import dataclasses
 import json
 import sys
 import tempfile
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -141,9 +142,22 @@ def replace_chart(chart: BaseChart, chart_id: str, metadata: dict[str, object]) 
             name: data[name] for name in ("column-format", "changes") if data.get(name)
         }
     chart.chart_id = chart_id
-    # The library clears settings it knows were saved before. Tell it what was.
-    chart._saved_settings = SavedSettings(chart_id, before)
-    chart.update()
+    # Clear what the live chart has and the example does not. This is worked out here
+    # because a table object only knows what it saved itself.
+    new = chart.serialize_model()
+    gone = SavedSettings(chart_id, before).removed_from(new["metadata"], {})
+    SavedSettings.send_as_null(new["metadata"], gone)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        chart._get_client().update_chart(
+            chart_id=chart_id,
+            title=new["title"],
+            chart_type=new["type"],
+            theme=new["theme"],
+            data=chart.serialize_data(),
+            language=new["language"],
+            metadata=new["metadata"],
+        )
 
 
 def publish(
@@ -197,7 +211,10 @@ def publish(
         )
     example.thumbnail_path.parent.mkdir(parents=True, exist_ok=True)
     example.thumbnail_path.write_bytes(
-        chart.export_png(width=THUMBNAIL_WIDTH, height="auto", plain=True, zoom=1)
+        # Tables with pictures in them can take Datawrapper more than 30 seconds.
+        chart.export_png(
+            width=THUMBNAIL_WIDTH, height="auto", plain=True, zoom=1, timeout=150
+        )
     )
     return gallery.PublishedChart(chart_id, version, fingerprint, False)
 

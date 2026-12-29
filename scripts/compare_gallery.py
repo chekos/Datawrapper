@@ -301,6 +301,28 @@ def _update_scales(chart: dict[str, Any]) -> None:
         }
 
 
+def looks_the_same(html: list[str], pictures: list[bytes], *, is_map: bool) -> bool:
+    """Tell whether two drawn charts look the same.
+
+    Args:
+        html: The HTML of the original and of the example.
+        pictures: Their screenshots.
+        is_map: Whether the charts are maps. A map is painted on a canvas, so its HTML
+            says nothing about the regions and symbols, and only the picture counts.
+
+    Returns:
+        Whether they look the same. Some chart types put random values in the HTML, so
+        two charts with different HTML and the same picture are the same.
+
+    Example:
+        >>> looks_the_same(["<canvas>", "<canvas>"], [b"1", b"2"], is_map=True)
+        False
+        >>> looks_the_same(["<svg>", "<svg>"], [b"1", b"2"], is_map=False)
+        True
+    """
+    return pictures[0] == pictures[1] or (not is_map and html[0] == html[1])
+
+
 def draw(comparison: Comparison, chart: BaseChart, png_dir: Path, width: int) -> None:
     """Draw the original and the example, and say whether they look the same.
 
@@ -345,8 +367,8 @@ def draw(comparison: Comparison, chart: BaseChart, png_dir: Path, width: int) ->
         if html:
             comparison.picture = "not drawn (blank on the borrowed page)"
         return
-    # Some chart types put random values in the HTML, so an identical screenshot counts too.
-    same = html[0] == html[1] or shots[0].read_bytes() == shots[1].read_bytes()
+    is_map = bool(original["metadata"].get("visualize", {}).get("basemap"))
+    same = looks_the_same(html, [shot.read_bytes() for shot in shots], is_map=is_map)
     comparison.picture = "same" if same else "different"
     comparison.png = png_dir / f"{folder}-{stem}.html"
     comparison.png.write_text(
