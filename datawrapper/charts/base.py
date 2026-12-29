@@ -2152,41 +2152,6 @@ class BaseChart(BaseModel):
 
         return result
 
-    def _get_copy(
-        self, client: Datawrapper, chart_id: str, access_token: str | None
-    ) -> Self:
-        """Fetch a new copy of this chart and, if it is live, give it its own data.
-
-        A copy starts out with the original's settings, so a live chart served by
-        Datawrapper's servers has to be pointed at its own file.
-
-        Args:
-            client: The API client to send with.
-            chart_id: The copy.
-            access_token: Optional Datawrapper API access token.
-
-        Returns:
-            The copy.
-
-        Raises:
-            FailedRequestError: If Datawrapper cannot give the copy.
-
-        Examples:
-            >>> chart._get_copy(client, "def34", None)  # doctest: +SKIP
-        """
-        copy = self.__class__.get(chart_id=chart_id, access_token=access_token)
-        try:
-            copy._send_cdn_address(client)
-        except FailedRequestError as error:
-            # The copy exists, so it is handed back rather than lost.
-            warnings.warn(
-                f"The copy {chart_id} was made, but the address of its live data "
-                f"could not be set. Call update() on it. Error: {error}",
-                UserWarning,
-                stacklevel=3,
-            )
-        return copy
-
     def duplicate(self, access_token: str | None = None) -> Self:
         """Duplicate the chart and create a new editable copy via the Datawrapper API.
 
@@ -2219,7 +2184,8 @@ class BaseChart(BaseModel):
         if not new_chart_id or not isinstance(new_chart_id, str):
             raise ValueError(f"Invalid chart ID received from API: {new_chart_id}")
 
-        return self._get_copy(client, new_chart_id, access_token)
+        # Fetch the full chart data using the class's get method
+        return self.__class__.get(chart_id=new_chart_id, access_token=access_token)
 
     def fork(self, access_token: str | None = None) -> Self:
         """Fork the chart and create an editable copy via the Datawrapper API.
@@ -2253,7 +2219,8 @@ class BaseChart(BaseModel):
         if not new_chart_id or not isinstance(new_chart_id, str):
             raise ValueError(f"Invalid chart ID received from API: {new_chart_id}")
 
-        return self._get_copy(client, new_chart_id, access_token)
+        # Fetch the full chart data using the class's get method
+        return self.__class__.get(chart_id=new_chart_id, access_token=access_token)
 
     # The legacy client returns list[dict[str, Any]], so this matches it.
     def get_display_urls(self, access_token: str | None = None) -> list[dict[str, Any]]:

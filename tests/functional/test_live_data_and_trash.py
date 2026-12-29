@@ -209,10 +209,10 @@ def test_methods_need_a_chart_id(method: str) -> None:
 
 
 @pytest.mark.parametrize("copy_method", ["duplicate", "fork"])
-def test_copy_of_a_cdn_chart_gets_its_own_address(
+def test_copying_a_live_chart_changes_nothing_on_the_copy(
     api: MagicMock, copy_method: str
 ) -> None:
-    """The copy does not keep reading the original's file."""
+    """Datawrapper gives a copy its own data address, so none is sent."""
     chart = get_live(api, cdn=True)
     api.post.return_value = {"id": "def34"}
     api.get.side_effect = [saved_chart(True), LineChart.deserialize_data("a\n1")]
@@ -220,23 +220,11 @@ def test_copy_of_a_cdn_chart_gets_its_own_address(
     copy = getattr(chart, copy_method)(access_token="token")
 
     assert copy.chart_id == "def34"
-    api.patch.assert_called_once_with(
-        f"{CHARTS}/def34",
-        data={"externalData": "https://static.dwcdn.net/data/def34.csv"},
+    assert (
+        copy.serialize_model()["externalData"]
+        == "https://static.dwcdn.net/data/def34.csv"
     )
-
-
-def test_copy_is_returned_when_its_address_cannot_be_set(api: MagicMock) -> None:
-    """The copy exists, so it is not lost to the error."""
-    chart = get_live(api, cdn=True)
-    api.post.return_value = {"id": "def34"}
-    api.get.side_effect = [saved_chart(True), LineChart.deserialize_data("a\n1")]
-    api.patch.side_effect = FailedRequestError(Mock(status_code=500, text="no"))
-
-    with pytest.warns(UserWarning, match="def34"):
-        copy = chart.duplicate(access_token="token")
-
-    assert copy.chart_id == "def34"
+    assert api.patch.call_args_list == []
 
 
 def test_unpublish(api: MagicMock) -> None:

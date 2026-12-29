@@ -91,8 +91,15 @@ The library sends everything Datawrapper needs, which is described in its
 [guide to external data](https://www.datawrapper.de/developer/connecting-to-external-data-sources).
 
 - By default readers get the data through Datawrapper's servers, which can handle many
-  more readers than most websites. To have the chart read your address directly, add
-  `transformations={"use_datawrapper_cdn": False}`.
+  more readers than most websites. After you publish, Datawrapper reads your file every
+  minute for the first day, then every hour. **It stops after 30 days.** Publish again to
+  start over.
+- To have the chart read your address directly, add
+  `transformations={"use_datawrapper_cdn": False}`. The address must start with `https`,
+  and its server must let other websites read the file (called CORS). Datawrapper's
+  [guide to live updates](https://www.datawrapper.de/docs/live-updating-options)
+  explains both choices.
+- Publishing also reads the file, so you do not need `refresh_data()` first.
 - When Datawrapper's servers are used, `create()` sends a second small request, because
   the address of the served file contains the new chart's ID. If that request fails, the
   chart already exists and `chart.chart_id` is set. Call `chart.update()` to send it again.
