@@ -15,6 +15,7 @@ from .enums import (
     ScatterSize,
 )
 from .models import ColorByColumnMixin
+from .models.colors import ColorValue, read_color
 from .models.mixins import StoredConnectorAnnotationsMixin
 from .models.settings import (
     InitData,
@@ -269,10 +270,10 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     )
 
     #: The color of the outline stroke
-    color_outline: str = Field(
+    color_outline: ColorValue = Field(
         default="#fff",
         alias="color-outline",
-        description="The color of the outline stroke",
+        description="The color of the outline stroke (palette index or hex string)",
     )
 
     #: Whether to stack the color key above the size legend
@@ -304,7 +305,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     )
 
     #: A mapping of layer names to colors
-    color_category: dict[str, str] = Field(
+    color_category: dict[str, str | int] = Field(
         default_factory=dict,
         alias="color-category",
         description="A mapping of layer names to colors",
@@ -988,7 +989,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
                 "base_color": base_color,
                 "opacity": visualize.get_float("opacity"),
                 "outlines": visualize.get_bool("outlines"),
-                "color_outline": visualize.get_str("color-outline"),
+                "color_outline": read_color(visualize, "color-outline"),
                 "show_color_key": visualize.get_bool("show-color-key"),
                 "stack_color_legend": visualize.get_bool("stack-color-legend"),
                 "hover_highlight": visualize.get_bool("hover-highlight"),

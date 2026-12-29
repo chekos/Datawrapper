@@ -186,7 +186,7 @@ class ArrowChart(
     )
 
     #: A mapping of layer names to colors
-    color_category: dict[str, str] = Field(
+    color_category: dict[str, str | int] = Field(
         default_factory=dict,
         alias="color-category",
         description="A mapping of layer names to colors",
@@ -220,7 +220,7 @@ class ArrowChart(
     )
 
     #: How to sort the ranges
-    sort_by: Literal["end", "start", "difference", "change"] = Field(
+    sort_by: Literal["end", "start", "diff", "change"] = Field(
         default="start",
         alias="sort-by",
         description="How to sort the ranges",
@@ -280,7 +280,7 @@ class ArrowChart(
     )
 
     #: On which side the labels are aligned
-    label_alignment: Literal["left", "right"] = Field(
+    label_alignment: Literal["left", "right", "direct"] = Field(
         default="left",
         alias="label-alignment",
         description="On which side the labels are aligned",
@@ -571,7 +571,10 @@ class ArrowChart(
         )
 
         # Sorting & ordering
-        init_data["sort_by"] = sort_range.get_str("by", "start")
+        # Earlier versions of this library saved "difference", which Datawrapper does
+        # not know and draws as "start"
+        sort_by = sort_range.get_str("by", "start")
+        init_data["sort_by"] = "start" if sort_by == "difference" else sort_by
         init_data["sort_ranges"] = sort_range.get_bool("enabled", False)
 
         # Parse color-category using utility

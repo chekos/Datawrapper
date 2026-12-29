@@ -55,8 +55,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `MapPlaceLabel` takes `custom`, whether you added the label yourself, which has no visible
   effect (#936).
 
+- `WaterfallChart` takes `value_labels_format` and `difference_labels_format`, the number formats
+  of its labels, and `MultipleLineChart` takes `sort_column`, the column whose values sort the
+  panels when the data has one row per point (#1014).
+- More values Datawrapper allows (#1014): `label_alignment="direct"` on `ArrowChart`,
+  `sort_by="change"` on `RangePlot`, `value_label_alignment="diverging"` on bar, split bar and
+  grouped bar charts, a size legend title on the right of a symbol map, and a `LocatorMap` style
+  from your own theme.
+
 ### Fixed
 
+- A color can be a number from the theme's palette wherever Datawrapper allows one (#1014). Before,
+  a chart with one in `color_category` or on an overlay did not load, and saving a loaded chart
+  lost one in `negative_color` or in the outline color of a scatter plot.
+- `ArrowChart(sort_by="diff")` sorts by the difference (#1014). Before, the choice was called
+  `"difference"`, which Datawrapper does not know, so it sorted by the start value. Use `"diff"`
+  instead. A saved chart with the old word loads as `"start"`, so it looks the same.
 - Tables: changing the legend of an older table no longer hides its title. Datawrapper shows the
   title when the table does not say whether to, but the library turned it off.
 - Reading and updating a table or map keeps unsigned 64-bit IDs intact when the

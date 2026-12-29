@@ -63,7 +63,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `independent_y_scales` | Give every panel its own y axis scale. `independent_y_scales_rounded` rounds them to tidy numbers. `independent_y_scales_extend_to_zero` extends every scale to include zero (written only when you set it). | `False` |
 | `color_panel_titles` | Color the panel titles like the lines. | `False` |
 | `panel_sort_indexes` | The position of each panel, by column name. | none |
-| `sort` | Sort the panels. `sort_by` picks how, and `sort_reverse` flips the order. | `False` |
+| `sort` | Sort the panels. `sort_by` picks how, and `sort_reverse` flips the order. If your data has one row per point, `sort_column` names the column whose values are used. | `False` |
 | `interpolation` | How the lines are drawn between points: `"linear"`, `"step"`, `"monotone-x"` and others. | `"linear"` |
 | `symbols` | Symbols on the lines, as a `MultipleLineSymbols` object (`enabled`, `on`, `shape`, `size`, `style`, `opacity`). | off |
 | `area_fill` | The fill under the lines, as a `MultipleLineAreaFill` object. Use `to` to fill up to another column. | off |

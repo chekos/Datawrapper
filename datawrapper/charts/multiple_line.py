@@ -428,6 +428,16 @@ class MultipleLineChart(
         description="How to sort the panels",
     )
 
+    #: The column whose values sort the panels, when the data has one row per point
+    sort_column: str | None = Field(
+        default=None,
+        alias="sort-column",
+        description=(
+            "The column whose values sort the panels. Only used when the data has one "
+            'row per point (dataset_type="grouped"). Not saved unless set.'
+        ),
+    )
+
     #: How the data columns are read: one column per line ("wide") or detected ("auto")
     dataset_type: str | None = Field(
         default=None,
@@ -665,6 +675,7 @@ class MultipleLineChart(
                 "enabled": self.sort,
                 "reverse": self.sort_reverse,
                 "by": self.sort_by,
+                **({} if self.sort_column is None else {"series": self.sort_column}),
             },
             "panels": {panel.column: panel.serialize_model() for panel in self.panels},
             # Horizontal and vertical axis (from mixins)
@@ -818,6 +829,7 @@ class MultipleLineChart(
         init_data["sort"] = sort.get_bool("enabled", False)
         init_data["sort_reverse"] = sort.get_bool("reverse", False)
         init_data["sort_by"] = sort.get_str("by", "end")
+        init_data["sort_column"] = sort.get_str("series")
 
         # The field validator accepts the API's keyed dict shape
         init_data["panels"] = visualize.get("panels") or {}

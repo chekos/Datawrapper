@@ -22,11 +22,12 @@ class NegativeColor(BaseSerializer):
     """
 
     @staticmethod
-    def serialize(color: str | None) -> JsonObject:
-        """Convert optional color string to API nested object format.
+    def serialize(color: str | int | None) -> JsonObject:
+        """Convert an optional color to API nested object format.
 
         Args:
-            color: The color value (None for disabled, color string for enabled)
+            color: The color, as text or a number from the theme's palette. None turns
+                it off.
 
         Returns:
             Dictionary with "enabled" and "value" keys for the API
@@ -34,27 +35,31 @@ class NegativeColor(BaseSerializer):
         Example:
             >>> NegativeColor.serialize("#FF0000")
             {'value': '#FF0000', 'enabled': True}
+            >>> NegativeColor.serialize(0)
+            {'value': 0, 'enabled': True}
             >>> NegativeColor.serialize(None)
             {'value': '', 'enabled': False}
         """
         return {
-            "value": color if color else "",
+            "value": "" if color is None else color,
             "enabled": color is not None,
         }
 
     @staticmethod
-    def deserialize(api_obj: JsonValue) -> str | None:
-        """Convert API nested object format to optional color string.
+    def deserialize(api_obj: JsonValue) -> str | int | None:
+        """Convert API nested object format to an optional color.
 
         Args:
             api_obj: The API object with "enabled" and "value" keys, or None
 
         Returns:
-            Color string if enabled, None if disabled
+            The color if enabled, None if disabled
 
         Example:
             >>> NegativeColor.deserialize({"enabled": True, "value": "#FF0000"})
             '#FF0000'
+            >>> NegativeColor.deserialize({"enabled": True, "value": 3})
+            3
             >>> print(NegativeColor.deserialize({"enabled": False, "value": "#E31A1C"}))
             None
             >>> print(NegativeColor.deserialize(None))
@@ -66,7 +71,11 @@ class NegativeColor(BaseSerializer):
         enabled = api_obj.get("enabled", False)
         color_value = api_obj.get("value", "")
 
-        # Ignore a color that is not text, which can only be bad API data
-        if not enabled or not isinstance(color_value, str):
+        # Ignore anything that is not text or a number, which can only be bad API data
+        if (
+            not enabled
+            or isinstance(color_value, bool)
+            or not isinstance(color_value, str | int)
+        ):
             return None
         return color_value

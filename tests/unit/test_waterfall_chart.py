@@ -79,8 +79,8 @@ def test_groups_column_goes_to_axes_and_keeps_other_axes() -> None:
 
 
 def test_a_wrong_kind_of_value_is_ignored() -> None:
-    """A number where text goes leaves the field unset instead of raising."""
-    api = {"metadata": {"visualize": {"colorTotal": 5, "subtotals": "yes"}}}
+    """A list where a color goes leaves the field unset instead of raising."""
+    api = {"metadata": {"visualize": {"colorTotal": ["red"], "subtotals": "yes"}}}
     init = WaterfallChart.deserialize_model(api)
     assert "color_total" not in init
     assert "subtotals" not in init

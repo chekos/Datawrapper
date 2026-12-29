@@ -229,7 +229,7 @@ class BulletBarChart(
     )
 
     #: A mapping of layer names to colors
-    color_category: dict[str, str] = Field(
+    color_category: dict[str, str | int] = Field(
         default_factory=dict,
         alias="color-category",
         description="A mapping of layer names to colors",

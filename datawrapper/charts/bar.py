@@ -79,7 +79,10 @@ class BarOverlay(BaseModel):
     )
 
     #: The color of the overlay
-    color: str = Field(default="#4682b4", description="The color of the overlay")
+    color: str | int = Field(
+        default="#4682b4",
+        description="The color of the overlay (palette index or hex string)",
+    )
 
     #: The opacity of the overlay
     opacity: float = Field(default=0.6, description="The opacity of the overlay")
@@ -380,7 +383,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
     )
 
     #: A mapping of layer names to colors
-    color_category: dict[str, str] = Field(
+    color_category: dict[str, str | int] = Field(
         default_factory=dict,
         alias="color-category",
         description="A mapping of layer names to colors",

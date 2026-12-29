@@ -413,3 +413,63 @@ class TestDeprecatedSettings:
         }
         report = checker.check(schema)
         assert [r.key for r in report.results] == []
+
+
+class TestEveryValue:
+    def problems(self, chart_class, type_id, **settings):
+        checker = drift.DriftChecker(chart_class, type_id)
+        return checker.check(schema_with(**settings)).bad_values
+
+    def test_each_word_type_and_switch_is_tried(self):
+        spec = {
+            "properties": {
+                "by": {"enum": ["a", "b"]},
+                "on": {"type": "boolean"},
+                "color": {
+                    "anyOf": [{"type": "string"}, {"type": "number"}, {"type": "null"}]
+                },
+            }
+        }
+        assert list(drift.every_value(spec)) == [
+            (("by",), "a"),
+            (("by",), "b"),
+            (("on",), True),
+            (("on",), False),
+            (("color",), drift.PROBE_TEXT),
+            (("color",), 1),
+        ]
+
+    def test_a_refused_value_is_reported_even_when_the_first_one_works(self):
+        spec = {"enum": ["auto", "off", "sideways"], "default": "auto"}
+        assert self.problems(
+            ColumnChart, "column-chart", **{"rotate-labels": spec}
+        ) == ['rotate-labels "sideways": refused (ValidationError)']
+
+    def test_a_dropped_value_is_reported(self):
+        spec = {"enum": ["a"]}
+        assert self.problems(BarChart, "d3-bars", **{"brand-new": spec}) == [
+            'brand-new "a": dropped'
+        ]
+
+    def test_a_setting_left_out_when_it_is_off_is_fine(self):
+        spec = {"type": "boolean"}
+        assert self.problems(BarChart, "d3-bars", **{"brand-new": spec}) == [
+            "brand-new true: dropped"
+        ]
+
+    def test_a_decision_that_is_not_needed_is_out_of_date(self, monkeypatch):
+        monkeypatch.setattr(
+            drift, "DECIDED", {("BarChart", "gone"): "x", ("BarChart", "new"): "y"}
+        )
+        checker = drift.DriftChecker(BarChart, "d3-bars")
+        report = checker.check(schema_with(new={"type": "boolean"}))
+        assert report.out_of_date == ["gone"]
+
+    def test_fail_on_missing_covers_values(self, tmp_path, capsys):
+        path = tmp_path / "schema.json"
+        spec = {"enum": ["auto", "off", "sideways"], "default": "auto"}
+        path.write_text(
+            json.dumps({"column-chart": schema_with(**{"rotate-labels": spec})})
+        )
+        assert drift.main(["--schema", str(path), "--fail-on-missing"]) == 1
+        assert 'value rotate-labels "sideways": refused' in capsys.readouterr().out

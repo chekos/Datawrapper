@@ -30,6 +30,7 @@ from .models import (
     GridDisplayMixin,
     GridFormatMixin,
 )
+from .models.colors import ColorValue, read_color
 from .models.settings import (
     InitData,
     JsonValue,
@@ -451,7 +452,7 @@ class Line(BaseModel):
     #: The line color. This is a convenience interface for LineChart.color_category.
     #: During LineChart serialization, each Line.color value is merged into the
     #: chart-level color_category mapping using the line's column name.
-    color: str | None = Field(
+    color: ColorValue | None = Field(
         default=None,
         description=(
             "The line color (hex string or Datawrapper-supported color value). "
@@ -600,7 +601,7 @@ class Line(BaseModel):
                 {
                     "title": config.get_str("title"),
                     "interpolation": config.get_str("interpolation"),
-                    "color": config.get_str("color"),
+                    "color": read_color(config, "color"),
                     "color_key": config.get_bool("colorKey"),
                     "direct_label": config.get_bool("directLabel"),
                     "outline": config.get_bool("bgStroke"),
@@ -728,7 +729,7 @@ class LineChart(
     )
 
     #: A mapping of layer names to colors
-    color_category: dict[str, str] = Field(
+    color_category: dict[str, str | int] = Field(
         default_factory=dict,
         alias="color-category",
         description="A mapping of layer names to colors",
@@ -854,21 +855,21 @@ class LineChart(
             for line_obj in self.lines
         ]
 
-    def _color_category_from_lines(self, lines: list[Line]) -> dict[str, str]:
+    def _color_category_from_lines(self, lines: list[Line]) -> dict[str, str | int]:
         """Return color-category entries declared on individual Line objects.
 
         Line.color is a convenience interface for the chart-level
         color_category mapping. It intentionally does not replace or serialize
         inside Datawrapper's per-line config object.
         """
-        line_colors: dict[str, str] = {}
+        line_colors: dict[str, str | int] = {}
         for line_config in lines:
             if line_config.color is not None:
                 line_colors[line_config.column] = line_config.color
 
         return line_colors
 
-    def _merged_color_category(self, lines: list[Line]) -> dict[str, str]:
+    def _merged_color_category(self, lines: list[Line]) -> dict[str, str | int]:
         """Merge legacy color_category with Line.color convenience values.
 
         Explicit color_category values remain fully supported. When a line-level
