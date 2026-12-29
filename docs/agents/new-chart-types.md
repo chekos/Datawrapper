@@ -4,7 +4,7 @@ This page is the one place that says how to add a Datawrapper chart type as a ne
 chart class, or give an existing class new settings. It is written for people and for
 AI assistants. An assistant can load it through the `new-chart-type` skill in
 `.claude/skills/` (if your checkout has it). The details of each check live in
-[Design notes](design-notes.md) and `tests/README.md`; this page puts them in order.
+[Design notes](design-notes.md), [live checks](live-checks.md) and `tests/README.md`; this page puts them in order.
 
 The aim is that a new class is built from real charts, saves what Datawrapper itself
 saves, draws what Datawrapper draws, and cannot skip any check without a test failing.
@@ -216,7 +216,7 @@ the baseline every chart class now meets: a new class adds none. Use exact types
 can. Type settings dictionaries as `JsonObject` (a dictionary of JSON values, from
 `datawrapper.charts.base`), read them with `SettingsReader` in `deserialize_model`, and
 write them through `writable_section`. Return `JsonObject` from `serialize_model()` and `InitData` from `deserialize_model()`. Do not write `dict[str, Any]`, and do not make an
-alias of it: a test fails on both. "Typed settings" in `docs/user-guide/design-notes.md`
+alias of it: a test fails on both. "Typed settings" in `docs/agents/design-notes.md`
 has a short example.
 
 #### Does the type size its own height?

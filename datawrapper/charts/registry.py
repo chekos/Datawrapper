@@ -2,7 +2,7 @@
 
 ``get_chart`` reads this list to pick a class for a chart it fetches. The test
 suite reads it too, so a class added here is automatically held to every
-guardrail described in ``docs/user-guide/design-notes.md``.
+guardrail described in ``docs/agents/design-notes.md``.
 """
 
 from __future__ import annotations

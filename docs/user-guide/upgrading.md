@@ -519,7 +519,7 @@ chart = dw.MultipleColumnChart(title="...", data=data, y_grid_labels="outside")
 ## For people who add chart types
 
 If you work on the library itself, adding a chart type now has a written procedure and
-automatic checks. Start with [Adding a chart type](new-chart-types.md); the
+automatic checks. Start with Adding a chart type (`docs/agents/new-chart-types.md`); the
 `new-chart-type` skill in `.claude/skills/new-chart-type/SKILL.md` is the short version
 for AI assistants. In short:
 
