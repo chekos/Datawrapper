@@ -21,8 +21,11 @@ caption: Getting started
 ---
 user-guide/quickstart.md
 user-guide/chart-operations.md
+user-guide/data-and-formats.md
+user-guide/annotations.md
 user-guide/exporting.md
 user-guide/account-and-organization.md
+user-guide/troubleshooting.md
 user-guide/ai-tools.md
 user-guide/upgrading.md
 ```

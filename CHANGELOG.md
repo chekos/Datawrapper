@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Three new guides in the documentation: preparing and formatting data, notes and highlights on
+  charts, and what to do when something goes wrong (#1027).
 - Every chart class now says what the chart shows, when to use another one and how to lay out the
   data, which helps people and AI tools choose. A guide for AI tools comes with the package as
   `datawrapper/AI_GUIDE.md`, and the documentation has an `llms.txt` index with plain text copies
