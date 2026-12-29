@@ -4,53 +4,46 @@ A bar chart compares one number across a set of categories with horizontal bars.
 
 ## A simple example
 
-The block below compares visits to four library branches. Each row is one bar: a label and a length. The detailed example and "Key settings" below show what else you can change.
+This chart shows the population of Iowa's five largest counties, where each row of data is one bar: a label and a length.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "County": ["Polk", "Linn", "Scott", "Johnson", "Black Hawk"],
+        "Population": [516185, 231762, 175601, 160080, 132348],
+    }
+)
+
 chart = dw.BarChart(
-    title="Library visits last year",
-    data=pd.DataFrame(
-        {
-            "Branch": ["Central", "Riverside", "Hilltop", "Eastgate"],
-            "Visits": [52000, 31000, 18000, 24000],
-        }
-    ),
-    sort_bars=True,
+    title="Iowa's five largest counties",
+    intro="Population, 2024",
+    source_name="U.S. Census Bureau",
+    data=df,
 )
 chart.create()
 ```
 
 The chart this code makes:
 
-<iframe title="Library visits last year" aria-label="Bar Chart" id="datawrapper-chart-UrnUV" src="https://datawrapper.dwcdn.net/UrnUV/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Iowa's five largest counties" aria-label="Bar Chart" id="datawrapper-chart-UrnUV" src="https://datawrapper.dwcdn.net/UrnUV/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-This example recreates [a bar chart published by Datawrapper](https://datawrapper.dwcdn.net/o7hof/) that ranks countries by happiness score. It colors the bars by continent, shows a color key and adds a bar overlay with a diagonal stripe pattern for the 95% confidence interval.
+The gallery has more bar charts, each with its code.
 
-```{gallery-example} bar/happiness-scores
+```{gallery-strip} BarChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per bar. By default the first column holds the labels and the first column of numbers holds the bar lengths, and any further columns are ignored. To use other columns, name them with `label_column` and `bar_column`.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.BarChart(
-    title="Share by country",
-    data=pd.DataFrame(
-        {"Country": ["A", "B", "C"], "Share": [10, 20, 30], "Change": [3, 1, 2]}
-    ),
-    bar_column="Change",
-    sort_bars=True,
-)
-```
+In the example above, `County` comes first, so it labels the bars, and `Population` is the first column of numbers, so it sets their lengths.
 
 ## Key settings
 
@@ -74,6 +67,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `category_order` | The order of the categories in the color key, as a list of names. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.BarChart

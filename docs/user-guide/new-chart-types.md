@@ -329,15 +329,24 @@ make live-strays
 
 - `docs/user-guide/charts/<name>-charts.md` (or `-plots.md`). It starts with the title
   and a one-sentence description, then "A simple example" as the first `##` section,
-  then your detailed example (under "A detailed example"), "The data", "Key settings"
-  and "Reference". Copy a neighbor. Examples run with `make docs-examples`.
+  "More examples" (the `gallery-strip` of the class and a link to the gallery), "The
+  data", "Key settings" and "Reference". Longer examples go in the gallery, not on the
+  page. Older pages are being moved to this layout, so copy `bar-charts.md`. Examples
+  run with `make docs-examples`.
 - The simple example is one `python` block of about 15 lines (the check fails above 20)
   with `import pandas as pd` and `import datawrapper as dw`, a few rows of data written
-  inline as a DataFrame (no download, no `read_csv`, no files), the chart built with a
-  title, the data and at most one or two telling settings, and `chart.create()` at the
-  end. Put one plain sentence under the heading saying what it shows. Pick a tiny story
-  of its own, not the one in the detailed example. The docs checker must run it, not
-  skip it.
+  inline (no download, no `read_csv`, no files) as a DataFrame named `df`, then the
+  chart built with a title, a `source_name`, the data and at most one or two telling
+  settings, and `chart.create()` at the end. Put one plain sentence under the heading
+  saying what it shows. The docs checker must run it, not skip it.
+- The data is a real, public figure about Iowa (never made-up numbers), and
+  `source_name` names where it came from.
+- Keep the chart short: it may be at most 600 pixels tall at the width
+  `scripts/make_example_chart.py` draws it, and the tool checks this. About five rows is
+  typical. A chart whose height does not grow with its rows (such as a map or a scatter
+  plot), or a table with pagination, may use all 99 counties. There is no row maximum.
+- Do not put bare month names in the first column, because Datawrapper reads them as
+  dates in the current year. If you need months, set a date format.
 - By convention (not a test, because it needs the maintainer's Datawrapper account and
   credits), the simple example has a real published chart embedded right under its code
   block, after the sentence "The chart this code makes:". Make it from the very code
@@ -346,15 +355,15 @@ make live-strays
   resulting `chart` (the docs code itself stops at `chart.create()`), saves a PNG so you
   can check the chart is sensible, and prints `chart.get_iframe_code()` in the fixed form
   and in the responsive iframe-plus-script form the pages use. Paste the responsive form
-  onto the page in the same style as the detailed examples. Keep these charts in the
+  onto the page in the same style as the other pages. Keep these charts in the
   account (no "safe to delete" titles, no deleting) and make one per page, reusing it
   (`--reuse-id`) if you have to fix the example. For a new chart type, ask the maintainer
   to run it or to provide credits.
-- **Look at the picture and read the page against it.** Render the simple and the detailed
-  example live (`make live-example LIVE_ARGS="<page>"` runs the simple block, publishes it,
-  saves the PNG and prints the id, address and embed code; add `--detailed` for the detailed
-  example as a throwaway chart that is deleted; `--reuse-id ID` updates a chart you already
-  made), look at the PNG, and read every sentence on the page against the
+- **Look at the picture and read the page against it.** Render the simple example live
+  (`make live-example LIVE_ARGS="<page>"` runs the block, publishes it, saves the PNG and
+  prints the id, address and embed code; `--reuse-id ID` updates a chart you already
+  made; `--detailed` is only for older pages that still have a detailed example), look at
+  the PNG, and read every sentence on the page against the
   picture. A page can describe the data backwards and still pass every test: the first
   grouped column page said the rows were the clusters, when rows are the colored bars by
   default and the columns are the clusters (the data step's `transpose` flips it). Only the
@@ -416,11 +425,11 @@ The contract checks (`tests/unit/test_chart_class_contract.py`) and limits
 - [ ] Defaults parity passes; every `KNOWN_DIFFERENCES` entry has a plain reason and a
       live check behind it.
 - [ ] Every setting passes the evidence rule.
-- [ ] The simple and detailed examples were drawn live, the picture was viewed, and the
-      page's sentences were read against it.
-- [ ] Docs page with "A simple example" (first section: about 15 lines, a few rows of
-      data written inline, runs offline), "The data", "Key settings" and "Reference";
-      `autoclass` entry.
+- [ ] The simple example was drawn live, the picture was viewed, and the page's
+      sentences were read against it.
+- [ ] Docs page with "A simple example" (first section: about 15 lines, real Iowa data
+      with its source, a chart no taller than 600 pixels, runs offline), "More examples",
+      "The data", "Key settings" and "Reference"; `autoclass` entry.
 - [ ] `tests/type_checking/test_type_rules.py` covers the class; the number of `Any`
       type hints in `datawrapper/charts` did not go up (the pinned count is the baseline; see the limit above).
 - [ ] Doctests pass, and the module is in `tests/doctest_modules.txt` if it has `>>>`.
