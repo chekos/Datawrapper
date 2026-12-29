@@ -22,8 +22,9 @@ How blocks are treated:
 * A block that reaches its first web request (``chart.create()``, ``export_png()``
   and so on) counts as ``ran``: everything before that point worked. It is
   counted separately as "reached the network".
-* Data read from this repository's sample files on GitHub is read from the local
-  checkout instead.
+* Data read from this repository's sample files on GitHub, with ``pd.read_csv`` or
+  ``requests.get``, is read from the local checkout instead. No other address is
+  answered.
 * A block can be skipped by putting ``<!-- skip-example: the reason -->`` on the
   line just above its opening fence. The comment is invisible on the docs site.
   Every skip is listed with its reason. Skips are for blocks that cannot run
@@ -161,6 +162,41 @@ def _blocked(*args: object, **kwargs: object) -> None:
     raise NetworkBlockedError("network is blocked while checking docs examples")
 
 
+def _get_sample(url: str, *args: object, **kwargs: object) -> object:
+    """Stand in for ``requests.get``: answer for sample files, block the rest.
+
+    Args:
+        url: The address. Only files under ``tests/samples`` on this repository's
+            ``main`` branch are answered, from the local checkout.
+        *args: Ignored.
+        **kwargs: Ignored.
+
+    Returns:
+        A response that holds the local file.
+
+    Raises:
+        NetworkBlockedError: For any other address.
+
+    Example:
+        >>> _get_sample(
+        ...     "https://raw.githubusercontent.com/chekos/Datawrapper/main/"
+        ...     "tests/samples/manifest.json"
+        ... ).status_code
+        200
+    """
+    import requests
+
+    samples = ROOT / "tests" / "samples"
+    path = (ROOT / SAMPLE_URL.sub("", url)).resolve()
+    if not SAMPLE_URL.match(url) or not path.is_relative_to(samples):
+        _blocked()
+    response = requests.Response()
+    response.url = url
+    response.status_code = 200 if path.is_file() else 404
+    response._content = path.read_bytes() if path.is_file() else b""
+    return response
+
+
 @contextmanager
 def network_blocked() -> Iterator[None]:
     """Block web requests, and read this repository's sample URLs locally.
@@ -191,6 +227,7 @@ def network_blocked() -> Iterator[None]:
     with (
         mock.patch("requests.sessions.Session.request", _blocked),
         mock.patch("requests.api.request", _blocked),
+        mock.patch("requests.get", _get_sample),
         mock.patch.object(urllib.request, "urlopen", _blocked),
         mock.patch.object(socket.socket, "connect", _blocked),
         mock.patch.object(pd, "read_csv", read_csv),

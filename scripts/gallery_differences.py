@@ -32,6 +32,12 @@ for folder in (ROOT, ROOT / "scripts"):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 
+from gallery_markers import (  # noqa: E402
+    drop_unused_map_settings,
+    marker_differences,
+)
+
+from datawrapper.charts import LocatorMap  # noqa: E402
 from datawrapper.charts.base import BaseChart  # noqa: E402
 from datawrapper.charts.models.computed_columns import ComputedColumn  # noqa: E402
 from tests.utils.roundtrip import (  # noqa: E402
@@ -163,9 +169,16 @@ class ExampleDifferences:
             _drop_unused_table_parts(settings, self.chart)
             _drop_unused_map_parts(settings)
             _drop_switched_off_map_parts(settings)
+            if isinstance(self.chart, LocatorMap):
+                drop_unused_map_settings(settings["visualize"])
         _put_notes_in_same_order(before, after)
         old, new = flatten(before), flatten(after)
-        table, new_table = _table(self.original, before), _table(self.chart, after)
+        is_locator = isinstance(self.chart, LocatorMap)
+        table, new_table = (
+            # A locator map has markers instead of a table.
+            [] if is_locator else _table(chart, settings)
+            for chart, settings in ((self.original, before), (self.chart, after))
+        )
         in_data = {_plain(cell) for row in [*table, *new_table] for cell in row}
         for settings in (before, after):
             in_data |= settings["describe"].get("computed-columns", {}).keys()
@@ -181,6 +194,14 @@ class ExampleDifferences:
                 was, now = (None if _plain(v) == name else v for v in (was, now))
             if not _same(was, now) and not _is_starting_value(key, was, now):
                 found[key] = (old.get(key), new.get(key))
+        if is_locator:
+            inset = after["visualize"].get("miniMap") or {}
+            if inset.get("opt") == "boundary" and self.chart._outline() is None:
+                # Datawrapper leaves out the whole inset, and says nothing.
+                found["visualize.miniMap.outline"] = ("a shape", None)
+            return found | marker_differences(
+                str(self.original.serialize_data()), str(self.chart.serialize_data())
+            )
         return found | _table_differences(table, new_table)
 
     def explain(

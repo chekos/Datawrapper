@@ -201,7 +201,7 @@ class GalleryExample:
         differs: How it differs from the original, or an empty string.
         code: The Python without the docstring.
         chart: The chart class entry for the folder.
-        data_path: The sample's CSV file.
+        data_path: The sample's CSV file, or a locator map's marker file.
         thumbnail_path: The small picture used on cards.
         published: The live chart, or ``None`` if it has not been published.
 
@@ -351,6 +351,7 @@ def load_example(
         raise GalleryError(f"{path}: {error}") from None
     lines = source.splitlines(keepends=True)
     code = "".join(lines[tree.body[0].end_lineno :]).lstrip("\n")
+    data_type = ".markers" if entry.name == "LocatorMap" else ".csv"
     return GalleryExample(
         name=name,
         folder=folder,
@@ -362,7 +363,7 @@ def load_example(
         differs=header.differs,
         code=code,
         chart=entry,
-        data_path=SAMPLES_DIR / folder / f"{name}.csv",
+        data_path=SAMPLES_DIR / folder / f"{name}{data_type}",
         thumbnail_path=THUMBNAILS / folder / f"{name}.png",
         published=published.get(f"{folder}/{name}"),
     )

@@ -111,15 +111,22 @@ class TestExamples:
 
     @each_example
     def test_reads_its_own_sample_from_github(self, example):
+        """A locator map may spell out its markers instead of reading them."""
+        is_map = example.data_path.suffix == ".markers"
+        reader = "requests.get" if is_map else "pd.read_csv"
         addresses = [
             node.args[0].value
             for node in ast.walk(ast.parse(example.code))
             if isinstance(node, ast.Call)
-            and ast.unparse(node.func) == "pd.read_csv"
+            and ast.unparse(node.func) == reader
             and isinstance(node.args[0], ast.Constant)
         ]
 
-        assert addresses == [f"{gallery.SAMPLE_URL}/{example.key}.csv"]
+        own = f"{gallery.SAMPLE_URL}/{example.folder}/{example.data_path.name}"
+        if is_map:
+            assert set(addresses) <= {own, own.replace(".markers", ".outline")}
+        else:
+            assert addresses == [own]
 
     @each_example
     def test_thumbnail_is_small_and_600_wide(self, example):
@@ -127,7 +134,9 @@ class TestExamples:
 
         assert picture[:8] == b"\x89PNG\r\n\x1a\n"
         assert struct.unpack(">I", picture[16:20])[0] == 600
-        assert len(picture) < 120_000
+        # Streets and hills do not shrink as well as bars and lines.
+        limit = 250_000 if example.folder == "locator" else 120_000
+        assert len(picture) < limit
 
 
 class TestPublished:
@@ -171,10 +180,9 @@ class TestFamilies:
 
     def test_every_chart_class_has_an_example(self):
         """A new chart class has to bring at least one gallery example."""
-        waiting = {"LocatorMap"}
         missing = set(CLASS_NAMES) - {example.chart.name for example in EXAMPLES}
 
-        assert missing == waiting, (
+        assert missing == set(), (
             "Add a gallery example for each new chart class. Step 8 of "
             "docs/agents/new-chart-types.md explains how."
         )
@@ -290,6 +298,19 @@ class TestPages:
         table, _ = gallery_markdown.data_table(example)
 
         assert "<tr><td>A</td><td></td></tr><tr><td></td><td>2</td></tr>" in table
+
+    def test_a_locator_map_lists_its_markers(self):
+        path = gallery.EXAMPLES / "locator" / "belgium.py"
+        example = gallery.load_example(path)
+
+        table, count = gallery_markdown.data_table(example)
+        page = gallery_markdown.render_page(example)
+
+        # Four more are switched off, so they are not counted.
+        assert count == 6
+        assert "<td>point</td><td>Border passes through building</td>" in table
+        assert "6 markers in all. [Get the whole marker file]" in page
+        assert "locator/belgium.markers)" in page
 
     def test_original_chart_is_not_loaded_until_opened(self):
         panel = gallery_markdown.original_frame(EXAMPLES[0])

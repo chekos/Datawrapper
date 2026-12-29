@@ -58,7 +58,32 @@ def test_an_unknown_icon_name_needs_a_path():
 
 
 def test_no_icon_is_said_with_enabled():
-    assert point(icon=MarkerIcon(enabled=False)).to_json()["icon"] == {"enabled": False}
+    icon = point(icon=MarkerIcon(enabled=False)).to_json()["icon"]
+
+    assert icon["enabled"] is False
+    assert icon["id"] == "circle"
+
+
+@pytest.mark.parametrize(
+    ("settings", "name"),
+    [
+        ({}, "circle"),
+        ({"scale": 2}, "circle"),
+        ({"enabled": False}, "circle"),
+        ({"path": "M0 0h10v10z"}, "custom"),
+        ({"path": "M0 0h10v10z", "id": "rocket"}, "rocket"),
+    ],
+)
+def test_a_new_icon_always_has_a_name(settings, name):
+    """Datawrapper draws no map at all if one icon has no name."""
+    assert point(icon=MarkerIcon(**settings)).to_json()["icon"]["id"] == name
+
+
+def test_a_loaded_icon_without_a_name_is_left_alone():
+    marker = point(icon="circle").to_json()
+    marker["icon"] = {"enabled": False}
+
+    assert PointMarker.read_json(marker).to_json()["icon"] == {"enabled": False}
 
 
 @pytest.mark.parametrize(

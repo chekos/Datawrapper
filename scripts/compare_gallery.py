@@ -46,6 +46,7 @@ from gallery_differences import (  # noqa: E402
     load_accepted,
 )
 
+from datawrapper.charts import LocatorMap  # noqa: E402
 from datawrapper.charts.base import BaseChart  # noqa: E402
 from tests.utils.roundtrip import ID_KEYED_LISTS, load_sample  # noqa: E402
 
@@ -59,6 +60,9 @@ BORROWED_PAGES = {
     "column-chart": "r8CFr",
     "d3-arrow-plot": "B9EKi",
     "d3-lines": "XskMo",
+    # Our own copy. It runs newer map code than the originals, which are not republished.
+    # It has a small map in the corner, so its page loads the shape for one.
+    "locator-map": "4Ndil",
     "multiple-columns": "qjyDH",
     "multiple-lines": "HUSuF",
 }
@@ -231,15 +235,18 @@ def _draw_on_page(
     chrome: local_render.Chrome,
     png_dir: Path,
     stem: str,
+    inset: str | None = None,
 ) -> tuple[list[str], list[Path]]:
     """Draw several charts on one borrowed page.
 
     Args:
         page_id: The published chart whose page is borrowed.
-        sides: For each chart, a name, its settings and its table as CSV text.
+        sides: For each chart, a name, its settings and its table as CSV text, or a
+            locator map's marker file as text.
         chrome: The browser to draw with.
         png_dir: Where to save the pictures.
         stem: The start of each picture's file name.
+        inset: The shape for a locator map's small corner map, as TopoJSON text.
 
     Returns:
         The drawn HTML of each chart (empty text if it stayed blank), and the pictures.
@@ -253,8 +260,12 @@ def _draw_on_page(
     html = []
     shots = []
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as scratch:
+        is_locator = sides[0][1]["type"] == local_render.LOCATOR_MAP
+        chrome.maps_3d = is_locator
+        file = local_render.MARKER_FILE if is_locator else "dataset.csv"
         site = local_render.Site(Path(scratch), local_render.download)
         page = site.load_embed(page_id)
+        site.inset = inset or site.inset
         for side, model, csv in sides:
             chart_type, metadata = str(model["type"]), model["metadata"]
             formats = (metadata.get("data") or {}).get("column-format") or {}
@@ -265,7 +276,7 @@ def _draw_on_page(
                 metadata.get("axes") or {},
                 formats if isinstance(formats, dict) else {},
             )
-            path = site.add(side, _with_data_and_text(rewritten, model), csv)
+            path = site.add(side, _with_data_and_text(rewritten, model), csv, file)
             shot = png_dir / f"{stem}-{side}.png"
             with site.serve() as address:
                 dom = chrome.dump_dom(address + path)
@@ -347,6 +358,8 @@ def draw(comparison: Comparison, chart: BaseChart, png_dir: Path, width: int) ->
     png_dir.mkdir(parents=True, exist_ok=True)
     html: list[str] = []
     shots: list[Path] = []
+    outline = chart._outline() if isinstance(chart, LocatorMap) else None
+    inset = outline.to_outline_bytes().decode() if outline else None
     sides = (
         ("original", original, table),
         ("example", ours, chart.serialize_data() or ""),
@@ -356,7 +369,7 @@ def draw(comparison: Comparison, chart: BaseChart, png_dir: Path, width: int) ->
             continue
         try:
             html, shots = _draw_on_page(
-                candidate, sides, chrome, png_dir, f"{folder}-{stem}"
+                candidate, sides, chrome, png_dir, f"{folder}-{stem}", inset
             )
         except local_render.RenderError as error:
             comparison.picture = f"not drawn ({error})"
@@ -367,7 +380,9 @@ def draw(comparison: Comparison, chart: BaseChart, png_dir: Path, width: int) ->
         if html:
             comparison.picture = "not drawn (blank on the borrowed page)"
         return
-    is_map = bool(original["metadata"].get("visualize", {}).get("basemap"))
+    is_map = original["type"] == local_render.LOCATOR_MAP or bool(
+        original["metadata"].get("visualize", {}).get("basemap")
+    )
     same = looks_the_same(html, [shot.read_bytes() for shot in shots], is_map=is_map)
     comparison.picture = "same" if same else "different"
     comparison.png = png_dir / f"{folder}-{stem}.html"

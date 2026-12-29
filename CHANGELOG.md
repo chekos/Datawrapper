@@ -36,6 +36,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `range_center` the last one was drawn outside the key. A map you load is not changed until you
   change its scale or key.
 - Maps: `map_padding` is read when the map saved it as text (#936).
+- Maps: `MarkerIcon(enabled=False)`, for a label with no icon, no longer leaves a published locator
+  map blank (#939). Datawrapper draws nothing if one icon has no name, so a new icon always gets
+  one. The same happened to an icon with a `path` and no `id`.
 - Loading a chart and saving it again no longer changes how it looks when a setting was left out
   (#936):
   - Lines and shaded areas with no curve of their own keep following the chart's `interpolation`.

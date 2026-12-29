@@ -24,7 +24,7 @@ recursive-include .devcontainer *
 recursive-include .github *
 recursive-include datawrapper *.py
 include datawrapper/py.typed
-recursive-include docs *.md *.rst *.py *.png *.csv *.txt Makefile
+recursive-include docs *.md *.rst *.py *.png *.csv *.txt Makefile *.js
 include docs/gallery/published.json docs/gallery/differences.toml
 recursive-include docs/static *.css
 # Gallery pages are written by the docs build, and the pictures are left out.

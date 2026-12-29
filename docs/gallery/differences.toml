@@ -1119,3 +1119,16 @@
 "visualize.connectingLines" = "Regular lines are what you get without it."
 "visualize.subtotals" = "Off is what you get without it."
 "visualize.rotate-labels" = "'auto' is what you get without it."
+
+["locator/belgium"]
+"markers" = "The original has an extra starter label, 'Marker Text', that lies just outside the map."
+"visualize.key.items*.fillOpacity" = "Fully solid is what you get without it."
+"visualize.key.items*.highlight" = "Off is what you get without it."
+"visualize.key.items*.icon.*" = "The original saves an older drawing of the same circle and leaves out the size. The key looks the same."
+"visualize.key.items*.markerPattern" = "Off is what you get without it."
+"visualize.key.items*.markerTextColor" = "The key's symbols hold no text."
+"visualize.key.items*.stroke" = "No outline is what you get without it."
+"visualize.key.items*.type" = "The original names no kind of symbol, which draws every square in black. The example names one, so the squares are the pink and grey its text describes."
+
+["locator/hong-kong-money"]
+"markers*.coordinates.tip" = "One arrow ends just past 180 degrees east, which the library does not take. The example stops it at 180, off the edge of the map."
