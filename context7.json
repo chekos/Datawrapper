@@ -1,0 +1,37 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "folders": [
+    "docs"
+  ],
+  "excludeFiles": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CHANGELOG.mdx",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "LICENSE.md",
+    "RELEASING.md",
+    "SECURITY.md",
+    "TEMPLATE_SETUP.md",
+    "agents.md",
+    "changelog.md",
+    "changelog.mdx",
+    "code_of_conduct.md",
+    "contributing.md",
+    "license.md",
+    "releasing.md",
+    "security.md",
+    "template_setup.md"
+  ],
+  "excludeFolders": [
+    "docs/agents",
+    "docs/_build",
+    "docs/_build_html",
+    "docs/_ext",
+    "docs/_templates",
+    "docs/static",
+    "docs/gallery/thumbnails",
+    "docs/data"
+  ]
+}

@@ -14,6 +14,7 @@ include LICENSE
 include README.md
 include CODE_OF_CONDUCT.md
 include CONTRIBUTING.md
+include context7.json
 include Makefile
 include MANIFEST.in
 include RELEASING.md

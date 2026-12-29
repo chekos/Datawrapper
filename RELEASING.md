@@ -71,6 +71,25 @@ GitHub Actions deploy step is involved. The `.github/workflows/docs.yml`
 workflow only builds the Sphinx site (`make docs-check`) and checks links
 (`make linkcheck`) as CI validation.
 
+## Context7 Index
+
+[Context7](https://context7.com) serves this library's documentation to AI coding
+assistants. The root `context7.json` tells it to read `docs/` and to skip
+maintainer-only files such as `docs/agents/`. These one-time steps need a
+maintainer's Context7 account:
+
+1. [Submit the repository](https://context7.com/add-library) once the
+   documentation is published.
+2. Claim the library from its Context7 admin page. Add the generated `url` and
+   `public_key` values to `context7.json`, push them to `main`, then finish the
+   claim. Afterward, use **Apply for Verification** on the same page.
+3. Optional: to refresh the index after every push to `main`, add a
+   `CONTEXT7_API_KEY` repository secret and set the repository variable
+   `CONTEXT7_REFRESH_ENABLED` to `true`. This turns on
+   `.github/workflows/context7-refresh.yml`. Without it, Context7 refreshes on
+   its own as people use the library, and you can refresh by hand from the admin
+   page after a release.
+
 ## PyPI Publication
 
 Releases publish to PyPI from the `release` job in
