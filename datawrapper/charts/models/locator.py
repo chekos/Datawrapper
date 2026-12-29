@@ -54,6 +54,23 @@ def _wrap_longitude(value: float) -> float:
     return round((value + 180) % 360 - 180, 6)
 
 
+def _width(places: Iterable[Position]) -> float:
+    """Tell how many degrees some places stretch from west to east.
+
+    Args:
+        places: Longitude and latitude pairs, at least one.
+
+    Returns:
+        The distance between the lowest and the highest longitude.
+
+    Examples:
+        >>> _width([(170.0, 0.0), (190.0, 5.0)])
+        20.0
+    """
+    longitudes = [place[0] for place in places]
+    return max(longitudes) - min(longitudes)
+
+
 class MapView(SavedSection):
     """The part of the world a locator map shows.
 
@@ -218,9 +235,10 @@ class MapView(SavedSection):
     def around(cls, positions: Iterable[Position]) -> Self | None:
         """Make a view that shows every one of some places.
 
-        A little room is left around them. A longitude saved past 180 or -180 is
-        brought back into that range. Places on both sides of the date line
-        are not handled; set the view yourself for those.
+        A little room is left around them. A shape that crosses 180 degrees and
+        counts past it is kept together. Other longitudes past 180 or -180 are
+        brought back into that range. Places on both sides of the line that do not
+        count past it are not handled; set the view yourself for those.
 
         Args:
             positions: Longitude and latitude pairs.
@@ -233,17 +251,22 @@ class MapView(SavedSection):
             >>> view.longitude, view.latitude, view.zoom
             (10.0, 59.9, 12.0)
         """
-        places = [(_wrap_longitude(p[0]), p[1]) for p in positions]
-        if not places:
+        saved = list(positions)
+        if not saved:
             return None
+        places = [(_wrap_longitude(p[0]), p[1]) for p in saved]
+        limit = 180
+        if _width(saved) < _width(places):
+            # The places cross 180 degrees, so they are closest as they were given.
+            places, limit = saved, 540
         west, east = min(p[0] for p in places), max(p[0] for p in places)
         south, north = min(p[1] for p in places), max(p[1] for p in places)
-        longitude = round((west + east) / 2, 6)
+        longitude = _wrap_longitude(round((west + east) / 2, 6))
         latitude = round((south + north) / 2, 6)
         if west == east and south == north:
             return cls(longitude=longitude, latitude=latitude, zoom=12)
         side, rise = (east - west) / 10, (north - south) / 10
-        west, east = max(west - side, -180), min(east + side, 180)
+        west, east = max(west - side, -limit), min(east + side, limit)
         south, north = max(south - rise, -90), min(north + rise, 90)
         return cls(
             longitude=longitude,

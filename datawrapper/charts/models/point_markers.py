@@ -85,7 +85,8 @@ class MarkerIcon(MarkerPart):
     icon needs one. ``MarkerIcon(enabled=False)`` draws no icon, only the label.
 
     Datawrapper draws no map at all if an icon has no name, so a new icon always
-    gets one: ``"circle"``, or ``"custom"`` if you give only a path.
+    gets one: ``"circle"``, or ``"custom"`` if you give only a path. An icon loaded
+    from Datawrapper without a name gets one when the map is saved again.
 
     Examples:
         >>> MarkerIcon(id="square").path
@@ -157,6 +158,29 @@ class MarkerIcon(MarkerPart):
             )
         self._use_built_in(self.id)
         return self
+
+    def _finish(self, out: JsonObject) -> None:
+        """Name an icon that was loaded without a name, so that the map is drawn.
+
+        Args:
+            out: The dictionary about to be saved. It is changed in place.
+
+        Returns:
+            None.
+
+        Examples:
+            >>> MarkerIcon.read_json({"path": "M0 0h500v500z"}).to_json()["id"]
+            'custom'
+            >>> MarkerIcon.read_json({"enabled": False}).to_json()["id"]
+            'circle'
+        """
+        if isinstance(out.get("id"), str):
+            return
+        if out.get("path"):
+            out["id"] = "custom"
+        else:
+            out.update({**MarkerIcon(id="circle").to_json(), **out, "id": "circle"})
+            out["path"] = ICON_PATHS["circle"]
 
     def _use_built_in(self, name: str) -> None:
         """Take the shape and size of a built-in icon.

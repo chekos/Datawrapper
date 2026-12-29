@@ -57,7 +57,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Maps: `map_padding` is read when the map saved it as text (#936).
 - Maps: `MarkerIcon(enabled=False)`, for a label with no icon, no longer leaves a published locator
   map blank (#939). Datawrapper draws nothing if one icon has no name, so a new icon always gets
-  one. The same happened to an icon with a `path` and no `id`.
+  one. The same happened to an icon with a `path` and no `id`. A map you load with such an icon is
+  mended when you save it.
+- Maps: lines, arrows and areas on a locator map can cross 180 degrees by counting past it, such as
+  an arrow from 114 to 200 (#939). Before, they raised an error. The view made for a map without one
+  keeps such a shape together.
+- Maps: a locator map warns you when its inset outlines a region but has no `outline` (#939).
+  Datawrapper leaves such an inset out and says nothing.
 - Loading a chart and saving it again no longer changes how it looks when a setting was left out
   (#936):
   - Lines and shaded areas with no curve of their own keep following the chart's `interpolation`.

@@ -355,14 +355,14 @@
   },
   "locator/circles": {
     "id": "5uuEi",
-    "version": 2,
-    "fingerprint": "4aa1-03f8-0865",
+    "version": 3,
+    "fingerprint": "72f1-e7f8-62e9",
     "out_of_date": false
   },
   "locator/hong-kong-money": {
     "id": "VGwDO",
-    "version": 2,
-    "fingerprint": "627b-33e9-23e4",
+    "version": 3,
+    "fingerprint": "8f61-3962-7e87",
     "out_of_date": false
   },
   "locator/leaving-africa": {
