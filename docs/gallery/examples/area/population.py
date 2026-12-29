@@ -18,9 +18,10 @@ df = pd.read_csv(
 )
 df = df.rename(columns={"Unnamed: 0": "X.1"})
 
-# Text placed directly on the areas
+# Text placed directly on the areas, wrapped only where a line break says so
 label = partial(
     dw.StoredConnectorTextAnnotation,
+    width=None,
     outline=False,
     connector_line=dw.StoredConnectorLine(enabled=False),
 )

@@ -27,7 +27,7 @@ MAX_KNOWN_CHANGES = 6
 MAX_KNOWN_DROPPED = 1
 """Accepted differences listed in ``KNOWN_DROPPED`` in test_roundtrip_samples.py."""
 
-MAX_KNOWN_INVENTED = 39
+MAX_KNOWN_INVENTED = 37
 """Accepted differences listed in ``KNOWN_INVENTED`` in test_roundtrip_samples.py."""
 
 MAX_ANY_ANNOTATIONS = 39

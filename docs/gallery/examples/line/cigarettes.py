@@ -27,7 +27,7 @@ countries = df.columns[1:]
 others = ("#cccccc", dw.LineWidth.THINNEST)
 
 # Text in the line's color, in place of a color key
-name = partial(dw.TextAnnotation, outline=False, bold=True)
+name = partial(dw.TextAnnotation, outline=False, bold=True, width=None)
 
 chart = dw.LineChart(
     title="The rise and fall of cigarette consumption in developed countries",
@@ -60,6 +60,7 @@ chart = dw.LineChart(
             y=9.9,
             dy=-8,
             size=12,
+            width=None,
             color="#707070",
         ),
         name(

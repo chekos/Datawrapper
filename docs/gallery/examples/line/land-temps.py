@@ -22,16 +22,11 @@ chart = dw.LineChart(
     source_url="https://www.kaggle.com/berkeleyearth/climate-change-earth-surface-temperature-data/download",
     data=df,
     x_column="year",
-    # Lines do not take the chart's curve setting, so each one names it.
     # The edges of the interval are drawn as invisible lines ...
     lines=[
-        dw.Line(column="lower", width="invisible", interpolation="monotone-x"),
-        dw.Line(column="upper", width="invisible", interpolation="monotone-x"),
-        dw.Line(
-            column="LandAverageTemperature",
-            width=dw.LineWidth.THIN,
-            interpolation="monotone-x",
-        ),
+        dw.Line(column="lower", width="invisible"),
+        dw.Line(column="upper", width="invisible"),
+        dw.Line(column="LandAverageTemperature", width=dw.LineWidth.THIN),
     ],
     # ... and the space between them is shaded
     area_fills=[
@@ -40,10 +35,10 @@ chart = dw.LineChart(
             to_column="upper",
             color="#bcbcbc",
             opacity=0.49,
-            interpolation="monotone-x",
         ),
     ],
     base_color=2,
+    # Draw the lines and the shading as smooth curves
     interpolation="monotone-x",
     # Temperatures need not start at zero
     custom_range_y=[8, ""],

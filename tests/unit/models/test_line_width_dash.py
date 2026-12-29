@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from datawrapper.charts.enums import LineDash, LineWidth
-from datawrapper.charts.line import Line
+from datawrapper.charts.line import AreaFill, Line, LineChart
 
 
 class TestLineWidthEnum:
@@ -226,3 +226,55 @@ class TestLineWidthAndDashTogether:
         line = Line(**line_dict)
         assert line.width == "style2"
         assert line.dash == "style3"
+
+
+class TestSettingsLeftOut:
+    """Settings a saved chart leaves out are not filled in."""
+
+    def test_new_line_follows_the_chart_curve(self):
+        """A new line and a new fill save no curve, so the chart's applies."""
+        assert "interpolation" not in Line.serialize_model(Line(column="sales"))
+        fill = AreaFill(from_column="low", to_column="high")
+        assert "interpolation" not in fill.serialize_model()
+
+    def test_new_line_keeps_its_usual_width(self):
+        """A new line is still saved with this library's usual width."""
+        assert Line.serialize_model(Line(column="sales"))["width"] == "style1"
+
+    @pytest.mark.parametrize("setting", ["interpolation", "width"])
+    def test_none_leaves_a_line_setting_out(self, setting):
+        """``None`` is accepted and is not saved."""
+        saved = Line.serialize_model(Line(column="sales", **{setting: None}))
+        assert setting not in saved
+
+    def test_loaded_chart_keeps_its_gaps(self):
+        """Saving a loaded chart adds no curve or width to its lines and fills."""
+        chart = LineChart.deserialize_model(
+            {
+                "id": "abc12",
+                "type": "d3-lines",
+                "title": "Sales",
+                "metadata": {
+                    "visualize": {
+                        "interpolation": "monotone-x",
+                        "lines": {
+                            "sales": {"title": "Sales"},
+                            "costs": {"width": "style2", "interpolation": "step"},
+                        },
+                        "custom-area-fills": [
+                            {"id": "f1", "from": "low", "to": "high", "color": "#ccc"}
+                        ],
+                    }
+                },
+            }
+        )
+        saved = LineChart(**chart).serialize_model()["metadata"]["visualize"]
+
+        assert saved["interpolation"] == "monotone-x"
+        assert "interpolation" not in saved["lines"]["sales"]
+        assert "width" not in saved["lines"]["sales"]
+        assert saved["lines"]["costs"]["width"] == "style2"
+        assert saved["lines"]["costs"]["interpolation"] == "step"
+        fills = saved["custom-area-fills"]
+        fills = list(fills.values()) if isinstance(fills, dict) else fills
+        assert "interpolation" not in fills[0]

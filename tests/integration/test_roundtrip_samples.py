@@ -35,12 +35,10 @@ KNOWN_CHANGES = {
 
 # Settings the library fills in with its own defaults.
 KNOWN_INVENTED = {
-    "metadata.visualize.text-annotations[*].width": "default width",
     "metadata.visualize.text-annotations[*].bg": "default background",
     "metadata.visualize.text-annotations[*].showDesktop": "default visibility",
     "metadata.visualize.text-annotations[*].showMobile": "default visibility",
     "metadata.visualize.overlays[*].showInColorKey": "default legend setting",
-    "metadata.visualize.custom-area-fills[*].interpolation": "default line shape",
     "metadata.visualize.tooltip.migrated": "migration flag",
     "metadata.visualize.categoryLabels.*": "default category label setting",
     "metadata.visualize.lines.*": "per-line defaults",
