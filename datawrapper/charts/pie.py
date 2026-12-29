@@ -146,10 +146,11 @@ class PieChart(ColorByColumnMixin, BaseChart):
         description="The format of the numbers on the slices. Use NumberFormat for common formats or provide custom format strings.",
     )
 
-    #: Whether to turn the numbers into shares of the whole, shown as percentages
+    #: Whether to show each slice as a percentage of the whole instead of its own
+    #: number. Only matters when the labels show values
     show_percent: bool = Field(
         default=False,
-        description="Whether to turn the numbers into shares of the whole, shown as percentages",
+        description="Whether to show each slice as a percentage of the whole instead of its own number. Only matters when the labels show values",
     )
 
     #: Whether to show labels inside the slices

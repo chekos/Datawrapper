@@ -104,11 +104,12 @@ class GroupedColumnChart(
     # Appearance
     #
 
-    #: The base color for the chart (palette index or hex string)
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color for the chart (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: A mapping of layer names to colors
@@ -160,11 +161,12 @@ class GroupedColumnChart(
         description="The ratio of the plot height",
     )
 
-    #: The space between the groups of columns, as a percentage of the group width
+    #: The space between groups of columns, from 0 (touching) to 100 (as far apart
+    #: as possible)
     series_padding: int = Field(
         default=30,
         alias="series-padding",
-        description="The space between the groups of columns, as a percentage of the group width",
+        description="The space between groups of columns, from 0 (touching) to 100 (as far apart as possible)",
     )
 
     #: Whether to draw the horizontal grid lines
@@ -173,24 +175,28 @@ class GroupedColumnChart(
         description="Whether to draw the horizontal grid lines",
     )
 
-    #: The vertical grid lines: off, tick marks or full lines
+    #: The vertical grid lines:
+    #: off, tick marks or full lines
     x_grid: Literal["off", "ticks", "lines"] = Field(
         default="off",
         description="The vertical grid lines: off, tick marks or full lines",
     )
 
-    #: Whether or not to show the color key
+    #: Whether to show the color key. It appears only when there is more than one
+    #: column of values. Older charts keep a dictionary of series colors here,
+    #: which is saved as it was read
     color_key: bool | JsonObject = Field(
         default=True,
         alias="color-key",
-        description="Whether or not to show the color key. Older charts keep a dictionary of series colors here, which is saved as it was read.",
+        description="Whether to show the color key. It appears only when there is more than one column of values. Older charts keep a dictionary of series colors here, which is saved as it was read",
     )
 
-    #: Which series the groups are sorted by when sorting is on
+    #: Which bar of each group to sort by when sort_values is on:
+    #: first or last
     sort_by: str = Field(
         default="first",
         alias="sort-by",
-        description="Which series the groups are sorted by when sorting is on, such as 'first' or 'last'",
+        description="Which bar of each group to sort by when sort_values is on: first or last",
     )
 
     #: Whether to hide value labels that would run into each other (not written unless set)
@@ -207,11 +213,11 @@ class GroupedColumnChart(
         description="Whether or not to sort the columns by their values",
     )
 
-    #: Whether or not to reverse the order of the columns
+    #: Whether to flip the order of the groups, so the last one comes first
     reverse_order: bool = Field(
         default=False,
         alias="reverse-order",
-        description="Whether or not to reverse the order of the columns",
+        description="Whether to flip the order of the groups, so the last one comes first",
     )
 
     #
@@ -239,18 +245,20 @@ class GroupedColumnChart(
         description="Whether or not to show value labels",
     )
 
-    #: Where the x axis labels sit when the data has negative values: along the zero line ("baseline") or at the bottom of the chart ("bottom")
+    #: Where the labels under the columns go when some values are negative:
+    #: baseline (along the zero line) or bottom (under the whole chart)
     x_grid_alignment: Literal["baseline", "bottom"] = Field(
         default="baseline",
         alias="xGridAlignment",
-        description="Where the x axis labels sit when the data has negative values. With baseline they sit along the zero line, with bottom they sit at the bottom of the chart.",
+        description="Where the labels under the columns go when some values are negative: baseline (along the zero line) or bottom (under the whole chart)",
     )
 
-    #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
+    #: Whether the labels under the columns are turned sideways:
+    #: auto (only when they do not fit), on (always) or off (never)
     rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
         alias="rotate-labels",
-        description="Whether the labels under the columns are turned to fit (auto), always turned (on) or kept flat (off)",
+        description="Whether the labels under the columns are turned sideways: auto (only when they do not fit), on (always) or off (never)",
     )
 
     #: How to format the value labels (use DateFormat or NumberFormat enum or custom format strings)

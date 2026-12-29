@@ -1233,8 +1233,10 @@ class MiniLine(_MiniChart):
 
     _own_keys: ClassVar[dict[str, str]] = _MINI_LINE_KEYS
 
-    #: The kind of mini chart, which tells the two apart in plain dictionaries
-    type: Literal["line"] = Field(default="line", description="line")
+    #: The kind of small chart in the cells. Always line
+    type: Literal["line"] = Field(
+        default="line", description="The kind of small chart in the cells. Always line"
+    )
 
     #: The thickness of the line in pixels
     line_width: float | None = Field(
@@ -1325,8 +1327,11 @@ class MiniColumn(_MiniChart):
 
     _own_keys: ClassVar[dict[str, str]] = _MINI_COLUMN_KEYS
 
-    #: The kind of mini chart, which tells the two apart in plain dictionaries
-    type: Literal["columns"] = Field(default="columns", description="columns")
+    #: The kind of small chart in the cells. Always columns
+    type: Literal["columns"] = Field(
+        default="columns",
+        description="The kind of small chart in the cells. Always columns",
+    )
 
     #: The color of the columns for numbers below zero
     negative_color: ColorValue | None = Field(
@@ -1851,8 +1856,11 @@ class TableLegend(ColorLegend):
     #: Datawrapper's default for each setting that changes nothing visible
     _UNDRAWN: ClassVar[JsonObject] = {"interactive": False, "showTitle": True}
 
-    #: Where the legend sits
-    position: LegendPosition | None = Field(default=None, description="above or below")
+    #: Where the legend sits:
+    #: above or below the table
+    position: LegendPosition | None = Field(
+        default=None, description="Where the legend sits: above or below the table"
+    )
 
     #: Meant to let readers point at the legend. No visible effect on a table.
     interactive: bool | None = Field(
@@ -2026,9 +2034,10 @@ class TableColumn(BaseModel):
         default=None, description="auto, left, center or right"
     )
 
-    #: Where the text sits, top to bottom
+    #: Where text sits in the cell:
+    #: top, middle or bottom
     alignment_vertical: VerticalAlignment | None = Field(
-        default=None, description="top, middle or bottom"
+        default=None, description="Where text sits in the cell: top, middle or bottom"
     )
 
     #: The number or date format of the column

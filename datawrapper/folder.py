@@ -7,7 +7,7 @@ import os
 from typing import TYPE_CHECKING, ClassVar, Literal, Self, cast
 
 import requests
-from pydantic import BaseModel, ConfigDict, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_factory import ChartOrderField, find_charts
@@ -109,12 +109,25 @@ class Folder(BaseModel):
     # set member or a dictionary key.
     __hash__: ClassVar[None] = None
 
-    folder_id: int
-    name: str = ""
-    parent_id: int | None = None
-    team_id: str | None = None
-    user_id: int | None = None
-    workspace: str | None = None
+    folder_id: int = Field(description="The folder's ID")
+    name: str = Field(
+        default="",
+        description="The folder's name. An empty string if Datawrapper sent none",
+    )
+    parent_id: int | None = Field(
+        default=None, description="The folder this one is in. None for the top level"
+    )
+    team_id: str | None = Field(
+        default=None,
+        description="The team that owns the folder. None for a private folder",
+    )
+    user_id: int | None = Field(
+        default=None,
+        description="The user that owns a private folder, when Datawrapper says",
+    )
+    workspace: str | None = Field(
+        default=None, description="The short name of the workspace the folder is in"
+    )
 
     _client: Datawrapper | None = PrivateAttr(default=None)
     _deleted: bool = PrivateAttr(default=False)

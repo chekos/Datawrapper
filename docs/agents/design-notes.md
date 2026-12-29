@@ -318,6 +318,7 @@ no exceptions.
 | API reference | An `autoclass` entry in `docs/user-guide/api/chart-classes.rst`. |
 | Exports | The class is in `__all__` of both `datawrapper` and `datawrapper.charts`. |
 | Type checking | `tests/type_checking/test_type_rules.py` covers the class on its own. |
+| Descriptions | Every field has a `description` of at least three words (`tests/unit/test_setting_descriptions.py`). Say what it does, its values and units, and when it applies. A `#:` comment does not reach the JSON schema that AI tools read. In a `#:` comment, start a new line after a colon, or the docs take the words before it for a type. Check Datawrapper's published settings list, but write your own words and draw the chart if the two disagree. |
 | Doctests | If the class's module has `>>>` examples, it is listed in `tests/doctest_modules.txt`. |
 
 `tests/unit/test_ratchets.py` adds limits that may only go down: the accepted

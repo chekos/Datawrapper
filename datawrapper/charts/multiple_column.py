@@ -72,10 +72,10 @@ class MultipleColumnPanel(BaseModel):
         min_length=1,
     )
 
-    #: Optional custom panel title, which can include Datawrapper-supported HTML.
+    #: The heading of the panel. When not set, the name of its column is used
     title: str | None = Field(
         default=None,
-        description="Optional custom panel title",
+        description="The heading of the panel. When not set, the name of its column is used",
     )
 
     #: Whether to show this panel on mobile layouts.
@@ -482,11 +482,12 @@ class MultipleColumnChart(
     # Layout
     #
 
-    #: Fixed vs auto layout. If minimumWidth is selected it's auto layout
+    #: How panels are arranged:
+    #: fixedCount (a set number of columns) or minimumWidth (as many columns as fit)
     grid_layout: Literal["fixedCount", "minimumWidth"] = Field(
         default="fixedCount",
         alias="grid-layout",
-        description="Fixed vs auto layout",
+        description="How panels are arranged: fixedCount (a set number of columns) or minimumWidth (as many columns as fit)",
     )
 
     #: How the panels are laid out on desktop
@@ -510,14 +511,16 @@ class MultipleColumnChart(
         description="Minimum width for auto layout",
     )
 
-    #: Height of rows
+    #: The height of each row of panels, in pixels. Used when grid_row_height_mode
+    #: is fixed
     grid_row_height: int = Field(
         default=140,
         alias="grid-row-height",
-        description="Height of rows",
+        description="The height of each row of panels, in pixels. Used when grid_row_height_mode is fixed",
     )
 
-    #: How the height of the rows is set: a fixed height or a ratio of the panel width
+    #: How the height of the rows is set:
+    #: a fixed height or a ratio of the panel width
     grid_row_height_mode: Literal["fixed", "ratio"] = Field(
         default="fixed",
         alias="gridRowHeightMode",
@@ -558,16 +561,18 @@ class MultipleColumnChart(
         description="The position of each panel, keyed by column name. Lower numbers come first.",
     )
 
-    #: Columns to highlight, in the shape Datawrapper saves them
+    #: Columns to pick out with a label or color, each like {"element":
+    #: {"key": "2020", "column": "A"}, "settings": {"showValue": True}}
     highlights: list[JsonObject] = Field(
         default_factory=list,
-        description='Columns to highlight, each like {"element": {"key": "2020", "column": "A"}, "settings": {"showValue": True}}',
+        description='Columns to pick out with a label or color, each like {"element": {"key": "2020", "column": "A"}, "settings": {"showValue": True}}',
     )
 
-    #: Sort of the panels
+    #: Whether to sort the panels instead of keeping the order of the data.
+    #: sort_by picks what they are sorted by
     sort: bool = Field(
         default=False,
-        description="Whether to sort the panels",
+        description="Whether to sort the panels instead of keeping the order of the data. sort_by picks what they are sorted by",
     )
 
     #: Whether to sort the panels in reverse order
@@ -588,36 +593,41 @@ class MultipleColumnChart(
     # Horizontal axis
     #
 
-    #: The labeling of the x axis
+    #: Whether to show the labels of the horizontal axis:
+    #: on or off
     x_grid_labels: Literal["on", "off"] = Field(
         default="on",
         alias="x-grid-labels",
-        description="The labeling of the x axis",
+        description="Whether to show the labels of the horizontal axis: on or off",
     )
 
-    #: x_grid for panels
+    #: Whether every panel gets its own horizontal axis grid:
+    #: off, on, ticks or lines
     x_grid_all: GridDisplay | str = Field(
         default="off",
         alias="x-grid-all",
-        description="x_grid for panels",
+        description="Whether every panel gets its own horizontal axis grid: off, on, ticks or lines",
     )
 
     #
     # Vertical axis
     #
 
-    #: The labeling of the y grid labels
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="inside",
         alias="y-grid-labels",
-        description="The labeling of the y grid labels",
+        description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: Which side to put the y-axis labels on
+    #: Which side the numbers of the vertical axis are on:
+    #: left or right. The right suits charts where the latest values matter most
     y_grid_label_align: GridLabelAlign | str = Field(
         default="left",
         alias="y-grid-label-align",
-        description="Which side to put the y-axis labels on",
+        description="Which side the numbers of the vertical axis are on: left or right. The right suits charts where the latest values matter most",
     )
 
     #: Show the y axis labels in every panel column, not just the leftmost
@@ -631,11 +641,12 @@ class MultipleColumnChart(
     # Appearance
     #
 
-    #: The base color for the chart (palette index or hex string)
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color for the chart (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: The negative color to use, if you want one
@@ -659,11 +670,12 @@ class MultipleColumnChart(
         description="A list of columns to exclude from the color key",
     )
 
-    #: The padding between bars as a percentage of the bar width
+    #: The space between columns, from 0 (as close as possible) to 100 (as far
+    #: apart as possible)
     bar_padding: int = Field(
         default=60,
         alias="bar-padding",
-        description="The padding between bars as a percentage of the bar width",
+        description="The space between columns, from 0 (as close as possible) to 100 (as far apart as possible)",
     )
 
     check_grid = choice_validator("x_grid", "y_grid", enum=GridDisplay, allow_bool=True)
@@ -736,11 +748,11 @@ class MultipleColumnChart(
     # Tooltips
     #
 
-    #: Whether or not to show tooltips on hover
+    #: Whether to show a box with the values when a reader points at the chart
     show_tooltips: bool = Field(
         default=True,
         alias="show-tooltips",
-        description="Whether or not to show tooltips on hover",
+        description="Whether to show a box with the values when a reader points at the chart",
     )
 
     #: Whether to show tooltips synchronously across all panels
@@ -750,11 +762,13 @@ class MultipleColumnChart(
         description="Whether to show tooltips synchronously across all panels",
     )
 
-    #: The format for the x values in tooltips
+    #: The format of the horizontal axis value in tooltips. Use DateFormat for
+    #: dates, NumberFormat for numbers or a custom format string. When not set,
+    #: the format of the horizontal axis is used
     tooltip_x_format: DateFormat | NumberFormat | str | None = Field(
         default=None,
         alias="tooltip-x-format",
-        description="The format for the x values in tooltips. Left out unless set.",
+        description="The format of the horizontal axis value in tooltips. Use DateFormat for dates, NumberFormat for numbers or a custom format string. When not set, the format of the horizontal axis is used",
     )
 
     #: The format for the y-axis values in tooltips (use DateFormat or NumberFormat enum or custom format strings)
@@ -782,11 +796,12 @@ class MultipleColumnChart(
         description="Whether or not to stack the color legend vertically instead of side by side",
     )
 
-    #: Whether or not to reverse the order of the columns in every panel
+    #: Whether to flip the order of the columns in every panel, so the last one
+    #: comes first
     reverse_order: bool = Field(
         default=False,
         alias="reverse-order",
-        description="Whether or not to reverse the order of the columns in every panel",
+        description="Whether to flip the order of the columns in every panel, so the last one comes first",
     )
 
     #: Colored bars or ranges drawn behind or over the columns
@@ -795,18 +810,20 @@ class MultipleColumnChart(
         description="Colored bars or ranges drawn behind or over the columns",
     )
 
-    #: Where the x axis labels sit when the data has negative values: along the zero line ("baseline") or at the bottom of the chart ("bottom")
+    #: Where the labels under the columns go when some values are negative:
+    #: baseline (along the zero line) or bottom (under the whole chart)
     x_grid_alignment: Literal["baseline", "bottom"] = Field(
         default="baseline",
         alias="xGridAlignment",
-        description="Where the x axis labels sit when the data has negative values. With baseline they sit along the zero line, with bottom they sit at the bottom of the chart.",
+        description="Where the labels under the columns go when some values are negative: baseline (along the zero line) or bottom (under the whole chart)",
     )
 
-    #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
+    #: Whether the labels under the columns are turned sideways:
+    #: auto (only when they do not fit), on (always) or off (never)
     rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
         alias="rotate-labels",
-        description="Whether the labels under the columns are turned to fit (auto), always turned (on) or kept flat (off)",
+        description="Whether the labels under the columns are turned sideways: auto (only when they do not fit), on (always) or off (never)",
     )
 
     #: Whether or not to show value labels

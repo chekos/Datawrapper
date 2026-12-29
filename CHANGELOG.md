@@ -99,6 +99,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Every setting now explains what it does, which values it takes and when it applies (#1017). The
+  text shows in the documentation and in each class's JSON schema (`model_json_schema()`), which
+  AI tools such as the Datawrapper MCP server read. `label_space` on stacked columns was
+  described in pixels; it is a percentage of the chart's width.
+
 - New line charts: `Line` and `AreaFill` follow the chart's `interpolation` unless you set their
   own. `LineChart(interpolation="monotone-x", lines=[dw.Line(column="a")])` now draws a curve. To
   keep a line straight on such a chart, give it `interpolation="linear"` (#936).

@@ -77,10 +77,12 @@ class DonutChart(ColorByColumnMixin, BaseChart):
         description="How big the donut is when the labels sit outside the slices (percent)",
     )
 
-    #: The order of the slices
+    #: The order of the slices:
+    #: descending (largest first), ascending (smallest first) or original (as in the
+    #: data)
     slice_order: str = Field(
         default="descending",
-        description="The order of the slices, such as 'descending'",
+        description="The order of the slices: descending (largest first), ascending (smallest first) or original (as in the data)",
     )
 
     #: How many slices are drawn before the rest are joined into one
@@ -117,10 +119,11 @@ class DonutChart(ColorByColumnMixin, BaseChart):
         description="The format of the values. Use NumberFormat for numeric data, or provide custom format strings.",
     )
 
-    #: Whether to show each slice's share as a percent
+    #: Whether to show each slice as a percentage of the whole instead of its own
+    #: number. Only matters when the labels show values
     show_percent: bool = Field(
         default=False,
-        description="Whether to show each slice's share as a percent",
+        description="Whether to show each slice as a percentage of the whole instead of its own number. Only matters when the labels show values",
     )
 
     #: Whether to print the name of each slice
@@ -141,10 +144,11 @@ class DonutChart(ColorByColumnMixin, BaseChart):
         description="Whether to put labels inside the slices",
     )
 
-    #: Whether to put labels outside the slices
+    #: Whether to put labels outside the ring, joined to their slices by lines.
+    #: Datawrapper then hides the color key
     outside_labels: bool = Field(
         default=False,
-        description="Whether to put labels outside the slices",
+        description="Whether to put labels outside the ring, joined to their slices by lines. Datawrapper then hides the color key",
     )
 
     #: Whether the outside labels take the color of their slice
@@ -169,7 +173,8 @@ class DonutChart(ColorByColumnMixin, BaseChart):
         description="Whether to print a label in the hole",
     )
 
-    #: What the hole label shows: 'total', 'single' (one row) or 'custom' (your text)
+    #: What the hole label shows:
+    #: 'total', 'single' (one row) or 'custom' (your text)
     center_label_type: str = Field(
         default="total",
         description="What the hole label shows: 'total', 'single' (one row) or 'custom' (your text)",
@@ -225,11 +230,12 @@ class DonutChart(ColorByColumnMixin, BaseChart):
     # Appearance
     #
 
-    #: The default color for the chart (palette index or hex string)
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The default color for the chart (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: A mapping of slice names to colors

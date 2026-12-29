@@ -64,10 +64,11 @@ class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
         description="How the slices are ordered inside each pie: largest first (descending), smallest first (ascending) or as in the data (original)",
     )
 
-    #: Whether to show each slice as a percentage of its pie
+    #: Whether to show each slice as a percentage of the whole instead of its own
+    #: number. Only matters when the labels show values
     show_percent: bool = Field(
         default=False,
-        description="Whether to show each slice as a percentage of its pie",
+        description="Whether to show each slice as a percentage of the whole instead of its own number. Only matters when the labels show values",
     )
 
     #: How many slices to keep before the rest are joined in one group
@@ -172,11 +173,12 @@ class MultiplePieChart(CategoryLabelsOrderMixin, ColorByColumnMixin, BaseChart):
     # Color
     #
 
-    #: The base color of the slices (palette index or hex string)
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color of the slices (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: A mapping of slice names to colors

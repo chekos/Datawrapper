@@ -181,7 +181,8 @@ class DualAxisChart(
         },
     )
 
-    #: False: the type's definition has ``supportsFitHeight``, so its height is fixed.
+    #: False:
+    #: the type's definition has ``supportsFitHeight``, so its height is fixed.
     sizes_own_height: ClassVar[bool] = False
 
     #: The type of datawrapper chart to create
@@ -214,11 +215,12 @@ class DualAxisChart(
         description="How the columns of one axis (the one named by other_mark_axis) are drawn: column, line or area. In the samples the columns of the other axis are the ones set up as lines in `lines`.",
     )
 
-    #: Which axis the 'other' marks belong to
+    #: Which axis the columns drawn as other_mark_type belong to:
+    #: y (left) or y2 (right)
     other_mark_axis: Literal["y", "y2"] | str = Field(
         default="y",
         alias="otherMarkAxis",
-        description="Which axis (y or y2) holds the columns drawn as other_mark_type",
+        description="Which axis the columns drawn as other_mark_type belong to: y (left) or y2 (right)",
     )
 
     #: How the stacked areas are ordered, from bottom to top
@@ -241,11 +243,12 @@ class DualAxisChart(
         description="Change the shown values of stacked columns or areas so that every total adds up to 100%",
     )
 
-    #: Whether each stacked column shows its total
+    #: Whether to write the total above each stack. It does nothing if some
+    #: columns mix positive and negative numbers
     totals_labels: bool = Field(
         default=False,
         alias="totalsLabels",
-        description="On stacked columns, show the total of each column. It does nothing if some columns mix positive and negative values",
+        description="Whether to write the total above each stack. It does nothing if some columns mix positive and negative numbers",
     )
 
     #: Whether text labels on the horizontal axis are turned sideways
@@ -280,11 +283,12 @@ class DualAxisChart(
     # Marks
     #
 
-    #: The space between columns, as a percentage
+    #: The space between columns, from 0 (as close as possible) to 100 (as far
+    #: apart as possible)
     bar_padding: int | float = Field(
         default=60,
         alias="bar-padding",
-        description="The space between columns, as a percentage",
+        description="The space between columns, from 0 (as close as possible) to 100 (as far apart as possible)",
     )
 
     #: The interpolation method for lines on the left axis
@@ -293,11 +297,13 @@ class DualAxisChart(
         description="The interpolation method to use when drawing lines on the left axis",
     )
 
-    #: The interpolation method for lines on the right axis
+    #: How lines and areas on the right axis are drawn between points, such as
+    #: linear, step or monotone-x. The left axis has its own setting,
+    #: interpolation
     interpolation_y2: LineInterpolation | str = Field(
         default="linear",
         alias="interpolation-y2",
-        description="The interpolation method to use when drawing lines on the right axis",
+        description="How lines and areas on the right axis are drawn between points, such as linear, step or monotone-x. The left axis has its own setting, interpolation",
     )
 
     #: Settings for individual columns, keyed by column name, as Datawrapper saves them
@@ -310,11 +316,12 @@ class DualAxisChart(
     # Colors
     #
 
-    #: The base color for the left axis (palette index or hex string)
+    #: The color of everything on the left axis without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color for the left axis (palette index or hex string)",
+        description="The color of everything on the left axis without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: The base color for the right axis
@@ -352,18 +359,23 @@ class DualAxisChart(
         description="Whether to show the color key",
     )
 
-    #: Whether the key is split by axis ("horizontal") or shown together ("combined")
+    #: How the color key is laid out:
+    #: horizontal (left axis names on the left, right axis names on the right),
+    #: vertical (one line for each axis) or combined (all on one line). It does
+    #: nothing when every column is on the same axis
     legend_split: str = Field(
         default="horizontal",
         alias="legendSplit",
-        description="How the color key is laid out: 'horizontal' or 'combined'",
+        description="How the color key is laid out: horizontal (left axis names on the left, right axis names on the right), vertical (one line for each axis) or combined (all on one line). It does nothing when every column is on the same axis",
     )
 
-    #: Whether the key is drawn beside the axes
+    #: Whether the color key says which names belong to the left scale and which
+    #: to the right. In a horizontal key this shows only when the names do not fit
+    #: on one line
     legend_side_keys: bool = Field(
         default=True,
         alias="legendSideKeys",
-        description="Whether the color key sits beside the axes",
+        description="Whether the color key says which names belong to the left scale and which to the right. In a horizontal key this shows only when the names do not fit on one line",
     )
 
     #: Whether to stack the color legend
@@ -405,11 +417,12 @@ class DualAxisChart(
         description="The title of the right axis",
     )
 
-    #: Whether the axis titles take the base colors
+    #: Whether each axis title takes the base color of its side. It does nothing
+    #: on a side whose columns have different colors
     axis_titles_base_color: bool = Field(
         default=True,
         alias="axisTitlesBaseColor",
-        description="Whether the axis titles take the base colors",
+        description="Whether each axis title takes the base color of its side. It does nothing on a side whose columns have different colors",
     )
 
     #: Whether the axis titles are shown
@@ -419,18 +432,20 @@ class DualAxisChart(
         description="Whether the axis titles are shown",
     )
 
-    #: Whether the ticks of the two axes are lined up
+    #: Whether to line up the grid lines of the left and right axes. This can add
+    #: empty space at the top or bottom. When off, each axis fits its own data
     dual_y_ticks_aligned: bool = Field(
         default=False,
         alias="dualYTicksAligned",
-        description="Whether the ticks of the two vertical axes are lined up",
+        description="Whether to line up the grid lines of the left and right axes. This can add empty space at the top or bottom. When off, each axis fits its own data",
     )
 
-    #: Whether the two axes share proportional domains. Off, like Datawrapper's definition.
+    #: Whether to line up the ranges of the left and right axes so that both grow
+    #: at the same rate, which avoids misleading comparisons
     proportional_y_domains: bool = Field(
         default=False,
         alias="proportionalYDomains",
-        description="Whether the two vertical axes keep proportional domains",
+        description="Whether to line up the ranges of the left and right axes so that both grow at the same rate, which avoids misleading comparisons",
     )
 
     #: Custom range for the right axis
@@ -457,18 +472,22 @@ class DualAxisChart(
         description="Format string for the right axis grid labels. Left out unless set.",
     )
 
-    #: The labeling of the left axis labels
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y_grid_labels: GridLabelPosition | str = Field(
         default="auto",
         alias="y-grid-labels",
-        description="The labeling of the left axis grid labels",
+        description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
-    #: The labeling of the right axis labels
+    #: Where the numbers of the right axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens)
     y2_grid_labels: GridLabelPosition | str = Field(
         default="auto",
         alias="y2-grid-labels",
-        description="The labeling of the right axis grid labels",
+        description="Where the numbers of the right axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens)",
     )
 
     #: Which side to put the y-axis labels on
@@ -482,11 +501,12 @@ class DualAxisChart(
     # Height
     #
 
-    #: How the height of the plot is set
+    #: How the height of the plot is set:
+    #: fixed (a number of pixels) or ratio (a share of the chart's width)
     plot_height_mode: Literal["fixed", "ratio"] = Field(
         default="fixed",
         alias="plotHeightMode",
-        description="How the plot height is set: a fixed height or a ratio of the width",
+        description="How the height of the plot is set: fixed (a number of pixels) or ratio (a share of the chart's width)",
     )
 
     #: The fixed plot height
@@ -507,18 +527,20 @@ class DualAxisChart(
     # Labels and tooltips
     #
 
-    #: The value labels
+    #: Whether to write numbers on the chart, and where they go. Set their format
+    #: with value_labels_format
     value_labels: DualAxisValueLabels = Field(
         default_factory=DualAxisValueLabels,
         alias="valueLabels",
-        description="The value labels",
+        description="Whether to write numbers on the chart, and where they go. Set their format with value_labels_format",
     )
 
-    #: The number format of the left axis value labels
+    #: The number format of the value labels on the left axis, such as 0.0. Left
+    #: out unless set. The right axis has its own setting, value_labels_format_y2
     value_labels_format: str | None = Field(
         default=None,
         alias="value-labels-format",
-        description="The number format of the left axis value labels. Left out unless set.",
+        description="The number format of the value labels on the left axis, such as 0.0. Left out unless set. The right axis has its own setting, value_labels_format_y2",
     )
 
     #: The number format of the right axis value labels
@@ -528,39 +550,43 @@ class DualAxisChart(
         description="The number format of the right axis value labels. Left out unless set.",
     )
 
-    #: Whether to highlight the hovered marks
+    #: Whether pointing at a name in the color key makes its marks stand out
     hover_highlight: bool = Field(
         default=False,
         alias="hover-highlight",
-        description="Whether the hovered marks are highlighted",
+        description="Whether pointing at a name in the color key makes its marks stand out",
     )
 
-    #: Whether or not to show tooltips on hover
+    #: Whether to show a box with the values when a reader points at the chart
     show_tooltips: bool = Field(
         default=True,
         alias="show-tooltips",
-        description="Whether or not to show tooltips on hover",
+        description="Whether to show a box with the values when a reader points at the chart",
     )
 
-    #: Whether tooltips show a title
+    #: Whether the tooltip is headed by the value on the horizontal axis. When
+    #: off, Datawrapper shows that value on the axis instead
     show_tooltip_title: bool = Field(
         default=True,
         alias="showTooltipTitle",
-        description="Whether tooltips show a title",
+        description="Whether the tooltip is headed by the value on the horizontal axis. When off, Datawrapper shows that value on the axis instead",
     )
 
-    #: Whether tooltips are hidden when the point has no data
+    #: Whether the tooltip leaves out rows with no data at that point. When off,
+    #: they show a dash
     tooltip_auto_hide_no_data: bool = Field(
         default=True,
         alias="tooltipAutoHideNoData",
-        description="Whether tooltips are hidden when there is no data at the pointer",
+        description="Whether the tooltip leaves out rows with no data at that point. When off, they show a dash",
     )
 
-    #: The format for the x values in tooltips
+    #: The format of the horizontal axis value in tooltips. Use DateFormat for
+    #: dates, NumberFormat for numbers or a custom format string. When not set,
+    #: the format of the horizontal axis is used
     tooltip_x_format: DateFormat | str | None = Field(
         default=None,
         alias="tooltip-x-format",
-        description="The format for the x values in tooltips. Left out unless set.",
+        description="The format of the horizontal axis value in tooltips. Use DateFormat for dates, NumberFormat for numbers or a custom format string. When not set, the format of the horizontal axis is used",
     )
 
     #: The format for the left axis values in tooltips

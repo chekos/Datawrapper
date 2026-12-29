@@ -110,11 +110,12 @@ class ColumnChart(
     # Appearance
     #
 
-    #: The base color for the chart (palette index or hex string)
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color for the chart (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: The negative color to use, if you want one
@@ -152,11 +153,12 @@ class ColumnChart(
         description="A list of columns to exclude from the color key",
     )
 
-    #: The padding between bars as a percentage of the bar width
+    #: The space between columns, from 0 (as close as possible) to 100 (as far
+    #: apart as possible)
     bar_padding: int = Field(
         default=30,
         alias="bar-padding",
-        description="The padding between bars as a percentage of the bar width",
+        description="The space between columns, from 0 (as close as possible) to 100 (as far apart as possible)",
     )
 
     #: How to set the plot height
@@ -187,17 +189,19 @@ class ColumnChart(
         description="Whether or not to sort the columns by their values",
     )
 
-    #: Which column of values to sort by. No visible effect on this chart.
+    #: Saved as first or last, but no effect was seen:
+    #: Datawrapper sorts by the column of values it draws
     sort_by: Literal["first", "last"] = Field(
         default="first",
         alias="sort-by",
-        description="Which column of values to sort by. No visible effect is known: Datawrapper sorts by the column it draws.",
+        description="Saved as first or last, but no effect was seen: Datawrapper sorts by the column of values it draws",
     )
 
-    #: Whether or not to compare two columns of values side by side
+    #: Whether to draw two columns of values side by side, such as before and
+    #: after
     compare: bool = Field(
         default=False,
-        description="Whether or not to compare two columns of values side by side",
+        description="Whether to draw two columns of values side by side, such as before and after",
     )
 
     #: Whether or not to label the difference when comparing
@@ -206,11 +210,13 @@ class ColumnChart(
         description="Whether or not to label the difference when comparing. Only matters when compare is on.",
     )
 
-    #: Whether or not to hide the tabs that switch between the views of a comparison
+    #: Whether to hide the tabs that let readers switch between columns of values.
+    #: When on, only one column of values is drawn. When off, absolute_scale keeps
+    #: the scale the same on every tab
     disable_tabs: bool = Field(
         default=True,
         alias="disable-tabs",
-        description="Whether or not to hide the tabs that switch between the views of a comparison. Only matters when compare is on.",
+        description="Whether to hide the tabs that let readers switch between columns of values. When on, only one column of values is drawn. When off, absolute_scale keeps the scale the same on every tab",
     )
 
     #: Whether the tabs share one scale so column heights stay comparable
@@ -226,11 +232,11 @@ class ColumnChart(
         description="Colored bars or ranges drawn behind or over the columns",
     )
 
-    #: Whether or not to reverse the order of the columns
+    #: Whether to flip the order of the columns, so the last one comes first
     reverse_order: bool = Field(
         default=False,
         alias="reverse-order",
-        description="Whether or not to reverse the order of the columns",
+        description="Whether to flip the order of the columns, so the last one comes first",
     )
 
     #
@@ -258,18 +264,20 @@ class ColumnChart(
         description="Whether or not to show value labels",
     )
 
-    #: Where the x axis labels sit when the data has negative values: along the zero line ("baseline") or at the bottom of the chart ("bottom")
+    #: Where the labels under the columns go when some values are negative:
+    #: baseline (along the zero line) or bottom (under the whole chart)
     x_grid_alignment: Literal["baseline", "bottom"] = Field(
         default="baseline",
         alias="xGridAlignment",
-        description="Where the x axis labels sit when the data has negative values. With baseline they sit along the zero line, with bottom they sit at the bottom of the chart.",
+        description="Where the labels under the columns go when some values are negative: baseline (along the zero line) or bottom (under the whole chart)",
     )
 
-    #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
+    #: Whether the labels under the columns are turned sideways:
+    #: auto (only when they do not fit), on (always) or off (never)
     rotate_labels: Literal["auto", "on", "off"] = Field(
         default="auto",
         alias="rotate-labels",
-        description="Whether the labels under the columns are turned to fit (auto), always turned (on) or kept flat (off)",
+        description="Whether the labels under the columns are turned sideways: auto (only when they do not fit), on (always) or off (never)",
     )
 
     #: How to format the value labels (use DateFormat or NumberFormat enum or custom format strings)

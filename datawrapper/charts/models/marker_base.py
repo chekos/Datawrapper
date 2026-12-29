@@ -10,7 +10,7 @@ from collections.abc import Callable
 from copy import deepcopy
 from typing import Any, ClassVar, Literal, Self, cast
 
-from pydantic import BaseModel, ConfigDict, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 from .kept_settings import (
     KeptSetting,
@@ -229,7 +229,8 @@ class MarkerPart(BaseModel):
     #: Where each field is saved, and how it is read
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {}
 
-    #: Fields that are dictionaries of their own: the class, and its name
+    #: Fields that are dictionaries of their own:
+    #: the class, and its name
     _PARTS: ClassVar[dict[str, tuple[type["MarkerPart"], str]]] = {}
 
     #: The dictionary this was read from, when it came from Datawrapper
@@ -382,9 +383,11 @@ class MarkerTooltip(MarkerPart):
     }
 
     #: Whether the tooltip shows
-    enabled: bool | None = None
+    enabled: bool | None = Field(default=None, description="Whether the tooltip shows")
     #: The text, which Datawrapper draws as HTML
-    text: str | None = None
+    text: str | None = Field(
+        default=None, description="The text, which Datawrapper draws as HTML"
+    )
 
 
 class MarkerVisibility(MarkerPart):
@@ -403,13 +406,22 @@ class MarkerVisibility(MarkerPart):
     }
 
     #: Whether the marker is drawn at all
-    enabled: bool | None = None
+    enabled: bool | None = Field(
+        default=None, description="Whether the marker is drawn at all"
+    )
     #: ``False`` for every screen, or only ``"desktop"`` or ``"mobile"``
-    viewport: Literal[False, "desktop", "mobile"] | None = None
+    viewport: Literal[False, "desktop", "mobile"] | None = Field(
+        default=None,
+        description="Which screens show the marker: desktop, mobile, or False for all of them",
+    )
     #: The older way to show or hide on phones
-    mobile: bool | None = None
+    mobile: bool | None = Field(
+        default=None, description="The older way to show or hide on phones"
+    )
     #: The older way to show or hide on wide screens
-    desktop: bool | None = None
+    desktop: bool | None = Field(
+        default=None, description="The older way to show or hide on wide screens"
+    )
 
 
 class Marker(MarkerPart):
@@ -433,13 +445,23 @@ class Marker(MarkerPart):
     }
 
     #: A name no other marker has. One is made up when the map is saved.
-    id: str | None = None
+    id: str | None = Field(
+        default=None,
+        description="A name no other marker has. One is made up when the map is saved",
+    )
     #: The marker's name, and for a point the label on the map (HTML allowed)
-    title: str | None = None
+    title: str | None = Field(
+        default=None,
+        description="The marker's name, and for a point the label on the map (HTML allowed)",
+    )
     #: Whether the marker is locked in Datawrapper's editor
-    locked: bool | None = None
+    locked: bool | None = Field(
+        default=None, description="Whether the marker is locked in Datawrapper's editor"
+    )
     #: When the marker is shown
-    visibility: MarkerVisibility | None = None
+    visibility: MarkerVisibility | None = Field(
+        default=None, description="When the marker is shown"
+    )
 
     @property
     def type(self) -> str:
@@ -528,13 +550,23 @@ class DetailedMarker(Marker):
     }
 
     #: The ``id`` of the MarkerGroup the marker is in
-    group_id: str | None = None
+    group_id: str | None = Field(
+        default=None, description="The id of the MarkerGroup the marker is in"
+    )
     #: What a file the marker was imported from said about it. It is public.
-    data: JsonValue = None
+    data: JsonValue = Field(
+        default=None,
+        description="What a file the marker was imported from said about it. It is public",
+    )
     #: The older way to show or hide a marker
-    visible: bool | None = None
+    visible: bool | None = Field(
+        default=None, description="The older way to show or hide a marker"
+    )
     #: The box of text for a reader who points at the marker
-    tooltip: MarkerTooltip | None = None
+    tooltip: MarkerTooltip | None = Field(
+        default=None,
+        description="The box of text for a reader who points at the marker",
+    )
 
 
 class OtherMarker(Marker):
@@ -549,7 +581,7 @@ class OtherMarker(Marker):
     """
 
     #: The whole marker, as it is saved
-    settings: JsonObject
+    settings: JsonObject = Field(description="The whole marker, as it is saved")
 
     def model_post_init(self, context: object) -> None:
         """Use the ``id`` in ``settings`` for a new marker given no other.

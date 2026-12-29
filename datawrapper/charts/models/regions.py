@@ -97,13 +97,19 @@ class RegionKey(BaseModel):
     """
 
     #: The key's name, such as ``"NAME"``
-    value: str
+    value: str = Field(description="The key's name, such as NAME")
 
     #: Whether keys are compared as text. If not, they are compared as numbers
-    alphanum: bool = True
+    alphanum: bool = Field(
+        default=True,
+        description="Whether keys are compared as text. If not, they are compared as numbers",
+    )
 
     #: The key of each region on the map. Some base maps list none
-    values: list[str | int | float | None] = Field(default_factory=list)
+    values: list[str | int | float | None] = Field(
+        default_factory=list,
+        description="The key of each region on the map. Some base maps list none",
+    )
 
     @classmethod
     def fetch(cls, client: Datawrapper, basemap: str, name: str) -> Self | None:

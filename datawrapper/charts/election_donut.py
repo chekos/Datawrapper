@@ -96,11 +96,12 @@ class ElectionDonutChart(BaseChart):
         description="The color of the slice that holds the grouped rest, as a hex color or a palette number. Drawn only when the party colors are on (color_category with color_by_column on). Not saved unless set.",
     )
 
-    #: The format of the numbers (use NumberFormat enum or custom format strings)
+    #: The format of the numbers in the labels, such as 0,0. Use NumberFormat or a
+    #: custom format string
     number_format: NumberFormat | str = Field(
         default="0,0.[00]",
         alias="number-format",
-        description="The format of the numbers. Use NumberFormat or provide a custom format string.",
+        description="The format of the numbers in the labels, such as 0,0. Use NumberFormat or a custom format string",
     )
 
     #: Whether to write the party name on each slice (not written unless set)
@@ -117,7 +118,9 @@ class ElectionDonutChart(BaseChart):
         description="Whether to write the number of seats on each slice. Not saved unless set.",
     )
 
-    #: The shape of the donut: "extended-arc" (Datawrapper's default) or "semicircle", which has a flat bottom edge. Any other text draws the default (not written unless set)
+    #: The shape of the donut:
+    #: "extended-arc" (Datawrapper's default) or "semicircle", which has a flat
+    #: bottom edge. Any other text draws the default (not written unless set)
     donut_shape: str | None = Field(
         default=None,
         alias="donut-shape",
@@ -163,11 +166,12 @@ class ElectionDonutChart(BaseChart):
     # Appearance
     #
 
-    #: The color of slices without a color of their own (palette index or hex string)
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The color of slices without a color of their own (palette index or hex string)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: A mapping of party names to colors

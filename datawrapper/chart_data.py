@@ -61,8 +61,8 @@ class ChartDataReader:
     #: The delimiters Datawrapper accepts for chart data.
     DELIMITERS: ClassVar[tuple[str, ...]] = (",", ";", "\t", "|")
 
-    #: Text a number would not write back the same way: a leading or trailing
-    #: space, or a leading zero before another digit ("05001").
+    #: Text a number would not write back the same way:
+    #: a leading or trailing space, or a leading zero before another digit ("05001").
     _TEXT_A_NUMBER_WOULD_CHANGE: ClassVar[re.Pattern[str]] = re.compile(
         r"\s.*|.*\s|[+-]?0\d.*"
     )

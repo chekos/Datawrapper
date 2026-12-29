@@ -384,8 +384,8 @@ class TextAnnotation(BaseModel):
     #: The size of the text
     size: int = Field(default=14, description="The size of the text")
 
-    #: The text to display
-    text: str = Field(min_length=1, description="The text to display")
+    #: The words to show
+    text: str = Field(min_length=1, description="The words to show")
 
     #: The alignment of the text
     align: TextAlign | str = Field(

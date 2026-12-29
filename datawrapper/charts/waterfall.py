@@ -98,42 +98,49 @@ class WaterfallChart(
         description="Whether the y grid is subdivided. Not saved unless set.",
     )
 
-    #: How the y grid labels are shown: "auto" or "off" in the samples
+    #: Where the numbers of the vertical axis go:
+    #: outside the plot, inside it (above the grid lines), off (hidden) or auto
+    #: (outside when there is room, inside on narrow screens). Not saved unless set
     y_grid_labels: str | None = Field(
         default=None,
         alias="y-grid-labels",
-        description="How the y grid labels are shown. The samples use auto and off.",
+        description="Where the numbers of the vertical axis go: outside the plot, inside it (above the grid lines), off (hidden) or auto (outside when there is room, inside on narrow screens). Not saved unless set",
     )
 
-    #: Which side the y-axis labels are on
+    #: Which side the numbers of the vertical axis are on:
+    #: left or right. The right suits charts where the latest values matter most
     y_grid_label_align: str | None = Field(
         default=None,
         alias="y-grid-label-align",
-        description="Which side the y-axis labels are on. The samples use left.",
+        description="Which side the numbers of the vertical axis are on: left or right. The right suits charts where the latest values matter most",
     )
 
-    #: Whether the labels under the columns are turned to fit ("auto"), always turned ("on") or kept flat ("off")
+    #: Whether the labels under the columns are turned sideways:
+    #: auto (only when they do not fit), on (always) or off (never)
     rotate_labels: Literal["auto", "on", "off"] | None = Field(
         default=None,
         alias="rotate-labels",
-        description="Whether the labels under the columns are turned to fit (auto), always turned (on) or kept flat (off)",
+        description="Whether the labels under the columns are turned sideways: auto (only when they do not fit), on (always) or off (never)",
     )
 
     #
     # What the columns show
     #
 
-    #: Whether the table holds changes ("differences") or running totals ("runningTotals")
+    #: What the numbers are:
+    #: differences (the change at each step) or runningTotals (the total after each
+    #: step)
     data_format: Literal["differences", "runningTotals"] | None = Field(
         default=None,
         alias="dataFormat",
-        description="Whether the table holds changes (differences) or running totals (runningTotals)",
+        description="What the numbers are: differences (the change at each step) or runningTotals (the total after each step)",
     )
 
-    #: Whether subtotal columns are drawn
+    #: Whether to add a column with the subtotal of each group. Set the column
+    #: that names the groups with groups_column. Not saved unless set
     subtotals: bool | None = Field(
         default=None,
-        description="Whether subtotal columns are drawn. Not saved unless set.",
+        description="Whether to add a column with the subtotal of each group. Set the column that names the groups with groups_column. Not saved unless set",
     )
 
     #: Whether the steps are sorted
@@ -142,7 +149,8 @@ class WaterfallChart(
         description="Whether the steps are sorted. Not saved unless set.",
     )
 
-    #: The sort direction: "ascending" or "descending" in the samples
+    #: The sort direction:
+    #: "ascending" or "descending" in the samples
     sort_by: str | None = Field(
         default=None,
         description="The sort direction. The samples use ascending and descending.",
@@ -180,18 +188,20 @@ class WaterfallChart(
         description="The color of the columns that go down. Not saved unless set.",
     )
 
-    #: The padding between columns
+    #: The space between columns, from 0 (as close as possible) to 100 (as far
+    #: apart as possible). Not saved unless set
     bar_padding: int | None = Field(
         default=None,
         alias="bar-padding",
-        description="The padding between columns. Not saved unless set.",
+        description="The space between columns, from 0 (as close as possible) to 100 (as far apart as possible). Not saved unless set",
     )
 
-    #: How the plot height is set: "fixed" in all the samples
+    #: How the height of the plot is set:
+    #: fixed (a number of pixels) or ratio (a share of the chart's width)
     plot_height_mode: Literal["fixed", "ratio"] | None = Field(
         default=None,
         alias="plotHeightMode",
-        description="How the plot height is set (fixed or ratio)",
+        description="How the height of the plot is set: fixed (a number of pixels) or ratio (a share of the chart's width)",
     )
 
     #: The fixed height of the plot

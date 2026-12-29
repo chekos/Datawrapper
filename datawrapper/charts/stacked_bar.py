@@ -100,11 +100,13 @@ class StackedBarChart(
         description="A mapping of layer names to colors",
     )
 
-    #: Whether to replace country codes with flags (use ReplaceFlagsType enum or raw string)
+    #: Turns country codes such as
+    #: :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as
+    #: text. Use ReplaceFlagsType or the text
     replace_flags: ReplaceFlagsType | str = Field(
         default="off",
         alias="replace-flags",
-        description="Whether to replace country codes with flags. Use ReplaceFlagsType enum for type safety or provide raw strings.",
+        description="Turns country codes such as :de: into flags of this shape: 4x3, 1x1 or circle. With off, the codes stay as text. Use ReplaceFlagsType or the text",
     )
 
     @field_validator("text_annotations", mode="before")
@@ -152,11 +154,11 @@ class StackedBarChart(
         description="Whether to use thick bars",
     )
 
-    #: Reverse the order of the ranges
+    #: Whether to flip the order of the rows, so the last one comes first
     reverse_order: bool = Field(
         default=False,
         alias="reverse-order",
-        description="Reverse the order of the ranges",
+        description="Whether to flip the order of the rows, so the last one comes first",
     )
 
     #: The number format for value labels (use DateFormat or NumberFormat enum or custom format strings)
@@ -166,18 +168,19 @@ class StackedBarChart(
         description="The number format for value labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
     )
 
-    #: The date format (use DateFormat enum or custom format strings)
+    #: The format of category labels that are dates, such as YYYY. Use DateFormat
+    #: or a custom format string
     date_label_format: DateFormat | str = Field(
         default="",
         alias="date-label-format",
-        description="The date format. Use DateFormat enum for common formats or provide custom format strings.",
+        description="The format of category labels that are dates, such as YYYY. Use DateFormat or a custom format string",
     )
 
-    #: Enables the legend
+    #: Whether to show a key that says what each color stands for
     show_color_key: bool = Field(
         default=False,
         alias="show-color-key",
-        description="Enables the legend",
+        description="Whether to show a key that says what each color stands for",
     )
 
     #: How to place the over-bar labels (use ValueLabelMode enum or raw string)
@@ -191,18 +194,20 @@ class StackedBarChart(
 
     # Additional fields found in sample data
 
-    #: Whether to display values as percentages
+    #: Whether to stretch every bar to 100%, so the parts show shares instead of
+    #: amounts
     stack_percentages: bool = Field(
         default=False,
         alias="stack-percentages",
-        description="Whether to display values as percentages",
+        description="Whether to stretch every bar to 100%, so the parts show shares instead of amounts",
     )
 
-    #: Whether to sort bars
+    #: Whether to sort the bars by their value instead of keeping the order of the
+    #: data
     sort_bars: bool = Field(
         default=False,
         alias="sort-bars",
-        description="Whether to sort bars",
+        description="Whether to sort the bars by their value instead of keeping the order of the data",
     )
 
     #: Which column to sort by
@@ -212,11 +217,12 @@ class StackedBarChart(
         description="Which column to sort by",
     )
 
-    #: The base color (can be hex string or palette index)
+    #: The color of everything without a color of its own:
+    #: a palette number or a color such as #c71e1d
     base_color: str | int = Field(
         default=0,
         alias="base-color",
-        description="The base color (can be hex string or palette index)",
+        description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
     #: Whether to show a total at the end of each stack
@@ -226,18 +232,19 @@ class StackedBarChart(
         description="Whether to show a total label for each stack",
     )
 
-    #: Where the total label sits relative to its stack
+    #: Where the total of each bar goes:
+    #: before the bar or after its end
     totals_labels_position: Literal["before", "after"] = Field(
         default="before",
         alias="totals-labels-position",
-        description="Where the total label sits relative to its stack",
+        description="Where the total of each bar goes: before the bar or after its end",
     )
 
-    #: Whether to show value labels on the stacks
+    #: Whether to write the number on each part of the bars
     show_value_labels: bool = Field(
         default=True,
         alias="show-value-labels",
-        description="Whether to show value labels on the stacks",
+        description="Whether to write the number on each part of the bars",
     )
 
     #: When the value labels are visible
@@ -265,25 +272,27 @@ class StackedBarChart(
         description="Whether to show absolute values next to percentages. Only has an effect when stack_percentages is on.",
     )
 
-    #: On which side the labels are aligned
+    #: Where category labels line up:
+    #: left (at the edge of the chart) or right (next to the bars)
     label_alignment: Literal["left", "right"] = Field(
         default="left",
         alias="label-alignment",
-        description="On which side the labels are aligned",
+        description="Where category labels line up: left (at the edge of the chart) or right (next to the bars)",
     )
 
-    #: Whether to swap labels and values
+    #: Whether to swap the places of the category labels and the value labels
     swap_labels: bool = Field(
         default=False,
         alias="swap-labels",
-        description="Whether to swap labels and values",
+        description="Whether to swap the places of the category labels and the value labels",
     )
 
-    #: Whether to show the group labels
+    #: Whether to show a heading above each group. Only matters when the rows are
+    #: grouped by a column
     show_group_labels: bool = Field(
         default=True,
         alias="show-group-labels",
-        description="Whether to show the group labels",
+        description="Whether to show a heading above each group. Only matters when the rows are grouped by a column",
     )
 
     #: The rows to highlight, by name; the others are faded
@@ -307,22 +316,24 @@ class StackedBarChart(
         description="Whether to stack the color key. Only has an effect when the color key is shown.",
     )
 
-    #: The custom range for the x axis
+    #: The lowest and highest values on the value axis, such as [0, 100]. An empty
+    #: string at either end fits that end to the data
     custom_range: (
         list[int | float | str] | tuple[int | float | str, int | float | str]
     ) = Field(
         default_factory=_empty_range,
         alias="custom-range",
-        description="The custom range for the x axis",
+        description="The lowest and highest values on the value axis, such as [0, 100]. An empty string at either end fits that end to the data",
     )
 
     check_custom_range = pair_validator("custom_range")
 
-    #: Whether or not to show the x grid
+    #: Whether to show the value axis grid even when value labels are shown.
+    #: Without it, the grid is left out when the bars have labels
     force_grid: bool = Field(
         default=False,
         alias="force-grid",
-        description="Whether or not to show the x grid",
+        description="Whether to show the value axis grid even when value labels are shown. Without it, the grid is left out when the bars have labels",
     )
 
     #: Set custom grid lines
@@ -332,9 +343,12 @@ class StackedBarChart(
         description="Set custom grid lines. Shown when the x grid is on.",
     )
 
-    #: The position of the ticks
+    #: Where the numbers of the value axis go:
+    #: top (above the plot) or bottom (below it)
     tick_position: Literal["top", "bottom"] = Field(
-        default="top", alias="tick-position", description="The position of the ticks"
+        default="top",
+        alias="tick-position",
+        description="Where the numbers of the value axis go: top (above the plot) or bottom (below it)",
     )
 
     #: The format of the axis labels (use DateFormat or NumberFormat enum or custom format strings)
@@ -344,11 +358,12 @@ class StackedBarChart(
         description="The format of the axis labels. Use DateFormat for temporal data, NumberFormat for numeric data, or provide custom format strings.",
     )
 
-    #: Whether to use block labels
+    #: Whether to put each category label on its own line above its bar, which
+    #: leaves more room for long labels
     block_labels: bool = Field(
         default=False,
         alias="block-labels",
-        description="Whether to use block labels",
+        description="Whether to put each category label on its own line above its bar, which leaves more room for long labels",
     )
 
     #: The negative color to use, if you want one

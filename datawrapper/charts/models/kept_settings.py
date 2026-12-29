@@ -249,8 +249,8 @@ class SavedSection(BaseModel):
     #: Where each field is saved, and how it is read
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {}
 
-    #: The settings that giving a field fills in: field, then the other field and
-    #: the value it needs
+    #: The settings that giving a field fills in:
+    #: field, then the other field and the value it needs
     _PARTNERS: ClassVar[dict[str, tuple[str, object]]] = {}
 
     @model_validator(mode="before")

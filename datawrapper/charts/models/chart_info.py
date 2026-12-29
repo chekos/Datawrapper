@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import TYPE_CHECKING, Self
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from .settings import JsonObject, SettingsReader
 
@@ -78,18 +78,41 @@ class ChartInfo(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    chart_id: str
-    title: str = ""
-    chart_type: str | None = None
-    folder_id: int | None = None
-    team_id: str | None = None
-    workspace: str | None = None
-    author_id: int | None = None
-    created_at: datetime | None = None
-    last_modified_at: datetime | None = None
-    published_at: datetime | None = None
-    public_url: str | None = None
-    public_version: int | None = None
+    chart_id: str = Field(description="The chart's ID")
+    title: str = Field(default="", description="The chart's headline")
+    chart_type: str | None = Field(
+        default=None, description="Datawrapper's name for the type, such as d3-lines"
+    )
+    folder_id: int | None = Field(
+        default=None, description="The folder the chart is in. None for the top level"
+    )
+    team_id: str | None = Field(
+        default=None,
+        description="The team that owns the chart, which the API calls organizationId. None for a private chart",
+    )
+    workspace: str | None = Field(
+        default=None, description="The short name of the workspace the chart is in"
+    )
+    author_id: int | None = Field(
+        default=None, description="The ID of the user who made the chart"
+    )
+    created_at: datetime | None = Field(
+        default=None, description="When the chart was made"
+    )
+    last_modified_at: datetime | None = Field(
+        default=None, description="When the chart was last changed"
+    )
+    published_at: datetime | None = Field(
+        default=None, description="When the chart was last published. None if it is not"
+    )
+    public_url: str | None = Field(
+        default=None,
+        description="The web address of the published chart. None if it is not published, even when Datawrapper still lists the old address",
+    )
+    public_version: int | None = Field(
+        default=None,
+        description="A number that goes up each time the chart is published. Unpublishing sets it back to 0",
+    )
 
     @property
     def is_published(self) -> bool:

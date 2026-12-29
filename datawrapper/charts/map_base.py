@@ -262,10 +262,12 @@ class MapBase(BaseChart):
     # Base map
     #
 
-    #: Datawrapper's name for the base map, such as ``"us-states"``
+    #: Datawrapper's name for the base map, such as 'us-states'. A choropleth map
+    #: colors only the regions whose keys match your data, and a symbol map draws
+    #: only the places inside the map
     basemap: str | None = Field(
         default=None,
-        description="Datawrapper's name for the base map, such as 'us-states'",
+        description="Datawrapper's name for the base map, such as 'us-states'. A choropleth map colors only the regions whose keys match your data, and a symbol map draws only the places inside the map",
     )
     #: The kind of region key the base map is matched on, such as ``"NAME"``
     basemap_key: str | None = Field(
@@ -342,23 +344,25 @@ class MapBase(BaseChart):
     # Tooltips
     #
 
-    #: Whether a box of details shows over a region
+    #: Whether to show a box of details when a reader points at the map
     tooltip_enabled: bool | None = Field(
         default=None,
         alias="tooltip-enabled",
-        description="Whether to show tooltips",
+        description="Whether to show a box of details when a reader points at the map",
     )
-    #: The tooltip's title, such as ``"{{ state }}"``
+    #: The heading of the tooltip. Put column names in double braces to fill in
+    #: their values, such as {{ Town }}
     tooltip_title: str | None = Field(
         default=None,
         alias="tooltip-title",
-        description="Tooltip title format",
+        description="The heading of the tooltip. Put column names in double braces to fill in their values, such as {{ Town }}",
     )
-    #: The tooltip's text, such as ``"{{ rate }}%"``
+    #: The text of the tooltip. Put column names in double braces to fill in their
+    #: values, such as {{ Town }}
     tooltip_body: str | None = Field(
         default=None,
         alias="tooltip-body",
-        description="Tooltip body format",
+        description="The text of the tooltip. Put column names in double braces to fill in their values, such as {{ Town }}",
     )
     #: Whether the tooltip stays open after a click
     tooltip_sticky: bool | None = Field(
@@ -397,17 +401,19 @@ class MapBase(BaseChart):
     # Size and borders
     #
 
-    #: The tallest the map may be, in pixels
+    #: The tallest the map may be, in pixels. The map still shrinks to fit a
+    #: narrower page
     max_map_height: int | float | None = Field(
         default=None,
         alias="max-map-height",
-        description="The tallest the map may be, in pixels",
+        description="The tallest the map may be, in pixels. The map still shrinks to fit a narrower page",
     )
-    #: The space around the map
+    #: The empty space around the map, as a percentage of the map's size.
+    #: Datawrapper lists 0 to 15 as the limits
     map_padding: int | float | None = Field(
         default=None,
         alias="map-padding",
-        description="The space around the map",
+        description="The empty space around the map, as a percentage of the map's size. Datawrapper lists 0 to 15 as the limits",
     )
     #: Where the map sits when it is narrower than its space
     map_align: MapAlignment | None = Field(
@@ -551,12 +557,12 @@ class MapBase(BaseChart):
     # Annotations
     #
 
-    #: Text placed on the map, with the longitude as ``x`` and latitude as ``y``
-    # Dictionaries are turned into annotation objects by the validator below.
+    #: Notes to write on the map. In each one, x is the longitude and y the
+    #: latitude
     text_annotations: Sequence[TextAnnotation | JsonObject] = Field(
         default_factory=list,
         alias="text-annotations",
-        description="Text placed on the map: x is the longitude, y the latitude",
+        description="Notes to write on the map. In each one, x is the longitude and y the latitude",
     )
 
     #: Series picked out in the editor, saved by maps but not drawn

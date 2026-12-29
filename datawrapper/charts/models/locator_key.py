@@ -86,46 +86,92 @@ class LocatorKeyItem(MarkerPart):
     }
 
     #: A name no other entry has. One is made up when the map is saved.
-    id: str | None = None
+    id: str | None = Field(
+        default=None,
+        description="A name no other entry has. One is made up when the map is saved",
+    )
     #: The kind of marker the entry stands for
-    type: KeyItemType | None = None
+    type: KeyItemType | None = Field(
+        default=None,
+        description="The kind of marker the entry stands for: point, line, area, arrow or none",
+    )
     #: The label (HTML allowed)
-    text: str | None = None
-    #: The color of the symbol: one color, or a list for icons with several
-    color: JsonValue = None
+    text: str | None = Field(default=None, description="The label (HTML allowed)")
+    #: The color of the symbol:
+    #: one color, or a list for icons with several
+    color: JsonValue = Field(
+        default=None,
+        description="The color of the symbol: one color, or a list for icons with several",
+    )
     #: The color of ``symbol``
-    text_color: str | None = None
+    text_color: str | None = Field(
+        default=None, description="The color of the letter or number in symbol"
+    )
     #: A letter or number drawn in the symbol, as older maps save it
-    symbol: str | None = None
+    symbol: str | None = Field(
+        default=None,
+        description="A letter or number drawn in the symbol, as older maps save it",
+    )
     #: An area's pattern, or ``False`` for none
-    pattern: str | Literal[False] | None = None
+    pattern: str | Literal[False] | None = Field(
+        default=None, description="An area's pattern, or False for none"
+    )
     #: The color of an area's outline, or ``"none"``
-    stroke: str | None = None
+    stroke: str | None = Field(
+        default=None,
+        description="The color of an area's outline. The word none draws no outline",
+    )
     #: The width of a line, or of an area's outline
-    stroke_width: float | None = Field(default=None, ge=0)
+    stroke_width: float | None = Field(
+        default=None, ge=0, description="The width of a line, or of an area's outline"
+    )
     #: The dashes of a line
-    stroke_dasharray: str | None = None
+    stroke_dasharray: str | None = Field(
+        default=None, description="The pattern of dashes in a line, such as 1,2"
+    )
     #: How solid the outline is, from 0 to 1
-    stroke_opacity: float | None = Field(default=None, ge=0, le=1)
+    stroke_opacity: float | None = Field(
+        default=None, ge=0, le=1, description="How solid the outline is, from 0 to 1"
+    )
     #: How solid the symbol is, from 0 to 1
-    fill_opacity: float | None = Field(default=None, ge=0, le=1)
+    fill_opacity: float | None = Field(
+        default=None, ge=0, le=1, description="How solid the symbol is, from 0 to 1"
+    )
     #: Whether the area highlights a region
-    highlight: bool | None = None
+    highlight: bool | None = Field(
+        default=None, description="Whether the area highlights a region"
+    )
     #: The color behind a point's icon
-    background_color: float | str | None = None
+    background_color: float | str | None = Field(
+        default=None, description="The color behind a point's icon"
+    )
     #: The shape behind a point's icon
-    background_style: str | None = None
+    background_style: str | None = Field(
+        default=None, description="The shape behind a point's icon"
+    )
     #: The symbol drawn for an arrow, a name of Datawrapper's such as
     #: ``ARROW_SYMBOL``. A new arrow entry with none gets that one.
-    icon_name: str | None = None
+    icon_name: str | None = Field(
+        default=None,
+        description="The symbol drawn for an arrow, by Datawrapper's name, such as vis-options/arrow-marker-list-item-line-open-1. A new arrow entry without one gets that one",
+    )
     #: A letter or number drawn in the icon
-    icon_text: str | None = None
+    icon_text: str | None = Field(
+        default=None, description="A letter or number drawn in the icon"
+    )
     #: The color of ``icon_text``
-    icon_text_color: str | None = None
+    icon_text_color: str | None = Field(
+        default=None, description="The color of the letter or number in icon_text"
+    )
     #: Settings of the symbol the editor has turned off
-    disabled_styles: JsonValue = None
+    disabled_styles: JsonValue = Field(
+        default=None, description="Settings of the symbol the editor has turned off"
+    )
     #: The icon of a point entry. A new point entry with none gets a circle.
-    icon: MarkerIcon | None = None
+    icon: MarkerIcon | None = Field(
+        default=None,
+        description="The icon of a point entry. A new point entry with none gets a circle",
+    )
 
     @model_validator(mode="after")
     def _require_a_type(self) -> Self:
@@ -201,17 +247,27 @@ class LocatorKey(SavedSection):
     }
 
     #: Whether the key shows
-    enabled: bool | None = None
+    enabled: bool | None = Field(default=None, description="Whether the key shows")
     #: The heading of the key
-    title: str | None = None
+    title: str | None = Field(default=None, description="The heading of the key")
     #: Entries in columns, or one after another
-    style: KeyStyle | None = None
+    style: KeyStyle | None = Field(
+        default=None,
+        description="How the entries are arranged: grid (in columns) or list (one after another)",
+    )
     #: Above or below the map
-    position: KeyPosition | None = None
+    position: KeyPosition | None = Field(
+        default=None,
+        description="Where the key sits: top (above the map) or bottom (below it)",
+    )
     #: The width of a column in pixels
-    column_width: float | None = Field(default=None, ge=0)
+    column_width: float | None = Field(
+        default=None, ge=0, description="The width of a column in pixels"
+    )
     #: The entries, in order
-    items: list[LocatorKeyItem] | None = None
+    items: list[LocatorKeyItem] | None = Field(
+        default=None, description="The entries, in order"
+    )
 
     def write(self, section: JsonObject) -> None:
         """Write the key into the saved dictionary, naming new entries.
@@ -297,35 +353,66 @@ class CustomIcon(MarkerPart):
     }
 
     #: The icon's name
-    id: str | None = None
+    id: str | None = Field(default=None, description="The icon's name")
     #: An SVG path, or a list of shapes each with ``data`` and more
-    path: JsonValue = None
+    path: JsonValue = Field(
+        default=None,
+        description="An SVG path, or a list of shapes each with data and more",
+    )
     #: The width of the shape
-    width: float | None = Field(default=None, ge=0)
+    width: float | None = Field(
+        default=None, ge=0, description="The width of the shape"
+    )
     #: The height of the shape
-    height: float | None = Field(default=None, ge=0)
+    height: float | None = Field(
+        default=None, ge=0, description="The height of the shape"
+    )
     #: How far the shape reaches to the right
-    horiz_adv_x: float | None = Field(default=None, ge=0)
+    horiz_adv_x: float | None = Field(
+        default=None, ge=0, description="How far the shape reaches to the right"
+    )
     #: A size multiplier
-    scale: float | None = Field(default=None, ge=0)
+    scale: float | None = Field(
+        default=None, ge=0, description="How much larger or smaller to draw the shape"
+    )
     #: The width of a line around the shape
-    outline: float | None = Field(default=None, ge=0)
+    outline: float | None = Field(
+        default=None, ge=0, description="The width of a line around the shape"
+    )
     #: Where the icon sits up and down on its place
-    v_center: float | None = None
+    v_center: float | None = Field(
+        default=None, description="Where the icon sits up and down on its place"
+    )
     #: Where text inside the icon sits
-    text_baseline: float | None = None
+    text_baseline: float | None = Field(
+        default=None, description="Where text inside the icon sits"
+    )
     #: The point of the icon that sits on the place, as ``x`` and ``y``
-    anchor: JsonValue = None
+    anchor: JsonValue = Field(
+        default=None,
+        description="The point of the icon that sits on the place, as x and y",
+    )
     #: Text the editor offers inside the icon
-    text: JsonValue = None
+    text: JsonValue = Field(
+        default=None, description="Text the editor offers inside the icon"
+    )
     #: The colors the shapes are drawn in
-    default_colors: JsonValue = None
+    default_colors: JsonValue = Field(
+        default=None, description="The colors the shapes are drawn in"
+    )
     #: Whether to draw in ``default_colors``
-    use_default_colors: bool | None = None
+    use_default_colors: bool | None = Field(
+        default=None, description="Whether to draw in default_colors"
+    )
     #: Keep the colors on dark maps
-    disable_color_invert: bool | None = None
+    disable_color_invert: bool | None = Field(
+        default=None, description="Whether to keep the icon's colors on dark maps"
+    )
     #: Keep the outline's width when the icon is small
-    keep_true_stroke_size: bool | None = None
+    keep_true_stroke_size: bool | None = Field(
+        default=None,
+        description="Whether to keep the outline's width when the icon is small",
+    )
 
     @model_validator(mode="after")
     def _require_a_shape(self) -> Self:

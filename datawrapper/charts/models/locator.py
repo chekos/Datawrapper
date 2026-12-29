@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 from typing import ClassVar, Self
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 
 from .kept_settings import (
     KeptSetting,
@@ -98,26 +98,48 @@ class MapView(SavedSection):
     }
 
     #: The longitude of the middle of the map
-    longitude: float | None = None
+    longitude: float | None = Field(
+        default=None, description="The longitude of the middle of the map"
+    )
     #: The latitude of the middle of the map
-    latitude: float | None = None
+    latitude: float | None = Field(
+        default=None, description="The latitude of the middle of the map"
+    )
     #: How close the view is
-    zoom: float | None = None
+    zoom: float | None = Field(
+        default=None, description="How close the view is. A larger number is closer"
+    )
     #: The map's height, as a percentage of its width
-    height: float | None = None
+    height: float | None = Field(
+        default=None, description="The map's height, as a percentage of its width"
+    )
     #: How far the map is tilted, in degrees
-    pitch: float | None = None
+    pitch: float | None = Field(
+        default=None, description="How far the map is tilted, in degrees"
+    )
     #: How far the map is turned, in degrees
-    bearing: float | None = None
+    bearing: float | None = Field(
+        default=None, description="How far the map is turned, in degrees"
+    )
     #: How far the view is moved sideways, in pixels
-    offset_x: float | None = None
+    offset_x: float | None = Field(
+        default=None, description="How far the view is moved sideways, in pixels"
+    )
     #: How far the view is moved up or down, in pixels
-    offset_y: float | None = None
-    #: The four places the map must show: ``top``, ``right``, ``bottom`` and
-    #: ``left``, each ``[longitude, latitude]``. It wins over the middle and zoom.
-    fit: JsonObject | None = None
+    offset_y: float | None = Field(
+        default=None, description="How far the view is moved up or down, in pixels"
+    )
+    #: The four places the map must show:
+    #: ``top``, ``right``, ``bottom`` and ``left``, each ``[longitude, latitude]``.
+    #: It wins over the middle and zoom.
+    fit: JsonObject | None = Field(
+        default=None,
+        description="The four places the map must show: top, right, bottom and left, each [longitude, latitude]. It is used instead of longitude, latitude and zoom",
+    )
     #: An older form of ``fit``
-    bbox: list[JsonValue] | None = None
+    bbox: list[JsonValue] | None = Field(
+        default=None, description="An older form of fit. Use fit instead"
+    )
 
     @field_validator("longitude")
     @classmethod
@@ -307,22 +329,36 @@ class MapLayers(SavedSection):
     }
 
     #: Country borders
-    boundary_country: bool | None = None
+    boundary_country: bool | None = Field(
+        default=None, description="Whether to show country borders"
+    )
     #: State and province borders
-    boundary_state: bool | None = None
+    boundary_state: bool | None = Field(
+        default=None, description="Whether to show state and province borders"
+    )
     #: Buildings
-    building: bool | None = None
+    building: bool | None = Field(default=None, description="Whether to show buildings")
     #: Buildings drawn standing up
-    building3d: bool | None = None
+    building3d: bool | None = Field(
+        default=None, description="Whether to show buildings standing up, in 3D"
+    )
     #: Glaciers
-    glaciers: bool | None = None
+    glaciers: bool | None = Field(default=None, description="Whether to show glaciers")
     #: Parks and forests
-    green: bool | None = None
+    green: bool | None = Field(
+        default=None, description="Whether to show parks and forests"
+    )
     #: Mountain shading
-    mountains: bool | None = None
+    mountains: bool | None = Field(
+        default=None, description="Whether to show shading on mountains"
+    )
     #: Roads
-    roads: bool | None = None
+    roads: bool | None = Field(default=None, description="Whether to show roads")
     #: Built-up areas
-    urban: bool | None = None
+    urban: bool | None = Field(
+        default=None, description="Whether to show built-up areas"
+    )
     #: Lakes and other water
-    water: bool | None = None
+    water: bool | None = Field(
+        default=None, description="Whether to show lakes and other water"
+    )
