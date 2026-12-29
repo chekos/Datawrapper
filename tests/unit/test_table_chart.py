@@ -2721,3 +2721,88 @@ def test_a_legend_alone_is_checked_against_the_saved_heatmap():
         assert visualize["legend"]["customLabels"] == ["x", "y"]
         heatmap = visualize["heatmap"]
         assert {key: heatmap[key] for key in TARGET["heatmap"]} == TARGET["heatmap"]
+
+
+UNDRAWN_COLUMN = [
+    ("border_right", "2px", "borderRight"),
+    ("prepend", "about ", "prepend"),
+    ("append", " km", "append"),
+    ("compact_mode", True, "compactMode"),
+]
+UNDRAWN_MINI = [
+    ("min_dot", True, "dotMin"),
+    ("max_dot", True, "dotMax"),
+    ("baseline", True, "baseline"),
+    ("baseline_at", 2.5, "baselineAt"),
+]
+
+
+@pytest.mark.parametrize(("field", "value", "key"), UNDRAWN_COLUMN)
+def test_column_settings_with_no_visible_effect(field, value, key):
+    """They are saved, read back, and left out when not set."""
+    entry = TableColumn(column="a", **{field: value}).serialize_model()
+    assert entry == {key: value}
+    assert TableColumn.deserialize_model("a", entry)[field] == value
+    assert TableColumn(column="a").serialize_model() == {}
+
+
+def test_row_stick_to():
+    """A row's ``stick_to`` is saved and read back, and turns nothing else on."""
+    entry = TableRow(row=0, stick_to="top").serialize_model()
+    assert entry == {"stickTo": "top"}
+    assert TableRow.deserialize_model(0, entry)["stick_to"] == "top"
+
+
+@pytest.mark.parametrize("kind", [MiniLine, MiniColumn])
+@pytest.mark.parametrize(("field", "value", "key"), UNDRAWN_MINI)
+def test_mini_chart_settings_with_no_visible_effect(kind, field, value, key):
+    """They are saved and read back, and never cause a mismatch warning."""
+    chart = kind(**{field: value})
+    entry: JsonObject = {}
+    chart.write(entry)
+    assert entry["sparkline"][key] == value
+    assert kind.deserialize_model(entry["sparkline"])[field] == value
+    assert chart._drawn() == kind()._drawn()
+
+
+def test_a_whole_baseline_is_saved_without_a_decimal():
+    """``baseline_at`` is saved as ``5``, not ``5.0``, as the editor does."""
+    entry: JsonObject = {}
+    MiniLine(baseline_at=5).write(entry)
+    assert repr(entry["sparkline"]["baselineAt"]) == "5"
+
+
+def test_heatmap_palette_is_saved_only_when_set():
+    """A new heatmap holds no ``palette``, and clearing one writes the default."""
+    plain: JsonObject = {}
+    TableHeatmap().write(plain, complete=True)
+    assert "palette" not in plain
+    section: JsonObject = {}
+    TableHeatmap(palette=3).write(section, complete=True)
+    assert section["palette"] == 3
+    heatmap = TableHeatmap(**TableHeatmap.deserialize_model(section))
+    assert heatmap.palette == 3
+    heatmap.palette = None
+    heatmap.write(section, complete=False)
+    assert section["palette"] == 0
+
+
+def test_legend_settings_with_no_visible_effect():
+    """They are saved only when set, and read back."""
+    plain: JsonObject = {}
+    TableLegend().write(plain)
+    assert not {"interactive", "showTitle"} & set(plain)
+    section: JsonObject = {}
+    TableLegend(interactive=True, old_show_title=False).write(section)
+    assert (section["interactive"], section["showTitle"]) == (True, False)
+    read = TableLegend.deserialize_model(section)
+    assert (read["interactive"], read["old_show_title"]) == (True, False)
+
+
+@pytest.mark.parametrize(("title", "shown"), [("Rate", True), ("", False)])
+def test_changing_an_old_legend_keeps_its_title(title, shown):
+    """A legend saved with no title switch shows its title, so an edit keeps it on."""
+    chart = loaded({"legend": {"enabled": True, "title": title, "size": 170}})
+    chart.legend.size = 200
+    legend = chart.serialize_model()["metadata"]["visualize"]["legend"]
+    assert (legend["size"], legend["titleEnabled"]) == (200, shown)

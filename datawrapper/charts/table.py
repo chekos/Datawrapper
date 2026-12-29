@@ -85,6 +85,10 @@ _COLUMN_KEYS = {
     "min_width": "minWidth",
     "border_left": "borderLeft",
     "border_left_color": "borderLeftColor",
+    "border_right": "borderRight",
+    "prepend": "prepend",
+    "append": "append",
+    "compact_mode": "compactMode",
     "show_on_mobile": "showOnMobile",
     "show_on_desktop": "showOnDesktop",
     "sortable": "sortable",
@@ -122,6 +126,14 @@ _MINI_KEYS = {
     "color": "color",
     "range_min": "rangeMin",
     "range_max": "rangeMax",
+}
+
+#: The mini chart settings Datawrapper saves but does not draw, for both kinds.
+_MINI_UNDRAWN_KEYS = {
+    "min_dot": "dotMin",
+    "max_dot": "dotMax",
+    "baseline": "baseline",
+    "baseline_at": "baselineAt",
 }
 
 #: The settings only a mini line chart has.
@@ -165,6 +177,7 @@ _ROW_KEYS = {
     "format": "format",
     "override_format": "overrideFormat",
     "sticky": "sticky",
+    "stick_to": "stickTo",
     "move_row": "moveRow",
     "move_to": "moveTo",
 }
@@ -324,7 +337,7 @@ def _saved_form(name: str, value: object) -> object:
         return not value
     if name in ("range_min", "range_max") and isinstance(value, float):
         return str(int(value)) if value.is_integer() else str(value)
-    if name in ("height", "line_width") and isinstance(value, float):
+    if name in ("height", "line_width", "baseline_at") and isinstance(value, float):
         return int(value) if value.is_integer() else value
     return value
 
@@ -1060,6 +1073,31 @@ class _MiniChart(BaseModel):
         ),
     )
 
+    #: Meant to mark the lowest value. No visible effect.
+    min_dot: bool | None = Field(
+        default=None,
+        description="Meant to mark the lowest value. No visible effect is known",
+    )
+
+    #: Meant to mark the highest value. No visible effect.
+    max_dot: bool | None = Field(
+        default=None,
+        description="Meant to mark the highest value. No visible effect is known",
+    )
+
+    #: Meant to draw a line across the chart. No visible effect.
+    baseline: bool | None = Field(
+        default=None,
+        description="Meant to draw a line across the chart. No visible effect is known",
+    )
+
+    #: The number the baseline sits at. No visible effect.
+    baseline_at: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+        description="The number the baseline sits at. No visible effect is known",
+    )
+
     @field_validator("color", mode="before")
     @classmethod
     def _false_is_no_color(cls, value: object) -> object:
@@ -1103,7 +1141,11 @@ class _MiniChart(BaseModel):
             for key in old_kind._own_keys.values():
                 saved.pop(key, None)
         before = self.deserialize_model(saved)
-        for name, key in {**_MINI_KEYS, **self._own_keys}.items():
+        for name, key in {
+            **_MINI_KEYS,
+            **_MINI_UNDRAWN_KEYS,
+            **self._own_keys,
+        }.items():
             _write_changed(
                 saved,
                 key,
@@ -1156,6 +1198,10 @@ class _MiniChart(BaseModel):
             "color": read_color(chart, "color"),
             "range_min": read_number(chart, "rangeMin"),
             "range_max": read_number(chart, "rangeMax"),
+            "min_dot": chart.get_bool("dotMin"),
+            "max_dot": chart.get_bool("dotMax"),
+            "baseline": chart.get_bool("baseline"),
+            "baseline_at": read_number(chart, "baselineAt"),
         }
 
 
@@ -1420,6 +1466,7 @@ def _write_settings(
     defaults: JsonObject,
     *,
     complete: bool,
+    undrawn: JsonObject | None = None,
 ) -> None:
     """Write the settings of a heatmap or legend, keeping what is not modelled.
 
@@ -1434,6 +1481,8 @@ def _write_settings(
         before: The settings the model reads from what is saved.
         defaults: Datawrapper's default for every setting.
         complete: Whether to fill in missing settings even with no change.
+        undrawn: Datawrapper's default for each setting that changes nothing
+            visible. These are not filled in, only written when they change.
 
     Returns:
         None.
@@ -1451,10 +1500,11 @@ def _write_settings(
         {'size': 170}
     """
     changed = False
+    cleared = {**defaults, **(undrawn or {})}
     for key, value in values.items():
         if value != before[key]:
             changed = True
-            section[key] = deepcopy(defaults[key]) if value is None else value
+            section[key] = deepcopy(cleared[key]) if value is None else value
     if changed or complete:
         for key, default in defaults.items():
             section.setdefault(key, deepcopy(default))
@@ -1570,6 +1620,9 @@ class TableHeatmap(ColorScale):
     _NAME: ClassVar[str] = "heatmap"
     _STOP_CLASS: ClassVar[type[ColorStop]] = TableColorStop
 
+    #: Datawrapper's default for each setting that changes nothing visible
+    _UNDRAWN: ClassVar[JsonObject] = {"palette": 0}
+
     #: The colors of the scale
     # A table takes only its own stop class, which narrows the shared field.
     colors: list[str | TableColorStop] | None = Field(  # ty: ignore[incompatible-attribute-override]
@@ -1589,6 +1642,15 @@ class TableHeatmap(ColorScale):
     value_tooltips: bool | None = Field(
         default=None,
         description="Whether a hidden number shows when a reader points at its cell",
+    )
+
+    #: The palette the editor picked the colors from. No visible effect.
+    palette: int | None = Field(
+        default=None,
+        description=(
+            "The number of the palette the editor picked the colors from. No visible "
+            "effect is known"
+        ),
     )
 
     @model_validator(mode="before")
@@ -1653,6 +1715,7 @@ class TableHeatmap(ColorScale):
             **super()._saved_values(),
             "hideValues": self.hide_values,
             "valueTooltips": self.value_tooltips,
+            "palette": self.palette,
         }
 
     @staticmethod
@@ -1720,7 +1783,14 @@ class TableHeatmap(ColorScale):
         if keep_unset:
             values = {k: old[k] if v is None else v for k, v in values.items()}
         self._check_boundaries(values, old)
-        _write_settings(section, values, old, self._defaults(), complete=complete)
+        _write_settings(
+            section,
+            values,
+            old,
+            self._defaults(),
+            complete=complete,
+            undrawn=self._UNDRAWN,
+        )
         # An empty list of colors draws in gray.
         if (complete or values != old) and not section.get("colors"):
             section["colors"] = self._defaults()["colors"]
@@ -1748,6 +1818,7 @@ class TableHeatmap(ColorScale):
             **super().deserialize_model(data),
             "hide_values": heatmap.get_bool("hideValues"),
             "value_tooltips": heatmap.get_bool("valueTooltips"),
+            "palette": heatmap.get_int("palette"),
         }
 
 
@@ -1777,8 +1848,29 @@ class TableLegend(ColorLegend):
         True
     """
 
+    #: Datawrapper's default for each setting that changes nothing visible
+    _UNDRAWN: ClassVar[JsonObject] = {"interactive": False, "showTitle": True}
+
     #: Where the legend sits
     position: LegendPosition | None = Field(default=None, description="above or below")
+
+    #: Meant to let readers point at the legend. No visible effect on a table.
+    interactive: bool | None = Field(
+        default=None,
+        description=(
+            "Meant to let readers point at the legend. No visible effect on a table "
+            "is known"
+        ),
+    )
+
+    #: An older form of ``show_title``. Datawrapper ignores it.
+    old_show_title: bool | None = Field(
+        default=None,
+        description=(
+            "An older form of show_title that some charts still hold. Datawrapper "
+            "ignores it; use show_title"
+        ),
+    )
 
     def _saved_values(self) -> dict[str, JsonValue]:
         """Give each setting in the form Datawrapper saves it in.
@@ -1791,7 +1883,12 @@ class TableLegend(ColorLegend):
             >>> TableLegend(hide_items=[0])._saved_values()["hideItems"]
             [0]
         """
-        return {"position": self.position, **super()._saved_values()}
+        return {
+            "position": self.position,
+            "interactive": self.interactive,
+            "showTitle": self.old_show_title,
+            **super()._saved_values(),
+        }
 
     @staticmethod
     def _defaults() -> JsonObject:
@@ -1846,7 +1943,18 @@ class TableLegend(ColorLegend):
         )
         values, old = self._saved_values(), before._saved_values()
         complete = complete or is_new
-        _write_settings(section, values, old, self._defaults(), complete=complete)
+        defaults = self._defaults()
+        if not is_new:
+            # An old legend with no switch for its title shows the title it has.
+            defaults["titleEnabled"] = bool(values["title"])
+        _write_settings(
+            section,
+            values,
+            old,
+            defaults,
+            complete=complete,
+            undrawn=self._UNDRAWN,
+        )
         position = section.get("position")
         if (complete or values != old) and isinstance(position, str):
             section["position"] = _OLD_POSITIONS.get(position, position)
@@ -1876,6 +1984,8 @@ class TableLegend(ColorLegend):
         return {
             **super().deserialize_model(data),
             "position": position if position in get_args(LegendPosition) else None,
+            "interactive": SettingsReader(data).get_bool("interactive"),
+            "old_show_title": SettingsReader(data).get_bool("showTitle"),
         }
 
 
@@ -1954,6 +2064,42 @@ class TableColumn(BaseModel):
     #: The color of the line left of the column
     border_left_color: ColorValue | None = Field(
         default=None, description="The color of the line left of the column"
+    )
+
+    #: The width of a line right of the column. No visible effect.
+    border_right: BorderWidth | None = Field(
+        default=None,
+        description=(
+            "The width of a line right of the column. No visible effect is known; use "
+            "border_left on the next column"
+        ),
+    )
+
+    #: Text meant to go before each value. No visible effect.
+    prepend: str | None = Field(
+        default=None,
+        description=(
+            "Text meant to go before each value. No visible effect is known; put the "
+            "text in format"
+        ),
+    )
+
+    #: Text meant to go after each value. No visible effect.
+    append: str | None = Field(
+        default=None,
+        description=(
+            "Text meant to go after each value. No visible effect is known; put the "
+            "text in format"
+        ),
+    )
+
+    #: Meant to draw the column more tightly. No visible effect.
+    compact_mode: bool | None = Field(
+        default=None,
+        description=(
+            "Meant to draw the column more tightly. No visible effect is known; use "
+            "compact_mode on the chart"
+        ),
     )
 
     #: Whether phones show the column
@@ -2174,8 +2320,8 @@ class TableColumn(BaseModel):
 
         Examples:
             >>> column = TableColumn(column="a", sortable=False)
-            >>> column.serialize_model({"compactMode": True, "format": "0.0"})
-            {'compactMode': True, 'sortable': False}
+            >>> column.serialize_model({"unknown": True, "format": "0.0"})
+            {'unknown': True, 'sortable': False}
         """
         entry: JsonObject = deepcopy(saved) if saved else JsonObject()
         before = self.deserialize_model(self.column, entry)
@@ -2314,6 +2460,10 @@ class TableColumn(BaseModel):
             "min_width": entry.get_float("minWidth"),
             "border_left": _read_border(entry, "borderLeft"),
             "border_left_color": read_color(entry, "borderLeftColor"),
+            "border_right": _read_border(entry, "borderRight"),
+            "prepend": entry.get_str("prepend"),
+            "append": entry.get_str("append"),
+            "compact_mode": entry.get_bool("compactMode"),
             "show_on_mobile": entry.get_bool("showOnMobile"),
             "show_on_desktop": entry.get_bool("showOnDesktop"),
             "sortable": entry.get_bool("sortable"),
@@ -2401,6 +2551,15 @@ class TableRow(BaseModel):
     #: Whether the row is shown on every page of the table
     sticky: bool | None = Field(
         default=None, description="Whether the row is shown on every page of the table"
+    )
+
+    #: Where a sticky row is meant to stay. No visible effect.
+    stick_to: RowPosition | None = Field(
+        default=None,
+        description=(
+            "Where a sticky row is meant to stay: top or bottom. No visible effect is "
+            "known; use move_to"
+        ),
     )
 
     #: Whether to move the row out of its sorted place
@@ -2529,8 +2688,8 @@ class TableRow(BaseModel):
             The row's entry in ``rows``.
 
         Examples:
-            >>> TableRow(row=0, sticky=True).serialize_model({"stickTo": "top"})
-            {'stickTo': 'top', 'sticky': True}
+            >>> TableRow(row=0, sticky=True).serialize_model({"unknown": 1})
+            {'unknown': 1, 'sticky': True}
         """
         entry: JsonObject = deepcopy(saved) if saved else JsonObject()
         before = self.deserialize_model(self.row, entry)
@@ -2572,6 +2731,7 @@ class TableRow(BaseModel):
             "format": entry.get_str("format"),
             "override_format": entry.get_bool("overrideFormat"),
             "sticky": entry.get_bool("sticky"),
+            "stick_to": read_choice(entry, "stickTo", get_args(RowPosition)),
             "move_row": entry.get_bool("moveRow"),
             "move_to": read_choice(entry, "moveTo", get_args(RowPosition)),
         }

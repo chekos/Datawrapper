@@ -134,6 +134,7 @@ chart = dw.TableChart(
 | `heatmap` | Colors the column's numbers with the table's heatmap. See [Heatmaps and legends](#heatmaps-and-legends). |
 | `bar` | A `TableBar`, to draw the column's numbers as bars. See [Bars in cells](#bars-in-cells). |
 | `mini_chart` | A `MiniLine` or `MiniColumn`, to draw several columns of numbers as one small chart. See [Mini charts](#mini-charts). |
+| `border_right`, `prepend`, `append`, `compact_mode` | Saved by Datawrapper's editor, with [no visible effect](#settings-with-no-visible-effect). |
 
 Some settings only work when a switch is on, so giving them turns the switch on: `width` turns on `fixed_width`, `flag_style` turns on `replace_flags`, and `color_by`, `background_colors` and `text_colors` turn on `use_category_colors`. A switch you give yourself is left as you gave it. Colors with no `color_by` follow the column's own values. Adding the first color to an empty color map in place also turns the switch on, unless you set the switch. `min_width` turns nothing on.
 
@@ -226,6 +227,7 @@ Datawrapper joins mini chart columns that are next to each other, lines and colu
 | `first_dot`, `last_dot` | `MiniLine` | Mark and label the first and last values. Both on by default. |
 | `label_difference` | `MiniLine` | The last label shows the change from the first value. Needs `first_dot=False`. |
 | `format` | `MiniLine` | The number format of the labels, such as `"0.0"`. |
+| `min_dot`, `max_dot`, `baseline`, `baseline_at` | Both | Saved by Datawrapper's editor, with [no visible effect](#settings-with-no-visible-effect). |
 
 Without a range, an area chart's scale includes zero, and so does the top of a line chart whose values are all negative. Giving `range_min` or `range_max` replaces that zero, so an area may no longer start at zero.
 
@@ -270,6 +272,7 @@ legend = dw.TableLegend(custom_labels=["Very low", "Low", "Middle", "High", "Top
 | `range_center` | The number that gets the middle color of a smooth scale. |
 | `hide_values` | Shows only the colors. |
 | `value_tooltips` | Shows a hidden number when a reader points at its cell. |
+| `palette` | The number of the palette the editor picked the colors from. [No visible effect](#settings-with-no-visible-effect). |
 
 With a number divisor format, give `custom_stops`, `range_min`, `range_max` and `range_center` in the units shown.
 
@@ -286,6 +289,7 @@ To change colors, assign the whole list, as in `chart.heatmap.colors = ["#ffffff
 | `hide_items` | Steps to leave out of the legend, counting from 0. Only with custom labels on a stepped scale. |
 | `reverse` | Lists the colors from high to low. |
 | `format` | The number format of the labels. |
+| `interactive`, `old_show_title` | Saved by Datawrapper's editor, with [no visible effect](#settings-with-no-visible-effect). |
 
 Some settings only work with another, so giving them fills it in unless you give it yourself: `custom_stops` sets `mode`, `stops` and `stop_count`; `stops` and `stop_count` set `mode` to `"discrete"`; `interpolation` sets it to `"continuous"`; `value_tooltips` turns on `hide_values`; a legend `title` turns on `show_title`; and a custom label sets `labels` to `"custom"`.
 
@@ -336,11 +340,27 @@ chart = dw.TableChart(
 | `border_bottom`, `border_bottom_color` | A line below the row. |
 | `format`, `override_format` | A number format used for the row in place of each column's own. |
 | `sticky` | Shows the row on every page. |
+| `stick_to` | Where a sticky row is meant to stay. [No visible effect](#settings-with-no-visible-effect). |
 | `move_row`, `move_to` | Takes the row out of its sorted place and puts it at the `"top"` or `"bottom"`. |
 
 As with columns, some settings need a partner, so giving them fills it in unless you give it yourself: `format` turns on `override_format`, `move_to` turns on `move_row` (setting either back to `None` clears its switch too), and a border gets the color `#333333`, because a border with no color is not drawn.
 
 Line colors and text colors are text, such as `"#c71e1d"`; a palette number raises an error. A row listed twice or past the end of your data raises an error, when you set it or when you save. A table read from Datawrapper loads even when it holds settings for such a row. Settings follow the position, not the contents: if you reorder or filter your data, change the row numbers to match.
+
+### Settings with no visible effect
+
+Datawrapper's editor saves a few settings that change nothing in the table it draws. We tried each one in December 2026 and saw no difference. They have fields so that you can read and copy a table exactly. To get the result their names suggest, use these instead:
+
+| Setting | Use this instead |
+| --- | --- |
+| `TableColumn.border_right` | `border_left` on the next column. |
+| `TableColumn.prepend`, `TableColumn.append` | Put the text in `format`. |
+| `TableColumn.compact_mode` | `compact_mode` on the chart. |
+| `TableRow.stick_to` | `move_to`. |
+| `TableLegend.old_show_title` | `show_title`. It is an older form of the same setting. |
+| `TableHeatmap.palette` | `colors`. |
+| `TableLegend.interactive` | Nothing. |
+| `min_dot`, `max_dot`, `baseline` and `baseline_at` on mini charts | Nothing. The editor may offer them later. |
 
 ### Saving changes
 
