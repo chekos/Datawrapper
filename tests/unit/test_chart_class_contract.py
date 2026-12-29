@@ -46,6 +46,12 @@ SIMPLE_EXAMPLE = "A simple example"
 REQUIRED_DOCS_HEADINGS = (SIMPLE_EXAMPLE, "The data", "Key settings", "Reference")
 """Section headings every chart docs page has."""
 
+IOWA_COUNTIES = (
+    "https://raw.githubusercontent.com/chekos/Datawrapper/main/docs/data/"
+    "iowa-counties.csv"
+)
+"""The only file a simple example may read, for charts that show all 99 counties."""
+
 SIMPLE_EXAMPLE_MAX_LINES = 20
 """The most code lines (blank lines not counted) the simple example may have.
 
@@ -141,10 +147,12 @@ def simple_example_problems(text: str) -> list[str]:
             f"15 and never more than {SIMPLE_EXAMPLE_MAX_LINES}. Move extra "
             "settings to a gallery example (docs/gallery/examples/)."
         )
-    if "http" in code or "read_csv" in code:
+    rest = re.sub(rf'pd\.read_csv\(\s*"{re.escape(IOWA_COUNTIES)}"', "", code, count=1)
+    if "http" in rest or "read_csv" in rest:
         problems.append(
             "The simple example must not download or read a file (no 'http' and no "
-            "'read_csv'). Write a few rows of data inline as a pandas DataFrame."
+            "'read_csv'). Write a few rows of data inline as a pandas DataFrame. The "
+            f"one exception is the shared table of Iowa's 99 counties, {IOWA_COUNTIES}"
         )
     return problems
 
@@ -444,6 +452,14 @@ def test_simple_example_must_not_download() -> None:
     for bad in ('url = "https://example.com/a.csv"', "df = pd.read_csv('a.csv')"):
         [problem] = simple_example_problems(GOOD_PAGE.replace("x = 1", bad))
         assert "must not download" in problem
+
+
+def test_simple_example_may_read_the_iowa_counties() -> None:
+    """The shared county table is the one file an example may read, and it exists."""
+    read = f'df = pd.read_csv(\n    "{IOWA_COUNTIES}",\n    dtype={{"FIPS": str}},\n)'
+    assert simple_example_problems(GOOD_PAGE.replace("x = 1", read)) == []
+    path = Path(__file__).parents[2] / IOWA_COUNTIES.partition("/main/")[2]
+    assert len(path.read_text().splitlines()) == 100
 
 
 def test_simple_example_needs_exactly_one_code_block() -> None:

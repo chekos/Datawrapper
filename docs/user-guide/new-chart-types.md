@@ -345,6 +345,10 @@ make live-strays
   `scripts/make_example_chart.py` draws it, and the tool checks this. About five rows is
   typical. A chart whose height does not grow with its rows (such as a map or a scatter
   plot), or a table with pagination, may use all 99 counties. There is no row maximum.
+  Read them from `docs/data/iowa-counties.csv`, by its GitHub address, which is the one
+  file a simple example may read. It holds the U.S. Census Bureau's 2024 county
+  estimates (`co-est2024-alldata.csv`): population, percent change since 2020, and
+  births and deaths per 1,000 people.
 - Do not put bare month names in the first column, because Datawrapper reads them as
   dates in the current year. If you need months, set a date format.
 - By convention (not a test, because it needs the maintainer's Datawrapper account and

@@ -4,21 +4,25 @@ A split bar chart draws a separate panel of bars for each number you want to com
 
 ## A simple example
 
-The block below compares how many members a club has in each age group, men and women side by side. Turning on `mirror_bars` flips the first panel to face the second, which makes a population pyramid. The detailed example and "Key settings" below show what else you can change.
+This chart shows how many men and women live in Iowa in each age group. Turning on `mirror_bars` flips the first panel to face the second, which makes a population pyramid.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "Age": ["65 and over", "45-64", "25-44", "18-24", "Under 18"],
+        "Men": [281819, 380819, 420657, 169198, 374972],
+        "Women": [330560, 373175, 396604, 158081, 355603],
+    }
+)
+
 chart = dw.SplitBarChart(
-    title="Club members by age, 2024",
-    data=pd.DataFrame(
-        {
-            "Age": ["60+", "40-59", "20-39", "Under 20"],
-            "Men": [120, 210, 180, 60],
-            "Women": [140, 230, 200, 70],
-        }
-    ),
+    title="Iowa's population by age",
+    intro="Residents in 2024",
+    source_name="U.S. Census Bureau",
+    data=df,
     mirror_bars=True,
 )
 chart.create()
@@ -26,34 +30,22 @@ chart.create()
 
 The chart this code makes:
 
-<iframe title="Club members by age, 2024" aria-label="Split Bars" id="datawrapper-chart-jEsER" src="https://datawrapper.dwcdn.net/jEsER/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Iowa's population by age" aria-label="Split Bars" id="datawrapper-chart-jEsER" src="https://datawrapper.dwcdn.net/jEsER/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-A split bar chart gives each data column its own panel, so you can compare a few numbers across the same rows without piling them into one cluster. This example recreates [a split bar chart published by Datawrapper](https://datawrapper.dwcdn.net/cnbJ1/1/) about how often U.K. university students use AI when studying. It mirrors the panels, uses custom colors for the two groups, ends the axis at 35 percent, formats the values as percentages and adds two text notes placed by the panel and row they point at.
+The gallery has more split bar charts, each with its code.
 
-```{gallery-example} split_bar/ai-gender-gap
+```{gallery-strip} SplitBarChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per item, with one column for each panel: the first column holds the labels, and every column after it becomes its own panel, drawn in the same row order.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.SplitBarChart(
-    title="Students using AI tools",
-    data=pd.DataFrame(
-        {
-            "Group": ["Graded work", "Ungraded work"],
-            "Women": [24, 48],
-            "Men": [31, 55],
-        }
-    ),
-)
-```
+In the example above, `Age` holds the labels, and `Men` and `Women` each become a panel.
 
 ## Key settings
 
@@ -85,6 +77,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. Text notes are placed by `column`, `row_index` and `row_offset`. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.SplitBarChart

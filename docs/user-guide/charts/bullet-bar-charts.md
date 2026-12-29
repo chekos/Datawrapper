@@ -4,21 +4,25 @@ A bullet bar chart draws a thin bar inside a wider bar for each item, so you can
 
 ## A simple example
 
-The block below compares what three school lunch programs planned to serve with what they served. The first number column sets the long, light bar and the second sets the thin, dark bar drawn inside it. The detailed example and "Key settings" below show what else you can change.
+This chart compares the rain and snow that fell on four Iowa cities in 2025 with what they get in a normal year. Each row is one city. The first number sets the long, light bar and the second sets the thin, dark bar inside it.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "City": ["Dubuque", "Des Moines", "Waterloo", "Sioux City"],
+        "Normal": [38.20, 36.55, 36.29, 29.27],
+        "2025": [32.16, 35.20, 35.49, 27.57],
+    }
+)
+
 chart = dw.BulletBarChart(
-    title="School lunches planned and served, 2024",
-    data=pd.DataFrame(
-        {
-            "Program": ["North", "Central", "South"],
-            "Planned": [900, 1200, 700],
-            "Served": [820, 1110, 540],
-        }
-    ),
+    title="2025 was drier than normal in four Iowa cities",
+    intro="Rain and melted snow in 2025, in inches, inside the 1991-2020 average",
+    source_name="NOAA",
+    data=df,
     thick_bars=True,
 )
 chart.create()
@@ -26,88 +30,22 @@ chart.create()
 
 The chart this code makes:
 
-<iframe title="School lunches planned and served, 2024" aria-label="Bullet Bars" id="datawrapper-chart-zErNx" src="https://datawrapper.dwcdn.net/zErNx/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="2025 was drier than normal in four Iowa cities" aria-label="Bullet Bars" id="datawrapper-chart-zErNx" src="https://datawrapper.dwcdn.net/zErNx/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-A bullet bar chart draws two bars for each row of the data, one inside the other. This example, drawn from [Datawrapper's bullet bar chart examples](https://www.datawrapper.de/docs/bullet-bar-charts-examples), compares the planned costs of large public building projects in Germany with what they ended up costing. It sorts the bars, uses custom colors for the two bars, draws thicker bars with rules between them, and adds one note placed by row.
+The gallery has more bullet bar charts, each with its code.
 
-<iframe title="How projects overshot their budgets" aria-label="Bullet Bars" id="datawrapper-chart-Dig4F" src="https://datawrapper.dwcdn.net/Dig4F/4/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-# Billions of euros
-df = pd.DataFrame(
-    {
-        "Project": [
-            "Elbphilharmonie",
-            "Electronic Health Insurance Card",
-            "Berlin Airport",
-            "Stuttgart 21",
-        ],
-        "Planned costs": [0.07, 1.6, 2.0, 2.0],
-        "Actual costs": [0.6, 5.0, 4.3, 6.8],
-    }
-)
-
-chart = dw.BulletBarChart(
-    # Chart title
-    title="How projects overshot their budgets",
-    # Introductory text
-    intro="Comparison of the original budget vs. actual costs, billions of euros",
-    # Data source attribution
-    source_name="SPIEGEL",
-    source_url="http://www.spiegel.de/wirtschaft/grafik-wie-die-kosten-bei-grossprojekten-explodieren-a-877965.html",
-    # Data from pandas DataFrame
-    data=df,
-    # The color of the long bar and of the thin bar inside it
-    base_color="#a1c4d7",
-    base_color2="#1d81a2",
-    # Smallest planned costs first
-    sort_bars=True,
-    sort_by="Planned costs",
-    reverse_order=True,
-    # Draw thicker bars with rules between the rows
-    thick_bars=True,
-    rules=True,
-    # Show the color key
-    show_color_key=True,
-    # A note beside the first row
-    text_annotations=[
-        {
-            "text": "Costs rose 15-fold, from 70 to 600 million euros.",
-            "x": "0.73",
-            "row_index": 0,
-            "row_offset": -1,
-        }
-    ],
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-strip} BulletBarChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per item. The first column holds the labels. The next column sets the length of the long outer bar, and the column after it sets the length of the thin inner bar. Keep both in the same unit.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.BulletBarChart(
-    title="Votes needed and votes won",
-    data=pd.DataFrame(
-        {
-            "District": ["First", "Second"],
-            "Needed": [5000, 6200],
-            "Won": [5400, 5100],
-        }
-    ),
-)
-```
+In the example above, `City` holds the labels, `Normal` sets the long bars and `2025` sets the thin ones.
 
 ## Key settings
 
@@ -138,6 +76,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. Text notes are placed by `row_index` and `row_offset`. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.BulletBarChart

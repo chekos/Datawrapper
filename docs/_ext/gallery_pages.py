@@ -6,7 +6,7 @@ ignored by git). It also adds four directives:
 
 * ``gallery-index``: every example as a grid of cards, grouped by chart family.
 * ``gallery-example area/migration``: one example's live chart and code.
-* ``gallery-strip AreaChart``: a small row of cards for one chart class.
+* ``gallery-strip AreaChart``: a small row of cards for one chart class, four at most.
 * ``chart-picker``: one picture card for each chart class, grouped by family,
   linking to the class's guide page. It is used on the home page.
 
@@ -30,6 +30,10 @@ from gallery_markdown import OUT_OF_DATE, chart_frame, write_pages  # noqa: E402
 
 HOME_HEADINGS = {"Tables": "Tables and maps", "Maps": "Tables and maps"}
 """Families shown under a shared heading on the home page, as they are small."""
+
+
+STRIP_LENGTH = 4
+"""The most cards in a ``gallery-strip``, which is one row on a wide screen."""
 
 
 class GalleryDirective(SphinxDirective):
@@ -169,7 +173,7 @@ class GalleryStripDirective(GalleryDirective):
     required_arguments = 1
 
     def run(self) -> list[nodes.Node]:
-        """Build the row.
+        """Build the row, with the first ``STRIP_LENGTH`` examples.
 
         Returns:
             The row of cards.
@@ -178,7 +182,7 @@ class GalleryStripDirective(GalleryDirective):
         chosen = [e for e in gallery.find_examples() if e.chart.name == name]
         if not chosen:
             raise self.error(f"There are no gallery examples for {name!r}.")
-        return [self.grid(chosen, "gallery-strip")]
+        return [self.grid(chosen[:STRIP_LENGTH], "gallery-strip")]
 
 
 class ChartPickerDirective(GalleryDirective):

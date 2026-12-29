@@ -4,21 +4,25 @@ A grouped bar chart draws a cluster of bars for each item, so you can compare se
 
 ## A simple example
 
-The block below compares how many pets two shelters took in and sent to new homes. Each row is one cluster, and each other column becomes a bar in it. The detailed example and "Key settings" below show what else you can change.
+This chart compares the number of children and older adults in Iowa's five largest counties. Each row is one cluster, and each other column becomes a bar in it.
 
 ```python
 import pandas as pd
 import datawrapper as dw
 
+df = pd.DataFrame(
+    {
+        "County": ["Polk", "Linn", "Scott", "Johnson", "Black Hawk"],
+        "Under 18": [123450, 51284, 39542, 30228, 29014],
+        "65 and over": [75057, 42089, 32641, 22795, 24099],
+    }
+)
+
 chart = dw.GroupedBarChart(
-    title="Pets at two shelters, 2024",
-    data=pd.DataFrame(
-        {
-            "Shelter": ["Harbor", "Valley"],
-            "Taken in": [410, 280],
-            "Adopted": [350, 240],
-        }
-    ),
+    title="Children outnumber older adults in Iowa's largest counties",
+    intro="Residents in 2024",
+    source_name="U.S. Census Bureau",
+    data=df,
     show_color_key=True,
 )
 chart.create()
@@ -26,83 +30,22 @@ chart.create()
 
 The chart this code makes:
 
-<iframe title="Pets at two shelters, 2024" aria-label="Grouped Bars" id="datawrapper-chart-v5Wco" src="https://datawrapper.dwcdn.net/v5Wco/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<iframe title="Children outnumber older adults in Iowa's largest counties" aria-label="Grouped Bars" id="datawrapper-chart-v5Wco" src="https://datawrapper.dwcdn.net/v5Wco/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none; margin-bottom: 20px" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
 
-## A detailed example
+## More examples
 
-A grouped bar chart draws one cluster of bars for each row of the data, one bar per column, side by side. This example, drawn from [Datawrapper's grouped bar chart examples](https://www.datawrapper.de/academy/grouped-bar-charts-examples), compares how much of each kind of meat people eat in countries with different incomes. It uses custom colors for three kinds of meat, a friendlier name in the color key for "Pigmeat", thick bars and rules between the clusters.
+The gallery has more grouped bar charts, each with its code.
 
-<iframe title="High-income countries eat about ten times as much meat per person as low-income ones" aria-label="Grouped Bars" id="datawrapper-chart-D5SLh" src="https://datawrapper.dwcdn.net/D5SLh/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="400" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
-
-```python
-import pandas as pd
-import datawrapper as dw
-
-# Kilograms of meat eaten per person per year, by kind of meat
-df = pd.DataFrame(
-    {
-        "Income bracket": [
-            "High-income",
-            "Upper-middle-income",
-            "Lower-middle-income",
-            "Low-income",
-        ],
-        "Poultry": [37.1, 23.2, 5.6, 2.6],
-        "Pigmeat": [31.7, 25.3, 0.9, 1.7],
-        "Beef & buffalo": [20.9, 10.7, 4.4, 2.3],
-    }
-)
-
-chart = dw.GroupedBarChart(
-    # Chart title
-    title="High-income countries eat about ten times as much meat per person as low-income ones",
-    # Introductory text
-    intro="Kilograms per year per capita",
-    # Data source attribution
-    source_name="Our World in Data",
-    source_url="https://ourworldindata.org/grapher/per-capita-meat-consumption-by-type-kilograms-per-year",
-    # Data from pandas DataFrame
-    data=df,
-    # One color for each series (each column after the first)
-    color_category={
-        "Poultry": "#d68642",
-        "Pigmeat": "#6b3859",
-        "Beef & buffalo": "#aa3337",
-    },
-    # Show "Pork" in the color key instead of "Pigmeat"
-    category_labels={"Pigmeat": "Pork"},
-    # Draw thicker bars with rules between the clusters
-    thick_bars=True,
-    rules=True,
-    # Put each row label on its own line above its bars
-    block_labels=True,
-    # Align the value labels to the right
-    value_label_alignment="right",
-)
-
-# Create the chart in Datawrapper
-chart.create()
+```{gallery-strip} GroupedBarChart
 ```
+
+[See the full gallery](../../gallery/index.md).
 
 ## The data
 
 One row per cluster, with one column for each bar in the cluster: the first column holds the labels, and every column after it becomes a series, drawn in the same order in each cluster.
 
-```python
-import pandas as pd
-import datawrapper as dw
-
-chart = dw.GroupedBarChart(
-    title="Students using AI tools",
-    data=pd.DataFrame(
-        {
-            "Group": ["Women", "Men"],
-            "Graded work": [24, 31],
-            "Ungraded work": [48, 55],
-        }
-    ),
-)
-```
+In the example above, `County` holds the labels, and `Under 18` and `65 and over` are the two bars in each cluster.
 
 ## Key settings
 
@@ -133,6 +76,8 @@ These are the settings you are most likely to want. The reference below lists al
 | `text_annotations`, `range_annotations` | Notes and highlighted ranges on the chart. Text notes are placed by `row_index` and `row_offset`. | none |
 
 ## Reference
+
+Every setting, with the kind of value it takes under its name. The [enums page](../api/enums.rst) lists the choices for names such as `NumberFormat`.
 
 ```{eval-rst}
 .. parameter-table:: datawrapper.charts.GroupedBarChart
