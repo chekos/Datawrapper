@@ -1,6 +1,7 @@
 """The inset map of a locator map, and the older region highlight."""
 
 import json
+import math
 from pathlib import Path
 from typing import ClassVar, Literal
 
@@ -137,7 +138,9 @@ class LocatorInset(SavedSection):
     region: give its shape as ``outline``, GeoJSON or TopoJSON polygons, and it
     is uploaded when the map is saved. Giving ``outline`` sets ``kind`` to
     ``"boundary"``, turns the inset on unless ``enabled`` is given, and works
-    out ``bounds``. Without ``outline``, a ``"boundary"`` inset only draws for a
+    out ``bounds``. Each polygon keeps its own border, so to outline a region
+    made of several, such as a country's states, pass it already merged into
+    one. Setting another ``kind`` drops the outline. Without ``outline``, a ``"boundary"`` inset only draws for a
     region chosen in Datawrapper's editor. ``kind="custom"`` draws a shape
     imported in the editor, which the library cannot upload.
 
@@ -252,6 +255,8 @@ class LocatorInset(SavedSection):
         super().__setattr__(name, value)
         if name == "outline" and self.outline is not None:
             self._use_outline(keep_bounds=False)
+        elif name == "kind" and self.kind != "boundary" and self.outline:
+            super().__setattr__("outline", None)
 
     def _use_outline(self, *, keep_bounds: bool) -> None:
         """Set the settings that make Datawrapper draw the outline.
@@ -278,12 +283,16 @@ class LocatorInset(SavedSection):
         if keep_bounds and self.bounds is not None:
             return
         west, south, east, north = self.outline.bounds()
+        # West is greater than east across 180 degrees. A wide box gets points
+        # along its top and bottom, so no edge is read the other way round.
+        width = east - west + (360 if east < west else 0)
+        steps = max(1, math.ceil(width / 90))
+        across = [west + width * step / steps for step in range(1, steps)]
+        longitudes = [west, *(x - 360 if x > 180 else x for x in across), east]
         ring = [
             [west, south],
-            [west, north],
-            [east, north],
-            [east, south],
-            [west, south],
+            *([x, north] for x in longitudes),
+            *([x, south] for x in reversed(longitudes)),
         ]
         names = self.outline.values("name")
         name = names[0] if len(names) == 1 else None

@@ -219,7 +219,9 @@ chart = dw.LocatorMap(
 
 This sets `kind="boundary"`, turns the inset on and works out `bounds`, the
 rectangle around the shape. `create()` uploads the file, and `update()` only when you
-give a new one. The outline shows once the map is published. Without `outline`, a
+give a new one. The outline shows once the map is published. Each polygon keeps its
+own border, so to outline a region made of several, such as a country's states, pass
+a file in which they are already merged into one. Without `outline`, a
 `"boundary"` inset draws only for a region chosen in Datawrapper's editor. A map you
 load keeps the `kind` and `bounds` it has, and its outline file is left alone.
 `kind="custom"` is for a shape imported in the editor, which the library cannot upload.

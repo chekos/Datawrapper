@@ -1,6 +1,7 @@
 """Tests for custom base maps and the outline of a locator map's inset."""
 
 import json
+from itertools import pairwise
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -146,6 +147,143 @@ def test_a_ring_across_180_degrees_is_followed_across() -> None:
     shapes = dw.CustomBasemap(geojson(ring))
 
     assert shapes.topology["arcs"] == [ring[::-1]]
+
+
+@pytest.mark.parametrize(
+    "ring",
+    [
+        # Around the north pole, with no cut at 180 degrees.
+        [[0, 70], [90, 80], [180, 70], [-90, 80], [0, 70]],
+        # A cut around the south pole that stops just short of 180.
+        [
+            [-180, -70],
+            [-60, -65],
+            [60, -65],
+            [179.9999, -70],
+            [179.9999, -90],
+            [-180, -90],
+            [-180, -70],
+        ],
+        # A band around the world, with widths a hair under 360.
+        [[-180, 10], [-180, 20], [179.99999, 20], [179.99999, 10], [-180, 10]],
+        [
+            [-180, 10],
+            [-180, 20],
+            [179.99999999999994, 20],
+            [179.99999999999994, 10],
+            [-180, 10],
+        ],
+    ],
+)
+def test_direction_near_poles_does_not_depend_on_the_start(ring: list) -> None:
+    """Every start point and either direction give the same clockwise ring."""
+    open_ring = ring[:-1]
+    for start in range(len(open_ring)):
+        turned = open_ring[start:] + open_ring[:start]
+        for points in (turned, turned[::-1]):
+            saved = dw.CustomBasemap(geojson([*points, points[0]])).polygons()[0][0]
+            closed = [*open_ring, *open_ring[:1]]
+            forward = {(tuple(a), tuple(b)) for a, b in pairwise(closed)}
+            edge = (tuple(saved[0]), tuple(saved[1]))
+            # Only the first ring runs counterclockwise, so only it is turned.
+            assert (edge in forward) is (ring[0] != [0, 70])
+
+
+def box(west: float, east: float) -> list:
+    """Build a clockwise ring from 0 to 1 degrees north.
+
+    Args:
+        west: Its west edge.
+        east: Its east edge.
+
+    Returns:
+        The ring.
+
+    Examples:
+        >>> box(0, 1)[0]
+        [0, 0]
+    """
+    return [[west, 0], [west, 1], [east, 1], [east, 0], [west, 0]]
+
+
+@pytest.mark.parametrize(
+    ("rings", "bounds"),
+    [
+        ([box(177, 179), box(-180, -179)], (177, 0, -179, 1)),
+        ([box(179, -179)], (179, 0, -179, 1)),
+        ([box(-10, 0), box(100, 110)], (-10, 0, 110, 1)),
+    ],
+)
+def test_bounds_across_the_date_line(rings: list, bounds: tuple) -> None:
+    """The box takes the short way, so west can be greater than east."""
+    shapes = {"type": "MultiPolygon", "coordinates": [[ring] for ring in rings]}
+
+    assert dw.CustomBasemap(shapes).bounds() == bounds
+
+
+@pytest.mark.parametrize("rings", [[box(179, -179)], [box(-170, 0), box(20, 150)]])
+def test_the_inset_box_has_no_edge_over_half_a_turn(rings: list) -> None:
+    """Each step along the box goes the way it says."""
+    shapes = {"type": "MultiPolygon", "coordinates": [[ring] for ring in rings]}
+
+    inset = dw.LocatorInset(outline=shapes)
+
+    ring = json.loads(inset.bounds.bbox)["coordinates"][0]
+    assert ring[0] == ring[-1]
+    for (x, _), (next_x, _) in pairwise(ring):
+        assert (next_x - x + 180) % 360 - 180 <= 90
+    assert inset.bounds.bbox2[0] == ring[0][0]
+
+
+@pytest.mark.parametrize("chart_class", [dw.ChoroplethMap, dw.SymbolMap])
+def test_a_dumped_map_can_be_built_again(chart_class: type) -> None:
+    """model_dump() keeps the shapes in a form the class reads."""
+    chart = chart_class(custom_basemap=geojson(COUNTERCLOCKWISE, name="A"))
+
+    for copy in (
+        chart_class.model_validate(chart.model_dump()),
+        chart_class(**chart.model_dump()),
+    ):
+        assert copy.custom_basemap == chart.custom_basemap
+
+
+def test_a_dumped_locator_map_can_be_built_again() -> None:
+    """The inset's outline and bounds come back."""
+    chart = dw.LocatorMap(inset=dw.LocatorInset(outline=geojson(COUNTERCLOCKWISE)))
+
+    for copy in (
+        dw.LocatorMap.model_validate(chart.model_dump()),
+        dw.LocatorMap(**chart.model_dump()),
+    ):
+        assert copy.inset == chart.inset
+
+
+def test_another_kind_of_inset_drops_the_outline() -> None:
+    """A globe keeps no outline that would stop it being built again."""
+    inset = dw.LocatorInset(outline=geojson(COUNTERCLOCKWISE))
+
+    inset.kind = "globe"
+
+    assert inset.outline is None
+
+
+@pytest.mark.parametrize("name", ["areas.shp", "areas.zip", "areas.dat", "areas.txt"])
+def test_files_that_cannot_be_read_say_what_to_do(tmp_path: Path, name: str) -> None:
+    """Binary and non-JSON files are named as the problem."""
+    path = tmp_path / name
+    path.write_bytes(b"not json" if name.endswith("txt") else b"\x00\xff\xfe\x9c")
+
+    with pytest.raises(ValueError, match="Only GeoJSON and TopoJSON"):
+        dw.ChoroplethMap(custom_basemap=str(path))
+
+
+def test_geojson_text_is_read_as_json() -> None:
+    """A string that starts with a brace is not taken for a path."""
+    text = "  " + json.dumps(geojson(COUNTERCLOCKWISE, name="x" * 500))
+
+    chart = dw.ChoroplethMap(custom_basemap=text)
+
+    assert chart.custom_basemap.values("name") == ["x" * 500]
 
 
 def test_reads_a_file(tmp_path: Path) -> None:

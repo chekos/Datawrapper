@@ -156,7 +156,7 @@ chart.check_regions().unmatched_rows  # []
 
 `create()` uploads the file once the map exists, and `update()` uploads it again only if you give a new one. If an upload fails, you get an error and the next `update()` tries again. A map you load from Datawrapper does not download its file, and saving it leaves the file alone.
 
-The shapes must be polygons in longitude and latitude (WGS84). They can run either way round: the library turns them the way Datawrapper needs. It sets `basemap` to `"custom_upload"` and `basemap_projection` to `"geoMercator"`, which you can change. `basemap_key` can be left out when your shapes have only one property. For TopoJSON with several layers, pick one with `dw.CustomBasemap("file.json", layer="districts")`. A file over 2 MB gets a warning, because Datawrapper's editor takes no more.
+The shapes must be polygons in longitude and latitude (WGS84). Shapefiles cannot be read, so convert one to GeoJSON first. They can run either way round: the library turns them the way Datawrapper needs. It sets `basemap` to `"custom_upload"` and `basemap_projection` to `"geoMercator"`, which you can change. `basemap_key` can be left out when your shapes have only one property. For TopoJSON with several layers, pick one with `dw.CustomBasemap("file.json", layer="districts")`. A file over 2 MB gets a warning, because Datawrapper's editor takes no more.
 
 ## Checking the regions
 

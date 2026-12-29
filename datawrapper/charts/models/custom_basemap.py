@@ -9,6 +9,7 @@ import math
 import warnings
 from collections.abc import Sequence
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 
@@ -23,6 +24,18 @@ EDITOR_LIMIT = 2 * 1024 * 1024
 
 #: The kinds of GeoJSON and TopoJSON shapes that can be drawn
 _POLYGONS = ("Polygon", "MultiPolygon")
+
+#: A step or width in longitude this close to 360 is a full turn, not a crossing
+_FULL_TURN = 359.999
+
+#: File types that are maps but cannot be read
+_UNREADABLE = (".shp", ".zip", ".gpkg", ".kml", ".kmz", ".gdb")
+
+#: What to say when a file is not GeoJSON or TopoJSON
+_WRONG_FILE = (
+    "Only GeoJSON and TopoJSON can be read. Convert a shapefile or other map file "
+    "to GeoJSON first."
+)
 
 #: One point, as longitude and latitude
 Position = list[float]
@@ -78,10 +91,61 @@ def _position(value: object) -> Position:
     )
 
 
+def _unwrap(ring: Sequence[Position]) -> list[float]:
+    """Give a ring's longitudes without the jump at 180 degrees.
+
+    A step of more than half a turn is taken the short way round, so the numbers
+    can pass 180. A step of a full turn, from one edge of the world to the
+    other, is left as it is.
+
+    Args:
+        ring: The points of the ring, the first repeated at the end.
+
+    Returns:
+        One longitude for each point. The last is a turn away from the first when
+        the ring goes around a pole.
+
+    Examples:
+        >>> _unwrap([[179, 0], [-179, 0]])
+        [179, 181]
+    """
+    longitudes = [ring[0][0]]
+    turns = 0
+    for (before, _), (after, _) in pairwise(ring):
+        step = after - before
+        if 180 < abs(step) < _FULL_TURN:
+            turns += -360 if step > 0 else 360
+        longitudes.append(after + turns)
+    return longitudes
+
+
+def _path(ring: Sequence[Position]) -> list[Position]:
+    """Give a ring as a flat shape, going by the pole if it goes around one.
+
+    Args:
+        ring: The points of the ring, the first repeated at the end.
+
+    Returns:
+        The points with unwrapped longitudes. A ring around a pole also gets the
+        corners that close it along the nearer pole.
+
+    Examples:
+        >>> _path([[0, 80], [120, 80], [-120, 80], [0, 80]])[-2:]
+        [[360, 90.0], [0, 90.0]]
+    """
+    longitudes = _unwrap(ring)
+    path = [[x, y] for x, (_, y) in zip(longitudes, ring, strict=True)]
+    if abs(longitudes[-1] - longitudes[0]) > 180:
+        pole = math.copysign(90.0, sum(y for _, y in ring))
+        path += [[longitudes[-1], pole], [longitudes[0], pole]]
+    return path
+
+
 def _is_clockwise(ring: Sequence[Position]) -> bool | None:
     """Say which way a ring runs, with longitude as x and latitude as y.
 
-    A ring that crosses the line at 180 degrees is followed across it.
+    A ring that crosses the line at 180 degrees is followed across it, and one
+    around a pole is closed along the pole.
 
     Args:
         ring: The points of the ring, the first repeated at the end.
@@ -100,17 +164,59 @@ def _is_clockwise(ring: Sequence[Position]) -> bool | None:
     """
     if not ring:
         return None
-    start_x, start_y = ring[0]
-    area = 0.0
-    x, y, longitude = 0.0, 0.0, start_x
-    for next_longitude, latitude in ring[1:]:
-        step = next_longitude - longitude
-        if 180 < abs(step) < 360:
-            step -= math.copysign(360, step)
-        next_x, next_y = x + step, latitude - start_y
-        area += x * next_y - next_x * y
-        x, y, longitude = next_x, next_y, next_longitude
+    path = _path(ring)
+    start_x, start_y = path[0]
+    moved = [(x - start_x, y - start_y) for x, y in path]
+    area = sum(x * next_y - next_x * y for (x, y), (next_x, next_y) in pairwise(moved))
     return None if area == 0 else area < 0
+
+
+def _longitude_span(rings: Sequence[Sequence[Position]]) -> tuple[float, float]:
+    """Give the narrowest range of longitude that holds every ring.
+
+    It is the part of the circle left over by the widest empty stretch.
+
+    Args:
+        rings: The outer rings of the shapes.
+
+    Returns:
+        The west and east edges. West is greater than east when the range crosses
+        180 degrees.
+
+    Examples:
+        >>> _longitude_span([[[177, 0], [179, 0]], [[-180, 0], [-179, 0]]])
+        (177, -179)
+    """
+    spans: list[tuple[float, float]] = []
+    for ring in rings:
+        longitudes = [x for x, _ in _path(ring)]
+        west, east = min(longitudes), max(longitudes)
+        if east - west >= _FULL_TURN:
+            return -180, 180
+        if west < -180:
+            west, east = west + 360, east + 360
+        elif west >= 180:
+            west, east = west - 360, east - 360
+        if east > 180:
+            spans += [(west, 180), (-180, east - 360)]
+        else:
+            spans.append((west, east))
+    spans.sort()
+    merged: list[tuple[float, float]] = [spans[0]]
+    for west, east in spans[1:]:
+        if west <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(east, merged[-1][1]))
+        else:
+            merged.append((west, east))
+    # The empty stretch over 180 degrees comes first, so it wins a tie.
+    west, east = merged[0][0], merged[-1][1]
+    widest = west + 360 - east
+    for (_, gap_start), (gap_end, _) in pairwise(merged):
+        if gap_end - gap_start > widest:
+            widest, west, east = gap_end - gap_start, gap_end, gap_start
+    if widest <= 360 - _FULL_TURN:
+        return -180, 180
+    return west, east
 
 
 def _must_reverse(ring: Sequence[Position], index: int) -> bool:
@@ -353,12 +459,17 @@ class CustomBasemap(BaseModel):
             ValueError: There are no shapes to draw.
         """
         if isinstance(source, str | Path):
-            source = json.loads(Path(source).read_text(encoding="utf-8-sig"))
-        if not isinstance(source, dict):
+            loaded = self._load(source)
+        else:
+            loaded = source
+        # What model_dump() gives back.
+        if isinstance(loaded, dict) and loaded.keys() == {"topology", "layer"}:
+            loaded, layer = loaded["topology"], cast("str", loaded["layer"])
+        if not isinstance(loaded, dict):
             raise ValueError("A base map must be a GeoJSON or TopoJSON object.")
         try:
             # A copy made of plain JSON values: tuples become lists.
-            data: JsonObject = json.loads(json.dumps(source, allow_nan=False))
+            data: JsonObject = json.loads(json.dumps(loaded, allow_nan=False))
         except (TypeError, ValueError) as error:
             raise ValueError(f"The shapes are not valid JSON: {error}") from error
         if data.get("type") == "Topology":
@@ -383,6 +494,42 @@ class CustomBasemap(BaseModel):
                 UserWarning,
                 stacklevel=2,
             )
+
+    @staticmethod
+    def _load(source: str | Path) -> JsonValue:
+        """Read JSON from a file, or from text that starts with a brace.
+
+        Args:
+            source: The path of a file, or the JSON itself.
+
+        Returns:
+            What the JSON holds.
+
+        Raises:
+            ValueError: If it is a kind of file that cannot be read.
+            FileNotFoundError: If there is no such file.
+
+        Examples:
+            >>> CustomBasemap._load('{"type": "Polygon"}')
+            {'type': 'Polygon'}
+        """
+        if isinstance(source, str) and source.lstrip().startswith("{"):
+            text = source
+        else:
+            path = Path(source)
+            if path.suffix.lower() in _UNREADABLE:
+                raise ValueError(f"Cannot read {path.name!r}. {_WRONG_FILE}")
+            try:
+                text = path.read_text(encoding="utf-8-sig")
+            except UnicodeDecodeError as error:
+                raise ValueError(f"Cannot read {path.name!r}. {_WRONG_FILE}") from error
+        try:
+            data: JsonValue = json.loads(text)
+        except json.JSONDecodeError as error:
+            raise ValueError(
+                f"This is not valid JSON: {error}. {_WRONG_FILE}"
+            ) from error
+        return data
 
     @classmethod
     def _read_topology(
@@ -660,15 +807,17 @@ class CustomBasemap(BaseModel):
         """Give the rectangle around the shapes.
 
         Returns:
-            The west, south, east and north edges in degrees.
+            The west, south, east and north edges in degrees. West is greater
+            than east when the shapes cross 180 degrees.
 
         Examples:
             >>> shapes.bounds()  # doctest: +SKIP
             (0, 0, 1, 1)
         """
-        points = [point for polygon in self.polygons() for point in polygon[0]]
-        longitudes, latitudes = zip(*points, strict=True)
-        return min(longitudes), min(latitudes), max(longitudes), max(latitudes)
+        rings = [polygon[0] for polygon in self.polygons()]
+        west, east = _longitude_span(rings)
+        latitudes = [y for ring in rings for _, y in _path(ring)]
+        return west, min(latitudes), east, max(latitudes)
 
     def to_bytes(self) -> bytes:
         """Give the base map file to upload.
@@ -685,7 +834,8 @@ class CustomBasemap(BaseModel):
     def to_outline_bytes(self) -> bytes:
         """Give the outline file of a locator map's inset.
 
-        Every polygon is merged into one shape, named ``geom``.
+        Every polygon is put into one shape, named ``geom``. Borders between
+        them are not removed.
 
         Returns:
             The TopoJSON as UTF-8.
