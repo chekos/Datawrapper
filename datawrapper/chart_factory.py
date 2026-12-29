@@ -144,7 +144,6 @@ def find_charts(
     *,
     folder_id: int | None = None,
     team_id: str | None = None,
-    no_team: bool = False,
     workspace: str | None = None,
     author_id: int | Literal["me"] | None = None,
     published: bool | None = None,
@@ -165,8 +164,6 @@ def find_charts(
             and custom fields.
         folder_id: Only charts in this folder.
         team_id: Only charts that belong to this team.
-        no_team: ``True`` for only your private charts, the ones outside any
-            team. It cannot be combined with ``team_id``.
         workspace: Only charts in the workspace with this short name.
         author_id: Only charts made by the user with this ID, or ``"me"`` for
             your own.
@@ -188,8 +185,8 @@ def find_charts(
 
     Raises:
         ValueError: If ``limit`` is below 1, ``order_by`` is not a field that can
-            be sorted by, both ``team_id`` and ``no_team`` are given, or
-            Datawrapper answers with something that is not a list of charts.
+            be sorted by, or Datawrapper answers with something that is not a
+            list of charts.
         FailedRequestError: If the API request fails
 
     Examples:
@@ -209,9 +206,6 @@ def find_charts(
             f"Cannot sort charts by {order_by!r}. Use one of "
             f"{', '.join(get_args(ChartOrderField))}, or custom_<name>."
         )
-    if no_team and team_id is not None:
-        raise ValueError("Give team_id or no_team=True, not both.")
-
     # Unpublished charts are picked out here, so a page can hold few of them.
     only_unpublished = published is False
     page_size = _MAX_PAGE_SIZE
@@ -226,10 +220,7 @@ def find_charts(
         params["search"] = search
     if folder_id is not None:
         params["folderId"] = folder_id
-    if no_team:
-        # Datawrapper reads the word "null" as "not in any team".
-        params["teamId"] = "null"
-    elif team_id is not None:
+    if team_id is not None:
         params["teamId"] = team_id
     if workspace is not None:
         params["workspace"] = workspace

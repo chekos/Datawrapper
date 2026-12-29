@@ -45,7 +45,6 @@ These narrow the list, and can be combined:
 | --- | --- |
 | `folder_id=123` | In that [folder](advanced/account-and-organization.md#folders) |
 | `team_id="my-team"` | Belonging to that team |
-| `no_team=True` | Your private charts, outside any team |
 | `workspace="my-desk"` | In that workspace (its short name) |
 | `author_id=42` or `author_id="me"` | Made by that user, or by you |
 | `published=True` or `published=False` | Only published, or only unpublished |

@@ -86,7 +86,6 @@ def test_every_filter_is_sent(get: MagicMock) -> None:
 @pytest.mark.parametrize(
     ("arguments", "key", "value"),
     [
-        ({"no_team": True}, "teamId", "null"),
         ({"author_id": "me"}, "authorId", "me"),
         ({"order_by": "custom_desk-name"}, "orderBy", "custom_desk-name"),
     ],
@@ -157,7 +156,7 @@ def test_a_slow_search_is_given_time(get: MagicMock) -> None:
     """Searching a large archive can take longer than most requests."""
     get.return_value = page(total=0)
 
-    find_charts(no_team=True)
+    find_charts()
 
     assert get.call_args.kwargs["timeout"] == 60
 
@@ -200,7 +199,6 @@ def test_limit_below_one(get: MagicMock, limit: int) -> None:
     [
         ({"order_by": "name"}, "Cannot sort charts by 'name'"),
         ({"order_by": "custom_"}, "Cannot sort charts by 'custom_'"),
-        ({"team_id": "news", "no_team": True}, "not both"),
     ],
 )
 def test_arguments_that_make_no_sense(
