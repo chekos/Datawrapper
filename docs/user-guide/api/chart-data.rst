@@ -3,7 +3,7 @@
 Chart data
 ==========
 
-The class that turns the text of a chart's data into a DataFrame. See :doc:`../chart-data` for a guide.
+The class that turns the text of a chart's data into a DataFrame. See :doc:`../chart-operations` for what it does when you fetch a chart.
 
 .. currentmodule:: datawrapper.chart_data
 
