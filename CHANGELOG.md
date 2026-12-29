@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `dw.find_charts()` searches charts by text, folder, team, workspace, author, published
+  state or in the trash, fetches further pages by itself and returns `ChartInfo` results,
+  each of which opens with `get_chart()` (#1001).
 - `chart.info` shows where a chart lives (folder, team, workspace), who made it and when, and
   whether it is published (#1000). It is a `ChartInfo`.
 - `chart.move()` puts a chart in another folder, team or workspace, and `create()` takes

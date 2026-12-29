@@ -1,11 +1,16 @@
 """What Datawrapper says about a chart, apart from its settings."""
 
+from __future__ import annotations
+
 from datetime import datetime
-from typing import Self
+from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict
 
 from .settings import JsonObject, SettingsReader
+
+if TYPE_CHECKING:
+    from datawrapper.charts.base import BaseChart
 
 
 def _read_time(text: str | None) -> datetime | None:
@@ -36,7 +41,8 @@ class ChartInfo(BaseModel):
 
     These are facts Datawrapper keeps about a chart. They are not settings: a
     chart never sends them back, and changing them here is not possible. Read
-    them from :attr:`~datawrapper.charts.BaseChart.info`.
+    them from :attr:`~datawrapper.charts.BaseChart.info`, or search for charts
+    with :func:`~datawrapper.find_charts`.
 
     Anything Datawrapper did not send is ``None`` (an empty string for
     ``title``). Nothing here comes from the chart's ``metadata``, so a list of
@@ -100,6 +106,34 @@ class ChartInfo(BaseModel):
             False
         """
         return self.published_at is not None
+
+    def get_chart(self, access_token: str | None = None) -> BaseChart:
+        """Open the full chart, with its settings and data.
+
+        This asks Datawrapper again, so the result is the chart as it is now.
+
+        Args:
+            access_token: Optional Datawrapper API access token. If not provided,
+                will attempt to use the DATAWRAPPER_ACCESS_TOKEN environment
+                variable. A token given to the search is not remembered.
+
+        Returns:
+            The chart, as the class for its type. See
+            :func:`~datawrapper.get_chart`.
+
+        Raises:
+            ValueError: If the chart metadata is missing a type.
+            FailedRequestError: If the API request fails.
+            InvalidRequestError: If the request is invalid.
+
+        Examples:
+            >>> info = ChartInfo(chart_id="abc12")
+            >>> chart = info.get_chart()  # doctest: +SKIP
+        """
+        # Import here to avoid circular imports
+        from datawrapper.chart_factory import get_chart
+
+        return get_chart(self.chart_id, access_token=access_token)
 
     @classmethod
     def from_api(cls, response: JsonObject) -> Self:
