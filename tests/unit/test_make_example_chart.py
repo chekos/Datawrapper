@@ -4,6 +4,7 @@ The page's own example code runs for real against the library's chart classes. O
 the web layer is replaced by a pretend Datawrapper.
 """
 
+import struct
 from pathlib import Path
 
 import pytest
@@ -55,6 +56,25 @@ import nothing_real
 """
 
 
+def picture(height: int, width: int = 1400) -> bytes:
+    """Write the start of a PNG file, which is where its size is stored.
+
+    Args:
+        height: The picture's height in pixels.
+        width: The picture's width in pixels. 1400 is what the real service sends
+            for a chart 700 wide, because it zooms 2 times.
+
+    Returns:
+        The bytes.
+
+    Example:
+        >>> picture(400)[:4]
+        b'\x89PNG'
+    """
+    header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+    return header + struct.pack(">II", width, height)
+
+
 @pytest.fixture
 def checkout(tmp_path):
     folder = tmp_path / "checkout" / "docs" / "user-guide" / "charts"
@@ -66,7 +86,7 @@ def checkout(tmp_path):
 @pytest.fixture
 def fake(monkeypatch):
     monkeypatch.setenv("DATAWRAPPER_ACCESS_TOKEN", "test-token")
-    transport = FakeTransport(picture=lambda vis, axes: b"\x89PNG fake picture")
+    transport = FakeTransport(picture=lambda vis, axes: picture(800))
     monkeypatch.setattr(client_module, "r", FakeRequests(transport))
     return transport
 
@@ -118,6 +138,30 @@ class TestSimpleExample:
         run(checkout, tmp_path, fake)
         captured = capsys.readouterr()
         assert "test-token" not in captured.out + captured.err
+
+
+class TestHeightLimit:
+    def test_a_chart_at_the_limit_passes(self, checkout, tmp_path, fake, capsys):
+        limit = make_example_chart.MAX_HEIGHT
+        fake.picture = lambda vis, axes: picture(limit * 2)
+        assert run(checkout, tmp_path, fake) == 0
+        assert "pixels tall" not in capsys.readouterr().out
+
+    def test_a_chart_just_over_the_limit_fails(self, checkout, tmp_path, fake, capsys):
+        limit = make_example_chart.MAX_HEIGHT
+        fake.picture = lambda vis, axes: picture(limit * 2 + 2)
+        assert run(checkout, tmp_path, fake) == 1
+        out = capsys.readouterr().out
+        assert "ID c0001" in out  # the result is still printed
+        assert "601 pixels tall" in out
+        assert "limit is 600" in out
+        assert "per_page" in out
+        assert out.index("ID c0001") < out.index("601 pixels tall")
+
+    def test_the_detailed_example_has_no_limit(self, checkout, tmp_path, fake):
+        heights = iter([800, 5000])
+        fake.picture = lambda vis, axes: picture(next(heights))
+        assert run(checkout, tmp_path, fake, "--detailed") == 0
 
 
 class TestDetailedExample:
@@ -180,7 +224,7 @@ chart.create()
             calls.append(1)
             if len(calls) > 1:
                 raise RuntimeError("no picture today")
-            return b"\x89PNG fake picture"
+            return picture(800)
 
         fake.picture = second_picture_fails
         code = run(checkout, tmp_path, fake, "--detailed")

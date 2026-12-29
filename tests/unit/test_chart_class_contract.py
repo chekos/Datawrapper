@@ -139,7 +139,7 @@ def simple_example_problems(text: str) -> list[str]:
         problems.append(
             f"The simple example has {len(lines)} lines of code; keep it to about "
             f"15 and never more than {SIMPLE_EXAMPLE_MAX_LINES}. Move extra "
-            "settings to the detailed example."
+            "settings to a gallery example (docs/gallery/examples/)."
         )
     if "http" in code or "read_csv" in code:
         problems.append(

@@ -129,3 +129,38 @@
   outline: 3px solid #2980b9;
   outline-offset: 2px;
 }
+
+/* The collapsed list of settings every chart has, on the chart pages. */
+.parameter-details {
+  margin-bottom: 24px;
+}
+
+.parameter-details summary {
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.parameter-details summary:focus-visible {
+  outline: 3px solid #2980b9;
+  outline-offset: 2px;
+}
+
+/* The theme keeps every table cell on one line, which pushes the text of the
+   settings lists off the page. Let it wrap, but keep setting names whole. */
+.rst-content .wy-table-responsive table td,
+.rst-content .wy-table-responsive table th {
+  white-space: normal;
+}
+
+.rst-content .wy-table-responsive table td:first-child code {
+  white-space: nowrap;
+}
+
+/* The type under each setting's name. */
+.rst-content table.docutils td p.parameter-type {
+  margin: 4px 0 0;
+  color: #595959;
+  font-size: 80%;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

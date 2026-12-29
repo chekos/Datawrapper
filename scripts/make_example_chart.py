@@ -7,6 +7,12 @@ prints the chart's id, its public address and its embed code. Looking at the pic
 reading the page's sentences against it is a required step in
 ``docs/user-guide/new-chart-types.md``.
 
+The chart made by the simple example may be at most 600 pixels tall (``MAX_HEIGHT``)
+when drawn 700 pixels wide (``PNG_WIDTH``). The tool reads the height from the saved
+picture. If the chart is taller, it prints the result as usual (the chart exists by
+then), says how tall it is and what to do, and exits with status 1. The detailed
+example has no limit.
+
 Usage::
 
     DATAWRAPPER_ACCESS_TOKEN=... uv run python scripts/make_example_chart.py range-plots --yes
@@ -31,8 +37,10 @@ network, so ``--help`` needs no token. Without ``--yes`` it only says what it wo
 from __future__ import annotations
 
 import argparse
+import math
 import os
 import re
+import struct
 import sys
 import tempfile
 import warnings
@@ -55,6 +63,8 @@ DETAILED = "A detailed example"
 CREATE_CALL = "chart.create()"
 DEFAULT_PNG_DIR = Path(tempfile.gettempdir()) / "example-pngs"
 PNG_WIDTH = 700
+MAX_HEIGHT = 600
+"""The tallest a simple example's chart may be, in CSS pixels, at ``PNG_WIDTH``."""
 
 CODE_BLOCK = re.compile(r"^```python\s*$\n(.*?)^```", re.S | re.M)
 # A block on the page, or the directive that shows a gallery example's file.
@@ -279,11 +289,50 @@ def save_png(chart: BaseChart, png_dir: Path, name: str) -> Path:
     Example:
         >>> save_png  # doctest: +SKIP
     """
-    png = chart.export_png(width=PNG_WIDTH)
+    # "auto" asks for the whole chart, however tall it is.
+    png = chart.export_png(width=PNG_WIDTH, height="auto")
     png_dir.mkdir(parents=True, exist_ok=True)
     path = png_dir / f"{name}.png"
     path.write_bytes(png)
     return path
+
+
+def height_problem(png_path: Path) -> str | None:
+    r"""Check that a saved picture is not too tall.
+
+    The picture is larger than the chart's size on a page (``export_png`` zooms 2
+    times unless told otherwise, and adds no border), so the height is scaled by
+    how much wider than ``PNG_WIDTH`` the picture is.
+
+    Args:
+        png_path: A PNG drawn ``PNG_WIDTH`` pixels wide.
+
+    Returns:
+        A plain message saying what is wrong and what to do, or ``None`` if the
+        chart is at most ``MAX_HEIGHT`` pixels tall.
+
+    Example:
+        >>> import tempfile
+        >>> header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     path = Path(folder) / "chart.png"
+        ...     _ = path.write_bytes(header + struct.pack(">II", 1400, 800))
+        ...     height_problem(path) is None
+        True
+    """
+    header = png_path.read_bytes()[:24]
+    if len(header) < 24 or header[:8] != b"\x89PNG\r\n\x1a\n":
+        return f"error: {png_path} is not a PNG, so its height cannot be checked."
+    width, height = struct.unpack(">II", header[16:24])
+    css_height = height * PNG_WIDTH / width
+    if css_height <= MAX_HEIGHT:
+        return None
+    return (
+        f"error: The chart is {math.ceil(css_height)} pixels tall at {PNG_WIDTH} "
+        f"pixels wide, but the limit is {MAX_HEIGHT}. Use fewer rows, or for a table "
+        "turn on pagination with a smaller per_page. Then run this again with "
+        "--reuse-id and the ID above."
+    )
 
 
 def make_simple(
@@ -457,8 +506,8 @@ def main(
         transport: A replacement for the real web layer (used by tests).
 
     Returns:
-        0 on success, 2 without ``--yes`` or when Datawrapper is out of credits, 1 for
-        any other error.
+        0 on success, 2 without ``--yes`` or when Datawrapper is out of credits, 1 if
+        the simple example's chart is too tall or for any other error.
 
     Example:
         >>> import pytest
@@ -489,6 +538,7 @@ def main(
         print(f"error: {error}")
         return 1
     results: list[ExampleResult] = []
+    too_tall = None
     try:
         with live_harness.LiveSession(
             budget=max(1, new_charts), transport=transport, confirmed=args.yes
@@ -513,7 +563,12 @@ def main(
     finally:
         for result in results:
             print_result(result)
-    return 0
+        if results:
+            # The first result is the simple example's chart.
+            too_tall = height_problem(results[0].png_path)
+            if too_tall:
+                print(too_tall)
+    return 1 if too_tall else 0
 
 
 if __name__ == "__main__":
