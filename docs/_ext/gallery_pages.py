@@ -23,6 +23,8 @@ from typing import Any
 from docutils import nodes
 from sphinx import addnodes
 from sphinx.application import Sphinx
+from sphinx.transforms.post_transforms import SphinxPostTransform
+from sphinx.util import logging
 from sphinx.util.docutils import SphinxDirective
 
 sys.path.append(str(Path(__file__).resolve().parents[2] / "scripts"))
@@ -35,6 +37,9 @@ from gallery_markdown import (  # noqa: E402
     technique_class,
     write_pages,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 HOME_HEADINGS = {"Tables": "Tables and maps", "Maps": "Tables and maps"}
@@ -60,14 +65,16 @@ class GalleryDirective(SphinxDirective):
     def link(self, page: str) -> nodes.reference:
         """Make an empty link to a page of the documentation.
 
+        ``PageLinks`` fills in the address later. Sphinx saves what a directive returns
+        and uses it again for other kinds of build, which need a different address.
+
         Args:
             page: The page, such as ``"gallery/area/migration"``.
 
         Returns:
             The link, with no content yet.
         """
-        uri = self.env.app.builder.get_relative_uri(self.env.docname, page)
-        return nodes.reference("", "", internal=True, refuri=uri)
+        return nodes.reference("", "", internal=True, refuri="", gallery_page=page)
 
     def card(self, page: str, picture: str, alt: str, title: str) -> nodes.paragraph:
         """Make a card: a picture and a title that link to a page.
@@ -291,6 +298,35 @@ class GalleryExampleDirective(GalleryDirective):
         return content
 
 
+class PageLinks(SphinxPostTransform):
+    """Fill in the addresses of the links made by ``GalleryDirective.link``.
+
+    This runs each time a page is written, so a website build and a link check that share
+    saved pages each get the address they need.
+    """
+
+    default_priority = 500
+
+    def run(self, **kwargs: Any) -> None:
+        """Set each link's address, and warn about a page that does not exist.
+
+        Args:
+            **kwargs: Not used. Sphinx passes them to every transform.
+        """
+        for link in self.document.findall(nodes.reference):
+            page = link.get("gallery_page")
+            if page is None:
+                continue
+            if page not in self.env.found_docs:
+                logger.warning(
+                    "The gallery links to a page that does not exist: %s",
+                    page,
+                    location=self.env.docname,
+                )
+                continue
+            link["refuri"] = self.app.builder.get_relative_uri(self.env.docname, page)
+
+
 def build_pages(app: Sphinx) -> None:
     """Write the example pages before Sphinx looks for source files.
 
@@ -310,6 +346,7 @@ def setup(app: Sphinx) -> dict[str, Any]:
         What Sphinx may do in parallel.
     """
     app.connect("builder-inited", build_pages)
+    app.add_post_transform(PageLinks)
     app.add_directive("gallery-index", GalleryIndexDirective)
     app.add_directive("gallery-strip", GalleryStripDirective)
     app.add_directive("gallery-cards", GalleryCardsDirective)
