@@ -234,13 +234,17 @@ def test_base_maps():
     assert "Did you mean" in problems(chart)["basemap"]
 
 
-def test_data_replaced_after_opening():
+@pytest.mark.parametrize("in_place", [True, False])
+def test_data_changed_after_opening(in_place):
     """Names that stopped matching since the chart was opened are reported."""
     metadata, csv = load_sample("line", "cigarettes")
     chart = build_chart(dw.LineChart, metadata, csv)
     assert chart.check() == []
     used = next(name for name in chart.color_category if name in chart.data.columns)
-    chart.data = chart.data.rename(columns={used: "A new name"})
+    if in_place:
+        chart.data.rename(columns={used: "A new name"}, inplace=True)
+    else:
+        chart.data = chart.data.rename(columns={used: "A new name"})
     assert f'"{used}" is not in the data' in problems(chart)["color_category"]
 
 

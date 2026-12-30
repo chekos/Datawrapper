@@ -1341,7 +1341,8 @@ class BaseChart(KnownSettings):
         instance._note_info(metadata_response)
         instance._client = client
         instance._saved_live_url = instance.live_data_url
-        instance._opened_data = instance.data
+        # A copy, so check() can tell when the data is changed in place.
+        instance._opened_data = deepcopy(instance.data)
         instance._note_written_settings()
         instance._note_saved_data()
 
