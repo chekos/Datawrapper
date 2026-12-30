@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The JSON Schema of each chart class now says exactly what the class accepts (#1040). A setting
+  with a fixed list of choices no longer also allows any text, and unknown settings are marked as
+  refused. This helps AI tools and anything else that reads `model_json_schema()`.
 - The API reference describes every setting, gives each chart class its own page and says what
   each choice of an enum does, with a sample for every number and date format (#1029). The
   descriptions of `LineInterpolation`'s steps were wrong and are now correct.
@@ -74,6 +77,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The descriptions of `Line.dash`, `LineWidth` and the opacity settings of notes, fills, symbols
+  and overlays. One named a value that is refused, one named the wrong default, and several did
+  not give the scale (#1040).
 - `Datawrapper.update_description()` can clear a field, and no longer shows a hidden title again
   (#1037). Empty text, such as `source_name=""`, and a `number_divisor` of `0` are now sent; before,
   they were ignored. The title setting changes only when you pass `hide_title`. If you relied on a

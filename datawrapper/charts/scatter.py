@@ -273,10 +273,10 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
-    #: The opacity of the points
+    #: How solid the points are, from 0 (invisible) to 1 (solid)
     opacity: float = Field(
         default=1.0,
-        description="The opacity of the points",
+        description="How solid the points are, from 0 (invisible) to 1 (solid)",
     )
 
     #: Whether to show an outline stroke on points

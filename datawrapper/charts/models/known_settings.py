@@ -10,9 +10,17 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from difflib import get_close_matches
 from functools import cache
-from typing import Self, get_args, get_origin
+from typing import TYPE_CHECKING, Self, get_args, get_origin
 
 from pydantic import BaseModel, ValidationInfo, model_validator
+from pydantic.annotated_handlers import GetJsonSchemaHandler
+from pydantic.json_schema import JsonSchemaValue
+
+from .exact_schema import make_exact
+
+if TYPE_CHECKING:
+    # Pydantic only defines this name for type checkers.
+    from pydantic.json_schema import CoreSchemaOrField
 
 #: The context to validate with when the values come from a saved chart
 FROM_DATAWRAPPER = {"saved": True}
@@ -246,6 +254,29 @@ class KnownSettings(BaseModel):
                 if isinstance(entry, dict):
                     _refuse_unknown(model, entry)
         return self
+
+    @classmethod
+    def __get_pydantic_json_schema__(
+        cls, core_schema: "CoreSchemaOrField", handler: GetJsonSchemaHandler, /
+    ) -> JsonSchemaValue:
+        """Write a JSON Schema that says exactly what the class accepts.
+
+        Args:
+            core_schema: Pydantic's own description of the class.
+            handler: Pydantic's helper, which turns it into a JSON Schema.
+
+        Returns:
+            The schema. It refuses unknown settings, and lists the allowed values of
+            settings that have a fixed set of choices.
+
+        Examples:
+            >>> class Dot(KnownSettings):
+            ...     size: int = 1
+            >>> Dot.model_json_schema()["additionalProperties"]
+            False
+        """
+        schema = handler(core_schema)
+        return make_exact(cls, schema, handler, _dictionary_models(cls))
 
     def __setattr__(self, name: str, value: object) -> None:
         """Set a field, refusing a name the class does not have.
