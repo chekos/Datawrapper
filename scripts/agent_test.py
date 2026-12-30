@@ -134,6 +134,27 @@ class Answer:
         except (KeyError, ValueError):
             return []
 
+    def largest(self, setting: str) -> float | None:
+        """Give the largest number in the column that a setting names.
+
+        An agent may rename a column, so its numbers show better than its name
+        whether the setting names the right one.
+
+        Args:
+            setting: The setting's Python name, such as ``"x_column"``.
+
+        Returns:
+            The number, or ``None`` when the setting names no column of numbers.
+
+        Examples:
+            >>> import datawrapper as dw
+            >>> data = [{"a": 1, "b": 5}, {"a": 2, "b": 4}]
+            >>> answer = Answer(dw.ScatterPlot(title="x", data=data, x_column="b"))
+            >>> answer.largest("x_column"), answer.largest("size_column")
+            (5.0, None)
+        """
+        return max(self.numbers(self.setting(setting) or ""), default=None)
+
     def color_of(self, column: str) -> str | None:
         """Give the color of a line.
 
@@ -325,15 +346,17 @@ ASKED: list[AgentRequest] = [
         ("ScatterPlot",),
         {
             "put income on the horizontal axis": lambda a: (
-                a.setting("x_column") == "Income per person"
+                a.largest("x_column") == 61000
             ),
             "put life expectancy on the vertical axis": lambda a: (
-                a.setting("y_column") == "Life expectancy"
+                a.largest("y_column") == 83.0
             ),
-            "size the dots by population": lambda a: (
-                a.setting("size_column") == "Population (millions)"
+            "size the dots by population": lambda a: a.largest("size_column") == 120,
+            "color the dots by region": lambda a: (
+                a.setting("color_column") in a.table
+                and set(a.table[a.setting("color_column")])
+                == {"North", "South", "East"}
             ),
-            "color the dots by region": lambda a: a.setting("color_column") == "Region",
         },
     ),
     AgentRequest(
