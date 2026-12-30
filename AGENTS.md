@@ -122,6 +122,10 @@ updating those tests.
   "Checks every chart class must pass" in `docs/agents/design-notes.md`. Do not
   copy the list of classes into a test; read it from `tests/registry.py`.
 - When fixing a bug, add a regression test that would fail before the fix.
+- `make break-the-code FILES=<path>` makes small mistakes in a copy of the code, one at a
+  time, and lists the ones no test notices. Run it by hand after adding a lot of logic; it
+  is not part of `make check` or CI. A line it lists needs a test only if a user could see
+  the difference.
 
 ## Documentation
 
