@@ -561,6 +561,28 @@ def _record_requests(
     return sent
 
 
+def test_updating_an_older_scatter_plot_adds_no_point_scale(
+    fake: FakeDatawrapper,
+) -> None:
+    """A chart saved without a point size scale is updated without one (#1051)."""
+    fake.save_new(ScatterPlot(title="Old", shape_size_version=None))
+
+    ScatterPlot.get(CHART_ID, access_token=TOKEN).update(access_token=TOKEN)
+
+    assert "shape-size-version" not in fake.chart["metadata"]["visualize"]
+
+
+def test_setting_the_point_scale_to_none_removes_it(fake: FakeDatawrapper) -> None:
+    """Setting None on a chart that was read takes the saved scale away."""
+    after = _round_trip(
+        fake, ScatterPlot(title="T", shape_size_version=1), {"shape_size_version": None}
+    )
+
+    assert isinstance(after, ScatterPlot)
+    assert after.shape_size_version is None
+    assert "shape-size-version" not in fake.chart["metadata"]["visualize"]
+
+
 def test_settings_with_no_field_are_kept(fake: FakeDatawrapper) -> None:
     """Only what the chart's fields wrote can be removed."""
     fake.save_new(

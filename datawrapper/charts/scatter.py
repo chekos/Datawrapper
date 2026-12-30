@@ -380,10 +380,10 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
     )
 
     #: Which version of the point size scale to use
-    shape_size_version: Literal[0, 1, 2] = Field(
+    shape_size_version: Literal[0, 1, 2] | None = Field(
         default=1,
         alias="shape-size-version",
-        description="Which version of the point size scale to use. Datawrapper saves 1. Leaving it out of a saved chart makes Datawrapper draw the points at a different size, so the library always saves it.",
+        description="Which version of the point size scale to use. New charts use 1, as in Datawrapper. None leaves the setting out. A chart that was saved without it is read as None and stays that way, because Datawrapper draws its points at a different size.",
     )
 
     #: Whether to reduce the size on mobile phones
@@ -809,6 +809,10 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
                 "unlimited": self.custom_line.unlimited,
             }
 
+        # Left out when None: adding it to a chart saved without it resizes its points
+        if self.shape_size_version is not None:
+            visualize["shape-size-version"] = self.shape_size_version
+
         # Add chart specific properties to visualize section
         visualize.update(
             {
@@ -848,7 +852,6 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
                 ),
                 # Size
                 "size": self._saved_size(),
-                "shape-size-version": self.shape_size_version,
                 "fixed-size": self.fixed_size,
                 "max-size": self.max_size,
                 "responsive-symbol-size": self.responsive_symbol_size,
@@ -905,7 +908,8 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         """Parse Datawrapper API response including scatter plot specific fields.
 
         A setting that is missing, ``null`` or the wrong kind of value (a number
-        where text goes) is left out, so the field keeps its default.
+        where text goes) is left out, so the field keeps its default. The one
+        exception is ``shape_size_version``, which becomes ``None``.
 
         Args:
             api_response: The JSON response from the chart metadata endpoint
@@ -940,6 +944,9 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         init_data.update(cls._read_axis(visualize, "y"))
         init_data.update(cls._read_colors(visualize))
         init_data.update(cls._read_size(visualize))
+        # None when missing: Datawrapper draws larger points for a chart saved without
+        # a scale than for one saved with the default of 1.
+        init_data["shape_size_version"] = visualize.get_int("shape-size-version")
         init_data.update(cls._read_shapes_and_labels(visualize))
         init_data.update(cls._read_tooltip(visualize.section("tooltip")))
 
@@ -1034,7 +1041,8 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
 
         Returns:
             The starting values for the size fields. Settings that are missing
-            or the wrong kind are left out.
+            or the wrong kind are left out. ``deserialize_model`` reads
+            ``shape_size_version`` itself, since a missing one becomes ``None``.
 
         Examples:
             >>> ScatterPlot._read_size(SettingsReader({"max-size": 12}))
@@ -1043,7 +1051,6 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         return drop_none(
             {
                 "size": visualize.get_str("size"),
-                "shape_size_version": visualize.get_int("shape-size-version"),
                 "fixed_size": visualize.get_number("fixed-size"),
                 "max_size": visualize.get_number("max-size"),
                 "responsive_symbol_size": visualize.get_bool("responsive-symbol-size"),

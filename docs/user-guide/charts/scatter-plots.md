@@ -71,7 +71,7 @@ These are the settings you are most likely to want. The reference below lists al
 | `tooltip_title`, `tooltip_body` | The text of the tooltip, as HTML. Write `{{ column }}` to insert a value from the data. | empty |
 | `category_labels` | Names to show in the color key instead of the category names, as a dictionary of name to label. | none |
 | `category_order` | The order of the categories in the color key, as a list of names. | none |
-| `shape_size_version` | Which version of Datawrapper's point size scale to use. Leave it at Datawrapper's own value. | `1` |
+| `shape_size_version` | Which version of Datawrapper's point size scale to use. A chart saved without one is read as `None` and stays that way. | `1` |
 
 ## Reference
 
