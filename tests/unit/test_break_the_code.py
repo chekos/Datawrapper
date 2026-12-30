@@ -86,6 +86,22 @@ def test_it_reports_only_what_the_tests_missed(repository, capsys):
     assert (repository / file).read_bytes() == CODE
 
 
+def test_a_break_never_runs_as_the_one_before(repository, tmp_path):
+    """Breaks of the same size, tried in the same second, are kept apart."""
+    copy = tool.Copy(tmp_path / "copy")
+    file = Path("datawrapper/grade.py")
+    tests = ["tests/test_grade.py::test_pass"]
+    at = CODE.index(b"pass"), CODE.index(b"pass") + 4
+    limit = CODE.index(b"3")
+    seen_by_the_test = tool.Break(file, 5, *at, "pass", "fine")
+    not_seen = tool.Break(file, 5, limit, limit + 1, "3", "4")
+    noticed = [
+        copy.try_break(change, tests).noticed
+        for change in (seen_by_the_test, not_seen) * 3
+    ]
+    assert noticed == [True, False] * 3
+
+
 def test_it_stops_when_the_tests_already_fail(repository):
     (repository / "tests" / "test_grade.py").write_text(
         "def test_bad():\n    assert 0\n"

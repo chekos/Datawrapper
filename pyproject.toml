@@ -251,8 +251,6 @@ known_first_party = [
 # Not imported here. It is a dependency of clevercsv, capped below 6 so that
 # requests does not warn when it is imported.
 DEP002 = ["chardet"]
-# scripts/break_the_code.py reads the coverage file. It always comes with pytest-cov.
-DEP003 = ["coverage"]
 
 [tool.ty.environment]
 python-version = "3.11"

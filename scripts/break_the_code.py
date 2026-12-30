@@ -24,6 +24,8 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib.util
+import json
 import os
 import random
 import shutil
@@ -35,8 +37,6 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from queue import SimpleQueue
-
-from coverage import CoverageData
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -340,7 +340,13 @@ class Copy:
             [sys.executable, "-m", "pytest", *fixed, *arguments],
             cwd=self.folder,
             # The copy comes first, so its library is used and not the installed one.
-            env={"PATH": os.environ.get("PATH", os.defpath), "PYTHONPATH": "."},
+            env={
+                "PATH": os.environ.get("PATH", os.defpath),
+                "PYTHONPATH": ".",
+                # From Python 3.14, coverage otherwise notes only the first test
+                # that reaches a line.
+                "COVERAGE_CORE": "ctrace",
+            },
             capture_output=True,
             text=True,
             timeout=self.SECONDS,
@@ -371,6 +377,10 @@ class Copy:
         source = file.read_bytes()
         names = self.folder / "tests-to-run.txt"
         names.write_text("\n".join(tests), encoding="utf-8")
+        # Python keeps a compiled copy of each file, and takes a file of the same size
+        # saved in the same second for the same file. So one break could run as another.
+        compiled = Path(importlib.util.cache_from_source(str(file)))
+        compiled.unlink(missing_ok=True)
         file.write_bytes(change.apply(source))
         try:
             done = self.pytest("-x", "--doctest-modules", "--no-cov", f"@{names}")
@@ -378,6 +388,7 @@ class Copy:
             return Result(change, noticed=True, tests=len(tests))
         finally:
             file.write_bytes(source)
+            compiled.unlink(missing_ok=True)
         # 0: all passed. 1: a test failed. 2 and 4: the library no longer loads.
         # Anything else says nothing about the break.
         if done.returncode not in (0, 1, 2, 4):
@@ -445,12 +456,18 @@ class Trial:
             done = copy.pytest(*measure, *run)
             if done.returncode:
                 raise SystemExit(f"The tests must pass first:\n{done.stdout[-3000:]}")
-        data = CoverageData(str(copy.folder / ".coverage"))
-        data.read()
+        report = copy.folder / "reached.json"
+        subprocess.run(  # noqa: S603
+            [sys.executable, "-m", "coverage", "json", "--show-contexts"]
+            + ["--fail-under=0", "-q", "-o", str(report)],
+            cwd=copy.folder,
+            check=True,
+        )
+        measured = json.loads(report.read_text(encoding="utf-8"))["files"]
         for file in files:
-            lines = data.contexts_by_lineno(str((copy.folder / file).resolve()))
+            lines = measured.get(str(file), {}).get("contexts", {})
             self.reached[file] = {
-                line: sorted({test.rsplit("|", 1)[0] for test in tests if test})
+                int(line): sorted({test.rsplit("|", 1)[0] for test in tests if test})
                 for line, tests in lines.items()
             }
         # A name that pytest cannot find would look like a break that was noticed.
