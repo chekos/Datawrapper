@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-30
+
 ### Added
 
 - `GroupedColumnChart` now accepts the grid values the other column charts accept: `True`, `False`, `"on"` and `"off"` for `x_grid` and `y_grid` (#1045). The AI guide also lists the setting names that differ between bar and column charts and the two shapes of `lines`.
@@ -78,84 +80,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `sort_by="change"` on `RangePlot`, `value_label_alignment="diverging"` on bar, split bar and
   grouped bar charts, a size legend title on the right of a symbol map, and a `LocatorMap` style
   from your own theme.
-
-### Fixed
-
-- A single grid line at 0 that Datawrapper saved as a number is now read into
-  `custom_grid_lines` on bar, arrow, dot and range charts, instead of being dropped and erased
-  the next time the chart was saved (#1044).
-- The descriptions of `Line.dash`, `LineWidth` and the opacity settings of notes, fills, symbols
-  and overlays. One named a value that is refused, one named the wrong default, and several did
-  not give the scale (#1040). `tooltip_title` and `tooltip_body` now say to write column names in
-  lower case with underscores, such as `{{ minimum_wage }}`.
-- `Datawrapper.update_description()` can clear a field, and no longer shows a hidden title again
-  (#1037). Empty text, such as `source_name=""`, and a `number_divisor` of `0` are now sent; before,
-  they were ignored. The title setting changes only when you pass `hide_title`. If you relied on a
-  call without it to show a hidden title, pass `hide_title=False`. A call with nothing to change
-  now raises `InvalidRequestError`.
-- `create()`, `update()` and `dw.get_chart()` no longer raise the library's own deprecation
-  warnings for `add_data()` and `get_chart()`, which people could not get rid of (#1016).
-- A color can be a number from the theme's palette wherever Datawrapper allows one (#1014). Before,
-  a chart with one in `color_category` or on an overlay did not load, and saving a loaded chart
-  lost one in `negative_color` or in the outline color of a scatter plot.
-- `ArrowChart(sort_by="diff")` sorts by the difference (#1014). Before, the choice was called
-  `"difference"`, which Datawrapper does not know, so it sorted by the start value. Use `"diff"`
-  instead. A saved chart with the old word loads as `"start"`, so it looks the same.
-- Tables: changing the legend of an older table no longer hides its title. Datawrapper shows the
-  title when the table does not say whether to, but the library turned it off.
-- Reading and updating a table or map keeps unsigned 64-bit IDs intact when the
-  same column also has empty cells.
-- Maps: your own words in the key of a smooth color scale now show, and in the right place (#936).
-  Before, they were ignored without `MapColorScale(mode="continuous")`, and without a
-  `range_center` the last one was drawn outside the key. A map you load is not changed until you
-  change its scale or key.
-- CSV uploads on Windows now use the same row endings as on other platforms. This keeps
-  unchanged gallery examples from appearing out of date. Line breaks in cells are preserved.
-  On Windows, gallery examples may be marked out of date once after this change.
-- Maps: `map_padding` is read when the map saved it as text (#936).
-- Maps: `MarkerIcon(enabled=False)`, for a label with no icon, no longer leaves a published locator
-  map blank (#939). Datawrapper draws nothing if one icon has no name, so a new icon always gets
-  one. The same happened to an icon with a `path` and no `id`. A map you load with such an icon is
-  mended when you save it.
-- Maps: lines, arrows and areas on a locator map can cross 180 degrees by counting past it, such as
-  an arrow from 114 to 200 (#939). Before, they raised an error. The view made for a map without one
-  keeps such a shape together.
-- Maps: a locator map warns you when its inset outlines a region but has no `outline` (#939).
-  Datawrapper leaves such an inset out and says nothing.
-- Loading a chart and saving it again no longer changes how it looks when a setting was left out
-  (#936):
-  - Lines and shaded areas with no curve of their own keep following the chart's `interpolation`.
-    Before, they were saved as straight lines.
-  - Lines with no width stay 2 pixels wide. Before, they became 3 pixels wide.
-  - Text notes with no width keep their line breaks. Before, they were given the library's usual
-    width of 33.3 percent and could wrap. Pass `width=None` for a new note with no set width.
-  - Scatter plots saved without a point size scale stay without one (#1051). Before, they were
-    given `shape_size_version=1`, which made their points smaller. New charts still use `1`.
-
-### Changed
-
-- A setting that does not exist raises an error that suggests the closest real one, such as
-  "BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?" (#1022). This covers charts and
-  the lines, annotations, overlays and other objects inside them. Before, a chart gave a warning
-  and most other objects ignored it. Charts fetched from Datawrapper still open with settings the
-  library does not know.
-- Every setting now explains what it does, which values it takes and when it applies (#1017). The
-  text shows in the documentation and in each class's JSON schema (`model_json_schema()`), which
-  AI tools such as the Datawrapper MCP server read. `label_space` on stacked columns was
-  described in pixels; it is a percentage of the chart's width.
-
-- New line charts: `Line` and `AreaFill` follow the chart's `interpolation` unless you set their
-  own. `LineChart(interpolation="monotone-x", lines=[dw.Line(column="a")])` now draws a curve. To
-  keep a line straight on such a chart, give it `interpolation="linear"` (#936).
-
-### Removed
-
-- `Datawrapper.get_token_scopes()`. Datawrapper no longer has the address it used and answers
-  "not found".
-
-## [3.0.0] - 2026-12-21
-
-### Added
 
 - Python 3.14 is now tested and listed as supported.
 
@@ -574,6 +498,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- A setting that does not exist raises an error that suggests the closest real one, such as
+  "BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?" (#1022). This covers charts and
+  the lines, annotations, overlays and other objects inside them. Before, a chart gave a warning
+  and most other objects ignored it. Charts fetched from Datawrapper still open with settings the
+  library does not know.
+- Every setting now explains what it does, which values it takes and when it applies (#1017). The
+  text shows in the documentation and in each class's JSON schema (`model_json_schema()`), which
+  AI tools such as the Datawrapper MCP server read. `label_space` on stacked columns was
+  described in pixels; it is a percentage of the chart's width.
+
+- New line charts: `Line` and `AreaFill` follow the chart's `interpolation` unless you set their
+  own. `LineChart(interpolation="monotone-x", lines=[dw.Line(column="a")])` now draws a curve. To
+  keep a line straight on such a chart, give it `interpolation="linear"` (#936).
+
 - `get_chart()` now returns a `ChoroplethMap` for choropleth maps. It used to return a plain
   `BaseChart` with a warning. A setting that `ChoroplethMap` has a field for is now changed
   through that field, not through `raw_metadata` (#744).
@@ -725,6 +663,57 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A single grid line at 0 that Datawrapper saved as a number is now read into
+  `custom_grid_lines` on bar, arrow, dot and range charts, instead of being dropped and erased
+  the next time the chart was saved (#1044).
+- The descriptions of `Line.dash`, `LineWidth` and the opacity settings of notes, fills, symbols
+  and overlays. One named a value that is refused, one named the wrong default, and several did
+  not give the scale (#1040). `tooltip_title` and `tooltip_body` now say to write column names in
+  lower case with underscores, such as `{{ minimum_wage }}`.
+- `Datawrapper.update_description()` can clear a field, and no longer shows a hidden title again
+  (#1037). Empty text, such as `source_name=""`, and a `number_divisor` of `0` are now sent; before,
+  they were ignored. The title setting changes only when you pass `hide_title`. If you relied on a
+  call without it to show a hidden title, pass `hide_title=False`. A call with nothing to change
+  now raises `InvalidRequestError`.
+- `create()`, `update()` and `dw.get_chart()` no longer raise the library's own deprecation
+  warnings for `add_data()` and `get_chart()`, which people could not get rid of (#1016).
+- A color can be a number from the theme's palette wherever Datawrapper allows one (#1014). Before,
+  a chart with one in `color_category` or on an overlay did not load, and saving a loaded chart
+  lost one in `negative_color` or in the outline color of a scatter plot.
+- `ArrowChart(sort_by="diff")` sorts by the difference (#1014). Before, the choice was called
+  `"difference"`, which Datawrapper does not know, so it sorted by the start value. Use `"diff"`
+  instead. A saved chart with the old word loads as `"start"`, so it looks the same.
+- Tables: changing the legend of an older table no longer hides its title. Datawrapper shows the
+  title when the table does not say whether to, but the library turned it off.
+- Reading and updating a table or map keeps unsigned 64-bit IDs intact when the
+  same column also has empty cells.
+- Maps: your own words in the key of a smooth color scale now show, and in the right place (#936).
+  Before, they were ignored without `MapColorScale(mode="continuous")`, and without a
+  `range_center` the last one was drawn outside the key. A map you load is not changed until you
+  change its scale or key.
+- CSV uploads on Windows now use the same row endings as on other platforms. This keeps
+  unchanged gallery examples from appearing out of date. Line breaks in cells are preserved.
+  On Windows, gallery examples may be marked out of date once after this change.
+- Maps: `map_padding` is read when the map saved it as text (#936).
+- Maps: `MarkerIcon(enabled=False)`, for a label with no icon, no longer leaves a published locator
+  map blank (#939). Datawrapper draws nothing if one icon has no name, so a new icon always gets
+  one. The same happened to an icon with a `path` and no `id`. A map you load with such an icon is
+  mended when you save it.
+- Maps: lines, arrows and areas on a locator map can cross 180 degrees by counting past it, such as
+  an arrow from 114 to 200 (#939). Before, they raised an error. The view made for a map without one
+  keeps such a shape together.
+- Maps: a locator map warns you when its inset outlines a region but has no `outline` (#939).
+  Datawrapper leaves such an inset out and says nothing.
+- Loading a chart and saving it again no longer changes how it looks when a setting was left out
+  (#936):
+  - Lines and shaded areas with no curve of their own keep following the chart's `interpolation`.
+    Before, they were saved as straight lines.
+  - Lines with no width stay 2 pixels wide. Before, they became 3 pixels wide.
+  - Text notes with no width keep their line breaks. Before, they were given the library's usual
+    width of 33.3 percent and could wrap. Pass `width=None` for a new note with no set width.
+  - Scatter plots saved without a point size scale stay without one (#1051). Before, they were
+    given `shape_size_version=1`, which made their points smaller. New charts still use `1`.
+
 - Loading a locator map with `get_chart()` or `BaseChart.get()` no longer reads its
   markers as a CSV table, which gave an empty table, an error or a very long wait.
   With `BaseChart`, `chart.data` is now the text of the marker file (JSON), exactly as
@@ -763,10 +752,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   types are unchanged (`list[int | float | str]`), numbers you pass in are written as
   before, and `RangePlot` no longer needs its own workaround. Spaces after commas are
   still dropped.
-- `chart.update()` works again. A change earlier in this unreleased cycle made it send
-  `forkable`, which Datawrapper refuses on an existing chart (HTTP 400, `"forkable" is
-  not allowed`), so every `update()` failed. `update()` leaves `forkable` out, as before;
-  `create()` still sets it. This was never in a release.
 - Fetching an area chart whose `area-opacity` is text that is not a number (for example
   `"high"`) no longer raises `ValueError`. Like every other setting with a wrong-kind value,
   it is ignored and the default of 0.5 applies. Numbers, numeric text such as `"0.3"`, `0`,
@@ -932,6 +917,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- `Datawrapper.get_token_scopes()`. Datawrapper no longer has the address it used and answers
+  "not found".
+
 - **Breaking:** Python 3.10 is no longer supported. The package now needs Python 3.11 or
   newer. On Python 3.10, `pip` keeps installing 2.1.0.
 
@@ -949,7 +937,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   position shape. The stripe `pattern` is now part of the shared `RangeAnnotation`.
 - **Breaking:** remove settings that Datawrapper ignores. Live render tests on
   throwaway charts found that none of them changed the picture. Passing a removed
-  field now gives the usual "unrecognized field" warning and is ignored, and the
+  field now raises an error, like any setting that does not exist, and the
   matching keys are no longer written back to Datawrapper.
   - `MultipleColumnChart`: `plot_height_mode`, `plot_height_fixed`,
     `plot_height_ratio`, `label_colors` and `label_margin`. Use
@@ -960,7 +948,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `range-value-labels` only for arrow and range plots, none of the stacked bar samples
   store it, and a live check on a real stacked bar chart found that "change", "total",
   "start" and "First" all draw the same picture as leaving it empty. Passing
-  `range_value_labels` now gives the usual "unrecognized field" warning and is ignored,
+  `range_value_labels` now raises an error, like any setting that does not exist,
   and the key is no longer written by default. A chart loaded from Datawrapper that
   holds the key still saves it back through `raw_metadata`. The arrow and range plot
   settings are unchanged.
@@ -969,12 +957,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   chart). A live check found that a stacked bar chart has no range-sorting
   setting: `sort-ranges` and `sort-range` left the picture unchanged, while
   `sort-bars` changed it. Use `sort_bars` and `sort_by`. Passing `sort_ranges`
-  now gives the usual "unrecognized field" warning and is ignored. The arrow
+  now raises an error, like any setting that does not exist. The arrow
   chart's `sort_ranges` is unchanged.
 - Remove the unused `rich` and `exceptiongroup` runtime dependencies.
 - **Breaking:** remove the `dev`, `test`, `docs` and `mypy` install extras
   (`pip install "datawrapper[dev]"` and the like). They are now PEP 735
   dependency groups used with `uv sync` or `make bootstrap`, and `mypy` is
   superseded by `ty`. `pip install datawrapper` is unchanged.
-
-### Security
