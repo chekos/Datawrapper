@@ -114,6 +114,27 @@ chart = dw.LineChart(
 )
 ```
 
+A name that works on one chart can fail on another, because the names follow what
+Datawrapper calls them for each chart type. Check these, and read the field list of the chart
+you are using:
+
+| To do this | `BarChart` | `ColumnChart` |
+|---|---|---|
+| Format number labels | `value_label_format` | `value_labels_format` |
+| Show number labels | `show_value_labels=True` | `show_value_labels="always"` |
+| Set the axis range | `custom_range` | `custom_range_y` |
+
+`lines` is a list on `LineChart`, as above, but a dictionary keyed by column name on
+`MultipleLineChart` and `DualAxisChart`.
+
+```python
+chart = dw.MultipleLineChart(
+    title="Visitors",
+    data=[{"Year": 2024, "Museum": 120}, {"Year": 2025, "Museum": 180}],
+    lines={"Museum": {"width": "thick"}},
+)
+```
+
 ## Change a chart that exists
 
 `get_chart()` returns the right class for the chart. Settings you do not touch are kept.

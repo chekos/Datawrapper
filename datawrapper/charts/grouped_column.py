@@ -175,14 +175,20 @@ class GroupedColumnChart(
     #: Whether to draw the horizontal grid lines
     y_grid: bool = Field(
         default=True,
-        description="Whether to draw the horizontal grid lines",
+        description=(
+            "Whether to draw the horizontal grid lines. Also accepts "
+            '"on" and "off", as the other column charts do'
+        ),
     )
 
     #: The vertical grid lines:
     #: off, tick marks or full lines
     x_grid: Literal["off", "ticks", "lines"] = Field(
         default="off",
-        description="The vertical grid lines: off, tick marks or full lines",
+        description=(
+            "The vertical grid lines: off, tick marks or full lines. Also accepts "
+            'True and "on" for lines and False for off, as the other column charts do'
+        ),
     )
 
     #: Whether to show the color key. It appears only when there is more than one
@@ -319,6 +325,61 @@ class GroupedColumnChart(
         ]
 
     check_plot_height_mode = choice_validator("plot_height_mode", enum=PlotHeightMode)
+
+    @field_validator("x_grid", mode="before")
+    @classmethod
+    def _accept_usual_x_grid(cls, value: object) -> object:
+        """Turn the grid values other column charts accept into this chart's own.
+
+        Args:
+            value: What the caller gave for ``x_grid``.
+
+        Returns:
+            ``"lines"`` for ``True`` or ``"on"``, ``"off"`` for ``False``, and the
+            text of a ``GridDisplay`` value; anything else is returned as it was,
+            so the usual check can reject it.
+
+        Examples:
+            >>> GroupedColumnChart(title="t", x_grid=True).x_grid
+            'lines'
+            >>> GroupedColumnChart(title="t", x_grid="on").x_grid
+            'lines'
+            >>> GroupedColumnChart(title="t", x_grid=False).x_grid
+            'off'
+        """
+        value = getattr(value, "value", value)
+        if value is True or value == "on":
+            return "lines"
+        if value is False:
+            return "off"
+        return value
+
+    @field_validator("y_grid", mode="before")
+    @classmethod
+    def _accept_usual_y_grid(cls, value: object) -> object:
+        """Turn the grid values other column charts accept into ``True`` or ``False``.
+
+        Args:
+            value: What the caller gave for ``y_grid``.
+
+        Returns:
+            ``True`` for ``"on"``, ``"show"``, ``"lines"`` or ``"ticks"``, ``False``
+            for ``"off"``, and anything else as it was, so the usual check can
+            reject it.
+
+        Examples:
+            >>> GroupedColumnChart(title="t", y_grid="on").y_grid
+            True
+            >>> GroupedColumnChart(title="t", y_grid="off").y_grid
+            False
+        """
+        value = getattr(value, "value", value)
+        if value in ("on", "show", "lines", "ticks"):
+            return True
+        if value == "off":
+            return False
+        return value
+
     check_y_labels = choice_validator("y_grid_labels", enum=GridLabelPosition)
     check_y_label_align = choice_validator("y_grid_label_align", enum=GridLabelAlign)
     check_show_value_labels = choice_validator(
