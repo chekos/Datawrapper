@@ -92,6 +92,35 @@ def test_a_good_answer(judge):
     assert judge("price-bars", GOOD) == []
 
 
+SCATTER = """
+import pandas as pd
+import datawrapper as dw
+
+data = pd.read_csv("data.csv")
+data = data.rename(columns={"Population (millions)": "Population", "Region": "Area"})
+chart = dw.ScatterPlot(
+    title="Richer countries live longer",
+    data=data,
+    x_column="Income per person",
+    y_column="Life expectancy",
+    size_column="Population",
+    color_column="Area",
+)
+chart.create()
+"""
+
+
+def test_columns_may_be_renamed(judge):
+    assert judge("income-scatter", SCATTER) == []
+
+
+def test_the_wrong_column_is_noticed(judge):
+    wrong = SCATTER.replace('size_column="Population"', 'size_column="Life expectancy"')
+    assert judge("income-scatter", wrong) == ["It should size the dots by population."]
+    wrong = SCATTER.replace('color_column="Area"', 'color_column="Country"')
+    assert judge("income-scatter", wrong) == ["It should color the dots by region."]
+
+
 def test_text_prices_are_wrong(judge):
     found = judge("price-bars", GOOD.replace('prices["Price"] =', "ignored ="))
     assert "It should have the prices as numbers." in found
