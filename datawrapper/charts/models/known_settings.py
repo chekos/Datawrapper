@@ -16,7 +16,7 @@ from pydantic import BaseModel, ValidationInfo, model_validator
 from pydantic.annotated_handlers import GetJsonSchemaHandler
 from pydantic.json_schema import JsonSchemaValue
 
-from .exact_schema import make_exact
+from .exact_schema import ExactSchema
 
 if TYPE_CHECKING:
     # Pydantic only defines this name for type checkers.
@@ -276,7 +276,7 @@ class KnownSettings(BaseModel):
             False
         """
         schema = handler(core_schema)
-        return make_exact(cls, schema, handler, _dictionary_models(cls))
+        return ExactSchema(cls).tighten(schema, handler, _dictionary_models(cls))
 
     def __setattr__(self, name: str, value: object) -> None:
         """Set a field, refusing a name the class does not have.

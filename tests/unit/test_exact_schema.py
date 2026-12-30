@@ -6,7 +6,7 @@ import pytest
 from pydantic import BaseModel, ValidationError
 
 import datawrapper as dw
-from datawrapper.charts.models.exact_schema import refuses
+from datawrapper.charts.models.exact_schema import ExactSchema
 from datawrapper.charts.models.known_settings import KnownSettings
 
 
@@ -44,14 +44,15 @@ def choices_of(part: dict[str, Any], parts: dict[str, Any]) -> tuple[list[Any], 
 @pytest.mark.parametrize("model", MODELS, ids=lambda model: model.__name__)
 def test_schema_matches_what_the_class_accepts(model):
     schema, parts = own_schema(model)
+    refuses = ExactSchema(model).refuses
     assert schema["additionalProperties"] is False
     for field, part in schema["properties"].items():
         values, kinds = choices_of(part, parts)
         if not values:
             continue
-        assert [v for v in values if refuses(model, field, v)] == [], field
+        assert [v for v in values if refuses(field, v)] == [], field
         if "string" in kinds:
-            assert not refuses(model, field, "not-a-choice"), field
+            assert not refuses(field, "not-a-choice"), field
 
 
 def test_fixed_choices_do_not_allow_any_text():
