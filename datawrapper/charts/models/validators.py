@@ -11,6 +11,7 @@ tells the user which setting was wrong.
 
 from collections.abc import Callable, Sequence
 from enum import Enum
+from typing import cast
 
 from pydantic import ValidationInfo, field_validator
 
@@ -174,12 +175,14 @@ def choice_validator(
         rejected: True
     """
 
-    @field_validator(*fields)
-    @classmethod
     def _validate(_cls: type, value: object, info: ValidationInfo) -> object:
         return check_choice(str(info.field_name), value, enum, extra, allow_bool)
 
-    return _validate
+    # The JSON Schema lists these next to the enum's own values.
+    vars(_validate)["extra_choices"] = tuple(extra)
+    return field_validator(*fields)(
+        cast("Callable[..., object]", classmethod(_validate))
+    )
 
 
 def range_validator(

@@ -87,8 +87,11 @@ class BarOverlay(KnownSettings):
         description="The color of the overlay (palette index or hex string)",
     )
 
-    #: The opacity of the overlay
-    opacity: float = Field(default=0.6, description="The opacity of the overlay")
+    #: How solid the overlay is, from 0 (invisible) to 1 (solid)
+    opacity: float = Field(
+        default=0.6,
+        description="How solid the overlay is, from 0 (invisible) to 1 (solid)",
+    )
 
     #: The pattern of the overlay when the type is 'range'
     pattern: Literal["solid", "diagonal-up", "diagonal-down"] = Field(

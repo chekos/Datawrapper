@@ -82,8 +82,11 @@ class AreaFill(KnownSettings):
         default=0, description="The color of the fill (hex string or palette index)"
     )
 
-    #: The opacity of the fill
-    opacity: float = Field(default=0.3, description="The opacity of the fill")
+    #: How solid the fill is, from 0 (invisible) to 1 (solid)
+    opacity: float = Field(
+        default=0.3,
+        description="How solid the fill is, from 0 (invisible) to 1 (solid)",
+    )
 
     @field_validator("opacity")
     @classmethod
@@ -272,10 +275,10 @@ class LineSymbol(KnownSettings):
         description="The size of the symbols",
     )
 
-    #: The opacity of the symbols between 0 and 1
+    #: How solid the symbols are, from 0 (invisible) to 1 (solid)
     opacity: int | float = Field(
         default=1.0,
-        description="The opacity of the symbols between 0 and 1",
+        description="How solid the symbols are, from 0 (invisible) to 1 (solid)",
     )
 
     check_opacity = range_validator("opacity", minimum=0, maximum=1)
@@ -389,7 +392,7 @@ class Line(KnownSettings):
     #: The dashing of the line (use LineDash enum or raw API values)
     dash: LineDash | str | None = Field(
         default=None,
-        description="The dashing of the line. Use LineDash enum for readability or raw API values (style1, style2, style3, style4).",
+        description="The dashing of the line. Use LineDash enum for readability or raw API values (style0, style1, style2, style3).",
     )
 
     @field_validator("width")

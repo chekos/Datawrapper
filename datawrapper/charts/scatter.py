@@ -273,10 +273,10 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="The color of everything without a color of its own: a palette number or a color such as #c71e1d",
     )
 
-    #: The opacity of the points
+    #: How solid the points are, from 0 (invisible) to 1 (solid)
     opacity: float = Field(
         default=1.0,
-        description="The opacity of the points",
+        description="How solid the points are, from 0 (invisible) to 1 (solid)",
     )
 
     #: Whether to show an outline stroke on points
@@ -684,20 +684,22 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
         description="Whether to show a box of details when a reader points at the chart",
     )
 
-    #: The heading of the tooltip. Put column names in double braces to fill in
-    #: their values, such as {{ Town }}
+    #: The heading of the tooltip. Put a column name in double braces to fill in its
+    #: value, in lower case with underscores for spaces, such as
+    #: ``{{ minimum_wage }}`` for ``Minimum wage``
     tooltip_title: str = Field(
         default="",
         alias="tooltip-title",
-        description="The heading of the tooltip. Put column names in double braces to fill in their values, such as {{ Town }}",
+        description="The heading of the tooltip. Put a column name in double braces to fill in its value, in lower case with underscores for spaces, such as {{ minimum_wage }} for Minimum wage",
     )
 
-    #: The text of the tooltip. Put column names in double braces to fill in their
-    #: values, such as {{ Town }}
+    #: The text of the tooltip. Put a column name in double braces to fill in its
+    #: value, in lower case with underscores for spaces, such as
+    #: ``{{ minimum_wage }}`` for ``Minimum wage``
     tooltip_body: str = Field(
         default="",
         alias="tooltip-body",
-        description="The text of the tooltip. Put column names in double braces to fill in their values, such as {{ Town }}",
+        description="The text of the tooltip. Put a column name in double braces to fill in its value, in lower case with underscores for spaces, such as {{ minimum_wage }} for Minimum wage",
     )
 
     #: Whether the tooltip is sticky on click

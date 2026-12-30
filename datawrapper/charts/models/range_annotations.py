@@ -160,8 +160,11 @@ class RangeAnnotation(KnownSettings):
             raise ValueError(f"Invalid display: {v}. Must be either 'line' or 'range'")
         return v
 
-    #: The opacity of the annotation
-    opacity: int = Field(default=50, description="The opacity of the annotation")
+    #: How solid the annotation is, in percent, from 0 (invisible) to 100 (solid)
+    opacity: int = Field(
+        default=50,
+        description="How solid the annotation is, in percent, from 0 (invisible) to 100 (solid)",
+    )
 
     @field_validator("opacity", mode="before")
     @classmethod
