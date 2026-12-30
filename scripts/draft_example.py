@@ -174,7 +174,7 @@ class DataReading:
                 lines = [f"df = pd.read_csv({', '.join(words)})"]
                 if renames:
                     lines.append(f"df = df.rename(columns={renames!r})")
-                if frame.to_csv(index=False) == self.uploaded:
+                if frame.to_csv(index=False, lineterminator="\n") == self.uploaded:
                     return lines
                 first = first or lines
         return ["# TODO: this table differs from the sample's", *first]

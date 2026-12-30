@@ -224,6 +224,14 @@ def test_settings_without_fields_survive():
     assert {key: visualize[key] for key in kept} == kept
 
 
+@pytest.mark.parametrize("as_frame", [False, True])
+def test_csv_row_endings_are_independent_of_platform(monkeypatch, as_frame):
+    monkeypatch.setattr("os.linesep", "\r\n")
+    rows = [{"label": "first\r\nsecond", "value": 5}]
+    chart = TableChart(data=pd.DataFrame(rows) if as_frame else rows)
+    assert chart.serialize_data() == 'label,value\n"first\r\nsecond",5\n'
+
+
 def test_data_with_awkward_column_names_is_sent_as_is():
     """Dots, commas and spaces in column names reach the data upload."""
     frame = pd.DataFrame({"a.b": [1], "c, d": [2], "e f": [3]})

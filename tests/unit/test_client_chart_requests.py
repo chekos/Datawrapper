@@ -352,8 +352,9 @@ class TestChartData:
         assert request.body == "é,b\n1,2\n".encode()
         assert request.headers["content-type"] == "text/csv"
 
-    def test_add_data_dataframe_has_no_index(self, dw_api, dw_client):
+    def test_add_data_dataframe_has_no_index(self, dw_api, dw_client, monkeypatch):
         """A DataFrame is converted to CSV without its index."""
+        monkeypatch.setattr("os.linesep", "\r\n")
         dw_api.put(f"{CHARTS}/abc12/data", body="")
         dw_client.add_data("abc12", pd.DataFrame({"a": [1, 2]}, index=[10, 11]))
         assert dw_api.calls[0].request.body == b"a\n1\n2\n"
