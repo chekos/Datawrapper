@@ -284,6 +284,16 @@ unsound-yield = "error"
 redundant-condition-strict = "error"
 possibly-unresolved-reference = "warn"
 unused-ignore-comment = "error"
+# Stops empty values (0, "", [], {}, False) being treated like None.
+truthiness-test-of-none-union = "error"
+
+# Not checked in the legacy client, which is left as it is, or in scripts/, which
+# are maintenance tools that are not part of the package.
+[[tool.ty.overrides]]
+include = ["datawrapper/__main__.py", "scripts/**"]
+
+[tool.ty.overrides.rules]
+truthiness-test-of-none-union = "ignore"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

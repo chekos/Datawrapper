@@ -931,7 +931,7 @@ class TableBar(KnownSettings):
             >>> bar.use_category_colors
             True
         """
-        if SettingsReader(entry).get_bool("customBarColor"):
+        if SettingsReader(entry).get_bool("customBarColor") is True:
             # Not self.__setattr__, which would mark the switch as given.
             super().__setattr__("use_category_colors", True)
 
@@ -1407,7 +1407,7 @@ def _read_mini_chart(entry: JsonObject) -> MiniLine | MiniColumn | None:
         True
     """
     saved = SettingsReader(entry).section("sparkline")
-    if not saved.get_bool("enabled"):
+    if saved.get_bool("enabled") is not True:
         return None
     data = saved.as_dict()
     kind = _mini_kind(data)
@@ -1797,7 +1797,7 @@ class TableHeatmap(ColorScale):
             undrawn=self._UNDRAWN,
         )
         # An empty list of colors draws in gray.
-        if (complete or values != old) and not section.get("colors"):
+        if (complete or values != old) and not bool(section.get("colors")):
             section["colors"] = self._defaults()["colors"]
 
     @classmethod
@@ -2332,11 +2332,11 @@ class TableColumn(KnownSettings):
             >>> column.serialize_model({"unknown": True, "format": "0.0"})
             {'unknown': True, 'sortable': False}
         """
-        entry: JsonObject = deepcopy(saved) if saved else JsonObject()
+        entry: JsonObject = deepcopy(saved) if saved is not None else JsonObject()
         before = self.deserialize_model(self.column, entry)
         for name, key in _COLUMN_KEYS.items():
             _write_changed(entry, key, getattr(self, name), before[name])
-        self._write_category_colors(entry, before, is_new=not saved)
+        self._write_category_colors(entry, before, is_new=saved in (None, {}))
 
         _write_style(entry, self.style)
         if self.heatmap != before["heatmap"]:
@@ -2354,7 +2354,7 @@ class TableColumn(KnownSettings):
                 entry.pop(key, None)
         if self.mini_chart is not None:
             self.mini_chart.write(entry)
-        elif SettingsReader(entry).section("sparkline").get_bool("enabled"):
+        elif SettingsReader(entry).section("sparkline").get_bool("enabled") is True:
             del entry["sparkline"]
         return entry
 
@@ -2486,7 +2486,7 @@ class TableColumn(KnownSettings):
             "bar": TableBar.model_validate(
                 TableBar.deserialize_model(data), context=FROM_DATAWRAPPER
             )
-            if entry.get_bool(_BAR_SWITCH)
+            if entry.get_bool(_BAR_SWITCH) is True
             else None,
             "mini_chart": _read_mini_chart(data),
         }
@@ -2700,7 +2700,7 @@ class TableRow(KnownSettings):
             >>> TableRow(row=0, sticky=True).serialize_model({"unknown": 1})
             {'unknown': 1, 'sticky': True}
         """
-        entry: JsonObject = deepcopy(saved) if saved else JsonObject()
+        entry: JsonObject = deepcopy(saved) if saved is not None else JsonObject()
         before = self.deserialize_model(self.row, entry)
         for name, key in _ROW_KEYS.items():
             _write_changed(entry, key, getattr(self, name), before[name])
@@ -3090,7 +3090,7 @@ class TableChart(BaseChart):
         for change in transforms.changes:
             if (
                 change.row == 0
-                and not change.ignored
+                and change.ignored is not True
                 and 0 <= change.column < len(names)
                 and change.value.strip() in entries
             ):
@@ -3173,7 +3173,7 @@ class TableChart(BaseChart):
         names.extend(
             change.value.strip()
             for change in transforms.changes
-            if change.row == 0 and not change.ignored
+            if change.row == 0 and change.ignored is not True
         )
         return list(dict.fromkeys(names))
 
@@ -3202,7 +3202,7 @@ class TableChart(BaseChart):
         if twice is not None:
             raise ValueError(f"columns lists {twice!r} more than once.")
         names = self._drawn_names(data)
-        if not names:
+        if names in (None, []):
             return
         loaded = SettingsReader(self._loaded_columns)
         for entry in columns:
@@ -3258,7 +3258,10 @@ class TableChart(BaseChart):
         twice = next((row for row in listed if listed.count(row) > 1), None)
         if twice is not None:
             raise ValueError(f"rows lists row {twice} more than once.")
-        if not isinstance(data, pd.DataFrame | list) or not self._drawn_names(data):
+        if not isinstance(data, pd.DataFrame | list) or self._drawn_names(data) in (
+            None,
+            [],
+        ):
             return
         loaded = SettingsReader(self._loaded_rows)
         for row in listed:
@@ -3322,7 +3325,7 @@ class TableChart(BaseChart):
         names = self._drawn_names(data)
         if (
             isinstance(sort_by, str)
-            and names
+            and names not in (None, [])
             and sort_by not in names
             and not SettingsReader(self._loaded_columns).has(sort_by)
         ):
@@ -3420,7 +3423,7 @@ class TableChart(BaseChart):
             >>> TableChart.get("abc12").update()  # doctest: +SKIP
         """
         chart_id = self.chart_id
-        if not chart_id:
+        if chart_id in (None, ""):
             return super().update(access_token=access_token)
         client = self._get_client(access_token)
         url = f"{client._CHARTS_URL}/{chart_id}"
@@ -3820,7 +3823,7 @@ class TableChart(BaseChart):
         """
         saved = SettingsReader(self.raw_metadata).section("visualize")
         saved_columns = saved.section("columns")
-        used = [column.column for column in self.columns if column.heatmap]
+        used = [column.column for column in self.columns if column.heatmap is True]
         turned_on = bool(used) and (
             saved.get_dict("heatmap") is None
             or any(
@@ -4106,7 +4109,7 @@ class TableChart(BaseChart):
             TableHeatmap.deserialize_model(heatmap), context=FROM_DATAWRAPPER
         )
         legend = visualize.section("legend")
-        if legend.get_bool("enabled"):
+        if legend.get_bool("enabled") is True:
             init_data["legend"] = TableLegend.model_validate(
                 TableLegend.deserialize_model(legend.as_dict()),
                 context=FROM_DATAWRAPPER,

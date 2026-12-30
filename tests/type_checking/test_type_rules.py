@@ -74,6 +74,9 @@ INVALID = {
         "if bool(input()):\n    value = 1\nprint(value)\n"
     ),
     "unused-ignore-comment": "count: int = 1  # ty: ignore[invalid-assignment]\n",
+    "truthiness-test-of-none-union": (
+        "def accept(value: int | None) -> None:\n    if value: print(value)\n"
+    ),
 }
 
 VALID = {
@@ -116,6 +119,10 @@ VALID = {
     ),
     "unused-ignore-comment": (
         "count: int = 'wrong'  # ty: ignore[invalid-assignment]\n"
+    ),
+    "truthiness-test-of-none-union": (
+        "def accept(value: int | None) -> None:\n"
+        "    if value is not None: print(value)\n"
     ),
 }
 

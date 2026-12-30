@@ -265,13 +265,13 @@ class _ChartSearch:
             'title'
         """
         filters = {
-            "search": self.search or None,
+            "search": self.search if self.search != "" else None,
             "folderId": self.folder_id,
             "teamId": self.team_id,
             "workspace": self.workspace,
             "authorId": self.author_id,
             # "false" is not sent: Datawrapper ignores it and lists every chart.
-            "published": "true" if self.published else None,
+            "published": "true" if bool(self.published) else None,
             "deleted": "true" if self.deleted else None,
         }
         return {

@@ -410,8 +410,9 @@ class ChoroplethMap(MapBase):
         """
         # Hiding empty regions does nothing on a full map, so crop when it is
         # newly turned on and the user has not chosen a view.
-        turned_on = self.hide_empty_regions and not stored.get_bool(
-            "hide-empty-regions"
+        turned_on = (
+            self.hide_empty_regions is True
+            and stored.get_bool("hide-empty-regions") is not True
         )
         chosen = self._view_assigned and self.map_view is not None
         if turned_on and not chosen and self.map_view == stored.get("mapView"):
@@ -491,10 +492,10 @@ class ChoroplethMap(MapBase):
         new_column = bool(self.label_column) and self.label_column != (
             axes.get_str("labels")
         )
-        drawn = read.get_str("type") if read.get_bool("enabled") else None
+        drawn = read.get_str("type") if read.get_bool("enabled") is True else None
         # A column choice left over on a map that draws places is not asked for.
         if (
-            self.label_column
+            self.label_column not in (None, "")
             and shows_places
             and (
                 (new_places and (new_column or drawn == "column"))
@@ -529,7 +530,7 @@ class ChoroplethMap(MapBase):
             {'x': None}
         """
         patterns = self.patterns
-        if patterns is None or not self.pattern_column:
+        if patterns is None or self.pattern_column in (None, ""):
             return
         for names in _pattern_values(self.data, self.pattern_column):
             if not any(name in patterns.styles for name in names):
@@ -573,9 +574,9 @@ class ChoroplethMap(MapBase):
             >>> chart.check_regions().unmatched_rows  # doctest: +SKIP
             ['Narnia']
         """
-        if not self.basemap:
+        if self.basemap in (None, ""):
             raise ValueError("Set basemap to check the regions of a map.")
-        if not self.key_column:
+        if self.key_column in (None, ""):
             raise ValueError("Set key_column to check the regions of a map.")
         if not self._first_row_names_columns():
             return RegionReport(
@@ -640,7 +641,7 @@ class ChoroplethMap(MapBase):
         for entry in formats:
             if entry.column == self.key_column:
                 return entry.type
-        return "text" if not self.chart_id or self._created_here else "auto"
+        return "text" if self.chart_id in (None, "") or self._created_here else "auto"
 
     def _check_patterns(self, saved: JsonObject) -> None:
         """Refuse patterns that Datawrapper would not draw.
@@ -668,12 +669,12 @@ class ChoroplethMap(MapBase):
             >>> ChoroplethMap(patterns=MapPatterns())._check_patterns({})
         """
         patterns = self.patterns
-        if patterns is None or not saved.get("enabled"):
+        if patterns is None or not bool(saved.get("enabled")):
             return
         loaded = patterns is self._patterns_as_read
         column = self.pattern_column
-        if not column:
-            if saved.get("map") and not (loaded and self._no_column_as_read):
+        if column in (None, ""):
+            if bool(saved.get("map")) and not (loaded and self._no_column_as_read):
                 raise ValueError(
                     "patterns need a pattern_column that says which regions get "
                     "which pattern. Set pattern_column, or patterns.enabled to False."
@@ -688,7 +689,11 @@ class ChoroplethMap(MapBase):
         if column in self._computed_names():
             return
         frame = pd.DataFrame(self.data)
-        if saved.get("map") and len(frame.columns) and column not in frame.columns:
+        if (
+            bool(saved.get("map"))
+            and len(frame.columns)
+            and column not in frame.columns
+        ):
             raise ValueError(
                 f"The pattern_column {column!r} is not a column of the data, so no "
                 "stripes would be drawn."
@@ -728,7 +733,11 @@ class ChoroplethMap(MapBase):
             ('a', frozenset({('x',)}))
         """
         patterns, column = self.patterns, self.pattern_column
-        if patterns is not None and patterns.enabled and column:
+        if (
+            patterns is not None
+            and patterns.enabled is True
+            and column not in (None, "")
+        ):
             values = _pattern_values(self.data, column)
             self._patterns_saved = (patterns, column, frozenset(values))
 
@@ -751,7 +760,9 @@ class ChoroplethMap(MapBase):
             >>> model
             {'metadata': {'data': {'column-format': {'fips': {'type': 'text'}}}}}
         """
-        if not self.key_column or (self.chart_id and not self._created_here):
+        if self.key_column in (None, "") or (
+            self.chart_id not in (None, "") and not self._created_here
+        ):
             return
         formats = writable_section(model, "metadata", "data", "column-format")
         formats.setdefault(self.key_column, {"type": "text"})
@@ -788,13 +799,13 @@ class ChoroplethMap(MapBase):
             init_data["hide_empty_regions"] = hidden
 
         patterns = visualize.get_dict("patterns")
-        if patterns:
+        if patterns not in (None, {}):
             init_data["patterns"] = MapPatterns.model_validate(
                 MapPatterns.deserialize_model(patterns), context=FROM_DATAWRAPPER
             )
 
         pattern_legend = visualize.section("legends").get_dict("pattern")
-        if pattern_legend:
+        if pattern_legend not in (None, {}):
             init_data["pattern_legend"] = MapPatternLegend.model_validate(
                 MapPatternLegend.deserialize_model(pattern_legend),
                 context=FROM_DATAWRAPPER,

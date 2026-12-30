@@ -115,7 +115,7 @@ def convert_old_legend(visualize: JsonObject) -> JsonObject:
         return visualize
     color = dict(old)
     position = color.get("position")
-    if position:
+    if bool(position):
         color["position"] = _OLD_MAP_POSITIONS.get(str(position), "above")
     for before, after in (("offsetLeft", "offsetX"), ("offsetTop", "offsetY")):
         if SettingsReader(color).get_number(before) is not None:
@@ -187,7 +187,7 @@ def rename_tooltip_text(text: str, fields: JsonObject) -> str:
 
     def rename(match: re.Match[str]) -> str:
         column = fields.get(match.group(1))
-        if not column:
+        if not bool(column):
             return match.group(0)
         return "{{ " + _placeholder(str(column)) + " }}"
 
@@ -212,10 +212,10 @@ def convert_old_tooltip(tooltip: JsonObject) -> JsonObject:
     """
     new: JsonObject = {"enabled": False, "sticky": True, "body": "", "title": ""}
     title, body = tooltip.get("title"), tooltip.get("body")
-    if title or body:
+    if bool(title) or bool(body):
         fields = tooltip.get("fields")
         for name, value in (("body", body), ("title", title)):
-            text = str(value) if value else ""
+            text = str(value) if bool(value) else ""
             new[name] = (
                 rename_tooltip_text(text, fields) if isinstance(fields, dict) else text
             )
@@ -350,7 +350,7 @@ def convert_old_map_settings(visualize: JsonObject, chart_type: str) -> JsonObje
         new["tooltip"] = convert_old_tooltip(tooltip)
         changed = True
     position = new.get("map-key-position")
-    if position:
+    if bool(position):
         if chart_type == "d3-maps-choropleth":
             shown = position != "hidden" or (
                 new.get("map-key-auto") is False and new.get("map-key-stops") == ""
@@ -379,7 +379,7 @@ def convert_old_map_settings(visualize: JsonObject, chart_type: str) -> JsonObje
     converted = convert_old_legend(new)
     if "legends" in new:
         # Datawrapper ignores ``legend`` when there is a ``legends``.
-        if position:
+        if bool(position):
             del converted["legend"]
     elif converted is not new:
         changed = True
@@ -1204,14 +1204,16 @@ def inset_is_hidden(visualize: JsonObject) -> bool:
         False
     """
     inset = visualize.get("miniMap")
-    if not isinstance(inset, dict) or not inset.get("enabled"):
+    if not isinstance(inset, dict) or not bool(inset.get("enabled")):
         return False
     # An old map with no view is cropped when it hides empty regions.
     cropped = visualize.get("mapView") == "crop" or (
         "mapView" not in visualize and bool(visualize.get("hide-empty-regions"))
     )
     return (
-        inset.get("type") != "globe" and not cropped and not visualize.get("zoomable")
+        inset.get("type") != "globe"
+        and not cropped
+        and not bool(visualize.get("zoomable"))
     )
 
 

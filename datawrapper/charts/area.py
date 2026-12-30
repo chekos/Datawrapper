@@ -379,7 +379,7 @@ class AreaChart(
                 # value, so it is ignored and the default applies.
                 text = visualize.get_str("area-opacity")
                 try:
-                    init_data["area_opacity"] = float(text) if text else 0.5
+                    init_data["area_opacity"] = float(text) if text is not None else 0.5
                 except ValueError:
                     init_data["area_opacity"] = 0.5
 

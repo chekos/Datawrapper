@@ -365,7 +365,7 @@ class ColumnChart(
             grid_x = SettingsReader(grid_lines_x)
             grid_type = grid_x.get_str("type", "")
             result["x_grid"] = (
-                grid_type if grid_x.get("enabled") and grid_type else "off"
+                grid_type if bool(grid_x.get("enabled")) and grid_type else "off"
             )
 
         # Parse grid-lines (boolean)
@@ -579,7 +579,9 @@ class ColumnChart(
         # Set the drawn column in the axes, keeping Datawrapper's own entries
         self._merge_axes(
             model,
-            {"column": self.value_column} if self.value_column else {},
+            {"column": self.value_column}
+            if self.value_column not in (None, "")
+            else {},
             modelled=("column",),
         )
 

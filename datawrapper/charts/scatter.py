@@ -745,7 +745,7 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
             ... )._saved_size()
             'fixed'
         """
-        if self.size_column and "size" not in self.model_fields_set:
+        if self.size_column not in (None, "") and "size" not in self.model_fields_set:
             return "dynamic"
         return self.size
 
@@ -761,15 +761,15 @@ class ScatterPlot(StoredConnectorAnnotationsMixin, ColorByColumnMixin, BaseChart
 
         # Set the axes setting
         axes: JsonObject = {}
-        if self.x_column:
+        if self.x_column not in (None, ""):
             axes["x"] = self.x_column
-        if self.y_column:
+        if self.y_column not in (None, ""):
             axes["y"] = self.y_column
-        if self.size_column:
+        if self.size_column not in (None, ""):
             axes["size"] = self.size_column
-        if self.shape_column:
+        if self.shape_column not in (None, ""):
             axes["shape"] = self.shape_column
-        if self.label_column:
+        if self.label_column not in (None, ""):
             axes["labels"] = self.label_column
         if self.color_column:
             axes["color"] = self.color_column

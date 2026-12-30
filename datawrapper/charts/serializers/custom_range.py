@@ -37,7 +37,7 @@ class CustomRange(BaseSerializer):
             ...
             ValueError: A custom range needs exactly two values, got 3: [1, 2, 3]
         """
-        if not range_values:
+        if range_values is None or len(range_values) == 0:
             return ["", ""]
         if len(range_values) != 2:
             raise ValueError(

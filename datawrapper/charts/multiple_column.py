@@ -456,7 +456,7 @@ class MultipleColumnChart(
         Raises:
             TypeError: If the input is not valid.
         """
-        if not value:
+        if not bool(value):
             return []
 
         if isinstance(value, dict):

@@ -55,7 +55,7 @@ class RateLimitError(FailedRequestError):
             self.error_message = "Rate limit exceeded"
 
         # Build helpful error message
-        if resource_type:
+        if resource_type not in (None, ""):
             msg = f"Rate limit exceeded for {resource_type}. {self.error_message}"
         else:
             msg = f"Rate limit exceeded. {self.error_message}"

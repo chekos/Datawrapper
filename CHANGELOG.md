@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `GroupedColumnChart` now accepts the grid values the other column charts accept: `True`, `False`, `"on"` and `"off"` for `x_grid` and `y_grid` (#1045). The AI guide also lists the setting names that differ between bar and column charts and the two shapes of `lines`.
 - The JSON Schema of each chart class now says exactly what the class accepts (#1040). A setting
   with a fixed list of choices no longer also allows any text, and unknown settings are marked as
   refused. This helps AI tools and anything else that reads `model_json_schema()`.
@@ -80,6 +81,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A single grid line at 0 that Datawrapper saved as a number is now read into
+  `custom_grid_lines` on bar, arrow, dot and range charts, instead of being dropped and erased
+  the next time the chart was saved (#1044).
 - The descriptions of `Line.dash`, `LineWidth` and the opacity settings of notes, fills, symbols
   and overlays. One named a value that is refused, one named the wrong default, and several did
   not give the scale (#1040). `tooltip_title` and `tooltip_body` now say to write column names in

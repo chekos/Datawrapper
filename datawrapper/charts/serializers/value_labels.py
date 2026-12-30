@@ -156,7 +156,7 @@ class ValueLabels(BaseSerializer):
                 value_labels.get("enabled") if value_labels.has("enabled") else True
             )
 
-            if not enabled:
+            if not bool(enabled):
                 show = "off"
             elif value_labels.has("show"):
                 # The "show" field is the source of truth when enabled is true
@@ -170,7 +170,7 @@ class ValueLabels(BaseSerializer):
                     # Empty string or any other value means off
                     show = "off"
             # Fallback: derive from value-labels-always field
-            elif reader.get("value-labels-always"):
+            elif bool(reader.get("value-labels-always")):
                 show = "always"
             else:
                 show = "hover"

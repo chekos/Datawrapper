@@ -300,7 +300,7 @@ class MultipleLineChart(
         Raises:
             TypeError: If the input is not valid.
         """
-        if not value:
+        if not bool(value):
             return []
 
         if isinstance(value, dict):
@@ -751,7 +751,9 @@ class MultipleLineChart(
 
         # Set the x column in the axes, keeping Datawrapper's own entries
         self._merge_axes(
-            model, {"x": self.x_column} if self.x_column else {}, modelled=("x",)
+            model,
+            {"x": self.x_column} if self.x_column not in (None, "") else {},
+            modelled=("x",),
         )
         return model
 

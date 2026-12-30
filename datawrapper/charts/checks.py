@@ -862,8 +862,8 @@ class ChartChecker:
             >>> ChartChecker(chart)._only_shares()
             True
         """
-        works_out = getattr(self.chart, "stack_percentages", False) or re.search(
-            "pie|donut", self.chart.chart_type
+        works_out = bool(getattr(self.chart, "stack_percentages", False)) or (
+            re.search("pie|donut", self.chart.chart_type) is not None
         )
         multiplied = any(
             str(getattr(item.number_divisor, "value", item.number_divisor))[:1] == "-"

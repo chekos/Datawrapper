@@ -322,7 +322,11 @@ class ChartDataReader:
         if not sample.strip():
             return ","
         dialect = clevercsv.Sniffer().sniff(sample, delimiters=self.DELIMITERS)
-        return dialect.delimiter if dialect and dialect.delimiter else ","
+        return (
+            dialect.delimiter
+            if dialect and dialect.delimiter not in (None, "")
+            else ","
+        )
 
     @staticmethod
     def name_blank_columns(names: list[str]) -> list[str]:

@@ -28,6 +28,24 @@ class CustomTicks(BaseSerializer):
         return ",".join(str(tick) for tick in ticks)
 
     @staticmethod
+    def has_ticks(saved: JsonValue) -> bool:
+        """Say whether a saved setting holds any ticks to read.
+
+        Datawrapper may save a lone tick as a number, and 0 is a real tick.
+
+        Args:
+            saved: The value Datawrapper saved.
+
+        Returns:
+            ``False`` when nothing was saved or it is empty, else ``True``.
+
+        Example:
+            >>> CustomTicks.has_ticks(0), CustomTicks.has_ticks("")
+            (True, False)
+        """
+        return saved is not False and saved not in (None, "", [], {})
+
+    @staticmethod
     def deserialize(ticks_str: str) -> list[int | float | str]:
         """Parse comma-separated string to list of ticks from API.
 

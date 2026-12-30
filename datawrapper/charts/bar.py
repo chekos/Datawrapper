@@ -605,7 +605,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         }
 
         # Only add groups if it's set
-        if self.groups_column:
+        if self.groups_column not in (None, ""):
             axes_config["groups"] = self.groups_column
 
         self._merge_axes(
@@ -697,7 +697,7 @@ class BarChart(AnnotationsMixin, ColorByColumnMixin, GroupByColumnMixin, BaseCha
         init_data["custom_range"] = CustomRange.deserialize(
             visualize.get("custom-range")
         )
-        if grid_lines:
+        if CustomTicks.has_ticks(grid_lines):
             # Whole numbers stay ints, other numbers become floats, and text
             # (or a blank entry) is kept as it is instead of raising.
             init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))
