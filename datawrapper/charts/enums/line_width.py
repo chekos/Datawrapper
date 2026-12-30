@@ -10,8 +10,8 @@ class LineWidth(str, Enum):
 
     Attributes:
         THINNEST: 1px stroke width - thinnest line
-        THIN: 2px stroke width - the default
-        MEDIUM: 3px stroke width
+        THIN: 2px stroke width - what Datawrapper draws when a line has no width
+        MEDIUM: 3px stroke width - the default of ``Line``
         THICK: 4px stroke width - thickest line
         INVISIBLE: Hidden line
 
@@ -27,7 +27,7 @@ class LineWidth(str, Enum):
     """
 
     THINNEST = "style3"  # 1px - ⚠️ Highest number, thinnest line!
-    THIN = "style0"  # 2px (default)
-    MEDIUM = "style1"  # 3px
+    THIN = "style0"  # 2px
+    MEDIUM = "style1"  # 3px, the default of Line
     THICK = "style2"  # 4px - ⚠️ Not style3!
     INVISIBLE = "invisible"

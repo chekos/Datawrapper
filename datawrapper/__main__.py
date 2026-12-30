@@ -1325,7 +1325,7 @@ class Datawrapper:
         """
         # If data is a pandas dataframe, convert to csv
         if isinstance(data, pd.DataFrame):
-            _data = data.to_csv(index=False, encoding="utf-8")
+            _data = data.to_csv(index=False, encoding="utf-8", lineterminator="\n")
         # If data is a string, use that
         else:
             _data = data

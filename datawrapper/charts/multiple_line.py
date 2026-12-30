@@ -88,10 +88,10 @@ class MultipleLineAreaFill(KnownSettings):
         description="The fill color (hex string or palette index)",
     )
 
-    #: How see-through the fill is, from 0 to 1
+    #: How solid the fill is, from 0 (invisible) to 1 (solid)
     opacity: int | float = Field(
         default=0.3,
-        description="How see-through the fill is, from 0 to 1",
+        description="How solid the fill is, from 0 (invisible) to 1 (solid)",
     )
 
     #: Whether each fill takes the color of its line
@@ -166,10 +166,10 @@ class MultipleLineSymbols(KnownSettings):
         description="Whether the symbols are also drawn on the repeated background lines",
     )
 
-    #: How see-through the symbols are, from 0 to 1
+    #: How solid the symbols are, from 0 (invisible) to 1 (solid)
     opacity: int | float = Field(
         default=1,
-        description="How see-through the symbols are, from 0 to 1",
+        description="How solid the symbols are, from 0 (invisible) to 1 (solid)",
     )
 
     #: The shape of the symbols

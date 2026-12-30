@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The JSON Schema of each chart class now says exactly what the class accepts (#1040). A setting
+  with a fixed list of choices no longer also allows any text, and unknown settings are marked as
+  refused. This helps AI tools and anything else that reads `model_json_schema()`.
 - The API reference describes every setting, gives each chart class its own page and says what
   each choice of an enum does, with a sample for every number and date format (#1029). The
   descriptions of `LineInterpolation`'s steps were wrong and are now correct.
@@ -77,6 +80,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The descriptions of `Line.dash`, `LineWidth` and the opacity settings of notes, fills, symbols
+  and overlays. One named a value that is refused, one named the wrong default, and several did
+  not give the scale (#1040). `tooltip_title` and `tooltip_body` now say to write column names in
+  lower case with underscores, such as `{{ minimum_wage }}`.
 - `Datawrapper.update_description()` can clear a field, and no longer shows a hidden title again
   (#1037). Empty text, such as `source_name=""`, and a `number_divisor` of `0` are now sent; before,
   they were ignored. The title setting changes only when you pass `hide_title`. If you relied on a
@@ -98,6 +105,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Before, they were ignored without `MapColorScale(mode="continuous")`, and without a
   `range_center` the last one was drawn outside the key. A map you load is not changed until you
   change its scale or key.
+- CSV uploads on Windows now use the same row endings as on other platforms. This keeps
+  unchanged gallery examples from appearing out of date. Line breaks in cells are preserved.
+  On Windows, gallery examples may be marked out of date once after this change.
 - Maps: `map_padding` is read when the map saved it as text (#936).
 - Maps: `MarkerIcon(enabled=False)`, for a label with no icon, no longer leaves a published locator
   map blank (#939). Datawrapper draws nothing if one icon has no name, so a new icon always gets

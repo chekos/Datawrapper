@@ -229,6 +229,8 @@ force-single-line = false
 [tool.vulture]
 paths = ["datawrapper", "scripts", "docs/_ext"]
 min_confidence = 80
+# Used only inside a quoted type, which Vulture does not read.
+ignore_names = ["CoreSchemaOrField"]
 
 [tool.deptry]
 extend_exclude = ["docs"]

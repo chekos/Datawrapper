@@ -99,8 +99,9 @@ for name, field in dw.LineChart.model_fields.items():
     print(name, "-", field.description)
 ```
 
-`dw.LineChart.model_json_schema()` has the same descriptions with every allowed value. It
-is long, so read only the settings you need. Settings that take their own object, such as
+`dw.LineChart.model_json_schema(by_alias=False)` has the same descriptions with every allowed
+value. It is long, so read only the settings you need. Without `by_alias=False` it uses
+Datawrapper's own names, such as `value-label-format`, instead of the Python ones. Settings that take their own object, such as
 `lines` and `text_annotations`, accept a class (`dw.Line`, `dw.TextAnnotation`) or a
 dictionary with the same names.
 
