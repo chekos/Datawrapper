@@ -479,7 +479,7 @@ class SplitBarChart(
             {'enabled': True, 'style': '1x1'}
         """
         flags = ReplaceFlags.serialize(self.replace_flags)
-        if not flags["enabled"]:
+        if flags["enabled"] is False:
             flags["style"] = "4x3"
         return flags
 
@@ -611,7 +611,7 @@ class SplitBarChart(
         # Add axes configuration to metadata
         # (Only the grouping column; the others are chosen by Datawrapper and kept as read.)
         axes_config: JsonObject = {}
-        if self.groups_column:
+        if self.groups_column not in (None, ""):
             axes_config["groups"] = self.groups_column
 
         self._merge_axes(model, axes_config, modelled=("groups",))
@@ -703,7 +703,7 @@ class SplitBarChart(
         init_data["custom_range"] = CustomRange.deserialize(
             visualize.get("custom-range")
         )
-        if grid_lines:
+        if CustomTicks.has_ticks(grid_lines):
             # Whole numbers stay ints, other numbers become floats, and text
             # (or a blank entry) is kept as it is instead of raising.
             init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))

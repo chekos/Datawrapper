@@ -365,7 +365,7 @@ class GroupedColumnChart(
             grid_x = SettingsReader(grid_lines_x)
             grid_type = grid_x.get_str("type", "")
             result["x_grid"] = (
-                grid_type if grid_x.get("enabled") and grid_type else "off"
+                grid_type if bool(grid_x.get("enabled")) and grid_type else "off"
             )
         if reader.has("grid-lines"):
             result["y_grid"] = reader.get("grid-lines") is not False

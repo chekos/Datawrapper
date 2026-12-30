@@ -670,7 +670,7 @@ class CustomBasemap(BaseModel):
             x = y = 0.0
             points = []
             for point in arc:
-                if transform:
+                if transform not in (None, {}):
                     # Each point is saved as the step from the one before it.
                     scale, move = transform["scale"], transform["translate"]
                     x, y = x + point[0], y + point[1]

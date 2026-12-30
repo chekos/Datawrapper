@@ -466,7 +466,9 @@ class StackedBarChart(
         # Add the groups column to the axes, keeping Datawrapper's own entries
         self._merge_axes(
             model,
-            {"groups": self.groups_column} if self.groups_column else {},
+            {"groups": self.groups_column}
+            if self.groups_column not in (None, "")
+            else {},
             modelled=("groups",),
         )
 
@@ -554,7 +556,7 @@ class StackedBarChart(
         init_data["custom_range"] = CustomRange.deserialize(
             visualize.get("custom-range")
         )
-        if grid_lines:
+        if CustomTicks.has_ticks(grid_lines):
             init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))
         if visualize.has("negativeColor"):
             init_data["negative_color"] = NegativeColor.deserialize(

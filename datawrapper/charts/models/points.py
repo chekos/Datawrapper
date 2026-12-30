@@ -159,7 +159,7 @@ class PointCheck:
             if value is None or value == 0 or (value < 0 and not self.negatives_drawn):
                 hidden.append(number)
         sizes_reason: str | None = None
-        written = [size for *_, size in self.rows if size and size.strip()]
+        written = [size for *_, size in self.rows if size is not None and size.strip()]
         unread = all(read_size_cell(size) is None for size in written)
         if written and unread and not self.sizes_are_numbers:
             hidden = []

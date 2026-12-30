@@ -642,7 +642,7 @@ class WaterfallChart(
 
         # Only the grouping column is modelled in ``axes``; any others are kept as read
         axes: JsonObject = {}
-        if self.groups_column:
+        if self.groups_column not in (None, ""):
             axes["groups"] = self.groups_column
         self._merge_axes(model, axes, modelled=("groups",))
         return model

@@ -615,7 +615,7 @@ class ArrowChart(
             visualize.get("custom-range")
         )
         # Custom grid lines come as a comma-separated string
-        if grid_lines:
+        if CustomTicks.has_ticks(grid_lines):
             init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))
 
         # Settings the shared mixins read

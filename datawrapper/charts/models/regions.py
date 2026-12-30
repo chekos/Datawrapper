@@ -216,7 +216,11 @@ class RegionCheck:
                 "this map uses an uploaded base map, whose region keys Datawrapper "
                 "does not list. Set custom_basemap to check against your file",
             )
-        key = RegionKey.fetch(client, self.basemap, name) if name else None
+        key = (
+            RegionKey.fetch(client, self.basemap, name)
+            if name not in (None, "")
+            else None
+        )
         unknown: str | None = None
         available: list[str] = []
         if key is None:
@@ -225,11 +229,15 @@ class RegionCheck:
                 return self._cannot(
                     name, f"Datawrapper has no base map named {self.basemap!r}"
                 )
-            if name and name not in names:
+            if name not in (None, "") and name not in names:
                 unknown, available = name, names
             # Datawrapper uses the map's first key in place of a missing one.
             name = name if name in names else next(iter(names), None)
-            key = RegionKey.fetch(client, self.basemap, name) if name else None
+            key = (
+                RegionKey.fetch(client, self.basemap, name)
+                if name not in (None, "")
+                else None
+            )
         if key is None:
             return self._cannot(
                 name,

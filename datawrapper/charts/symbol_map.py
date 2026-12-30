@@ -429,7 +429,7 @@ class SymbolMap(MapBase):
         """
         if (
             self.symbol_shape == "arrow"
-            and not self.size_column
+            and self.size_column in (None, "")
             and (self.symbol_shape, self.size_column) != self._arrows_as_read
         ):
             raise ValueError(
@@ -583,11 +583,11 @@ class SymbolMap(MapBase):
             >>> chart.check_points().unreadable_coordinates
             [2]
         """
-        if not self.latitude_column or not self.longitude_column:
+        if self.latitude_column in (None, "") or self.longitude_column in (None, ""):
             raise ValueError(
                 "Set latitude_column and longitude_column to check the points of a map."
             )
-        if check_bounds and not self.basemap:
+        if check_bounds and self.basemap in (None, ""):
             raise ValueError("Set basemap to compare the points with its edges.")
         if not self._first_row_names_columns():
             return PointReport(
@@ -599,7 +599,7 @@ class SymbolMap(MapBase):
             )
         header, *rows = self._drawn_table()
         for column in (self.latitude_column, self.longitude_column, self.size_column):
-            if column and column not in header:
+            if column not in (None, "") and column not in header:
                 raise ValueError(f"The data has no column {column!r}.")
         latitude = header.index(self.latitude_column)
         longitude = header.index(self.longitude_column)
@@ -609,7 +609,7 @@ class SymbolMap(MapBase):
             entry.column == self.size_column and entry.type == "text"
             for entry in formats
         )
-        if self.size_column and not text_sizes:
+        if self.size_column not in (None, "") and not text_sizes:
             size = header.index(self.size_column)
         check = PointCheck(
             [

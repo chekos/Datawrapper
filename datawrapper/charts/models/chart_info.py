@@ -28,7 +28,7 @@ def _read_time(text: str | None) -> datetime | None:
         >>> _read_time(None) is None
         True
     """
-    if not text:
+    if text in (None, ""):
         return None
     try:
         return datetime.fromisoformat(text)
@@ -197,7 +197,7 @@ class ChartInfo(BaseModel):
         chart = SettingsReader(response)
         published_at = _read_time(chart.get_str("publishedAt"))
         chart_id = chart.get_str("id")
-        if not chart_id:
+        if chart_id in (None, ""):
             raise ValueError("A chart from Datawrapper needs an id.")
         return cls(
             chart_id=chart_id,

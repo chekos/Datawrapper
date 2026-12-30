@@ -73,7 +73,7 @@ class NegativeColor(BaseSerializer):
 
         # Ignore anything that is not text or a number, which can only be bad API data
         if (
-            not enabled
+            not bool(enabled)
             or isinstance(color_value, bool)
             or not isinstance(color_value, str | int)
         ):

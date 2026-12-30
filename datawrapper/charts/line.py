@@ -936,7 +936,9 @@ class LineChart(
 
         # Set the x column in the axes, keeping Datawrapper's own entries
         self._merge_axes(
-            model, {"x": self.x_column} if self.x_column else {}, modelled=("x",)
+            model,
+            {"x": self.x_column} if self.x_column not in (None, "") else {},
+            modelled=("x",),
         )
 
         # Add chart specific properties
@@ -992,7 +994,7 @@ class LineChart(
             or "labelMargin" in visualize
             or "label_margin" in self.model_fields_set
         ):
-            if visualize.get("label-margin"):
+            if bool(visualize.get("label-margin")):
                 visualize.pop("label-margin")
             margin = writable_section(visualize, "labelMargin")
             if self.label_margin:

@@ -939,7 +939,7 @@ class MapBase(BaseChart):
         self._created_here = True
         self._old_paths = []
         self._note_saved()
-        if self.chart_id and self.custom_basemap is not None:
+        if self.chart_id not in (None, "") and self.custom_basemap is not None:
             self._upload_basemap(self._get_client(access_token), self.chart_id)
         return self
 
@@ -1012,7 +1012,9 @@ class MapBase(BaseChart):
             if (
                 self.tooltip_sticky is False
                 and "enabled" not in saved_tooltip
-                and (saved_tooltip.get("title") or saved_tooltip.get("body"))
+                and (
+                    bool(saved_tooltip.get("title")) or bool(saved_tooltip.get("body"))
+                )
             ):
                 saved_tooltip["enabled"] = True
 
@@ -1265,9 +1267,9 @@ class MapBase(BaseChart):
         was_shown = [
             place
             for place in read_places
-            if isinstance(place, dict) and place.get("visible")
+            if isinstance(place, dict) and bool(place.get("visible"))
         ]
-        shown = [place for place in places if place.get("visible")]
+        shown = [place for place in places if bool(place.get("visible"))]
         # Editing a label the map already shows does not ask for place labels.
         new_places = any(
             entry.get("visible")
@@ -1551,39 +1553,39 @@ class MapBase(BaseChart):
         init_data.update(drop_none(settings))
 
         scale = visualize.get_dict("colorscale")
-        if scale:
+        if scale not in (None, {}):
             init_data["color_scale"] = MapColorScale.model_validate(
                 MapColorScale.deserialize_model(scale), context=FROM_DATAWRAPPER
             )
 
         legend = visualize.section("legends").get_dict("color")
-        if legend:
+        if legend not in (None, {}):
             init_data["color_legend"] = MapColorLegend.model_validate(
                 MapColorLegend.deserialize_model(legend), context=FROM_DATAWRAPPER
             )
 
         inset = visualize.get_dict("miniMap")
-        if inset:
+        if inset not in (None, {}):
             init_data["inset_map"] = MapInset.model_validate(
                 MapInset.deserialize_model(inset), context=FROM_DATAWRAPPER
             )
 
         places = visualize.section("labels").get_list("places")
-        if places:
+        if places not in (None, []):
             init_data["place_labels"] = [
                 MapPlaceLabel.read(place) for place in places if isinstance(place, dict)
             ]
 
         series = visualize.get_list("highlighted-series")
-        if series and all(isinstance(name, str) for name in series):
+        if series not in (None, []) and all(isinstance(name, str) for name in series):
             init_data["highlighted_series"] = series
         values = visualize.get_list("highlighted-values")
-        if values and all(
+        if values not in (None, []) and all(
             isinstance(item, str | int | float) and not isinstance(item, bool)
             for item in values
         ):
             init_data["highlighted_values"] = values
-        if visualize.get("range-annotations"):
+        if bool(visualize.get("range-annotations")):
             init_data["range_annotations"] = RangeAnnotation.deserialize_model(
                 visualize.get_entries("range-annotations")
             )

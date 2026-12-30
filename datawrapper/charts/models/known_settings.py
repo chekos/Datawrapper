@@ -89,7 +89,7 @@ def _known_names(model: type[BaseModel]) -> dict[str, str]:
     names: dict[str, str] = {}
     for field, info in model.model_fields.items():
         names[field] = field
-        if info.alias:
+        if info.alias is not None:
             names[info.alias] = field
     return names
 
@@ -144,7 +144,7 @@ def _refuse_unknown(model: type[BaseModel], given: Iterable[object]) -> None:
     for name in sorted(name for name in unknown if not name.startswith("_")):
         problem = f"{model.__name__} has no setting {name!r}."
         closest = _suggest(name, names)
-        if closest:
+        if closest is not None:
             problem += f" Did you mean {closest!r}?"
         else:
             no_match = True

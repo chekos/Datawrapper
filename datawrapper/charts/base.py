@@ -786,7 +786,7 @@ class BaseChart(KnownSettings):
         if live_url:
             if not self._uses_cdn():
                 dw_obj["externalData"] = live_url
-            elif self.chart_id:
+            elif self.chart_id not in (None, ""):
                 dw_obj["externalData"] = self._cdn_address(self.chart_id)
         elif self._saved_live_url:
             dw_obj["externalData"] = ""
@@ -993,7 +993,7 @@ class BaseChart(KnownSettings):
         table = list(csv.reader(io.StringIO(self.serialize_data() or ""))) or [[]]
         # A correction names a cell of this table. Row 0 holds the column names.
         for change in Transform.model_validate(self.transformations).changes:
-            if change.ignored:
+            if change.ignored is True:
                 continue
             if change.row < len(table) and change.column < len(table[change.row]):
                 row = table[change.row]
@@ -1228,7 +1228,7 @@ class BaseChart(KnownSettings):
 
         # Try to get access token from parameter, environment, or raise error
         token = access_token or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
-        if not token:
+        if token in (None, ""):
             raise ValueError(
                 "No Datawrapper access token provided. "
                 "Set DATAWRAPPER_ACCESS_TOKEN environment variable or pass access_token parameter."
@@ -1293,7 +1293,7 @@ class BaseChart(KnownSettings):
         """
         # Get token from parameter or environment
         token = access_token or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
-        if not token:
+        if token in (None, ""):
             raise ValueError(
                 "No Datawrapper access token provided. "
                 "Set DATAWRAPPER_ACCESS_TOKEN environment variable or pass access_token parameter."
@@ -1506,7 +1506,7 @@ class BaseChart(KnownSettings):
         Examples:
             >>> chart._send_cdn_address(client)  # doctest: +SKIP
         """
-        if self.chart_id and self._live_url() and self._uses_cdn():
+        if self.chart_id not in (None, "") and self._live_url() and self._uses_cdn():
             response = client.patch(
                 f"{client._CHARTS_URL}/{self.chart_id}",
                 data={"externalData": self._cdn_address(self.chart_id)},
@@ -1548,7 +1548,7 @@ class BaseChart(KnownSettings):
             ValueError: If no chart_id is set or no access token is available.
             FailedRequestError: If Datawrapper answers the request with an error.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -1575,7 +1575,7 @@ class BaseChart(KnownSettings):
             >>> chart._note_saved_data()  # doctest: +SKIP
         """
         self._saved_text_data = None
-        if self.chart_id and isinstance(self.data, str):
+        if self.chart_id not in (None, "") and isinstance(self.data, str):
             self._saved_text_data = (self.chart_id, self.data)
 
     def _send_update(
@@ -1667,7 +1667,7 @@ class BaseChart(KnownSettings):
         if self.computed_columns != self._computed_as_read:
             # The user's own columns were saved, so from now on they always count.
             self._computed_as_read = None
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             return
         try:
             written = self._written_by_fields()
@@ -1721,7 +1721,7 @@ class BaseChart(KnownSettings):
             >>> get_chart("abc12").move(123)  # doctest: +SKIP
             >>> get_chart("abc12").move(None, team_id="my-team")  # doctest: +SKIP
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -1782,7 +1782,7 @@ class BaseChart(KnownSettings):
             >>> get_chart("abc12").publish()  # doctest: +SKIP
             >>> get_chart("abc12").publish(call_webhooks=False)  # doctest: +SKIP
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -1858,7 +1858,7 @@ class BaseChart(KnownSettings):
         if version is not None:
             newer["public_version"] = version
         url = SettingsReader(answer).get_str("url")
-        if url:
+        if url not in (None, ""):
             newer["public_url"] = url
         self._info = self.info.model_copy(update=newer)
 
@@ -1885,13 +1885,13 @@ class BaseChart(KnownSettings):
         Examples:
             >>> get_chart("abc12").publish().get_publish_status()  # doctest: +SKIP
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
         if version is None:
             version = self.info.public_version if self.info else None
-            if not version:
+            if version in (None, 0):
                 raise ValueError(
                     "No published version is known for this chart. Publish it "
                     "first, or pass version."
@@ -1924,7 +1924,7 @@ class BaseChart(KnownSettings):
         Examples:
             >>> get_chart("abc12").unpublish()  # doctest: +SKIP
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -1958,7 +1958,7 @@ class BaseChart(KnownSettings):
         Examples:
             >>> get_chart("abc12").refresh_data().data  # doctest: +SKIP
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2064,7 +2064,7 @@ class BaseChart(KnownSettings):
             ...
             ValueError: No chart_id set. Use create() first or set chart_id manually.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2441,7 +2441,7 @@ class BaseChart(KnownSettings):
             >>> get_chart("abc12").delete()  # doctest: +SKIP
             >>> get_chart("def34").delete(permanent=True)  # doctest: +SKIP
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2477,7 +2477,7 @@ class BaseChart(KnownSettings):
             ValueError: If no chart_id is set or no access token is available.
             FailedRequestError: If Datawrapper answers the request with an error.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2512,7 +2512,7 @@ class BaseChart(KnownSettings):
             ValueError: If no chart_id is set or no access token is available.
             FailedRequestError: If Datawrapper answers the request with an error.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2548,7 +2548,7 @@ class BaseChart(KnownSettings):
             ValueError: If no chart_id is set or no access token is available.
             FailedRequestError: If Datawrapper answers the request with an error.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2576,7 +2576,7 @@ class BaseChart(KnownSettings):
             ValueError: If no chart_id is set or no access token is available.
             FailedRequestError: If Datawrapper answers the request with an error.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2601,7 +2601,7 @@ class BaseChart(KnownSettings):
             ValueError: If no chart_id is set or no access token is available.
             FailedRequestError: If Datawrapper answers the request with an error.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2621,7 +2621,7 @@ class BaseChart(KnownSettings):
         Raises:
             ValueError: If no chart_id is set.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2637,7 +2637,7 @@ class BaseChart(KnownSettings):
         Raises:
             ValueError: If no chart_id is set.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )
@@ -2658,7 +2658,7 @@ class BaseChart(KnownSettings):
             published. If the chart is not published, the URL will not be accessible.
             Use publish() to publish the chart before accessing this URL.
         """
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             raise ValueError(
                 "No chart_id set. Use create() first or set chart_id manually."
             )

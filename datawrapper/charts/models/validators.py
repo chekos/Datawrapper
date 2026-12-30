@@ -135,7 +135,7 @@ def check_pair(name: str, value: Sequence[object] | None) -> Sequence[object] | 
         ...
         ValueError: Invalid custom_range: [1, 2, 3]. Must have exactly two values (a minimum and a maximum)
     """
-    if value and len(value) != 2:
+    if value is not None and len(value) not in (0, 2):
         raise ValueError(
             f"Invalid {name}: {list(value)}. "
             "Must have exactly two values (a minimum and a maximum)"
