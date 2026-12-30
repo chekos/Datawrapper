@@ -79,7 +79,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The descriptions of `Line.dash`, `LineWidth` and the opacity settings of notes, fills, symbols
   and overlays. One named a value that is refused, one named the wrong default, and several did
-  not give the scale (#1040).
+  not give the scale (#1040). `tooltip_title` and `tooltip_body` now say to write column names in
+  lower case with underscores, such as `{{ minimum_wage }}`.
 - `Datawrapper.update_description()` can clear a field, and no longer shows a hidden title again
   (#1037). Empty text, such as `source_name=""`, and a `number_divisor` of `0` are now sent; before,
   they were ignored. The title setting changes only when you pass `hide_title`. If you relied on a
