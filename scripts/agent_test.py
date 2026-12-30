@@ -473,11 +473,8 @@ class PretendDatawrapper:
     created: list[BaseChart] = field(default_factory=list)
     published: list[BaseChart] = field(default_factory=list)
 
-    #: A picture of one white dot, which stands in for the chart's own
-    PICTURE: ClassVar[bytes] = bytes.fromhex(
-        "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c02"
-        "0000000b4944415478da63fcff1f0003030200efa2a75b0000000049454e44ae426082"
-    )
+    #: Stands in for the chart's own picture. It is only the start of a PNG file.
+    PICTURE: ClassVar[bytes] = b"\x89PNG\r\n\x1a\n"
 
     def run(self, script: Path) -> list[str]:
         """Run a script and say what went wrong.
