@@ -129,6 +129,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Lines with no width stay 2 pixels wide. Before, they became 3 pixels wide.
   - Text notes with no width keep their line breaks. Before, they were given the library's usual
     width of 33.3 percent and could wrap. Pass `width=None` for a new note with no set width.
+  - Scatter plots saved without a point size scale stay without one (#1051). Before, they were
+    given `shape_size_version=1`, which made their points smaller. New charts still use `1`.
 
 ### Changed
 
@@ -808,7 +810,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A scatter plot saved by the library now looks the same as one left to
   Datawrapper's defaults (fixes #636). The cause was a missing setting:
   Datawrapper draws the points at a different size when `fixed-size` is saved
-  without `shape-size-version`. The library now always saves it, through the new
+  without `shape-size-version`. The library now saves it for new charts, through the new
   `shape_size_version` field (default `1`, Datawrapper's value; 0, 1 and 2 drew
   the same picture in a live test).
 - Multiple column charts now save the y-axis label settings (`y_grid_labels` and
