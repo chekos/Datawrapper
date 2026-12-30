@@ -348,19 +348,21 @@ class MapBase(BaseChart):
         alias="tooltip-enabled",
         description="Whether to show a box of details when a reader points at the map",
     )
-    #: The heading of the tooltip. Put column names in double braces to fill in
-    #: their values, such as {{ Town }}
+    #: The heading of the tooltip. Put a column name in double braces to fill in its
+    #: value, in lower case with underscores for spaces, such as
+    #: ``{{ minimum_wage }}`` for ``Minimum wage``
     tooltip_title: str | None = Field(
         default=None,
         alias="tooltip-title",
-        description="The heading of the tooltip. Put column names in double braces to fill in their values, such as {{ Town }}",
+        description="The heading of the tooltip. Put a column name in double braces to fill in its value, in lower case with underscores for spaces, such as {{ minimum_wage }} for Minimum wage",
     )
-    #: The text of the tooltip. Put column names in double braces to fill in their
-    #: values, such as {{ Town }}
+    #: The text of the tooltip. Put a column name in double braces to fill in its
+    #: value, in lower case with underscores for spaces, such as
+    #: ``{{ minimum_wage }}`` for ``Minimum wage``
     tooltip_body: str | None = Field(
         default=None,
         alias="tooltip-body",
-        description="The text of the tooltip. Put column names in double braces to fill in their values, such as {{ Town }}",
+        description="The text of the tooltip. Put a column name in double braces to fill in its value, in lower case with underscores for spaces, such as {{ minimum_wage }} for Minimum wage",
     )
     #: Whether the tooltip stays open after a click
     tooltip_sticky: bool | None = Field(
