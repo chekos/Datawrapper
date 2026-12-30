@@ -14,6 +14,12 @@ Git tags through `setuptools-scm`; do not edit a version file.
 - [ ] Run `make live-smoke` once (the target adds `--yes` itself) with a real token before releasing (it makes one
       throwaway chart, updates, publishes and deletes it; it uses API credits, so it is
       not part of `make verify`).
+- [ ] See how well AI agents use the release candidate. Run `make agent-test-prepare
+      FOLDER=/tmp/agents AGENT_ARGS="--testpypi VERSION"`, have a new agent answer each
+      request as the README in that folder says, and run `make agent-test-grade
+      FOLDER=/tmp/agents`. No token or credits are needed. A wrong answer is a reason to
+      read the script and ask whether our descriptions or errors misled the agent. It
+      does not have to stop the release.
 - [ ] Review `CHANGELOG.md` and move relevant `Unreleased` entries into a
       dated version section.
 - [ ] Choose a major, minor, or patch version according to Semantic Versioning.
