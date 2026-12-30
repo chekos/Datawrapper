@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 import datawrapper as dw
+from tests.registry import CLASS_NAMES
 
 SCRIPTS = Path(__file__).parent.parent.parent / "scripts"
 spec = importlib.util.spec_from_file_location("agent_test", SCRIPTS / "agent_test.py")
@@ -53,8 +54,38 @@ def test_examples_in_the_docstrings():
 def test_each_request_is_complete(request_):
     assert "datawrapper" not in request_.words.lower()
     assert request_.expects
-    assert all(hasattr(dw, chart) for chart in request_.charts)
-    assert request_.data is not None or "no data file" in request_.words
+    assert set(request_.charts) <= set(CLASS_NAMES)
+
+
+def test_each_request_has_its_own_data():
+    headers = {
+        request.name: request.data.read_text().splitlines()[0].split(",")
+        for request in tool.ASKED
+        if request.data
+    }
+    assert headers == {
+        "town-lines": ["Month", "Town", "Jobless rate"],
+        "price-bars": ["Item", "Price"],
+        "energy-columns": ["Year", "Coal", "Gas", "Wind", "Solar"],
+        "income-scatter": [
+            "Country",
+            "Region",
+            "Income per person",
+            "Life expectancy",
+            "Population (millions)",
+        ],
+        "state-map": ["fips", "rate"],
+        "city-symbols": ["City", "Latitude", "Longitude", "Visitors (millions)"],
+        "school-table": [
+            "School",
+            "District",
+            "Students",
+            "Spending per student",
+            "Change since 2020 (%)",
+        ],
+        "share-bars": ["Age group", "Share who voted"],
+        "strike-notes": ["Date", "Riders (thousands)"],
+    }
 
 
 def test_a_good_answer(judge):
@@ -70,6 +101,33 @@ def test_text_prices_are_wrong(judge):
 def test_publishing_is_wrong(judge):
     found = judge("price-bars", GOOD + "chart.publish()")
     assert found == ["It published the chart, which nobody asked for."]
+
+
+def test_only_what_was_saved_is_graded(judge):
+    late = GOOD.replace("    sort_bars=True,\n", "") + "chart.sort_bars = True\n"
+    missing = ["It should put the most expensive item first."]
+    assert judge("price-bars", late) == missing
+    assert judge("price-bars", late + "chart.update()") == []
+
+
+@pytest.mark.parametrize(
+    ("settings", "good"),
+    [
+        ('sort_by="Students"', True),
+        ('sort_by="Students", sort_direction="asc"', False),
+        ('sort_by="Students", sort_table=False', False),
+        ('sort_by="School"', False),
+    ],
+)
+def test_the_table_opens_with_the_largest_school(judge, settings, good):
+    script = f"""
+import pandas as pd
+import datawrapper as dw
+
+dw.TableChart(title="Schools", data=pd.read_csv("data.csv"), {settings}).create()
+"""
+    problem = "It should be sorted by students, largest first."
+    assert (problem not in judge("school-table", script)) is good
 
 
 def test_an_error_is_reported(judge):

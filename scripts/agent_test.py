@@ -302,7 +302,8 @@ ASKED: list[AgentRequest] = [
             ),
             "show dollars": lambda a: "$" in a.text,
             "put the most expensive item first": lambda a: (
-                a.setting("sort_bars") or a.numbers(a.table.columns[1])[0] == 1899
+                not a.setting("reverse_order")
+                and (a.setting("sort_bars") or a.numbers(a.table.columns[1])[0] == 1899)
             ),
         },
     ),
@@ -376,8 +377,10 @@ ASKED: list[AgentRequest] = [
         {
             "be searchable": lambda a: a.setting("searchable"),
             "be sorted by students, largest first": lambda a: (
-                a.setting("sort_by") == "Students"
-                or a.numbers("Students") == sorted(a.numbers("Students"), reverse=True)
+                a.setting("sort_direction") == "desc"
+                if a.setting("sort_table") and a.setting("sort_by") == "Students"
+                else not (a.setting("sort_table") and a.setting("sort_by"))
+                and a.numbers("Students") == sorted(a.numbers("Students"), reverse=True)
             ),
             "show dollars": lambda a: "$" in a.text,
             "shade the change since 2020": lambda a: any(
@@ -396,7 +399,9 @@ ASKED: list[AgentRequest] = [
             ),
             "show a percent sign": lambda a: "%" in a.text,
             "keep the order of the file": lambda a: (
-                not a.setting("sort_bars") and a.table.iloc[0, 0] == "18 to 24"
+                not a.setting("sort_bars")
+                and not a.setting("reverse_order")
+                and a.table.iloc[0, 0] == "18 to 24"
             ),
         },
     ),
@@ -462,7 +467,7 @@ class PretendDatawrapper:
     """Runs an agent's script without sending anything, and notes what it sent.
 
     Attributes:
-        created: The charts ``create()`` was called on.
+        created: Each new chart, as it was when it was last saved.
         published: The charts ``publish()`` was called on.
 
     Examples:
@@ -495,16 +500,18 @@ class PretendDatawrapper:
 
         def create(chart: BaseChart, *_args: object, **_options: object) -> BaseChart:
             chart.chart_id = f"fake{len(self.created)}"
-            self.created.append(chart)
+            # A copy, because changes made after the last save never reach Datawrapper.
+            self.created.append(chart.model_copy(deep=True))
             return chart
 
         def publish(chart: BaseChart, *_args: object, **_options: object) -> BaseChart:
             self.published.append(chart)
             return chart
 
-        def unchanged(
-            chart: BaseChart, *_args: object, **_options: object
-        ) -> BaseChart:
+        def update(chart: BaseChart, *_args: object, **_options: object) -> BaseChart:
+            for place, saved in enumerate(self.created):
+                if saved.chart_id == chart.chart_id:
+                    self.created[place] = chart.model_copy(deep=True)
             return chart
 
         def picture(*_args: object, **_options: object) -> bytes:
@@ -513,7 +520,7 @@ class PretendDatawrapper:
         pretend: dict[str, Callable[..., object]] = {
             "create": create,
             "publish": publish,
-            "update": unchanged,
+            "update": update,
             "export_png": picture,
             "export_pdf": picture,
             "export_svg": picture,
