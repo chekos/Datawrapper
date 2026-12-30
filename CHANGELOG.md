@@ -53,6 +53,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   change its scale or key.
 - CSV uploads on Windows now use the same row endings as on other platforms. This keeps
   unchanged gallery examples from appearing out of date. Line breaks in cells are preserved.
+  On Windows, gallery examples may be marked out of date once after this change.
 - Maps: `map_padding` is read when the map saved it as text (#936).
 - Maps: `MarkerIcon(enabled=False)`, for a label with no icon, no longer leaves a published locator
   map blank (#939). Datawrapper draws nothing if one icon has no name, so a new icon always gets

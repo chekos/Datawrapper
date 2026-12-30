@@ -226,6 +226,7 @@ def test_settings_without_fields_survive():
 
 @pytest.mark.parametrize("as_frame", [False, True])
 def test_csv_row_endings_are_independent_of_platform(monkeypatch, as_frame):
+    """Rows end in LF even where pandas would use CRLF, and cell line breaks survive."""
     monkeypatch.setattr("os.linesep", "\r\n")
     rows = [{"label": "first\r\nsecond", "value": 5}]
     chart = TableChart(data=pd.DataFrame(rows) if as_frame else rows)
