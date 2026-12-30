@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Corrected the default timeout in the `Datawrapper.post` docstring from 15 to 30 seconds.
+
 ## [3.0.0] - 2026-12-30
 
 ### Added
