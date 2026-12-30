@@ -887,7 +887,7 @@ class BaseChart(KnownSettings):
         """Convert data to the text that is uploaded.
 
         Returns:
-            The data as CSV, or as it is when it is already text (a locator map's
+            The data as CSV with LF row endings, or unchanged text (a locator map's
             marker file). ``None`` if data is empty.
         """
         if isinstance(self.data, str):
@@ -900,12 +900,13 @@ class BaseChart(KnownSettings):
         elif not bool(self.data):
             return None
 
-        # Convert to CSV
-        if isinstance(self.data, pd.DataFrame):
-            return self.data.to_csv(index=False, encoding="utf-8")
-        # Convert list of dicts to DataFrame first, then to CSV
-        df = pd.DataFrame(self.data)
-        return df.to_csv(index=False, encoding="utf-8")
+        # Gallery fingerprints include the exact CSV text on every platform.
+        df = (
+            self.data
+            if isinstance(self.data, pd.DataFrame)
+            else pd.DataFrame(self.data)
+        )
+        return df.to_csv(index=False, encoding="utf-8", lineterminator="\n")
 
     #
     # Deserialization methods for parsing API responses and input data
