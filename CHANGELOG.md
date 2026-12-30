@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `GroupedColumnChart` now accepts the grid values the other column charts accept: `True`, `False`, `"on"` and `"off"` for `x_grid` and `y_grid` (#1045). The AI guide also lists the setting names that differ between bar and column charts and the two shapes of `lines`.
 - The JSON Schema of each chart class now says exactly what the class accepts (#1040). A setting
   with a fixed list of choices no longer also allows any text, and unknown settings are marked as
   refused. This helps AI tools and anything else that reads `model_json_schema()`.
