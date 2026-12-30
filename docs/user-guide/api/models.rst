@@ -13,6 +13,13 @@ Chart information
    :members:
    :exclude-members: model_config
 
+Likely mistakes
+---------------
+.. currentmodule:: datawrapper.charts
+
+.. autoclass:: ChartProblem
+   :members:
+
 Folders
 -------
 .. currentmodule:: datawrapper

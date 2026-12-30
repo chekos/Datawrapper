@@ -83,7 +83,30 @@ You opened a chart with the wrong class, such as `dw.BarChart.get()` for a line 
 ## The chart saves but looks wrong
 
 Datawrapper accepts many charts that make no sense, so code that runs is not proof that the
-chart is right. Look at a picture before you publish:
+chart is right. Ask the library what looks wrong first. `check()` needs no token and
+changes nothing:
+
+```python
+import datawrapper as dw
+
+chart = dw.LineChart(
+    title="Trips by bus and train",
+    data=[
+        {"Year": "2024", "Bus": 5, "Train": 7},
+        {"Year": "2025", "Bus": 6, "Train": 9},
+    ],
+    color_category={"Bus": "#c71e1d", "train": "999999"},
+)
+for problem in chart.check():
+    print(problem)
+# color_category: "train" is not in the data, so its color is not used. Did you mean "Train"?
+# color_category: "999999" is not a color, so Datawrapper may draw nothing. Did you mean "#999999"?
+```
+
+It finds names that are not in the data, text that is not a color, numbers written as text,
+formats from other tools, ranges that run backwards, notes far outside the data and base maps
+that do not exist. It gives a list and never raises an error, because some charts do these
+things on purpose. It cannot see everything, so look at a picture before you publish too:
 
 <!-- skip-example: needs a chart that exists -->
 ```python
@@ -94,8 +117,9 @@ Path("check.png").write_bytes(chart.export_png(width=600))
 
 ### The chart is empty
 
-- The numbers may be text. `"$1,200"` and `"45%"` are not numbers. Check with
-  `chart.data.dtypes`: a column of numbers says `int64` or `float64`.
+- The numbers may be text. `"$1,200"` is not a number, and `"1,200"` can be drawn as 1.2.
+  Check with `chart.check()`, or with `chart.data.dtypes`: a column of numbers says `int64`
+  or `float64`.
 - The columns may be in the wrong order or shape. See
   [Preparing and formatting data](data-and-formats.md).
 
@@ -107,19 +131,7 @@ you pass the data.
 ### Colors or other settings are ignored
 
 Names in settings such as `color_category` must match your data exactly, including capital
-letters and spaces. A name that does not match gives no error.
-
-```python
-import pandas as pd
-
-data = pd.DataFrame({"Year": ["2024", "2025"], "Bus": [5, 6], "Train": [7, 9]})
-colors = {"Bus": "#c71e1d", "train": "#999999"}
-
-print(set(colors) - set(data.columns))  # {'train'}
-```
-
-This check is for charts where each color is a column. In a bar or pie chart the names are
-in the rows, so compare with that column's values.
+letters and spaces. A name that does not match gives no error, but `chart.check()` lists it.
 
 ### A percentage is 100 times too small
 

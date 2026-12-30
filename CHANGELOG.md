@@ -13,6 +13,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   descriptions of `LineInterpolation`'s steps were wrong and are now correct.
 - Three new guides in the documentation: preparing and formatting data, notes and highlights on
   charts, and what to do when something goes wrong (#1027).
+- `chart.check()` looks over a chart for likely mistakes, without a token or the network (#1040).
+  It lists names that are not in the data, text that is not a color, numbers written as text,
+  formats from other tools, notes far outside the data and base maps that do not exist.
 - Every chart class now says what the chart shows, when to use another one and how to lay out the
   data, which helps people and AI tools choose. A guide for AI tools comes with the package as
   `datawrapper/AI_GUIDE.md`, and the documentation has an `llms.txt` index with plain text copies

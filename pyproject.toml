@@ -113,7 +113,7 @@ constraint-dependencies = ["virtualenv>=21.14.9"]
 include = ["datawrapper*"]
 
 [tool.setuptools.package-data]
-datawrapper = ["py.typed", "AI_GUIDE.md"]
+datawrapper = ["py.typed", "AI_GUIDE.md", "charts/*_names.txt"]
 
 [tool.setuptools_scm]
 

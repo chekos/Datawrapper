@@ -23,7 +23,7 @@ include zizmor.yml
 recursive-include .devcontainer *
 recursive-include .github *
 recursive-include datawrapper *.py
-include datawrapper/py.typed datawrapper/AI_GUIDE.md
+include datawrapper/py.typed datawrapper/AI_GUIDE.md datawrapper/charts/*_names.txt
 recursive-include docs *.md *.rst *.py *.png *.csv *.txt Makefile *.js
 include docs/gallery/published.json docs/gallery/differences.toml
 recursive-include docs/static *.css

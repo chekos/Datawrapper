@@ -32,7 +32,8 @@ the index, and the chart would lose them without a message.
 
 ## Clean values
 
-- **Numbers must be numbers.** A bar chart of `"$1,200"` and `"$900"` comes out empty. Take
+- **Numbers must be numbers.** A bar chart of `"$1,200"` and `"$900"` comes out empty, and
+  `"1,200"` can be read as 1.2. `chart.check()` tells you when a column has this problem. Take
   out currency signs, percent signs and thousands separators, and put them back with a
   format:
 

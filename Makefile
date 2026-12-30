@@ -9,7 +9,7 @@ WHEEL_DIR ?=
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
-.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dead-code dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-example schema-drift live-strays build-docs serve-docs hooks clean
+.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dead-code dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-example schema-drift basemap-names live-strays build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -111,6 +111,10 @@ docs-check: ## Build documentation and fail on warnings
 
 docs-examples: ## Run the chart-building Python examples in the docs with the network blocked (no token needed)
 	$(RUN) python scripts/check_doc_examples.py
+
+basemap-names: ## Refresh the list of base maps that chart.check() uses (needs the network)
+	curl -fsS https://api.datawrapper.de/v3/basemaps | jq -r '.[].id' | LC_ALL=C sort -u > datawrapper/charts/basemap_names.txt.new
+	test -s datawrapper/charts/basemap_names.txt.new && mv datawrapper/charts/basemap_names.txt.new datawrapper/charts/basemap_names.txt
 
 linkcheck: ## Check documentation links and fail on warnings (needs the network, so it is not part of verify)
 	$(RUN) sphinx-build -M linkcheck docs docs/_build -W --keep-going

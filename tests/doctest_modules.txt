@@ -76,3 +76,4 @@ datawrapper/charts/models/points.py
 datawrapper/charts/models/kept_settings.py
 datawrapper/folder.py
 datawrapper/charts/models/known_settings.py
+datawrapper/charts/checks.py
