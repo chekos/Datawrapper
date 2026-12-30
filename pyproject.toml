@@ -194,9 +194,10 @@ ignore = [
 allow-star-arg-any = true
 
 [tool.ruff.lint.mccabe]
-# The most complicated function today (find_charts) scores 22. Lower this number
-# when that function gets simpler. Do not raise it.
-max-complexity = 22
+# How complicated one function may be (roughly, the number of paths through it),
+# so that every function stays small enough to read and test. If a function goes
+# over, split its separate jobs into well-named parts. Do not raise this number.
+max-complexity = 15
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
