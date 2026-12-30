@@ -9,7 +9,7 @@ WHEEL_DIR ?=
 TEST_ARGS ?=
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run
 
-.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dead-code dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-example schema-drift agent-test-prepare agent-test-grade basemap-names live-strays build-docs serve-docs hooks clean
+.PHONY: all help bootstrap install install-all install-dev install-test install-docs check verify diff-check lint format-check format fix type-check type-regression dead-code dependency-check workflow-check manifest-check test test-serial test-parallel doctest coverage build package-check package-verify docs docs-check linkcheck docs-examples live-credits live-smoke live-example schema-drift break-the-code agent-test-prepare agent-test-grade basemap-names live-strays build-docs serve-docs hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -111,6 +111,9 @@ docs-check: ## Build documentation and fail on warnings
 
 docs-examples: ## Run the chart-building Python examples in the docs with the network blocked (no token needed)
 	$(RUN) python scripts/check_doc_examples.py
+
+break-the-code: ## Break the code in small ways and list what no test notices: make break-the-code FILES=datawrapper/charts/checks.py (add BREAK_ARGS="--limit 300")
+	$(RUN) python scripts/break_the_code.py $(FILES) $(BREAK_ARGS)
 
 agent-test-prepare: ## Make ten chart requests for AI agents to answer: make agent-test-prepare FOLDER=/tmp/agents (add AGENT_ARGS="--testpypi VERSION" for a release candidate)
 	$(RUN) python scripts/agent_test.py prepare "$(FOLDER)" $(AGENT_ARGS)
