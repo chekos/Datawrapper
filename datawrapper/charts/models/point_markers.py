@@ -194,7 +194,7 @@ class MarkerIcon(MarkerPart):
         """
         if isinstance(out.get("id"), str):
             return
-        if out.get("path"):
+        if bool(out.get("path")):
             out["id"] = "custom"
         else:
             out.update({**MarkerIcon(id="circle").to_json(), **out, "id": "circle"})
@@ -666,7 +666,11 @@ class PointMarker(DetailedMarker):
             1
         """
         columns = [longitude, latitude, title, tooltip, color_column]
-        missing = [name for name in columns if name and name not in frame.columns]
+        missing = [
+            name
+            for name in columns
+            if name not in (None, "") and name not in frame.columns
+        ]
         if missing:
             raise ValueError(
                 f"The table has no column {', '.join(map(repr, missing))}."
@@ -678,11 +682,11 @@ class PointMarker(DetailedMarker):
             values: dict[str, object] = dict(settings)
             values["longitude"] = row[longitude]
             values["latitude"] = row[latitude]
-            if title and not pd.isna(row[title]):
+            if title not in (None, "") and not pd.isna(row[title]):
                 values["title"] = str(row[title])
-            if tooltip and not pd.isna(row[tooltip]):
+            if tooltip not in (None, "") and not pd.isna(row[tooltip]):
                 values["tooltip"] = MarkerTooltip(enabled=True, text=str(row[tooltip]))
-            if color_column and not pd.isna(row[color_column]):
+            if color_column not in (None, "") and not pd.isna(row[color_column]):
                 values["color"] = str(row[color_column])
             markers.append(cls.model_validate(values))
         return markers

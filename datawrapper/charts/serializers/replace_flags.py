@@ -66,7 +66,7 @@ class ReplaceFlags(BaseSerializer):
         flag_type = api_obj.get("style", "")
 
         # If enabled is False, or style is empty or not text, return "off"
-        if not enabled or not flag_type or not isinstance(flag_type, str):
+        if not bool(enabled) or not isinstance(flag_type, str) or flag_type == "":
             return "off"
 
         return flag_type

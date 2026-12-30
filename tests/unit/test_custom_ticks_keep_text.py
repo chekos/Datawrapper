@@ -123,3 +123,11 @@ def test_ticks_empty_and_numbers(chart_class) -> None:
     assert out["custom-ticks-x"] == "0,50.5"
     assert out[tick_key(chart_class, "y")] == ""
     assert "custom-ticks-x" not in written(chart_class(title="t"))
+
+
+@pytest.mark.parametrize("chart_class", GRID_LINE_CLASSES)
+def test_a_lone_grid_line_at_zero_is_kept(chart_class) -> None:
+    """A grid line at 0 saved as a number is read and saved, not dropped."""
+    chart = read(chart_class, {"custom-grid-lines": 0})
+    assert chart.custom_grid_lines == [0]
+    assert written(chart)["custom-grid-lines"] == "0"

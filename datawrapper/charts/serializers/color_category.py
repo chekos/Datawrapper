@@ -46,9 +46,9 @@ class ColorCategory(BaseSerializer):
             result["excludeFromKey"] = list[JsonValue](exclude_from_key)
 
         # Only include category_labels and category_order if they're non-empty
-        if category_labels:
+        if category_labels not in (None, {}):
             result["categoryLabels"] = JsonObject(category_labels)
-        if category_order:
+        if category_order not in (None, []):
             result["categoryOrder"] = list[JsonValue](category_order)
 
         return result

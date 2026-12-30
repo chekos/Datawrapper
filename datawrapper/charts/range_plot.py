@@ -344,7 +344,7 @@ class RangePlot(
             {'enabled': True, 'style': '1x1'}
         """
         flags = ReplaceFlags.serialize(self.replace_flags)
-        if not flags["enabled"]:
+        if flags["enabled"] is False:
             flags["style"] = "4x3"
         return flags
 
@@ -608,7 +608,7 @@ class RangePlot(
             visualize.get("custom-range")
         )
         # Custom grid lines come as a comma-separated string
-        if grid_lines:
+        if CustomTicks.has_ticks(grid_lines):
             init_data["custom_grid_lines"] = CustomTicks.deserialize(str(grid_lines))
 
         # Settings the shared mixins read

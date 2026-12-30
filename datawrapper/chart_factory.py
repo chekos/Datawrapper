@@ -216,7 +216,7 @@ def find_charts(
         "orderBy": order_by,
         "limit": page_size,
     }
-    if search:
+    if search not in (None, ""):
         params["search"] = search
     if folder_id is not None:
         params["folderId"] = folder_id
@@ -226,7 +226,7 @@ def find_charts(
         params["workspace"] = workspace
     if author_id is not None:
         params["authorId"] = author_id
-    if published:
+    if bool(published):
         # "false" is not sent: Datawrapper ignores it and lists every chart.
         params["published"] = "true"
     if deleted:

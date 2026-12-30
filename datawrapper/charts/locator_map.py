@@ -472,7 +472,11 @@ class LocatorMap(BaseChart):
             >>> LocatorMap(style="newsroom-light").style
             'newsroom-light'
         """
-        if value and value.startswith("dw-") and value not in LOCATOR_STYLES:
+        if (
+            value is not None
+            and value.startswith("dw-")
+            and value not in LOCATOR_STYLES
+        ):
             raise ValueError(
                 f"style {value!r} is not one of Datawrapper's own: "
                 f"{', '.join(LOCATOR_STYLES)}"
@@ -576,7 +580,7 @@ class LocatorMap(BaseChart):
         saved = self._marker_file
         in_file = Counter(
             SettingsReader(entry).get_str("id")
-            for entry in (saved.entries if saved and saved.entries else ())
+            for entry in (saved.entries if saved and saved.entries is not None else ())
             if isinstance(entry, dict)
         )
         new = {marker.id for marker in self.markers if marker.is_new}
@@ -623,7 +627,7 @@ class LocatorMap(BaseChart):
             >>> LocatorMap()._check_inset()
         """
         inset = self.inset
-        if inset is None or not inset.enabled or inset.kind != "boundary":
+        if inset is None or inset.enabled is not True or inset.kind != "boundary":
             return
         stored = SettingsReader(self.raw_metadata).section("visualize")
         has_shape = stored.section("miniMap").has("bounds") or (
@@ -717,7 +721,7 @@ class LocatorMap(BaseChart):
             >>> LocatorMap()._note_saved_data()
         """
         self._saved_text_data = None
-        if not self.chart_id:
+        if self.chart_id in (None, ""):
             return
         text = self.serialize_data()
         if text is None:
@@ -764,7 +768,7 @@ class LocatorMap(BaseChart):
             team_id=team_id,
             workspace=workspace,
         )
-        if self.chart_id and self._outline() is not None:
+        if self.chart_id not in (None, "") and self._outline() is not None:
             self._upload_outline(self._get_client(access_token), self.chart_id)
         return self
 

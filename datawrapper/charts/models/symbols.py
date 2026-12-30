@@ -668,13 +668,13 @@ def convert_old_symbol_settings(visualize: JsonObject) -> JsonObject:
     new = dict(visualize)
     factor = 1.5 if new.get("symbol-shape") == "marker" else 2
     for old, current in (("max-radius", "max-size"), ("fixed-radius", "fixed-size")):
-        radius = read_number(SettingsReader(new), old) if new.get(old) else None
+        radius = read_number(SettingsReader(new), old) if bool(new.get(old)) else None
         if radius is not None:
             new[current] = whole(radius * factor)
             del new[old]
     clustering = SettingsReader(new).section("clustering")
     radius = read_number(clustering, "radius")
-    if radius:
+    if radius is not None and radius != 0:
         resized = {k: v for k, v in clustering.as_dict().items() if k != "radius"}
         resized["size"] = whole(radius * factor)
         new["clustering"] = resized
@@ -687,7 +687,7 @@ def convert_old_symbol_settings(visualize: JsonObject) -> JsonObject:
         legends = dict(SettingsReader(new).section("legends").as_dict())
         legends.setdefault("size", {"enabled": False})
         new["legends"] = legends
-    if new.get("cluster-symbols"):
+    if bool(new.get("cluster-symbols")):
         new["clustering"] = _old_clustering(new)
         for key in _OLD_CLUSTER_KEYS:
             new.pop(key, None)

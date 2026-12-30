@@ -80,6 +80,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A single grid line at 0 that Datawrapper saved as a number is now read into
+  `custom_grid_lines` on bar, arrow, dot and range charts, instead of being dropped and erased
+  the next time the chart was saved (#1044).
 - The descriptions of `Line.dash`, `LineWidth` and the opacity settings of notes, fills, symbols
   and overlays. One named a value that is refused, one named the wrong default, and several did
   not give the scale (#1040). `tooltip_title` and `tooltip_body` now say to write column names in

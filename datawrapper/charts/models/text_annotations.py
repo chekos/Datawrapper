@@ -86,7 +86,7 @@ def read_annotation_entries(
         >>> read_annotation_entries([{"id": "x1", "text": "Hi"}])
         [{'id': 'x1', 'text': 'Hi'}]
     """
-    if not api_data:
+    if api_data is None:
         return []
     if isinstance(api_data, dict):
         return [{**entry, "id": DictKeyId(key)} for key, entry in api_data.items()]
@@ -649,7 +649,7 @@ class TextAnnotation(KnownSettings):
                 # Otherwise keep the connector line object (enabled)
                 if (
                     isinstance(connector, dict)
-                    and not connector.get("enabled", False)
+                    and not bool(connector.get("enabled"))
                     and not (cls.keep_disabled_connector_line and connector)
                 ):
                     anno_dict["connectorLine"] = None

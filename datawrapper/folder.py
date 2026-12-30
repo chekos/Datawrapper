@@ -40,7 +40,7 @@ def _connect(access_token: str | None) -> Datawrapper:
         >>> client = _connect("my-token")
     """
     token = access_token or os.getenv("DATAWRAPPER_ACCESS_TOKEN")
-    if not token:
+    if token in (None, ""):
         raise ValueError(
             "No Datawrapper access token provided. "
             "Set DATAWRAPPER_ACCESS_TOKEN environment variable or pass access_token parameter."
