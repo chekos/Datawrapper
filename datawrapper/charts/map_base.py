@@ -13,8 +13,6 @@ A map class built on it names its own settings in three class attributes,
 methods whose names start with ``_write_`` to add settings of its own.
 """
 
-import csv
-import io
 from collections.abc import Sequence
 from copy import deepcopy
 from pathlib import Path
@@ -53,7 +51,6 @@ from .models.settings import (
     writable_section,
 )
 from .models.text_annotations import StoredConnectorTextAnnotation, TextAnnotation
-from .models.transforms import Transform
 from .removals import SavedSettings
 from .serializers import ModelListSerializer
 
@@ -1439,49 +1436,6 @@ class MapBase(BaseChart):
                 f"the scale has {steps} steps and there are {len(texts)} labels. "
                 "Without them Datawrapper hides the legend."
             )
-
-    def _first_row_names_columns(self) -> bool:
-        """Say whether the data's column names are the ones Datawrapper will use.
-
-        Returns:
-            ``False`` when rows and columns are swapped, or the first row is not
-            read as column names.
-
-        Examples:
-            >>> from datawrapper import ChoroplethMap
-            >>> ChoroplethMap()._first_row_names_columns()
-            True
-            >>> ChoroplethMap(
-            ...     transformations={"transpose": True}
-            ... )._first_row_names_columns()
-            False
-        """
-        transforms = Transform.model_validate(self.transformations)
-        return not transforms.transpose and transforms.horizontal_header
-
-    def _drawn_table(self) -> list[list[str]]:
-        """Give the data's cells as Datawrapper draws them.
-
-        Corrections made to cells in Datawrapper's editor are applied.
-
-        Returns:
-            The rows of the table, the column names first.
-
-        Examples:
-            >>> from datawrapper import ChoroplethMap
-            >>> ChoroplethMap(data=[{"a": "x"}])._drawn_table()
-            [['a'], ['x']]
-        """
-        table = list(csv.reader(io.StringIO(self.serialize_data() or ""))) or [[]]
-        # A correction names a cell of this table. Row 0 holds the column names.
-        for change in Transform.model_validate(self.transformations).changes:
-            if change.ignored:
-                continue
-            if change.row < len(table) and change.column < len(table[change.row]):
-                row = table[change.row]
-                if change.previous in (None, "", "undefined", row[change.column]):
-                    row[change.column] = change.value
-        return table
 
     def _keep_default_formats(self, model: JsonObject) -> None:
         """Keep the column formats a loaded map saved with their default values.

@@ -6,8 +6,9 @@ How to make Datawrapper charts with this library. It covers the version it is in
 
 1. Pick a chart class from the list below.
 2. Read its description for the shape of data it needs: `print(dw.LineChart.__doc__)`.
-3. Build the chart, call `create()`, look at a PNG, and fix what is wrong with `update()`.
-4. Call `publish()` only when the person has asked for it. It puts the chart on the public web.
+3. Build the chart and fix what `chart.check()` lists. It needs no token.
+4. Call `create()`, look at a PNG, and fix what is wrong with `update()`.
+5. Call `publish()` only when the person has asked for it. It puts the chart on the public web.
 
 ```python
 import pandas as pd
@@ -26,6 +27,8 @@ chart = dw.LineChart(
     ),
     color_category={"Iowa": "#c71e1d", "United States": "#999999"},
 )
+for problem in chart.check():  # likely mistakes, in plain language
+    print(problem)
 chart.create()
 png = chart.export_png(width=600)  # bytes: save them and look at the picture
 ```
@@ -127,6 +130,8 @@ chart.update()
 
 ## Common mistakes
 
+`chart.check()` finds many of these, but not a wrong shape or a bad choice of chart.
+
 - **Data in the wrong shape.** Most charts want one column for each series. If the data has
   one row for each date and series, reshape it first with `DataFrame.pivot()`. Rows and
   columns swap roles in `StackedColumnChart` and `GroupedColumnChart`, so read their
@@ -134,7 +139,7 @@ chart.update()
 - **Numbers sent as text.** Remove `$`, `%` and thousands separators from the data. Add
   them back with a format, such as `dw.NumberFormat.ONE_DECIMAL`.
 - **Column names that do not match.** Names in settings such as `color_category` must
-  match the data exactly. Most mismatches give no error.
+  match the data exactly. Most mismatches give no error, but `chart.check()` lists them.
 - **Shares from 0 to 1 with a percent format.** The format adds the sign but does not
   multiply. Multiply by 100 first.
 - **Notes in the wrong place.** What `x` and `y` mean depends on the chart type. Bars use
@@ -143,8 +148,7 @@ chart.update()
 - **Trusting code that ran.** Datawrapper accepts charts that look wrong. Look at the PNG.
 - **Using the old client.** Do not call `Datawrapper().create_chart()`. Use the classes above.
 
-To check a chart without a token or a network, call `chart.serialize_model()`, which
-returns what would be sent.
+To see what would be sent, without a token or a network, call `chart.serialize_model()`.
 
 ## Read more
 

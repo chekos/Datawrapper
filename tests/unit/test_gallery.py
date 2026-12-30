@@ -96,6 +96,18 @@ class TestExamples:
         assert type(build(example)) is example.chart.chart_class
 
     @each_example
+    def test_has_no_likely_mistakes(self, example):
+        known = {
+            # A panel setting left over from the original chart. It does nothing.
+            "multiple_line/tv-season-wait-times": ["panels[1].column"],
+            # The axis is turned around on purpose.
+            "scatter/elements": ["y_range"],
+        }
+        found = [problem.setting for problem in build(example).check()]
+
+        assert found == known.get(example.key, [])
+
+    @each_example
     def test_calls_create_once_and_last(self, example):
         tree = ast.parse(example.code)
         calls = [

@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 import os
 import warnings
@@ -22,6 +24,7 @@ from pydantic import (
 
 from datawrapper.__main__ import Datawrapper
 from datawrapper.chart_data import ChartDataReader
+from datawrapper.charts.checks import ChartChecker, ChartProblem
 from datawrapper.charts.models import Annotate, Describe, Publish, Transform, Visualize
 from datawrapper.charts.models.chart_info import ChartInfo
 from datawrapper.charts.models.computed_columns import ComputedColumn
@@ -37,6 +40,7 @@ from datawrapper.charts.models.settings import (
     drop_none,
     writable_section,
 )
+from datawrapper.charts.models.transforms import ColumnFormat
 from datawrapper.charts.removals import SavedSettings
 from datawrapper.exceptions import FailedRequestError, InvalidRequestError
 
@@ -103,6 +107,9 @@ class BaseChart(KnownSettings):
 
     #: What Datawrapper last said about the chart. Read it through ``info``.
     _info: ChartInfo | None = PrivateAttr(default=None)
+
+    #: The data this chart had when it was opened, for ``check()``
+    _opened_data: object = PrivateAttr(default=None)
 
     #: The chart ID and text of the text data last read or saved, so update()
     #: does not upload data that has not changed.
@@ -908,6 +915,92 @@ class BaseChart(KnownSettings):
         )
         return df.to_csv(index=False, encoding="utf-8", lineterminator="\n")
 
+    def check(self) -> list[ChartProblem]:
+        """Look over the chart for likely mistakes, without a token or the network.
+
+        Datawrapper accepts many charts that make no sense and says nothing. This
+        finds common causes: names of columns that are not in the data, text that is
+        not a color, numbers written as text, formats from other tools, notes far
+        outside the data and base maps that do not exist. Nothing is changed or
+        sent, and nothing is raised, because a few charts do these things on purpose.
+
+        A chart without problems here can still look wrong. Look at a picture of it
+        with ``export_png()`` before you publish.
+
+        Returns:
+            One ``ChartProblem`` for each likely mistake, with the ``setting`` it is
+            in and a ``message`` that says what to do. An empty list means that none
+            were found.
+
+        Examples:
+            >>> from datawrapper import LineChart
+            >>> chart = LineChart(
+            ...     title="Trips by bus and train",
+            ...     data=[{"Year": "2024", "Bus": 5}, {"Year": "2025", "Bus": 6}],
+            ...     color_category={"bus": "#c71e1d"},
+            ... )
+            >>> for problem in chart.check():
+            ...     print(problem)
+            color_category: "bus" is not in the data, so its color is not used. Did you mean "Bus"?
+        """
+        return ChartChecker(self).problems()
+
+    def _column_formats(self) -> dict[str, ColumnFormat]:
+        """Give the format set for each column of the data.
+
+        Returns:
+            The formats by column name.
+
+        Examples:
+            >>> from datawrapper import BarChart
+            >>> formats = {"column_format": [{"column": "Id", "type": "text"}]}
+            >>> BarChart(transformations=formats)._column_formats()["Id"].type
+            'text'
+        """
+        transforms = Transform.model_validate(self.transformations)
+        return {item.column.strip(): item for item in transforms.column_format.formats}
+
+    def _first_row_names_columns(self) -> bool:
+        """Say whether the data's column names are the ones Datawrapper will use.
+
+        Returns:
+            ``False`` when rows and columns are swapped, or the first row is not
+            read as column names.
+
+        Examples:
+            >>> from datawrapper import BarChart
+            >>> BarChart()._first_row_names_columns()
+            True
+            >>> BarChart(transformations={"transpose": True})._first_row_names_columns()
+            False
+        """
+        transforms = Transform.model_validate(self.transformations)
+        return not transforms.transpose and transforms.horizontal_header
+
+    def _drawn_table(self) -> list[list[str]]:
+        """Give the data's cells as Datawrapper draws them.
+
+        Corrections made to cells in Datawrapper's editor are applied.
+
+        Returns:
+            The rows of the table, the column names first.
+
+        Examples:
+            >>> from datawrapper import BarChart
+            >>> BarChart(data=[{"a": "x"}])._drawn_table()
+            [['a'], ['x']]
+        """
+        table = list(csv.reader(io.StringIO(self.serialize_data() or ""))) or [[]]
+        # A correction names a cell of this table. Row 0 holds the column names.
+        for change in Transform.model_validate(self.transformations).changes:
+            if change.ignored:
+                continue
+            if change.row < len(table) and change.column < len(table[change.row]):
+                row = table[change.row]
+                if change.previous in (None, "", "undefined", row[change.column]):
+                    row[change.column] = change.value
+        return table
+
     #
     # Deserialization methods for parsing API responses and input data
     #
@@ -1249,6 +1342,8 @@ class BaseChart(KnownSettings):
         instance._note_info(metadata_response)
         instance._client = client
         instance._saved_live_url = instance.live_data_url
+        # A copy, so check() can tell when the data is changed in place.
+        instance._opened_data = deepcopy(instance.data)
         instance._note_written_settings()
         instance._note_saved_data()
 
