@@ -81,6 +81,24 @@ def test_values_outside_the_enum_are_listed():
     ]["anyOf"]
 
 
+def test_numbers_a_setting_takes_are_listed_too():
+    part = dw.ColumnFormat.model_json_schema(by_alias=False)["properties"]
+    choices = part["number_divisor"]["anyOf"]
+    assert {"enum": [0, 3, 6, 9, -2, -3, -6, -9, -12]} in choices
+
+
+@pytest.mark.parametrize("model", MODELS, ids=lambda model: model.__name__)
+def test_every_default_is_one_of_the_choices(model):
+    schema, parts = own_schema(model)
+    for field, part in schema["properties"].items():
+        values, kinds = choices_of(part, parts)
+        if "default" in part and values and "string" not in kinds:
+            allowed = [None] if "null" in kinds else []
+            if isinstance(part["default"], bool) and "boolean" in kinds:
+                continue
+            assert part["default"] in [*values, *allowed], field
+
+
 def test_enum_values_the_setting_refuses_are_left_out():
     connector = dw.BarChart.model_json_schema(by_alias=False)["$defs"]["ConnectorLine"]
     assert connector["properties"]["circle_style"]["enum"] == ["solid", "dashed"]

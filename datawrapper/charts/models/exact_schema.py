@@ -139,26 +139,54 @@ class ExactSchema:
         """
         choices: list[JsonSchemaValue] = part.get("anyOf", [])
         kept: list[JsonSchemaValue] = []
-        has_enum = False
+        listed: list[object] = []
+        refused_kinds: set[object] = set()
         for choice in choices:
             target = handler.resolve_ref_schema(choice)
             kind = choice.get("type")
             if "$ref" in choice and "enum" in target:
-                has_enum = True
                 # Two names for one choice, as in LineInterpolation, list it twice.
                 target["enum"] = list(dict.fromkeys(target["enum"]))
                 taken = [v for v in target["enum"] if not self.refuses(field, v)]
+                listed += taken
                 kept.append(choice if taken == target["enum"] else {"enum": taken})
             elif kind not in self.NOT_A_CHOICE or not self.refuses(
                 field, self.NOT_A_CHOICE[kind]
             ):
                 kept.append(choice)
-        if not has_enum:
+            else:
+                refused_kinds.add(kind)
+        if not listed:
             return
+        if "integer" in refused_kinds:
+            numbers = self._as_numbers(field, listed)
+            if numbers:
+                kept.append({"enum": numbers})
         extra = self._extra_choices(field)
         if extra and {"type": "string"} not in kept:
             kept.append({"enum": extra})
         self._set_choices(part, kept)
+
+    def _as_numbers(self, field: str, values: Iterable[object]) -> list[int]:
+        """List the choices a setting also takes as numbers instead of text.
+
+        Args:
+            field: The Python name of the setting.
+            values: The choices as text.
+
+        Returns:
+            The whole numbers the setting accepts, in the same order.
+
+        Examples:
+            >>> from datawrapper.charts import ColumnFormat
+            >>> ExactSchema(ColumnFormat)._as_numbers(
+            ...     "number_divisor", ["auto", "3", "-2"]
+            ... )
+            [3, -2]
+        """
+        texts = [str(value) for value in values]
+        numbers = [int(text) for text in texts if text.lstrip("-").isdigit()]
+        return [number for number in numbers if not self.refuses(field, number)]
 
     @classmethod
     def _drop_open_objects(cls, part: object) -> None:
