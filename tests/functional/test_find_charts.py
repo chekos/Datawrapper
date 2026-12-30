@@ -113,6 +113,42 @@ def test_token_comes_from_the_environment(
     assert get.call_args.args[0]._access_token == "from-environment"
 
 
+def test_empty_search_is_left_out_but_zero_ids_are_sent(get: MagicMock) -> None:
+    """Empty text is no filter, while an ID of 0 is still one."""
+    get.return_value = page(total=0)
+
+    find_charts("", folder_id=0, author_id=0, team_id="", published=None)
+
+    assert queries(get) == [
+        {
+            "folderId": 0,
+            "authorId": 0,
+            "teamId": "",
+            "order": "DESC",
+            "orderBy": "createdAt",
+            "limit": 100,
+            "offset": 0,
+        }
+    ]
+
+
+def test_without_a_total_a_full_page_is_followed(get: MagicMock) -> None:
+    """A full page may not be the last, even with no next link."""
+    full = [str(number) for number in range(500)]
+    get.side_effect = [page(*full), page("last")]
+
+    assert ids(find_charts(limit=None)) == [*full, "last"]
+    assert [q["offset"] for q in queries(get)] == [0, 500]
+
+
+def test_broken_result_is_numbered_across_pages(get: MagicMock) -> None:
+    """The number in the message counts the results of earlier pages."""
+    get.side_effect = [page("a", "b", total=4), {"list": [{"id": "c"}, {}], "total": 4}]
+
+    with pytest.raises(ValueError, match="Search result number 4 has no id"):
+        find_charts(limit=None)
+
+
 def test_fetches_pages_until_the_total(get: MagicMock) -> None:
     """The next page starts after the charts already received."""
     get.side_effect = [page("a", "b", total=3), page("c", total=3)]

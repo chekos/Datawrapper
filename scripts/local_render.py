@@ -270,54 +270,16 @@ class CaseFile:
             >>> CaseFile.from_path(p).cases
             {'x': {}}
         """
-        try:
-            raw = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as exc:
-            raise RenderError(f"Could not read {path}: {exc}") from None
-        if not isinstance(raw, dict) or not raw.get("chart_type"):
-            raise RenderError("The case file needs a 'chart_type'.")
+        raw = cls._read_json(path)
+        csv = ""
         markers = None
         if raw["chart_type"] == LOCATOR_MAP:
-            csv = ""
             markers = cls._read_markers(raw, path.parent)
-        elif "csv" in raw:
-            csv = str(raw["csv"])
-        elif "csv_path" in raw:
-            csv_file = path.parent / str(raw["csv_path"])
-            try:
-                csv = csv_file.read_text()
-            except OSError as exc:
-                raise RenderError(f"Could not read {csv_file}: {exc}") from None
         else:
-            raise RenderError("The case file needs 'csv' or 'csv_path'.")
-        baseline = raw.get("baseline") or {}
-        cases = raw.get("cases") or {}
-        if not isinstance(cases, dict) or not cases:
-            raise RenderError("The case file needs at least one entry in 'cases'.")
-        if not isinstance(baseline, dict) or not all(
-            isinstance(settings, dict) for settings in cases.values()
-        ):
-            raise RenderError("'baseline' and every case must be a JSON object.")
-        if "baseline" in cases:
-            raise RenderError("A case cannot be named 'baseline'.")
-        compare_with = raw.get("compare_with") or {}
-        if not isinstance(compare_with, dict):
-            raise RenderError("'compare_with' must be a JSON object.")
-        for name, other in compare_with.items():
-            if not isinstance(other, str):
-                raise RenderError(f"'compare_with' for {name} must be a case name.")
-            if name not in cases or (other != "baseline" and other not in cases):
-                raise RenderError(
-                    f"'compare_with' names a case that does not exist: {name} -> {other}"
-                )
-        axes = raw.get("axes") or {}
-        column_format = raw.get("column_format") or {}
-        if not isinstance(axes, dict):
-            raise RenderError("'axes' must be a JSON object.")
-        if not isinstance(column_format, dict) or not all(
-            isinstance(entry, dict) for entry in column_format.values()
-        ):
-            raise RenderError("'column_format' must be a JSON object of objects.")
+            csv = cls._read_csv(raw, path.parent)
+        baseline, cases = cls._read_cases(raw)
+        compare_with = cls._read_compare_with(raw, cases)
+        axes, column_format = cls._read_columns(raw)
         return cls(
             str(raw["chart_type"]),
             csv,
@@ -329,6 +291,150 @@ class CaseFile:
             markers,
             cls._read_case_markers(raw, cases),
         )
+
+    @staticmethod
+    def _read_json(path: Path) -> Settings:
+        """Read a case file's contents, which must name a chart type.
+
+        Args:
+            path: The JSON file.
+
+        Returns:
+            The file's contents.
+
+        Raises:
+            RenderError: If the file is unreadable or names no chart type.
+
+        Example:
+            >>> import tempfile
+            >>> p = Path(tempfile.mkdtemp()) / "c.json"
+            >>> _ = p.write_text('{"chart_type": "tables"}')
+            >>> CaseFile._read_json(p)
+            {'chart_type': 'tables'}
+        """
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise RenderError(f"Could not read {path}: {exc}") from None
+        if not isinstance(raw, dict) or not raw.get("chart_type"):
+            raise RenderError("The case file needs a 'chart_type'.")
+        return cast("Settings", raw)
+
+    @staticmethod
+    def _read_csv(raw: Settings, folder: Path) -> str:
+        """Read a case file's table, given as text or as a file.
+
+        Args:
+            raw: The case file's contents.
+            folder: The folder the case file is in.
+
+        Returns:
+            The data as CSV text.
+
+        Raises:
+            RenderError: If there is no data or its file is unreadable.
+
+        Example:
+            >>> CaseFile._read_csv({"csv": "a,b"}, Path("."))
+            'a,b'
+        """
+        if "csv" in raw:
+            return str(raw["csv"])
+        if "csv_path" not in raw:
+            raise RenderError("The case file needs 'csv' or 'csv_path'.")
+        csv_file = folder / str(raw["csv_path"])
+        try:
+            return csv_file.read_text()
+        except OSError as exc:
+            raise RenderError(f"Could not read {csv_file}: {exc}") from None
+
+    @staticmethod
+    def _read_cases(raw: Settings) -> tuple[Settings, dict[str, Settings]]:
+        """Read the starting settings and the cases.
+
+        Args:
+            raw: The case file's contents.
+
+        Returns:
+            The baseline, and case name to its settings.
+
+        Raises:
+            RenderError: If there are no cases, a set of settings is not an
+                object, or a case is named ``baseline``.
+
+        Example:
+            >>> CaseFile._read_cases({"cases": {"one": {}}})
+            ({}, {'one': {}})
+        """
+        baseline = raw.get("baseline") or {}
+        cases = raw.get("cases") or {}
+        if not isinstance(cases, dict) or not cases:
+            raise RenderError("The case file needs at least one entry in 'cases'.")
+        if not isinstance(baseline, dict) or not all(
+            isinstance(settings, dict) for settings in cases.values()
+        ):
+            raise RenderError("'baseline' and every case must be a JSON object.")
+        if "baseline" in cases:
+            raise RenderError("A case cannot be named 'baseline'.")
+        return cast("Settings", baseline), cast("dict[str, Settings]", cases)
+
+    @staticmethod
+    def _read_compare_with(raw: Settings, cases: dict[str, Settings]) -> dict[str, str]:
+        """Read which cases are compared with a case other than the baseline.
+
+        Args:
+            raw: The case file's contents.
+            cases: The case file's cases.
+
+        Returns:
+            Case name to the name of the case it is compared with.
+
+        Raises:
+            RenderError: If it is not an object or names a case that does not
+                exist.
+
+        Example:
+            >>> CaseFile._read_compare_with({}, {})
+            {}
+        """
+        compare_with = raw.get("compare_with") or {}
+        if not isinstance(compare_with, dict):
+            raise RenderError("'compare_with' must be a JSON object.")
+        for name, other in compare_with.items():
+            if not isinstance(other, str):
+                raise RenderError(f"'compare_with' for {name} must be a case name.")
+            if name not in cases or (other != "baseline" and other not in cases):
+                raise RenderError(
+                    f"'compare_with' names a case that does not exist: {name} -> {other}"
+                )
+        return cast("dict[str, str]", compare_with)
+
+    @staticmethod
+    def _read_columns(raw: Settings) -> tuple[Settings, Settings]:
+        """Read what the data columns are used for and how they are formatted.
+
+        Args:
+            raw: The case file's contents.
+
+        Returns:
+            The ``axes``, and column name to its format.
+
+        Raises:
+            RenderError: If either is not the right kind of object.
+
+        Example:
+            >>> CaseFile._read_columns({"axes": {"keys": "State"}})
+            ({'keys': 'State'}, {})
+        """
+        axes = raw.get("axes") or {}
+        column_format = raw.get("column_format") or {}
+        if not isinstance(axes, dict):
+            raise RenderError("'axes' must be a JSON object.")
+        if not isinstance(column_format, dict) or not all(
+            isinstance(entry, dict) for entry in column_format.values()
+        ):
+            raise RenderError("'column_format' must be a JSON object of objects.")
+        return cast("Settings", axes), cast("Settings", column_format)
 
     @staticmethod
     def _read_markers(raw: Settings, folder: Path) -> list[object]:

@@ -5,11 +5,13 @@ from __future__ import annotations
 import os
 import re
 import warnings
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal, cast, get_args
 
 from datawrapper.charts.models.chart_info import ChartInfo
 
 if TYPE_CHECKING:
+    from datawrapper import Datawrapper
     from datawrapper.charts.base import BaseChart
 
 ChartOrderField = Literal[
@@ -139,6 +141,268 @@ def restore_chart(chart_id: str, access_token: str | None = None) -> BaseChart:
     return get_chart(chart_id, access_token=access_token)
 
 
+@dataclass(frozen=True)
+class _ChartSearch:
+    """One search for charts, and the fetching of its pages.
+
+    The fields are the arguments of :func:`find_charts`, which describes them.
+
+    Args:
+        search: Text to look for.
+        folder_id: Only charts in this folder.
+        team_id: Only charts that belong to this team.
+        workspace: Only charts in the workspace with this short name.
+        author_id: Only charts made by this user, or ``"me"``.
+        published: ``True`` for only published charts, ``False`` for only
+            unpublished ones, ``None`` for both.
+        deleted: ``True`` to list the charts in the trash instead.
+        order_by: The field to sort by.
+        order: ``"DESC"`` or ``"ASC"``.
+        limit: The most charts to return. ``None`` for every match.
+
+    Raises:
+        ValueError: If ``limit`` is below 1 or ``order_by`` is not a field that
+            can be sorted by.
+
+    Examples:
+        >>> search = _ChartSearch(  # doctest: +SKIP
+        ...     "election", None, None, None, None, None, False, "title", "ASC", 10
+        ... )
+        >>> charts = search.run(Datawrapper())  # doctest: +SKIP
+    """
+
+    search: str | None
+    folder_id: int | None
+    team_id: str | None
+    workspace: str | None
+    author_id: int | Literal["me"] | None
+    published: bool | None
+    deleted: bool
+    order_by: ChartOrderField | str
+    order: Literal["ASC", "DESC"]
+    limit: int | None
+
+    def __post_init__(self) -> None:
+        """Refuse a search that makes no sense, before anything is sent.
+
+        Args:
+            None.
+
+        Returns:
+            Nothing.
+
+        Raises:
+            ValueError: If ``limit`` is below 1 or ``order_by`` is not a field
+                that can be sorted by.
+
+        Examples:
+            >>> _ChartSearch(  # doctest: +SKIP
+            ...     None, None, None, None, None, None, False, "title", "ASC", 0
+            ... )
+            Traceback (most recent call last):
+            ...
+            ValueError: limit must be 1 or more, or None for every chart: 0
+        """
+        if self.limit is not None and self.limit < 1:
+            raise ValueError(
+                f"limit must be 1 or more, or None for every chart: {self.limit}"
+            )
+        fields = get_args(ChartOrderField)
+        if self.order_by not in fields and not _CUSTOM_ORDER_FIELD.fullmatch(
+            self.order_by
+        ):
+            raise ValueError(
+                f"Cannot sort charts by {self.order_by!r}. Use one of "
+                f"{', '.join(fields)}, or custom_<name>."
+            )
+
+    @property
+    def only_unpublished(self) -> bool:
+        """Say whether published charts have to be left out of the answers.
+
+        Args:
+            None.
+
+        Returns:
+            True if only unpublished charts were asked for.
+
+        Examples:
+            >>> search.only_unpublished  # doctest: +SKIP
+            False
+        """
+        return self.published is False
+
+    @property
+    def page_size(self) -> int:
+        """Give the number of charts to ask for at a time.
+
+        Args:
+            None.
+
+        Returns:
+            The limit, up to the most Datawrapper gives in one answer. Always
+            that most for unpublished charts, as a page can hold few of them.
+
+        Examples:
+            >>> search.page_size  # doctest: +SKIP
+            10
+        """
+        if self.limit is None or self.only_unpublished:
+            return _MAX_PAGE_SIZE
+        return min(self.limit, _MAX_PAGE_SIZE)
+
+    def query(self) -> dict[str, str | int]:
+        """Give the query parameters that every page is asked for with.
+
+        Args:
+            None.
+
+        Returns:
+            Datawrapper's parameters. Filters left out are not included.
+
+        Examples:
+            >>> search.query()["orderBy"]  # doctest: +SKIP
+            'title'
+        """
+        filters = {
+            "search": self.search if self.search != "" else None,
+            "folderId": self.folder_id,
+            "teamId": self.team_id,
+            "workspace": self.workspace,
+            "authorId": self.author_id,
+            # "false" is not sent: Datawrapper ignores it and lists every chart.
+            "published": "true" if bool(self.published) else None,
+            "deleted": "true" if self.deleted else None,
+        }
+        return {
+            "order": self.order,
+            "orderBy": self.order_by,
+            "limit": self.page_size,
+            **{name: value for name, value in filters.items() if value is not None},
+        }
+
+    def run(self, client: Datawrapper) -> list[ChartInfo]:
+        """Fetch pages until there are enough charts or no more.
+
+        Args:
+            client: The client to ask Datawrapper with.
+
+        Returns:
+            The matching charts, each once, no more than ``limit``.
+
+        Raises:
+            ValueError: If Datawrapper answers with something that is not a list
+                of charts.
+            FailedRequestError: If the API request fails.
+
+        Examples:
+            >>> charts = search.run(Datawrapper())  # doctest: +SKIP
+        """
+        seen: set[str] = set()
+        found: list[ChartInfo] = []
+        offset = 0
+        while True:
+            response, page = self._fetch_page(client, offset)
+            new = self._read_new_charts(page, offset, seen)
+            found.extend(
+                info
+                for info in new
+                if not (self.only_unpublished and info.is_published)
+            )
+            offset += len(page)
+
+            # A page with nothing new, empty ones included, means going on is no use.
+            if not new or (self.limit is not None and len(found) >= self.limit):
+                break
+            if self._is_last_page(response, len(page), offset):
+                break
+        return found[: self.limit]
+
+    def _fetch_page(
+        self, client: Datawrapper, offset: int
+    ) -> tuple[dict[str, object], list[object]]:
+        """Ask Datawrapper for one page of results.
+
+        Args:
+            client: The client to ask Datawrapper with.
+            offset: How many results came before this page.
+
+        Returns:
+            The whole answer, and the list of results in it.
+
+        Raises:
+            ValueError: If the answer holds no list of charts.
+            FailedRequestError: If the API request fails.
+
+        Examples:
+            >>> response, page = search._fetch_page(Datawrapper(), 0)  # doctest: +SKIP
+        """
+        response = client.get(
+            client._CHARTS_URL,
+            params={**self.query(), "offset": offset},
+            timeout=_SEARCH_TIMEOUT,
+        )
+        page = response.get("list") if isinstance(response, dict) else None
+        if not isinstance(response, dict) or not isinstance(page, list):
+            raise ValueError("Datawrapper did not answer with a list of charts.")
+        return cast("dict[str, object]", response), cast("list[object]", page)
+
+    @staticmethod
+    def _read_new_charts(
+        page: list[object], offset: int, seen: set[str]
+    ) -> list[ChartInfo]:
+        """Read the charts on a page that no earlier result has listed.
+
+        Args:
+            page: The results on the page.
+            offset: How many results came before this page.
+            seen: The IDs of the charts listed so far. New ones are added.
+
+        Returns:
+            The new charts, in the order given.
+
+        Raises:
+            ValueError: If a result has no ID.
+
+        Examples:
+            >>> page = [{"id": "a"}, {"id": "a"}]  # doctest: +SKIP
+            >>> len(_ChartSearch._read_new_charts(page, 0, set()))  # doctest: +SKIP
+            1
+        """
+        new: list[ChartInfo] = []
+        for number, item in enumerate(page, start=offset + 1):
+            if not isinstance(item, dict) or not item.get("id"):
+                raise ValueError(f"Search result number {number} has no id.")
+            info = ChartInfo.from_api(item)
+            if info.chart_id not in seen:
+                seen.add(info.chart_id)
+                new.append(info)
+        return new
+
+    def _is_last_page(
+        self, response: dict[str, object], page_length: int, offset: int
+    ) -> bool:
+        """Say whether Datawrapper has no results after this page.
+
+        Args:
+            response: The whole answer holding the page.
+            page_length: The number of results on the page.
+            offset: How many results have come so far, this page included.
+
+        Returns:
+            True if the total has been reached or, when no total is given, the
+            page is short and has no link to a next one.
+
+        Examples:
+            >>> search._is_last_page({"total": 3}, 1, 3)  # doctest: +SKIP
+            True
+        """
+        total = response.get("total")
+        if isinstance(total, int):
+            return offset >= total
+        return page_length < self.page_size and not response.get("next")
+
+
 def find_charts(
     search: str | None = None,
     *,
@@ -197,78 +461,17 @@ def find_charts(
     # Import here to avoid circular imports
     from datawrapper import Datawrapper
 
-    if limit is not None and limit < 1:
-        raise ValueError(f"limit must be 1 or more, or None for every chart: {limit}")
-    if order_by not in get_args(ChartOrderField) and not _CUSTOM_ORDER_FIELD.fullmatch(
-        order_by
-    ):
-        raise ValueError(
-            f"Cannot sort charts by {order_by!r}. Use one of "
-            f"{', '.join(get_args(ChartOrderField))}, or custom_<name>."
-        )
-    # Unpublished charts are picked out here, so a page can hold few of them.
-    only_unpublished = published is False
-    page_size = _MAX_PAGE_SIZE
-    if limit is not None and not only_unpublished:
-        page_size = min(limit, _MAX_PAGE_SIZE)
-    params: dict[str, str | int] = {
-        "order": order,
-        "orderBy": order_by,
-        "limit": page_size,
-    }
-    if search not in (None, ""):
-        params["search"] = search
-    if folder_id is not None:
-        params["folderId"] = folder_id
-    if team_id is not None:
-        params["teamId"] = team_id
-    if workspace is not None:
-        params["workspace"] = workspace
-    if author_id is not None:
-        params["authorId"] = author_id
-    if bool(published):
-        # "false" is not sent: Datawrapper ignores it and lists every chart.
-        params["published"] = "true"
-    if deleted:
-        params["deleted"] = "true"
-
+    chart_search = _ChartSearch(
+        search=search,
+        folder_id=folder_id,
+        team_id=team_id,
+        workspace=workspace,
+        author_id=author_id,
+        published=published,
+        deleted=deleted,
+        order_by=order_by,
+        order=order,
+        limit=limit,
+    )
     access_token = access_token or os.getenv("DATAWRAPPER_ACCESS_TOKEN") or None
-    dw = Datawrapper(access_token=access_token)
-    seen: set[str] = set()
-    found: list[ChartInfo] = []
-    offset = 0
-    while True:
-        response = dw.get(
-            dw._CHARTS_URL,
-            params={**params, "offset": offset},
-            timeout=_SEARCH_TIMEOUT,
-        )
-        page = response.get("list") if isinstance(response, dict) else None
-        if not isinstance(response, dict) or not isinstance(page, list):
-            raise ValueError("Datawrapper did not answer with a list of charts.")
-
-        count_before = len(seen)
-        for position, item in enumerate(page, start=offset):
-            if not isinstance(item, dict) or not item.get("id"):
-                raise ValueError(f"Search result number {position + 1} has no id.")
-            info = ChartInfo.from_api(item)
-            if info.chart_id in seen:
-                continue
-            seen.add(info.chart_id)
-            if not (only_unpublished and info.is_published):
-                found.append(info)
-        offset += len(page)
-
-        # A page with nothing new, empty ones included, means going on is no use.
-        if len(seen) == count_before:
-            break
-        if limit is not None and len(found) >= limit:
-            break
-        total = response.get("total")
-        if isinstance(total, int):
-            if offset >= total:
-                break
-        elif len(page) < page_size and not response.get("next"):
-            break
-
-    return found[:limit]
+    return chart_search.run(Datawrapper(access_token=access_token))
