@@ -359,6 +359,12 @@
     "fingerprint": "72f1-e7f8-62e9",
     "out_of_date": false
   },
+  "locator/helsinki-with-kids": {
+    "id": "0HimV",
+    "version": 1,
+    "fingerprint": "8cb0-75f1-65ea",
+    "out_of_date": false
+  },
   "locator/hong-kong-money": {
     "id": "VGwDO",
     "version": 3,
