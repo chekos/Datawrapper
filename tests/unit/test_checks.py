@@ -271,3 +271,14 @@ def test_grouped_multiple_line_data_names_its_panels():
 
     chart.panels = [dw.MultipleColumnPanel(column="Snow", title="Snow")]
     assert [problem.setting for problem in chart.check()] == ["panels[0].column"]
+
+
+def test_panel_names_only_count_for_panel_settings():
+    """A panel name is not a series, so it is still a mistake as a sort column."""
+    import datawrapper as dw
+
+    data = [{"Year": 2020, "Panel": "Rain", "Rome": 3}]
+    chart = dw.MultipleLineChart(
+        title="Weather", data=data, sort=True, sort_column="Rain"
+    )
+    assert [problem.setting for problem in chart.check()] == ["sort_column"]

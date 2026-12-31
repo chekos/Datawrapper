@@ -471,7 +471,7 @@ class ChartChecker:
             ['City', 'Trips']
         """
         columns = self.table.columns if self.table else []
-        return [*columns, *self._panel_names(), *self.chart._computed_names()]
+        return [*columns, *self.chart._computed_names()]
 
     def _panel_names(self) -> list[str]:
         """List the panels that grouped data makes.
@@ -719,8 +719,14 @@ class ChartChecker:
             elif setting.path == "lines" and isinstance(setting.value, dict):
                 names = list(setting.value)
             texts = [ChartTable.plain(name) for name in names if isinstance(name, str)]
+            # Only a note's plot and a panel's column may name a panel of grouped data.
+            panels = (
+                self._panel_names()
+                if setting.name == "plot" or setting.path.endswith("].column")
+                else []
+            )
             for name in filter(None, texts):
-                if name in columns or name in self.NO_COLUMN:
+                if name in columns or name in panels or name in self.NO_COLUMN:
                     continue
                 if self._is_left_over(name, set(columns), before):
                     continue
