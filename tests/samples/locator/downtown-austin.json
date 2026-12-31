@@ -1,0 +1,225 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "Downtown Austin has grown a lot taller in the past decade, with most of its high-rises built since 2015. Next up is I-35: between 2027 and 2033, the freeway’s upper decks will be torn down and its lanes lowered below street level, which should make it easier to get between downtown and East Austin.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [
+                {
+                  "id": "zPqNNAMFC3",
+                  "icon": {
+                    "id": "circle-small",
+                    "path": "M800 350C800 270.44 768.39 194.13 712.13 137.87 655.87 81.61 579.56 50 500 50 420.44 50 344.13 81.61 287.87 137.87 231.61 194.13 200 270.44 200 350 200 429.56 231.61 505.87 287.87 562.13 344.13 618.39 420.44 650 500 650 579.56 650 655.87 618.39 712.13 562.13 768.39 505.87 800 429.56 800 350Z",
+                    "text": {
+                      "enabled": false
+                    },
+                    "scale": 1.1,
+                    "width": 1000,
+                    "height": 700,
+                    "enabled": true,
+                    "outline": "",
+                    "horiz-adv-x": 1000,
+                    "keepTrueStrokeSize": true
+                  },
+                  "text": "High-rises finished before 2015",
+                  "type": "point",
+                  "stroke": "none",
+                  "iconText": "",
+                  "highlight": false,
+                  "fillOpacity": 1,
+                  "markerColor": "#58c9f7",
+                  "markerPattern": false,
+                  "strokeOpacity": 1,
+                  "disabledStyles": [],
+                  "backgroundColor": "none"
+                },
+                {
+                  "id": "MWAO4eU5Na",
+                  "icon": {
+                    "id": "circle-small",
+                    "path": "M800 350C800 270.44 768.39 194.13 712.13 137.87 655.87 81.61 579.56 50 500 50 420.44 50 344.13 81.61 287.87 137.87 231.61 194.13 200 270.44 200 350 200 429.56 231.61 505.87 287.87 562.13 344.13 618.39 420.44 650 500 650 579.56 650 655.87 618.39 712.13 562.13 768.39 505.87 800 429.56 800 350Z",
+                    "text": {
+                      "enabled": false
+                    },
+                    "scale": 1.1,
+                    "width": 1000,
+                    "height": 700,
+                    "enabled": true,
+                    "outline": "",
+                    "horiz-adv-x": 1000,
+                    "keepTrueStrokeSize": true
+                  },
+                  "text": "... after 2015",
+                  "type": "point",
+                  "stroke": "none",
+                  "iconText": "",
+                  "highlight": false,
+                  "fillOpacity": 1,
+                  "markerColor": "#15607a",
+                  "markerPattern": false,
+                  "strokeOpacity": 1,
+                  "disabledStyles": [],
+                  "backgroundColor": "none"
+                }
+              ],
+              "style": "list",
+              "title": "",
+              "enabled": true,
+              "position": "top",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  -97.7389162127,
+                  30.2769948423
+                ],
+                "left": [
+                  -97.7484093982,
+                  30.265065596
+                ],
+                "right": [
+                  -97.7294230272,
+                  30.265065596
+                ],
+                "bottom": [
+                  -97.7389162127,
+                  30.2531349002
+                ]
+              },
+              "zoom": 14.4395638031,
+              "pitch": 0,
+              "center": [
+                -97.7389162127,
+                30.265065596
+              ],
+              "height": 145.5,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 0
+            },
+            "scale": true,
+            "style": "dw-light",
+            "locked": true,
+            "compass": true,
+            "miniMap": {
+              "opt": "boundary",
+              "size": 165,
+              "label": "Texas",
+              "bounds": {
+                "bbox": [
+                  -106.645846,
+                  25.83706,
+                  -93.507822,
+                  36.500453
+                ],
+                "name": "Texas",
+                "type": "administrative",
+                "label": "Texas",
+                "level": 1,
+                "osm_id": 114690,
+                "name_en": "Texas",
+                "children": "[-1839608,-1812339,-1840971,-1828408,-1827112,-1810722,-1657497,-1837755,-1810772,-1651195,-1837663,-1827102,-1828415,-1836995,-92026,-91933,-1812315,-1836992,-1827725,-1560527,-1837743,-1814604,-1810734,-1828383,-1836916,-1837746,-1836962,-92017,-1828434,-1827117,-1828370,-1839374,-1809554,-1839456,-1810728,-1560412,-1839605,-1810738,-1836929,-1810964,-1814809,-1827118,-1837688,-1810726,-1837771,-91911,-1836937,-1827090,-1837616,-1836994,-1810951,-1814616,-1814671,-1810970,-1812642,-1807484,-1837698,-1812314,-1828438,-1809595,-1839215,-1837621,-1810972,-1827039,-1810723,-1828302,-1827116,-2528879,-1827026,-1812640,-1837703,-1836934,-1837639,-1634509,-1837665,-1812360,-1810793,-1810980,-1560525,-1839286,-1839052,-1657498,-1812313,-1560526,-1811571,-1827125,-1814797,-1828427,-1828445,-1809555,-1634544,-1839481,-1839087,-92024,-1810778,-1810735,-1836993,-1807497,-1810957,-1841176,-1560395,-1839478,-1809481,-1812574,-91858,-1809527,-1839045,-1828367,-1837633,-1810966,-1836990,-1839264,-1840945,-1812349,-1812578,-1839021,-1809487,-1814807,-1836930,-1837671,-1840994,-1812647,-1841074,-1828288,-1828392,-1837632,-1812423,-1828430,-1839031,-92032,-1828381,-1811588,-1827126,-1827085,-1810978,-1827036,-1828394,-1810979,-1827176,-1634428,-1810775,-1836955,-1837669,-1837662,-1839082,-1560411,-1837736,-1807513,-1828421,-1836914,-1812661,-1810969,-1811566,-1839085,-1839474,-1812344,-1827124,-1837779,-1827037,-1827119,-1837637,-1828306,-1651194,-1827089,-2528880,-1837641,-1836941,-1812357,-1836981,-1560394,-1809485,-1839302,-1810930,-1840913,-1837710,-1840992,-1812359,-1828400,-1807507,-1809529,-1841069,-1836932,-1827489,-1836989,-1810727,-1814607,-1841042,-1809534,-1812650,-1839269,-1810715,-1814798,-1827065,-1827726,-1812659,-1828412,-1809517,-1837739,-1837699,-1827095,-1839592,-1840938,-1840939,-1841056,-1828404,-1836915,-1814812,-1812316,-1827100,-1840928,-1807489,-1839521,-1836991,-1828256,-1827114,-1814806,-1811592,-1814813,-1810731,-1837628,-1827096,-1814620,-1811550,-1827101,-1839294,-1814811,-91939,-1840980,-1841036,-1839469,-1814672,-1827044,-1814625,-1839271,-1828436,-1840983,-1561035,-1814605,-1837751,-1827177,-1837773,-1809556,-1827111,-1827019,-1828376,-1836997,-1656651,-1814606,-1836982,-1839272,-1811540,-1827113,-1827178,-1827049,-3488484,-3488539,-3488555,-3490787,-115286,-3496792,-113314,-2984967,-6584694,-113542,-114691,-6587582,-13831424,-6586769,-113629,-113561,-115241,-6402220,-6406329,-115305,-6580442,-115393,-8473033,-5432268,-114496,-253988,-6571625,-6603584,-6595887,-6571629,-8056963,-8473223,-6603589,-6586548,-113990,-13704859,-113603,-114435,-5748830,-115274,-1560522,-6579857,-6603601,-6571639,-6584707,-114449,-114452,-8059508,-8484767,-6579922,-113235,-115103,-2688911,-5195355,-5195354,-8464417,-6586787,-8367283,-114555,-6586498,-113276,-9228286,-6586500,-6603633,-6571654,-8476267,-113925,-113946,-6578217,-2374903,-113941,-114550,-113808,-113528,-6586505,-6586797,-113600,-115294,-113334,-6586520,-6603653,-8476379,-2336480,-6586801,-6603657,-114460,-114546,-6603659,-6587496,-6575893,-113914,-6587501,-6580401,-6603668,-6577487,-114871,-115318,-113954,-113966,-6579689,-6587516,-113470,-113329,-2165822,-1560505,-2165823,-115445,-4872254,-114885,-253848,-6571686,-6603679,-6586825,-4850810,-6571690,-6571691,-6603688,-113319,-6584730,-114466,-115369,-6603693,-114900,-113638,-114605,-6603700,-113963,-9239290,-5180530,-14225467,-14225465,-14225457,-14225106,-14225466,-14225468]",
+                "localname": "",
+                "parent_id": 148838,
+                "admin_level": 4
+              },
+              "enabled": true,
+              "offsetX": 8,
+              "offsetY": 8,
+              "position": "bottom-right"
+            },
+            "mapLabel": false,
+            "scaleUnit": "metric",
+            "projection": "mercator",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": false,
+              "water": true,
+              "building": false,
+              "glaciers": false,
+              "mountains": false,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": true
+            },
+            "defaultMapSize": 550,
+            "highlightRegion": false
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 600,
+            "embed-height": 1027,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"Downtown Austin is growing up\" aria-label=\"Locator map\" id=\"datawrapper-chart-4COzI\" src=\"https://datawrapper.dwcdn.net/4COzI/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"1027\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"Downtown Austin is growing up\" aria-label=\"Locator map\" id=\"datawrapper-chart-4COzI\" src=\"https://datawrapper.dwcdn.net/4COzI/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"600\" height=\"1027\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:1027px\" id=\"datawrapper-vis-4COzI\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/4COzI/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-4COzI\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/4COzI/full.png\" alt=\"Downtown Austin is growing up (Locator map)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "larger-font": false
+          }
+        },
+        "title": "Downtown Austin is growing up",
+        "publicId": "4COzI",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "4COzI",
+        "type": "locator-map",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-11-04T18:00:46.000Z",
+        "lastModifiedAt": "2026-11-04T18:03:09.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}

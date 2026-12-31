@@ -75,6 +75,39 @@ def _read_string_or_false(reader: SettingsReader, key: str) -> str | bool | None
     return reader.get_str(key)
 
 
+class MarkerIconText(MarkerPart):
+    """The text Datawrapper draws on top of an icon, saved as ``icon.text``.
+
+    Examples:
+        >>> MarkerIconText(enabled=True, color="#ffffff").to_json()
+        {'enabled': True, 'color': '#ffffff'}
+    """
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "enabled": setting(read_flag, "enabled"),
+        "color": setting(read_text, "color"),
+        "max_scale": setting(read_json, "maxScale"),
+        "offset": setting(read_json, "offset"),
+    }
+
+    #: Whether the icon carries text
+    enabled: bool | None = Field(
+        default=None, description="Whether the icon carries text"
+    )
+    #: The color of the text
+    color: str | None = Field(default=None, description="The color of the text")
+    #: The largest share of the icon the text may fill, as ``width`` and ``height``
+    max_scale: JsonValue = Field(
+        default=None,
+        description="The largest share of the icon the text may fill, as width and height",
+    )
+    #: How far the text is moved from the middle of the icon, as ``x`` and ``y``
+    offset: JsonValue = Field(
+        default=None,
+        description="How far the text is moved from the middle of the icon, as x and y",
+    )
+
+
 class MarkerIcon(MarkerPart):
     """The shape drawn for a point.
 
@@ -98,7 +131,7 @@ class MarkerIcon(MarkerPart):
 
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
         "id": setting(read_text, "id"),
-        "path": setting(read_text, "path"),
+        "path": setting(read_json, "path"),
         "width": setting(read_amount, "width"),
         "height": setting(read_amount, "height"),
         "horiz_adv_x": setting(read_amount, "horiz-adv-x"),
@@ -106,6 +139,13 @@ class MarkerIcon(MarkerPart):
         "outline": setting(read_scalar, "outline"),
         "enabled": setting(read_flag, "enabled"),
         "old_empty_icon_dimensions": setting(read_json, "oldEmptyIconDimensions"),
+        "default_colors": setting(read_json, "defaultColors"),
+        "use_default_colors": setting(read_flag, "useDefaultColors"),
+        "keep_true_stroke_size": setting(read_flag, "keepTrueStrokeSize"),
+    }
+
+    _PARTS: ClassVar[dict[str, tuple[type[MarkerPart], str]]] = {
+        "text": (MarkerIconText, "text"),
     }
 
     #: The icon's name
@@ -114,7 +154,14 @@ class MarkerIcon(MarkerPart):
         description="The icon's name: circle, square, triangle-up, triangle-down, diamond, pin, or your own name for a custom path",
     )
     #: The shape, as an SVG path
-    path: str | None = Field(default=None, description="The shape, as an SVG path")
+    path: str | list[JsonObject] | None = Field(
+        default=None,
+        description=(
+            "The shape, as an SVG path. An icon with several parts, or in several "
+            "colors, gives a list of parts instead: each has the SVG path as data, "
+            "a colorIndex into default_colors, an opacity and a fillRule"
+        ),
+    )
     #: The width of the shape
     width: float | None = Field(
         default=None, ge=0, description="The width of the shape"
@@ -143,6 +190,25 @@ class MarkerIcon(MarkerPart):
     #: The size an older editor kept for a turned off icon
     old_empty_icon_dimensions: JsonValue = Field(
         default=None, description="The size an older editor kept for a turned off icon"
+    )
+    #: The colors the icon's own artwork is drawn in, such as ``["#000000"]``
+    default_colors: JsonValue = Field(
+        default=None,
+        description="The colors the icon's own artwork is drawn in, as a list of hex colors",
+    )
+    #: Whether the icon is drawn in its own colors instead of the marker's color
+    use_default_colors: bool | None = Field(
+        default=None,
+        description="Whether the icon is drawn in its own colors instead of the marker's color",
+    )
+    #: Whether the icon's outline keeps its width when the icon is resized
+    keep_true_stroke_size: bool | None = Field(
+        default=None,
+        description="Whether the icon's outline keeps its width when the icon is resized",
+    )
+    #: Text drawn on top of the icon
+    text: MarkerIconText | None = Field(
+        default=None, description="Text drawn on top of the icon"
     )
 
     @model_validator(mode="after")
@@ -319,12 +385,74 @@ class IconText(MarkerPart):
 
     _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
         "content": setting(read_text, "content"),
+        "color": setting(read_text, "color"),
     }
 
     #: The text
     content: str | None = Field(
         default=None, description="The words, letter or number to draw"
     )
+    #: The color of the text
+    color: str | None = Field(default=None, description="The color of the text")
+
+
+class MarkerIconBackground(MarkerPart):
+    """The shape behind an icon, such as a colored circle.
+
+    Examples:
+        >>> MarkerIconBackground(
+        ...     enabled=True, style="circle", color="#cbabc8"
+        ... ).to_json()
+        {'enabled': True, 'style': 'circle', 'color': '#cbabc8'}
+    """
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "enabled": setting(read_flag, "enabled"),
+        "style": setting(read_text, "style"),
+        "color": setting(read_text, "color"),
+    }
+
+    #: Whether a shape is drawn behind the icon
+    enabled: bool | None = Field(
+        default=None, description="Whether a shape is drawn behind the icon"
+    )
+    #: The shape: circle or box-rounded
+    style: str | None = Field(
+        default=None, description="The shape behind the icon: circle or box-rounded"
+    )
+    #: The color of the shape
+    color: str | None = Field(default=None, description="The color of the shape")
+
+
+class MarkerIconStroke(MarkerPart):
+    """The outline around an icon.
+
+    Examples:
+        >>> MarkerIconStroke(enabled=True, weight="style1", color="#ffffff").to_json()
+        {'enabled': True, 'weight': 'style1', 'color': '#ffffff'}
+    """
+
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        "enabled": setting(read_flag, "enabled"),
+        "opacity": setting(read_amount, "opacity"),
+        "weight": setting(read_text, "weight"),
+        "color": setting(read_text, "color"),
+    }
+
+    #: Whether the icon has an outline
+    enabled: bool | None = Field(
+        default=None, description="Whether the icon has an outline"
+    )
+    #: How see-through the outline is, from 0 to 1
+    opacity: float | None = Field(
+        default=None, ge=0, le=1, description="How see-through the outline is, 0 to 1"
+    )
+    #: How thick the outline is: style0, style1 and so on
+    weight: str | None = Field(
+        default=None, description="How thick the outline is: style0, style1 and so on"
+    )
+    #: The color of the outline
+    color: str | None = Field(default=None, description="The color of the outline")
 
 
 class MarkerConnectorLine(MarkerPart):
@@ -413,6 +541,8 @@ class PointMarker(DetailedMarker):
         "icon": (MarkerIcon, "icon"),
         "text": (MarkerText, "text"),
         "icon_text": (IconText, "iconText"),
+        "icon_background": (MarkerIconBackground, "iconBackground"),
+        "icon_stroke": (MarkerIconStroke, "iconStroke"),
         "connector_line": (MarkerConnectorLine, "connectorLine"),
     }
 
@@ -490,6 +620,14 @@ class PointMarker(DetailedMarker):
     icon_text: IconText | None = Field(
         default=None,
         description="A letter or number drawn inside the icon, with its own style. The newer form of marker_symbol",
+    )
+    #: The shape drawn behind the icon, such as a colored circle
+    icon_background: MarkerIconBackground | None = Field(
+        default=None, description="The shape drawn behind the icon, such as a circle"
+    )
+    #: The outline around the icon
+    icon_stroke: MarkerIconStroke | None = Field(
+        default=None, description="The outline around the icon"
     )
     #: A line from the point to a label placed away from it
     connector_line: MarkerConnectorLine | None = Field(
@@ -705,6 +843,16 @@ class MarkerGroup(Marker):
 
     KIND: ClassVar[str] = "group"
 
+    _SETTINGS: ClassVar[dict[str, KeptSetting]] = {
+        **Marker._SETTINGS,
+        "group_id": setting(read_text, "groupId"),
+    }
+
+    #: The ``id`` of the MarkerGroup this group is in
+    group_id: str | None = Field(
+        default=None, description="The id of the MarkerGroup this group is in"
+    )
+
 
 def _read_place(value: object) -> Position | None:
     """Read saved coordinates, which may hold numbers as text.
@@ -737,6 +885,9 @@ __all__ = [
     "MarkerConnectorLine",
     "MarkerGroup",
     "MarkerIcon",
+    "MarkerIconBackground",
+    "MarkerIconStroke",
+    "MarkerIconText",
     "MarkerText",
     "PointMarker",
 ]

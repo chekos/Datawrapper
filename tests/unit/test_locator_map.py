@@ -29,8 +29,8 @@ def update(chart: LocatorMap, client: Mock) -> tuple[dict, str | None]:
     return sent["metadata"], sent["data"]
 
 
-def test_there_are_eleven_samples():
-    assert len(SAMPLES) == 11
+def test_there_are_fourteen_samples():
+    assert len(SAMPLES) == 14
     assert CHART_CLASSES["locator-map"] is LocatorMap
 
 
@@ -172,3 +172,76 @@ def test_get_chart_returns_a_locator_map():
     assert isinstance(chart, LocatorMap)
     assert chart.markers == []
     assert chart.serialize_data() is None
+
+
+def test_icon_background_stroke_and_text_round_trip():
+    """The newer icon settings are kept as they were saved."""
+    from datawrapper.charts.models.point_markers import (
+        MarkerIcon,
+        MarkerIconBackground,
+        MarkerIconStroke,
+        MarkerIconText,
+        PointMarker,
+    )
+
+    marker = PointMarker(
+        longitude=24.95,
+        latitude=60.17,
+        icon=MarkerIcon(
+            id="material:church",
+            path="M0 0h10v10z",
+            use_default_colors=False,
+            default_colors=["#000000"],
+            keep_true_stroke_size=True,
+            text=MarkerIconText(enabled=True, color="#ffffff"),
+        ),
+        icon_background=MarkerIconBackground(
+            enabled=True, style="circle", color="#cbabc8"
+        ),
+        icon_stroke=MarkerIconStroke(
+            enabled=True, opacity=0.61, weight="style1", color="#15607a"
+        ),
+    )
+    saved = marker.to_json()
+    assert saved["iconBackground"] == {
+        "enabled": True,
+        "style": "circle",
+        "color": "#cbabc8",
+    }
+    assert saved["iconStroke"] == {
+        "enabled": True,
+        "opacity": 0.61,
+        "weight": "style1",
+        "color": "#15607a",
+    }
+    assert saved["icon"]["text"] == {"enabled": True, "color": "#ffffff"}
+    assert saved["icon"]["defaultColors"] == ["#000000"]
+    assert saved["icon"]["useDefaultColors"] is False
+    assert saved["icon"]["keepTrueStrokeSize"] is True
+    assert PointMarker.read_json(saved).to_json() == saved
+
+
+def test_a_group_can_sit_in_another_group():
+    from datawrapper.charts.models.point_markers import MarkerGroup
+
+    group = MarkerGroup(id="after", title="after 2015", group_id="all")
+    assert group.to_json()["groupId"] == "all"
+
+
+def test_an_icon_can_have_several_colored_parts():
+    """The improved icons save their path as a list of parts, one per color."""
+    from datawrapper.charts.models.point_markers import MarkerIcon
+
+    parts = [
+        {"data": "M0 0h10v10z", "colorIndex": 0, "opacity": 1, "fillRule": "nonzero"},
+        {"data": "M5 5h5v5z", "colorIndex": 1, "opacity": 1, "fillRule": "evenodd"},
+    ]
+    icon = MarkerIcon(
+        id="custom:two-colors",
+        path=parts,
+        default_colors=["#9dacca", "#ffffff"],
+        use_default_colors=True,
+    )
+    saved = icon.to_json()
+    assert saved["path"] == parts
+    assert MarkerIcon.read_json(saved).to_json() == saved

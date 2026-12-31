@@ -1344,6 +1344,68 @@
       }
     },
     {
+      "path": "locator/downtown-austin.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/4COzI/1/",
+      "version": 1,
+      "captured": "2026-12-31",
+      "rows": 79,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 80,
+        "key_settings": []
+      },
+      "markers": {
+        "group": 4,
+        "line": 2,
+        "point": 73
+      }
+    },
+    {
+      "path": "locator/grossglockner-road.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/1L9pV/2/",
+      "version": 2,
+      "captured": "2026-12-31",
+      "rows": 13,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 49,
+        "key_settings": []
+      },
+      "markers": {
+        "line": 1,
+        "point": 12
+      }
+    },
+    {
+      "path": "locator/helsinki-with-kids.json",
+      "type": "locator-map",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/tjXDf/1/",
+      "version": 1,
+      "captured": "2026-12-31",
+      "rows": 16,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 219,
+        "key_settings": []
+      },
+      "markers": {
+        "arrow": 1,
+        "group": 1,
+        "point": 14
+      }
+    },
+    {
       "path": "locator/hong-kong-money.json",
       "type": "locator-map",
       "source": "Datawrapper published example",
