@@ -82,6 +82,14 @@ marker = dw.PointMarker(
   Datawrapper draws the path, not the name, so any other name needs a path.
   `dw.MarkerIcon(enabled=False)` draws only the label, which is how to put free
   text on a map.
+- `icon_background` is a `MarkerIconBackground`, a colored `"circle"` or `"box-rounded"` drawn
+  behind the icon, such as `dw.MarkerIconBackground(enabled=True, style="circle", color="#cbabc8")`.
+- `icon_stroke` is a `MarkerIconStroke`, an outline around the icon with a `color`, an `opacity`
+  and a `weight` of `"style0"`, `"style1"` and so on.
+- On the icon itself, `use_default_colors` draws the icon in its own colors (listed in
+  `default_colors`) instead of the point's `color`, and `text` is a `MarkerIconText` for text
+  drawn on top of the icon.
+- The gallery example "Visiting Helsinki with kids" uses icons on colored circles.
 - `marker_symbol` draws a letter or number inside the icon.
 - `connector_line` is a `MarkerConnectorLine`, a line to a label placed away from its
   point with `offset_x` and `offset_y`.

@@ -649,6 +649,18 @@ For practical workflow guidance, examples, and migration notes, see the
    :members:
    :show-inheritance:
 
+.. autoclass:: datawrapper.MarkerIconBackground
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerIconStroke
+   :members:
+   :show-inheritance:
+
+.. autoclass:: datawrapper.MarkerIconText
+   :members:
+   :show-inheritance:
+
 .. autoclass:: datawrapper.MarkerText
    :members:
    :show-inheritance:

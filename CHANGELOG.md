@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `PointMarker` has `icon_background` and `icon_stroke`, and `MarkerIcon` has `text`, `default_colors`, `use_default_colors` and `keep_true_stroke_size`, so the improved icons of Datawrapper's locator maps keep their circles, outlines and colors. A `MarkerGroup` can sit inside another group with `group_id`. Three new sample maps are tested and one is added to the gallery (#1057).
+
 ### Fixed
 
 - Corrected the default timeout in the `Datawrapper.post` docstring from 15 to 30 seconds.

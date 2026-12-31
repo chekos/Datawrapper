@@ -1,0 +1,167 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "json": true
+          },
+          "describe": {
+            "source-name": "",
+            "source-url": "",
+            "intro": "Austria’s highest paved pass road runs for 48 kilometers from Bruck to Heiligenblut. Two side roads branch off to the Edelweißspitze viewpoint and to Kaiser-Franz-Josefs-Höhe, which looks out over Austria’s highest mountain, the Großglockner.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "key": {
+              "items": [],
+              "style": "grid",
+              "title": "",
+              "enabled": false,
+              "position": "bottom",
+              "columnWidth": 200
+            },
+            "view": {
+              "fit": {
+                "top": [
+                  12.7858540441,
+                  47.3063438613
+                ],
+                "left": [
+                  12.6491522397,
+                  47.1599934242
+                ],
+                "right": [
+                  12.9225558486,
+                  47.1599934242
+                ],
+                "bottom": [
+                  12.7858540441,
+                  47.0132387472
+                ]
+              },
+              "zoom": 10.5915675949,
+              "pitch": 0,
+              "center": [
+                12.7858540441,
+                47.1599934242
+              ],
+              "height": 157.7,
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "bearing": 0
+            },
+            "scale": true,
+            "style": "dw-light",
+            "locked": true,
+            "compass": true,
+            "miniMap": {
+              "opt": "boundary",
+              "size": 198,
+              "label": "&nbsp; &nbsp; &nbsp;Austria",
+              "bounds": {
+                "bbox": [
+                  9.530749,
+                  46.372299,
+                  17.160773,
+                  49.020525
+                ],
+                "name": "Österreich",
+                "type": "administrative",
+                "label": "Austria",
+                "level": 0,
+                "osm_id": 16239,
+                "name_en": "Austria",
+                "children": "[-76909,-52345,-77189,-86539,-35183,-52343,-102303,-109166,-74942,-13553645,-13553643,-13571743,-13558709,-13571397,-2129638,-2121918,-11670440,-2129451,-2174087,-1766290,-14038483,-13743094,-1773407,-11041372,-7794024,-2139316,-7604292]",
+                "localname": "",
+                "admin_level": 2
+              },
+              "enabled": true,
+              "offsetX": 8,
+              "offsetY": 5,
+              "position": "top-left"
+            },
+            "mapLabel": false,
+            "scaleUnit": "metric",
+            "projection": "mercator",
+            "visibility": {
+              "green": true,
+              "roads": true,
+              "urban": true,
+              "water": true,
+              "building": true,
+              "glaciers": true,
+              "mountains": true,
+              "building3d": false,
+              "boundary_state": false,
+              "boundary_country": true
+            },
+            "defaultMapSize": 550,
+            "highlightRegion": false
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 524,
+            "embed-height": 924,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"The Großglockner High Alpine Road in Austria\" aria-label=\"Locator map\" id=\"datawrapper-chart-1L9pV\" src=\"https://datawrapper.dwcdn.net/1L9pV/2/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"924\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"The Großglockner High Alpine Road in Austria\" aria-label=\"Locator map\" id=\"datawrapper-chart-1L9pV\" src=\"https://datawrapper.dwcdn.net/1L9pV/2/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"524\" height=\"924\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:924px\" id=\"datawrapper-vis-1L9pV\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/1L9pV/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-1L9pV\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/1L9pV/full.png\" alt=\"The Großglockner High Alpine Road in Austria (Locator map)\" /></noscript></div>"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "larger-font": false
+          }
+        },
+        "title": "The&nbsp;Großglockner&nbsp;High Alpine Road in Austria",
+        "publicId": "1L9pV",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "1L9pV",
+        "type": "locator-map",
+        "lastEditStep": 5,
+        "publishedAt": "2026-11-04T18:03:08.000Z",
+        "publicVersion": 2,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-11-04T18:00:58.000Z",
+        "lastModifiedAt": "2026-11-04T18:03:08.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": ""
+}
