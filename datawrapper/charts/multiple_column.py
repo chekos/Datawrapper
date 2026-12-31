@@ -92,6 +92,19 @@ class MultipleColumnPanel(KnownSettings):
         description="Whether to show this panel on desktop layouts",
     )
 
+    #: Whether this panel uses its own number format instead of the chart's
+    override_format: bool | None = Field(
+        default=None,
+        alias="overrideFormat",
+        description="Whether this panel uses its own number format instead of the chart's. Needed for append to take effect.",
+    )
+
+    #: Text put after every number in this panel, such as a unit like " mm"
+    append: str | None = Field(
+        default=None,
+        description="Text put after every number in this panel, such as a unit like ' mm'. Only used when override_format is on.",
+    )
+
     def serialize_model(self) -> JsonObject:
         """Serialize the panel to the value stored under its column key.
 

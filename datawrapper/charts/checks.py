@@ -473,6 +473,39 @@ class ChartChecker:
         columns = self.table.columns if self.table else []
         return [*columns, *self.chart._computed_names()]
 
+    def _panel_names(self) -> list[str]:
+        """List the panels that grouped data makes.
+
+        A multiple line chart with the grouped layout names each panel in the
+        second column of the data, so settings such as a note's ``plot`` and a
+        panel's ``column`` may use those names.
+
+        Returns:
+            The panel names, or an empty list when the chart does not read its data
+            that way.
+
+        Examples:
+            >>> import datawrapper as dw
+            >>> data = [{"Year": 1, "Panel": "Rain", "Rome": 3}]
+            >>> chart = dw.MultipleLineChart(title="Weather", data=data)
+            >>> ChartChecker(chart)._panel_names()
+            ['Rain']
+            >>> chart = dw.BarChart(title="Trips", data=data)
+            >>> ChartChecker(chart)._panel_names()
+            []
+        """
+        if (
+            self.table is None
+            or getattr(self.chart, "chart_type", None) != "multiple-lines"
+            or getattr(self.chart, "dataset_type", None) == "wide"
+        ):
+            return []
+        # Datawrapper saves the HTML in a panel name with double quotes, and the data
+        # may spell it with single quotes, so both spellings count.
+        cells = [ChartTable.plain(cell) for cell in self.table.column(1)]
+        names = [name for cell in cells for name in (cell, cell.replace("'", '"'))]
+        return list(dict.fromkeys(names))
+
     @staticmethod
     @cache
     def _listed(file_name: str) -> tuple[str, ...]:
@@ -686,8 +719,14 @@ class ChartChecker:
             elif setting.path == "lines" and isinstance(setting.value, dict):
                 names = list(setting.value)
             texts = [ChartTable.plain(name) for name in names if isinstance(name, str)]
+            # Only a note's plot and a panel's column may name a panel of grouped data.
+            panels = (
+                self._panel_names()
+                if setting.name == "plot" or setting.path.endswith("].column")
+                else []
+            )
             for name in filter(None, texts):
-                if name in columns or name in self.NO_COLUMN:
+                if name in columns or name in panels or name in self.NO_COLUMN:
                     continue
                 if self._is_left_over(name, set(columns), before):
                     continue

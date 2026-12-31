@@ -9,8 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `PointMarker` has `icon_background` and `icon_stroke`, and `MarkerIcon` has `text`, `default_colors`, `use_default_colors` and `keep_true_stroke_size`, so the improved icons of Datawrapper's locator maps keep their circles, outlines and colors. A `MarkerGroup` can sit inside another group with `group_id`. Three new sample maps are tested and one is added to the gallery (#1057).
+- `MultipleColumnPanel` now has `override_format` and `append`, so each panel of a multiple line or multiple column chart can show its own unit, such as "mm" or "°C". Five new sample charts, including Datawrapper's new multiple-series small multiple line charts, are tested and shown in the gallery (#1055).
 
 ### Fixed
+
+- `MultipleLineChart` now keeps `independent_y_scales_extend_to_zero=False` when a saved chart sets it. Before, an explicit false was read back as unset.
 
 - Corrected the default timeout in the `Datawrapper.post` docstring from 15 to 30 seconds.
 

@@ -510,6 +510,15 @@
 "annotate.notes" = "The example builds the same notes with less spacing and styling, and the picture is the same."
 "visualize.color_key.stack" = "The color key is switched off."
 
+["multiple_line/amsterdam-lisbon-climate"]
+"visualize.panels.Berlin*.title" = "Titles for panels left over from when the chart had a column named Berlin. The data has no such panel."
+"visualize.panels.*(mm)</span>.*" = "A panel name that is no longer in the data. The data names it without the (mm)."
+"visualize.panels.*(°C)</span>.*" = "A panel name that is no longer in the data. The data names it without the (°C)."
+
+["multiple_line/renewables-overtake-fossil"]
+"visualize.panels.*| *.title" = "New titles for panel names that are not in the data, which writes a dot in their place. The panels are drawn with their names."
+"visualize.range-annotations[0].position.plot" = "A panel that is not in the data. The range is shown in every panel, so it is drawn the same without it."
+
 ["multiple_line/bike-sales"]
 "visualize.color-category.categoryLabels.*" = "All the lines are named by their panels, so no color key is drawn."
 "visualize.gridRowHeightFixed" = "The panels' height follows their width, so the fixed height is not used."

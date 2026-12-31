@@ -1747,6 +1747,28 @@
       }
     },
     {
+      "path": "multiple_line/amsterdam-lisbon-climate.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/IfpHM/4/",
+      "version": 4,
+      "captured": "2026-12-31",
+      "rows": 48,
+      "exercises": {
+        "text_annotations": 2,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 128,
+        "key_settings": [
+          "custom-area-fills",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "panels"
+        ]
+      }
+    },
+    {
       "path": "multiple_line/bike-sales.json",
       "type": "multiple-lines",
       "source": "Datawrapper published example",
@@ -1763,6 +1785,48 @@
           "custom-range-x",
           "custom-range-y",
           "custom-ticks-x",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/china-india-population.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/BqEPI/1/",
+      "version": 1,
+      "captured": "2026-12-31",
+      "rows": 604,
+      "exercises": {
+        "text_annotations": 9,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 249,
+        "key_settings": [
+          "custom-area-fills",
+          "custom-range-x",
+          "custom-range-y"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/e-cigarettes-age-groups.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/tNnMA/1/",
+      "version": 1,
+      "captured": "2026-12-31",
+      "rows": 55,
+      "exercises": {
+        "text_annotations": 5,
+        "range_annotations": 3,
+        "overlays": 0,
+        "visualize_settings_set": 219,
+        "key_settings": [
+          "custom-area-fills",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-y",
           "panels"
         ]
       }
@@ -1874,6 +1938,50 @@
           "custom-range-y",
           "custom-ticks-x",
           "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/renewables-overtake-fossil.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/zYpNn/1/",
+      "version": 1,
+      "captured": "2026-12-31",
+      "rows": 720,
+      "exercises": {
+        "text_annotations": 0,
+        "range_annotations": 1,
+        "overlays": 0,
+        "visualize_settings_set": 82,
+        "key_settings": [
+          "custom-area-fills",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-y",
+          "panels"
+        ]
+      }
+    },
+    {
+      "path": "multiple_line/safari-page-views.json",
+      "type": "multiple-lines",
+      "source": "Datawrapper published example",
+      "source_url": "https://datawrapper.dwcdn.net/0ct9a/1/",
+      "version": 1,
+      "captured": "2026-12-31",
+      "rows": 428,
+      "exercises": {
+        "text_annotations": 6,
+        "range_annotations": 0,
+        "overlays": 0,
+        "visualize_settings_set": 204,
+        "key_settings": [
+          "custom-area-fills",
+          "custom-range-x",
+          "custom-range-y",
+          "custom-ticks-x",
+          "custom-ticks-y"
         ]
       }
     },
