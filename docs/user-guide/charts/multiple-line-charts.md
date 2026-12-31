@@ -46,6 +46,27 @@ The first column is the x axis, usually dates or years. Every other column becom
 
 In the example above, `Month` is the x axis and each metro area is a panel.
 
+### Several lines in each panel
+
+To put more than one line in a panel, use the grouped layout. Keep the x axis in the first column and put the name of the panel in the second. Every column after that holds the numbers for one line, and each line appears in every panel. Repeat the dates for each panel.
+
+```text
+Date      Panel      Lisbon   Berlin
+01/15/26  Temperature  11.8      3.7
+02/15/26  Temperature  12.7      4.0
+01/15/26  Rainfall    110.0     66.5
+02/15/26  Rainfall     80.0     54.7
+```
+
+Datawrapper spots this layout on its own. If you need to say so, set `dataset_type="auto"`.
+
+Two settings help when the panels measure different things:
+
+- Give a panel its own unit with `MultipleColumnPanel(column="Rainfall", override_format=True, append=" mm")`. The `column` is the panel's name, taken from the second column of your data.
+- Use `independent_y_scales=True` so every panel fills its own height.
+
+To shade the gap between two lines, such as a range from low to high, add the two columns and use `custom_area_fills`. The gallery example "What to expect when moving from Amsterdam to Lisbon" does all of this.
+
 ## Key settings
 
 These are the settings you are most likely to want. The reference below lists all of them.

@@ -6,7 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `MultipleColumnPanel` now has `override_format` and `append`, so each panel of a multiple line or multiple column chart can show its own unit, such as "mm" or "°C". Five new sample charts, including Datawrapper's new multiple-series small multiple line charts, are tested and shown in the gallery (#1055).
+
 ### Fixed
+
+- `MultipleLineChart` now keeps `independent_y_scales_extend_to_zero=False` when a saved chart sets it. Before, an explicit false was read back as unset.
 
 - Corrected the default timeout in the `Datawrapper.post` docstring from 15 to 30 seconds.
 

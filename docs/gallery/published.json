@@ -455,10 +455,28 @@
     "fingerprint": "2524-5256-a7be",
     "out_of_date": false
   },
+  "multiple_line/amsterdam-lisbon-climate": {
+    "id": "VyVqT",
+    "version": 1,
+    "fingerprint": "2198-7dcc-953c",
+    "out_of_date": false
+  },
   "multiple_line/bike-sales": {
     "id": "HUSuF",
     "version": 3,
     "fingerprint": "6f9a-2bfd-fc1a",
+    "out_of_date": false
+  },
+  "multiple_line/china-india-population": {
+    "id": "2bUfO",
+    "version": 1,
+    "fingerprint": "1351-6526-74db",
+    "out_of_date": false
+  },
+  "multiple_line/e-cigarettes-age-groups": {
+    "id": "WFkpd",
+    "version": 1,
+    "fingerprint": "7f51-2882-7f8d",
     "out_of_date": false
   },
   "multiple_line/food-prices": {
@@ -489,6 +507,18 @@
     "id": "qJYf2",
     "version": 2,
     "fingerprint": "bb3f-d5bc-b891",
+    "out_of_date": false
+  },
+  "multiple_line/renewables-overtake-fossil": {
+    "id": "ZtNqc",
+    "version": 2,
+    "fingerprint": "6fae-db12-c643",
+    "out_of_date": false
+  },
+  "multiple_line/safari-page-views": {
+    "id": "U5nZj",
+    "version": 1,
+    "fingerprint": "cfbb-f439-2a0c",
     "out_of_date": false
   },
   "multiple_line/tv-season-wait-times": {
