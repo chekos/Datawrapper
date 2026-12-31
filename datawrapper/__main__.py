@@ -296,7 +296,7 @@ class Datawrapper:
         Args:
             url (str): The URL to request.
             data (dict): A dictionary of data to pass to the request, by default None
-            timeout (int, optional): The timeout for the request in seconds, by default 15
+            timeout (int, optional): The timeout for the request in seconds, by default 30
             extra_headers (dict, optional): A dictionary of extra headers to pass to the request, by default None
 
         Returns:
