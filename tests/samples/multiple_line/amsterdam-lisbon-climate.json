@@ -1,0 +1,345 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "Climates to Travel",
+            "source-url": "https://www.climatestotravel.com",
+            "intro": "",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false
+            },
+            "sort": {
+              "by": "end",
+              "enabled": false,
+              "reverse": false
+            },
+            "lines": {
+              "Berlin": {
+                "title": "Amsterdam",
+                "symbols": {
+                  "on": "every",
+                  "enabled": true
+                }
+              },
+              "Lisbon": {
+                "symbols": {
+                  "on": "every",
+                  "enabled": true
+                },
+                "interpolation": "linear"
+              },
+              "Berlin low": {
+                "title": "Amsterdam low",
+                "width": "invisible",
+                "symbols": {
+                  "on": "every"
+                }
+              },
+              "Lisbon low": {
+                "width": "invisible",
+                "symbols": {
+                  "on": "every"
+                }
+              },
+              "Berlin high": {
+                "title": "Amsterdam high",
+                "width": "invisible",
+                "symbols": {
+                  "on": "every"
+                }
+              },
+              "Lisbon high": {
+                "width": "invisible",
+                "symbols": {
+                  "on": "every"
+                }
+              }
+            },
+            "panels": {
+              "Berlin": {
+                "title": "London"
+              },
+              "Berlin low": {
+                "title": "London low"
+              },
+              "Berlin high": {
+                "title": "London high"
+              },
+              "Rainfall<br><span style=\"font-weight:normal\">Total per month</span>": {
+                "append": " mm",
+                "overrideFormat": true
+              },
+              "Rainfall<br><span style=\"font-weight:normal\">Total per month (mm)</span>": {
+                "append": "mm",
+                "overrideFormat": true
+              },
+              "Sunshine<br><span style=\"font-weight:normal\">Hours of sunshine per day</span>": {
+                "append": " h",
+                "overrideFormat": true
+              },
+              "Daylight<br><span style=\"font-weight:normal\">Hours from sunrise to sunset</span>": {
+                "append": " h",
+                "overrideFormat": true
+              },
+              "Temperature<br><span style=\"font-weight:normal\">Daily mean with range from average low to high</span>": {
+                "append": " °C",
+                "overrideFormat": true
+              },
+              "Temperature<br><span style=\"font-weight:normal\">Daily mean with range from average low to high (°C)</span>": {
+                "append": "°C",
+                "overrideFormat": true
+              }
+            },
+            "x-grid": "on",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "symbols": {
+              "on": "both",
+              "size": 3.5,
+              "shape": "circle",
+              "style": "fill",
+              "enabled": false,
+              "opacity": 1,
+              "onRepeatedLines": true
+            },
+            "areaFill": {
+              "to": "--zero-baseline--",
+              "enabled": false,
+              "opacity": 0.3,
+              "useLineColor": false,
+              "colorNegative": "#E31A1C",
+              "useMixedColors": false
+            },
+            "overlays": [],
+            "base-color": 0,
+            "gridLayout": "fixedCount",
+            "datasetType": "auto",
+            "label-colors": false,
+            "label-margin": 0,
+            "interpolation": "linear",
+            "show-tooltips": true,
+            "x-grid-format": "MMM",
+            "y-grid-format": "auto",
+            "y-grid-labels": "inside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Berlin": "#ff665b",
+                "Lisbon": "#a444be"
+              }
+            },
+            "custom-range-x": [
+              "",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "2026-01-15, 2026-04-08, 2026-07-01, 2026-09-22, 2026-12-15",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "connector-lines": true,
+            "gridColumnCount": 2,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "colorPanelTitles": false,
+            "panelSortIndexes": {},
+            "text-annotations": [
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "cPazpLGrDh",
+                "bold": true,
+                "size": 14,
+                "text": "Amsterdam",
+                "align": "br",
+                "color": "#ed7062",
+                "width": 23.716814159292035,
+                "italic": false,
+                "position": {
+                  "x": "2026/09/07 00:04",
+                  "y": "7.8121",
+                  "plot": "Temperature<br><span style=\"font-weight:normal\">Daily mean with range from average low to high</span>",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "yGJtjQLN6G",
+                "bold": true,
+                "size": 14,
+                "text": "Lisbon",
+                "align": "br",
+                "color": "#883ba9",
+                "width": 23.716814159292035,
+                "italic": false,
+                "position": {
+                  "x": "2026/05/13 21:19",
+                  "y": "23.0809",
+                  "plot": "Temperature<br><span style=\"font-weight:normal\">Daily mean with range from average low to high</span>",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [
+              {
+                "id": "SdbMH2u42s",
+                "to": "Lisbon high",
+                "from": "Lisbon low",
+                "color": "#984ab8",
+                "opacity": 0.16,
+                "colorNegative": "#F76454",
+                "interpolation": "monotone-x",
+                "useMixedColors": false
+              },
+              {
+                "id": "ONlAsocarK",
+                "to": "Berlin high",
+                "from": "Berlin low",
+                "color": "#ed7062",
+                "opacity": 0.14,
+                "colorNegative": "#F76454",
+                "interpolation": "monotone-x",
+                "useMixedColors": false
+              }
+            ],
+            "gridRowHeightMode": "fixed",
+            "range-annotations": [],
+            "gridColumnMinWidth": 200,
+            "gridRowHeightFixed": 128,
+            "gridRowHeightRatio": 1,
+            "independentYScales": {
+              "enabled": true,
+              "rounded": false,
+              "extendToZero": false
+            },
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": true,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 2
+          },
+          "axes": {
+            "groups": "Panel"
+          },
+          "publish": {
+            "embed-width": 640,
+            "embed-height": 531,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "export-svg": {
+              "dark": false,
+              "theme": "datawrapper-2026-no-less",
+              "width": 600,
+              "border": {
+                "width": 0
+              },
+              "height": 522,
+              "include": "full",
+              "transparent": false,
+              "fullVectorMode": true
+            },
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"What to expect when moving from Amsterdam to Lisbon: warmer winters, sunnier summers, and rainier autumns\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-IfpHM\" src=\"https://datawrapper.dwcdn.net/IfpHM/4/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"531\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"What to expect when moving from Amsterdam to Lisbon: warmer winters, sunnier summers, and rainier autumns\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-IfpHM\" src=\"https://datawrapper.dwcdn.net/IfpHM/4/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"640\" height=\"531\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:531px\" id=\"datawrapper-vis-IfpHM\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/IfpHM/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-IfpHM\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/IfpHM/full.png\" alt=\"What to expect when moving from Amsterdam to Lisbon: warmer winters, sunnier summers, and rainier autumns (Small multiple line chart)\" /></noscript></div>",
+              "embed-method-custom": "https://datawrapper.dwcdn.net/IfpHM/"
+            },
+            "chart-height": 426
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "larger-font": false
+          }
+        },
+        "title": "What to expect when moving from Amsterdam to Lisbon: warmer winters, sunnier summers, and rainier autumns",
+        "publicId": "IfpHM",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "IfpHM",
+        "type": "multiple-lines",
+        "lastEditStep": 5,
+        "publishedAt": "2026-12-15T07:27:15.000Z",
+        "publicVersion": 4,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-12-14T17:06:07.000Z",
+        "lastModifiedAt": "2026-12-15T07:27:48.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Date,Panel,Lisbon,Berlin,Lisbon low,Lisbon high,Berlin low,Berlin high\n01/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,11.8,3.7,8.8,14.9,1.2,6.2\n02/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,12.7,4.0,9.2,16.1,1.0,6.9\n03/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,14.8,6.5,11.1,18.6,2.8,10.1\n04/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,16.2,9.8,12.3,20.1,5.2,14.3\n05/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,18.5,13.2,14.4,22.6,8.6,17.8\n06/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,21.3,15.8,16.9,25.8,11.3,20.3\n07/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,23.1,18.0,18.3,27.8,13.5,22.5\n08/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,23.6,17.9,18.9,28.4,13.4,22.4\n09/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,22.0,15.1,17.7,26.3,11.0,19.2\n10/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,19.0,11.2,15.4,22.6,7.7,14.7\n11/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,14.9,7.3,11.9,18.0,4.5,10.0\n12/15/26,Temperature<br><span style='font-weight:normal'>Daily mean with range from average low to high</span>,12.4,4.4,9.6,15.2,1.9,6.9\n01/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,110.0,66.5,,,,\n02/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,80.0,54.7,,,,\n03/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,75.0,51.8,,,,\n04/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,70.0,39.6,,,,\n05/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,60.0,53.9,,,,\n06/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,15.0,64.8,,,,\n07/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,0.0,82.3,,,,\n08/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,5.0,98.6,,,,\n09/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,40.0,84.4,,,,\n10/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,115.0,86.7,,,,\n11/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,135.0,85.3,,,,\n12/15/26,Rainfall<br><span style='font-weight:normal'>Total per month</span>,105.0,81.7,,,,\n01/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,4.5,2.2,,,,\n02/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,5.5,3.4,,,,\n03/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,6.5,4.7,,,,\n04/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,8.0,6.6,,,,\n05/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,9.5,7.4,,,,\n06/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,10.0,7.2,,,,\n07/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,11.5,7.3,,,,\n08/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,11.0,6.6,,,,\n09/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,8.5,5.1,,,,\n10/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,7.0,3.8,,,,\n11/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,5.0,2.2,,,,\n12/15/26,Sunshine<br><span style='font-weight:normal'>Hours of sunshine per day</span>,4.5,1.9,,,,\n01/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,9.83,8.17,,,,\n02/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,10.83,9.92,,,,\n03/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,12.0,11.83,,,,\n04/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,13.33,13.92,,,,\n05/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,14.33,15.67,,,,\n06/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,14.83,16.75,,,,\n07/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,14.5,16.33,,,,\n08/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,13.58,14.75,,,,\n09/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,12.42,12.75,,,,\n10/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,11.08,10.75,,,,\n11/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,10.08,8.83,,,,\n12/15/26,Daylight<br><span style='font-weight:normal'>Hours from sunrise to sunset</span>,9.5,7.75,,,,\n"
+}

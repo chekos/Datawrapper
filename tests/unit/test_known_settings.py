@@ -110,7 +110,7 @@ def test_every_unknown_setting_is_named_and_real_ones_are_not():
 
 
 def test_a_small_class_lists_its_settings_when_nothing_is_close():
-    with pytest.raises(ValidationError, match="Its settings are column, "):
+    with pytest.raises(ValidationError, match="Its settings are append, column, "):
         MultipleColumnPanel.model_validate({"column": "a", "zzz": 1})
 
 

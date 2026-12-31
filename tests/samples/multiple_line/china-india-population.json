@@ -1,0 +1,550 @@
+{
+  "chart": {
+    "crdt": {
+      "data": {
+        "metadata": {
+          "data": {
+            "changes": [],
+            "transpose": false,
+            "vertical-header": true,
+            "horizontal-header": true,
+            "upload-method": "copy"
+          },
+          "describe": {
+            "source-name": "UN DESA, World Population Prospects 2024",
+            "source-url": "https://population.un.org/wpp/",
+            "intro": "Population projections for selected countries (starting 2024), with 80% and 95% prediction intervals.",
+            "byline": "",
+            "aria-description": "",
+            "number-format": "-",
+            "number-divisor": 0,
+            "number-append": "",
+            "number-prepend": ""
+          },
+          "visualize": {
+            "dark-mode-invert": true,
+            "highlighted-series": [],
+            "highlighted-values": [],
+            "sharing": {
+              "enabled": false,
+              "url": "https://www.datawrapper.de/_/iiY2x",
+              "auto": false
+            },
+            "sort": {
+              "by": "start",
+              "series": "Population",
+              "enabled": true,
+              "reverse": false
+            },
+            "lines": {
+              "80% low": {
+                "width": "invisible",
+                "colorKey": false
+              },
+              "95% low": {
+                "width": "invisible",
+                "colorKey": false
+              },
+              "80% high": {
+                "width": "invisible",
+                "colorKey": false
+              },
+              "95% high": {
+                "width": "invisible",
+                "colorKey": false
+              },
+              "Population": {
+                "width": "style1",
+                "symbols": {
+                  "size": 4
+                },
+                "colorKey": false
+              }
+            },
+            "panels": {},
+            "x-grid": "ticks",
+            "y-grid": "on",
+            "scale-y": "linear",
+            "symbols": {
+              "on": "both",
+              "size": 3.5,
+              "shape": "circle",
+              "style": "fill",
+              "enabled": false,
+              "opacity": 1,
+              "onRepeatedLines": true
+            },
+            "areaFill": {
+              "to": "--zero-baseline--",
+              "enabled": false,
+              "opacity": 0.3,
+              "useLineColor": false,
+              "colorNegative": "#E31A1C",
+              "useMixedColors": false
+            },
+            "overlays": [],
+            "base-color": 0,
+            "gridLayout": "fixedCount",
+            "datasetType": "auto",
+            "labelMargin": {
+              "size": 50,
+              "custom": false,
+              "autoMobile": true
+            },
+            "label-colors": false,
+            "interpolation": "monotone-x",
+            "show-tooltips": true,
+            "x-grid-format": "auto",
+            "y-grid-format": "0.[00]a",
+            "y-grid-labels": "inside",
+            "chart-type-set": true,
+            "color-category": {
+              "map": {
+                "Population": "#2e3436"
+              }
+            },
+            "custom-range-x": [
+              "2000",
+              ""
+            ],
+            "custom-range-y": [
+              "",
+              ""
+            ],
+            "custom-ticks-x": "",
+            "custom-ticks-y": "",
+            "plotHeightMode": "fixed",
+            "connector-lines": true,
+            "gridColumnCount": 4,
+            "plotHeightFixed": 300,
+            "plotHeightRatio": 0.5,
+            "colorPanelTitles": false,
+            "panelSortIndexes": {},
+            "text-annotations": [
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "xQQzsQEsgZ",
+                "bold": false,
+                "size": 12,
+                "text": "Projection",
+                "align": "bl",
+                "color": "#ae7a5a",
+                "width": 50.27932960893855,
+                "italic": true,
+                "position": {
+                  "x": "2029/01/18 14:44",
+                  "y": "111663200.2907",
+                  "plot": "China",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": false,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "qdV4bPVmSL",
+                "bold": false,
+                "size": 12,
+                "text": "95% likely",
+                "align": "br",
+                "color": "#c28f4f",
+                "width": 50,
+                "italic": false,
+                "position": {
+                  "x": "2094/08/13 07:27",
+                  "y": "2080996005.4185",
+                  "plot": "India",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": true,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "P0hT6WjDF1",
+                "bold": false,
+                "size": 8,
+                "text": "⬤",
+                "align": "bc",
+                "width": 19.672131147540984,
+                "italic": false,
+                "position": {
+                  "x": "2064/12/31 05:59",
+                  "y": "365443200.9515",
+                  "plot": "Nigeria",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": 20,
+                "dy": -51,
+                "id": "16NAsBPrKr",
+                "bold": false,
+                "size": 12,
+                "text": "Will pass the US around 2056",
+                "align": "br",
+                "width": 43.57541899441341,
+                "italic": false,
+                "position": {
+                  "x": "2065",
+                  "y": "416199201.0837",
+                  "plot": "Nigeria",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": 0,
+                "dy": 0,
+                "id": "qX5LBx0NO9",
+                "bold": false,
+                "size": 12,
+                "text": "Grows slowly, mostly through immigration",
+                "align": "br",
+                "width": 73.84615384615385,
+                "italic": false,
+                "position": {
+                  "x": "2098/06/18 02:50",
+                  "y": "786718002.0485",
+                  "plot": "United States",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": false,
+                "showDesktop": false,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": true,
+                "dx": -11,
+                "dy": -22,
+                "id": "eeXG5adUy1",
+                "bold": false,
+                "size": 12,
+                "text": "Peaked already at 1.43 billion in 2020",
+                "align": "bl",
+                "width": 64.24581005586593,
+                "italic": false,
+                "position": {
+                  "x": "2019/10/01 00:00",
+                  "y": "1421168003.7004",
+                  "plot": "China",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "aE1L6Hsn16",
+                "bold": false,
+                "size": 8,
+                "text": "⬤",
+                "align": "bc",
+                "width": 19.672131147540984,
+                "italic": false,
+                "position": {
+                  "x": "2020/01/01 00:00",
+                  "y": "1370412003.5683",
+                  "plot": "China",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": 0,
+                "dy": 0,
+                "id": "CAJlp9CgQe",
+                "bold": false,
+                "size": 8,
+                "text": "⬤",
+                "align": "bc",
+                "width": 19.672131147540984,
+                "italic": false,
+                "position": {
+                  "x": "2060/08/27 13:11",
+                  "y": "1654645604.3084",
+                  "plot": "India",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": false,
+                  "arrowHead": "lines",
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 4
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              },
+              {
+                "bg": false,
+                "dx": -39,
+                "dy": 95,
+                "id": "vhXclTgsc2",
+                "bold": false,
+                "size": 12,
+                "text": "Will peak at around 1.7 billion in the early 2060s",
+                "align": "tl",
+                "width": 54.18994413407822,
+                "italic": false,
+                "position": {
+                  "x": "2060/03/25 06:55",
+                  "y": "1715552804.4670",
+                  "plot": "India",
+                  "yAxis": "y"
+                },
+                "underline": false,
+                "showMobile": true,
+                "showDesktop": true,
+                "connectorLine": {
+                  "type": "straight",
+                  "circle": false,
+                  "stroke": 1,
+                  "enabled": true,
+                  "arrowHead": false,
+                  "circleStyle": "solid",
+                  "circleRadius": 15,
+                  "inheritColor": false,
+                  "targetPadding": 0
+                },
+                "mobileFallback": true,
+                "showInAllPlots": false
+              }
+            ],
+            "y-grid-subdivide": true,
+            "custom-area-fills": [
+              {
+                "id": "nmMo67BBDA",
+                "to": "80% high",
+                "from": "80% low",
+                "color": "#fa8c00",
+                "opacity": 0.47,
+                "colorNegative": "#F76454",
+                "interpolation": "monotone-x",
+                "useMixedColors": false
+              },
+              {
+                "id": "Jcw2AUffaK",
+                "to": "95% high",
+                "from": "95% low",
+                "color": "#fa8c00",
+                "opacity": 0.21,
+                "colorNegative": "#F76454",
+                "interpolation": "monotone-x",
+                "useMixedColors": false
+              }
+            ],
+            "gridRowHeightMode": "fixed",
+            "range-annotations": [
+              {
+                "id": "hzLOW8oGYX",
+                "type": "x",
+                "color": "#ffca76",
+                "display": "range",
+                "opacity": 10,
+                "pattern": {
+                  "gap": 3,
+                  "type": "solid",
+                  "width": 3
+                },
+                "position": {
+                  "x0": "2024",
+                  "x1": "2100/01/01 00:00",
+                  "y0": "1329807203.4626",
+                  "y1": "1299353603.3833",
+                  "plot": "China",
+                  "yAxis": "y"
+                },
+                "showMobile": true,
+                "strokeType": "solid",
+                "showDesktop": true,
+                "strokeWidth": 1,
+                "showInAllPlots": true
+              }
+            ],
+            "gridColumnMinWidth": 200,
+            "gridRowHeightFixed": 227,
+            "gridRowHeightRatio": 0.64,
+            "independentYScales": {
+              "enabled": false,
+              "rounded": true,
+              "extendToZero": false
+            },
+            "stack-color-legend": false,
+            "value-label-colors": true,
+            "y-grid-label-align": "left",
+            "syncMultipleTooltips": true,
+            "xGridLabelAllColumns": true,
+            "yGridLabelAllColumns": false,
+            "gridColumnCountMobile": 2
+          },
+          "axes": {},
+          "publish": {
+            "embed-width": 400,
+            "embed-height": 708,
+            "blocks": {
+              "logo": {
+                "enabled": false
+              },
+              "embed": false,
+              "download-pdf": false,
+              "download-svg": false,
+              "get-the-data": true,
+              "download-image": false
+            },
+            "export-pdf": {},
+            "chart-height": 559,
+            "embed-codes": {
+              "embed-method-responsive": "<iframe title=\"China's population already peaked, India's will soon\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-BqEPI\" src=\"https://datawrapper.dwcdn.net/BqEPI/1/\" scrolling=\"no\" frameborder=\"0\" style=\"width: 0; min-width: 100% !important; border: none;\" height=\"708\" data-external=\"1\"></iframe><script type=\"text/javascript\">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>",
+              "embed-method-iframe": "<iframe title=\"China's population already peaked, India's will soon\" aria-label=\"Small multiple line chart\" id=\"datawrapper-chart-BqEPI\" src=\"https://datawrapper.dwcdn.net/BqEPI/1/\" scrolling=\"no\" frameborder=\"0\" style=\"border: none;\" width=\"400\" height=\"708\" data-external=\"1\"></iframe>",
+              "embed-method-web-component": "<div style=\"min-height:708px\" id=\"datawrapper-vis-BqEPI\"><script type=\"text/javascript\" defer src=\"https://datawrapper.dwcdn.net/BqEPI/embed.js\" charset=\"utf-8\" data-target=\"#datawrapper-vis-BqEPI\"></script><noscript><img src=\"https://datawrapper.dwcdn.net/BqEPI/full.png\" alt=\"China's population already peaked, India's will soon (Small multiple line chart)\" /></noscript></div>",
+              "embed-method-custom": "https://datawrapper.dwcdn.net/BqEPI/"
+            }
+          },
+          "annotate": {
+            "notes": ""
+          },
+          "custom": {
+            "larger-font": false
+          }
+        },
+        "title": "China's population already peaked, India's will soon",
+        "publicId": "BqEPI",
+        "language": "en-US",
+        "theme": "datawrapper",
+        "id": "BqEPI",
+        "type": "multiple-lines",
+        "lastEditStep": 4,
+        "publishedAt": null,
+        "publicVersion": 1,
+        "forkable": false,
+        "isFork": false,
+        "createdAt": "2026-12-14T17:05:41.000Z",
+        "lastModifiedAt": "2026-12-14T17:35:33.000Z"
+      },
+      "timestamps": {},
+      "pathsToItemArrays": []
+    },
+    "clock": ""
+  },
+  "data": "Year,Panel,Population,80% low,80% high,95% low,95% high\n1950,India,349965375,,,,\n1951,India,357774738,,,,\n1952,India,365975067,,,,\n1953,India,374234080,,,,\n1954,India,383140196,,,,\n1955,India,392261577,,,,\n1956,India,401716229,,,,\n1957,India,410791546,,,,\n1958,India,420763337,,,,\n1959,India,430798000,,,,\n1960,India,441182676,,,,\n1961,India,451946781,,,,\n1962,India,462619398,,,,\n1963,India,473657752,,,,\n1964,India,484801444,,,,\n1965,India,495478848,,,,\n1966,India,506001646,,,,\n1967,India,517211097,,,,\n1968,India,528222680,,,,\n1969,India,539538407,,,,\n1970,India,552190129,,,,\n1971,India,564002646,,,,\n1972,India,576961637,,,,\n1973,India,589969558,,,,\n1974,India,604113224,,,,\n1975,India,618505846,,,,\n1976,India,633217920,,,,\n1977,India,648384286,,,,\n1978,India,663072172,,,,\n1979,India,679239321,,,,\n1980,India,695468730,,,,\n1981,India,711923769,,,,\n1982,India,728703177,,,,\n1983,India,746042184,,,,\n1984,India,763708714,,,,\n1985,India,781586872,,,,\n1986,India,799793084,,,,\n1987,India,818069456,,,,\n1988,India,836616524,,,,\n1989,India,855462534,,,,\n1990,India,874481909,,,,\n1991,India,893373292,,,,\n1992,India,912540848,,,,\n1993,India,931695926,,,,\n1994,India,950631609,,,,\n1995,India,969970478,,,,\n1996,India,989386439,,,,\n1997,India,1008881084,,,,\n1998,India,1028449076,,,,\n1999,India,1048002570,,,,\n2000,India,1067842896,,,,\n2001,India,1087954254,,,,\n2002,India,1107246507,,,,\n2003,India,1126359505,,,,\n2004,India,1145623522,,,,\n2005,India,1163729122,,,,\n2006,India,1182028657,,,,\n2007,India,1199323384,,,,\n2008,India,1216538543,,,,\n2009,India,1234510963,,,,\n2010,India,1252452165,,,,\n2011,India,1269997744,,,,\n2012,India,1287351261,,,,\n2013,India,1304307760,,,,\n2014,India,1320246623,,,,\n2015,India,1335802372,,,,\n2016,India,1352086220,,,,\n2017,India,1367228580,,,,\n2018,India,1382089548,,,,\n2019,India,1395971076,,,,\n2020,India,1409264315,,,,\n2021,India,1419143477,,,,\n2022,India,1431702948,,,,\n2023,India,1444436244,,,,\n2024,India,1457435338,1454701893,1460379945,1453148885,1461922158\n2025,India,1470295711,1464611524,1476389900,1461589623,1479902694\n2026,India,1482955442,1473758711,1492383657,1468838205,1498075484\n2027,India,1495373906,1482865542,1508292104,1476275335,1515883679\n2028,India,1507491573,1491641623,1524349511,1482696624,1533904856\n2029,India,1519355889,1499796594,1539876254,1488518128,1551457699\n2030,India,1530921800,1507704394,1555416388,1493630401,1568676541\n2031,India,1542159403,1514810646,1571037135,1498974312,1585951441\n2032,India,1553054846,1521675925,1585887692,1503171728,1602109630\n2033,India,1563593314,1528227669,1600740983,1505733494,1618459722\n2034,India,1573783392,1534716606,1615045619,1508635884,1635119402\n2035,India,1583606199,1540469531,1629194519,1512612866,1652694824\n2036,India,1593044519,1545732264,1642750568,1515833784,1668753905\n2037,India,1602029495,1550314810,1656483379,1517544059,1684399258\n2038,India,1610571802,1554203535,1669050232,1519422781,1699395332\n2039,India,1618706679,1557705592,1681405441,1521053688,1712613106\n2040,India,1626453399,1560801983,1693186164,1523663915,1727250490\n2041,India,1633785338,1563877558,1704332362,1524155559,1740833042\n2042,India,1640685377,1566943118,1715180279,1525321875,1753920516\n2043,India,1647145162,1568501234,1725019438,1523716618,1765372223\n2044,India,1653228062,1569790354,1734932796,1523031141,1779118221\n2045,India,1658907103,1572252583,1745123584,1522168940,1793901476\n2046,India,1664189680,1573114866,1753593755,1521238485,1804252161\n2047,India,1669066613,1574279413,1764056887,1519788315,1817266125\n2048,India,1673552839,1573542939,1773942161,1515602834,1830752271\n2049,India,1677686950,1572176032,1782076526,1513060990,1842946394\n2050,India,1681491568,1571006863,1789125906,1508616433,1852788100\n2051,India,1684950203,1570108084,1798513633,1504203370,1865756310\n2052,India,1688065580,1567925165,1805079206,1500299494,1874820321\n2053,India,1690865297,1566464319,1811471221,1493207481,1886097167\n2054,India,1693271247,1563260241,1819196589,1489259755,1899858942\n2055,India,1695385243,1559867687,1827235334,1484231056,1913619101\n2056,India,1697168441,1555709237,1835589624,1478891583,1927928644\n2057,India,1698670696,1551922919,1842412168,1471748472,1939732770\n2058,India,1699839978,1547107725,1850197870,1465886349,1950815890\n2059,India,1700692021,1542741616,1857274730,1459913617,1961315648\n2060,India,1701211407,1537217240,1863016483,1451375197,1971287166\n2061,India,1701356007,1531265558,1870387865,1444062640,1981773209\n2062,India,1701190414,1525121248,1876863200,1432161255,1992002862\n2063,India,1700709310,1519979194,1883379047,1422330527,2003434146\n2064,India,1699891111,1512006470,1890663991,1414011506,2013439254\n2065,India,1698703342,1506584741,1899416727,1403986432,2024430471\n2066,India,1697235654,1500311934,1904271504,1391408163,2033584583\n2067,India,1695396654,1492606859,1908132229,1378291390,2042378906\n2068,India,1693194505,1482569955,1911155864,1366353332,2050808277\n2069,India,1690648399,1474959351,1914623977,1355077925,2061512281\n2070,India,1687756680,1464979801,1916983438,1340245468,2069050803\n2071,India,1684558620,1457410480,1921221346,1329533921,2079176591\n2072,India,1681015030,1446645123,1923681631,1319152115,2085485059\n2073,India,1677196183,1439367939,1927480460,1307796153,2094233573\n2074,India,1673077752,1428123697,1927977810,1294644253,2100467948\n2075,India,1668642863,1418317051,1930645854,1282543031,2107438003\n2076,India,1663956990,1407218171,1931884096,1272034248,2113863516\n2077,India,1659012871,1399126750,1931215831,1257395242,2120329692\n2078,India,1653820248,1389480942,1932668027,1244118592,2129472927\n2079,India,1648382324,1375880140,1933082952,1229623368,2133817683\n2080,India,1642715197,1362943703,1933220099,1213628396,2139489134\n2081,India,1636841163,1349822469,1936648015,1197237492,2146483658\n2082,India,1630794319,1338322716,1937089371,1185525466,2155080551\n2083,India,1624544623,1325716397,1936463080,1169766949,2163987000\n2084,India,1618143412,1312112136,1938411862,1159098132,2171325515\n2085,India,1611544446,1300953664,1937532597,1144901666,2176742311\n2086,India,1604802766,1287463955,1940515962,1129421804,2179527281\n2087,India,1597979197,1274403037,1939705662,1114183364,2184291590\n2088,India,1591006924,1261176361,1938489796,1098151740,2189841406\n2089,India,1583911433,1249985402,1941044917,1083065172,2201137780\n2090,India,1576698760,1238070021,1942080041,1065239643,2205660774\n2091,India,1569408343,1224552894,1942406842,1046953509,2209415979\n2092,India,1562083555,1208617852,1942117303,1035624701,2215819157\n2093,India,1554637205,1196697043,1944242703,1024424778,2223718098\n2094,India,1547138659,1183185400,1943239462,1005609723,2234149075\n2095,India,1539587805,1168081626,1944225085,988025847,2247002084\n2096,India,1532021324,1155808888,1944045208,972137873,2260577126\n2097,India,1524421638,1143036600,1944981066,958717563,2269436043\n2098,India,1516758642,1128058288,1941933046,942895672,2283459780\n2099,India,1509106631,1119628093,1943179153,931513338,2293696458\n2100,India,1501396890,1109769472,1942735807,916999407,2304322406\n1950,China,548898710,,,,\n1951,China,558617784,,,,\n1952,China,571645091,,,,\n1953,China,583469185,,,,\n1954,China,596758532,,,,\n1955,China,610335483,,,,\n1956,China,622781682,,,,\n1957,China,637930735,,,,\n1958,China,650508223,,,,\n1959,China,654908211,,,,\n1960,China,654695926,,,,\n1961,China,656851046,,,,\n1962,China,673296335,,,,\n1963,China,695808956,,,,\n1964,China,713787574,,,,\n1965,China,733043892,,,,\n1966,China,751760534,,,,\n1967,China,770291518,,,,\n1968,China,791730531,,,,\n1969,China,812550133,,,,\n1970,China,834067801,,,,\n1971,China,854071933,,,,\n1972,China,873283695,,,,\n1973,China,891870197,,,,\n1974,China,908744967,,,,\n1975,China,923488619,,,,\n1976,China,937255966,,,,\n1977,China,949836783,,,,\n1978,China,962486186,,,,\n1979,China,976089953,,,,\n1980,China,990237132,,,,\n1981,China,1005205011,,,,\n1982,China,1021971348,,,,\n1983,China,1036158564,,,,\n1984,China,1051540712,,,,\n1985,China,1068074929,,,,\n1986,China,1086392285,,,,\n1987,China,1106042607,,,,\n1988,China,1124445724,,,,\n1989,China,1143536292,,,,\n1990,China,1163629156,,,,\n1991,China,1177947900,,,,\n1992,China,1191200574,,,,\n1993,China,1203416576,,,,\n1994,China,1214589617,,,,\n1995,China,1225678238,,,,\n1996,China,1236211386,,,,\n1997,China,1246067858,,,,\n1998,China,1255626395,,,,\n1999,China,1264726915,,,,\n2000,China,1274435436,,,,\n2001,China,1283014689,,,,\n2002,China,1290718988,,,,\n2003,China,1298315664,,,,\n2004,China,1305884967,,,,\n2005,China,1314169304,,,,\n2006,China,1321938768,,,,\n2007,China,1329688395,,,,\n2008,China,1337953637,,,,\n2009,China,1347091795,,,,\n2010,China,1356031233,,,,\n2011,China,1364470096,,,,\n2012,China,1374571633,,,,\n2013,China,1383444448,,,,\n2014,China,1392459496,,,,\n2015,China,1399808851,,,,\n2016,China,1408296413,,,,\n2017,China,1416413041,,,,\n2018,China,1421604871,,,,\n2019,China,1425435844,,,,\n2020,China,1426776342,,,,\n2021,China,1426098192,,,,\n2022,China,1424260946,,,,\n2023,China,1420908919,,,,\n2024,China,1417733636,1415899560,1419729541,1414951767,1420690199\n2025,China,1414458552,1410949017,1418238636,1408963133,1420048419\n2026,China,1411369625,1406051188,1416949721,1402713799,1419443031\n2027,China,1407989187,1400824215,1415236641,1396898640,1418610736\n2028,China,1404284300,1395188271,1413516487,1390160034,1418233019\n2029,China,1400281205,1388831521,1411317984,1382727126,1417333371\n2030,China,1396026459,1382286900,1409312507,1374778721,1416029639\n2031,China,1391470880,1375466214,1406874290,1366475065,1414998724\n2032,China,1386649184,1368856140,1404287364,1358064071,1413738085\n2033,China,1381543858,1361186156,1401654547,1349219674,1412130736\n2034,China,1376210011,1353661551,1398358794,1339907054,1410281772\n2035,China,1370645051,1345345699,1395548932,1330555545,1407718960\n2036,China,1364840518,1336024632,1392389876,1320778223,1406557844\n2037,China,1358819609,1327432755,1388761540,1310560424,1404097420\n2038,China,1352625805,1318877596,1385002118,1300404240,1401382746\n2039,China,1346163630,1309560996,1380755923,1289434542,1398919270\n2040,China,1339469683,1299861186,1376974723,1278956048,1395655560\n2041,China,1332510780,1290090767,1372727966,1267252972,1391788886\n2042,China,1325307695,1280377641,1369051589,1255780453,1388130576\n2043,China,1317873900,1270213728,1364937674,1244463103,1385022858\n2044,China,1310158073,1259617144,1359876731,1233481241,1381668171\n2045,China,1302069502,1248833590,1354303770,1220472099,1378814943\n2046,China,1293565661,1236745093,1348365504,1207669746,1374395218\n2047,China,1284675192,1225664709,1342246184,1193271571,1369415085\n2048,China,1275309978,1213207380,1335009292,1179545583,1363123881\n2049,China,1265452312,1201009842,1327591390,1167070213,1357140092\n2050,China,1255125875,1187012137,1318975569,1150178446,1350086283\n2051,China,1244259201,1173380091,1310786104,1134439918,1342001183\n2052,China,1232855063,1158657777,1302044463,1117915971,1333352872\n2053,China,1221004646,1145084721,1292593158,1104886170,1325148415\n2054,China,1208702046,1129998349,1281673402,1087804817,1316281327\n2055,China,1195982896,1116206584,1271250817,1071816515,1308005806\n2056,China,1182898442,1100597006,1259754391,1055099410,1298778441\n2057,China,1169537449,1084985245,1248686761,1037761678,1289842245\n2058,China,1155907968,1070062320,1237617807,1021781979,1280140430\n2059,China,1142096367,1054905192,1225897359,1005661288,1269722889\n2060,China,1128158014,1038649122,1213666268,989615396,1258434335\n2061,China,1114191419,1023360185,1201866314,972181652,1246899314\n2062,China,1100222847,1007514987,1189408251,954501276,1234650453\n2063,China,1086330560,991638131,1178767931,939846700,1224322172\n2064,China,1072485204,976410113,1167119817,923292755,1213018604\n2065,China,1058779855,961197478,1155247509,905860748,1203052756\n2066,China,1045198415,944883721,1142932136,889098332,1193335775\n2067,China,1031747221,929858503,1130852336,873704777,1183181458\n2068,China,1018459683,914543240,1121001026,859457946,1175215843\n2069,China,1005296697,899466597,1109697387,843754593,1164579465\n2070,China,992271941,885350255,1098530826,828226314,1156166292\n2071,China,979341179,870712857,1087078983,814997298,1145937471\n2072,China,966470163,856368143,1076709417,799542066,1136958712\n2073,China,953640603,841682088,1066168583,783500244,1127648841\n2074,China,940858230,828706432,1055952050,768527366,1118589780\n2075,China,928075091,813163367,1045396955,750933432,1108188839\n2076,China,915280168,797288073,1034694395,735470779,1098239769\n2077,China,902468895,783250927,1024913651,720224116,1088860752\n2078,China,889618682,769783075,1015065257,705035518,1079701897\n2079,China,876715269,754877965,1003010987,689224300,1070061941\n2080,China,863789419,738989517,991106039,672640719,1059743867\n2081,China,850868010,723397707,979499986,655109410,1049461884\n2082,China,838010383,709374571,969285473,640959599,1039866108\n2083,China,825198952,694205642,958308244,624579972,1029339322\n2084,China,812431761,680132880,948276748,611098957,1019707054\n2085,China,799798347,665353321,936321439,597493300,1011347424\n2086,China,787320161,650673961,925592822,583670136,999561887\n2087,China,774987274,636863217,914009960,569139992,988621912\n2088,China,762810991,622986394,902942358,554825093,978603729\n2089,China,750807230,609364663,895057894,541018899,970464394\n2090,China,738998443,595818869,884509109,527484002,963331273\n2091,China,727360470,583202711,875602928,513102108,954060932\n2092,China,715865031,570016040,865705856,499945325,948315996\n2093,China,704506905,555920015,855562527,486219244,940234598\n2094,China,693280636,542858137,846398664,474620585,932977072\n2095,China,682167534,529855791,836193914,461474005,924043669\n2096,China,671154220,517144820,827958838,448972716,916590436\n2097,China,660236787,505985341,820856456,437436920,909885003\n2098,China,649413991,493381505,812941755,423735283,902762663\n2099,China,638684810,480010900,804337205,410744906,895523340\n2100,China,628051415,467716682,794818816,396953791,885349409\n1950,Nigeria,37633861,,,,\n1951,Nigeria,38354293,,,,\n1952,Nigeria,39078110,,,,\n1953,Nigeria,39801530,,,,\n1954,Nigeria,40551117,,,,\n1955,Nigeria,41320152,,,,\n1956,Nigeria,42111958,,,,\n1957,Nigeria,42922993,,,,\n1958,Nigeria,43726298,,,,\n1959,Nigeria,44597063,,,,\n1960,Nigeria,45510501,,,,\n1961,Nigeria,46468119,,,,\n1962,Nigeria,47462465,,,,\n1963,Nigeria,48484684,,,,\n1964,Nigeria,49539349,,,,\n1965,Nigeria,50634178,,,,\n1966,Nigeria,51742289,,,,\n1967,Nigeria,52843840,,,,\n1968,Nigeria,54021727,,,,\n1969,Nigeria,55242100,,,,\n1970,Nigeria,56545575,,,,\n1971,Nigeria,57883793,,,,\n1972,Nigeria,59319703,,,,\n1973,Nigeria,60844576,,,,\n1974,Nigeria,62513712,,,,\n1975,Nigeria,64307919,,,,\n1976,Nigeria,66208099,,,,\n1977,Nigeria,68261080,,,,\n1978,Nigeria,70391984,,,,\n1979,Nigeria,72604499,,,,\n1980,Nigeria,74924784,,,,\n1981,Nigeria,77211423,,,,\n1982,Nigeria,79545979,,,,\n1983,Nigeria,81330541,,,,\n1984,Nigeria,83722345,,,,\n1985,Nigeria,86073600,,,,\n1986,Nigeria,88398306,,,,\n1987,Nigeria,90785125,,,,\n1988,Nigeria,93255055,,,,\n1989,Nigeria,95806973,,,,\n1990,Nigeria,98434877,,,,\n1991,Nigeria,101005446,,,,\n1992,Nigeria,103740095,,,,\n1993,Nigeria,106504044,,,,\n1994,Nigeria,109367384,,,,\n1995,Nigeria,112271472,,,,\n1996,Nigeria,115238085,,,,\n1997,Nigeria,118271498,,,,\n1998,Nigeria,121421011,,,,\n1999,Nigeria,124673629,,,,\n2000,Nigeria,128091359,,,,\n2001,Nigeria,131633830,,,,\n2002,Nigeria,135310147,,,,\n2003,Nigeria,139095142,,,,\n2004,Nigeria,143018948,,,,\n2005,Nigeria,147015559,,,,\n2006,Nigeria,151139108,,,,\n2007,Nigeria,155395414,,,,\n2008,Nigeria,159794614,,,,\n2009,Nigeria,164304314,,,,\n2010,Nigeria,168981457,,,,\n2011,Nigeria,173777738,,,,\n2012,Nigeria,178623511,,,,\n2013,Nigeria,183475375,,,,\n2014,Nigeria,188318455,,,,\n2015,Nigeria,193025301,,,,\n2016,Nigeria,197862099,,,,\n2017,Nigeria,202647058,,,,\n2018,Nigeria,207230451,,,,\n2019,Nigeria,211740831,,,,\n2020,Nigeria,216251531,,,,\n2021,Nigeria,220807042,,,,\n2022,Nigeria,225494749,,,,\n2023,Nigeria,230271141,,,,\n2024,Nigeria,235087814,234140723,235967523,233722722,236412398\n2025,Nigeria,239967749,237999709,241814170,237038709,242712009\n2026,Nigeria,244895915,241879143,247811385,240247593,249165368\n2027,Nigeria,249852610,245537157,253896848,243232003,255615729\n2028,Nigeria,254839645,249169165,260179916,246404345,262555941\n2029,Nigeria,259865631,252594810,266474527,249179222,269614729\n2030,Nigeria,264896308,256018669,273014321,251872677,277150269\n2031,Nigeria,269945841,259403298,279765013,254246388,284429657\n2032,Nigeria,275021443,262811590,286520249,256954840,292227037\n2033,Nigeria,280088787,265806738,293526472,259737843,300304718\n2034,Nigeria,285156007,268968236,300604056,262381115,308329550\n2035,Nigeria,290215518,272103232,307535176,264295684,316680987\n2036,Nigeria,295263274,275039728,314881383,266511728,325090213\n2037,Nigeria,300283214,278351684,322548526,268864558,333863761\n2038,Nigeria,305281503,281457782,329572645,271185023,343153509\n2039,Nigeria,310248009,284455483,337026517,272795778,352197957\n2040,Nigeria,315172822,287464506,344419424,274574365,361444649\n2041,Nigeria,320041666,290811497,352173970,277148908,370641121\n2042,Nigeria,324858953,293713337,359751787,278537639,380070314\n2043,Nigeria,329628926,296625407,366822392,280670004,388946006\n2044,Nigeria,334337790,299466034,374828455,282715833,398190129\n2045,Nigeria,338987213,301352668,382722735,284737713,408105275\n2046,Nigeria,343576313,304056324,390750391,286885504,417133820\n2047,Nigeria,348111705,306795874,398702393,288706461,427820753\n2048,Nigeria,352583833,309255874,406861372,290705065,436853254\n2049,Nigeria,357001017,311864555,414695754,292984635,446652139\n2050,Nigeria,361370094,314418778,422546838,294344726,456524936\n2051,Nigeria,365677127,316403797,430535575,295054545,466194986\n2052,Nigeria,369930286,318153036,438180797,296667316,476497996\n2053,Nigeria,374117559,319577353,445609248,297600499,486199913\n2054,Nigeria,378237281,321228716,455558305,298436160,497003671\n2055,Nigeria,382299706,323261291,464028792,299555062,508962937\n2056,Nigeria,386301654,324325026,472989501,299915763,519342836\n2057,Nigeria,390234537,325578518,481719975,300120407,533304490\n2058,Nigeria,394106890,326667706,490522477,300216106,546284328\n2059,Nigeria,397911853,327941017,499363809,300544145,559923560\n2060,Nigeria,401658681,329349675,508588987,301399733,573320637\n2061,Nigeria,405344108,330110920,516387952,301243989,586215031\n2062,Nigeria,408954279,331542056,526188568,301760384,599580005\n2063,Nigeria,412497102,332629621,534807573,302525026,611904573\n2064,Nigeria,415968042,334047059,543963738,302706748,625836998\n2065,Nigeria,419350220,334881697,553024509,302365013,637974277\n2066,Nigeria,422645873,335989816,562267665,301363157,651711879\n2067,Nigeria,425866183,336629183,570003023,301332490,665054451\n2068,Nigeria,428985573,336172937,577098209,300547716,677210447\n2069,Nigeria,432021395,336751047,586838096,300407483,688930900\n2070,Nigeria,434949993,336427117,596593149,299734244,700963048\n2071,Nigeria,437796566,337123455,605366723,298959137,713988929\n2072,Nigeria,440544632,337728659,615132917,298344172,728131527\n2073,Nigeria,443190032,337342351,625122355,297189972,743809943\n2074,Nigeria,445741026,337829491,633682136,296239862,759136520\n2075,Nigeria,448198159,338168630,642323629,294866666,773634012\n2076,Nigeria,450542705,338185594,653862036,293297236,788724049\n2077,Nigeria,452777899,337441237,662342178,290831602,804740139\n2078,Nigeria,454922895,337828456,671651621,290383024,822145440\n2079,Nigeria,456962694,337858870,680292718,289697243,835119434\n2080,Nigeria,458880486,336445422,688040716,288515796,845437767\n2081,Nigeria,460690923,335605569,696848951,287985994,861088005\n2082,Nigeria,462388341,335100447,705194792,286998610,876175894\n2083,Nigeria,463990432,334351973,713676288,285098449,885123855\n2084,Nigeria,465496801,333320717,721720192,283058626,900063898\n2085,Nigeria,466886206,332631854,730834885,282592088,914858978\n2086,Nigeria,468176378,330894832,738427700,281535305,927881773\n2087,Nigeria,469359972,329877161,746432493,280727671,938781854\n2088,Nigeria,470443630,328047120,754000981,277708826,957516150\n2089,Nigeria,471436473,326873223,761706306,275905704,972598558\n2090,Nigeria,472334564,325719245,770320240,274407014,990246075\n2091,Nigeria,473149067,324435961,778880692,273166115,1006409222\n2092,Nigeria,473851284,322171240,785648449,270744930,1017319401\n2093,Nigeria,474470510,320850406,793072005,269036958,1030558181\n2094,Nigeria,475008483,319653157,799979498,267960069,1051941023\n2095,Nigeria,475487401,317886795,807316574,266246726,1071547855\n2096,Nigeria,475898825,316176465,814825293,263407050,1084748567\n2097,Nigeria,476239025,314322584,823310522,260977681,1100314734\n2098,Nigeria,476511226,312439491,830456766,258612981,1116903658\n2099,Nigeria,476692581,311239735,839804308,255995429,1134148512\n2100,Nigeria,476802981,309614779,850841992,255031457,1150829923\n1950,United States,155337987,,,,\n1951,United States,157624659,,,,\n1952,United States,159963785,,,,\n1953,United States,162372846,,,,\n1954,United States,164899771,,,,\n1955,United States,167500278,,,,\n1956,United States,170149642,,,,\n1957,United States,172848811,,,,\n1958,United States,175581808,,,,\n1959,United States,178709721,,,,\n1960,United States,181839389,,,,\n1961,United States,185139581,,,,\n1962,United States,188308964,,,,\n1963,United States,191341489,,,,\n1964,United States,194297415,,,,\n1965,United States,197010133,,,,\n1966,United States,199520679,,,,\n1967,United States,201879144,,,,\n1968,United States,204142895,,,,\n1969,United States,206457170,,,,\n1970,United States,209135508,,,,\n1971,United States,211717355,,,,\n1972,United States,213967790,,,,\n1973,United States,216045312,,,,\n1974,United States,218107641,,,,\n1975,United States,220150961,,,,\n1976,United States,222186554,,,,\n1977,United States,224332284,,,,\n1978,United States,226459908,,,,\n1979,United States,228690259,,,,\n1980,United States,231027051,,,,\n1981,United States,233376184,,,,\n1982,United States,235790119,,,,\n1983,United States,238182611,,,,\n1984,United States,240525324,,,,\n1985,United States,242855563,,,,\n1986,United States,245052052,,,,\n1987,United States,247270530,,,,\n1988,United States,249515940,,,,\n1989,United States,251834166,,,,\n1990,United States,254912608,,,,\n1991,United States,258030237,,,,\n1992,United States,261181802,,,,\n1993,United States,264084660,,,,\n1994,United States,266864960,,,,\n1995,United States,269546629,,,,\n1996,United States,272174763,,,,\n1997,United States,274761262,,,,\n1998,United States,277477403,,,,\n1999,United States,280093565,,,,\n2000,United States,282874696,,,,\n2001,United States,285684581,,,,\n2002,United States,288484095,,,,\n2003,United States,291332104,,,,\n2004,United States,294240403,,,,\n2005,United States,297192924,,,,\n2006,United States,300267495,,,,\n2007,United States,303420956,,,,\n2008,United States,306519709,,,,\n2009,United States,309527200,,,,\n2010,United States,312598380,,,,\n2011,United States,315611776,,,,\n2012,United States,318618933,,,,\n2013,United States,321602585,,,,\n2014,United States,324628169,,,,\n2015,United States,327624824,,,,\n2016,United States,330734029,,,,\n2017,United States,333675290,,,,\n2018,United States,336437705,,,,\n2019,United States,339142428,,,,\n2020,United States,339729889,,,,\n2021,United States,340592993,,,,\n2022,United States,342475098,,,,\n2023,United States,344479572,,,,\n2024,United States,346373570,345959329,346841947,345772940,347063908\n2025,United States,348178045,347264384,349133475,346856570,349645156\n2026,United States,349892943,348410706,351375626,347716598,352171145\n2027,United States,351563767,349530722,353696196,348400275,354791196\n2028,United States,353244404,350470422,355933389,348913592,357502381\n2029,United States,354856131,351317417,358332790,349597984,360283019\n2030,United States,356443631,352168468,360706730,350017155,363111476\n2031,United States,358001800,352936869,363121810,350426627,365798635\n2032,United States,359538148,353503646,365340291,350688851,368548074\n2033,United States,361049869,354128421,367885345,350996225,371296813\n2034,United States,362553753,354906100,370404671,350909562,374323176\n2035,United States,364015679,355513934,372746453,350932177,377225906\n2036,United States,365447640,356092460,375140141,350728083,380182695\n2037,United States,366857100,356567137,377677990,350609990,383327582\n2038,United States,368245811,356857918,379949915,350416900,386287487\n2039,United States,369567825,357290604,382231539,350009512,389470639\n2040,United States,370850807,357304750,384443459,349698976,392291068\n2041,United States,372088149,357383413,386728578,349064718,395218710\n2042,United States,373321395,357486878,389040159,348377474,398174180\n2043,United States,374479960,357275349,391028450,346966632,401236042\n2044,United States,375578531,357120696,393200670,346694782,404426818\n2045,United States,376634414,356955701,395339274,346053737,407182149\n2046,United States,377629041,356422210,397172485,345157637,409730618\n2047,United States,378606493,356153815,399202314,343684877,412543436\n2048,United States,379520996,355841119,401303662,343057632,415597835\n2049,United States,380412816,355577006,403312902,342526445,418707118\n2050,United States,381281003,355118965,405238552,341670961,421349818\n2051,United States,382135790,354380970,407268411,340524383,423894258\n2052,United States,382951717,354079473,409312888,339672766,426696493\n2053,United States,383766947,353621218,411538317,338328250,429487525\n2054,United States,384524893,353010179,413425818,336442473,432510623\n2055,United States,385263702,352371343,415445566,335510926,434769961\n2056,United States,386020980,352046146,417718458,333594468,438115390\n2057,United States,386829472,351665140,419647100,333180462,441606782\n2058,United States,387677939,351479844,421920000,331702584,444705995\n2059,United States,388508176,351185463,424213667,329589090,447217467\n2060,United States,389328613,350453549,426593414,327367605,449871598\n2061,United States,390201974,350335155,428422350,325666215,453464470\n2062,United States,391093069,349689233,431587125,324667723,455913811\n2063,United States,391998168,348998611,433951572,324555578,460785184\n2064,United States,392890288,348751325,436576343,323006604,463869070\n2065,United States,393814930,348562923,438874260,320694108,466739205\n2066,United States,394773769,348040476,441433257,319408819,471043550\n2067,United States,395760683,347026379,443636396,318215473,476050944\n2068,United States,396735888,345883418,446531650,315914548,479117748\n2069,United States,397738922,345299844,449692169,314064642,483267873\n2070,United States,398697254,344799051,452419910,311837885,487173633\n2071,United States,399688585,344344664,454935111,310491194,490790594\n2072,United States,400615022,343490632,457654549,308315708,495024533\n2073,United States,401546043,342371427,459555101,306133444,499149879\n2074,United States,402440653,341535319,462508017,304625953,503880110\n2075,United States,403379673,340432069,465348392,302654088,507126352\n2076,United States,404262179,339800115,468157680,300855023,511903449\n2077,United States,405104745,338761246,471351142,299059441,517886368\n2078,United States,405932659,337108690,473621441,297645948,522694378\n2079,United States,406707200,336589368,477355731,295934256,528116482\n2080,United States,407452432,335790235,479631487,294310938,532697821\n2081,United States,408280137,334953717,482531331,292558872,536233941\n2082,United States,409031584,333927674,485048666,291091067,539489279\n2083,United States,409771734,333015182,487811399,290101486,545137818\n2084,United States,410497599,333126177,491176489,287646149,549446539\n2085,United States,411162370,331773596,494201005,284784716,554710624\n2086,United States,411877803,331259172,498128072,283189668,561087730\n2087,United States,412595750,329633463,500393448,280871973,566309574\n2088,United States,413361810,328444185,502867760,279010270,570570670\n2089,United States,414099672,327528205,505738258,278301369,575548790\n2090,United States,414815608,325957879,507932110,277280513,579875505\n2091,United States,415557170,324730537,509763887,274527125,582472231\n2092,United States,416300830,323671903,512327120,272832829,587728426\n2093,United States,417023423,322462472,516539484,270687753,592801426\n2094,United States,417759808,321927556,519996837,268180976,598125310\n2095,United States,418471247,321383280,523288868,265956681,603206022\n2096,United States,419128948,319352727,525282853,263276946,607081036\n2097,United States,419793086,318425134,528241263,261103588,612481310\n2098,United States,420398554,317536272,530995036,259150676,619169423\n2099,United States,421007222,316333437,535378267,256715485,623286718\n2100,United States,421550557,315124049,538875988,254675746,627059192\n"
+}

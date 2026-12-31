@@ -401,8 +401,8 @@ class MultipleLineChart(
     )
 
     #: Whether every independent y axis scale is extended to include zero
-    independent_y_scales_extend_to_zero: bool = Field(
-        default=False,
+    independent_y_scales_extend_to_zero: bool | None = Field(
+        default=None,
         description="Whether every panel y axis scale is extended to include zero. Only matters when independent_y_scales is on. Written only when set.",
     )
 
@@ -741,7 +741,7 @@ class MultipleLineChart(
         visualize.update(visualize_data)
         # Only written when set (or already saved), so existing charts save what
         # they did before.
-        if "independent_y_scales_extend_to_zero" in self.model_fields_set:
+        if self.independent_y_scales_extend_to_zero is not None:
             scales = writable_section(visualize, "independentYScales")
             scales["extendToZero"] = self.independent_y_scales_extend_to_zero
         # Only written when set: most charts do not save it, and Datawrapper

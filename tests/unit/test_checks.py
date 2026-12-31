@@ -252,3 +252,22 @@ def test_long_lists_of_columns_are_cut_short():
     data = [{f"c{number}": number for number in range(12)}]
     chart = dw.LineChart(title="x", data=data, x_column="z")
     assert problems(chart)["x_column"].endswith('"c7" and 4 more.')
+
+
+def test_grouped_multiple_line_data_names_its_panels():
+    """A panel named in the second column of grouped data is not a mistake."""
+    import datawrapper as dw
+
+    data = [
+        {"Year": 2020, "Panel": "Rain", "Rome": 3},
+        {"Year": 2021, "Panel": "Rain", "Rome": 4},
+    ]
+    chart = dw.MultipleLineChart(
+        title="Weather",
+        data=data,
+        panels=[dw.MultipleColumnPanel(column="Rain", title="Rain, in mm")],
+    )
+    assert chart.check() == []
+
+    chart.panels = [dw.MultipleColumnPanel(column="Snow", title="Snow")]
+    assert [problem.setting for problem in chart.check()] == ["panels[0].column"]
