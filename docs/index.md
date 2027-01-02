@@ -97,3 +97,7 @@ caption: Project
 user-guide/contributing.md
 changelog.md
 ```
+
+## How this was built
+
+This library was created by Sergio Sánchez Zavala and has grown with help from many contributors. Ben Welsh, one of them, worked with AI assistants to write code and documentation for it.
