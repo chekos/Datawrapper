@@ -100,4 +100,4 @@ changelog.md
 
 ## How this was built
 
-Ben Welsh worked with AI assistants to write the code and documentation for this project.
+This library was created by Sergio Sánchez Zavala and has grown with help from many contributors. Ben Welsh, one of them, worked with AI assistants to write code and documentation for it.
